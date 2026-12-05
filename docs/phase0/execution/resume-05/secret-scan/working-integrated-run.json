@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-12-05T05:17:23.176978+00:00",
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "dir",
+    "--redact=100",
+    "--no-banner",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/tmp/raggard-resume-05/secret-working-integrated.json",
+    "."
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "\u001b[90m12:17AM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 3.28s\n\u001b[90m12:17AM\u001b[0m \u001b[31mWRN\u001b[0m leaks found: 30\n",
+  "finding_count": 30,
+  "scope": "After native/cache/PostgreSQL source and review integration; OAuth issuer source not yet integrated",
+  "git_head": "4e725ba1c66f5a74ae130f4824e75618d2efc582"
+}

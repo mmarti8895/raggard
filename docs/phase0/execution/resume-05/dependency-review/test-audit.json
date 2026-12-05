@@ -1,0 +1,24 @@
+{
+  "scope": "two frozen evaluation test modules",
+  "candidates": [],
+  "retained": [
+    {
+      "test": "native_notices/test_inventory.py",
+      "contract": "bounded inert artifact/notice collection and provenance rejection"
+    },
+    {
+      "test": "postgres_controls/test_qualify.py",
+      "contract": "literal observation classification, case completeness and bounded output"
+    }
+  ],
+  "suppressed": [],
+  "loc_delta": {
+    "production": 0,
+    "test": 0
+  },
+  "status": "report_only",
+  "followups": [
+    "PG provenance rejection regression",
+    "PG catchable interruption regression"
+  ]
+}

@@ -1,0 +1,17 @@
+test_callback_issuer_with_wrong_state_has_no_exchange (test_oauth_eval.SmokeBehavior.test_callback_issuer_with_wrong_state_has_no_exchange) ... FAIL
+
+======================================================================
+FAIL: test_callback_issuer_with_wrong_state_has_no_exchange (test_oauth_eval.SmokeBehavior.test_callback_issuer_with_wrong_state_has_no_exchange)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-state-with-issuer/tests/test_oauth_eval.py", line 410, in test_callback_issuer_with_wrong_state_has_no_exchange
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.196s
+
+FAILED (failures=1)

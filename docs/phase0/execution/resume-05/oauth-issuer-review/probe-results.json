@@ -1,0 +1,218 @@
+[
+  {
+    "snapshot": "feature-red",
+    "selection": "issuer",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests",
+      "-v",
+      "-k",
+      "issuer"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 5.247,
+    "summary": [
+      "Ran 6 tests in 4.978s",
+      "FAILED (failures=21)"
+    ],
+    "assertion_failure": true,
+    "runtime_errors": false,
+    "log": "feature-red-issuer.log"
+  },
+  {
+    "snapshot": "feature-red",
+    "selection": "synthetic_cli",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests",
+      "-v",
+      "-k",
+      "synthetic_cli"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 1.431,
+    "summary": [
+      "Ran 1 test in 1.160s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "runtime_errors": false,
+    "log": "feature-red-synthetic_cli.log"
+  },
+  {
+    "snapshot": "mutant-skip-issuer",
+    "selection": "issuer_rejections",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests",
+      "-v",
+      "-k",
+      "issuer_rejections"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 2.571,
+    "summary": [
+      "Ran 1 test in 2.294s",
+      "FAILED (failures=11)"
+    ],
+    "assertion_failure": true,
+    "runtime_errors": false,
+    "log": "mutant-skip-issuer-issuer_rejections.log"
+  },
+  {
+    "snapshot": "mutant-normalize-slash",
+    "selection": "issuer_rejections",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-issuer-review/mutant-normalize-slash/tests",
+      "-v",
+      "-k",
+      "issuer_rejections"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 2.537,
+    "summary": [
+      "Ran 1 test in 2.289s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "runtime_errors": false,
+    "log": "mutant-normalize-slash-issuer_rejections.log"
+  },
+  {
+    "snapshot": "mutant-require-issuer",
+    "selection": "issuer_absent_or_exact",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-issuer-review/mutant-require-issuer/tests",
+      "-v",
+      "-k",
+      "issuer_absent_or_exact"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 0.932,
+    "summary": [
+      "Ran 1 test in 0.686s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "runtime_errors": false,
+    "log": "mutant-require-issuer-issuer_absent_or_exact.log"
+  },
+  {
+    "snapshot": "mutant-skip-duplicate",
+    "selection": "issuer_rejections",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-duplicate/tests",
+      "-v",
+      "-k",
+      "issuer_rejections"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 2.743,
+    "summary": [
+      "Ran 1 test in 2.479s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "runtime_errors": false,
+    "log": "mutant-skip-duplicate-issuer_rejections.log"
+  },
+  {
+    "snapshot": "mutant-skip-unknown",
+    "selection": "issuer_rejections",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-unknown/tests",
+      "-v",
+      "-k",
+      "issuer_rejections"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 2.648,
+    "summary": [
+      "Ran 1 test in 2.309s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "runtime_errors": false,
+    "log": "mutant-skip-unknown-issuer_rejections.log"
+  },
+  {
+    "snapshot": "mutant-skip-state-with-issuer",
+    "selection": "issuer_with_wrong_state",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-state-with-issuer/tests",
+      "-v",
+      "-k",
+      "issuer_with_wrong_state"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 0.417,
+    "summary": [
+      "Ran 1 test in 0.196s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "runtime_errors": false,
+    "log": "mutant-skip-state-with-issuer-issuer_with_wrong_state.log"
+  }
+]

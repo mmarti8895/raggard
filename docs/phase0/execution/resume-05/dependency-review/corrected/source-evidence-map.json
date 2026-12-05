@@ -1,0 +1,62 @@
+{
+  "review": {
+    "path": "/tmp/raggard-resume-05/deps-review/corrected/review.md",
+    "sha256": "25c74ff96c87b2a14c30a829fc2bf50d5001b408ae1b61269c7db0f31b737378",
+    "bytes": 6510
+  },
+  "final_source": {
+    "path": "/tmp/raggard-resume-05/deps-review/corrected/final-source/qualify.py",
+    "sha256": "7663601fa90a4b895d00704f7e9b09f34c085a1d5c3db1995ba483b84f47999a",
+    "bytes": 33333
+  },
+  "final_tests": {
+    "path": "/tmp/raggard-resume-05/deps-review/corrected/final-source/test_qualify.py",
+    "sha256": "6e6ee1fe385a9f3ff4e574f1837f9ccf5009936609e74700ed52a87bbf278c50",
+    "bytes": 12779
+  },
+  "interruption_source": {
+    "path": "/tmp/raggard-resume-05/deps-review/corrected/final-source/test_interruption.py",
+    "sha256": "e32cb2083a61255f7315fc86c61e5c8851b9a3ca90b3aa18ad8c4b35a901dd3d",
+    "bytes": 4334
+  },
+  "tests_17": {
+    "path": "/tmp/raggard-resume-05/deps-review/corrected/tests.json",
+    "sha256": "e57c5e4869fa4b05963da2c5b2431eb4e2a1cefbfd20d9a6438a4adc5a829800",
+    "bytes": 642
+  },
+  "tests_19": {
+    "path": "/tmp/raggard-resume-05/deps-review/corrected/final-tests.json",
+    "sha256": "33daec87af2e7ea6172be1c6c666724a2cee285ffd3dc04c901b55e1610cabdd",
+    "bytes": 642
+  },
+  "fifo_before": {
+    "path": "/tmp/raggard-resume-05/deps-review/corrected/additional-boundary-result.json",
+    "sha256": "147ed786785adc686831376af13f7f4f5a56e7d67f9b94656131380f494be3ac",
+    "bytes": 333
+  },
+  "fifo_after_and_hash_bridge": {
+    "path": "/tmp/raggard-resume-05/deps-review/corrected/final-boundary-result.json",
+    "sha256": "a6d30ebe8d11b185fc5f63f6ac19861f170ec775392bcdfd831c11272a45060f",
+    "bytes": 1246
+  },
+  "artifact_audit": {
+    "path": "/tmp/raggard-resume-05/deps-review/corrected/final-artifact-audit.json",
+    "sha256": "b771b2f0f580003ce79c3bd6cf327852be4ff75fc2684b8a689c08c95cda6bb0",
+    "bytes": 248
+  },
+  "live_13_cases": {
+    "path": "/tmp/raggard-resume-05/pg-lab/review-corrected-live-01/evidence.json",
+    "sha256": "211bd4fd934fd366a929d7d6329c2d932ca911069900ca53ce98dc9fef08ce44",
+    "bytes": 25220
+  },
+  "live_interruption": {
+    "path": "/tmp/raggard-resume-05/pg-lab/review-corrected-interruption-01/result.json",
+    "sha256": "a7c7d4818556f08cb2b7882cdb79aef5e517469eeeb6831ec174319cc6fe6ff4",
+    "bytes": 1046
+  },
+  "live_interruption_evidence": {
+    "path": "/tmp/raggard-resume-05/pg-lab/review-corrected-interruption-01/cluster/evidence.json",
+    "sha256": "8d8f42effc338574f207e9cc2be11b6cfab7232d784e0e4ba4660c53b1dff7a5",
+    "bytes": 9423
+  }
+}

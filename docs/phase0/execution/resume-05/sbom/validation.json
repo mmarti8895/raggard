@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-12-05T04:47:28.407658+00:00",
+  "schema_url": "https://cyclonedx.org/schema/bom-1.5.schema.json",
+  "schema_sha256": "a00fcba23a44b72179ac1f288be4c3529b59f6e1b3719709a40685f177516b46",
+  "bom_sha256": "02ff669d567cbb657401770d0110e45d0bfdf129af4dc85a37f1ea0b98b55fad",
+  "schema_errors": [],
+  "components": 71,
+  "identity_set_matches_retained_inventory": true,
+  "dependency_refs_resolve": true,
+  "retained_wheel_hashes_checked": 71,
+  "negative_controls": {
+    "invalid_component_type_rejected": true,
+    "omitted_component_identity_rejected": true
+  },
+  "runtime_schema_network_retrieval": "disabled",
+  "limitation": "uv export supplies Python identity/dependency metadata but no wheel hashes or licenses in BOM components. Exact wheel binding is adjacent artifact-bindings.json. Native/vendor/model/runtime/image completeness and adoption are not claimed."
+}

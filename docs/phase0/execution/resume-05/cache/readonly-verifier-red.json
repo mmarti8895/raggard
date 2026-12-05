@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "evaluation/dependencies/cache_containment/test_qualification.py"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "......FF........\n======================================================================\nFAIL: test_writable_assets_or_root_cannot_pass (__main__.BoundaryTests.test_writable_assets_or_root_cannot_pass) (path='/fixture/write-probe')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment/test_qualification.py\", line 127, in test_writable_assets_or_root_cannot_pass\n    self.assertEqual(qualification.classify_boundary(case, self.parent), \"behavior_mismatch\")\nAssertionError: 'observed' != 'behavior_mismatch'\n- observed\n+ behavior_mismatch\n\n\n======================================================================\nFAIL: test_writable_assets_or_root_cannot_pass (__main__.BoundaryTests.test_writable_assets_or_root_cannot_pass) (path='/root-write-probe')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment/test_qualification.py\", line 127, in test_writable_assets_or_root_cannot_pass\n    self.assertEqual(qualification.classify_boundary(case, self.parent), \"behavior_mismatch\")\nAssertionError: 'observed' != 'behavior_mismatch'\n- observed\n+ behavior_mismatch\n\n\n----------------------------------------------------------------------\nRan 15 tests in 0.002s\n\nFAILED (failures=2)\n",
+  "observed_at_utc": "2026-12-05T04:51:04.960418+00:00",
+  "implementation_sha256": "d9a2bacf46897ba5aceb4af3dac30942ec83238b3a28a12d64cef967a4a9bd75",
+  "test_sha256": "f0c5157f549d0ff1ff7663e819a6fb7e5dd37427717dd45c7bfb60c64d18fa21"
+}

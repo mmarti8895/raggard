@@ -1,0 +1,81 @@
+{
+  "task_id": "RG-P0-DEPS-PG-05",
+  "review_type": "pstack:no-comments / Comment Sicko",
+  "review_scope": "Changes from deps-review/frozen-source/postgres to postgres/evaluation/dependencies/postgres_controls, including new test_interruption.py.",
+  "status": "clean",
+  "findings": [],
+  "suggested_deletion_count": 0,
+  "deletion_count": 0,
+  "must_kill": [],
+  "source_unchanged": true,
+  "expected_qualify_sha256": "7c752814b1eec246b577994e301c7bd9477c759ce8094bacb93937703d01280f",
+  "expected_qualify_sha256_matches": true,
+  "source_hashes": [
+    {
+      "path": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+      "sha256_before": "7c752814b1eec246b577994e301c7bd9477c759ce8094bacb93937703d01280f",
+      "sha256_after": "7c752814b1eec246b577994e301c7bd9477c759ce8094bacb93937703d01280f"
+    },
+    {
+      "path": "/tmp/raggard-resume-05/deps-review/frozen-source/postgres/qualify.py",
+      "sha256_before": "5ec9270029273a76e43537fee73217d15ff9d430a805ad6ee7a98b08501422af",
+      "sha256_after": "5ec9270029273a76e43537fee73217d15ff9d430a805ad6ee7a98b08501422af"
+    },
+    {
+      "path": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/test_qualify.py",
+      "sha256_before": "a7ef43d72fe499b774532bc056af5995f20b6fcda1f8306b741a05aa742d485b",
+      "sha256_after": "a7ef43d72fe499b774532bc056af5995f20b6fcda1f8306b741a05aa742d485b"
+    },
+    {
+      "path": "/tmp/raggard-resume-05/deps-review/frozen-source/postgres/test_qualify.py",
+      "sha256_before": "4b1bee03fc87ad34a6e37f006abe148edefc68cb1c771f32f41da2bd70592c18",
+      "sha256_after": "4b1bee03fc87ad34a6e37f006abe148edefc68cb1c771f32f41da2bd70592c18"
+    },
+    {
+      "path": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/test_interruption.py",
+      "sha256_before": "e32cb2083a61255f7315fc86c61e5c8851b9a3ca90b3aa18ad8c4b35a901dd3d",
+      "sha256_after": "e32cb2083a61255f7315fc86c61e5c8851b9a3ca90b3aa18ad8c4b35a901dd3d"
+    },
+    {
+      "path": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/README.md",
+      "sha256_before": "5061620db540ed19d96cfdace4e0bcce3d0711234f9b8d0ad94bdcdcad6302f1",
+      "sha256_after": "5061620db540ed19d96cfdace4e0bcce3d0711234f9b8d0ad94bdcdcad6302f1"
+    },
+    {
+      "path": "/tmp/raggard-resume-05/deps-review/frozen-source/postgres/README.md",
+      "sha256_before": "89bc22eadb971c5e14504f6fa7c3ffc6b492e677b758f86d772395aa89059022",
+      "sha256_after": "89bc22eadb971c5e14504f6fa7c3ffc6b492e677b758f86d772395aa89059022"
+    }
+  ],
+  "kept": [
+    {
+      "file": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/test_interruption.py",
+      "line": 1,
+      "symbol": "module __doc__",
+      "reason": "Public CLI description passed directly to argparse.ArgumentParser at line 78; states the regression's live SIGTERM and owned-cleanup contract."
+    }
+  ],
+  "skips": [
+    {
+      "file": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+      "line": 1,
+      "reason": "Existing CLI contract docstring is unchanged and outside changed-line scope."
+    },
+    {
+      "file": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/README.md",
+      "reason": "Documentation prose is outside code-comment review; both versions hashed."
+    }
+  ],
+  "methods": [
+    "Read actual unified diff and added test_interruption.py.",
+    "Tokenized all current Python files and inspected AST docstrings; no comment tokens or suppressions were present.",
+    "Applied previously read pstack no-comments skill and verbatim Comment Sicko prompt.",
+    "Compared source and baseline SHA-256 before and after inspection."
+  ],
+  "touched_source_files": [],
+  "owned_report": "/tmp/raggard-resume-05/pg-corrected-comment-review.json",
+  "tests_executed": [],
+  "limitations": [
+    "Comment review only; independent behavioral review remains separate."
+  ]
+}

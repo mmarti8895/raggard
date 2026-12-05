@@ -71,6 +71,7 @@ _NETWORK_OPERATIONS = ("discovery", "jwks", "token", "catalog", "responses", "re
 _SOURCE_DOC_HASHES = {
     "selected_design": "1ab9ee8d22e47a04079f0526de95cca3d8c59f0104b13119830ac5811960c839",
     "independent_design_review": "a61442d65b1642c0cd158bf5183d0c21d86ba432b26f4126ca2f3c225e2c8093",
+    "callback_issuer_contract": "ac2fd72eee4b890093a1c1a315103ca558baf06c1ee864503cbe02282ceab5b0",
 }
 _PROFILE = {"body": _BODY_MAX, "event": _EVENT_MAX, "output": _OUTPUT_MAX,
             "callback_seconds": _CALLBACK_SECONDS, "network_seconds": _NETWORK_SECONDS,
@@ -98,6 +99,7 @@ class _CallbackCategory(Enum):
     CLIENT_SHAPE = "client_shape"
     ERROR_SHAPE = "error_shape"
     PROVIDER_TEXT_SHAPE = "provider_text_shape"
+    ISSUER_MISMATCH = "issuer_mismatch"
     STATE_MISMATCH = "state_mismatch"
     RESPONSE_CONFLICT = "response_conflict"
     CLIENT_BINDING = "client_binding"
@@ -535,7 +537,10 @@ class _Attempt:
             if len(params) != len(pairs):
                 raise ValueError()
             category = _CallbackCategory.UNKNOWN_PARAMETER
-            if not set(params) <= {"code", "state", "client_id", "scope", "error", "error_description", "error_uri"}:
+            if not set(params) <= {"code", "state", "client_id", "scope", "error", "error_description", "error_uri", "iss"}:
+                raise ValueError()
+            category = _CallbackCategory.ISSUER_MISMATCH
+            if "iss" in params and params["iss"] != _ISSUER:
                 raise ValueError()
             for key, value in params.items():
                 if key in _CALLBACK_SCALAR_CATEGORIES and not _bounded_string(value, 2048):

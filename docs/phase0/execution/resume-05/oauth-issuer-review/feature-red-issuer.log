@@ -1,0 +1,225 @@
+test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration (test_oauth_eval.SmokeBehavior.test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration) ... FAIL
+test_callback_issuer_does_not_allow_replay_or_expired_attempt (test_oauth_eval.SmokeBehavior.test_callback_issuer_does_not_allow_replay_or_expired_attempt) ... FAIL
+test_callback_issuer_invalid_denial_does_not_consume_attempt (test_oauth_eval.SmokeBehavior.test_callback_issuer_invalid_denial_does_not_consume_attempt) ... FAIL
+test_callback_issuer_preserves_matched_denial (test_oauth_eval.SmokeBehavior.test_callback_issuer_preserves_matched_denial) ... FAIL
+test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) ... 
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=0) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=1) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=2) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=3) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=4) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=5) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=6) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=7) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=8) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=9) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=10) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='duplicate_parameter', case=11) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='unknown_parameter', case=12) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='callback_target', case=13) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='query_shape', case=14) ... FAIL
+test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) ... FAIL
+test_callback_issuer_with_wrong_state_has_no_exchange (test_oauth_eval.SmokeBehavior.test_callback_issuer_with_wrong_state_has_no_exchange) ... FAIL
+
+======================================================================
+FAIL: test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration (test_oauth_eval.SmokeBehavior.test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 359, in test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration
+    self.assertEqual(result["outcome"], "authorized_catalog")
+AssertionError: 'callback_timeout' != 'authorized_catalog'
+- callback_timeout
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_callback_issuer_does_not_allow_replay_or_expired_attempt (test_oauth_eval.SmokeBehavior.test_callback_issuer_does_not_allow_replay_or_expired_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 455, in test_callback_issuer_does_not_allow_replay_or_expired_attempt
+    self.assertEqual(result["outcome"], "authorized_catalog")
+AssertionError: 'callback_timeout' != 'authorized_catalog'
+- callback_timeout
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_callback_issuer_invalid_denial_does_not_consume_attempt (test_oauth_eval.SmokeBehavior.test_callback_issuer_invalid_denial_does_not_consume_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 431, in test_callback_issuer_invalid_denial_does_not_consume_attempt
+    self.assertEqual(result["outcome"], "authorized_catalog")
+AssertionError: 'callback_timeout' != 'authorized_catalog'
+- callback_timeout
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_callback_issuer_preserves_matched_denial (test_oauth_eval.SmokeBehavior.test_callback_issuer_preserves_matched_denial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 422, in test_callback_issuer_preserves_matched_denial
+    self.assertEqual(result["outcome"], "consent_denied")
+AssertionError: 'callback_timeout' != 'consent_denied'
+- callback_timeout
++ consent_denied
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[206 chars]er': 1, 'code_shape': 0, 'state_shape': 0, 'cl[190 chars]: 0}} != {'sta[206 chars]er': 0, 'code_shape': 0, 'state_shape': 0, 'cl[212 chars]: 0}}
+Diff is 949 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='duplicate_parameter', case=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[308 chars] 0, 'state_mismatch': 0, 'response_conflict': [88 chars]: 0}} != {'sta[308 chars] 0, 'issuer_mismatch': 0, 'state_mismatch': 0,[110 chars]: 0}}
+Diff is 822 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='unknown_parameter', case=12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[308 chars] 0, 'state_mismatch': 0, 'response_conflict': [88 chars]: 0}} != {'sta[308 chars] 0, 'issuer_mismatch': 0, 'state_mismatch': 0,[110 chars]: 0}}
+Diff is 822 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='callback_target', case=13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[308 chars] 0, 'state_mismatch': 0, 'response_conflict': [88 chars]: 0}} != {'sta[308 chars] 0, 'issuer_mismatch': 0, 'state_mismatch': 0,[110 chars]: 0}}
+Diff is 822 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='query_shape', case=14)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 395, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+AssertionError: {'sta[308 chars] 0, 'state_mismatch': 0, 'response_conflict': [88 chars]: 0}} != {'sta[308 chars] 0, 'issuer_mismatch': 0, 'state_mismatch': 0,[110 chars]: 0}}
+Diff is 822 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 403, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+AssertionError: 'callback_timeout' != 'authorized_catalog'
+- callback_timeout
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_callback_issuer_with_wrong_state_has_no_exchange (test_oauth_eval.SmokeBehavior.test_callback_issuer_with_wrong_state_has_no_exchange)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/feature-red/tests/test_oauth_eval.py", line 411, in test_callback_issuer_with_wrong_state_has_no_exchange
+    self.assertEqual(result["callback_diagnostics"]["rejections"]["state_mismatch"], 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.978s
+
+FAILED (failures=21)

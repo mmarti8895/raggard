@@ -26,5 +26,21 @@
     "outcome_evidence": "oauth-rejected-attempt-outcome.json",
     "run_id": "5b499adaae8b48aa977440b93ba7d678",
     "inference_requests": 0
+  },
+  "diagnostic_attempt": {
+    "session_id": 69874,
+    "mode": "authorize_only",
+    "status": "exited",
+    "source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+    "observed_at_utc": "2026-12-05T04:48:58.699115+00:00",
+    "authorization_url_persisted": false,
+    "inference_enabled": false,
+    "exit_code": 1,
+    "outcome": "callback_timeout",
+    "run_id": "350edb7b39a74d98bb6af70d0af99748",
+    "receipt": "oauth-diagnostic-attempt-outcome.json",
+    "user_report": "Authorization callback rejected",
+    "observed_rejection": "unknown_parameter",
+    "next_action": "Check authoritative callback contract before any new login or parser change"
   }
 }

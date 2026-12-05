@@ -1,0 +1,138 @@
+test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) ... 
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=0) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=1) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=2) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=3) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=4) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=5) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=6) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=7) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=8) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=9) ... FAIL
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=10) ... FAIL
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='issuer_mismatch', case=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-issuer/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+----------------------------------------------------------------------
+Ran 1 test in 2.294s
+
+FAILED (failures=11)

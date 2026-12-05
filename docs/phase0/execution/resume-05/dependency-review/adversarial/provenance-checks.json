@@ -1,0 +1,21 @@
+{
+  "identity_count": 71,
+  "identity_sets_match": true,
+  "bom_sha256_matches": true,
+  "schema_sha256_matches": true,
+  "retained_wheel_hashes_checked": 71,
+  "retained_wheel_hash_errors": [],
+  "all_dependency_refs_resolve": true,
+  "dependency_edge_count": 132,
+  "package_edges_match_lock_including_pyjwt_crypto_extra": true,
+  "root_dependency_entry_omitted_by_no_emit_project": true,
+  "advisory_request_hash_matches": true,
+  "advisory_response_hash_matches": true,
+  "advisory_mapping_errors": [],
+  "limitations": [
+    "This is offline retained evidence inspection, not a fresh advisory lookup or dependency adoption.",
+    "SBOM schema validation was not independently rerun by this reader; parent owns that replay.",
+    "Native/vendor/model/runtime/container completeness is excluded as declared.",
+    "Test fixtures reviewed in summary mode only: test names and source line counts; parent owns full test audit."
+  ]
+}

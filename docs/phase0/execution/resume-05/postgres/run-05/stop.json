@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/pg_ctl",
+    "-D",
+    "/tmp/raggard-resume-05/pg-lab/run-05/data",
+    "-m",
+    "fast",
+    "-w",
+    "-t",
+    "10",
+    "stop"
+  ],
+  "environment": {
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+    "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+  },
+  "exit_code": 0,
+  "output_limited": false,
+  "seconds": 0.103,
+  "stderr": "stop.stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "stop.stdout",
+  "stdout_sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+  "timed_out": false
+}

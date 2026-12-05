@@ -1,0 +1,743 @@
+{
+  "observed_at_utc": "2026-12-05T05:16:58.366002+00:00",
+  "unit": "RG-P0-DEPS-PG-05",
+  "status": "integrated_verified",
+  "files": [
+    {
+      "source": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+      "destination": "evaluation/dependencies/postgres_controls/qualify.py",
+      "sha256": "7663601fa90a4b895d00704f7e9b09f34c085a1d5c3db1995ba483b84f47999a"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/README.md",
+      "destination": "evaluation/dependencies/postgres_controls/README.md",
+      "sha256": "5061620db540ed19d96cfdace4e0bcce3d0711234f9b8d0ad94bdcdcad6302f1"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/test_interruption.py",
+      "destination": "evaluation/dependencies/postgres_controls/test_interruption.py",
+      "sha256": "e32cb2083a61255f7315fc86c61e5c8851b9a3ca90b3aa18ad8c4b35a901dd3d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/test_qualify.py",
+      "destination": "evaluation/dependencies/postgres_controls/test_qualify.py",
+      "sha256": "6e6ee1fe385a9f3ff4e574f1837f9ccf5009936609e74700ed52a87bbf278c50"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/provenance-red.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/provenance-red.json",
+      "sha256": "290614e8bffecebd0d2af7a4039c258960ba6944aa02084f2c1d879668286df3"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/stalled-oracle-red.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/stalled-oracle-red.json",
+      "sha256": "da06250a7dba8f74849c46dee8bded9c56230ab17b172e48668ba21e7f418c3d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/provenance-green.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/provenance-green.json",
+      "sha256": "54acecbb4681e6d78c41aaa6999bece8e9dcd9816fcf9bba6e2e4cbaf5e9ed12"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/red-source.txt",
+      "destination": "docs/phase0/execution/resume-05/postgres/red-source.txt",
+      "sha256": "d807611e3eead789eeaf41b7f273638c5d4c39a48ad605dc9a54aa450308426b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/REPORT.md",
+      "destination": "docs/phase0/execution/resume-05/postgres/REPORT.md",
+      "sha256": "97965e66cd0299d451bb0e37f4e1729d3d1c84e27635fb0bbc13afbbcc11109a",
+      "prior_sha256": "919f45e29421b5d365955ea5bf48ae7d1a7d4bd9222d7329cc4280ac5ef07e52",
+      "prior_snapshot": "docs/phase0/execution/resume-05/postgres/baseline-before-repair/REPORT.md"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/verification-final.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/verification-final.json",
+      "sha256": "6ba0b78918a2a5ba885bcffe408040adca5b2db5c5e7a8f55dbf5788b2112588"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/stalled-oracle-green.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/stalled-oracle-green.json",
+      "sha256": "1581b2812dca8c541fd341d9bf0461ac9a28a562f9cf1d8af94c42432dc34b74"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/decisions.tsv",
+      "destination": "docs/phase0/execution/resume-05/postgres/decisions.tsv",
+      "sha256": "ff979def0df02ed5d5f8ffad7f6690b4020bac8edd6394a514b5a76a7937a7ea",
+      "prior_sha256": "ba783d81b6b94f70a3df5c74c948d943b397eb7b6e7b61ea2e767832617dc0c8",
+      "prior_snapshot": "docs/phase0/execution/resume-05/postgres/baseline-before-repair/decisions.tsv"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/file-kinds-actual-probe.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/file-kinds-actual-probe.json",
+      "sha256": "6ae4173bf7a8fea42780f2a0f7abfaf1ba1852ec5f96e5c3e3232d9a135a597e"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/file-kinds-red.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/file-kinds-red.json",
+      "sha256": "63eccef72f46330901bd69e0e8b0b9ce908920458445e47cc2550bb1d0bc6639"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/completeness-red.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/completeness-red.json",
+      "sha256": "f7650165e59e02ec4b18d8b30f4ab1d1f7bb07f93dbd157377331c945b33a6f2"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/artifact-manifest-corrected.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/artifact-manifest-corrected.json",
+      "sha256": "be1c1d345b1ea7f4d031cded0d740c94a6e44536326098343c33f107b5f36ed3"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/oracle-red.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/oracle-red.json",
+      "sha256": "6cea87fa26769985a05372288999a7a02c23da31720cefc60ad95cec9ac04c5c"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/oracle-green.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/oracle-green.json",
+      "sha256": "e3ae9d535aaa585605d0b3a1116f895ae0a636896d097dee3c056f07722fdfe1"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/plan.md",
+      "destination": "docs/phase0/execution/resume-05/postgres/plan.md",
+      "sha256": "7c9cb4180204cf10e79605bddeb34f295b7200f66297bcb2017bf58156d10644",
+      "prior_sha256": "1adebac4fe0d7e6a0003ec12e9f332cabe189c858418e368909861a157639296",
+      "prior_snapshot": "docs/phase0/execution/resume-05/postgres/baseline-before-repair/plan.md"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/completeness-green.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/completeness-green.json",
+      "sha256": "0185968626753b0cdf73ee619568d9f1acf416c296966c5e23501a1129387e2c"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/artifact-manifest-file-kinds.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/artifact-manifest-file-kinds.json",
+      "sha256": "a64328b985928c93337f8b2e38ad7e05269b1bd6094f204f54107f26fb59e2fd"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/artifact-manifest.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/artifact-manifest.json",
+      "sha256": "b3b8d98d033082f86096f57891d82088d444fa2ce712b9e305440f7cc80cb431"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/file-kinds-green.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/file-kinds-green.json",
+      "sha256": "f9de3c16ee09ea1f2271bed0fdeeeaaa467f61dec75e4c945407cff9908f06b7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/stalled-unclosed.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/stalled-unclosed.stdout",
+      "sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/init.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/stalled-managed.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/stalled-managed.stdout",
+      "sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/evidence.json",
+      "sha256": "244fabb92df4b1a8a32a1e404c86eb5f6ca9563c8d7f386462404fffb132da26"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/init.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/init.json",
+      "sha256": "d05965502295ec973f7d44d7214fc6803af5c632811d0b3630df1d8379b61171"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/stalled-unclosed.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/stalled-unclosed.stderr",
+      "sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/init.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/init.stdout",
+      "sha256": "d5e5195a4b4451b6fef952e71714610da0d6eb6209885cd2038628f386f08057"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/stop.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/stop.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/start.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/start.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/stalled-unclosed.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/stalled-unclosed.json",
+      "sha256": "3bfe714fe486c16a62e0d1b85bb4a677cd3ca5f436cfb8d380ec10b0d0ba9015"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/stop.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/stop.stdout",
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/stalled-managed.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/stalled-managed.stderr",
+      "sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/stalled-managed.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/stalled-managed.json",
+      "sha256": "e5ef038d27cf975fa14ce145da8a44f0e2c4bb3afd6c71d67bef9cc3469cb0fa"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/postgres.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/postgres.log",
+      "sha256": "d8f56764e3d2431d8f9d37411cd30d79781aa8eb6bf9a1e2f06278d0140952a3"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/stop.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/stop.json",
+      "sha256": "44200e2a490c510bf8d1fedfa5265e885e4f2b6615f6341cd09853e29535a374"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/start.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/start.json",
+      "sha256": "3cf9cd6f4ed8fa46548196f46cf3b5a5d8296b89e06d84d9e5343737efa02b81"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-03/start.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-03/start.stdout",
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-01/init.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-01/init.stderr",
+      "sha256": "685102062e93843aaeb7c94d64efc01e5f53860d6c2dd507b578eed575404044"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-01/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-01/evidence.json",
+      "sha256": "9afdbf42ade33fde21d01e1b5b6f62b0525eb490629ffe6c47753975315d1cf1"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-01/init.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-01/init.json",
+      "sha256": "882871b679ec9d6fcc4b8b60ddece6281df006cf32c60bf09eeb936031ca287b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-01/init.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-01/init.stdout",
+      "sha256": "41ee65d86db3dd5774b38479501e83b9423c91b50822e26253e66021a94be1da"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/stalled-unclosed.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/stalled-unclosed.stdout",
+      "sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/init.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/stalled-managed.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/stalled-managed.stdout",
+      "sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/evidence.json",
+      "sha256": "e3ea59c7d5d43e099b7ac8189c76e27b4ed1dff7a447698dd3a6b0315bab9468"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/init.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/init.json",
+      "sha256": "9ea65ba1ce4db007bb02599e181c2094f60e903ba7b387febc2b97f3bc9f9190"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/stalled-unclosed.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/stalled-unclosed.stderr",
+      "sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/init.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/init.stdout",
+      "sha256": "35a0d1180cdd6a3b2303dc2d11ab6f14d355ce3596b50a0075066e4970827a92"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/stop.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/stop.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/start.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/start.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/stalled-unclosed.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/stalled-unclosed.json",
+      "sha256": "712706b05f4e82ef7a7b581a0062457e501bb1cda9862063e253f82053023652"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/stop.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/stop.stdout",
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/stalled-managed.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/stalled-managed.stderr",
+      "sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/stalled-managed.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/stalled-managed.json",
+      "sha256": "e89b4c908d5f69ed909ca877641616602d54e6219c71543e28e757f529f48b76"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/postgres.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/postgres.log",
+      "sha256": "4d6dbe12a6c293942ba295b880dc2e97463f9d41159cf9e43b0ee1c3716bfdab"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/stop.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/stop.json",
+      "sha256": "0446a193ed8be49f7bac66b77ce4422eef9011c9dc480d47866d1cb49f4df549"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/start.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/start.json",
+      "sha256": "43532e89a546d6df49f67808027eb61bcb234dcdabd25f08485ec8a8f0d086b5"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-04/start.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-04/start.stdout",
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/independent-findings/identity_probe.py",
+      "destination": "docs/phase0/execution/resume-05/postgres/independent-findings/identity_probe.py",
+      "sha256": "a679c9c9f20f7813e8c22495ffe9c26e6d4944374b6b0bd8dc33771bce993fe4"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/independent-findings/additional-boundary-result.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/independent-findings/additional-boundary-result.json",
+      "sha256": "147ed786785adc686831376af13f7f4f5a56e7d67f9b94656131380f494be3ac"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/independent-findings/interruption-result.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/independent-findings/interruption-result.json",
+      "sha256": "ecc74dd6e864b9f3a871581d15c7dd745e383e279843eb2af545a2a5a8a3b44d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/independent-findings/identity-probe-result.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/independent-findings/identity-probe-result.json",
+      "sha256": "3d0e5a62d025835c8bf6b365a37c4b9ff79ad35f8befbddd9317647293725b1c"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/independent-findings/additional_boundary_probe.py",
+      "destination": "docs/phase0/execution/resume-05/postgres/independent-findings/additional_boundary_probe.py",
+      "sha256": "a60937bd6b39f0a68ab64f4db529af1ce411672724e86326d57b78fd9d2510a7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/independent-findings/interruption_probe.py",
+      "destination": "docs/phase0/execution/resume-05/postgres/independent-findings/interruption_probe.py",
+      "sha256": "0050fb671caa4855f38af443f0baf9a1baffa131af01d52f289abc35389d52dc"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/stderr.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/result.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/result.json",
+      "sha256": "b0bd7cbf16fe47bb459e6df73d97512426f1bb22cde87f1fad9496134c33d320"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/stdout.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-02/init.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-02/init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-02/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-02/evidence.json",
+      "sha256": "b144721b04b66ebf26223e7a82203a95135e520059e8d8b2d069598336fd4081"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-02/init.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-02/init.json",
+      "sha256": "2641172b64219ea7e92cb21faadbe7f763d08da7c4bd576e28cb7f9d1c662eed"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-02/init.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-02/init.stdout",
+      "sha256": "2cd2d8dbb4538a40a16adee0b5b4ef4d56eca2ebd04a5a386bce66ef9ffb222c"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-02/start.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-02/start.stderr",
+      "sha256": "68163daf2e45c333e2188acee2a6e317ff4af1121a228b1eeb9fbb67c3988a50"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-02/postgres.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-02/postgres.log",
+      "sha256": "d3c7d2fc954b051a7b08dd587a31cb9bfb239a6427ecadc977891102c0c60a12"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-02/start.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-02/start.json",
+      "sha256": "79f630f0d3ebb1e95ff5bc81205376ea8864d0ff5a89a14bfc2af38efa6127b8"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-02/start.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-02/start.stdout",
+      "sha256": "acf6663bfb9ac711bf408caab8ba4de54161af5877454b1e1c4b3abca6050efd"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/stalled-unclosed.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/stalled-unclosed.stdout",
+      "sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/init.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/stalled-managed.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/stalled-managed.stdout",
+      "sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/evidence.json",
+      "sha256": "ed7e731972004fea9011f05d863fad2803a56fb9dd8cbb3f4763be5651884738"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/init.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/init.json",
+      "sha256": "c501dbf41507d8195e075e0037c4c4195cfa51714c9563b9a73b22d208da57cd"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/stalled-unclosed.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/stalled-unclosed.stderr",
+      "sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/init.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/init.stdout",
+      "sha256": "ab9f3fc68f82e4f4b37b773d3e242f668f6efa1fd9d03313ecd45f9e4b86762a"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/stop.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/stop.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/start.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/start.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/stalled-unclosed.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/stalled-unclosed.json",
+      "sha256": "232dfb287de1fcb5abf5289b7c5aad91bc692e5e174e51fbe824d51947c50dc0"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/stop.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/stop.stdout",
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/stalled-managed.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/stalled-managed.stderr",
+      "sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/stalled-managed.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/stalled-managed.json",
+      "sha256": "1f0dc8d6f36825dfff86ca0a014cefedc9662089b3f7610204e2b9cfd53312ab"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/postgres.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/postgres.log",
+      "sha256": "f7223720e6f760d36e3a6f7187658388ae0a3110665b9b2044bda237a9853524"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/stop.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/stop.json",
+      "sha256": "00806a319b61d47bfe57f88b8f863e1797b5a610fe817bedebc425d696290cbc"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/start.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/start.json",
+      "sha256": "c924fc3191619c89aa39d0a5dd0213567b744c85ff62e12dd5e1f3d35c38e733"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/run-05/start.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/run-05/start.stdout",
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/stderr.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/result.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/result.json",
+      "sha256": "98ebba34ecc139f58158d46c47c7b690845764d2178f80b308035cc6bd119276"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/stdout.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/stdout.log",
+      "sha256": "083d0d661e454096889ffeacbc17244e2768e36df592107cd6e74177893a6ff4"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/init.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/evidence.json",
+      "sha256": "3000495b85d673a9fe4c54c828d43975e94dcdc2fe1962cb6f0017c302e339ed"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/init.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/init.json",
+      "sha256": "45ebf910d9e9454ae20ac64f5f78c76b759cfbe985b5fcecdf8c3c7194403223"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/init.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/init.stdout",
+      "sha256": "d00ad22d1328db4d65ce21597d899f20d57f642b017b2c74740e955e9660dbdf"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/start.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/start.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/postgres.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/postgres.log",
+      "sha256": "b002a052b9b66814c24c6876d817194900eb9a46850c425d8ecfca5466a6c95e"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/start.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/start.json",
+      "sha256": "4dc5c0218587e2fc8763884df1eea8579b36a0c3c68f98177b73e59940294b17"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/start.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-red-02/cluster/start.stdout",
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/init.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/evidence.json",
+      "sha256": "36f95f36c76a543461a3ecb166320e974c9a8130e59403e7986dfca49f4a9119"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/init.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/init.json",
+      "sha256": "11a21d7fcbc4355fc3e07f97e7d575eff3f874bb058161723112f917b98aae12"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/init.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/init.stdout",
+      "sha256": "b26ff4d0efed692cca712dd8bac7f230e9963f0cc6d28d02d0fb9fef0f20ce65"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/stop.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/stop.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/start.stderr",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/start.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/stop.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/stop.stdout",
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/postgres.log",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/postgres.log",
+      "sha256": "76b8083529628bb8824c08d4ed57453368e86973a5b02059c87bbf2dea2f3c47"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/stop.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/stop.json",
+      "sha256": "ea26767614a2d1e8742aa81702f362a859e4b5736f933cc0ae156f90700ecd6d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/start.json",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/start.json",
+      "sha256": "7cf7367dbb3729926cac77150b79142e06059a2a6b3560b4638e85b09ca4c256"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/start.stdout",
+      "destination": "docs/phase0/execution/resume-05/postgres/interruption-green-01/cluster/start.stdout",
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/review.md",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/review.md",
+      "sha256": "25c74ff96c87b2a14c30a829fc2bf50d5001b408ae1b61269c7db0f31b737378"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/worker-artifact-audit.json",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/worker-artifact-audit.json",
+      "sha256": "4da0c1a0ef45f4ca323200d73a6da987e6b67a291cf30831f880839d0364dac3"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final-artifact-audit.json",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final-artifact-audit.json",
+      "sha256": "b771b2f0f580003ce79c3bd6cf327852be4ff75fc2684b8a689c08c95cda6bb0"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final_boundary_probe.py",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final_boundary_probe.py",
+      "sha256": "0c22c2e950d7a8926341492ec0cc9d68e798c17f0c98e65849acba8595fd92ab"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/fifo-finding.jsonl",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/fifo-finding.jsonl",
+      "sha256": "48674315ce1ab3e3de96840bf65441df8946acc2687fe201e7bb7a0ccf56e012"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/additional-boundary-result.json",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/additional-boundary-result.json",
+      "sha256": "147ed786785adc686831376af13f7f4f5a56e7d67f9b94656131380f494be3ac"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final-tests.json",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final-tests.json",
+      "sha256": "33daec87af2e7ea6172be1c6c666724a2cee285ffd3dc04c901b55e1610cabdd"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final-tests.stderr",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final-tests.stderr",
+      "sha256": "5df0d58b0a9ec6a4273845acd146d0a69ca97e6246de1238d9e0aecd8193c5d4"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final-tests.stdout",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final-tests.stdout",
+      "sha256": "4bb15b1b33c6692625f3e81def3c8e2cb9223ff41a2ba45990aa95b9fc667825"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/tests.stdout",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/tests.stdout",
+      "sha256": "0fdd801ab77eb723c06edf817b2070857e44a5b2e4608e31e1af858824bee155"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/review-result.json",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/review-result.json",
+      "sha256": "eae8aba796d395c9f405ecb13203f286630d8ddc61eed96aa2c8f98ca2c2d41c"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/fifo-precision-gate.txt",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/fifo-precision-gate.txt",
+      "sha256": "8e5666b1070610df7ebf5b8dea907775bef72efa28926b88e9d638c708494850"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/tests.json",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/tests.json",
+      "sha256": "e57c5e4869fa4b05963da2c5b2431eb4e2a1cefbfd20d9a6438a4adc5a829800"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final-boundary-result.json",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final-boundary-result.json",
+      "sha256": "a6d30ebe8d11b185fc5f63f6ac19861f170ec775392bcdfd831c11272a45060f"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/additional_boundary_probe.py",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/additional_boundary_probe.py",
+      "sha256": "a60937bd6b39f0a68ab64f4db529af1ce411672724e86326d57b78fd9d2510a7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/tests.stderr",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/tests.stderr",
+      "sha256": "1be81dc6ac8f0bfb058b10c739e6b79928771b58d51a1d3652c98f3233880abd"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/source-evidence-map.json",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/source-evidence-map.json",
+      "sha256": "93d899adab66daba3ca31e281d45651352d790a91c9c2e2761c4cd1a088a9d11"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/frozen-source/qualify.py",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/frozen-source/qualify.py",
+      "sha256": "7c752814b1eec246b577994e301c7bd9477c759ce8094bacb93937703d01280f"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/frozen-source/README.md",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/frozen-source/README.md",
+      "sha256": "5061620db540ed19d96cfdace4e0bcce3d0711234f9b8d0ad94bdcdcad6302f1"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/frozen-source/test_interruption.py",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/frozen-source/test_interruption.py",
+      "sha256": "e32cb2083a61255f7315fc86c61e5c8851b9a3ca90b3aa18ad8c4b35a901dd3d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/frozen-source/test_qualify.py",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/frozen-source/test_qualify.py",
+      "sha256": "a7ef43d72fe499b774532bc056af5995f20b6fcda1f8306b741a05aa742d485b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final-source/qualify.py",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final-source/qualify.py",
+      "sha256": "7663601fa90a4b895d00704f7e9b09f34c085a1d5c3db1995ba483b84f47999a"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final-source/README.md",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final-source/README.md",
+      "sha256": "5061620db540ed19d96cfdace4e0bcce3d0711234f9b8d0ad94bdcdcad6302f1"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final-source/test_interruption.py",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final-source/test_interruption.py",
+      "sha256": "e32cb2083a61255f7315fc86c61e5c8851b9a3ca90b3aa18ad8c4b35a901dd3d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/deps-review/corrected/final-source/test_qualify.py",
+      "destination": "docs/phase0/execution/resume-05/dependency-review/corrected/final-source/test_qualify.py",
+      "sha256": "6e6ee1fe385a9f3ff4e574f1837f9ccf5009936609e74700ed52a87bbf278c50"
+    }
+  ],
+  "repository_tests": {
+    "argv": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-O",
+      "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu"
+    },
+    "exit_code": 0,
+    "stdout": "{\"status\": \"setup_failure\", \"evidence\": \"/tmp/raggard-resume-05/pg-lab/identity-mutation-yxrij5ih/evidence-0/evidence.json\", \"cases\": 0}\n{\"status\": \"setup_failure\", \"evidence\": \"/tmp/raggard-resume-05/pg-lab/identity-mutation-yxrij5ih/evidence-1/evidence.json\", \"cases\": 0}\n{\"status\": \"setup_failure\", \"evidence\": \"/tmp/raggard-resume-05/pg-lab/identity-mutation-yxrij5ih/evidence-2/evidence.json\", \"cases\": 0}\n{\"status\": \"setup_failure\", \"evidence\": \"/tmp/raggard-resume-05/pg-lab/identity-mutation-yxrij5ih/evidence-3/evidence.json\", \"cases\": 0}\n{\"status\": \"setup_failure\", \"evidence\": \"/tmp/raggard-resume-05/pg-lab/identity-mutation-yxrij5ih/evidence-4/evidence.json\", \"cases\": 0}\n{\"status\": \"setup_failure\", \"evidence\": \"/tmp/raggard-resume-05/pg-lab/identity-positive-lh0fmpjx/evidence/evidence.json\", \"cases\": 0}\n{\"status\": \"setup_failure\", \"evidence\": \"/tmp/raggard-resume-05/pg-lab/identity-negative-2hnzcuxb/evidence/evidence.json\", \"cases\": 0}\n",
+    "stderr": "test_capture_retains_literal_output_and_marks_overflow (__main__.ObservationOracles.test_capture_retains_literal_output_and_marks_overflow) ... ok\ntest_marker_leak_and_reset_control (__main__.ObservationOracles.test_marker_leak_and_reset_control) ... ok\ntest_marker_requires_successful_write_and_phase_order (__main__.ObservationOracles.test_marker_requires_successful_write_and_phase_order) ... ok\ntest_missing_prepared_samples_are_setup_failure (__main__.ObservationOracles.test_missing_prepared_samples_are_setup_failure) ... ok\ntest_pool_close_and_leaked_worker_control (__main__.ObservationOracles.test_pool_close_and_leaked_worker_control) ... ok\ntest_pool_failed_reuse_is_behavior_failure (__main__.ObservationOracles.test_pool_failed_reuse_is_behavior_failure) ... ok\ntest_pool_missing_cancellation_barrier_is_setup_failure (__main__.ObservationOracles.test_pool_missing_cancellation_barrier_is_setup_failure) ... ok\ntest_prepared_growth_and_bounded_control (__main__.ObservationOracles.test_prepared_growth_and_bounded_control) ... ok\ntest_replacement_connection_does_not_prove_reset (__main__.ObservationOracles.test_replacement_connection_does_not_prove_reset) ... ok\ntest_stalled_connect_rejects_unrelated_exit_and_accepts_managed_control (__main__.ObservationOracles.test_stalled_connect_rejects_unrelated_exit_and_accepts_managed_control) ... ok\ntest_stalled_connect_requires_handshake_and_cancellation_evidence (__main__.ObservationOracles.test_stalled_connect_requires_handshake_and_cancellation_evidence) ... ok\ntest_suite_rejects_missing_duplicate_and_relabelled_controls (__main__.ObservationOracles.test_suite_rejects_missing_duplicate_and_relabelled_controls) ... ok\ntest_wrong_iterations_or_negative_counts_are_setup_failure (__main__.ObservationOracles.test_wrong_iterations_or_negative_counts_are_setup_failure) ... ok\ntest_changed_native_members_fail_before_candidate_execution (__main__.ProvenanceBoundary.test_changed_native_members_fail_before_candidate_execution) ... ok\ntest_extra_native_fifo_is_rejected_and_directories_are_permitted (__main__.ProvenanceBoundary.test_extra_native_fifo_is_rejected_and_directories_are_permitted) ... ok\ntest_extra_python_fifo_is_rejected (__main__.ProvenanceBoundary.test_extra_python_fifo_is_rejected) ... ok\ntest_retained_profile_reaches_initdb_sentinel (__main__.ProvenanceBoundary.test_retained_profile_reaches_initdb_sentinel) ... ok\ntest_self_consistent_forged_manifest_cannot_reach_native_execution (__main__.ProvenanceBoundary.test_self_consistent_forged_manifest_cannot_reach_native_execution) ... ok\ntest_unpinned_wheel_and_extra_loader_file_are_rejected (__main__.ProvenanceBoundary.test_unpinned_wheel_and_extra_loader_file_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 8.963s\n\nOK\n"
+  },
+  "independent_review": "dependency-review/corrected/review.md",
+  "source_bridge": "dependency-review/corrected/source-evidence-map.json",
+  "limits": "Final preflight-only file-kind correction independently verified. Live13cases andSIGTERM evidence retain their earlier executed source hash; no production acceptance."
+}

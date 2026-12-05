@@ -1,0 +1,302 @@
+{
+  "source_hashes_before": {
+    "qualify.py": "4d0e2e841ee4a7081a359fcfb5b727810bbce541f9fb7aa00ace8abfd6954ab8",
+    "test_qualification.py": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200",
+    "README.md": "2d523484d8c11ef1c5795bd90e47a10e4932c282db0d5478ca5705931478b6a6",
+    "source-manifest.json": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+    "worker.py": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+  },
+  "commands": [
+    {
+      "name": "normal",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "65a7554f318ad424ce212994127da70be2d51b8f29eb3757eec1f9c8350b9b1b"
+    },
+    {
+      "name": "optimized",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7724ad2bf18e436061d2fa53e37f3cda2f78b2d008fb672f650c9aa757ccb9c4"
+    },
+    {
+      "name": "original-exit-probe",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/corrected/test_original_exit_probe.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0c1444824fd71eec878a61b61872df1e891b1aacd98843caec2dfe110aef03c8"
+    }
+  ],
+  "comments": [
+    {
+      "file": "qualify.py",
+      "comments": [],
+      "docstrings": []
+    },
+    {
+      "file": "worker.py",
+      "comments": [],
+      "docstrings": []
+    },
+    {
+      "file": "test_qualification.py",
+      "comments": [],
+      "docstrings": []
+    }
+  ],
+  "mutations": [
+    {
+      "name": "mutant-unconditional-1",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-1/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8dd3dbf7d39c9670d0b3d77cea95d419b63c9dc9da0890670edfc4c8ae17549f",
+      "killed": true
+    },
+    {
+      "name": "mutant-unconditional-2",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-2/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9a63f2a07546d2b56a241bfac3359fb9cf50ce8516dfc640111e05cf217904ce",
+      "killed": true
+    }
+  ],
+  "manifest_sha256": "0b49e677b8681d9b92d5356a7472db1863d92302637b0c784e8781b08cdffac4",
+  "artifact_checks": [
+    {
+      "path": "evaluation/dependencies/cache_containment/README.md",
+      "matches": true
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/qualify.py",
+      "matches": true
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "matches": true
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/test_qualification.py",
+      "matches": true
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/worker.py",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/REPORT.md",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/artifact-manifest-before-review.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/boundary-verifier-red.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/environment.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/execution-receipts.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/exit-contract-green.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/exit-contract-red.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/handoff-verification.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/plan.md",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/readonly-verifier-red.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-handoff-verification.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-input-exit-contract-result.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-input-invalid-utf8-capture.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-input-test_cli_exit_contract.py",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-inputs.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-01-sandbox/evidence.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stderr.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stdout.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stderr.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stdout.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/evidence.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stderr.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stdout.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stderr.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stdout.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/evidence.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/task.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-capture-green.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-final-green.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-green.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-red.json",
+      "matches": true
+    }
+  ],
+  "historical_checks": [
+    {
+      "path": "docs/phase0/execution/resume-05/cache/execution-receipts.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-01-sandbox/evidence.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stderr.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stdout.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stderr.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stdout.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/evidence.json",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stderr.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stdout.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stderr.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stdout.log",
+      "matches": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/evidence.json",
+      "matches": true
+    }
+  ],
+  "worker_unchanged": true,
+  "reconstructed_previous_cli_sha256": "a2a1489fe6bb9080ac2fa9b7318d1c9611729f49a8815e3a8aed8a2f0935f338",
+  "reconstructs_original": true,
+  "source_hashes_after": {
+    "qualify.py": "4d0e2e841ee4a7081a359fcfb5b727810bbce541f9fb7aa00ace8abfd6954ab8",
+    "test_qualification.py": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200",
+    "README.md": "2d523484d8c11ef1c5795bd90e47a10e4932c282db0d5478ca5705931478b6a6",
+    "source-manifest.json": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+    "worker.py": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+  },
+  "source_unchanged_during_review": true,
+  "status": "clean"
+}

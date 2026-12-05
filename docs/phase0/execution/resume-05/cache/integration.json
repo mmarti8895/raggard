@@ -1,0 +1,568 @@
+{
+  "observed_at_utc": "2026-12-05T05:10:52.450911+00:00",
+  "unit": "RG-P0-DEPS-CACHE-05",
+  "status": "integrated_verified",
+  "files": [
+    {
+      "source": "/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment/qualify.py",
+      "destination": "evaluation/dependencies/cache_containment/qualify.py",
+      "sha256": "4d0e2e841ee4a7081a359fcfb5b727810bbce541f9fb7aa00ace8abfd6954ab8"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment/test_qualification.py",
+      "destination": "evaluation/dependencies/cache_containment/test_qualification.py",
+      "sha256": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment/README.md",
+      "destination": "evaluation/dependencies/cache_containment/README.md",
+      "sha256": "2d523484d8c11ef1c5795bd90e47a10e4932c282db0d5478ca5705931478b6a6"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment/source-manifest.json",
+      "destination": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment/worker.py",
+      "destination": "evaluation/dependencies/cache_containment/worker.py",
+      "sha256": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/execution-receipts.json",
+      "destination": "docs/phase0/execution/resume-05/cache/execution-receipts.json",
+      "sha256": "09a13ac82793774c905f40714b4848f7b9aab8d834bee527d53a242f41b19c35"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/exit-contract-red.json",
+      "destination": "docs/phase0/execution/resume-05/cache/exit-contract-red.json",
+      "sha256": "5e646614dccc7f647f154feb823cd33c513b5c3781d8a72e136c1df74f038ef7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/verifier-capture-green.json",
+      "destination": "docs/phase0/execution/resume-05/cache/verifier-capture-green.json",
+      "sha256": "254b1ab473e194a65aa788bfbf37518dab1b193a0f862d035f58d91b8de66b34"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/environment.json",
+      "destination": "docs/phase0/execution/resume-05/cache/environment.json",
+      "sha256": "108f667b18ad68e5068f44f199bfbe600102e10586130a6028800d628fd1195f"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/review-handoff-verification.json",
+      "destination": "docs/phase0/execution/resume-05/cache/review-handoff-verification.json",
+      "sha256": "d791076fd8a7a4414c06297e03c9099950c5f08cd33efbf00647cb47b9bffc7a"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/REPORT.md",
+      "destination": "docs/phase0/execution/resume-05/cache/REPORT.md",
+      "sha256": "5d085c13740fb465d511ec01af8c980c505ec7d80d8ac9d7b99035decd64a88d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/review-inputs.json",
+      "destination": "docs/phase0/execution/resume-05/cache/review-inputs.json",
+      "sha256": "015686686bf4ca4c6dabb98d2648cb3bf7cc35662367f91e0f174e302a13330b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/verifier-red.json",
+      "destination": "docs/phase0/execution/resume-05/cache/verifier-red.json",
+      "sha256": "ef322460b6875e3b94cfe32771f7eb69e989e58f9205e7bccc9e30898909d4ec"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/verifier-green.json",
+      "destination": "docs/phase0/execution/resume-05/cache/verifier-green.json",
+      "sha256": "441486b53bce789f1556c056989396405235a07340f5e58d828835dad55fa465"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/verifier-final-green.json",
+      "destination": "docs/phase0/execution/resume-05/cache/verifier-final-green.json",
+      "sha256": "b1d2b47ebbcd29208ed30623d3879d2cf40b633214f869bba407df4ca2a5c8de"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/boundary-verifier-red.json",
+      "destination": "docs/phase0/execution/resume-05/cache/boundary-verifier-red.json",
+      "sha256": "50b4b7c7a480c8e65ac771d5d3064789e0d11d48b578b8e0f39760c20a43573b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/handoff-verification.json",
+      "destination": "docs/phase0/execution/resume-05/cache/handoff-verification.json",
+      "sha256": "b79f653cc7f95c1b197f0bd72710726bb48f6905ea04f42a789d6e167477e630"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/plan.md",
+      "destination": "docs/phase0/execution/resume-05/cache/plan.md",
+      "sha256": "faf189830184ac367e52e1c25634afd17adee22abef5c42661c73a9f1cfc11c1"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/review-input-test_cli_exit_contract.py",
+      "destination": "docs/phase0/execution/resume-05/cache/review-input-test_cli_exit_contract.py",
+      "sha256": "6e2da13b18e171ab6dcbe55e5e4b93aee50e7aab47a8e5960afa7f00e8280a72"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/review-input-exit-contract-result.json",
+      "destination": "docs/phase0/execution/resume-05/cache/review-input-exit-contract-result.json",
+      "sha256": "fda7d03f3feceb04ff21914e4e2c7ad7342f174cc82ff2fb84f7df37bff73c6f"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/review-input-invalid-utf8-capture.json",
+      "destination": "docs/phase0/execution/resume-05/cache/review-input-invalid-utf8-capture.json",
+      "sha256": "8e5f46353d04548287003140a9fa69a59b27f0233cce93ae0db3e91eb76eeac5"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/readonly-verifier-red.json",
+      "destination": "docs/phase0/execution/resume-05/cache/readonly-verifier-red.json",
+      "sha256": "af592a479f48034b74ea6909f9d5c1f8d95c69ed30298bce87208230f6b84e7d"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/artifact-manifest-before-review.json",
+      "destination": "docs/phase0/execution/resume-05/cache/artifact-manifest-before-review.json",
+      "sha256": "b8020d360e73eaa19c52e5babddf21005d613c5824aeaf7edc2a694139b5800b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/task.json",
+      "destination": "docs/phase0/execution/resume-05/cache/task.json",
+      "sha256": "ccb4cd2e642a67a597d78eb982b852a5c1a3d7c68e352c61b0c8202ea93f48cd"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/exit-contract-green.json",
+      "destination": "docs/phase0/execution/resume-05/cache/exit-contract-green.json",
+      "sha256": "81aaf908fd2aef31f14a591277bd346a4ca16bafe0e9d101fab1b2c9f810950c"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/artifact-manifest.json",
+      "destination": "docs/phase0/execution/resume-05/cache/artifact-manifest.json",
+      "sha256": "0b49e677b8681d9b92d5356a7472db1863d92302637b0c784e8781b08cdffac4"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-03-approved/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/cache/run-03-approved/evidence.json",
+      "sha256": "8ba95ccd6c58b9dd3ad3704b3425e030a07375ac002fd4aa6e9abd05275a838c"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-03-approved/cache.stderr.log",
+      "destination": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-03-approved/cache.stdout.log",
+      "destination": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stdout.log",
+      "sha256": "cab50fff22677fe7c154425dc98ff6aaa29b93b5fe0052574128ea9cd26f8401"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stderr.log",
+      "destination": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stdout.log",
+      "destination": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stdout.log",
+      "sha256": "a72ff02f24e97ae249d87b3993f27f0c1bc7a2a6fa9e563eef9ee30a6c90a4f0"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-01-sandbox/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/cache/run-01-sandbox/evidence.json",
+      "sha256": "8acb1404c82d4aa5a71982624bc9c267d5ee3ae5b2df7da7c86b86a3734cd3d9"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-02-approved/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/cache/run-02-approved/evidence.json",
+      "sha256": "53b2bddff101277643df2c332972784f7015c7585716a6243d8a1eaf6f26dc6b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-02-approved/cache.stderr.log",
+      "destination": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-02-approved/cache.stdout.log",
+      "destination": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stdout.log",
+      "sha256": "ff81ed868c61a1d9107fd72bc36434485384212ef2bc07a16ea7c5cc225b70e9"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stderr.log",
+      "destination": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache/docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stdout.log",
+      "destination": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stdout.log",
+      "sha256": "dedad76345036c3fa925f28c5d2d46a6a89179d0674045687055a505546ae18c"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/exit-contract-result.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/exit-contract-result.json",
+      "sha256": "fda7d03f3feceb04ff21914e4e2c7ad7342f174cc82ff2fb84f7df37bff73c6f"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/unit-optimized.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/unit-optimized.stderr",
+      "sha256": "e76f22eaebd12b7dd71787f9ae3f8639f5e20f30a8edb1b3891570125fd8fbd7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/audit-results.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/audit-results.json",
+      "sha256": "e799e006cfce42cb9099228658e9768958d195d75753352be008c1fe1d693a11"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-weaken-capture-ceiling.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-weaken-capture-ceiling.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-readonly-boundary.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-readonly-boundary.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/timeout-capture.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/timeout-capture.json",
+      "sha256": "af941ba1933a6931dcf45e48a8445482153b592c24867ad185d00cedc34aa87e"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-storage-tamper.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-storage-tamper.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-namespace-identity.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-namespace-identity.stderr",
+      "sha256": "0b3469ce88286b30b459a5128a79d09639605ace767a3447805b2f6e0754399b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/REPORT.md",
+      "destination": "docs/phase0/execution/resume-05/cache-review/REPORT.md",
+      "sha256": "17c8f62bbbb3cfd747f6f17d4ecbfb09bc36ad2735e1c143ad6633495cfae519"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-rlimits.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-rlimits.stderr",
+      "sha256": "4f74904501389fd887364dbb41bda9fe6c5117b98b52f3cbfcf43f9c3657abb6"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/precision-result.txt",
+      "destination": "docs/phase0/execution/resume-05/cache-review/precision-result.txt",
+      "sha256": "12132d80816601de52d9c4dec21fa78383456ec864b7eff1860a887c95a32120"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-boundary-positive-control.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-boundary-positive-control.stderr",
+      "sha256": "5bf6bb766f3f0b11d6b0231d56dc7902a1713c5f36818f5e38797e6de33aca52"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-capabilities.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-capabilities.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/unit-optimized.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/unit-optimized.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-remove-cache-positive-control.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-remove-cache-positive-control.stderr",
+      "sha256": "6635cfd8f7a5020c17e3821f6518717a4665b6aa210d81456eb0012eca3d7403"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-invert-execution-expectation.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-invert-execution-expectation.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/review-artifact-manifest.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/review-artifact-manifest.json",
+      "sha256": "66e990c88d789303f78e045e6ba2933c09d1287cb301a81f50d901fc30c5829e"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/exit-contract.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/exit-contract.stderr",
+      "sha256": "834bfc4ef251f1f291e7d00735fff4c01de5e03c09c49804204c77473880af47"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-invert-execution-expectation.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-invert-execution-expectation.stderr",
+      "sha256": "0e4893d68b1976bc632f3a3548369b42764f0361cba5eee3866ed69b13c20cc5"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/unit-normal.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/unit-normal.stderr",
+      "sha256": "69da22b767d84d9aae117c610a05b5b2fb085e1ed5ce53809c8d7dfb1ce1affe"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-weaken-capture-ceiling.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-weaken-capture-ceiling.stderr",
+      "sha256": "b99e5ab297fb662621393387cbc7b20da9e3dbab335331b31a081e976e9a4112"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/review-result.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/review-result.json",
+      "sha256": "a076613cd1c7f6e0967f67b99e1d40757db793bd1522b00aee3d3d4608c86376"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-storage-tamper.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-storage-tamper.stderr",
+      "sha256": "366248d7c8347a4d372687548ccb03ff8d4a11bc6e95c46a5a506fb3ba75e4ed"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-boundary-positive-control.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-boundary-positive-control.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-invert-uncovered-preliminary-exit.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-invert-uncovered-preliminary-exit.stderr",
+      "sha256": "b57aa303bce457e3efb793d1d91ad9686f635be6e05e344f079a57bc0eb9c045"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-rlimits.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-rlimits.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/invalid-utf8-capture.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/invalid-utf8-capture.json",
+      "sha256": "8e5f46353d04548287003140a9fa69a59b27f0233cce93ae0db3e91eb76eeac5"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-remove-cache-positive-control.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-remove-cache-positive-control.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/exit-contract.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/exit-contract.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-capabilities.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-capabilities.stderr",
+      "sha256": "764fa07c93f337875048599bba7f78f64d2763f90d96ae9f90b0606d624f9c7f"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/run_audit.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/run_audit.py",
+      "sha256": "d7fc77b53f6d6ff65e3a8e3aa551cccfd19f114b19f2c0fbdec9eb05fcb11440"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-invert-uncovered-preliminary-exit.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-invert-uncovered-preliminary-exit.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-namespace-identity.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-namespace-identity.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/unit-normal.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/unit-normal.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/precision-findings.jsonl",
+      "destination": "docs/phase0/execution/resume-05/cache-review/precision-findings.jsonl",
+      "sha256": "947a0a2281f99ab21f26e9fbd5c915a0c9820f65d4e6aa5bfacadbf24abb2e8b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/test_cli_exit_contract.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/test_cli_exit_contract.py",
+      "sha256": "6e2da13b18e171ab6dcbe55e5e4b93aee50e7aab47a8e5960afa7f00e8280a72"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/mutant-ignore-readonly-boundary.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/mutant-ignore-readonly-boundary.stderr",
+      "sha256": "5282dfa002eb143b63785067bfeb9728f35ab7137547110b4cf649e34ff57d3e"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/frozen-source/qualify.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/frozen-source/qualify.py",
+      "sha256": "a2a1489fe6bb9080ac2fa9b7318d1c9611729f49a8815e3a8aed8a2f0935f338"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/frozen-source/test_qualification.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/frozen-source/test_qualification.py",
+      "sha256": "c18a5e91190390f3d36f074962e38eecad40f437cb71bc19241a0400ec8574d7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/frozen-source/README.md",
+      "destination": "docs/phase0/execution/resume-05/cache-review/frozen-source/README.md",
+      "sha256": "5a79a6791b41afb08a9db4dc9822a86a059e48fd47d856ed8df87f5a4154fefa"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/frozen-source/source-manifest.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/frozen-source/worker.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/frozen-source/worker.py",
+      "sha256": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/adversarial/findings.jsonl",
+      "destination": "docs/phase0/execution/resume-05/cache-review/adversarial/findings.jsonl",
+      "sha256": "b97a2c357f1a6fac1ad02b69f677b7d6bce8f97e7e376407b377a1041935981c"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/adversarial/REPORT.md",
+      "destination": "docs/phase0/execution/resume-05/cache-review/adversarial/REPORT.md",
+      "sha256": "47bcf710b8304f796e68944258bcf19716b97f2a85c1a107d4768766a7be61b8"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/exit-contract-result.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/exit-contract-result.json",
+      "sha256": "c452ff51c9b2774bf6ea662b860d72704b1a3d1a01303ccb4e6b62619693d416"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/test_original_exit_probe.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/test_original_exit_probe.py",
+      "sha256": "e47f57c60f874688f10da45f610bac7a479eb98f76dde7a909bb212475f70124"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/original-exit-probe.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/original-exit-probe.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-2.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/mutant-unconditional-2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/verify.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/verify.py",
+      "sha256": "8d99cdbcfbe8dbc9a4f7be26aa83ef7db5b638b23a2eb83906a3a0ebd8d3039f"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/REPORT.md",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/REPORT.md",
+      "sha256": "7ba50e85590836dc7544b1c557262298af3de4f12e8e6561a13a5b62729d6ec4"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/normal.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/normal.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/original-exit-probe.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/original-exit-probe.stderr",
+      "sha256": "0c1444824fd71eec878a61b61872df1e891b1aacd98843caec2dfe110aef03c8"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/verification.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/verification.json",
+      "sha256": "2425e869f0900fff75e328b8ec7b10f6bebe00a37659c29efaaf76f7a84353a6"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-2.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/mutant-unconditional-2.stderr",
+      "sha256": "9a63f2a07546d2b56a241bfac3359fb9cf50ce8516dfc640111e05cf217904ce"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-1.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/mutant-unconditional-1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-1.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/mutant-unconditional-1.stderr",
+      "sha256": "8dd3dbf7d39c9670d0b3d77cea95d419b63c9dc9da0890670edfc4c8ae17549f"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/optimized.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/optimized.stderr",
+      "sha256": "7724ad2bf18e436061d2fa53e37f3cda2f78b2d008fb672f650c9aa757ccb9c4"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/review-result.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/review-result.json",
+      "sha256": "10eaf7fee30803a8132fece5f1ad12e501f34013ffa3448bec0e65ebdb00bb56"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/normal.stderr",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/normal.stderr",
+      "sha256": "65a7554f318ad424ce212994127da70be2d51b8f29eb3757eec1f9c8350b9b1b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/optimized.stdout",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/optimized.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/artifact-manifest.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/artifact-manifest.json",
+      "sha256": "c2f1bd31f7fb28bdc5578e82f85cedb1c48b6dd792ee63c52ba3ac3c8c3d5034"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/exit-contract-1ar89g0t/evidence/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/exit-contract-1ar89g0t/evidence/evidence.json",
+      "sha256": "3dccc35decdd0804a81b7ed60031f1480de1efa6b8127049ad89863c68e77c2f"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/exit-contract-1ar89g0t/evidence/boundary.stderr.log",
+      "destination": "docs/phase0/execution/resume-05/cache-review/exit-contract-1ar89g0t/evidence/boundary.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/exit-contract-1ar89g0t/evidence/boundary.stdout.log",
+      "destination": "docs/phase0/execution/resume-05/cache-review/exit-contract-1ar89g0t/evidence/boundary.stdout.log",
+      "sha256": "f3df709c68583f489696837f0cceb58bc11011ba9b7a976e75ebb7174a0e0ac7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-2/qualify.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/mutant-unconditional-2/qualify.py",
+      "sha256": "3757b7e783c4158507f7e4b23da9d9feb1df68d6731f4362149275855027dfcc"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-2/test_qualification.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/mutant-unconditional-2/test_qualification.py",
+      "sha256": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/review-exit-contract-scratch-jfxnzh9w/outside-sentinel.txt",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/review-exit-contract-scratch-jfxnzh9w/outside-sentinel.txt",
+      "sha256": "34bb02578c5aacc62fe748f770ca339b1a10fd28b5eb99a0df1e7a116873c255"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-1/qualify.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/mutant-unconditional-1/qualify.py",
+      "sha256": "a5ce00edfbd6e09308eaad5e8b1b2ec6ae3c92dd67b93c55d3d2635d0e8449a5"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-1/test_qualification.py",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/mutant-unconditional-1/test_qualification.py",
+      "sha256": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/exit-contract-tysdkd3m/evidence/evidence.json",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/exit-contract-tysdkd3m/evidence/evidence.json",
+      "sha256": "fd9969d933fdcdf48440bff998338a01c355d0927916d163aee22e2bd7a05f2b"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/exit-contract-tysdkd3m/evidence/boundary.stderr.log",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/exit-contract-tysdkd3m/evidence/boundary.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/cache-review/corrected/exit-contract-tysdkd3m/evidence/boundary.stdout.log",
+      "destination": "docs/phase0/execution/resume-05/cache-review/corrected/exit-contract-tysdkd3m/evidence/boundary.stdout.log",
+      "sha256": "f3df709c68583f489696837f0cceb58bc11011ba9b7a976e75ebb7174a0e0ac7"
+    }
+  ],
+  "repository_tests": {
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "-O",
+      "/home/mars/Desktop/projects/raggard/evaluation/dependencies/cache_containment/test_qualification.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.049s\n\nOK\n"
+  },
+  "independent_review": "cache-review/corrected/REPORT.md",
+  "historical_live_evidence": "cache/run-03-approved/evidence.json",
+  "source_bridge": "cache/review-handoff-verification.json",
+  "limits": "Corrected early-failure exit tested; unchanged worker and launcher use separately hashed historical live evidence. No production containment acceptance."
+}

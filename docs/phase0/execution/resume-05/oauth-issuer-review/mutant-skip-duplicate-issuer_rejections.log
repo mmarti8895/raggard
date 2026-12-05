@@ -1,0 +1,18 @@
+test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) ... 
+  test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='duplicate_parameter', case=11) ... FAIL
+
+======================================================================
+FAIL: test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data (test_oauth_eval.SmokeBehavior.test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data) (category='duplicate_parameter', case=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-skip-duplicate/tests/test_oauth_eval.py", line 390, in test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data
+    self.assertEqual(result["outcome"], "callback_timeout")
+AssertionError: 'authorized_catalog' != 'callback_timeout'
+- authorized_catalog
++ callback_timeout
+
+
+----------------------------------------------------------------------
+Ran 1 test in 2.479s
+
+FAILED (failures=1)

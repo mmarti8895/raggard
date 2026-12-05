@@ -18,7 +18,15 @@
   ],
   "review": "review/REPORT.md",
   "source_review_accepted": true,
-  "integrated_regression": "pending",
+  "integrated_regression": {
+    "oauth_tests": 48,
+    "memory_tests": 7,
+    "failures": 0,
+    "evidence": [
+      "integrated-tests.json",
+      "integrated-memory.json"
+    ]
+  },
   "no_comments_review": {
     "result": "no changed comments or suppressions",
     "source_files_unchanged_by_reviewer": true

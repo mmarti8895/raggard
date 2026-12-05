@@ -1,0 +1,39 @@
+[
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "evaluation/dependencies/cache_containment/test_qualification.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.044s\n\nOK\n",
+    "observed_at_utc": "2026-12-05T05:05:09.552149+00:00",
+    "source_hashes": {
+      "qualify.py": "4d0e2e841ee4a7081a359fcfb5b727810bbce541f9fb7aa00ace8abfd6954ab8",
+      "test_qualification.py": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200",
+      "worker.py": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+    },
+    "scope": "Main orchestration regression injects child records and synthetic sockets. No namespace or cache runtime claim."
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/cache_containment/test_qualification.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.049s\n\nOK\n",
+    "observed_at_utc": "2026-12-05T05:05:10.141800+00:00",
+    "source_hashes": {
+      "qualify.py": "4d0e2e841ee4a7081a359fcfb5b727810bbce541f9fb7aa00ace8abfd6954ab8",
+      "test_qualification.py": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200",
+      "worker.py": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+    },
+    "scope": "Main orchestration regression injects child records and synthetic sockets. No namespace or cache runtime claim."
+  }
+]

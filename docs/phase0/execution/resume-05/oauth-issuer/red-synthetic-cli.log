@@ -1,0 +1,17 @@
+test_synthetic_cli_reports_callback_diagnostics_after_real_loopback (test_oauth_eval.SmokeBehavior.test_synthetic_cli_reports_callback_diagnostics_after_real_loopback) ... FAIL
+
+======================================================================
+FAIL: test_synthetic_cli_reports_callback_diagnostics_after_real_loopback (test_oauth_eval.SmokeBehavior.test_synthetic_cli_reports_callback_diagnostics_after_real_loopback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 603, in test_synthetic_cli_reports_callback_diagnostics_after_real_loopback
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 16, in <module>
+AssertionError
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.912s
+
+FAILED (failures=1)
