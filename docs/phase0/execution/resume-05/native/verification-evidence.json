@@ -1,0 +1,235 @@
+[
+  {
+    "label": "initial-behavior-red",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/native_notices/test_inventory.py"
+    ],
+    "exit_code": 1,
+    "outputs": [
+      {
+        "path": "logs/red.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/red.stderr",
+        "sha256": "d5f2f57eb079f7a4eb857e8fd80ce9775c65825be9d352ca3e41e930d274d538"
+      }
+    ],
+    "collector_sha256": "41351c0414a849d871ad68deb2ef8b6ef0467d6d1d00b650f3e486d8409d1a87",
+    "collector_snapshot": "pre-fix/inventory.py",
+    "test_snapshot": "pre-fix/test_inventory.py",
+    "test_sha256": "d6046bf3e5bd967eb545521e7838e35102aeb1fd0b3a6d03d168c877589cfd32"
+  },
+  {
+    "label": "initial-red-reproduction",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "docs/phase0/execution/resume-05/native/pre-fix/test_inventory.py"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C"
+    },
+    "exit_code": 1,
+    "outputs": [
+      {
+        "path": "logs/initial-red-reproduction.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "logs/initial-red-reproduction.stderr",
+        "sha256": "eb8fe2801a66d72ba2416229109a27bc70eb9283bc81dcefd3b698af0075c4ec",
+        "bytes": 1648
+      }
+    ],
+    "collector_sha256": "41351c0414a849d871ad68deb2ef8b6ef0467d6d1d00b650f3e486d8409d1a87",
+    "test_sha256": "d6046bf3e5bd967eb545521e7838e35102aeb1fd0b3a6d03d168c877589cfd32",
+    "collector_snapshot": "pre-fix/inventory.py",
+    "test_snapshot": "pre-fix/test_inventory.py"
+  },
+  {
+    "label": "diversion-red-reproduction",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/native_notices/test_inventory.py",
+      "EvidenceControls.test_dpkg_diversions_are_evidence_not_package_names"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "NATIVE_COLLECTOR": "/tmp/raggard-resume-05/native/docs/phase0/execution/resume-05/native/pre-fix/diversion-inventory.py"
+    },
+    "exit_code": 1,
+    "outputs": [
+      {
+        "path": "logs/diversion-red-reproduction.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "logs/diversion-red-reproduction.stderr",
+        "sha256": "ae802722fe8abee21ef42be46906dad0b58290c9c6acf3ce85d347b759bbc934",
+        "bytes": 1056
+      }
+    ],
+    "collector_sha256": "bc76089d1c4539b32fb4f85e890cc17bb66c830c89a5d6babac032b476d6f9f6",
+    "test_sha256": "8078a1a75fe50d720fc9c4c0861bfaca3b666cbe523a8af29585cef321d1d704"
+  },
+  {
+    "label": "final-green",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/native_notices/test_inventory.py"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C"
+    },
+    "exit_code": 0,
+    "outputs": [
+      {
+        "path": "logs/final-green.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "logs/final-green.stderr",
+        "sha256": "c19c876763df993cd6743feccac197b3a800ee6054f8983fa646f36ddaafc0ea",
+        "bytes": 123
+      }
+    ],
+    "collector_sha256": "ee43e08e422f22561ca4282757aad18ac05699a78b7fc5c6bfaf6db30af38efa",
+    "test_sha256": "8078a1a75fe50d720fc9c4c0861bfaca3b666cbe523a8af29585cef321d1d704"
+  },
+  {
+    "label": "offline-collection",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/native_notices/inventory.py",
+      "--archives",
+      "/tmp/raggard-resume-02/native-archives",
+      "--native-root",
+      "/tmp/raggard-resume-02/native-root",
+      "--native-manifest",
+      "docs/phase0/execution/resume-02/native-artifacts.json",
+      "--wheel-inventory",
+      "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json",
+      "--wheels",
+      "/tmp/raggard-resume-02/artifacts/wheels",
+      "--evidence-dir",
+      "docs/phase0/execution/resume-05/native/run-02"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C"
+    },
+    "exit_code": 2,
+    "outputs": [
+      {
+        "path": "logs/offline-collection.stdout",
+        "sha256": "d707f5a4922169df332d8265db02be881a304c0493ea04e2a93f1dde92a86161",
+        "bytes": 120
+      },
+      {
+        "path": "logs/offline-collection.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    ],
+    "collector_sha256": "ee43e08e422f22561ca4282757aad18ac05699a78b7fc5c6bfaf6db30af38efa",
+    "test_sha256": "8078a1a75fe50d720fc9c4c0861bfaca3b666cbe523a8af29585cef321d1d704"
+  },
+  {
+    "label": "final-24-green",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/native_notices/test_inventory.py"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C"
+    },
+    "exit_code": 0,
+    "outputs": [
+      {
+        "path": "logs/final-24-green.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "logs/final-24-green.stderr",
+        "sha256": "42071ee19afcc5ac59d8463438401a32dd874a9e813df2ea4bf8144cd54d027e",
+        "bytes": 123
+      }
+    ],
+    "collector_sha256": "7fa91f7f86226527c8bfffcbfb896622ad1e30d1fbbfb656680d2b9fd290ba86",
+    "test_sha256": "8078a1a75fe50d720fc9c4c0861bfaca3b666cbe523a8af29585cef321d1d704"
+  },
+  {
+    "label": "final-offline-collection",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/native_notices/inventory.py",
+      "--archives",
+      "/tmp/raggard-resume-02/native-archives",
+      "--native-root",
+      "/tmp/raggard-resume-02/native-root",
+      "--native-manifest",
+      "docs/phase0/execution/resume-02/native-artifacts.json",
+      "--wheel-inventory",
+      "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json",
+      "--wheels",
+      "/tmp/raggard-resume-02/artifacts/wheels",
+      "--evidence-dir",
+      "docs/phase0/execution/resume-05/native/run-03"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C"
+    },
+    "exit_code": 2,
+    "outputs": [
+      {
+        "path": "logs/final-offline-collection.stdout",
+        "sha256": "d707f5a4922169df332d8265db02be881a304c0493ea04e2a93f1dde92a86161",
+        "bytes": 120
+      },
+      {
+        "path": "logs/final-offline-collection.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    ],
+    "collector_sha256": "7fa91f7f86226527c8bfffcbfb896622ad1e30d1fbbfb656680d2b9fd290ba86",
+    "test_sha256": "8078a1a75fe50d720fc9c4c0861bfaca3b666cbe523a8af29585cef321d1d704"
+  }
+]

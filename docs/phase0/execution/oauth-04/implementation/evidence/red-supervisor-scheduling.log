@@ -1,0 +1,24 @@
+test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay (test_oauth_eval.SmokeBehavior.test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay) ... 
+  test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay (test_oauth_eval.SmokeBehavior.test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay) (remaining_work='0') ... FAIL
+  test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay (test_oauth_eval.SmokeBehavior.test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay) (remaining_work='.25') ... FAIL
+
+======================================================================
+FAIL: test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay (test_oauth_eval.SmokeBehavior.test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay) (remaining_work='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/implementation/tests/test_oauth_eval.py", line 740, in test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay
+    self.assertEqual(result.returncode, 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay (test_oauth_eval.SmokeBehavior.test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay) (remaining_work='.25')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/implementation/tests/test_oauth_eval.py", line 740, in test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay
+    self.assertEqual(result.returncode, 0)
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.735s
+
+FAILED (failures=2)

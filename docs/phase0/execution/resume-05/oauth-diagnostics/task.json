@@ -1,0 +1,76 @@
+{
+  "id": "RG-P0-OAUTH-DIAGNOSTICS-05",
+  "requirement_refs": [
+    "FR-10",
+    "CORE-015",
+    "CORE-016",
+    "CORE-017"
+  ],
+  "dependencies": [
+    "Reviewed OAuth evaluator",
+    "Approved diagnostic design in ../oauth-diagnosis.md"
+  ],
+  "status": "implemented_offline_verified_pending_independent_review",
+  "scope": "Fixed-category callback rejection diagnostics and bounded listener-only counts.",
+  "non_goals": [
+    "Parser relaxation",
+    "Changes to identity, isolation, billing or memory guard",
+    "Real login or provider/model calls",
+    "Existing credential access"
+  ],
+  "acceptance_criteria": [
+    "Fixed enum distinguishes duplicate/unknown parameters and scalar shape failures",
+    "Only listener traffic updates bounded counts",
+    "No request data or exception text enters diagnostics",
+    "Original acceptance predicates and generic browser text remain",
+    "Hard kills report unavailable rather than zero",
+    "Original41 and newdiagnostic tests pass",
+    "Actual synthetic CLI/listener behavior is verified"
+  ],
+  "verification_commands": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python -I -m unittest discover -s evaluation/oauth/tests -v",
+    "git diff --check"
+  ],
+  "results": {
+    "original_tests": 41,
+    "new_tests": 7,
+    "passed": 48,
+    "failed": 0,
+    "seconds": 13.649,
+    "first_red_tests": 6,
+    "first_red_assertion_failures": 16,
+    "precision_red_tests": 6,
+    "precision_red_assertion_failures": 19,
+    "synthetic_cli": "authorized_catalog; one unknown_parameter rejection; confirmed revoke; zero inference writes",
+    "external_provider_or_model_calls": 0,
+    "memory_guard_modified": false,
+    "early_receipt_red_tests": 1,
+    "early_receipt_red_assertion_failures": 1
+  },
+  "design_decision": "Private _CallbackRejected carries _CallbackCategory. Parser validation selects a fixed category; listener accounting owns counts. Combined predicates were split without changing bounds or accepted inputs.",
+  "principles_applied": {
+    "Model the Domain": "Private typed rejection and fixed enum prevent raw rejection labels.",
+    "Test Behavior, Not Implementation": "Assertions cover actual listener responses, receipts, persistence and synthetic CLI behavior."
+  },
+  "files_sha256": {
+    "evaluation/oauth/oauth_eval.py": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+    "evaluation/oauth/tests/test_oauth_eval.py": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6",
+    "evaluation/oauth/README.md": "b64d8f603867a1e0151694c469650f07960f97b19b419879dbde0fddf1a534cf"
+  },
+  "evidence_sha256": {
+    "red-tests.log": "eed3b58ffba0448bc6a424d20198005e16add0020a11cadd57a9dd1c0b7e1658",
+    "red-category-precision.log": "5ce885c8b2c00e90bccf28a8e7e0c04964b5b3baa7d842f87c02a3efbf8d0f44",
+    "green-tests.log": "39498621fb0b98e07c8a8e65e6c4c8c26304b875c907ce707a2ed442f4c050a9",
+    "synthetic-cli-receipt.json": "454953587375ddd39d3500034787b40b3c0a9b451b4023e8e4450da26b5acd9a",
+    "scope-verification.json": "49bb59773b9dc955df37574247a2b22213581505e205f8c20cee8408b82401bd",
+    "plan.md": "9a18d6f61651a5dbbe0099185e3e9984c0e704a1a7f27b6d5a048dcdc7618cee",
+    "red-early-receipt.log": "e42733f996bd60bcf70ebed67e6740c3827e76d7a612365ae8b4be17f8e70fb4",
+    "green-final-tests.log": "07d355ce8d9dd413fa013c4b27600021e929d67ccf4b6054810732205ca2b476"
+  },
+  "unchanged_memory_guard_sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2",
+  "remaining": [
+    "Fresh independent and no-comments review",
+    "Lead integration",
+    "Observed live rejection cause remains unknown; another login requires the reviewed flow"
+  ]
+}

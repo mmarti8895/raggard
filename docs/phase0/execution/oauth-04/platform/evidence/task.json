@@ -1,0 +1,45 @@
+{
+  "id": "RG-P0-OAUTH-04-MEMORY",
+  "parent_task": "RG-P0-OAUTH-04",
+  "requirement_refs": [
+    "RIH-02 (credential isolation; partial evaluation support only)",
+    "CORE-025 (OS isolation boundary; partial evaluation support only)",
+    "SECURITY.md credential isolation and selected OS isolation boundary",
+    "docs/phase0/execution/oauth-03/independent-design-review.md condition 1"
+  ],
+  "dependencies": [
+    "Existing Python 3.12 evaluation environment",
+    "Linux prctl and mlockall, sufficient RLIMIT_MEMLOCK",
+    "Readable /sys/power/resume and /proc/self/status",
+    "Lead integration before any credential handling"
+  ],
+  "scope": "One process-local fail-closed memory persistence guard and credential-free subprocess verification.",
+  "non_goals": [
+    "Credential acquisition, OAuth, or inference",
+    "Production runtime integration",
+    "Host-wide configuration changes",
+    "Memory zeroization guarantees",
+    "Protection from privileged host access, kernel or firmware dumps, or future power configuration changes"
+  ],
+  "acceptance_criteria": [
+    "Zero effective soft and hard core limits",
+    "PR_GET_DUMPABLE returns zero after PR_SET_DUMPABLE",
+    "mlockall current and future succeeds and effective VmLck is positive",
+    "An existing anonymous allocation and a future allocation are locked in real kernel accounting",
+    "Active, absent, malformed, or unreadable resume metadata denies admission",
+    "Zero memory-lock allowance denies before the credential step",
+    "Failure exposes one fixed RuntimeError without underlying details",
+    "No credentials, host-wide changes, or network requests in verification"
+  ],
+  "verification_commands": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python -B /tmp/raggard-oauth-04/platform/test_memory_guard.py",
+    "/tmp/raggard-resume-02/candidate-venv/bin/python -B /tmp/raggard-oauth-04/platform/evidence/probe.py"
+  ],
+  "completion_evidence": [
+    "red-tests.txt: exit 1; 7 tests, 14 failing assertions against the unprotected placeholder",
+    "green-tests.txt: exit 0; 7 tests passed",
+    "kernel-observations.json: actual protection and denial observations",
+    "notes.md: threat boundaries, primary sources, integration conditions"
+  ],
+  "status": "implemented_and_locally_verified_pending_lead_review"
+}

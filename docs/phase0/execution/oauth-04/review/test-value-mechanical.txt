@@ -1,0 +1,206 @@
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:18:import resource
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:25:    for line in Path('/proc/self/status').read_text().splitlines():
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:33:    for line in Path('/proc/self/smaps').read_text().splitlines():
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:59:        self.assertEqual(result.returncode, 0, result.stderr)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:60:        self.assertEqual(result.stderr, "")
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:63:    def assert_denied(self, result):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:64:        self.assertEqual(
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:69:    def test_real_kernel_protects_current_and_future_memory(self):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:84:                'core_limits': resource.getrlimit(resource.RLIMIT_CORE),
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:93:        self.assertEqual(result["core_limits"], [0, 0])
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:94:        self.assertEqual(result["dumpable"], 0)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:95:        self.assertGreater(result["before_kib"], 0)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:96:        self.assertGreaterEqual(result["current_mapping_locked_kib"], 1024)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:97:        self.assertGreaterEqual(result["future_locked_kib"], 1024)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:98:        self.assertGreaterEqual(result["future_mapping_locked_kib"], 1024)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:99:        self.assertEqual(result["allocation_values"], [23, 42])
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:101:        self.assertEqual(evidence["core_soft_limit"], 0)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:102:        self.assertEqual(evidence["core_hard_limit"], 0)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:103:        self.assertEqual(evidence["dumpable"], 0)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:104:        self.assertEqual(evidence["resume_device_configured"], False)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:105:        self.assertGreater(evidence["locked_kib"], 0)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:106:        self.assertTrue(all(type(value) in (int, bool) for value in evidence.values()))
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:108:    def test_zero_memory_lock_limit_denies_before_credential_step(self):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:109:        self.assert_denied(self.run_child("""
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:110:            resource.setrlimit(resource.RLIMIT_MEMLOCK, (0, 0))
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:114:    def test_active_or_invalid_resume_device_denies(self):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:117:                self.assert_denied(self.run_child(f"""
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:118:                    read_text = Path.read_text
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:122:                        return read_text(path, *args, **kwargs)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:123:                    with patch.object(Path, 'read_text', read):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:128:    def test_unavailable_resume_check_denies_without_error_details(self):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:129:        self.assert_denied(self.run_child("""
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:130:            read_text = Path.read_text
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:134:                return read_text(path, *args, **kwargs)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:135:            with patch.object(Path, 'read_text', read):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:140:    def test_unsupported_platform_denies(self):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:141:        self.assert_denied(self.run_child("""
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:147:    def test_failed_dumpability_control_denies(self):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:150:                self.assert_denied(self.run_child(f"""
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:165:    def test_unproven_memory_lock_accounting_denies(self):
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:169:                self.assert_denied(self.run_child(f"""
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:170:                    read_text = Path.read_text
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:174:                        return read_text(path, *args, **kwargs)
+/tmp/raggard-oauth-04/review/final/test_memory_guard.py:175:                    with patch.object(Path, 'read_text', read):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:140:                       "scope": "openid resource.invoke chatgpt.tokens.use.direct"}
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:230:        return "".join(p.read_text() for p in self.path.glob("*") if p.is_file()) if self.path.exists() else ""
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:232:    def test_authorize_only_without_required_preflight_cannot_report_success(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:236:        self.assertEqual(result["outcome"], "memory_preflight_failed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:237:        self.assertEqual(self.boundary.calls, [])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:238:        self.assertFalse(self.path.exists())
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:239:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:241:    def test_authorize_only_signed_positive_and_persistence(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:243:        self.assertEqual(result["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:244:        self.assertEqual(result["cleanup"], "confirmed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:245:        self.assertEqual(result["requests"], {"discovery": 1, "jwks": 1, "token": 1, "catalog": 1, "responses": 0, "revoke": 1})
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:246:        self.assertEqual(self.boundary.callback_statuses, [b"HTTP/1.1 200 OK"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:247:        registry = json.loads((self.path / "registration.json").read_bytes())
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:248:        self.assertEqual(registry["client_id"], CLIENT)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:250:        self.assertEqual(registry["identity_digest"], expected_digest)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:251:        self.assertEqual(self.path.stat().st_mode & 0o777, 0o700)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:253:            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:255:            self.assertNotIn(secret, self.files_text() + self.stdout.getvalue() + json.dumps(result))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:259:        self.assertEqual(challenge, self.boundary.auth["code_challenge"][0])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:260:        self.assertEqual(form["redirect_uri"], self.boundary.auth["redirect_uri"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:261:        self.assertEqual(form["client_id"], [CLIENT])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:262:        self.assertEqual(form["resource"], ["https://api.openai.com/v1"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:263:        self.assertNotIn("client_secret", form)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:266:            self.assertEqual((request["host"], request["port"]), (expected_host, 443))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:267:            self.assertEqual((request["tls_hostname"], request["tls_verify"]), (True, 2))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:269:    def test_one_smoke_has_durable_admission_exact_payload_and_usage(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:271:        self.assertEqual(result["outcome"], "completed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:272:        self.assertEqual(result["usage"], {"input_tokens": 8, "output_tokens": 7, "total_tokens": 15})
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:273:        self.assertEqual(result["inference_requests"], 1)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:275:        self.assertEqual(json.loads(request["body"]), {"model": "synthetic-model-1", "input": [{"role": "user", "content": "Reply with exactly RAGGARD_OAUTH_OK."}], "store": False, "stream": True})
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:276:        self.assertEqual(request["headers"]["Authorization"], "Bearer " + ACCESS)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:277:        admission = json.loads(next(self.path.glob("admission-*.json")).read_bytes())
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:278:        self.assertEqual(admission["requests"]["responses"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:279:        self.assertEqual(admission["outcome"], "admitted")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:280:        self.assertEqual(result["model_slug"], "synthetic-model-1")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:281:        self.assertFalse(result["billing_verified"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:282:        self.assertEqual(result["paid_cost"], "unknown")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:284:    def test_billing_gate_precedes_authorization(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:286:        self.assertEqual(result["outcome"], "billing_confirmation_required")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:287:        self.assertEqual(self.boundary.calls, [])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:288:        self.assertEqual(self.run_flow(authorize_only=False, confirmed=True)["outcome"], "completed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:290:    def test_callback_attack_then_positive_control(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:308:        self.assertEqual(result["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:309:        self.assertEqual(result["requests"]["token"], 1)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:310:        self.assertEqual(self.boundary.callback_statuses, [b"HTTP/1.1 400 Bad Request"] * len(mutations) + [b"HTTP/1.1 200 OK"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:312:    def test_consent_denial_consumes_without_exchange(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:316:        self.assertEqual(result["outcome"], "consent_denied")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:317:        self.assertEqual(result["requests"]["token"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:318:        self.assertEqual(self.boundary.callback_statuses, [b"HTTP/1.1 400 Bad Request"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:320:    def test_denial_description_with_spaces_is_consumed(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:325:        self.assertEqual(result["outcome"], "consent_denied")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:326:        self.assertEqual(result["requests"]["token"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:328:    def test_issued_identifier_without_example_prefix_is_bound_to_signed_audience(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:333:        self.assertEqual(result["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:334:        self.assertEqual(json.loads((self.path / "registration.json").read_bytes())["client_id"], "issued-client-42")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:336:    def test_callback_expiry_and_replay_have_no_second_exchange(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:343:            with self.assertRaisesRegex(app._Failure, "callback_rejected"):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:346:            self.assertEqual(attempt.parse(raw), ("synthetic", CLIENT))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:347:            with self.assertRaisesRegex(app._Failure, "callback_rejected"):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:352:    def test_invalid_identity_variants_never_reach_catalog(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:364:                self.assertEqual(result["outcome"], "identity_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:365:                self.assertEqual((result["requests"]["catalog"], result["inference_requests"]), (0, 0))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:366:                self.assertEqual(result["cleanup"], "confirmed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:368:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:370:    def test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:384:                self.assertEqual(result["outcome"], "identity_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:385:                self.assertEqual(result["requests"]["catalog"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:387:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:389:    def test_both_grants_are_mandatory(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:390:        for scope in ("resource.invoke", "chatgpt.tokens.use.direct", None, ["resource.invoke", "chatgpt.tokens.use.direct"]):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:394:            self.assertEqual(result["outcome"], "grants_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:395:            self.assertEqual(result["requests"]["catalog"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:397:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:399:    def test_token_response_types_are_strict(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:404:            self.assertEqual(result["outcome"], "token_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:405:            self.assertEqual(result["requests"]["catalog"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:407:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:409:    def test_registration_reused_and_failed_reauthorization_does_not_replace_identity(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:410:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:411:        before = (self.path / "registration.json").read_bytes()
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:416:        self.assertEqual(result["outcome"], "identity_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:417:        self.assertEqual(result["requests"]["catalog"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:418:        self.assertEqual((self.path / "registration.json").read_bytes(), before)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:419:        self.assertEqual(self.boundary.auth["client_id"], [CLIENT])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:420:        self.assertEqual(self.boundary.auth["ext_agent_host_id"], host)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:421:        self.assertNotIn("agent_name_hint", self.boundary.auth)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:424:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:426:    def test_changed_returning_client_rejected_before_valid_callback(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:427:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:430:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:431:        self.assertEqual(self.boundary.callback_statuses, [b"HTTP/1.1 400 Bad Request", b"HTTP/1.1 200 OK"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:433:        self.assertEqual(forms[0]["code"], [CODE])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:435:    def test_hostile_discovery_never_contacts_its_destination(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:440:            self.assertEqual(result["outcome"], "discovery_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:441:            self.assertEqual(self.paths(), ["/.well-known/openid-configuration"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:443:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:445:    def test_redirects_and_errors_never_retry_or_forward_bearer(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:452:                self.assertEqual(result["outcome"], "http_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:453:                self.assertEqual(self.paths().count(path), 1)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:454:                self.assertTrue(all(c["host"] in ("auth.openai.com", "api.openai.com") for c in self.boundary.calls))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:456:        self.assertEqual(self.run_flow(authorize_only=False, confirmed=True)["outcome"], "completed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:458:    def test_duplicate_and_deep_json_are_rejected(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:466:            self.assertEqual(result["outcome"], "body_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:467:            self.assertEqual(result["inference_requests"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:469:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:471:    def test_stream_terminal_errors_duplicates_truncation_and_bad_usage(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:487:            self.assertEqual(result["outcome"], "stream_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:488:            self.assertEqual((result["inference_requests"], result["cleanup"]), (1, "confirmed"))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:490:        self.assertEqual(self.run_flow(authorize_only=False, confirmed=True)["outcome"], "completed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:492:    def test_missing_usage_is_explicit_not_successful_usage_claim(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:495:        self.assertEqual(result["outcome"], "completed_missing_usage")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:496:        self.assertIsNone(result["usage"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:498:    def test_fragmented_multiline_sse_succeeds(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:502:        self.assertEqual(result["outcome"], "completed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:504:    def test_admission_persistence_failure_blocks_dispatch(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:512:        self.assertEqual(result["outcome"], "audit_failed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:513:        self.assertEqual((result["inference_requests"], result["cleanup"]), (0, "confirmed"))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:514:        self.assertNotIn("synthetic-secret-in-exception", self.files_text() + json.dumps(result))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:516:        self.assertEqual(self.run_flow(authorize_only=False, confirmed=True)["outcome"], "completed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:518:    def test_symlinks_permissions_and_concurrent_registration_fail_closed(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:523:        self.assertEqual(result["outcome"], "registry_failed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:524:        self.assertEqual(list(target.iterdir()), [])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:527:        self.assertEqual(self.run_flow()["outcome"], "registry_failed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:531:            self.assertEqual(self.run_flow()["outcome"], "registration_busy")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:534:        self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:536:    def test_symlink_record_not_followed_or_replaced(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:541:        self.assertEqual(self.run_flow()["outcome"], "registry_failed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:542:        self.assertEqual(target.read_text(), "unchanged")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:543:        self.assertTrue((self.path / "registration.json").is_symlink())
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:545:    def test_revocation_failure_visible_and_no_secret_evidence(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:549:        self.assertEqual(result["outcome"], "authorized_catalog")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:550:        self.assertEqual(result["cleanup"], "unconfirmed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:551:        self.assertEqual(result["requests"]["revoke"], 1)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:553:            self.assertNotIn(secret, self.files_text() + json.dumps(result) + self.stdout.getvalue())
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:555:    def test_environment_api_key_does_not_change_billing_or_payload(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:558:        self.assertEqual(result["outcome"], "completed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:559:        self.assertNotIn("synthetic-unused", str(self.boundary.calls) + self.files_text())
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:561:    def test_catalog_injection_is_never_printed_or_dispatched(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:564:        self.assertEqual(result["outcome"], "catalog_rejected")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:565:        self.assertEqual(result["inference_requests"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:566:        self.assertNotIn("evil.example", self.files_text() + self.stdout.getvalue())
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:568:        self.assertEqual(self.run_flow(authorize_only=False, confirmed=True)["outcome"], "completed")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:570:    def test_network_total_deadline_rejects_slow_trickle(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:574:        self.assertEqual(result["outcome"], "deadline_exceeded")
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:575:        self.assertEqual(result["inference_requests"], 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:577:    def test_cancelled_stream_cleans_up(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:585:        self.assertEqual((result["outcome"], result["cleanup"], result["inference_requests"]), ("cancelled", "confirmed", 1))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:587:    def test_revocation_has_independent_budget_after_exhausted_dispatch_deadline(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:595:        self.assertEqual((result["outcome"], result["cleanup"]), ("deadline_exceeded", "confirmed"))
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:597:    def test_second_dispatch_is_denied_at_transport_boundary(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:600:            self.assertEqual(app._stream(transport.chunks("responses", bearer=ACCESS, payload={}, stream=True)), {"input_tokens": 8, "output_tokens": 7, "total_tokens": 15})
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:601:            with self.assertRaisesRegex(app._Failure, "internal_failure"):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:603:        self.assertEqual(self.paths(), ["/v1/responses"])
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:605:    def test_cli_without_operation_does_not_authorize(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:607:        self.assertEqual(run.returncode, 0)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:608:        self.assertIn("One-shot Raggard OAuth evaluation", run.stdout)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:609:        self.assertNotIn("https://auth.openai.com", run.stdout + run.stderr)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:611:    def test_supervisor_kills_stalled_worker_with_sanitized_status(self):
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:620:        self.assertEqual(result.returncode, 1)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:621:        self.assertIn('"outcome":"supervisor_timeout"', result.stdout)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:622:        self.assertLess(time.monotonic() - started, 3)
+/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py:623:        self.assertEqual(result.stderr, "")

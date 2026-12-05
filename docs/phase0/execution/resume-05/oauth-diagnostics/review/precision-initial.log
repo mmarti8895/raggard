@@ -1,0 +1,3 @@
+Pre-Landing Review: 1 issues (1 critical, 0 informational)
+[CRITICAL] (confidence: 10/10, blocking: yes) oauth_eval.py:1062 — Early CLI billing refusal omits callback diagnostic availability required by the new receipt schema
+  Fix: Add fixed callback_diagnostics:{status:not_started} to this receipt and a real subprocess no-flags smoke test.

@@ -1,0 +1,502 @@
+test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) ... 
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='request_format') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='callback_target') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='header_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='authority_or_body') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='query_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='duplicate_parameter') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='unknown_parameter') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='code_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='state_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='client_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='error_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='provider_text_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='state_mismatch') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='response_conflict') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='client_binding') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='consent_denied') ... FAIL
+test_callback_diagnostic_counts_saturate_across_listener_waits (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_counts_saturate_across_listener_waits) ... FAIL
+test_callback_diagnostics_are_not_started_before_listener (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_not_started_before_listener) ... ok
+test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill) ... ok
+test_callback_diagnostics_count_listener_rejections_without_emitting_secrets (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_count_listener_rejections_without_emitting_secrets) ... FAIL
+test_synthetic_cli_reports_callback_diagnostics_after_real_loopback (test_oauth_eval.SmokeBehavior.test_synthetic_cli_reports_callback_diagnostics_after_real_loopback) ... FAIL
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='request_format')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 408, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(getattr(attempt, "rejections", None), {key: 0 for key in DIAGNOSTIC_CATEGORIES})
+AssertionError: {'att[122 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[122 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 0,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='callback_target')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 408, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(getattr(attempt, "rejections", None), {key: 0 for key in DIAGNOSTIC_CATEGORIES})
+AssertionError: {'att[122 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[122 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 0,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='header_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 408, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(getattr(attempt, "rejections", None), {key: 0 for key in DIAGNOSTIC_CATEGORIES})
+AssertionError: {'att[122 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[122 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 0,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='authority_or_body')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 408, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(getattr(attempt, "rejections", None), {key: 0 for key in DIAGNOSTIC_CATEGORIES})
+AssertionError: {'att[122 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[122 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 0,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='query_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 408, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(getattr(attempt, "rejections", None), {key: 0 for key in DIAGNOSTIC_CATEGORIES})
+AssertionError: {'att[122 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[122 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 0,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='duplicate_parameter')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: 'query_fields' != 'duplicate_parameter'
+- query_fields
++ duplicate_parameter
+
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='unknown_parameter')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: 'query_fields' != 'unknown_parameter'
+- query_fields
++ unknown_parameter
+
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='code_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: 'parameter_shape' != 'code_shape'
+- parameter_shape
++ code_shape
+
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='state_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: 'parameter_shape' != 'state_shape'
+- parameter_shape
++ state_shape
+
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='client_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: 'parameter_shape' != 'client_shape'
+- parameter_shape
++ client_shape
+
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='error_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: 'parameter_shape' != 'error_shape'
+- parameter_shape
++ error_shape
+
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='provider_text_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: 'parameter_shape' != 'provider_text_shape'
+- parameter_shape
++ provider_text_shape
+
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='state_mismatch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 408, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(getattr(attempt, "rejections", None), {key: 0 for key in DIAGNOSTIC_CATEGORIES})
+AssertionError: {'att[122 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[122 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 0,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='response_conflict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 408, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(getattr(attempt, "rejections", None), {key: 0 for key in DIAGNOSTIC_CATEGORIES})
+AssertionError: {'att[122 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[122 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 0,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='client_binding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 408, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(getattr(attempt, "rejections", None), {key: 0 for key in DIAGNOSTIC_CATEGORIES})
+AssertionError: {'att[122 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[122 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 0,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='consent_denied')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 408, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(getattr(attempt, "rejections", None), {key: 0 for key in DIAGNOSTIC_CATEGORIES})
+AssertionError: {'att[122 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[122 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 0,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostic_counts_saturate_across_listener_waits (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_counts_saturate_across_listener_waits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 460, in test_callback_diagnostic_counts_saturate_across_listener_waits
+    self.assertEqual(getattr(attempt, "rejections", None), expected)
+AssertionError: {'att[124 chars] 0, 'query_fields': 0, 'parameter_shape': 0, '[128 chars]': 0} != {'att[124 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[235 chars]': 0}
+  {'attempt_unavailable': 0,
+   'authority_or_body': 0,
+   'callback_target': 100,
+   'client_binding': 0,
++  'client_shape': 0,
++  'code_shape': 0,
+   'connection_error': 0,
+   'consent_denied': 0,
++  'duplicate_parameter': 0,
++  'error_shape': 0,
+   'header_shape': 0,
+-  'parameter_shape': 0,
+?    - ^^   ^
+
++  'provider_text_shape': 0,
+?     ^^^^ ++  ^^
+
+-  'query_fields': 0,
+   'query_shape': 0,
+   'request_format': 0,
+   'request_incomplete': 0,
+   'response_conflict': 0,
+-  'state_mismatch': 0}
+?                     ^
+
++  'state_mismatch': 0,
+?                     ^
+
++  'state_shape': 0,
++  'unknown_parameter': 0}
+
+======================================================================
+FAIL: test_callback_diagnostics_count_listener_rejections_without_emitting_secrets (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_count_listener_rejections_without_emitting_secrets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 428, in test_callback_diagnostics_count_listener_rejections_without_emitting_secrets
+    self.assertEqual(result.get("callback_diagnostics"), {"status": "available", "rejections": expected})
+AssertionError: {'sta[160 chars] 0, 'query_fields': 1, 'parameter_shape': 1, '[129 chars]: 0}} != {'sta[160 chars] 0, 'duplicate_parameter': 0, 'unknown_paramet[236 chars]: 0}}
+Diff is 1023 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_synthetic_cli_reports_callback_diagnostics_after_real_loopback (test_oauth_eval.SmokeBehavior.test_synthetic_cli_reports_callback_diagnostics_after_real_loopback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py", line 504, in test_synthetic_cli_reports_callback_diagnostics_after_real_loopback
+    self.assertEqual(receipt.get("callback_diagnostics"), {"status": "available", "rejections": expected})
+AssertionError: {'rejections': {'attempt_unavailable': 0, '[297 chars]ble'} != {'status': 'available', 'rejections': {'att[404 chars]: 0}}
+Diff is 1003 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.997s
+
+FAILED (failures=19)

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "RG-P0-DEPS-NATIVE-05",
+    "owner": "deps05_licenses",
+    "worktree": "/tmp/raggard-resume-05/native",
+    "owned_paths": [
+      "evaluation/dependencies/native_notices",
+      "docs/phase0/execution/resume-05/native"
+    ],
+    "parent": "RG-P0-DEPS",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "status": "in_review",
+    "non_goals": [
+      "Production implementation",
+      "Dependency upgrades",
+      "Paid calls",
+      "Remote writes"
+    ],
+    "prerequisites": [
+      "Architecture approval verified",
+      "Retained exact artifact hashes checked",
+      "Design independently reviewed"
+    ],
+    "evidence_required": [
+      "Behavioral controls",
+      "Exact commands and observed output",
+      "Source/artifact hashes",
+      "Independent review"
+    ],
+    "started_at_utc": "2026-12-05T04:25:34.168623+00:00"
+  },
+  {
+    "id": "RG-P0-DEPS-PG-05",
+    "owner": "deps05_postgres",
+    "worktree": "/tmp/raggard-resume-05/postgres",
+    "owned_paths": [
+      "evaluation/dependencies/postgres_controls",
+      "docs/phase0/execution/resume-05/postgres"
+    ],
+    "parent": "RG-P0-DEPS",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "status": "in_review",
+    "non_goals": [
+      "Production implementation",
+      "Dependency upgrades",
+      "Paid calls",
+      "Remote writes"
+    ],
+    "prerequisites": [
+      "Architecture approval verified",
+      "Retained exact artifact hashes checked",
+      "Design independently reviewed"
+    ],
+    "evidence_required": [
+      "Behavioral controls",
+      "Exact commands and observed output",
+      "Source/artifact hashes",
+      "Independent review"
+    ],
+    "started_at_utc": "2026-12-05T04:25:34.168645+00:00"
+  },
+  {
+    "id": "RG-P0-OAUTH-DIAGNOSTICS-05",
+    "parent": "RG-P0-OAUTH-04",
+    "owner": "oauth_client_impl",
+    "worktree": "/tmp/raggard-resume-05/oauth",
+    "owned_paths": [
+      "evaluation/oauth/oauth_eval.py",
+      "evaluation/oauth/tests/test_oauth_eval.py",
+      "evaluation/oauth/README.md",
+      "docs/phase0/execution/resume-05/oauth-diagnostics"
+    ],
+    "requirements": [
+      "FR-10",
+      "CORE-015",
+      "CORE-016",
+      "CORE-017"
+    ],
+    "status": "in_review",
+    "prerequisites": [
+      "Actual user callback rejection",
+      "Read-only comparison with documented callback contract"
+    ],
+    "scope": "Fixed-category redacted diagnostics only; preserve validation",
+    "non_goals": [
+      "Parser relaxation",
+      "Paid calls",
+      "Live login before review",
+      "Token or raw callback capture"
+    ],
+    "evidence_required": [
+      "Failing-before tests",
+      "Regression tests",
+      "Actual synthetic CLI exercise",
+      "Independent review"
+    ],
+    "started_at_utc": "2026-12-05T04:26:44.546207+00:00"
+  },
+  {
+    "id": "RG-P0-DEPS-CACHE-05",
+    "parent": "RG-P0-DEPS",
+    "owner": "deps05_containment",
+    "worktree": "/tmp/raggard-resume-05/cache",
+    "owned_paths": [
+      "evaluation/dependencies/cache_containment",
+      "docs/phase0/execution/resume-05/cache"
+    ],
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "status": "in_progress",
+    "scope": "Bounded harmless cache canaries and actual namespace/filesystem/network controls",
+    "prerequisites": [
+      "Existing source hashes verified",
+      "Approved design X with reviewer grafts",
+      "Strict bubblewrap capability observed"
+    ],
+    "non_goals": [
+      "Production sandbox enablement",
+      "Cache authorization acceptance",
+      "Runtime downloads",
+      "Provider calls",
+      "Security exceptions"
+    ],
+    "evidence_required": [
+      "Permitted controls and explicit attempted denied operations",
+      "Exact source/runtime hashes",
+      "Bounded output/process cleanup",
+      "Independent review"
+    ],
+    "started_at_utc": "2026-12-05T04:42:29.155397+00:00"
+  }
+]

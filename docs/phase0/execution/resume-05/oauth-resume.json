@@ -1,0 +1,30 @@
+{
+  "observed_at_utc": "2026-12-05T04:19:05.209238+00:00",
+  "prior_attempt": {
+    "session_id": 24955,
+    "outcome": "callback_timeout",
+    "evidence": "oauth-prior-outcome.json"
+  },
+  "restricted_attempt": {
+    "outcome": "registry_failed",
+    "exit_code": 1,
+    "request_attempts": 0,
+    "inference_requests": 0
+  },
+  "fresh_attempt": {
+    "session_id": 55617,
+    "mode": "authorize_only",
+    "status": "callback_timeout_after_owner_reported_rejection",
+    "callback_window_seconds": 600,
+    "scoped_execution_approved": true,
+    "authorization_url_persisted": false,
+    "inference_enabled": false,
+    "owner_report": "Authorization callback rejected",
+    "owner_report_observed_at_utc": "2026-12-05T04:23:53.938317+00:00",
+    "diagnosis": "fixed_category_diagnostics_in_progress",
+    "exit_code": 1,
+    "outcome_evidence": "oauth-rejected-attempt-outcome.json",
+    "run_id": "5b499adaae8b48aa977440b93ba7d678",
+    "inference_requests": 0
+  }
+}

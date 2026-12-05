@@ -1,0 +1,211 @@
+Exit status: 1
+test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) ... 
+  test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) (content='8:2\n') ... FAIL
+  test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) (content='') ... FAIL
+  test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) (content='unknown\n') ... FAIL
+  test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) (content='0:0\n8:2\n') ... FAIL
+test_failed_dumpability_control_denies (__main__.MemoryGuardTests.test_failed_dumpability_control_denies) ... 
+  test_failed_dumpability_control_denies (__main__.MemoryGuardTests.test_failed_dumpability_control_denies) (failed_operation=3) ... FAIL
+  test_failed_dumpability_control_denies (__main__.MemoryGuardTests.test_failed_dumpability_control_denies) (failed_operation=4) ... FAIL
+test_real_kernel_protects_current_and_future_memory (__main__.MemoryGuardTests.test_real_kernel_protects_current_and_future_memory) ... FAIL
+test_unavailable_resume_check_denies_without_error_details (__main__.MemoryGuardTests.test_unavailable_resume_check_denies_without_error_details) ... FAIL
+test_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) ... 
+  test_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) (status='Name:\tpython\n') ... FAIL
+  test_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) (status='VmLck:\t0 kB\n') ... FAIL
+  test_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) (status='VmLck:\t10 bytes\n') ... FAIL
+  test_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) (status='VmLck:\tinvalid kB\n') ... FAIL
+test_unsupported_platform_denies (__main__.MemoryGuardTests.test_unsupported_platform_denies) ... FAIL
+test_zero_memory_lock_limit_denies_before_credential_step (__main__.MemoryGuardTests.test_zero_memory_lock_limit_denies_before_credential_step) ... FAIL
+
+======================================================================
+FAIL: test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) (content='8:2\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 98, in test_active_or_invalid_resume_device_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) (content='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 98, in test_active_or_invalid_resume_device_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) (content='unknown\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 98, in test_active_or_invalid_resume_device_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) (content='0:0\n8:2\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 98, in test_active_or_invalid_resume_device_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_failed_dumpability_control_denies (__main__.MemoryGuardTests.test_failed_dumpability_control_denies) (failed_operation=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 131, in test_failed_dumpability_control_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_failed_dumpability_control_denies (__main__.MemoryGuardTests.test_failed_dumpability_control_denies) (failed_operation=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 131, in test_failed_dumpability_control_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_real_kernel_protects_current_and_future_memory (__main__.MemoryGuardTests.test_real_kernel_protects_current_and_future_memory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 76, in test_real_kernel_protects_current_and_future_memory
+    self.assertEqual(result["core_limits"], [0, 0])
+AssertionError: Lists differ: [0, -1] != [0, 0]
+
+First differing element 1:
+-1
+0
+
+- [0, -1]
+?     ^^
+
++ [0, 0]
+?     ^
+
+
+======================================================================
+FAIL: test_unavailable_resume_check_denies_without_error_details (__main__.MemoryGuardTests.test_unavailable_resume_check_denies_without_error_details)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 110, in test_unavailable_resume_check_denies_without_error_details
+    self.assert_denied(self.run_child("""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) (status='Name:\tpython\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 150, in test_unproven_memory_lock_accounting_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) (status='VmLck:\t0 kB\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 150, in test_unproven_memory_lock_accounting_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) (status='VmLck:\t10 bytes\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 150, in test_unproven_memory_lock_accounting_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) (status='VmLck:\tinvalid kB\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 150, in test_unproven_memory_lock_accounting_denies
+    self.assert_denied(self.run_child(f"""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_unsupported_platform_denies (__main__.MemoryGuardTests.test_unsupported_platform_denies)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 122, in test_unsupported_platform_denies
+    self.assert_denied(self.run_child("""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+======================================================================
+FAIL: test_zero_memory_lock_limit_denies_before_credential_step (__main__.MemoryGuardTests.test_zero_memory_lock_limit_denies_before_credential_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 90, in test_zero_memory_lock_limit_denies_before_credential_step
+    self.assert_denied(self.run_child("""
+  File "/tmp/raggard-oauth-04/platform/test_memory_guard.py", line 53, in assert_denied
+    self.assertEqual(
+AssertionError: {'error': None, 'credential_step_reached': True} != {'error': 'Credential memory protection unavailable[32 chars]alse}
+- {'credential_step_reached': True, 'error': None}
++ {'credential_step_reached': False,
++  'error': 'Credential memory protection unavailable.'}
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.044s
+
+FAILED (failures=14)

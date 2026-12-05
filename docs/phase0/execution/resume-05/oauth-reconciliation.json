@@ -1,0 +1,9 @@
+{
+  "tool_session_id": 24955,
+  "exit_code": 1,
+  "receipt_path": "oauth-prior-outcome.json",
+  "receipt_copied_from_app_owned_allowlisted_file": true,
+  "terminal_inference_requests": 0,
+  "initial_reconciliation_failure": "Receipt file omits the terminal-only inference_requests field. The initial schema assertion raised KeyError before status changes. Reconciliation verifies the persisted request_attempts map instead.",
+  "observed_at_utc": "2026-12-05T04:18:04.350804+00:00"
+}

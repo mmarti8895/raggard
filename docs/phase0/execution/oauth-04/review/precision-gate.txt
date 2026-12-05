@@ -1,0 +1,5 @@
+Pre-Landing Review: 2 issues (2 critical, 0 informational)
+[CRITICAL] (confidence: 10/10, blocking: yes) oauth_eval.py:307 (also: oauth_eval.py:309, oauth_eval.py:799, oauth_eval.py:840) — Predispatch expiry is reported as an inference request
+  Fix: Separate one-shot reservations/attempt counts from actual dispatch counts; report zero dispatch for any denial before the send boundary.
+[CRITICAL] (confidence: 10/10, blocking: yes) oauth_eval.py:329 (also: oauth_eval.py:308, oauth_eval.py:353, oauth_eval.py:799, oauth_eval.py:864) — Slow HTTP headers bypass the absolute transport deadline
+  Fix: Enforce one absolute deadline across connection, request, headers and body, retaining the supervisor fallback and proving trickled header rejection with a real parser.

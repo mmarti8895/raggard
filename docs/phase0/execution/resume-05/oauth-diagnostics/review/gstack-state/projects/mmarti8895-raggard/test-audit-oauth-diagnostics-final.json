@@ -1,0 +1,92 @@
+{
+  "scope": [
+    "evaluation/oauth/tests/test_oauth_eval.py"
+  ],
+  "candidates": [],
+  "retained": [
+    {
+      "test": "evaluation/oauth/tests/test_oauth_eval.py::test_callback_diagnostic_classification_preserves_parser_acceptance",
+      "contract": "Fixed rejection categories, preserved acceptance and direct-parser non-accounting",
+      "value": {
+        "protects": "Fixed rejection categories, preserved acceptance and direct-parser non-accounting",
+        "fails_when": "Category mapping changes or invalid input is accepted",
+        "why_new": "Prior callback tests rejected inputs but did not assert category precision",
+        "seam": "Parser boundary; no production-only seam",
+        "no_claim": "Does not prove network handling or live provider acceptance"
+      }
+    },
+    {
+      "test": "evaluation/oauth/tests/test_oauth_eval.py::test_callback_diagnostics_count_listener_rejections_without_emitting_secrets",
+      "contract": "Real listener counts, persisted receipt, browser text and secret-canary exclusion",
+      "value": {
+        "protects": "Real listener counts, persisted receipt, browser text and secret-canary exclusion",
+        "fails_when": "Counters, generic response text or allowlisted receipt shape changes",
+        "why_new": "Prior redaction tests did not cover new diagnostic fields or raw unknown keys",
+        "seam": "Existing outbound fixture and real loopback listener",
+        "no_claim": "HTTPS, identity claims and process protection are synthetic or replaced"
+      }
+    },
+    {
+      "test": "evaluation/oauth/tests/test_oauth_eval.py::test_callback_diagnostic_counts_saturate_across_listener_waits",
+      "contract": "Counter saturation at100 under actual loopback traffic",
+      "value": {
+        "protects": "Counter saturation at100 under actual loopback traffic",
+        "fails_when": "Increment loses its clamp",
+        "why_new": "No previous test exercised diagnostic accumulation across listener waits",
+        "seam": "Real listener; no new production seam",
+        "no_claim": "Repeated wait is a defensive count-bound check, not a normal CLI lifecycle"
+      }
+    },
+    {
+      "test": "evaluation/oauth/tests/test_oauth_eval.py::test_callback_diagnostics_are_not_started_before_listener",
+      "contract": "Truthful pre-listener status in run_smoke result",
+      "value": {
+        "protects": "Truthful pre-listener status in run_smoke result",
+        "fails_when": "Status reports available before listener creation",
+        "why_new": "Prior memory-preflight test checked refusal only",
+        "seam": "Existing memory-preflight replacement",
+        "no_claim": "Does not prove the actual host memory-protection mechanism"
+      }
+    },
+    {
+      "test": "evaluation/oauth/tests/test_oauth_eval.py::test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill",
+      "contract": "Killed worker cannot invent callback counts",
+      "value": {
+        "protects": "Killed worker cannot invent callback counts",
+        "fails_when": "Supervisor reports zero or not_started instead of unavailable",
+        "why_new": "Previous supervisor tests checked timeout and cleanup, not diagnostics",
+        "seam": "Existing supervisor argument, actual fork/kill, replaced worker",
+        "no_claim": "Does not prove remote revocation after a real hard kill"
+      }
+    },
+    {
+      "test": "evaluation/oauth/tests/test_oauth_eval.py::test_synthetic_cli_reports_callback_diagnostics_after_real_loopback",
+      "contract": "CLI parser, supervisor, listener and serialized diagnostic receipt integrate",
+      "value": {
+        "protects": "CLI parser, supervisor, listener and serialized diagnostic receipt integrate",
+        "fails_when": "Diagnostic field is dropped between run_smoke and CLI output",
+        "why_new": "Direct run_smoke tests do not cross process stdout serialization",
+        "seam": "Existing synthetic outbound boundary; real CLI and listener",
+        "no_claim": "No real OAuth, provider eligibility, billing or live transport acceptance"
+      }
+    },
+    {
+      "test": "evaluation/oauth/tests/test_oauth_eval.py::test_cli_billing_refusal_reports_listener_not_started",
+      "contract": "Actual CLI pre-listener billing refusal reports not_started and exits1",
+      "value": {
+        "protects": "Actual CLI pre-listener billing refusal reports not_started and exits1",
+        "fails_when": "Early return omits diagnostics or proceeds to authorization",
+        "why_new": "Discovered during review; run_smoke preflight tests bypassed _main",
+        "seam": "Real subprocess; no production seam or outbound replacement needed",
+        "no_claim": "Does not verify the later supervised authorization path"
+      }
+    }
+  ],
+  "suppressed": [],
+  "loc_delta": {
+    "production": 0,
+    "test": 0
+  },
+  "discovery": "Complete scoped sweep: one evaluator test file and production owner; no unread candidates. Eight-minute discovery cap; stopwatch time not independently recorded.",
+  "result": "retain all seven new tests; no retirement or rewrite recommended"
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "-O",
+    "evaluation/dependencies/postgres_controls/test_qualify.py"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_marker_leak_and_reset_control (__main__.ObservationOracles.test_marker_leak_and_reset_control) ... ok\ntest_marker_requires_successful_write_and_phase_order (__main__.ObservationOracles.test_marker_requires_successful_write_and_phase_order) ... ok\ntest_missing_prepared_samples_are_setup_failure (__main__.ObservationOracles.test_missing_prepared_samples_are_setup_failure) ... ok\ntest_pool_close_and_leaked_worker_control (__main__.ObservationOracles.test_pool_close_and_leaked_worker_control) ... ok\ntest_pool_failed_reuse_is_behavior_failure (__main__.ObservationOracles.test_pool_failed_reuse_is_behavior_failure) ... ok\ntest_pool_missing_cancellation_barrier_is_setup_failure (__main__.ObservationOracles.test_pool_missing_cancellation_barrier_is_setup_failure) ... ok\ntest_prepared_growth_and_bounded_control (__main__.ObservationOracles.test_prepared_growth_and_bounded_control) ... ok\ntest_replacement_connection_does_not_prove_reset (__main__.ObservationOracles.test_replacement_connection_does_not_prove_reset) ... ok\ntest_wrong_iterations_or_negative_counts_are_setup_failure (__main__.ObservationOracles.test_wrong_iterations_or_negative_counts_are_setup_failure) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK\n",
+  "source_sha256": "8b4f18e49cc402425a9e5b6c7b612116e0e63076f7eb8aad633a1ea1c8b6885d"
+}

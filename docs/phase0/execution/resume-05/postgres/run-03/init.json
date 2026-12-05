@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=2830",
+    "--fsize=268435456",
+    "--",
+    "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/initdb",
+    "-D",
+    "/tmp/raggard-resume-05/pg-lab/run-03/data",
+    "-L",
+    "/tmp/raggard-resume-02/native-root/usr/share/postgresql/16",
+    "--no-locale",
+    "--encoding=UTF8",
+    "--auth-local=trust",
+    "--auth-host=reject",
+    "--username=raggard_eval",
+    "--data-checksums",
+    "--no-clean"
+  ],
+  "environment": {
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+    "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+  },
+  "exit_code": 0,
+  "output_limited": false,
+  "seconds": 0.859,
+  "stderr": "init.stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "init.stdout",
+  "stdout_sha256": "d5e5195a4b4451b6fef952e71714610da0d6eb6209885cd2038628f386f08057",
+  "timed_out": false
+}

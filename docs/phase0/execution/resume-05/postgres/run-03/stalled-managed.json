@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=2830",
+    "--fsize=268435456",
+    "--",
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+    "--stalled-child",
+    "/tmp/raggard-resume-05/pg-lab/run-03/stalled-managed",
+    "--managed"
+  ],
+  "environment": {
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+    "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+  },
+  "exit_code": 0,
+  "output_limited": false,
+  "seconds": 1.022,
+  "stderr": "stalled-managed.stderr",
+  "stderr_sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7",
+  "stdout": "stalled-managed.stdout",
+  "stdout_sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242",
+  "timed_out": false
+}

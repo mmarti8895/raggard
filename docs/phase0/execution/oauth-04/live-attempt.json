@@ -1,0 +1,14 @@
+{
+  "observed_at_utc": "2026-12-05T03:40:03.264284+00:00",
+  "mode": "authorize_only",
+  "status": "callback_timeout",
+  "tool_session_id": 24955,
+  "callback_window_seconds": 600,
+  "authorization_url_persisted": false,
+  "credentials_requested_in_chat": false,
+  "inference_enabled": false,
+  "scope": "Fresh OAuth sign-in, identity/grant validation, model catalog and bounded revocation; no model prompt",
+  "reconciled_at_utc": "2026-12-05T04:18:04.350804+00:00",
+  "exit_code": 1,
+  "outcome_evidence": "../resume-05/oauth-prior-outcome.json"
+}

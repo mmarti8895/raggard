@@ -1,0 +1,13 @@
+{
+  "observed_at_utc": "2026-12-05T03:36:21.945778+00:00",
+  "name": "memory-tests",
+  "argv": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "evaluation/oauth/test_memory_guard.py"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_active_or_invalid_resume_device_denies (__main__.MemoryGuardTests.test_active_or_invalid_resume_device_denies) ... ok\ntest_failed_dumpability_control_denies (__main__.MemoryGuardTests.test_failed_dumpability_control_denies) ... ok\ntest_real_kernel_protects_current_and_future_memory (__main__.MemoryGuardTests.test_real_kernel_protects_current_and_future_memory) ... ok\ntest_unavailable_resume_check_denies_without_error_details (__main__.MemoryGuardTests.test_unavailable_resume_check_denies_without_error_details) ... ok\ntest_unproven_memory_lock_accounting_denies (__main__.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) ... ok\ntest_unsupported_platform_denies (__main__.MemoryGuardTests.test_unsupported_platform_denies) ... ok\ntest_zero_memory_lock_limit_denies_before_credential_step (__main__.MemoryGuardTests.test_zero_memory_lock_limit_denies_before_credential_step) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 1.310s\n\nOK\n"
+}

@@ -1,0 +1,132 @@
+{
+  "argv": [
+    "evaluation/dependencies/postgres_controls/qualify.py",
+    "--native-root",
+    "/tmp/raggard-resume-02/native-root",
+    "--native-manifest",
+    "docs/phase0/execution/resume-02/native-artifacts.json",
+    "--evidence-dir",
+    "/tmp/raggard-resume-05/pg-lab/run-01"
+  ],
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "file_bytes": 8388608,
+    "live_cases_seconds": 45,
+    "lock_timeout_ms": 2000,
+    "max_connections": 8,
+    "nproc": 68,
+    "open_files": 256,
+    "stalled_child_seconds": 3,
+    "statement_timeout_ms": 5000,
+    "user_threads_observed": 4
+  },
+  "cases": [],
+  "commands": [
+    {
+      "argv": [
+        "prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=68",
+        "--fsize=8388608",
+        "--",
+        "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/initdb",
+        "-D",
+        "/tmp/raggard-resume-05/pg-lab/run-01/data",
+        "-L",
+        "/tmp/raggard-resume-02/native-root/usr/share/postgresql/16",
+        "--no-locale",
+        "--encoding=UTF8",
+        "--auth-local=trust",
+        "--auth-host=reject",
+        "--username=raggard_eval",
+        "--data-checksums"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+        "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+      },
+      "exit_code": 1,
+      "seconds": 0.164,
+      "stderr": "init.stderr",
+      "stderr_sha256": "685102062e93843aaeb7c94d64efc01e5f53860d6c2dd507b578eed575404044",
+      "stdout": "init.stdout",
+      "stdout_sha256": "41ee65d86db3dd5774b38479501e83b9423c91b50822e26253e66021a94be1da",
+      "timed_out": false
+    }
+  ],
+  "dependency_acceptance": "withheld",
+  "error": {
+    "message": "initdb failed",
+    "type": "RuntimeError"
+  },
+  "identity": {
+    "implementation": "python",
+    "libpq": 160015,
+    "libpq_sha256": "b4ba0da9e51354cf40a599e787f0942c98fc268cf29b51806c62770d8f2a2a71",
+    "packages": {
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "postgres_sha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "python_executable": "/tmp/raggard-resume-02/candidate-venv/bin/python"
+  },
+  "limitations": [
+    "Synthetic session markers are not RLS or authorization.",
+    "No namespace, pgvector, checkpoint durability or performance acceptance.",
+    "Resource limits are evaluation bounds, not OS isolation proof."
+  ],
+  "native_artifacts": [
+    {
+      "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 151262,
+      "extract_exit_code": 0,
+      "package": "libpq5",
+      "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+      "stderr": "",
+      "stdout": "",
+      "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    },
+    {
+      "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 15610426,
+      "extract_exit_code": 0,
+      "package": "postgresql-16",
+      "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+      "stderr": "",
+      "stdout": "",
+      "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    },
+    {
+      "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 1301302,
+      "extract_exit_code": 0,
+      "package": "postgresql-client-16",
+      "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+      "stderr": "",
+      "stdout": "",
+      "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    }
+  ],
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "script_sha256": "80ee2830c7a133763d878bbd06e9f37c91eb3c506b929adbf03b30c1016a67d7",
+  "shutdown": {
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "started_utc": "2026-12-05T04:31:31.951636+00:00",
+  "status": "setup_failure",
+  "task_id": "RG-P0-DEPS-PG-05"
+}

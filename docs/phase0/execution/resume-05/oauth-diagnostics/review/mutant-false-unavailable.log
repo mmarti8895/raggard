@@ -1,0 +1,16 @@
+test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill) ... FAIL
+
+======================================================================
+FAIL: test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/mutant-false-unavailable/tests/test_oauth_eval.py", line 476, in test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill
+    self.assertEqual(receipt.get("callback_diagnostics"), {"status": "unavailable"})
+AssertionError: {'status': 'not_started'} != {'status': 'unavailable'}
+- {'status': 'not_started'}
++ {'status': 'unavailable'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.330s
+
+FAILED (failures=1)

@@ -1,0 +1,20 @@
+test_cli_billing_refusal_reports_listener_not_started (test_oauth_eval.SmokeBehavior.test_cli_billing_refusal_reports_listener_not_started) ... FAIL
+
+======================================================================
+FAIL: test_cli_billing_refusal_reports_listener_not_started (test_oauth_eval.SmokeBehavior.test_cli_billing_refusal_reports_listener_not_started)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/earlyfix-red/tests/test_oauth_eval.py", line 921, in test_cli_billing_refusal_reports_listener_not_started
+    self.assertEqual(json.loads(run.stdout), {
+AssertionError: {'out[52 chars]equests': 0} != {'out[52 chars]equests': 0, 'callback_diagnostics': {'status': 'not_started'}}
++ {'callback_diagnostics': {'status': 'not_started'},
++  'inference_requests': 0,
+- {'inference_requests': 0, 'outcome': 'billing_confirmation_required'}
+? -------------------------
+
++  'outcome': 'billing_confirmation_required'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.287s
+
+FAILED (failures=1)

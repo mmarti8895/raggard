@@ -1,0 +1,43 @@
+{
+  "observed_at_utc": "2026-12-05T03:41:17.614011+00:00",
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "scripts/verify_planning.py",
+        "--self-test"
+      ],
+      "exit_code": 0,
+      "stdout": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "preserved_inputs": {
+    "PRD.md": true,
+    "docs/requirements/resource-integration/PRD.md": true,
+    "ARCHITECTURE.md": true,
+    "DEVELOPMENT_PLAN.md": true,
+    "DEFINITION_OF_DONE.md": true,
+    "SECURITY.md": true,
+    "tasks/dependencies.yaml": true,
+    "docs/traceability/requirements.json": true,
+    "docs/traceability/RTM.md": true,
+    "docs/phase0/dependency-results/resolution/candidate.lock": true
+  },
+  "all_42_task_statuses_unchanged": true,
+  "final_evidence_scan_exit_code": 1,
+  "same_two_independently_triaged_hash_false_positives": true,
+  "new_real_or_unresolved_findings": 0,
+  "live_authorization_status": "waiting_for_owner_browser",
+  "inference_enabled": false
+}

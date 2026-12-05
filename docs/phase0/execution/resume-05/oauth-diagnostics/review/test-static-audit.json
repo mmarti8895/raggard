@@ -1,0 +1,16 @@
+{
+  "original_tests": 41,
+  "candidate_tests": 47,
+  "new_tests": [
+    "test_callback_diagnostic_classification_preserves_parser_acceptance",
+    "test_callback_diagnostic_counts_saturate_across_listener_waits",
+    "test_callback_diagnostics_are_not_started_before_listener",
+    "test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill",
+    "test_callback_diagnostics_count_listener_rejections_without_emitting_secrets",
+    "test_synthetic_cli_reports_callback_diagnostics_after_real_loopback"
+  ],
+  "original_changed_or_removed": [],
+  "no_assertion_methods": [],
+  "exact_duplicate_bodies": false,
+  "suppressed": []
+}

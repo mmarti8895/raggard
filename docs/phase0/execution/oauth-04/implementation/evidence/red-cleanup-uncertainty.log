@@ -1,0 +1,17 @@
+test_unconfirmed_cleanup_when_exchange_does_not_return_refresh_token (test_oauth_eval.SmokeBehavior.test_unconfirmed_cleanup_when_exchange_does_not_return_refresh_token) ... FAIL
+
+======================================================================
+FAIL: test_unconfirmed_cleanup_when_exchange_does_not_return_refresh_token (test_oauth_eval.SmokeBehavior.test_unconfirmed_cleanup_when_exchange_does_not_return_refresh_token)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/implementation/tests/test_oauth_eval.py", line 568, in test_unconfirmed_cleanup_when_exchange_does_not_return_refresh_token
+    self.assertEqual(result["cleanup"], "unconfirmed")
+AssertionError: 'not_needed' != 'unconfirmed'
+- not_needed
++ unconfirmed
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.155s
+
+FAILED (failures=1)
