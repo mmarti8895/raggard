@@ -1,0 +1,22 @@
+[
+ {
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 7,
+  "EndLine": 7,
+  "StartColumn": 5,
+  "EndColumn": 100,
+  "Match": "current_oauth_source_sha256\": \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "/tmp/raggard-resume-05/final-document-scan/docs/phase0/execution/resume-05/external-head-change.json",
+  "SymlinkFile": "",
+  "Commit": "",
+  "Entropy": 3.7877984,
+  "Author": "",
+  "Email": "",
+  "Date": "",
+  "Message": "",
+  "Tags": [],
+  "RuleID": "generic-api-key",
+  "Fingerprint": "/tmp/raggard-resume-05/final-document-scan/docs/phase0/execution/resume-05/external-head-change.json:generic-api-key:7"
+ }
+]

@@ -1,0 +1,49 @@
+{
+  "recorded_at_utc": "2026-12-05T06:10:10.905658+00:00",
+  "phase": "Phase 0",
+  "phase_complete": false,
+  "parent_task": "RG-P0-DEPS",
+  "parent_status": "blocked",
+  "implementation_gate": "closed",
+  "paid_evaluation_allowance_usd": 0,
+  "raggard_model_requests": 0,
+  "oauth_state": "authorized_catalog_stopped_revoked",
+  "oauth_model_catalog_result": "gpt-6.2-sol",
+  "billing_verified": false,
+  "host_discovery": "Current poteto-mode host-delivered instruction block verified; not a claim for every Pstack skill",
+  "observed_repository_test_counts": {
+    "native": 24,
+    "postgres_verifier": 19,
+    "cache_verifier": 18,
+    "oauth": 54,
+    "memory": 7
+  },
+  "stopping_conditions": [
+    "Exact PostgreSQL security fix applicability and broader dependency/security acceptance remain unresolved",
+    "Owner has not verified plan-only billing; inference is disabled",
+    "Selected host lacks approved reference memory; gaming-PC specifications/access unknown",
+    "Serialized-key delegated design blocked by native host safety filter; no experiment or retry"
+  ],
+  "unfinished_engineering": [
+    "Native/vendor/runtime/model/image notice, license and advisory closure",
+    "DiskCache reachability and accepted OS containment",
+    "Remaining PostgreSQL/index/integration/replacement qualification",
+    "Frozen permitted model, embedding and common corpus",
+    "Reviewed budget-UI/encryption contracts before production"
+  ],
+  "next_actions": [
+    "Read REPORT.md, units.json and tasks/STATUS.md; verify handoff-manifest.json",
+    "Resolve exact PostgreSQL distribution/build disposition without treating version age or missing strings as proof",
+    "Verify actual Raggard app billing controls before any new sign-in or single-prompt evaluation",
+    "Supply qualifying reference hardware or obtain explicit protocol revision",
+    "After RG-P0-DEPS acceptance run RG-P0-PLATFORM and RG-P0-RUNTIME; stop at RG-GATE-IMPLEMENT"
+  ],
+  "remote_writes": false,
+  "dependency_upgrades": false,
+  "production_requirement_promotions": 0,
+  "final_audit": {
+    "status": "PASS within reviewed evidence scope",
+    "report": "trail-review/final/REPORT.md",
+    "dependency_acceptance_granted": false
+  }
+}

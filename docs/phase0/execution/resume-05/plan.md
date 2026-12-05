@@ -41,8 +41,9 @@ The following source steps are retained verbatim. Completion is tracked below.
 - [x] Frame the specialist coverage matrix.
 - [x] Fan out independent dependency, containment and PostgreSQL investigations.
 - [x] Aggregate observations and choose the smallest unblocked qualification units.
-- [ ] Execute each unit with behavioral controls and independent review.
-- [ ] Report verified evidence and persist task state and traceability.
+- [x] Execute the selected implementation units with behavioral controls and independent review.
+- [x] Finish independent native advisory evidence and final trail review.
+- [x] Report verified evidence and persist task state and traceability.
 
 ## Throughput checkpoint
 
@@ -68,3 +69,11 @@ PASS. The current user invocation delivered a skill block named pstack:poteto-mo
 ## Qualification design checklist
 
 Architect phases are Ground, Sketch, Agree, Implement, Scrap. Arena phases are Frame, Fan out, Blind judge, Pick, Graft, Verify. These phases precede new helper code. Two fresh design lanes compare independent domain-specific CLIs with a declarative case runner. The gradeable rubric is behavior observability, artifact provenance, boundary isolation, ease of independent replay and implementation size, each scored 0 to 5. The lead integrates only after a fresh blind review. No human design checkpoint was requested.
+
+## Additional continuation checkpoint
+
+The completed native, PostgreSQL, cache and OAuth units do not end Phase 0. A read-only assessment identified serialized-key qualification as independent remaining work. The host safety filter blocked its delegated design request, so no such experiment ran. A separate native advisory mapping now proceeds by downloading public data and comparing locally. Billing confirmation and reference hardware remain external prerequisites.
+
+## Stop record
+
+The bounded implementation/evidence units and independent reviews are complete for this continuation. Phase 0 remains incomplete. Exact PostgreSQL fix applicability and broader dependency/security acceptance are unresolved; billing is explicitly unverified, reference hardware is insufficient, and the serialized-key follow-up hit a recorded host filter. No production acceptance is promoted. Current recovery state, unfinished engineering, exact review commands, scan triage and source/evidence hashes are retained in REPORT.md, handoff-state.json and the final snapshot.

@@ -1,0 +1,101 @@
+{
+  "acceptance_criteria": [
+    "Candidate bound to scanned bytes and stated source provenance",
+    "Actual historical artifact digest equality",
+    "No candidate value emitted"
+  ],
+  "changes": "Only temporary report/probe files under /tmp/raggard-resume-05/secret-triage/final-documents.",
+  "counts": {
+    "false_positive": 1,
+    "real_secret": 0,
+    "unresolved": 0
+  },
+  "coverage_accounting": {
+    "additional_final_document_occurrences": 1,
+    "prior_complete_occurrences": 76,
+    "total_classified_occurrences_across_passes": 77,
+    "unique_value_claim": false
+  },
+  "dependencies": [
+    "Final 50-document redacted scan and input manifest",
+    "Committed historical OAuth evaluator source",
+    "Completed new-history triage"
+  ],
+  "input_findings_sha256": "bf44e04fd104e9823a0c74696138c08b37e0399b0cfda4dc2cb1fb5a3cfdb788",
+  "input_run_sha256": "9cf2b05daadaa4f771e4cb4a34874ae898424f048cdfe84331a6817815281d59",
+  "limitations": "Bounded triage of one reported occurrence, with supplied 50-file scan coverage recorded rather than repeated. Separately scanned exclusions and prior passes retain their own evidence. No universal absence claim.",
+  "non_goals": [
+    "Main-tree edits",
+    "Scanner suppression",
+    "Credential/auth-registry or raw-transcript access",
+    "Network calls",
+    "Universal absence claim"
+  ],
+  "observed_at_utc": "2026-12-05T06:05:28.911173+00:00",
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024",
+    "SECURITY.md credential isolation and no suppression"
+  ],
+  "results": [
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "context": "Historical head-change receipt records the evaluator SHA-256 at its explicitly named observed commit.",
+        "current_candidate_and_commit_fields_match": true,
+        "current_document_sha256": "bb238cf97585cafaaa22cb0d97a63d303817d3e08da2d405c3033aae8e49d753",
+        "digest_matches_actual_historical_blob": true,
+        "git_read_argv": [
+          "git",
+          "show",
+          "4e725ba1c66f5a74ae130f4824e75618d2efc582:evaluation/oauth/oauth_eval.py"
+        ],
+        "git_read_exit_code": 0,
+        "kind": "artifact_digest",
+        "manifest_key": "current_oauth_source_sha256",
+        "prior_current_document_binding_identical_to_this_snapshot": true,
+        "prior_evidence_file": "/tmp/raggard-resume-05/secret-triage/new-history/report.json",
+        "prior_evidence_sha256": "5e083a10e8024df4a50de870f6bb334fe258e822753b1b48b295eafa2a346b66",
+        "snapshot_identical_to_current_document": true,
+        "snapshot_matches_scan_manifest_hash_and_size": true,
+        "subject": "evaluation/oauth/oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+      },
+      "file": "docs/phase0/execution/resume-05/external-head-change.json",
+      "file_bytes": 829,
+      "file_sha256": "bb238cf97585cafaaa22cb0d97a63d303817d3e08da2d405c3033aae8e49d753",
+      "line": 7,
+      "rule": "generic-api-key",
+      "scan_snapshot_file": "/tmp/raggard-resume-05/final-document-scan/docs/phase0/execution/resume-05/external-head-change.json"
+    }
+  ],
+  "retained_scan": {
+    "argv": [
+      "/usr/local/bin/gitleaks",
+      "dir",
+      "--redact=100",
+      "--no-banner",
+      "--report-format",
+      "json",
+      "--report-path",
+      "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/secret-scan/final-document-findings.json",
+      "/tmp/raggard-resume-05/final-document-scan"
+    ],
+    "candidates": 1,
+    "excluded_prefixes": [
+      "docs/phase0/execution/resume-05/native-advisories/",
+      "docs/phase0/execution/resume-05/native-disposition-06/",
+      "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/",
+      "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/",
+      "docs/phase0/execution/resume-05/secret-scan/independent/"
+    ],
+    "exit_code": 1,
+    "files": 50,
+    "scope": "Changed tracked documents and new untracked review/state evidence; separately scanned public advisory/disposition and retained-live-evidence trees excluded; prior independently triaged secret-scan report copies excluded"
+  },
+  "scope": "Exactly one reported occurrence in the frozen final-document scan; no new scan or prior-occurrence rerun.",
+  "task": "RG-P0-SECRET-TRIAGE-05-FINAL-DOCUMENTS"
+}

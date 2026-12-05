@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "env",
+    "-i",
+    "PATH=/usr/local/bin:/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "python3",
+    "-I",
+    "-B",
+    "/tmp/raggard-resume-05/secret-triage/final-documents/verify.py"
+  ],
+  "artifact_sha256": {
+    "REPORT.md": "6a572a27abd3a9aef376b9b0d338fa3bdfcdc999aa4b03ea4f36c8fdbc22749b",
+    "report.json": "112e045c7535668d97722eea7149868f044a98fe4aa8e5b9557916bebef2d80a",
+    "verify.py": "11f08627b56c248f0daa094d1f8b932eb4ff92ee7cafc4b9010bef7339777659"
+  },
+  "counts": {
+    "false_positive": 1,
+    "real_secret": 0,
+    "unresolved": 0
+  },
+  "coverage_accounting": {
+    "additional_final_document_occurrences": 1,
+    "prior_complete_occurrences": 76,
+    "total_classified_occurrences_across_passes": 77,
+    "unique_value_claim": false
+  },
+  "exit_code": 0,
+  "input_findings_sha256": "bf44e04fd104e9823a0c74696138c08b37e0399b0cfda4dc2cb1fb5a3cfdb788",
+  "input_run_sha256": "9cf2b05daadaa4f771e4cb4a34874ae898424f048cdfe84331a6817815281d59",
+  "recorded_at_utc": "2026-12-05T06:05:49.467406+00:00",
+  "task": "RG-P0-SECRET-TRIAGE-05-FINAL-DOCUMENTS"
+}

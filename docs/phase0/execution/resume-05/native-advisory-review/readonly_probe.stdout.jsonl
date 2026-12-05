@@ -1,0 +1,16 @@
+{"check": "manifest", "entries": 65, "bytes": 16923531, "pass": true}
+{"check": "streamed_compressed_feed", "expanded_bytes": 308359039, "expanded_sha256": "614dd4f13014649af93e31204468cce2c1abac964d0a0611f434fce1287dd899", "pass": true}
+{"check": "inventory_and_current_metadata", "host_identities": 30, "retained_archives": 3, "current_dpkg_exit": 0, "pass": true}
+{"check": "retained_retrieval_hashes", "static_gets": 16, "failed_post_records": 1, "pass": true}
+{"check": "read_only_source_execution", "script": "version_controls.py", "source_sha256": "b2d6701dd22baddd853078d11f3743b0696011914572c96a5b5f775721929de8", "exit_code": 0, "stdout_sha256": "58d6e3a1f71a5883833a3e41908247139b0ca41b0b1690a6392dede2be1deb49"}
+{"check": "read_only_source_execution", "script": "extract_predicates.py", "source_sha256": "01977f581c20dcbdb3de403b5cfcd6983790f8870cbd553ee5bf725f9c2c9556", "exit_code": 0, "stdout_sha256": "d56313be9d395c9a49b1df44b801aab9b2bb06a23c5a259774cae0b84d5ccc66"}
+{"check": "read_only_source_execution", "script": "compare_predicates.py", "source_sha256": "02d63b9b26784bff59b2cc8f0030016215768302ce84eb837d97f12c1be50d44", "exit_code": 0, "stdout_sha256": "28738c1d150cf5810e9595946f10c6431aba9b3b08545dc0cc34d0cd299579ed"}
+{"check": "read_only_source_execution", "script": "summarize.py", "source_sha256": "b2a90a147e3f33692dd11a23504541d549e72725ac236b19fadfb5c605b53783", "exit_code": 0, "stdout_sha256": "47e9ea80c62a8549904ccba0d381b3d8c3f8b46b737ca76c2fe040d31844f30f"}
+{"check": "in_memory_output_reproduction", "file": "advisory-summary.json", "sha256": "4e51914352aff2931a1544e205a9b3f1c21269d954e37d5a01f89e7c15541763", "byte_identical": true}
+{"check": "in_memory_output_reproduction", "file": "package-advisories.json", "sha256": "303110e871ef4d68c5aac318cda809bc535723b0d15a9bf0834463e4a9173ad8", "byte_identical": true}
+{"check": "in_memory_output_reproduction", "file": "package-summary.tsv", "sha256": "be965bdd1735257ef1f8cc40dd39e71c0e85f769c70ea0e5f50de3b65fee6546", "byte_identical": true}
+{"check": "in_memory_output_reproduction", "file": "selected-predicates.json", "sha256": "d1c3f6bced34eb412e1e3419426bc9d4c3ed1969c3290c496a6fa32ad6d3c8c3", "byte_identical": true}
+{"check": "in_memory_output_reproduction", "file": "version-comparisons.json", "sha256": "4d099a07e0a7156b307a69f19d93d5831cb5b08b3ca3f91ef75f77a869c54980", "byte_identical": true}
+{"check": "in_memory_output_reproduction", "file": "version-controls.json", "sha256": "ee8159d305c4eef51918ef8f93b80e228a7d95b8a2aa31027f99688050a7186d", "byte_identical": true}
+{"check": "controls_and_counts", "version_controls": 8, "distinct_dpkg_comparisons": 60, "expanded_counts": {"unresolved_no_fixed_version_predicate": 211, "fixed_boundary_satisfied": 393, "below_fixed_version": 59}, "distinct_below_cves": 30, "distinct_unknown_cves": 82, "pass": true}
+{"check": "frozen_inputs_unchanged", "manifest_entries": 65, "pass": true, "limitations": ["No author replay.py CLI invocation; four author sources executed with in-memory writes and readonly audit guard.", "No whole OVAL definition or runtime vulnerability acceptance.", "No files modified and no network requests."]}

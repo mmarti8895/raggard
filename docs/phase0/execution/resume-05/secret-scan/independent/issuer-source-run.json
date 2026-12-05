@@ -1,0 +1,25 @@
+{
+  "observed_at_utc": "2026-12-05T05:19:52.675988+00:00",
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "dir",
+    "--redact=100",
+    "--no-banner",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/tmp/raggard-resume-05/secret-triage/issuer-source-findings.json",
+    "/tmp/raggard-resume-05/oauth-issuer-review/candidate"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "\u001b[90m12:19AM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 49.5ms\n\u001b[90m12:19AM\u001b[0m \u001b[32mINF\u001b[0m no leaks found\n",
+  "scope_manifest_sha256": "2260e899640bd9fb77e1a901fd2b80aa3ee02d32c2da1091038a36e641bda70b",
+  "source_files": {
+    "test_memory_guard.py": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f",
+    "README.md": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9",
+    "memory_guard.py": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2",
+    "oauth_eval.py": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada",
+    "tests/test_oauth_eval.py": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+  }
+}

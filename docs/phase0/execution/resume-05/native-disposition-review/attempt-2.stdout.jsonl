@@ -1,0 +1,4 @@
+{"check": "retained_archive_metadata_chain", "archives": 3, "repository_input_hashes": 3, "metadata_records": 6, "zstd_exits_zero": 6, "pass": true}
+{"check": "descriptor_packaging_chain", "packaging_bytes": 43720, "selected_records": 18, "listed_patches": 14, "literal_named_fix_hits": 0, "source_changelog_bytes": 45711, "retained_changelog_bytes": 36427, "changelogs_equal": false, "signature_verified": false, "pass": true}
+{"check": "advisory_disposition", "prior_oval_records": 1, "prior_fixed_predicate": false, "ubuntu_noble_status": "Needs evaluation", "upstream_16_fixed": "16.16", "upstream_scope": "core server", "exact_artifact_fix_status": "UNRESOLVED", "dependency_acceptance": "BLOCKED", "pass": true}
+{"check": "review_boundaries", "files_modified": 0, "network_requests": 0, "candidate_executions": 0, "frozen_manifest_unchanged": true}

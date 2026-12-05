@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "16_retained_public_GETs_hash_match": true,
+    "failed_POST_only_no_response_artifact": true,
+    "streamed_decompression_literal_size_and_hash": true,
+    "33_scope_rows_30_host_3_native": true,
+    "all_mapped_binary_and_source_versions_equal": true,
+    "both_inventory_identity_and_current_dpkg_agree": true,
+    "literal_version_controls_8_of_8": true,
+    "offline_replay_3_identical_outputs": true
+  },
+  "pass": true,
+  "decompressed_bytes": 308359039,
+  "decompressed_sha256": "614dd4f13014649af93e31204468cce2c1abac964d0a0611f434fce1287dd899"
+}

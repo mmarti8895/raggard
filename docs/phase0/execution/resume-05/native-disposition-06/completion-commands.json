@@ -1,0 +1,66 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "inspect_retained.py"
+      ],
+      "cwd_at_execution": "/tmp/raggard-resume-05/native-disposition-06",
+      "started_at_utc": "2026-12-05T05:57:01.409884+00:00",
+      "finished_at_utc": "2026-12-05T05:57:01.914992+00:00",
+      "exit_code": 0,
+      "script_sha256": "3ec3a02d0568abf2bb4ce55a6a1135d42ad797924cfd71c76569a252abe6c16b",
+      "stdout": {
+        "path": "logs/inspect_retained.py.stdout",
+        "sha256": "88aa2960585c7b8caf60c186f97f185fb0c3028034bfaa37911fab206dca9fac"
+      },
+      "stderr": {
+        "path": "logs/inspect_retained.py.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "inspect_packaging.py"
+      ],
+      "cwd_at_execution": "/tmp/raggard-resume-05/native-disposition-06",
+      "started_at_utc": "2026-12-05T05:57:01.915810+00:00",
+      "finished_at_utc": "2026-12-05T05:57:02.006951+00:00",
+      "exit_code": 0,
+      "script_sha256": "ef91b090eaa37ea064a916e8a44da2f08802ce5af16ef41d367aca00064f09dd",
+      "stdout": {
+        "path": "logs/inspect_packaging.py.stdout",
+        "sha256": "fa6b4690c836f1b6b244243a9f9c0340abf5f0beecbfe57cf60fa8f654601586"
+      },
+      "stderr": {
+        "path": "logs/inspect_packaging.py.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "reproduction": {
+    "retained-inspection.json": {
+      "before_sha256": "ae4691958fac20a1371e64358e462212785edf0f47ae09e63ebda34da4f5f56b",
+      "after_sha256": "ae4691958fac20a1371e64358e462212785edf0f47ae09e63ebda34da4f5f56b",
+      "identical": true
+    },
+    "packaging-inspection.json": {
+      "before_sha256": "f4cf49c850d8170ddfd33112fbb25603dbf89fa57dc2192c0b659ac6bfc9ff03",
+      "after_sha256": "f4cf49c850d8170ddfd33112fbb25603dbf89fa57dc2192c0b659ac6bfc9ff03",
+      "identical": true
+    },
+    "prior-OVAL-record.json": {
+      "before_sha256": "a556b00756c123fc7f4fb7b8c8718117ac7a676c22e12a1ac3b74402e2a64e20",
+      "after_sha256": "a556b00756c123fc7f4fb7b8c8718117ac7a676c22e12a1ac3b74402e2a64e20",
+      "identical": true
+    }
+  },
+  "checks": {
+    "all_5_public_gets_match_hashes": true,
+    "all_3_derived_outputs_identical": true,
+    "descriptor_packaging_match": true,
+    "unresolved_changelog_difference_preserved": true
+  },
+  "pass": true
+}

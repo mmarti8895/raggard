@@ -1,0 +1,129 @@
+[
+  {
+    "argv": [
+      "/usr/bin/dpkg-query",
+      "--show",
+      "--showformat=${binary:Package}\t${Version}\t${source:Package}\t${source:Version}\n",
+      "libc6:amd64",
+      "libc6:i386",
+      "libgcc-s1:amd64",
+      "libgcc-s1:i386",
+      "libgssapi-krb5-2:amd64",
+      "libgssapi-krb5-2:i386",
+      "libicu74:amd64",
+      "libicu74:i386",
+      "libldap2:amd64",
+      "libldap2:i386",
+      "liblz4-1:amd64",
+      "liblz4-1:i386",
+      "libpam0g:amd64",
+      "libreadline8t64:amd64",
+      "libselinux1:amd64",
+      "libselinux1:i386",
+      "libssl3t64:amd64",
+      "libssl3t64:i386",
+      "libstdc++6:amd64",
+      "libstdc++6:i386",
+      "libsystemd0:amd64",
+      "libsystemd0:i386",
+      "libuuid1:amd64",
+      "libxml2:amd64",
+      "libxml2:i386",
+      "libxslt1.1:amd64",
+      "libzstd1:amd64",
+      "libzstd1:i386",
+      "zlib1g:amd64",
+      "zlib1g:i386"
+    ],
+    "exit_code": 0,
+    "timeout_seconds": 20,
+    "output_bound": 1048576,
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C"
+    },
+    "stdout": {
+      "path": "logs/local-0.stdout",
+      "sha256": "3dd75d9b52b847f0c0d7b198e81357e68a017ea5aea596f0195cea12a927f7d8"
+    },
+    "stderr": {
+      "path": "logs/local-0.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "argv": [
+      "/usr/bin/apt-cache",
+      "policy",
+      "libc6:amd64",
+      "libc6:i386",
+      "libgcc-s1:amd64",
+      "libgcc-s1:i386",
+      "libgssapi-krb5-2:amd64",
+      "libgssapi-krb5-2:i386",
+      "libicu74:amd64",
+      "libicu74:i386",
+      "libldap2:amd64",
+      "libldap2:i386",
+      "liblz4-1:amd64",
+      "liblz4-1:i386",
+      "libpam0g:amd64",
+      "libreadline8t64:amd64",
+      "libselinux1:amd64",
+      "libselinux1:i386",
+      "libssl3t64:amd64",
+      "libssl3t64:i386",
+      "libstdc++6:amd64",
+      "libstdc++6:i386",
+      "libsystemd0:amd64",
+      "libsystemd0:i386",
+      "libuuid1:amd64",
+      "libxml2:amd64",
+      "libxml2:i386",
+      "libxslt1.1:amd64",
+      "libzstd1:amd64",
+      "libzstd1:i386",
+      "zlib1g:amd64",
+      "zlib1g:i386"
+    ],
+    "exit_code": 0,
+    "timeout_seconds": 20,
+    "output_bound": 1048576,
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C"
+    },
+    "stdout": {
+      "path": "logs/local-1.stdout",
+      "sha256": "ccf59bac9c52f0827670ca8bc5244977ecfb1f611bfea4f1be50ec7907ceb476"
+    },
+    "stderr": {
+      "path": "logs/local-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "argv": [
+      "/usr/bin/dpkg",
+      "--version"
+    ],
+    "exit_code": 0,
+    "timeout_seconds": 20,
+    "output_bound": 1048576,
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C"
+    },
+    "stdout": {
+      "path": "logs/local-2.stdout",
+      "sha256": "d744bd56001a1d2be1c647cb069e17cf2da7cc129b782c12f3bc13235ea200e9"
+    },
+    "stderr": {
+      "path": "logs/local-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

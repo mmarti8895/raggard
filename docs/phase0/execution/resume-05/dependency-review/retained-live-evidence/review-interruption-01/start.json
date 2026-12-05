@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=2886",
+    "--fsize=268435456",
+    "--",
+    "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/pg_ctl",
+    "-D",
+    "/tmp/raggard-resume-05/pg-lab/review-interruption-01/data",
+    "-l",
+    "/tmp/raggard-resume-05/pg-lab/review-interruption-01/postgres.log",
+    "-o",
+    "-c listen_addresses='' -c unix_socket_directories=/tmp/raggard-resume-05/pg-lab/review-interruption-01/socket -c unix_socket_permissions=0700 -c shared_buffers=32MB -c max_connections=8 -c jit=off -c work_mem=4MB -c max_parallel_workers=0 -c statement_timeout=5000 -c lock_timeout=2000 -c idle_in_transaction_session_timeout=5000 -c timezone=UTC -p 55433",
+    "-w",
+    "-t",
+    "10",
+    "start"
+  ],
+  "environment": {
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+    "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+  },
+  "exit_code": 0,
+  "output_limited": false,
+  "seconds": 0.118,
+  "stderr": "start.stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "start.stdout",
+  "stdout_sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+  "timed_out": false
+}

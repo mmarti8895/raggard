@@ -1,0 +1,1010 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Using an SBOM with Ubuntu VEX data" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://documentation.ubuntu.com/security/security-features/vex-sbom/" />
+<meta property="og:site_name" content="Ubuntu security documentation" />
+<meta property="og:description" content="An SBOM (Software Bill of Materials) gives you an inventory of every software package present in a container, system or application. Ubuntu’s OpenVEX data gives you the vulnerability and patch stat..." />
+<meta property="og:image" content="https://assets.ubuntu.com/v1/253da317-image-document-ubuntudocs.svg" />
+<meta property="og:image:alt" content="Ubuntu security documentation" />
+<meta name="description" content="An SBOM (Software Bill of Materials) gives you an inventory of every software package present in a container, system or application. Ubuntu’s OpenVEX data gives you the vulnerability and patch stat..." />
+
+    <meta property="article:modified_time" content="2026-04-29T16:24:15+00:00" /><link rel="index" title="Index" href="../../genindex/"><link rel="search" title="Search" href="../../search/"><link rel="next" title="Compliance automation" href="../../compliance/"><link rel="prev" title="vsftpd" href="../network/version-banners/vsftpd/">
+        <link rel="canonical" href="https://documentation.ubuntu.com/security/security-features/vex-sbom/">
+
+    <link rel="shortcut icon" href="../../_static/favicon.png"><!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>Using an SBOM with Ubuntu VEX data - Ubuntu security documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/config-options.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/contributors.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/related-links.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/terminal.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/youtube.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/pdf.css?v=0b1c5d40" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/project-specific.css?v=632a656e" />
+    <link rel="stylesheet" type="text/css" href="https://assets.ubuntu.com/v1/d86746ef-cookie_banner.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=022106c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/header.css?v=a8078839" />
+    <link rel="stylesheet" type="text/css" href="../../_static/github_issue_links.css?v=3d761185" />
+    <link rel="stylesheet" type="text/css" href="../../_static/furo_colors.css?v=4cd1adcf" />
+    
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="canonical-ubuntu-security-documentation" /><meta name="readthedocs-version-slug" content="latest" /><meta name="readthedocs-resolver-filename" content="/security-features/vex-sbom/" /><meta name="readthedocs-http-status" content="200" /></head>
+  <body>
+    <header id="header" class="p-navigation">
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js'
+      });
+      var f = d.getElementsByTagName(s)[0];
+      var j = d.createElement(s);
+      var dl = '';
+      if (l != 'dataLayer') {
+          dl = '&l=' + l;
+      }
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-KNX3CJC');
+  </script>
+
+  <div class="p-navigation__nav" role="menubar">
+
+    <ul class="p-navigation__links" role="menu">
+
+      <li>
+        <a class="p-logo" href="https://documentation.ubuntu.com" aria-current="page">
+          <img src="../../_static/tag.png" alt="Logo" class="p-logo-image">
+          <div class="p-logo-text p-heading--4">Ubuntu security documentation
+          </div>
+        </a>
+      </li>
+
+      <li class="nav-ubuntu-com">
+        <a href="https://documentation.ubuntu.com" class="p-navigation__link">documentation.ubuntu.com</a>
+      </li>
+
+      <li>
+        <a href="#" class="p-navigation__link nav-more-links">More resources</a>
+        <ul class="more-links-dropdown">
+
+          
+          <li>
+            <a href="https://discourse.ubuntu.com" class="p-navigation__sub-link p-dropdown__link">Discourse</a>
+          </li>
+          
+
+          
+
+          
+
+          
+          <li>
+            <a href="https://github.com/canonical/ubuntu-security-documentation" class="p-navigation__sub-link p-dropdown__link">GitHub</a>
+          </li>
+          
+
+        </ul>
+      </li>
+
+    </ul>
+  </div>
+</header>
+   
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../"><div class="brand">Ubuntu security documentation </div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../">
+  
+  <span class="sidebar-brand-text">Ubuntu security documentation </span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search/" role="search">
+    <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+    <input type="submit" value="Go">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+  <div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../software-integrity/">Software integrity</a><input aria-label="Toggle navigation of Software integrity" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../software-integrity/image-verification/">Ubuntu image integrity verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../software-integrity/archive-verification/">Ubuntu archive integrity verification</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../security-updates/">Security updates</a><input aria-label="Toggle navigation of Security updates" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../security-updates/esm/">Expanded Security Maintenance (ESM)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../security-updates/oval/">Ubuntu OVAL data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../security-updates/osv/">Ubuntu OSV data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../security-updates/vex/">Ubuntu VEX data</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../">Ubuntu security features</a><input aria-label="Toggle navigation of Ubuntu security features" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../security-features-overview/">Overview of security features</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../platform-protections/">Platform protections</a><input aria-label="Toggle navigation of Platform protections" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../platform-protections/cpu/">CPU features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../platform-protections/devices/">Devices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../platform-protections/secure-boot/">UEFI Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../platform-protections/trusted-platform-module/">Trusted Platform Module</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../privilege-restriction/">Privilege restriction</a><input aria-label="Toggle navigation of Privilege restriction" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../privilege-restriction/apparmor/">AppArmor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../privilege-restriction/cgroups/">cgroups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../privilege-restriction/snap-confinement/">Snap confinement</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../cryptography/">Cryptography</a><input aria-label="Toggle navigation of Cryptography" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cryptography/cloud-prng-seed/">Cloud PRNG seed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cryptography/legacy-tls/">Disable legacy TLS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cryptography/legacy-tls/#affected-libraries-and-configuration-changes">Affected libraries and configuration changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cryptography/legacy-tls/#legacy-tls-re-enablement-not-recommended">Legacy TLS re-enablement (not recommended)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cryptography/legacy-tls/#common-issues-and-troubleshooting">Common issues and troubleshooting</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cryptography/legacy-tls/#security-implications-and-best-practices">Security implications and best practices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cryptography/legacy-tls/#additional-resources">Additional resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cryptography/password-hashing/">Password hashing</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../cryptography/cryptographics-algorithm/">Cryptographic algorithms</a><input aria-label="Toggle navigation of Cryptographic algorithms" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../cryptography/cryptographics-algorithm/about-libraries/">Encryption libraries in Ubuntu</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../cryptography/cryptographics-algorithm/overview-algorithms/">Algorithms per Ubuntu release</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../process-memory/">Process and memory protections</a><input aria-label="Toggle navigation of Process and memory protections" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../process-memory/compiler-flags/">Default compiler and linker flags</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../process-memory/file-handling/">File handling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../process-memory/aslr/">Address Space Layout Randomization (ASLR)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../kernel-protections/">Kernel protections</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../storage/">Storage and filesystem</a><input aria-label="Toggle navigation of Storage and filesystem" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../storage/encrypted-lvm/">Encrypted LVM</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../storage/encryption-file/">File encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../storage/encryption-full-disk/">Full disk encryption (FDE)</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../network/">Network and firewalls</a><input aria-label="Toggle navigation of Network and firewalls" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../network/open-ports/">No open ports</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../network/syn-cookies/">SYN cookies</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../network/firewall/">Firewall</a><input aria-label="Toggle navigation of Firewall" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../network/firewall/nftables/">nftables</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../network/version-banners/">Daemon version banners</a><input aria-label="Toggle navigation of Daemon version banners" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../network/version-banners/apache2/">Apache2</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../network/version-banners/nginx/">Nginx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../network/version-banners/openssh-server/">OpenSSH Server</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../network/version-banners/vsftpd/">vsftpd</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Using an SBOM with Ubuntu VEX data</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../compliance/">Compliance automation</a><input aria-label="Toggle navigation of Compliance automation" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../compliance/usg/">Ubuntu Security Guide (USG)</a><input aria-label="Toggle navigation of Ubuntu Security Guide (USG)" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../compliance/usg/install-usg/">Install Ubuntu Security Guide</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../compliance/usg/cis/">CIS Benchmarks compliance</a><input aria-label="Toggle navigation of CIS Benchmarks compliance" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../compliance/usg/cis-benchmarks/">CIS Benchmarks and profiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../compliance/usg/cis-audit/">Auditing an Ubuntu system for CIS Benchmarks compliance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../compliance/usg/cis-comply/">Apply the CIS Benchmarks rules to the current system</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../compliance/usg/cis-customize/">Customizing CIS Benchmarks profiles</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../compliance/usg/disa/">DISA-STIG compliance</a><input aria-label="Toggle navigation of DISA-STIG compliance" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../compliance/usg/disa-audit/">Auditing an Ubuntu system for DISA-STIG compliance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../compliance/usg/disa-comply/">Apply the DISA-STIG rules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../compliance/usg/disa-customize/">Customize DISA-STIG profiles</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../compliance/fips/">FIPS 140 for Ubuntu</a><input aria-label="Toggle navigation of FIPS 140 for Ubuntu" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../compliance/fips/fips-overview/">Overview of FIPS-certified modules</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../compliance/fips/how-to-receive-news/">Contacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../compliance/fips/livepatch-and-fips/">FIPS and Livepatch</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../compliance/fips/how-to-install-ubuntu-with-fips/">Install FIPS mode alongside Ubuntu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../compliance/fips/how-to-switch-ubuntu-to-fips/">Enable FIPS mode on Ubuntu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../compliance/fips/how-to-enable-fips-with-fde/">FIPS mode with full disk encryption</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../compliance/fips/how-to-enable-wifi/">How to connect to Wi-Fi in FIPS mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../compliance/fips/how-to-troubleshoot/">Troubleshoot common issues</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../common-mistakes/">Common security mistakes</a><input aria-label="Toggle navigation of Common security mistakes" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../common-mistakes/deb-download-archive/">Direct downloading of .debs from the archive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../common-mistakes/deb-download-untrusted/">Downloading .debs from untrusted sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../common-mistakes/unnecessarily-open-ports/">Unnecessarily open ports</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../common-mistakes/disabling-apparmor/">Disabling AppArmor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../common-mistakes/dangerous-sysctls/">Dangerous sysctls</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../common-mistakes/unnecessary-packages/">Unnecessary packages</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="using-an-sbom-with-ubuntu-vex-data">
+<h1>Using an SBOM with Ubuntu VEX data<a class="headerlink" href="#using-an-sbom-with-ubuntu-vex-data" title="Link to this heading">¶</a></h1>
+<p>An SBOM (Software Bill of Materials) gives you an inventory of every software
+package present in a container, system or application. Ubuntu’s OpenVEX data
+gives you the vulnerability and patch status for every package in the Ubuntu
+archive. Cross-referencing the two produces an accurate, up-to-date list of
+open vulnerabilities for any Ubuntu-based system or workload.</p>
+<p>This guide explains how to perform that cross-reference: how to obtain Ubuntu
+VEX data, how to identify packages using Package URLs (PURLs), and how to match
+them to find open vulnerabilities.</p>
+<section id="why-use-ubuntu-vex-data-rather-than-a-generic-vulnerability-database">
+<h2>Why use Ubuntu VEX data rather than a generic vulnerability database?<a class="headerlink" href="#why-use-ubuntu-vex-data-rather-than-a-generic-vulnerability-database" title="Link to this heading">¶</a></h2>
+<p>Generic vulnerability databases (such as the NVD or GitHub Advisory Database) report
+vulnerabilities at the level of the upstream software component.
+They may flag a vulnerability as affecting <code class="docutils literal notranslate"><span class="pre">curl</span></code> without accounting for whether
+the version shipped in Ubuntu is actually vulnerable.
+The Ubuntu Security team regularly applies targeted patches,
+backports fixes, or determines that upstream vulnerabilities do not affect the
+Ubuntu build. Thus, the following scenarios are common:</p>
+<ul class="simple">
+<li><p>A vulnerability may be listed as “affected” in the NVD but “not affected” in Ubuntu
+because the vulnerable code path is absent from the Ubuntu package or has
+already been patched.</p></li>
+<li><p>A vulnerability may already be fixed in an Ubuntu security update whose status does not
+yet propagate to third-party databases. Those updates result in version bumps
+with <cite>+ubuntuX.Y</cite> suffixes, which are not recognized by generic databases.</p></li>
+</ul>
+<p>Ubuntu’s VEX data reflects the <strong>actual, current status</strong> of each vulnerability for each
+specific Ubuntu package version as tracked by the Ubuntu CVE Tracker (UCT). It
+is the most accurate single source for Ubuntu-specific vulnerability
+intelligence, and avoids both false positives and false negatives compared to
+generic databases.</p>
+</section>
+<section id="scope">
+<h2>Scope<a class="headerlink" href="#scope" title="Link to this heading">¶</a></h2>
+<p>This guide covers vulnerability information for software installed from the
+Ubuntu archive in Debian binary package (<code class="docutils literal notranslate"><span class="pre">.deb</span></code>) format, including:</p>
+<ul class="simple">
+<li><p>Packages installed via <code class="docutils literal notranslate"><span class="pre">apt</span></code> on Ubuntu systems.</p></li>
+<li><p>Packages included in Ubuntu-based container images.</p></li>
+<li><p>Packages included in snap builds that include Debian packages from the Ubuntu archive.</p></li>
+<li><p>Any software built from Ubuntu source packages.</p></li>
+</ul>
+<p>VEX data is published for all supported Ubuntu releases. Non-Ubuntu packages
+present in your SBOM (for example, packages from a third-party repository or
+compiled from source) will not have matching entries in the Ubuntu VEX data.</p>
+</section>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<p>To follow this guide you need:</p>
+<ul class="simple">
+<li><p>An SBOM in a machine-readable format such as CycloneDX JSON or SPDX JSON,
+<strong>or</strong> the name and installed version of the Ubuntu packages you want to
+check, along with the Ubuntu release information.</p></li>
+<li><p>The Ubuntu VEX data, obtained as described below.</p></li>
+<li><p>(Optional) A JSON parsing tool such as <code class="docutils literal notranslate"><span class="pre">jq</span></code> or Python 3 for querying the data.</p></li>
+</ul>
+</section>
+<section id="obtaining-ubuntu-vex-data">
+<h2>Obtaining Ubuntu VEX data<a class="headerlink" href="#obtaining-ubuntu-vex-data" title="Link to this heading">¶</a></h2>
+<p>Ubuntu’s VEX data is published in OpenVEX JSON format. There are two official
+sources:</p>
+<ul class="simple">
+<li><p>The <a class="reference external" href="https://security-metadata.canonical.com/vex/">Canonical security metadata page</a>, which provides a
+compressed tarball of all vulnerability records, updated continuously as vulnerability
+assessments are made or changed.</p></li>
+<li><p>The <a class="reference external" href="https://github.com/canonical/ubuntu-security-notices">Ubuntu Security Notices GitHub repository</a>, under the <code class="docutils literal notranslate"><span class="pre">vex</span></code>
+directory, with an individual JSON file for each CVE.</p></li>
+</ul>
+<p>Download and extract the tarball. The exact file name is listed on the metadata
+page:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://security-metadata.canonical.com/vex/vex-all.tar.xz
+mkdir<span class="w"> </span>-p<span class="w"> </span>ubuntu-vex<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>tar<span class="w"> </span>-xf<span class="w"> </span>vex-all.tar.xz<span class="w"> </span>-C<span class="w"> </span>ubuntu-vex
+</pre></div>
+</div>
+<p>Once extracted, the data is organised as one JSON file per CVE under
+<code class="docutils literal notranslate"><span class="pre">vex/cve/&lt;year&gt;/</span></code>.</p>
+<p>Due to the size of the <cite>ubuntu-security-notices</cite> repository, the most practical
+solution for a local setup is to download the tarball and perform queries
+against the extracted JSON files. The rest of this guide assumes you have the
+VEX data available locally through extraction from the tarball,
+but you can also query the GitHub repository directly if preferred.</p>
+<section id="matching-against-an-sbom-created-at-a-point-in-time">
+<h3>Matching against an SBOM created at a point in time<a class="headerlink" href="#matching-against-an-sbom-created-at-a-point-in-time" title="Link to this heading">¶</a></h3>
+<p>VEX data is updated continuously. If you are auditing an SBOM that was
+generated at a specific point in the past, using the current VEX data may
+report vulnerabilities that did not exist yet when the SBOM was created, or
+miss vulnerabilities that have since been resolved. To reproduce the
+vulnerability state as it was when the SBOM was generated, check out the
+<code class="docutils literal notranslate"><span class="pre">ubuntu-security-notices</span></code> repository at the corresponding commit.</p>
+<p>Clone the repository (using <code class="docutils literal notranslate"><span class="pre">--filter=blob:none</span></code> to avoid downloading the
+full history of large files):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>--filter<span class="o">=</span>blob:none<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/canonical/ubuntu-security-notices.git
+<span class="nb">cd</span><span class="w"> </span>ubuntu-security-notices
+</pre></div>
+</div>
+<p>Find the commit that was current at the time the SBOM was created. If the SBOM
+records its creation timestamp, use it directly with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--before<span class="o">=</span><span class="s2">"2024-11-01T00:00:00Z"</span><span class="w"> </span>-1
+</pre></div>
+</div>
+<p>Check out the repository at that commit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>&lt;commit-hash&gt;
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">vex/</span></code> directory now reflects the vulnerability data as it was at that
+point in time. Run your cross-reference queries against <code class="docutils literal notranslate"><span class="pre">vex/cve/</span></code> as usual.</p>
+<p>To return to the latest data afterwards:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>main
+</pre></div>
+</div>
+</section>
+</section>
+<section id="identifying-packages-working-with-purls">
+<h2>Identifying packages: working with PURLs<a class="headerlink" href="#identifying-packages-working-with-purls" title="Link to this heading">¶</a></h2>
+<p>Both Ubuntu’s VEX data and modern SBOMs use <a class="reference external" href="https://github.com/package-url/purl-spec">Package URLs (PURLs)</a> to uniquely identify packages.
+A PURL for an Ubuntu Debian package takes the form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>pkg:deb/ubuntu/&lt;name&gt;@&lt;version&gt;?arch=&lt;arch&gt;&amp;distro=&lt;distro&gt;
+</pre></div>
+</div>
+<p>For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.23?arch=amd64&amp;distro=jammy
+</pre></div>
+</div>
+<p>The qualifiers (<code class="docutils literal notranslate"><span class="pre">?arch=…</span></code> and <code class="docutils literal notranslate"><span class="pre">&amp;distro=…</span></code>) are optional in the PURL specification, and some
+tools omit them. The version field must be <strong>the full Debian version string</strong>,
+including the revision suffix (for example, <code class="docutils literal notranslate"><span class="pre">-1ubuntu1.23</span></code>), to uniquely
+identify the package build successfully.</p>
+<section id="extracting-purls-from-your-sbom">
+<h3>Extracting PURLs from your SBOM<a class="headerlink" href="#extracting-purls-from-your-sbom" title="Link to this heading">¶</a></h3>
+<p>If your SBOM already contains PURLs for Ubuntu packages, extract them before
+matching against the VEX data.</p>
+<p><strong>CycloneDX JSON</strong> example component entry:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"library"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"curl"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7.81.0-1ubuntu1.23"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"purl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.23?arch=amd64&amp;distro=jammy"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Extract all Ubuntu package PURLs from a CycloneDX SBOM with <code class="docutils literal notranslate"><span class="pre">jq</span></code> or similar JSON query tool:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.. | objects | .purl? | select(. and startswith("pkg:deb/ubuntu/"))'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>sbom.cdx.json
+</pre></div>
+</div>
+<p><strong>SPDX JSON</strong> example package entry:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"SPDXID"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SPDXRef-curl"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"curl"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"versionInfo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7.81.0-1ubuntu1.23"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"externalRefs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"referenceCategory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PACKAGE-MANAGER"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"referenceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"purl"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"referenceLocator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.23?arch=amd64&amp;distro=jammy"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Extract all Ubuntu package PURLs from an SPDX SBOM with <code class="docutils literal notranslate"><span class="pre">jq</span></code> or similar JSON query tool:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.packages[].externalRefs[]? |</span>
+<span class="s1">  select(.referenceType == "purl" and</span>
+<span class="s1">         (.referenceLocator | startswith("pkg:deb/ubuntu/"))) |</span>
+<span class="s1">  .referenceLocator'</span><span class="w"> </span>sbom.spdx.json
+</pre></div>
+</div>
+</section>
+<section id="constructing-a-purl-from-sbom-fields-when-no-purl-is-present">
+<h3>Constructing a PURL from SBOM fields when no PURL is present<a class="headerlink" href="#constructing-a-purl-from-sbom-fields-when-no-purl-is-present" title="Link to this heading">¶</a></h3>
+<p>If your SBOM contains Ubuntu packages without a <code class="docutils literal notranslate"><span class="pre">purl</span></code> external
+reference, you can construct one from the standard package fields.
+The minimum required fields are <code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">versionInfo</span></code>. Architecture
+and distro allow a more precise PURL as there might be the same package version in two
+different Ubuntu releases, or a specific architecture might be vulnerable while another is not.
+However, those fields are optional for VEX matching (see <a class="reference internal" href="#purl-matching-considerations">PURL matching considerations</a> below).</p>
+<p><strong>SPDX JSON</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">versionInfo</span></code> are top-level fields on every SPDX package
+entry. To extract them for all packages that lack a PURL:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.packages[] |</span>
+<span class="s1">  select(</span>
+<span class="s1">    ((.externalRefs // []) |</span>
+<span class="s1">     map(select(.referenceType == "purl")) |</span>
+<span class="s1">     length) == 0</span>
+<span class="s1">  ) |</span>
+<span class="s1">  "\(.name)\t\(.versionInfo)"'</span><span class="w"> </span>sbom.spdx.json
+</pre></div>
+</div>
+<p>Architecture is not a top-level SPDX field. It may appear in places like these:</p>
+<ul>
+<li><p>A CPE 2.3 external reference, in the <code class="docutils literal notranslate"><span class="pre">target_hw</span></code> position (the twelfth
+colon-delimited field):</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"referenceCategory"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SECURITY"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"referenceType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpe23Type"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"referenceLocator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cpe:2.3:a:haxx:curl:7.81.0-1ubuntu1.23:*:*:*:*:*:amd64:*"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>A package annotation whose <code class="docutils literal notranslate"><span class="pre">comment</span></code> contains the architecture, for
+example <code class="docutils literal notranslate"><span class="pre">arch=amd64</span></code>.</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"annotationType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"OTHER"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"annotator"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tool: sbom-generator"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"comment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"arch=amd64"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>The Ubuntu release codename (for example, <code class="docutils literal notranslate"><span class="pre">jammy</span></code>) is not stored per-package
+in SPDX. It is typically recorded in one of these locations:</p>
+<ul class="simple">
+<li><p>A top-level <code class="docutils literal notranslate"><span class="pre">packages</span></code> entry for the operating system itself, whose
+<code class="docutils literal notranslate"><span class="pre">name</span></code> is <code class="docutils literal notranslate"><span class="pre">ubuntu</span></code> and whose <code class="docutils literal notranslate"><span class="pre">versionInfo</span></code> contains the codename or
+version number.</p></li>
+<li><p>A document-level annotation on the SBOM.</p></li>
+</ul>
+<p><strong>CycloneDX JSON</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">name</span></code> and <code class="docutils literal notranslate"><span class="pre">version</span></code> are top-level fields on every CycloneDX component
+entry. To extract them for all components that lack a <code class="docutils literal notranslate"><span class="pre">purl</span></code> field:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.components[] |</span>
+<span class="s1">  select(.purl == null or .purl == "") |</span>
+<span class="s1">  "\(.name)\t\(.version)"'</span><span class="w"> </span>sbom.cdx.json
+</pre></div>
+</div>
+<p>Architecture in CycloneDX is stored in the <code class="docutils literal notranslate"><span class="pre">properties</span></code> array. Common
+property names used by SBOM generators include <code class="docutils literal notranslate"><span class="pre">arch</span></code>, <code class="docutils literal notranslate"><span class="pre">dpkg:architecture</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">syft:package:arch</span></code>. For example:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"curl"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"7.81.0-1ubuntu1.23"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dpkg:architecture"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"amd64"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Extract the architecture from the <code class="docutils literal notranslate"><span class="pre">dpkg:architecture</span></code> property with <code class="docutils literal notranslate"><span class="pre">jq</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.components[] |</span>
+<span class="s1">  select(.purl == null or .purl == "") |</span>
+<span class="s1">  .name as $name |</span>
+<span class="s1">  ((.properties // [])[] | select(.name == "dpkg:architecture") | .value) as $arch |</span>
+<span class="s1">  "\($name)\t\($arch)"'</span><span class="w"> </span>sbom.cdx.json
+</pre></div>
+</div>
+<p>The Ubuntu release codename is not stored per-component in CycloneDX. It is
+typically found in one of these locations:</p>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">metadata.component</span></code> object, which describes the subject of the SBOM
+(for example, the container image or system). Its <code class="docutils literal notranslate"><span class="pre">name</span></code> or <code class="docutils literal notranslate"><span class="pre">version</span></code>
+field may contain the Ubuntu codename or version string.</p></li>
+<li><p>A component of <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">operating-system</span></code> in the <code class="docutils literal notranslate"><span class="pre">components</span></code> array,
+whose <code class="docutils literal notranslate"><span class="pre">name</span></code> is <code class="docutils literal notranslate"><span class="pre">ubuntu</span></code> and whose <code class="docutils literal notranslate"><span class="pre">version</span></code> contains the codename.</p></li>
+</ul>
+<p>Extract the distro codename from an operating-system component with <code class="docutils literal notranslate"><span class="pre">jq</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>jq<span class="w"> </span>-r<span class="w"> </span><span class="s1">'.components[] |</span>
+<span class="s1">  select(.type == "operating-system" and (.name | ascii_downcase | startswith("ubuntu"))) |</span>
+<span class="s1">  .version'</span><span class="w"> </span>sbom.cdx.json
+</pre></div>
+</div>
+<p>Once you have the name, version, architecture, and distro, assemble the PURL
+in the form <code class="docutils literal notranslate"><span class="pre">pkg:deb/ubuntu/&lt;name&gt;&#64;&lt;version&gt;?arch=&lt;arch&gt;&amp;distro=&lt;distro&gt;</span></code>.</p>
+</section>
+</section>
+<section id="finding-open-vulnerabilities">
+<h2>Finding open vulnerabilities<a class="headerlink" href="#finding-open-vulnerabilities" title="Link to this heading">¶</a></h2>
+<p>With a list of PURLs and the Ubuntu VEX data, you can determine which vulnerabilities
+affect your packages. The algorithm is:</p>
+<ol class="arabic simple">
+<li><p>For each PURL in your package list:</p>
+<ol class="loweralpha simple">
+<li><p>Search the VEX data for statements where a product <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> matches your
+PURL (ignoring the <code class="docutils literal notranslate"><span class="pre">?arch=…</span></code> qualifier if needed for robustness).</p></li>
+<li><p>From the matching statements, keep only those with status <code class="docutils literal notranslate"><span class="pre">affected</span></code>
+or <code class="docutils literal notranslate"><span class="pre">under_investigation</span></code>. These represent open vulnerabilities.</p></li>
+<li><p>Record the vulnerability name, status, and any available notes.</p></li>
+</ol>
+</li>
+<li><p>Report the collected vulnerabilities as the open vulnerability list.</p></li>
+</ol>
+<section id="purl-matching-considerations">
+<span id="id1"></span><h3>PURL matching considerations<a class="headerlink" href="#purl-matching-considerations" title="Link to this heading">¶</a></h3>
+<p>When comparing PURLs from your SBOM with those in the VEX data, keep in mind:</p>
+<ul class="simple">
+<li><p><strong>Qualifiers</strong> (the <code class="docutils literal notranslate"><span class="pre">?key=value</span></code> part) are optional. Implementations
+should compare PURLs with qualifiers stripped unless explicitly filtering by
+architecture.</p></li>
+<li><p><strong>Case sensitivity:</strong> The PURL scheme (<code class="docutils literal notranslate"><span class="pre">pkg</span></code>) and type (<code class="docutils literal notranslate"><span class="pre">deb</span></code>) are case-insensitive; the
+package name and version are case-sensitive.</p></li>
+<li><p><strong>Exact version match:</strong> Each VEX statement records a specific package
+version. Using a different version string (for example, a shortened one)
+will not match.</p></li>
+</ul>
+<p>Instead of handling these edge cases manually with string operations, the
+upstream <a class="reference external" href="https://github.com/package-url/packageurl-python">packageurl-python</a>
+library provides spec-compliant parsing and normalisation. Install it with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>packageurl-python
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">PackageURL.from_string()</span></code> parses any PURL string into its structured
+components (<code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">namespace</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">qualifiers</span></code>,
+<code class="docutils literal notranslate"><span class="pre">subpath</span></code>), handling case normalisation and encoding according to the spec.</p>
+<p>This makes it straightforward to compare two PURLs while intentionally
+ignoring qualifiers:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">packageurl</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageURL</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">purl_key</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return a comparable (type, namespace, name, version) tuple from a PURL string.</span>
+
+<span class="sd">    Qualifiers and subpath are intentionally excluded so that</span>
+<span class="sd">    ``pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.23?arch=amd64&amp;distro=jammy`` and</span>
+<span class="sd">    ``pkg:deb/ubuntu/curl@7.81.0-1ubuntu1.23`` compare as equal.</span>
+<span class="sd">    Returns None for unparseable PURLs.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">PackageURL</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">namespace</span> <span class="ow">or</span> <span class="s1">''</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+</pre></div>
+</div>
+<p>The Python example below uses this approach.</p>
+</section>
+<section id="example-automated-search-with-python">
+<h3>Example: automated search with Python<a class="headerlink" href="#example-automated-search-with-python" title="Link to this heading">¶</a></h3>
+<p>The following Python function accepts either a list of PURLs
+(which can either be retrieved by an SBOM or be provided in a plaintext file),
+and reports all open vulnerabilities from the Ubuntu VEX data directory.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""Cross-reference an SBOM or PURL list with Ubuntu VEX data.</span>
+
+<span class="sd">Requires: pip install packageurl-python</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">packageurl</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageURL</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">find_open_vulnerabilities</span><span class="p">(</span><span class="n">purls</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">vex_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Return open vulnerabilities from VEX data matching the given PURLs."""</span>
+    <span class="n">targets</span> <span class="o">=</span> <span class="p">{</span><span class="n">purl_key</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">purls</span><span class="p">}</span> <span class="o">-</span> <span class="p">{</span><span class="kc">None</span><span class="p">}</span>
+    <span class="n">findings</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">vex_file</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="n">vex_dir</span><span class="p">)</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s1">'*.json'</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">vex_file</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">JSONDecodeError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
+            <span class="k">continue</span>
+
+        <span class="k">for</span> <span class="n">statement</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'statements'</span><span class="p">,</span> <span class="p">[]):</span>
+            <span class="k">if</span> <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'status'</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'affected'</span><span class="p">,</span> <span class="s1">'under_investigation'</span><span class="p">):</span>
+                <span class="k">continue</span>
+
+            <span class="k">for</span> <span class="n">product</span> <span class="ow">in</span> <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'products'</span><span class="p">,</span> <span class="p">[]):</span>
+                <span class="k">if</span> <span class="n">purl_key</span><span class="p">(</span><span class="n">product</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'@id'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+                    <span class="n">vuln</span> <span class="o">=</span> <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'vulnerability'</span><span class="p">,</span> <span class="p">{})</span>
+                    <span class="n">findings</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                        <span class="s1">'cve'</span><span class="p">:</span> <span class="n">vuln</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'name'</span><span class="p">,</span> <span class="s1">'unknown'</span><span class="p">),</span>
+                        <span class="s1">'purl'</span><span class="p">:</span> <span class="n">product</span><span class="p">[</span><span class="s1">'@id'</span><span class="p">],</span>
+                        <span class="s1">'status'</span><span class="p">:</span> <span class="n">statement</span><span class="p">[</span><span class="s1">'status'</span><span class="p">],</span>
+                        <span class="s1">'notes'</span><span class="p">:</span> <span class="p">(</span>
+                            <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'status_notes'</span><span class="p">)</span>
+                            <span class="ow">or</span> <span class="n">statement</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'action_statement'</span><span class="p">)</span>
+                            <span class="ow">or</span> <span class="s1">''</span>
+                        <span class="p">),</span>
+                    <span class="p">})</span>
+                    <span class="k">break</span>  <span class="c1"># No need to check other products in this statement</span>
+
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">findings</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s1">'cve'</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="interpreting-the-results">
+<h2>Interpreting the results<a class="headerlink" href="#interpreting-the-results" title="Link to this heading">¶</a></h2>
+<p>Each result will then contain a CVE identifier, a status value from the Ubuntu CVE
+Tracker, and (where available) advisory notes. The statuses relevant to open
+vulnerabilities are:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">affected</span></code></p></td>
+<td><p>The package is confirmed vulnerable. Either a fix has not yet been
+released, or the Ubuntu Security team has decided not to fix the issue
+in this release.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">under_investigation</span></code></p></td>
+<td><p>The vulnerability has been acknowledged but the Ubuntu Security team
+has not yet completed its assessment for this specific package version.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For completeness, the statuses filtered out (because they represent resolved
+vulnerabilities) are:</p>
+<div class="table-wrapper colwidths-given docutils container">
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fixed</span></code></p></td>
+<td><p>A security update has been released. Installing the update resolves the
+vulnerability.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">not_affected</span></code></p></td>
+<td><p>The package is not vulnerable, for example because the vulnerable code
+path is absent from the Ubuntu build, the upstream version is not affected,
+or the package does not exist in this release.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="severity-information">
+<h3>Severity information<a class="headerlink" href="#severity-information" title="Link to this heading">¶</a></h3>
+<p>The OpenVEX specification does not include a standard severity field. Ubuntu’s
+VEX data encodes severity information within the <code class="docutils literal notranslate"><span class="pre">status_notes</span></code> or
+<code class="docutils literal notranslate"><span class="pre">action_statement</span></code> fields in a programmatically parsable format, following the
+<a class="reference external" href="https://ubuntu.com/security/cves/about#priority">Ubuntu Priority schema</a>
+(critical, high, medium, low, negligible). Refer to
+<a class="reference internal" href="../../security-updates/vex/#vex-limitations-of-the-standard"><span class="std std-ref">Limitations of the standard</span></a> in the
+Ubuntu VEX data documentation for the exact encoding and how to extract
+severity programmatically.</p>
+</section>
+</section>
+<section id="example-use-cases">
+<h2>Example use cases<a class="headerlink" href="#example-use-cases" title="Link to this heading">¶</a></h2>
+<p>A <strong>security operations or compliance team</strong> managing a fleet of Ubuntu systems
+can export an SBOM from each host or image, cross-reference the package list
+against the VEX data, and immediately identify which systems carry unpatched
+vulnerabilities. Filtering by <code class="docutils literal notranslate"><span class="pre">affected</span></code> status and Ubuntu priority gives a
+ranked remediation backlog without sifting through false positives from
+generic scanners.</p>
+<p>An <strong>application security engineer</strong> reviewing an Ubuntu-based container image
+before a production release can run the same cross-reference against the image
+SBOM to produce a precise list of open vulnerabilities, their severity, and their current
+fix status.</p>
+<p>A <strong>security scanner developer</strong> integrating Ubuntu support into a scanning tool
+can replace or augment NVD lookups with Ubuntu VEX data to provide
+Ubuntu-specific verdicts. Rather than flagging every vulnerability that touches an
+upstream package name, the tool surfaces only those entries where Ubuntu’s own
+assessment confirms the package version in question is <code class="docutils literal notranslate"><span class="pre">affected</span></code> or
+<code class="docutils literal notranslate"><span class="pre">under_investigation</span></code>.</p>
+</section>
+<section id="further-information">
+<h2>Further information<a class="headerlink" href="#further-information" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://documentation.ubuntu.com/security/security-updates/vex/">Ubuntu VEX data documentation</a>
+— full reference for the VEX data format, available data types, and how
+vulnerability statuses are assigned.</p></li>
+<li><p><a class="reference external" href="https://documentation.ubuntu.com/security/security-updates/#data-feeds">Ubuntu security data feeds</a>
+— overview of all machine-readable security data published by Canonical,
+including VEX, OVAL, and OSV.</p></li>
+<li><p><a class="reference external" href="https://openvex.dev/">OpenVEX specification</a> — the upstream specification
+that Ubuntu’s VEX data conforms to.</p></li>
+<li><p><a class="reference external" href="https://github.com/openvex/vexctl">vexctl</a> — the OpenSSF open source CLI
+for creating, applying, and filtering OpenVEX documents.</p></li>
+<li><p><a class="reference external" href="https://github.com/package-url/purl-spec">PURL specification</a> — the
+Package URL standard used to identify packages in both SBOMs and VEX data.</p></li>
+<li><p><a class="reference external" href="https://cyclonedx.org/">CycloneDX</a> — a widely used SBOM format with
+built-in support for VEX integration.</p></li>
+<li><p><a class="reference external" href="https://spdx.dev/">SPDX</a> — the ISO-standardised SBOM format.</p></li>
+<li><p><a class="reference external" href="https://ubuntu.com/security/cves">Ubuntu CVE Tracker</a> — the upstream
+source of the vulnerability data published in VEX format.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+   <div class="related-pages">
+  
+  
+  
+  <a class="next-page" href="../../compliance/">
+        <div class="page-info">
+          <div class="context">
+            <span>Next</span>
+          </div>
+          <div class="title">Compliance automation</div>
+        </div>
+        <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+      </a>
+    <a class="prev-page" href="../network/version-banners/vsftpd/">
+        <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+        <div class="page-info">
+          <div class="context">
+            <span>Previous</span>
+          </div>
+          
+            <div class="title">vsftpd</div>
+          
+        </div>
+      </a>
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div class="copyright">
+        &copy; 2026 CC-BY-SA, Canonical Ltd.
+    </div><div class="license">
+        This page is licensed under <a href="https://github.com/canonical/ubuntu-security-documentation/blob/main/README.md">CC-BY-SA-3.0</a>
+      </div><div class="last-updated">
+      Last updated on Apr 29, 2026</div>
+  </div>
+  <div>
+   
+  </div>
+  <div class="right-details"><a href="" class="js-revoke-cookie-manager muted-link">Manage your tracker settings</a></div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+<div class="toc-sticky toc-scroll">
+   
+    <div class="toc-title-container">
+      <span class="toc-title">
+       Contents
+      </span>
+    </div>
+    <div class="toc-tree-container">
+      <div class="toc-tree">
+        <ul>
+<li><a class="reference internal" href="#">Using an SBOM with Ubuntu VEX data</a><ul>
+<li><a class="reference internal" href="#why-use-ubuntu-vex-data-rather-than-a-generic-vulnerability-database">Why use Ubuntu VEX data rather than a generic vulnerability database?</a></li>
+<li><a class="reference internal" href="#scope">Scope</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#obtaining-ubuntu-vex-data">Obtaining Ubuntu VEX data</a><ul>
+<li><a class="reference internal" href="#matching-against-an-sbom-created-at-a-point-in-time">Matching against an SBOM created at a point in time</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#identifying-packages-working-with-purls">Identifying packages: working with PURLs</a><ul>
+<li><a class="reference internal" href="#extracting-purls-from-your-sbom">Extracting PURLs from your SBOM</a></li>
+<li><a class="reference internal" href="#constructing-a-purl-from-sbom-fields-when-no-purl-is-present">Constructing a PURL from SBOM fields when no PURL is present</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#finding-open-vulnerabilities">Finding open vulnerabilities</a><ul>
+<li><a class="reference internal" href="#purl-matching-considerations">PURL matching considerations</a></li>
+<li><a class="reference internal" href="#example-automated-search-with-python">Example: automated search with Python</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#interpreting-the-results">Interpreting the results</a><ul>
+<li><a class="reference internal" href="#severity-information">Severity information</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#example-use-cases">Example use cases</a></li>
+<li><a class="reference internal" href="#further-information">Further information</a></li>
+</ul>
+</li>
+</ul>
+
+      </div>
+    </div>
+   
+    
+  </div>
+
+    </aside>
+  </div>
+</div><script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=a5603611"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=25066c07"></script>
+    <script src="../../_static/config-options.js"></script>
+    <script src="../../_static/contributors.js"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="https://assets.ubuntu.com/v1/287a5e8f-bundle.js"></script>
+    <script src="../../_static/header-nav.js?v=e117ad08"></script>
+    <script src="../../_static/github_issue_links.js?v=355d2de4"></script>
+    
+<script>
+  const github_url = "https://github.com/canonical/ubuntu-security-documentation";
+  const feedback_link = "";
+</script>
+</body>
+</html>

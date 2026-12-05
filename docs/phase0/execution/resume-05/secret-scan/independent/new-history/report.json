@@ -1,0 +1,1344 @@
+{
+  "acceptance_criteria": [
+    "Each committed candidate verified against exact blob and artifact bytes",
+    "All70 retained files bound to scoped scans",
+    "No candidate values disclosed"
+  ],
+  "all_candidate_json_fields_match_current_files": true,
+  "all_new_candidate_blobs_match_current_files": false,
+  "all_new_candidate_files_match_prior_verified_bytes": true,
+  "categories": {
+    "artifact_digest": 9,
+    "source_member_digest": 10
+  },
+  "changes": "Reports/probes only under /tmp/raggard-resume-05/secret-triage/new-history.",
+  "counts": {
+    "false_positive": 19,
+    "real_secret": 0,
+    "unresolved": 0
+  },
+  "coverage_accounting": {
+    "additional_committed_occurrences": 19,
+    "additional_scoped_scan_candidates": 0,
+    "prior_classified_occurrences": 57,
+    "total_classified_occurrences_across_passes": 76,
+    "unique_value_claim": false
+  },
+  "dependencies": [
+    "Prior 57-occurrence triage",
+    "New-commit redacted scanner report",
+    "70-file retention mapping"
+  ],
+  "from_head": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+  "input_findings_sha256": "7329e4bd33ee58d9179a9e411b64cd3ff4e25226228df9dc6a368ad1106fd28c",
+  "input_run_sha256": "8064a681c75d12cef810b099b1e97c8c8fc6a7967f9022ddb6c7a1adaeb4c0de",
+  "limitations": "One local commit range and two retained synthetic-evidence directories. Earlier classifications remain separate evidence. No full rescan, remote fetch or universal absence claim.",
+  "new_commit_count": 1,
+  "non_goals": [
+    "Old49 rescan",
+    "Browser/auth registry/transcript access",
+    "Network calls",
+    "Main-tree edits",
+    "Scanner suppression",
+    "Universal absence claim"
+  ],
+  "observed_at_utc": "2026-12-05T05:40:01.350897+00:00",
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024",
+    "SECURITY.md credential isolation and no suppression"
+  ],
+  "results": [
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/_authlock.py",
+        "installed_file_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/_authlock.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 0,
+      "line": 21,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 21,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/access.py",
+        "installed_file_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/access.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 1,
+      "line": 25,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 25,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/auth.py",
+        "installed_file_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/auth.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 2,
+      "line": 27,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 27,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/authkit.py",
+        "installed_file_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/authkit.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 3,
+      "line": 28,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 28,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/credentials.py",
+        "installed_file_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/credentials.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 4,
+      "line": 36,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 36,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [
+        "subsequent_observations"
+      ],
+      "current_file_sha256": "bb238cf97585cafaaa22cb0d97a63d303817d3e08da2d405c3033aae8e49d753",
+      "evidence": {
+        "digest_matches_committed_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "current_oauth_source_sha256",
+        "subject": "evaluation/oauth/oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+      },
+      "file": "docs/phase0/execution/resume-05/external-head-change.json",
+      "file_sha256": "23b33491cc335dfa12458b613c574a75951da827df3f7a76c4b8946b2c147579",
+      "historical_blob_matches_current_file": false,
+      "index": 5,
+      "line": 7,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "docs/phase0/execution/resume-05/external-head-change.json",
+          "file_sha256": "23b33491cc335dfa12458b613c574a75951da827df3f7a76c4b8946b2c147579",
+          "line": 7,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "f98aaff0b908c42ccede1faa51683e1ad7bc71847e985fa0a71fcfdb55208031",
+      "evidence": {
+        "digest_matches_committed_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "green-oauth-tests.log",
+        "subject": "docs/phase0/execution/resume-05/oauth-issuer-review/green-oauth-tests.log",
+        "subject_commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+        "subject_sha256": "3d51e1ff3757713752ec4704a7c11efc114480ac91ad9a4ef3aabcf17d09ed5f"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-issuer-review/artifact-manifest.json",
+      "file_sha256": "f98aaff0b908c42ccede1faa51683e1ad7bc71847e985fa0a71fcfdb55208031",
+      "historical_blob_matches_current_file": true,
+      "index": 6,
+      "line": 10,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "artifact-manifest.json",
+          "file_sha256": "f98aaff0b908c42ccede1faa51683e1ad7bc71847e985fa0a71fcfdb55208031",
+          "line": 10,
+          "scope": "issuer_review"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "evidence": {
+        "digest_matches_committed_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "base/oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-issuer-review/base/oauth_eval.py",
+        "subject_commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+        "subject_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-issuer-review/hashes.json",
+      "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "historical_blob_matches_current_file": true,
+      "index": 7,
+      "line": 2,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "hashes.json",
+          "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+          "line": 2,
+          "scope": "issuer_review"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "evidence": {
+        "digest_matches_committed_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "base/tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-issuer-review/base/tests/test_oauth_eval.py",
+        "subject_commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+        "subject_sha256": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-issuer-review/hashes.json",
+      "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "historical_blob_matches_current_file": true,
+      "index": 8,
+      "line": 3,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "hashes.json",
+          "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+          "line": 3,
+          "scope": "issuer_review"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "evidence": {
+        "digest_matches_committed_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "candidate/oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-issuer-review/candidate/oauth_eval.py",
+        "subject_commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+        "subject_sha256": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-issuer-review/hashes.json",
+      "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "historical_blob_matches_current_file": true,
+      "index": 9,
+      "line": 7,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "hashes.json",
+          "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+          "line": 7,
+          "scope": "issuer_review"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "evidence": {
+        "digest_matches_committed_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "candidate/tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-issuer-review/candidate/tests/test_oauth_eval.py",
+        "subject_commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+        "subject_sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-issuer-review/hashes.json",
+      "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "historical_blob_matches_current_file": true,
+      "index": 10,
+      "line": 8,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "hashes.json",
+          "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+          "line": 8,
+          "scope": "issuer_review"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+      "evidence": {
+        "digest_matches_committed_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "evaluation/oauth/oauth_eval.py",
+        "subject": "evaluation/oauth/oauth_eval.py",
+        "subject_commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+        "subject_sha256": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/task.json",
+      "file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+      "historical_blob_matches_current_file": true,
+      "index": 11,
+      "line": 56,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/task.json",
+          "file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+          "line": 56,
+          "scope": "issuer_evidence"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+      "evidence": {
+        "digest_matches_committed_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "evaluation/oauth/tests/test_oauth_eval.py",
+        "subject": "evaluation/oauth/tests/test_oauth_eval.py",
+        "subject_commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+        "subject_sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/task.json",
+      "file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+      "historical_blob_matches_current_file": true,
+      "index": 12,
+      "line": 57,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/task.json",
+          "file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+          "line": 57,
+          "scope": "issuer_evidence"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+      "evidence": {
+        "digest_matches_committed_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "green-oauth-tests.log",
+        "subject": "docs/phase0/execution/resume-05/oauth-issuer/green-oauth-tests.log",
+        "subject_commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+        "subject_sha256": "ed496921888a97be428db765e055ad2f4164344b7d3951e034b7a3fa1380b5e7"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/task.json",
+      "file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+      "historical_blob_matches_current_file": true,
+      "index": 13,
+      "line": 64,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/task.json",
+          "file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+          "line": 64,
+          "scope": "issuer_evidence"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/_authlock.py",
+        "installed_file_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/_authlock.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 14,
+      "line": 21,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 21,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/access.py",
+        "installed_file_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/access.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 15,
+      "line": 25,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 25,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/auth.py",
+        "installed_file_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/auth.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 16,
+      "line": 27,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 27,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/authkit.py",
+        "installed_file_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/authkit.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 17,
+      "line": 28,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 28,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    },
+    {
+      "candidate_json_field_matches_current_file": true,
+      "classification": "false_positive",
+      "commit": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "current_changed_top_level_keys": [],
+      "current_file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/credentials.py",
+        "installed_file_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/credentials.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_committed_manifest": true,
+        "wheel_member_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "historical_blob_matches_current_file": true,
+      "index": 18,
+      "line": 36,
+      "prior_matching_classification_bindings": [
+        {
+          "classification": "false_positive",
+          "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+          "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+          "line": 36,
+          "scope": "working_integrated"
+        }
+      ],
+      "rule": "generic-api-key",
+      "scope": "new_local_history"
+    }
+  ],
+  "retention_mapping_checks": [
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/init.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/evidence.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/init.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/init.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/start.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/postgres.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/start.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/start.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-unclosed.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/init.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-managed.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/evidence.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/init.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-unclosed.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/init.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stop.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/start.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-unclosed.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stop.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-managed.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-managed.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/postgres.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stop.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/start.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/start.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/init.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/evidence.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/init.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/init.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/start.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/postgres.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/start.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/start.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-unclosed.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/init.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-managed.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/evidence.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/init.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-unclosed.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/init.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stop.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/start.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-unclosed.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stop.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-managed.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-managed.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/postgres.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stop.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/start.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/start.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/stderr.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/result.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/stdout.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/init.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/evidence.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/init.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/init.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/stop.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/start.stderr"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/stop.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/postgres.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/stop.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/start.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/start.stdout"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-01-sandbox/evidence.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/evidence.json"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/cache.stderr.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/cache.stdout.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/boundary.stderr.log"
+    },
+    {
+      "matches_scanned_bytes_and_size": true,
+      "retained": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/boundary.stdout.log"
+    }
+  ],
+  "retention_mapping_sha256": "7dcd20159aee0348d9fd12e17f71c82b5c1b996dea6def5d7edeb0216ec90619",
+  "scope": "19 committed occurrences in one new local commit and two named retained-live-evidence directories only.",
+  "scoped_scans": [
+    {
+      "exit_code": 0,
+      "file_bindings": [
+        {
+          "bytes": 212,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-unclosed.stdout",
+          "sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/init.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 270,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-managed.stdout",
+          "sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242"
+        },
+        {
+          "bytes": 25502,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/evidence.json",
+          "sha256": "2175809234319228e260549a95ea2f28acc8c549e2ca61c7ad4557b55ab2261b"
+        },
+        {
+          "bytes": 1072,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/init.json",
+          "sha256": "27407c3ba984a0d3f1c958acbd5a15ddfd6bd8746b89037b90289076b8ab390e"
+        },
+        {
+          "bytes": 39,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-unclosed.stderr",
+          "sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17"
+        },
+        {
+          "bytes": 981,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/init.stdout",
+          "sha256": "dd67f47ed7ceef00c874a87a4059046fbc115e51629b9dd4deefe2e9daec3463"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stop.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/start.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 972,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-unclosed.json",
+          "sha256": "d3d33cb579e0369d4cf25f0d08bf3fd0550e9e593010eebbb33da56fb2ae139c"
+        },
+        {
+          "bytes": 56,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stop.stdout",
+          "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+        },
+        {
+          "bytes": 103,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-managed.stderr",
+          "sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7"
+        },
+        {
+          "bytes": 985,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stalled-managed.json",
+          "sha256": "9d56027edb023dad32c6b876f34093000e9e021234fefd5d985e6987dc815dbb"
+        },
+        {
+          "bytes": 6787,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/postgres.log",
+          "sha256": "37159366114ebd958defc6c18377d416405d60dee0c1c2c21aebc0bea0d9b932"
+        },
+        {
+          "bytes": 764,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/stop.json",
+          "sha256": "4b1fc713d6e1172885ed06362f2a175ce9019b4b7ec9faceff0d1c871c9df429"
+        },
+        {
+          "bytes": 1317,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/start.json",
+          "sha256": "624dde4a33119d634bf9509dde9deead6703e86b824ee1d6f8d3ee4cd0bb7b91"
+        },
+        {
+          "bytes": 52,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-02/start.stdout",
+          "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/init.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 8693,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/evidence.json",
+          "sha256": "aa47e6d106c280b2e0ca80daabb0726fa460edb8ba6fec390d540cf9561de6a7"
+        },
+        {
+          "bytes": 1078,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/init.json",
+          "sha256": "3575a35c2cb4e893ece513e2b784c7d0bd08a41d64b3ced38c639012ef86eb65"
+        },
+        {
+          "bytes": 993,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/init.stdout",
+          "sha256": "a697e011911e63dc7f61c7ab6523b3a7bf77ff3e06cf35e8ccd1257dbacffa78"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/start.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 1315,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/postgres.log",
+          "sha256": "1d20a6c5ec544973e495bad5a230b7f4504ddc3da0050471e8d55b39c7e0dbe3"
+        },
+        {
+          "bytes": 1335,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/start.json",
+          "sha256": "6615e2838ecf408d2f00fab87f8feafa5a52142550d36319b329b7cd14cd95b2"
+        },
+        {
+          "bytes": 52,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-interruption-01/start.stdout",
+          "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+        },
+        {
+          "bytes": 212,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-unclosed.stdout",
+          "sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/init.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 270,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-managed.stdout",
+          "sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242"
+        },
+        {
+          "bytes": 25220,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/evidence.json",
+          "sha256": "211bd4fd934fd366a929d7d6329c2d932ca911069900ca53ce98dc9fef08ce44"
+        },
+        {
+          "bytes": 1080,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/init.json",
+          "sha256": "ff02475e5372ad4497ef90849c5dda4e548627dda79a4ef29e30af9f9eeccd47"
+        },
+        {
+          "bytes": 39,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-unclosed.stderr",
+          "sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17"
+        },
+        {
+          "bytes": 997,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/init.stdout",
+          "sha256": "6a0c360cd06dbb16f80112141135798f8e26ecbf22230b382e3081615e7b10d5"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stop.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/start.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 979,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-unclosed.json",
+          "sha256": "a3d8745c6cf900f9da7734e8dac1d29aa6ab4663fd04fdd26ba9c76e9c90df8b"
+        },
+        {
+          "bytes": 56,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stop.stdout",
+          "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+        },
+        {
+          "bytes": 103,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-managed.stderr",
+          "sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7"
+        },
+        {
+          "bytes": 993,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stalled-managed.json",
+          "sha256": "a58e0e39e05ad002f41130971f6dc9d2ce5cf1b9d3009a8372e303325280a3c3"
+        },
+        {
+          "bytes": 6795,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/postgres.log",
+          "sha256": "4ec391aec34a7d8c3edd69b94ae1ba0630b8826ef13483a2c616aada53dfe78d"
+        },
+        {
+          "bytes": 772,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/stop.json",
+          "sha256": "bd7a0b7e4e8473a5554c4eb091d81616d78a1cd6e26e4ce0d4475c9045aa4cc5"
+        },
+        {
+          "bytes": 1341,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/start.json",
+          "sha256": "49d2cee57077903a84b223dbbc72bc5e7cfc54a83ea503585ca2a3373946505d"
+        },
+        {
+          "bytes": 52,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/start.stdout",
+          "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 1046,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/result.json",
+          "sha256": "a7c7d4818556f08cb2b7882cdb79aef5e517469eeeb6831ec174319cc6fe6ff4"
+        },
+        {
+          "bytes": 138,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/stdout.log",
+          "sha256": "cef0cd2b9fd82a786ab3a5476a61e32328fb79c655803432f68c34cc9eb3db2b"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/init.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 7915,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/evidence.json",
+          "sha256": "7662e96063eb7eb32567bdee2f44d50a6fa60bb694c80ebc8d9b02302d54c7eb"
+        },
+        {
+          "bytes": 1070,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/init.json",
+          "sha256": "987b45d9857da672b5ce0ac9571d36c4a7a460ed5e6176d658d8968fcd702ddb"
+        },
+        {
+          "bytes": 981,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/init.stdout",
+          "sha256": "9bccc85f6c201798ab226ab67f9b603c61415dedf531dd60b58e524ac85de28b"
+        },
+        {
+          "bytes": 55,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/start.stderr",
+          "sha256": "68163daf2e45c333e2188acee2a6e317ff4af1121a228b1eeb9fbb67c3988a50"
+        },
+        {
+          "bytes": 646,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/postgres.log",
+          "sha256": "bad15b3de38fed8c86c8026476cf921662b18a07b01ed599c835adfd3224ce24"
+        },
+        {
+          "bytes": 1315,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/start.json",
+          "sha256": "0b8ea36dafbd372413494b6f60bb1995f91ed67e84621253a0dd825a9f947af9"
+        },
+        {
+          "bytes": 48,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-gstack-01/start.stdout",
+          "sha256": "acf6663bfb9ac711bf408caab8ba4de54161af5877454b1e1c4b3abca6050efd"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/init.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 9423,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/evidence.json",
+          "sha256": "8d8f42effc338574f207e9cc2be11b6cfab7232d784e0e4ba4660c53b1dff7a5"
+        },
+        {
+          "bytes": 1096,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/init.json",
+          "sha256": "35cd3686c9a82f3441a3197b090fa524be62b4f058d41bd4698f807758590ea3"
+        },
+        {
+          "bytes": 1029,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/init.stdout",
+          "sha256": "3ff547c90b49a4404c3393cb1825d7a7ac59f2c68757e25fa80d979f36070c7f"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/stop.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/start.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 56,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/stop.stdout",
+          "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+        },
+        {
+          "bytes": 1333,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/postgres.log",
+          "sha256": "ed7a961ac8e3124163caec9d6e604ba42881ec373d16cfac6781aac7ee5c4cd6"
+        },
+        {
+          "bytes": 788,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/stop.json",
+          "sha256": "6af947d0c61ddc6eeeb659890dfc7c1f53ed0a8eca38f3beb0f18f9f5edd5c8d"
+        },
+        {
+          "bytes": 1389,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/start.json",
+          "sha256": "0753691928e13d4bab438fb3e0b9af0348667b81a1ae3f17ac0cda570459536f"
+        },
+        {
+          "bytes": 52,
+          "file": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/start.stdout",
+          "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+        }
+      ],
+      "files": 64,
+      "findings": 0,
+      "findings_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "label": "dependency-live",
+      "run_receipt_sha256": "72bcc38381c4bad1b6338ea8bf4358498071f26e41faaff9742e96a2a183fc8a"
+    },
+    {
+      "exit_code": 0,
+      "file_bindings": [
+        {
+          "bytes": 80439,
+          "file": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/evidence.json",
+          "sha256": "d69a56198004bd1f0620dc3f27ebe8bc0bea02001cb3031ec0a8e1ed009515be"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/cache.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 11167,
+          "file": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/cache.stdout.log",
+          "sha256": "af7fd82a06f35355fdf328364ce1f59b9228129fa65640371b87ab683906d611"
+        },
+        {
+          "bytes": 0,
+          "file": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/boundary.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 3777,
+          "file": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-02-approved/boundary.stdout.log",
+          "sha256": "fc40a67d8420bc9d72f66b395cc5cecad6b958510025a652cd82ef390f6434e9"
+        },
+        {
+          "bytes": 53857,
+          "file": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/review-01-sandbox/evidence.json",
+          "sha256": "3b985547125789e0493716d0d1098271bf4d3bf7d2b7974e5f85fc13cf2c4c00"
+        }
+      ],
+      "files": 6,
+      "findings": 0,
+      "findings_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "label": "cache-live",
+      "run_receipt_sha256": "3e5cc8d58200a34719fa4d0729bd0a5c21afd544a3d4ec421f6ac8e720540b2b"
+    }
+  ],
+  "task": "RG-P0-SECRET-TRIAGE-05-NEW-HISTORY",
+  "to_head": "8037ca71f1037986d15f3457a653ba58e91eecdd"
+}

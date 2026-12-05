@@ -201,7 +201,111 @@
       "oauth-issuer/integration.json",
       "oauth-issuer-review/REPORT.md",
       "oauth-issuer/integrated-tests.json",
-      "oauth-issuer/integrated-memory.json"
+      "oauth-issuer/integrated-memory.json",
+      "oauth-authorized-outcome.json"
+    ]
+  },
+  {
+    "id": "RG-P0-DEPS-CACHE-KEYS-05",
+    "parent": "RG-P0-DEPS",
+    "owner": "deps05_containment",
+    "status": "blocked_host_safety_filter",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "scope": "Additional serialized-key qualification proposed by read-only architecture assessment",
+    "implementation_started": false,
+    "evidence": [
+      "next-unblocked-assessment.md",
+      "cache-keys-host-block.json"
+    ]
+  },
+  {
+    "id": "RG-P0-DEPS-NATIVE-ADVISORIES-05",
+    "parent": "RG-P0-DEPS",
+    "owner": "deps05_licenses",
+    "status": "integrated_verified_partial_qualification",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "owned_paths": [
+      "/tmp/raggard-resume-05/native-advisories"
+    ],
+    "scope": "Read-only exact native/host direct-library package advisory applicability using primary Ubuntu sources",
+    "non_goals": [
+      "Candidate code execution",
+      "Payload tests",
+      "Installs or upgrades",
+      "Production acceptance",
+      "Full static/vendor/runtime/model/image coverage"
+    ],
+    "prerequisites": [
+      "Reviewed native inventory with exact archive and host library hashes"
+    ],
+    "acceptance_criteria": [
+      "Exact package/source versions and provenance mapped",
+      "Authoritative current advisory applicability distinguished from unknown coverage",
+      "Raw public evidence and bounded commands retained",
+      "Independent review before integration"
+    ],
+    "evidence_required": [
+      "Exact source URLs and retrieval time",
+      "Artifact hashes",
+      "Queries and actual responses",
+      "Applicability and coverage limits"
+    ],
+    "frozen_report_sha256": "bfa6086519336b3b424b380db3324b3e0e6c664dbfc82e1a268fc5e43ac1cab8",
+    "completion_evidence": [
+      "native-advisories/REPORT.md",
+      "native-advisory-integration.json",
+      "secret-scan/native-advisory-run.json",
+      "native-advisory-review.json"
+    ]
+  },
+  {
+    "id": "RG-P0-DEPS-NATIVE-DISPOSITION-06",
+    "parent": "RG-P0-DEPS",
+    "owner": "deps05_licenses",
+    "status": "integrated_reviewed_disposition_unresolved",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "owned_paths": [
+      "/tmp/raggard-resume-05/native-disposition-06"
+    ],
+    "scope": "Read-only authoritative patch applicability for CVE-2026-6460 and exact retained PostgreSQL server archive",
+    "prerequisites": [
+      "Frozen exact archive identity and advisory mapping"
+    ],
+    "non_goals": [
+      "Candidate execution",
+      "Installs or upgrades",
+      "Host inventory upload",
+      "Dependency acceptance"
+    ],
+    "acceptance_criteria": [
+      "Authoritative distribution disposition or independently reviewed exact source/patch-to-binary provenance; otherwise explicit unresolved gate"
+    ],
+    "evidence_required": [
+      "Primary URLs and timestamps",
+      "Exact hashes",
+      "Commands and outcomes",
+      "Independent review"
+    ],
+    "completion_evidence": [
+      "native-disposition-06/REPORT.md",
+      "native-disposition-integration.json",
+      "secret-scan/native-disposition-run.json",
+      "native-disposition-review/review.json"
     ]
   }
 ]

@@ -1,0 +1,7 @@
+# Independent exact PostgreSQL disposition review
+
+Reviewer /root/native_advisory_review returned PASS for bounded evidence integration and no actionable evidence defect. Fix applicability is UNRESOLVED and dependency acceptance stays BLOCKED. The actual expanded XML input matches its pinned size/hash. The reviewer verified 31 manifest files, five public responses, three retained archive hashes, six metadata records, six decompressor outputs, 18 packaging records and 14 listed patches. Signature/build provenance remains unverified; missing named-fix strings do not prove patch absence.
+
+The lead retained the exact command stdin and captured output from the current-thread reviewer message. Both commands were `python3 -B -`. Attempt 1 exited 1 because the review wrapper rejected an anonymous subprocess pipe; its successful XML/manifest/retrieval checks and actual traceback remain preserved. Attempt 2 permitted only anonymous FIFO descriptors for writable pipe handling and exited 0, with empty stderr. This was a review-wrapper defect, not a candidate failure or a host safety rejection. No candidate execution, network call or filesystem change occurred during review. The lead did not rerun these commands.
+
+The temporary input paths are historical executed paths. The author scripts and raw evidence provide the separate replay route. Neither this review nor the replay accepts the dependency or changes a security gate.

@@ -1,0 +1,38 @@
+{
+  "observed_at_utc": "2026-12-05T06:10:20.362274+00:00",
+  "head": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "scripts/verify_planning.py",
+        "--self-test"
+      ],
+      "exit_code": 0,
+      "stdout": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "local_links_checked": 72,
+  "missing_links": [],
+  "manifest_entries": 2731,
+  "manifest_sha256": "7546771d5ecee3dc31ac958bd11c0920e54960ff9f075cc318cba27411ee1fa9",
+  "manifest_entries_rehashed": true,
+  "phase_complete": false,
+  "product_requirements_promoted": 0,
+  "provider_calls_in_this_final_check": 0,
+  "retained_command_checks_at_utc": "2026-12-05T06:04:35.707683+00:00",
+  "metadata_only_refresh": true
+}

@@ -1,0 +1,54 @@
+{
+  "actual_initial_probe_exit_code": 1,
+  "artifact_sha256": {
+    "REPORT.md": "9ffb703fc56f64706f21cd334246e84c592a72ab249c46e0041b0ca871ed124c",
+    "cache-live-findings.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "cache-live-run.json": "3e5cc8d58200a34719fa4d0729bd0a5c21afd544a3d4ec421f6ac8e720540b2b",
+    "dependency-live-findings.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "dependency-live-run.json": "72bcc38381c4bad1b6338ea8bf4358498071f26e41faaff9742e96a2a183fc8a",
+    "initial-verification-run.json": "3262e421d45f7dd6056eb9bf203d5f7faa7887f7bd26603a763050fcbca0f6a5",
+    "read-manifest.json": "24276c9eec1513a093cda9abea6eda9c1ee231b0bda0dc5b5d9649d84623a8f5",
+    "report.json": "5e083a10e8024df4a50de870f6bb334fe258e822753b1b48b295eafa2a346b66",
+    "verify_new_history.py": "06cb270cef23bb96cbdb817bbc7cee4fc3da2460fc8fcea8b9da74e45ef7e45c"
+  },
+  "command": [
+    "env",
+    "-i",
+    "PATH=/usr/local/bin:/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "python3",
+    "-I",
+    "-B",
+    "/tmp/raggard-resume-05/secret-triage/new-history/verify_new_history.py"
+  ],
+  "counts": {
+    "false_positive": 19,
+    "real_secret": 0,
+    "unresolved": 0
+  },
+  "coverage_accounting": {
+    "additional_committed_occurrences": 19,
+    "additional_scoped_scan_candidates": 0,
+    "prior_classified_occurrences": 57,
+    "total_classified_occurrences_across_passes": 76,
+    "unique_value_claim": false
+  },
+  "exit_code": 0,
+  "initial_probe_follow_up": "Recorded appended head-change observations; proved candidate JSON fields unchanged while keeping whole-file drift visible. All committed digest checks retained.",
+  "recorded_at_utc": "2026-12-05T05:40:33.210259+00:00",
+  "scoped_scan_counts": [
+    {
+      "candidates": 0,
+      "exit_code": 0,
+      "files": 64,
+      "label": "dependency-live"
+    },
+    {
+      "candidates": 0,
+      "exit_code": 0,
+      "files": 6,
+      "label": "cache-live"
+    }
+  ],
+  "task": "RG-P0-SECRET-TRIAGE-05-NEW-HISTORY"
+}
