@@ -340,7 +340,8 @@
         "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json",
         "docs/phase0/dependency-results/dspy-cache/run-05/evidence.json",
         "docs/phase0/dependency-results/postgres-tests/evidence.json",
-        "docs/phase0/execution/resume-02/owner-decisions.md"
+        "docs/phase0/execution/resume-02/owner-decisions.md",
+        "docs/phase0/execution/oauth-03/REPORT.md"
       ],
       "remaining_work": [
         "Complete native/vendored/container/model/runtime license, SBOM, notice and advisory closure. The 71-wheel inventory is collected evidence, not dependency approval.",
@@ -351,7 +352,7 @@
         "Complete maintenance/replacement proof and independent acceptance; do not infer whole-task completion from passing bounded experiments."
       ],
       "blockers": [
-        "Owner confirmed OpenAI API access but evaluation spending is $0. Exact no-cost model/embedding/runtime configuration remains unqualified; no paid call is authorized.",
+        "Owner selected ChatGPT Pro OAuth for a bounded evaluation with provider output-cap testing deferred. Paid evaluation spending stays $0. The session browser is unavailable; no OAuth grant, model catalog or inference has run. Exact model/embedding/runtime qualification and production budget acceptance remain open.",
         "This chosen development host has 14.93 GiB RAM and cannot satisfy the approved 8 vCPU / 32 GiB reference benchmark. Gaming-PC specifications/access are unknown; no benchmark protocol revision approved.",
         "DiskCache security finding, OS containment and full native/model/image/license closure remain unresolved. RG-P0-DEPS and the production implementation gate cannot pass."
       ]
@@ -450,6 +451,9 @@
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "blockers": [
         "RG-P0-DEPS incomplete; see docs/phase0/dependency-results/REPORT.md and tasks/STATUS.md."
+      ],
+      "partial_evidence": [
+        "docs/phase0/execution/oauth-03/REPORT.md"
       ]
     },
     {

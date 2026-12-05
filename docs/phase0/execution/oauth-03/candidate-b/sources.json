@@ -1,0 +1,43 @@
+{
+  "task_id": "RG-P0-OAUTH-03-B",
+  "document_review_date_utc": "2026-12-05",
+  "status": "read-only design; no implementation or live OAuth validation",
+  "official_sources": [
+    {"url": "https://developers.openai.com/siwc/token-sharing-open-source/sign-in.md", "title": "Registration and sign-in", "reviewed_sections": ["1-4"], "supports": "Dynamic public-client registration, exact loopback callback, requested scopes/resource, state/nonce/PKCE, issued client ID and verified identity/permission."},
+    {"url": "https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference.md", "title": "Models and inference", "reviewed_sections": ["1-3"], "supports": "Account-specific models/visibility/slug response and streaming Responses contract."},
+    {"url": "https://developers.openai.com/siwc/token-sharing-open-source/profiles-and-sessions.md", "title": "Accounts and sessions", "supports": "Separate registration mappings, reauthorization without retained hint, refresh-token revocation, credential secrecy."},
+    {"url": "https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations.md", "title": "Preview limitations", "supports": "Unsupported generation-cap field and stateless HTTP streaming requirements."},
+    {"url": "https://developers.openai.com/siwc/website.md", "title": "On your website", "reviewed_sections": ["Before you begin", "ID-token validation examples"], "supports": "Discovery endpoint, RS256/JWKS verification and required identity claims; not used to infer commercial-partner registration requirements for the separate OSS route."},
+    {"url": "https://developers.openai.com/siwc/token-sharing-open-source.md", "title": "Overview", "supports": "Host/client distinction and supported UUID host identifiers."},
+    {"url": "https://developers.openai.com/siwc/token-sharing-open-source/errors-and-recovery.md", "title": "Errors and recovery", "supports": "Permission failure, usage/error outcomes and no silent provider billing fallback."}
+  ],
+  "local_sources": [
+    "/home/mars/Desktop/projects/raggard/AGENTS.md",
+    "/home/mars/Desktop/projects/raggard/SECURITY.md",
+    "/home/mars/Desktop/projects/raggard/docs/contracts/domain.md",
+    "/home/mars/Desktop/projects/raggard/tasks/STATUS.md",
+    "/home/mars/Desktop/projects/raggard/docs/traceability/RTM.md",
+    "/home/mars/Desktop/projects/raggard/tasks/backlog.yaml",
+    "/home/mars/Desktop/projects/raggard/docs/phase0/dependency-results/resolution/candidate.lock",
+    "/tmp/raggard-oauth-03/lead/plan.md",
+    "/tmp/raggard-oauth-03/lead/metadata-probe.json",
+    "/tmp/raggard-oauth-03/lead/openid-configuration.json",
+    "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/jwt/api_jwk.py",
+    "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/jwt/api_jwt.py"
+  ],
+  "public_discovery_evidence": {
+    "performed_by": "lead, not candidate B",
+    "observed_at_utc": "2026-12-05T02:55:39.405295+00:00",
+    "status": 200,
+    "sha256": "bc865039c089c73158b6f9eb6ccb7c8f7b8dc3c143b8a61121fc27def34a5973",
+    "bytes": 1471,
+    "limitation": "Usage scopes absent from advertised scopes; no account, callback, JWKS or inference readiness established by this metadata response."
+  },
+  "dependency_evidence": {
+    "cryptography": {"version": "51.0.1", "lock_line": 330},
+    "pyjwt": {"version": "2.15.1", "lock_line": 823},
+    "interpretation": "Existing hash-locked evaluation candidates, not production qualification or vulnerability closure."
+  },
+  "tests_executed": [],
+  "mutations": ["Created candidate-b/design.md", "Created candidate-b/sources.json"]
+}

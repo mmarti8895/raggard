@@ -1,0 +1,66 @@
+{
+  "observed_at_utc": "2026-12-05T03:04:19.339973+00:00",
+  "checks": [
+    {
+      "argv": [
+        "findmnt",
+        "-n",
+        "-o",
+        "SOURCE,FSTYPE",
+        "/"
+      ],
+      "exit_code": 0,
+      "stdout": "/dev/mapper/data-root ext4\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cat",
+        "/proc/swaps"
+      ],
+      "exit_code": 0,
+      "stdout": "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority\n/dev/dm-2                               partition\t4193784\t\t0\t\t-1\n/dev/zram0                              partition\t15659004\t6436812\t\t1000\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cat",
+        "/sys/class/block/dm-0/dm/name",
+        "/sys/class/block/dm-0/dm/uuid"
+      ],
+      "exit_code": 0,
+      "stdout": "cryptdata\nCRYPT-LUKS2-7986358cbb0942358bf96c9a097e0b78-cryptdata\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cat",
+        "/sys/class/block/dm-2/dm/name",
+        "/sys/class/block/dm-2/dm/uuid"
+      ],
+      "exit_code": 0,
+      "stdout": "cryptswap\nCRYPT-PLAIN-cryptswap\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cat",
+        "/proc/sys/kernel/core_pattern"
+      ],
+      "exit_code": 0,
+      "stdout": "|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "bc15cd393470dde02595344bcc000d873b10e292\n",
+      "stderr": ""
+    }
+  ],
+  "limit": "Read-only mapping evidence. Effective process dump, swap/hibernation and callback controls are not qualified."
+}

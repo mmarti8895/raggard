@@ -1,0 +1,56 @@
+{
+  "id": "RG-P0-OAUTH-03",
+  "parent_tasks": [
+    "RG-P0-DEPS",
+    "RG-P0-RUNTIME"
+  ],
+  "requirement_refs": [
+    "FR-10",
+    "CORE-015",
+    "CORE-016",
+    "CORE-017"
+  ],
+  "status": "blocked_environment",
+  "owner": "lead",
+  "scope": "Official ChatGPT Pro OAuth readiness and one future synthetic evaluation request.",
+  "non_goals": [
+    "Production adapter or runtime adoption",
+    "Provider output-cap acceptance",
+    "Paid API or credit usage",
+    "Real project/customer inputs",
+    "Agent runtime dependencies"
+  ],
+  "dependencies": [
+    "Reviewed one-shot evaluator with passing synthetic security tests",
+    "Same-host browser and callback delivery",
+    "Fresh OAuth consent and verified identity/grants",
+    "Plan-only billing with no paid-credit spillover"
+  ],
+  "acceptance_criteria": [
+    "Successful official authorization with no application-level credential persistence or secret logging; verified protection against plaintext OS persistence",
+    "Account-specific catalog discovery and exactly one fixed synthetic request",
+    "Validated response.completed and exact expected text",
+    "Provider-reported token usage, or explicit missing-usage outcome",
+    "Bounded cleanup with recorded revocation result",
+    "No product budget, isolation or dependency gate bypass"
+  ],
+  "verification_commands": [
+    "python3 scripts/verify_planning.py --self-test",
+    "git diff --check"
+  ],
+  "verification_limit": "Only planning/readiness verification exists. OAuth behavioral tests and live inference have not run.",
+  "completion_evidence": [
+    "lead/metadata-probe.json",
+    "browser-readiness.json",
+    "independent-design-review.md"
+  ],
+  "selected_design": "candidate-b/design.md with independent review conditions; not implemented",
+  "next_action": "Connect a supported same-host browser, then implement and independently verify the bounded evaluator before fresh sign-in.",
+  "deferred": {
+    "max_output_tokens": "Owner-authorized evaluation deferral only; product acceptance remains pending"
+  },
+  "paid_evaluation_allowance_usd": 0,
+  "observed_token_usage": 0,
+  "model_calls_executed": 0,
+  "updated_at_utc": "2026-12-05T03:04:19.339973+00:00"
+}
