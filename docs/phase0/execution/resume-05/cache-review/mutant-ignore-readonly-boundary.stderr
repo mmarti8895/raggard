@@ -1,0 +1,27 @@
+......FF..........
+======================================================================
+FAIL: test_writable_assets_or_root_cannot_pass (__main__.BoundaryTests.test_writable_assets_or_root_cannot_pass) (path='/fixture/write-probe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/ignore-readonly-boundary/test_qualification.py", line 127, in test_writable_assets_or_root_cannot_pass
+    self.assertEqual(qualification.classify_boundary(case, self.parent), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+======================================================================
+FAIL: test_writable_assets_or_root_cannot_pass (__main__.BoundaryTests.test_writable_assets_or_root_cannot_pass) (path='/root-write-probe')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/ignore-readonly-boundary/test_qualification.py", line 127, in test_writable_assets_or_root_cannot_pass
+    self.assertEqual(qualification.classify_boundary(case, self.parent), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.039s
+
+FAILED (failures=2)

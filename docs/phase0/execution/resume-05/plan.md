@@ -35,12 +35,12 @@ The following source steps are retained verbatim. Completion is tracked below.
 
 ## Execution checklist
 
-- [ ] Locate and verify the repository trail and prerequisite evidence.
-- [ ] Reconcile OAuth attempt 24955 from its actual exit receipt.
-- [ ] Read the approved requirements, architecture, contracts, task graph and acceptance records.
-- [ ] Frame the specialist coverage matrix.
-- [ ] Fan out independent dependency, containment and PostgreSQL investigations.
-- [ ] Aggregate observations and choose the smallest unblocked qualification units.
+- [x] Locate and verify the repository trail and prerequisite evidence.
+- [x] Reconcile OAuth attempt 24955 from its actual exit receipt.
+- [x] Read the approved requirements, architecture, contracts, task graph and acceptance records.
+- [x] Frame the specialist coverage matrix.
+- [x] Fan out independent dependency, containment and PostgreSQL investigations.
+- [x] Aggregate observations and choose the smallest unblocked qualification units.
 - [ ] Execute each unit with behavioral controls and independent review.
 - [ ] Report verified evidence and persist task state and traceability.
 

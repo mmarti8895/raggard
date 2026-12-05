@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-12-05T04:57:30.537523+00:00",
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "git",
+    "--redact=100",
+    "--no-banner",
+    "--log-opts=--all",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/tmp/raggard-resume-05/secret-history.json",
+    "."
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "\u001b[90m11:57PM\u001b[0m \u001b[32mINF\u001b[0m 5 commits scanned.\n\u001b[90m11:57PM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 8.22s\n\u001b[90m11:57PM\u001b[0m \u001b[31mWRN\u001b[0m leaks found: 19\n",
+  "finding_count": 19,
+  "scope": "Current repository only; redacted output; sources not yet integrated may require later scoped scan"
+}

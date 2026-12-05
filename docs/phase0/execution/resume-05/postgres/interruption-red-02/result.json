@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+    "--native-root",
+    "/tmp/raggard-resume-02/native-root",
+    "--native-manifest",
+    "/tmp/raggard-resume-05/postgres/docs/phase0/execution/resume-02/native-artifacts.json",
+    "--evidence-dir",
+    "/tmp/raggard-resume-05/pg-lab/interruption-red-02/cluster"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu"
+  },
+  "script_sha256": "2907d06439afed32369521f9da2fdec7745781bfe28d5abd4a0838678a483480",
+  "trigger": "SIGTERM after a completed prepared case",
+  "signal_sent": true,
+  "cases_before_signal": 1,
+  "owned_pid": 3085534,
+  "exit_code": -15,
+  "pidfile_after_exit": true,
+  "socket_after_exit": true,
+  "owned_process_after_exit": true,
+  "passed": false,
+  "fallback_cleanup": {
+    "exit_code": 0,
+    "stdout": "waiting for server to shut down.... done\nserver stopped\n",
+    "stderr": ""
+  },
+  "final_pidfile_absent": true,
+  "final_socket_absent": true
+}

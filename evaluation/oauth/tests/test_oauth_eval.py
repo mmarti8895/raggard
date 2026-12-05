@@ -39,6 +39,7 @@ DIAGNOSTIC_CATEGORIES = (
     "attempt_unavailable", "request_format", "callback_target", "header_shape",
     "authority_or_body", "query_shape", "duplicate_parameter", "unknown_parameter",
     "code_shape", "state_shape", "client_shape", "error_shape", "provider_text_shape",
+    "issuer_mismatch",
     "state_mismatch", "response_conflict", "client_binding", "consent_denied",
     "request_incomplete", "connection_error",
 )
@@ -90,6 +91,7 @@ class Boundary:
         self.before_callback = []
         self.success_callback = True
         self.callback_client = CLIENT
+        self.callback_issuer = None
         self.catalog = {"models": [{"slug": "hidden", "visibility": "hidden"},
                                    {"slug": "synthetic-model-1", "visibility": "list"},
                                    {"slug": "synthetic-model-2", "visibility": "list"}]}
@@ -185,6 +187,8 @@ class Boundary:
         params = {"code": CODE, "state": self.auth["state"][0]}
         if self.callback_client is not None:
             params["client_id"] = self.callback_client
+        if self.callback_issuer is not None:
+            params["iss"] = self.callback_issuer
         target = "/auth/callback?" + urlencode(params)
         good = f"GET {target} HTTP/1.1\r\nHost: 127.0.0.1:{redirect.port}\r\n\r\n".encode()
         requests = [fn(self.auth, redirect) for fn in self.before_callback]
@@ -344,6 +348,114 @@ class SmokeBehavior(unittest.TestCase):
         self.assertEqual(result["request_attempts"]["token"], 0)
         self.assertEqual(self.boundary.callback_statuses, [b"HTTP/1.1 400 Bad Request"])
 
+    def test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration(self):
+        for issuer in (None, ISSUER, ISSUER, None):
+            self.boundary = Boundary(self.key)
+            self.boundary.callback_issuer = issuer
+            if self.path.exists():
+                self.boundary.callback_client = None
+            with mock.patch.object(app, "_CALLBACK_SECONDS", .5):
+                result = self.run_flow()
+            self.assertEqual(result["outcome"], "authorized_catalog")
+            self.assertEqual((result["request_attempts"]["token"], result["request_attempts"]["catalog"], result["inference_requests"]), (1, 1, 0))
+            self.assertEqual(self.boundary.callback_statuses, [b"HTTP/1.1 200 OK"])
+            token_request = next(call for call in self.boundary.calls if call["path"].endswith("/token"))
+            self.assertEqual(parse_qs(token_request["body"].decode())["client_id"], [CLIENT])
+
+    def test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data(self):
+        variants = [
+            ("iss=" + urlencode({"v": "https://synthetic-issuer-canary.invalid"})[2:], "issuer_mismatch"),
+            ("iss=", "issuer_mismatch"),
+            ("iss=https%3A%2F%2Fauth.openai.com%2F", "issuer_mismatch"),
+            ("iss=http%3A%2F%2Fauth.openai.com", "issuer_mismatch"),
+            ("iss=https%3A%2F%2FAUTH.openai.com", "issuer_mismatch"),
+            ("iss=https%3A%2F%2Fauth.openai.com%3A443", "issuer_mismatch"),
+            ("iss=https%3A%2F%2Fauth.openai.com.synthetic.invalid", "issuer_mismatch"),
+            ("iss=https%253A%252F%252Fauth.openai.com", "issuer_mismatch"),
+            ("iss=https%3A%2F%2Fauth.openai.com%3Fsynthetic%3D1", "issuer_mismatch"),
+            ("iss=https%3A%2F%2Fauth.openai.com%23synthetic", "issuer_mismatch"),
+            ("iss=https%3A%2F%2Fauth.openai.com%00", "issuer_mismatch"),
+            ("iss=https%3A%2F%2Fauth.openai.com&iss=https%3A%2F%2Fauth.openai.com", "duplicate_parameter"),
+            ("iss=https%3A%2F%2Fauth.openai.com&synthetic-secret-field=synthetic-secret-value", "unknown_parameter"),
+            ("iss=https%GG", "callback_target"),
+            ("iss=%FF", "query_shape"),
+        ]
+        for suffix, category in variants:
+            with self.subTest(category=category, case=variants.index((suffix, category))):
+                self.boundary = Boundary(self.key)
+                self.boundary.success_callback = False
+                self.boundary.before_callback = [lambda a, r, suffix=suffix: f"GET /auth/callback?code={CODE}&state={a['state'][0]}&client_id={CLIENT}&{suffix} HTTP/1.1\r\nHost: 127.0.0.1:{r.port}\r\n\r\n".encode()]
+                with mock.patch.object(app, "_CALLBACK_SECONDS", .08):
+                    result = self.run_flow()
+                self.assertEqual(result["outcome"], "callback_timeout")
+                self.assertEqual((result["request_attempts"]["token"], result["request_attempts"]["catalog"], result["request_attempts"]["responses"]), (0, 0, 0))
+                self.assertFalse(any(call["path"].endswith(("/token", "/models", "/responses")) for call in self.boundary.calls))
+                expected = {key: 0 for key in DIAGNOSTIC_CATEGORIES}
+                expected[category] = 1
+                self.assertEqual(result["callback_diagnostics"], {"status": "available", "rejections": expected})
+                self.assertEqual(self.boundary.responses[0].split(b"\r\n\r\n", 1)[1], b"Authorization callback rejected.")
+                evidence = self.stdout.getvalue() + self.files_text() + json.dumps(result)
+                for secret in (CODE, ACCESS, REFRESH, SUBJECT, self.boundary.auth["state"][0], "synthetic-issuer-canary", "synthetic-secret-field", "synthetic-secret-value"):
+                    self.assertNotIn(secret, evidence)
+        self.boundary = Boundary(self.key)
+        self.boundary.callback_issuer = ISSUER
+        with mock.patch.object(app, "_CALLBACK_SECONDS", .5):
+            self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+
+    def test_callback_issuer_with_wrong_state_has_no_exchange(self):
+        self.boundary.success_callback = False
+        self.boundary.before_callback = [lambda a, r: f"GET /auth/callback?code={CODE}&state=synthetic-wrong-state&client_id={CLIENT}&iss=https%3A%2F%2Fauth.openai.com HTTP/1.1\r\nHost: 127.0.0.1:{r.port}\r\n\r\n".encode()]
+        with mock.patch.object(app, "_CALLBACK_SECONDS", .08):
+            result = self.run_flow()
+        self.assertEqual(result["outcome"], "callback_timeout")
+        self.assertEqual(result["callback_diagnostics"]["rejections"]["state_mismatch"], 1)
+        self.assertEqual((result["request_attempts"]["token"], result["request_attempts"]["catalog"], result["request_attempts"]["responses"]), (0, 0, 0))
+        self.assertEqual(self.boundary.callback_statuses, [b"HTTP/1.1 400 Bad Request"])
+
+    def test_callback_issuer_preserves_matched_denial(self):
+        for suffix in ("", "&iss=https%3A%2F%2Fauth.openai.com"):
+            self.boundary = Boundary(self.key)
+            self.boundary.success_callback = False
+            self.boundary.before_callback = [lambda a, r, suffix=suffix: f"GET /auth/callback?state={a['state'][0]}&error=access_denied{suffix} HTTP/1.1\r\nHost: 127.0.0.1:{r.port}\r\n\r\n".encode()]
+            with mock.patch.object(app, "_CALLBACK_SECONDS", .08):
+                result = self.run_flow()
+            self.assertEqual(result["outcome"], "consent_denied")
+            self.assertEqual(result["callback_diagnostics"]["rejections"]["consent_denied"], 1)
+            self.assertEqual((result["request_attempts"]["token"], result["request_attempts"]["catalog"], result["request_attempts"]["responses"]), (0, 0, 0))
+
+    def test_callback_issuer_invalid_denial_does_not_consume_attempt(self):
+        self.boundary.callback_issuer = ISSUER
+        self.boundary.before_callback = [lambda a, r: f"GET /auth/callback?state={a['state'][0]}&error=access_denied&iss=https%3A%2F%2Fsynthetic-wrong-issuer.invalid HTTP/1.1\r\nHost: 127.0.0.1:{r.port}\r\n\r\n".encode()]
+        with mock.patch.object(app, "_CALLBACK_SECONDS", .5):
+            result = self.run_flow()
+        self.assertEqual(result["outcome"], "authorized_catalog")
+        self.assertEqual(self.boundary.callback_statuses, [b"HTTP/1.1 400 Bad Request", b"HTTP/1.1 200 OK"])
+        self.assertEqual(result["callback_diagnostics"]["rejections"]["issuer_mismatch"], 1)
+        self.assertEqual(result["callback_diagnostics"]["rejections"]["consent_denied"], 0)
+        self.assertEqual(self.paths().count("/api/accounts/oauth/token"), 1)
+
+    def test_callback_issuer_does_not_allow_replay_or_expired_attempt(self):
+        self.boundary.callback_issuer = ISSUER
+        original_wait = app._Attempt.wait
+        def wait_with_checks(attempt):
+            raw = self.boundary.callback_requests[-1]
+            expires = attempt.expires
+            attempt.expires = time.monotonic() - 1
+            with self.assertRaises(app._Failure) as expired:
+                attempt.parse(raw)
+            self.assertEqual(expired.exception.category.value, "attempt_unavailable")
+            attempt.expires = expires
+            result = original_wait(attempt)
+            with self.assertRaises(app._Failure) as rejected:
+                attempt.parse(raw)
+            self.assertEqual(rejected.exception.category.value, "attempt_unavailable")
+            return result
+        with mock.patch.object(app, "_CALLBACK_SECONDS", .5), mock.patch.object(app._Attempt, "wait", wait_with_checks):
+            result = self.run_flow()
+        self.assertEqual(result["outcome"], "authorized_catalog")
+        self.assertEqual((result["request_attempts"]["token"], result["request_attempts"]["catalog"], result["inference_requests"]), (1, 1, 0))
+        self.assertEqual(self.paths().count("/api/accounts/oauth/token"), 1)
+
     def test_denial_description_with_spaces_is_consumed(self):
         self.boundary.success_callback = False
         self.boundary.before_callback = [lambda a, r: f"GET /auth/callback?state={a['state'][0]}&error=access_denied&error_description=User+denied+access HTTP/1.1\r\nHost: 127.0.0.1:{r.port}\r\n\r\n".encode()]
@@ -483,6 +595,8 @@ raise SystemExit(m._supervise(True,False,limit=.05))
 from pathlib import Path
 s=importlib.util.spec_from_file_location("fixtures",sys.argv[1]);f=importlib.util.module_from_spec(s);s.loader.exec_module(f)
 b=f.Boundary(f.rsa.generate_private_key(public_exponent=65537,key_size=2048))
+b.callback_issuer=f.ISSUER if sys.argv[2]=="exact" else None
+f.app._CALLBACK_SECONDS=.5
 b.before_callback=[lambda a,r:f"GET /auth/callback?state={a['state'][0]}&code={f.CODE}&client_id={f.CLIENT}&synthetic-secret-field=synthetic-secret-value HTTP/1.1\\r\\nHost: 127.0.0.1:{r.port}\\r\\n\\r\\n".encode()]
 with tempfile.TemporaryDirectory(prefix="raggard-synthetic-cli-") as directory:
     f.app._registry_path=lambda:Path(directory)/"registry"
@@ -496,15 +610,16 @@ with tempfile.TemporaryDirectory(prefix="raggard-synthetic-cli-") as directory:
     assert receipt["request_attempts"]["responses"]==0
 raise SystemExit(code)
 '''
-        result = subprocess.run([sys.executable, "-I", "-c", script, str(Path(__file__).resolve())], capture_output=True, text=True, timeout=5)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        receipt = json.loads(result.stdout)
-        expected = {key: 0 for key in DIAGNOSTIC_CATEGORIES}
-        expected["unknown_parameter"] = 1
-        self.assertEqual(receipt.get("callback_diagnostics"), {"status": "available", "rejections": expected})
-        self.assertEqual((receipt["outcome"], receipt["cleanup"], receipt["inference_requests"]), ("authorized_catalog", "confirmed", 0))
-        for secret in ("synthetic-secret-field", "synthetic-secret-value", ACCESS, REFRESH, CODE, SUBJECT):
-            self.assertNotIn(secret, result.stdout + result.stderr)
+        for issuer_mode in ("exact", "absent"):
+            result = subprocess.run([sys.executable, "-I", "-c", script, str(Path(__file__).resolve()), issuer_mode], capture_output=True, text=True, timeout=5)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            receipt = json.loads(result.stdout)
+            expected = {key: 0 for key in DIAGNOSTIC_CATEGORIES}
+            expected["unknown_parameter"] = 1
+            self.assertEqual(receipt.get("callback_diagnostics"), {"status": "available", "rejections": expected})
+            self.assertEqual((receipt["outcome"], receipt["cleanup"], receipt["inference_requests"]), ("authorized_catalog", "confirmed", 0))
+            for secret in ("synthetic-secret-field", "synthetic-secret-value", ACCESS, REFRESH, CODE, SUBJECT):
+                self.assertNotIn(secret, result.stdout + result.stderr)
 
     def test_invalid_identity_variants_never_reach_catalog(self):
         variants = [

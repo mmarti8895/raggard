@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "import os; os.write(1, bytes([255]) * 131072)"
+  ],
+  "exit_code": 0,
+  "capture_failure": null,
+  "elapsed_seconds": 0.018,
+  "retained_utf8_bytes": 393216,
+  "stdout_character_count": 131072,
+  "stderr_character_count": 0
+}

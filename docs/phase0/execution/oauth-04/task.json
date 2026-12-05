@@ -10,7 +10,7 @@
     "CORE-016",
     "CORE-017"
   ],
-  "status": "blocked_owner_login",
+  "status": "blocked_callback_contract",
   "owner": "lead",
   "scope": "One official ChatGPT OAuth authorization/catalog evaluation with protected credentials and redacted evidence",
   "non_goals": [
@@ -49,8 +49,12 @@
     "review/report.md",
     "review/independent-secret-triage.json"
   ],
-  "source_sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076",
-  "updated_at_utc": "2026-12-05T04:18:04.350804+00:00",
+  "source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+  "updated_at_utc": "2026-12-05T04:48:58.699824+00:00",
   "last_observed_outcome": "callback_timeout",
-  "last_outcome_evidence": "../resume-05/oauth-prior-outcome.json"
+  "last_outcome_evidence": "../resume-05/oauth-prior-outcome.json",
+  "latest_diagnostic_evidence": "../resume-05/oauth-diagnostics/integration.json",
+  "latest_session_id": 69874,
+  "latest_outcome": "callback_timeout; unknown_parameter count1; no token/catalog/responses attempts",
+  "latest_evidence": "docs/phase0/execution/resume-05/oauth-diagnostic-attempt-outcome.json"
 }

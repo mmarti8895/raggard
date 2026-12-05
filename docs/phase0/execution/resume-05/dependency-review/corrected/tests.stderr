@@ -1,0 +1,22 @@
+test_capture_retains_literal_output_and_marks_overflow (__main__.ObservationOracles.test_capture_retains_literal_output_and_marks_overflow) ... ok
+test_marker_leak_and_reset_control (__main__.ObservationOracles.test_marker_leak_and_reset_control) ... ok
+test_marker_requires_successful_write_and_phase_order (__main__.ObservationOracles.test_marker_requires_successful_write_and_phase_order) ... ok
+test_missing_prepared_samples_are_setup_failure (__main__.ObservationOracles.test_missing_prepared_samples_are_setup_failure) ... ok
+test_pool_close_and_leaked_worker_control (__main__.ObservationOracles.test_pool_close_and_leaked_worker_control) ... ok
+test_pool_failed_reuse_is_behavior_failure (__main__.ObservationOracles.test_pool_failed_reuse_is_behavior_failure) ... ok
+test_pool_missing_cancellation_barrier_is_setup_failure (__main__.ObservationOracles.test_pool_missing_cancellation_barrier_is_setup_failure) ... ok
+test_prepared_growth_and_bounded_control (__main__.ObservationOracles.test_prepared_growth_and_bounded_control) ... ok
+test_replacement_connection_does_not_prove_reset (__main__.ObservationOracles.test_replacement_connection_does_not_prove_reset) ... ok
+test_stalled_connect_rejects_unrelated_exit_and_accepts_managed_control (__main__.ObservationOracles.test_stalled_connect_rejects_unrelated_exit_and_accepts_managed_control) ... ok
+test_stalled_connect_requires_handshake_and_cancellation_evidence (__main__.ObservationOracles.test_stalled_connect_requires_handshake_and_cancellation_evidence) ... ok
+test_suite_rejects_missing_duplicate_and_relabelled_controls (__main__.ObservationOracles.test_suite_rejects_missing_duplicate_and_relabelled_controls) ... ok
+test_wrong_iterations_or_negative_counts_are_setup_failure (__main__.ObservationOracles.test_wrong_iterations_or_negative_counts_are_setup_failure) ... ok
+test_changed_native_members_fail_before_candidate_execution (__main__.ProvenanceBoundary.test_changed_native_members_fail_before_candidate_execution) ... ok
+test_retained_profile_reaches_initdb_sentinel (__main__.ProvenanceBoundary.test_retained_profile_reaches_initdb_sentinel) ... ok
+test_self_consistent_forged_manifest_cannot_reach_native_execution (__main__.ProvenanceBoundary.test_self_consistent_forged_manifest_cannot_reach_native_execution) ... ok
+test_unpinned_wheel_and_extra_loader_file_are_rejected (__main__.ProvenanceBoundary.test_unpinned_wheel_and_extra_loader_file_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.697s
+
+OK

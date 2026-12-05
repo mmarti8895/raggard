@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "import time; time.sleep(60)"
+  ],
+  "exit_code": -9,
+  "capture_failure": "wall_timeout",
+  "elapsed_seconds": 30.05,
+  "stdout": "",
+  "stderr": ""
+}

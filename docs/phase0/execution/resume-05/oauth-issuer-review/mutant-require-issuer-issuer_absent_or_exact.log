@@ -1,0 +1,17 @@
+test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration (test_oauth_eval.SmokeBehavior.test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration) ... FAIL
+
+======================================================================
+FAIL: test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration (test_oauth_eval.SmokeBehavior.test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-issuer-review/mutant-require-issuer/tests/test_oauth_eval.py", line 359, in test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration
+    self.assertEqual(result["outcome"], "authorized_catalog")
+AssertionError: 'callback_timeout' != 'authorized_catalog'
+- callback_timeout
++ authorized_catalog
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.686s
+
+FAILED (failures=1)

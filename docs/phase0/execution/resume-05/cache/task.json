@@ -1,0 +1,60 @@
+{
+  "id": "RG-P0-DEPS-CACHE-05",
+  "parent": "RG-P0-DEPS",
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-GATE-ARCH",
+    "retained candidate.lock and candidate-venv",
+    "retained DSPy/DiskCache source manifest",
+    "resume-05 selected design X",
+    "strict launcher capability observation"
+  ],
+  "scope": [
+    "Synthetic namespace, filesystem and loopback positive/negative controls",
+    "Real Cache/FanoutCache inline and file-backed pickle reads with fixed print canary",
+    "Explicit named-cache serializer fallback observation",
+    "Domain-specific classification and bounded output checks"
+  ],
+  "non_goals": [
+    "Production implementation or acceptance",
+    "Security finding waiver or suppression",
+    "Provider calls or paid evaluation",
+    "Dependency changes or runtime downloads",
+    "Full DiskCache reachability, authorization or OS isolation acceptance"
+  ],
+  "acceptance_criteria": [
+    "Exact source hashes verified before import",
+    "Valid literal cache roundtrip accompanies every tampered read",
+    "Restricted rejection contrasted with actual bare serializer canary execution",
+    "Actual namespace identities and permitted/denied filesystem/network effects retained",
+    "Setup failures are retained separately from behavioral outcomes",
+    "Finite synthetic bounds and missing aggregate/syscall containment stated",
+    "Independent reviewer receives frozen artifacts"
+  ],
+  "verification_commands": [
+    "python3 -I -B evaluation/dependencies/cache_containment/test_qualification.py",
+    "python3 -I -B -O evaluation/dependencies/cache_containment/test_qualification.py",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 timeout --kill-after=2s 75s /usr/bin/python3 -I -B evaluation/dependencies/cache_containment/qualify.py --python /tmp/raggard-resume-02/candidate-venv/bin/python --evidence-dir NEW_DIRECTORY"
+  ],
+  "status": "corrected_pending_independent_rereview",
+  "completion_evidence": [
+    "REPORT.md",
+    "execution-receipts.json",
+    "verifier-capture-green.json",
+    "run-03-approved/evidence.json",
+    "exit-contract-red.json",
+    "exit-contract-green.json",
+    "review-handoff-verification.json"
+  ],
+  "implemented_production_requirements": [],
+  "remaining_gates": [
+    "Independent re-review of exit contract correction",
+    "Lead integration",
+    "Full dependency/security/runtime qualification remains open"
+  ]
+}

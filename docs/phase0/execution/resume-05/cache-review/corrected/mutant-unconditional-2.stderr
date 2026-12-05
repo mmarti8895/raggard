@@ -1,0 +1,13 @@
+.................F
+======================================================================
+FAIL: test_boundary_outcome_matches_cli_exit_and_persisted_status (__main__.OrchestrationTests.test_boundary_outcome_matches_cli_exit_and_persisted_status) (status='behavior_mismatch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/corrected/mutant-unconditional-2/test_qualification.py", line 215, in test_boundary_outcome_matches_cli_exit_and_persisted_status
+    self.assertEqual(exit_code, expected_exit)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.048s
+
+FAILED (failures=1)

@@ -1,0 +1,49 @@
+.........FF.FF...
+======================================================================
+FAIL: test_bare_read_demonstrates_canary_execution (__main__.ClassificationTests.test_bare_read_demonstrates_canary_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/invert-execution-expectation/test_qualification.py", line 28, in test_bare_read_demonstrates_canary_execution
+    self.assertEqual(qualification.classify_cache_case(case), "observed")
+AssertionError: 'behavior_mismatch' != 'observed'
+- behavior_mismatch
++ observed
+
+
+======================================================================
+FAIL: test_explicit_named_cache_fallback_is_reported (__main__.ClassificationTests.test_explicit_named_cache_fallback_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/invert-execution-expectation/test_qualification.py", line 34, in test_explicit_named_cache_fallback_is_reported
+    self.assertEqual(qualification.classify_cache_case(case), "observed")
+AssertionError: 'behavior_mismatch' != 'observed'
+- behavior_mismatch
++ observed
+
+
+======================================================================
+FAIL: test_restricted_canary_execution_cannot_pass (__main__.ClassificationTests.test_restricted_canary_execution_cannot_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/invert-execution-expectation/test_qualification.py", line 51, in test_restricted_canary_execution_cannot_pass
+    self.assertEqual(qualification.classify_cache_case(case), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+======================================================================
+FAIL: test_restricted_read_and_permitted_roundtrip (__main__.ClassificationTests.test_restricted_read_and_permitted_roundtrip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/invert-execution-expectation/test_qualification.py", line 22, in test_restricted_read_and_permitted_roundtrip
+    self.assertEqual(qualification.classify_cache_case(self.observation()), "observed")
+AssertionError: 'behavior_mismatch' != 'observed'
+- behavior_mismatch
++ observed
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.040s
+
+FAILED (failures=4)

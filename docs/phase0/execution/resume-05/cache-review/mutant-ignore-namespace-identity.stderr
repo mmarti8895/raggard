@@ -1,0 +1,16 @@
+...F.............
+======================================================================
+FAIL: test_host_network_namespace_fails (__main__.BoundaryTests.test_host_network_namespace_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/ignore-namespace-identity/test_qualification.py", line 98, in test_host_network_namespace_fails
+    self.assertEqual(qualification.classify_boundary(case, self.parent), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.037s
+
+FAILED (failures=1)

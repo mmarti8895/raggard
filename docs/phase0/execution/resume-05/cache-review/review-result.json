@@ -1,0 +1,85 @@
+{
+  "task_id": "RG-P0-DEPS-CACHE-05-REVIEW",
+  "status": "DONE_WITH_CONCERNS",
+  "source_hashes": {
+    "qualify.py": "a2a1489fe6bb9080ac2fa9b7318d1c9611729f49a8815e3a8aed8a2f0935f338",
+    "test_qualification.py": "c18a5e91190390f3d36f074962e38eecad40f437cb71bc19241a0400ec8574d7",
+    "README.md": "5a79a6791b41afb08a9db4dc9822a86a059e48fd47d856ed8df87f5a4154fefa",
+    "source-manifest.json": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+    "worker.py": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+  },
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "confidence": 10,
+      "path": "qualify.py",
+      "line": 267,
+      "category": "cli-contract",
+      "summary": "Preliminary boundary setup_failure persists correctly but returns exit 1 instead of documented exit 2.",
+      "quote": "return 1",
+      "trigger": "Boundary probe yields nonempty unexpected network_error such as PermissionError errno=1 after positive controls succeed.",
+      "executionTrace": "classify_boundary lines 68-69 returns setup_failure; main lines 262-267 assigns it to case and report, persists, then returns 1. Injected CLI orchestration test reproduced report setup_failure and exit 1.",
+      "callerGuardChecked": true,
+      "callerGuardEvidence": "Read worker.boundary error capture lines 37-41 and main child status guard 255; unexpected connect OSError is recorded while worker status observed, so guard does not intercept this state. Cache-phase final mapping lines 284-291 correctly returns 2.",
+      "testsExecuted": true,
+      "blocking": true,
+      "fix": "Use documented mapping in early return; add main-orchestration regression."
+    }
+  ],
+  "native_adversarial": "completed_same_finding",
+  "outside_review": "unavailable_under_codex_native_only",
+  "test_audit": "/tmp/raggard-resume-05/cache-review/gstack-state/projects/raggard/test-audit-cache05.json",
+  "source_edits": [],
+  "limits": "No production, tenant authorization, full advisory, syscall/cgroup or arbitrary hostile-code acceptance",
+  "replays": [
+    {
+      "path": "/tmp/raggard-resume-05/cache-lab/review-01-sandbox/evidence.json",
+      "sha256": "3b985547125789e0493716d0d1098271bf4d3bf7d2b7974e5f85fc13cf2c4c00",
+      "status": "setup_failure",
+      "case_outcomes": {},
+      "script_hashes_match": true,
+      "setup_failure": {
+        "message": "[Errno 1] Operation not permitted",
+        "type": "PermissionError"
+      },
+      "processes": []
+    },
+    {
+      "path": "/tmp/raggard-resume-05/cache-lab/review-02-approved/evidence.json",
+      "sha256": "d69a56198004bd1f0620dc3f27ebe8bc0bea02001cb3031ec0a8e1ed009515be",
+      "status": "observed",
+      "case_outcomes": {
+        "namespace-filesystem-network": "observed",
+        "cache-worker-filesystem-network": "observed",
+        "cache-bare-inline": "observed",
+        "cache-bare-file": "observed",
+        "cache-restricted-inline": "observed",
+        "cache-restricted-file": "observed",
+        "fanout-bare-inline": "observed",
+        "fanout-bare-file": "observed",
+        "fanout-restricted-inline": "observed",
+        "fanout-restricted-file": "observed",
+        "fanout-inherited-disk": "observed",
+        "fanout-explicit-disk-fallback": "observed"
+      },
+      "script_hashes_match": true,
+      "setup_failure": null,
+      "processes": [
+        {
+          "exit_code": 0,
+          "capture_failure": null,
+          "elapsed_seconds": 0.13,
+          "stdout_matches": true,
+          "stderr_matches": true
+        },
+        {
+          "exit_code": 0,
+          "capture_failure": null,
+          "elapsed_seconds": 2.363,
+          "stdout_matches": true,
+          "stderr_matches": true
+        }
+      ]
+    }
+  ]
+}

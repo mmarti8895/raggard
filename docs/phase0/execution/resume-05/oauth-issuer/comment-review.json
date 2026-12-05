@@ -1,0 +1,78 @@
+{
+  "task_id": "RG-P0-OAUTH-ISSUER-05",
+  "review_type": "pstack:no-comments / Comment Sicko",
+  "status": "clean",
+  "scope": "New diff only between main and candidate oauth_eval.py, tests/test_oauth_eval.py, and README.md; issuer contract read as context.",
+  "findings": [],
+  "deletion_count": 0,
+  "suggested_deletion_count": 0,
+  "must_kill": [],
+  "added_or_changed_comment_tokens": 0,
+  "added_or_changed_docstrings": 0,
+  "source_unchanged": true,
+  "expected_candidate_hashes_match": true,
+  "source_hashes": [
+    {
+      "path": "/home/mars/Desktop/projects/raggard/evaluation/oauth/oauth_eval.py",
+      "sha256_before": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+      "sha256_after": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/evaluation/oauth/tests/test_oauth_eval.py",
+      "sha256_before": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6",
+      "sha256_after": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6"
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/evaluation/oauth/README.md",
+      "sha256_before": "b64d8f603867a1e0151694c469650f07960f97b19b419879dbde0fddf1a534cf",
+      "sha256_after": "b64d8f603867a1e0151694c469650f07960f97b19b419879dbde0fddf1a534cf"
+    },
+    {
+      "path": "/tmp/raggard-resume-05/oauth/evaluation/oauth/oauth_eval.py",
+      "sha256_before": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada",
+      "sha256_after": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada"
+    },
+    {
+      "path": "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py",
+      "sha256_before": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5",
+      "sha256_after": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+    },
+    {
+      "path": "/tmp/raggard-resume-05/oauth/evaluation/oauth/README.md",
+      "sha256_before": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9",
+      "sha256_after": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-contract.md",
+      "sha256_before": "ac2fd72eee4b890093a1c1a315103ca558baf06c1ee864503cbe02282ceab5b0",
+      "sha256_after": "ac2fd72eee4b890093a1c1a315103ca558baf06c1ee864503cbe02282ceab5b0"
+    }
+  ],
+  "touched_source_files": [],
+  "skips": [
+    {
+      "file": "README.md",
+      "reason": "Documentation prose is outside code-comment review; both versions hashed."
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer-contract.md",
+      "reason": "Read as scope context; documentation prose is outside code-comment review."
+    },
+    {
+      "scope": "Unchanged source",
+      "reason": "Excluded from fresh diff-only review."
+    }
+  ],
+  "methods": [
+    "Read unified issuer-fix diff and scoped contract.",
+    "Tokenized candidate Python and inspected AST docstrings only where changed lines intersect; none added or changed.",
+    "Applied previously read pstack no-comments skill and verbatim Comment Sicko lens.",
+    "Compared seven before/after SHA-256 hashes."
+  ],
+  "owned_report": "/tmp/raggard-resume-05/oauth-issuer-comment-review.json",
+  "tests_executed": [],
+  "limitations": [
+    "Comment review only; independent security review remains separate.",
+    "No browser, provider, credential, or live OAuth operation performed."
+  ]
+}

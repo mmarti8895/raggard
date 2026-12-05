@@ -1,0 +1,38 @@
+...........FFF.....
+======================================================================
+FAIL: test_missing_or_wrong_positive_control_cannot_pass (__main__.ClassificationTests.test_missing_or_wrong_positive_control_cannot_pass) (control={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/remove-cache-positive-control/test_qualification.py", line 41, in test_missing_or_wrong_positive_control_cannot_pass
+    self.assertEqual(qualification.classify_cache_case(case), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+======================================================================
+FAIL: test_missing_or_wrong_positive_control_cannot_pass (__main__.ClassificationTests.test_missing_or_wrong_positive_control_cannot_pass) (control={'primitive_roundtrip': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/remove-cache-positive-control/test_qualification.py", line 41, in test_missing_or_wrong_positive_control_cannot_pass
+    self.assertEqual(qualification.classify_cache_case(case), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+======================================================================
+FAIL: test_missing_or_wrong_positive_control_cannot_pass (__main__.ClassificationTests.test_missing_or_wrong_positive_control_cannot_pass) (control={'primitive_roundtrip': {'wrong': 1}})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/remove-cache-positive-control/test_qualification.py", line 41, in test_missing_or_wrong_positive_control_cannot_pass
+    self.assertEqual(qualification.classify_cache_case(case), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.039s
+
+FAILED (failures=3)

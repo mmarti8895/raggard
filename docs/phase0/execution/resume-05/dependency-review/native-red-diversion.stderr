@@ -1,0 +1,24 @@
+F
+======================================================================
+FAIL: test_dpkg_diversions_are_evidence_not_package_names (__main__.EvidenceControls.test_dpkg_diversions_are_evidence_not_package_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/native/evaluation/dependencies/native_notices/test_inventory.py", line 99, in test_dpkg_diversions_are_evidence_not_package_names
+    self.assertEqual(result['packages'], ['libreadline8t64:amd64'])
+AssertionError: Lists differ: ['diversion by libreadline8t64 from', 'libreadline8t64:amd64'] != ['libreadline8t64:amd64']
+
+First differing element 0:
+'diversion by libreadline8t64 from'
+'libreadline8t64:amd64'
+
+First list contains 1 additional elements.
+First extra element 1:
+'libreadline8t64:amd64'
+
+- ['diversion by libreadline8t64 from', 'libreadline8t64:amd64']
++ ['libreadline8t64:amd64']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

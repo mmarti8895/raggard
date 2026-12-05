@@ -1,0 +1,17 @@
+{
+  "schema": "pass",
+  "components": 71,
+  "identity_equality": "pass",
+  "wheel_hashes": 71,
+  "dependency_rows": 71,
+  "edges": 132,
+  "bom_matches_lock_graph": true,
+  "default_wheel_graph_differences": [],
+  "advisory_identity_hash_alias_mapping": "pass",
+  "negative_controls": [
+    "invalid type rejected",
+    "omitted identity rejected"
+  ],
+  "schema_network_retrieval": "denied",
+  "limitations": "Optional extras require graph-context interpretation. No native/vendor/runtime/model/image closure or vulnerability absence claim."
+}

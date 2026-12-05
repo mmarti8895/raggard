@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "-O",
+    "evaluation/dependencies/postgres_controls/test_qualify.py",
+    "ProvenanceBoundary"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu"
+  },
+  "exit_code": 1,
+  "stdout": "{\"status\": \"setup_failure\", \"evidence\": \"/tmp/raggard-resume-05/pg-lab/identity-positive-dxlvnf9b/evidence/evidence.json\", \"cases\": 0}\n{\"status\": \"setup_failure\", \"evidence\": \"/tmp/raggard-resume-05/pg-lab/identity-negative-k1s78rwh/evidence/evidence.json\", \"cases\": 0}\n",
+  "stderr": "test_retained_profile_reaches_initdb_sentinel (__main__.ProvenanceBoundary.test_retained_profile_reaches_initdb_sentinel) ... ok\ntest_self_consistent_forged_manifest_cannot_reach_native_execution (__main__.ProvenanceBoundary.test_self_consistent_forged_manifest_cannot_reach_native_execution) ... FAIL\n\n======================================================================\nFAIL: test_self_consistent_forged_manifest_cannot_reach_native_execution (__main__.ProvenanceBoundary.test_self_consistent_forged_manifest_cannot_reach_native_execution)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/test_qualify.py\", line 119, in test_self_consistent_forged_manifest_cannot_reach_native_execution\n    self.assertEqual(reached, [], \"Forged self-consistent records reached candidate execution\")\nAssertionError: Lists differ: ['init'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'init'\n\n- ['init']\n+ [] : Forged self-consistent records reached candidate execution\n\n----------------------------------------------------------------------\nRan 2 tests in 0.453s\n\nFAILED (failures=1)\n",
+  "source_sha256": "5ec9270029273a76e43537fee73217d15ff9d430a805ad6ee7a98b08501422af"
+}

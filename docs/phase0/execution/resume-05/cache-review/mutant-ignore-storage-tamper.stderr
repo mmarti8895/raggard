@@ -1,0 +1,38 @@
+..............FFF..
+======================================================================
+FAIL: test_storage_and_tamper_controls_are_required (__main__.ClassificationTests.test_storage_and_tamper_controls_are_required) (key='storage')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/ignore-storage-tamper/test_qualification.py", line 58, in test_storage_and_tamper_controls_are_required
+    self.assertEqual(qualification.classify_cache_case(case), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+======================================================================
+FAIL: test_storage_and_tamper_controls_are_required (__main__.ClassificationTests.test_storage_and_tamper_controls_are_required) (key='mode')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/ignore-storage-tamper/test_qualification.py", line 58, in test_storage_and_tamper_controls_are_required
+    self.assertEqual(qualification.classify_cache_case(case), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+======================================================================
+FAIL: test_storage_and_tamper_controls_are_required (__main__.ClassificationTests.test_storage_and_tamper_controls_are_required) (key='tampered_rows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/ignore-storage-tamper/test_qualification.py", line 58, in test_storage_and_tamper_controls_are_required
+    self.assertEqual(qualification.classify_cache_case(case), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.035s
+
+FAILED (failures=3)

@@ -1,0 +1,29 @@
+{
+  "source_sha256": "7663601fa90a4b895d00704f7e9b09f34c085a1d5c3db1995ba483b84f47999a",
+  "positive_native_member_count": 1579,
+  "python_packages": [
+    {
+      "name": "psycopg",
+      "version": "3.3.9",
+      "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+      "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+      "verified_package_files": 85
+    },
+    {
+      "name": "psycopg-pool",
+      "version": "3.3.3",
+      "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+      "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+      "verified_package_files": 16
+    }
+  ],
+  "independent_original_fifo_reproducer_now_rejected": true,
+  "candidate_code_executed": false,
+  "server_started": false,
+  "changed_function_or_class_ASTs_from_live_verified_source": [
+    "verify_inputs"
+  ],
+  "live_verified_source_sha256": "7c752814b1eec246b577994e301c7bd9477c759ce8094bacb93937703d01280f",
+  "interruption_test_sha256": "e32cb2083a61255f7315fc86c61e5c8851b9a3ca90b3aa18ad8c4b35a901dd3d",
+  "scope": "Final edit only adds stat import and preflight file-kind guards; no repeated live suite claimed."
+}

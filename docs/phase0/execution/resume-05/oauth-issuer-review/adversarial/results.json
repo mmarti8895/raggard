@@ -1,0 +1,44 @@
+{
+  "source_sha256": {
+    "baseline": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+    "candidate": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada"
+  },
+  "status": "pass",
+  "checks": 6383,
+  "unique_invalid_issuer_values": 3178,
+  "categories": {
+    "accepted": 7,
+    "consent_denied": 6,
+    "unknown_parameter": 4,
+    "attempt_unavailable": 4,
+    "issuer_mismatch": 6356,
+    "duplicate_parameter": 2,
+    "state_mismatch": 2
+  },
+  "modified_production_methods": [
+    "_Attempt.parse"
+  ],
+  "test_summary": {
+    "baseline_count": 48,
+    "candidate_count": 54,
+    "removed": [],
+    "added": [
+      "test_callback_issuer_absent_or_exact_accepts_new_and_returning_registration",
+      "test_callback_issuer_does_not_allow_replay_or_expired_attempt",
+      "test_callback_issuer_invalid_denial_does_not_consume_attempt",
+      "test_callback_issuer_preserves_matched_denial",
+      "test_callback_issuer_rejections_do_not_exchange_or_emit_callback_data",
+      "test_callback_issuer_with_wrong_state_has_no_exchange"
+    ],
+    "modified": [
+      "test_synthetic_cli_reports_callback_diagnostics_after_real_loopback"
+    ]
+  },
+  "network": "all socket audit events prohibited; none requested",
+  "coverage_limits": [
+    "Existing tests and fixtures inspected only via AST summaries; raw fixture payloads not reviewed.",
+    "Independent probes call parser and real wait method with in-memory connections, not real listener sockets.",
+    "No real browser, callback, credentials, provider endpoints, or full flow invoked.",
+    "Native Codex review is not independent-model coverage."
+  ]
+}

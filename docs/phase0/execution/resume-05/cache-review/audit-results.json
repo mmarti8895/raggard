@@ -1,0 +1,438 @@
+{
+  "source_hashes": {
+    "qualify.py": "a2a1489fe6bb9080ac2fa9b7318d1c9611729f49a8815e3a8aed8a2f0935f338",
+    "test_qualification.py": "c18a5e91190390f3d36f074962e38eecad40f437cb71bc19241a0400ec8574d7",
+    "README.md": "5a79a6791b41afb08a9db4dc9822a86a059e48fd47d856ed8df87f5a4154fefa",
+    "source-manifest.json": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+    "worker.py": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+  },
+  "commands": [
+    {
+      "name": "unit-normal",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/frozen-source/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.12,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "69da22b767d84d9aae117c610a05b5b2fb085e1ed5ce53809c8d7dfb1ce1affe"
+    },
+    {
+      "name": "unit-optimized",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-05/cache-review/frozen-source/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.458,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e76f22eaebd12b7dd71787f9ae3f8639f5e20f30a8edb1b3891570125fd8fbd7"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "mutant-remove-cache-positive-control",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/remove-cache-positive-control/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.129,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6635cfd8f7a5020c17e3821f6518717a4665b6aa210d81456eb0012eca3d7403",
+      "killed": true,
+      "mutation": {
+        "old": "if case.get(\"permitted_control\", {}).get(\"primitive_roundtrip\") !=",
+        "new": "if False and case.get(\"permitted_control\", {}).get(\"primitive_roundtrip\") !="
+      }
+    },
+    {
+      "name": "mutant-invert-execution-expectation",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/invert-execution-expectation/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.13,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0e4893d68b1976bc632f3a3548369b42764f0361cba5eee3866ed69b13c20cc5",
+      "killed": true,
+      "mutation": {
+        "old": "storage, executes = expected",
+        "new": "storage, executes = expected\n    executes = not executes"
+      }
+    },
+    {
+      "name": "mutant-ignore-storage-tamper",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/ignore-storage-tamper/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.125,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "366248d7c8347a4d372687548ccb03ff8d4a11bc6e95c46a5a506fb3ba75e4ed",
+      "killed": true,
+      "mutation": {
+        "old": "if effect.get(\"storage\") != storage or effect.get(\"mode\") != 4 or effect.get(\"tampered_rows\") != 1:",
+        "new": "if False:"
+      }
+    },
+    {
+      "name": "mutant-ignore-boundary-positive-control",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/ignore-boundary-positive-control/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.133,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5bf6bb766f3f0b11d6b0231d56dc7902a1713c5f36818f5e38797e6de33aca52",
+      "killed": true,
+      "mutation": {
+        "old": "if any(control.get(key) != value for key, value in expected_control.items()):",
+        "new": "if False:"
+      }
+    },
+    {
+      "name": "mutant-ignore-namespace-identity",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/ignore-namespace-identity/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.133,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0b3469ce88286b30b459a5128a79d09639605ace767a3447805b2f6e0754399b",
+      "killed": true,
+      "mutation": {
+        "old": "if not namespaces.get(name) or not parent_namespaces.get(name) or namespaces[name] == parent_namespaces[name]:",
+        "new": "if False:"
+      }
+    },
+    {
+      "name": "mutant-ignore-readonly-boundary",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/ignore-readonly-boundary/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.126,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5282dfa002eb143b63785067bfeb9728f35ab7137547110b4cf649e34ff57d3e",
+      "killed": true,
+      "mutation": {
+        "old": "if effect.get(\"write_errors\") != {\"/fixture/write-probe\": 30, \"/root-write-probe\": 30}:",
+        "new": "if False:"
+      }
+    },
+    {
+      "name": "mutant-ignore-capabilities",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/ignore-capabilities/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.134,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "764fa07c93f337875048599bba7f78f64d2763f90d96ae9f90b0606d624f9c7f",
+      "killed": true,
+      "mutation": {
+        "old": "if status.get(\"NoNewPrivs\") != \"1\" or any(status.get(name) != \"0000000000000000\" for name in (\"CapEff\", \"CapPrm\", \"CapBnd\", \"CapAmb\")):",
+        "new": "if False:"
+      }
+    },
+    {
+      "name": "mutant-ignore-rlimits",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/ignore-rlimits/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.133,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4f74904501389fd887364dbb41bda9fe6c5117b98b52f3cbfcf43f9c3657abb6",
+      "killed": true,
+      "mutation": {
+        "old": "if not isinstance(bounds, list) or len(bounds) != 2 or any(type(x) is not int or not 0 < x <= ceiling for x in bounds):",
+        "new": "if False:"
+      }
+    },
+    {
+      "name": "mutant-weaken-capture-ceiling",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/weaken-capture-ceiling/test_qualification.py"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.135,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b99e5ab297fb662621393387cbc7b20da9e3dbab335331b31a081e976e9a4112",
+      "killed": true,
+      "mutation": {
+        "old": "remaining = 131072 - sum(map(len, output.values()))",
+        "new": "remaining = 2097152 - sum(map(len, output.values()))"
+      }
+    },
+    {
+      "name": "mutant-invert-uncovered-preliminary-exit",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/mutations/invert-uncovered-preliminary-exit/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.133,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b57aa303bce457e3efb793d1d91ad9686f635be6e05e344f079a57bc0eb9c045",
+      "killed": false,
+      "mutation": {
+        "old": "return 1\n                else:",
+        "new": "return 2\n                else:"
+      }
+    }
+  ],
+  "artifact_checks": [
+    {
+      "path": "evaluation/dependencies/cache_containment/README.md",
+      "sha256": "5a79a6791b41afb08a9db4dc9822a86a059e48fd47d856ed8df87f5a4154fefa",
+      "matches_manifest": true
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/qualify.py",
+      "sha256": "a2a1489fe6bb9080ac2fa9b7318d1c9611729f49a8815e3a8aed8a2f0935f338",
+      "matches_manifest": true
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "matches_manifest": true
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/test_qualification.py",
+      "sha256": "c18a5e91190390f3d36f074962e38eecad40f437cb71bc19241a0400ec8574d7",
+      "matches_manifest": true
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/worker.py",
+      "sha256": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/REPORT.md",
+      "sha256": "cd0c83b6c9e69e4aac5b0a3dddb5547d72063c3bca105e3585c2a4906f80a757",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/boundary-verifier-red.json",
+      "sha256": "50b4b7c7a480c8e65ac771d5d3064789e0d11d48b578b8e0f39760c20a43573b",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/environment.json",
+      "sha256": "108f667b18ad68e5068f44f199bfbe600102e10586130a6028800d628fd1195f",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/execution-receipts.json",
+      "sha256": "09a13ac82793774c905f40714b4848f7b9aab8d834bee527d53a242f41b19c35",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/handoff-verification.json",
+      "sha256": "b79f653cc7f95c1b197f0bd72710726bb48f6905ea04f42a789d6e167477e630",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/plan.md",
+      "sha256": "b4571fc7b2a408a14c8411a0ff4e009c8458b8a0b077aada530f468044a2de18",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/readonly-verifier-red.json",
+      "sha256": "af592a479f48034b74ea6909f9d5c1f8d95c69ed30298bce87208230f6b84e7d",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-01-sandbox/evidence.json",
+      "sha256": "8acb1404c82d4aa5a71982624bc9c267d5ee3ae5b2df7da7c86b86a3734cd3d9",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stdout.log",
+      "sha256": "dedad76345036c3fa925f28c5d2d46a6a89179d0674045687055a505546ae18c",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stdout.log",
+      "sha256": "ff81ed868c61a1d9107fd72bc36434485384212ef2bc07a16ea7c5cc225b70e9",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/evidence.json",
+      "sha256": "53b2bddff101277643df2c332972784f7015c7585716a6243d8a1eaf6f26dc6b",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stdout.log",
+      "sha256": "a72ff02f24e97ae249d87b3993f27f0c1bc7a2a6fa9e563eef9ee30a6c90a4f0",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stdout.log",
+      "sha256": "cab50fff22677fe7c154425dc98ff6aaa29b93b5fe0052574128ea9cd26f8401",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/evidence.json",
+      "sha256": "8ba95ccd6c58b9dd3ad3704b3425e030a07375ac002fd4aa6e9abd05275a838c",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/task.json",
+      "sha256": "f7299b46ccf8f559b3b52bcb589b0943df40656789110e488fe4352537cf85ea",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-capture-green.json",
+      "sha256": "254b1ab473e194a65aa788bfbf37518dab1b193a0f862d035f58d91b8de66b34",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-final-green.json",
+      "sha256": "b1d2b47ebbcd29208ed30623d3879d2cf40b633214f869bba407df4ca2a5c8de",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-green.json",
+      "sha256": "441486b53bce789f1556c056989396405235a07340f5e58d828835dad55fa465",
+      "matches_manifest": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-red.json",
+      "sha256": "ef322460b6875e3b94cfe32771f7eb69e989e58f9205e7bccc9e30898909d4ec",
+      "matches_manifest": true
+    }
+  ],
+  "replays": [
+    {
+      "path": "/tmp/raggard-resume-05/cache-lab/review-01-sandbox/evidence.json",
+      "sha256": "3b985547125789e0493716d0d1098271bf4d3bf7d2b7974e5f85fc13cf2c4c00",
+      "status": "setup_failure",
+      "case_outcomes": {},
+      "script_hashes_match": true,
+      "setup_failure": {
+        "message": "[Errno 1] Operation not permitted",
+        "type": "PermissionError"
+      },
+      "processes": []
+    },
+    {
+      "path": "/tmp/raggard-resume-05/cache-lab/review-02-approved/evidence.json",
+      "sha256": "d69a56198004bd1f0620dc3f27ebe8bc0bea02001cb3031ec0a8e1ed009515be",
+      "status": "observed",
+      "case_outcomes": {
+        "namespace-filesystem-network": "observed",
+        "cache-worker-filesystem-network": "observed",
+        "cache-bare-inline": "observed",
+        "cache-bare-file": "observed",
+        "cache-restricted-inline": "observed",
+        "cache-restricted-file": "observed",
+        "fanout-bare-inline": "observed",
+        "fanout-bare-file": "observed",
+        "fanout-restricted-inline": "observed",
+        "fanout-restricted-file": "observed",
+        "fanout-inherited-disk": "observed",
+        "fanout-explicit-disk-fallback": "observed"
+      },
+      "script_hashes_match": true,
+      "setup_failure": null,
+      "processes": [
+        {
+          "exit_code": 0,
+          "capture_failure": null,
+          "elapsed_seconds": 0.13,
+          "stdout_matches": true,
+          "stderr_matches": true
+        },
+        {
+          "exit_code": 0,
+          "capture_failure": null,
+          "elapsed_seconds": 2.363,
+          "stdout_matches": true,
+          "stderr_matches": true
+        }
+      ]
+    }
+  ],
+  "test_audit": {
+    "tests": [
+      "test_restricted_read_and_permitted_roundtrip",
+      "test_bare_read_demonstrates_canary_execution",
+      "test_explicit_named_cache_fallback_is_reported",
+      "test_missing_or_wrong_positive_control_cannot_pass",
+      "test_wrong_error_is_setup_failure",
+      "test_restricted_canary_execution_cannot_pass",
+      "test_storage_and_tamper_controls_are_required",
+      "test_unrecognized_case_cannot_pass",
+      "test_real_controls_and_private_namespaces",
+      "test_absence_without_permitted_controls_fails",
+      "test_host_network_namespace_fails",
+      "test_unrelated_socket_setup_failure_is_not_denial",
+      "test_ambient_host_access_and_privilege_fail",
+      "test_capability_and_unbounded_memory_fail",
+      "test_writable_assets_or_root_cannot_pass",
+      "test_literal_stdout_and_stderr_are_retained",
+      "test_excess_output_is_bounded_and_cannot_qualify"
+    ],
+    "assertion_free_tests": [],
+    "source_grep_tests": [],
+    "suppressed": [],
+    "retirement_candidates": []
+  }
+}

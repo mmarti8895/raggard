@@ -45,6 +45,7 @@ The fixed categories describe the first failing check. They do not contain recei
 | `client_shape` | Client-identifier scalar format or bound. |
 | `error_shape` | Provider-error scalar format or bound. |
 | `provider_text_shape` | Scope or optional provider-text format or bound. |
+| `issuer_mismatch` | A supplied callback issuer does not exactly match the pinned issuer. |
 | `state_mismatch` | State does not match this attempt. |
 | `response_conflict` | Missing success data or conflicting success and error fields. |
 | `client_binding` | Invalid issued client or changed returning client. |
@@ -52,7 +53,17 @@ The fixed categories describe the first failing check. They do not contain recei
 | `request_incomplete` | The listener stopped reading an incomplete or over-budget request. |
 | `connection_error` | Reading the accepted connection failed. |
 
-The browser still receives the generic rejection text. Diagnostics describe received loopback traffic and do not prove its origin. No callback acceptance rule, identity check, billing gate, or bound changes for diagnostics. The cause of the earlier live rejection remains unknown.
+The browser still receives the generic rejection text. Diagnostics describe received loopback traffic and do not prove its origin. No callback acceptance rule, identity check, billing gate, or bound changes for diagnostics. The diagnostics-only change did not identify the rejected field.
+
+## Optional callback issuer
+
+RG-P0-OAUTH-ISSUER-05 implements the [scoped issuer contract](../../docs/phase0/execution/resume-05/oauth-issuer-contract.md). A callback may omit `iss`. If the field is present, its decoded value must equal `https://auth.openai.com` exactly. No URL normalization, trimming, alternate scheme, or trailing-slash equivalence is applied. This exact comparison follows [RFC 9207 section 2.4](https://www.rfc-editor.org/rfc/rfc9207#section-2.4).
+
+The same check applies before a matched provider denial consumes an attempt. Duplicate issuer fields and arbitrary unknown parameters remain rejected. State, client binding, PKCE, nonce, signed ID-token verification, replay, expiry, request bounds, memory controls, and billing gates retain their existing checks.
+
+Receipts add the scoped contract hash as `source_doc_hashes.callback_issuer_contract`. The historical design and independent-review hashes remain intact. Synthetic verification covers exact and absent issuers, returning registrations, matched denials, malformed and mismatched issuers, wrong state, replay, and expiry. This correction has not performed a live login or established billing permission.
+
+The issuer correction passed 54 OAuth tests in 18.543 seconds and seven memory-control tests in 1.624 seconds. Both actual synthetic CLI modes completed with confirmed cleanup and zero inference writes. Evidence is in `docs/phase0/execution/resume-05/oauth-issuer/`.
 
 ## Actual verification
 

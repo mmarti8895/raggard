@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "-O",
+    "evaluation/dependencies/postgres_controls/test_qualify.py",
+    "ProvenanceBoundary.test_extra_native_fifo_is_rejected_and_directories_are_permitted",
+    "ProvenanceBoundary.test_extra_python_fifo_is_rejected"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu"
+  },
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "test_extra_native_fifo_is_rejected_and_directories_are_permitted (__main__.ProvenanceBoundary.test_extra_native_fifo_is_rejected_and_directories_are_permitted) ... FAIL\ntest_extra_python_fifo_is_rejected (__main__.ProvenanceBoundary.test_extra_python_fifo_is_rejected) ... FAIL\n\n======================================================================\nFAIL: test_extra_native_fifo_is_rejected_and_directories_are_permitted (__main__.ProvenanceBoundary.test_extra_native_fifo_is_rejected_and_directories_are_permitted)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/test_qualify.py\", line 119, in test_extra_native_fifo_is_rejected_and_directories_are_permitted\n    with self.assertRaisesRegex(ValueError, \"Unbound files\"):\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_extra_python_fifo_is_rejected (__main__.ProvenanceBoundary.test_extra_python_fifo_is_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/test_qualify.py\", line 135, in test_extra_python_fifo_is_rejected\n    with self.assertRaisesRegex(ValueError, \"Unbound installed Python\"):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 2 tests in 3.244s\n\nFAILED (failures=2)\n",
+  "source_sha256": "7c752814b1eec246b577994e301c7bd9477c759ce8094bacb93937703d01280f"
+}

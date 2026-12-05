@@ -1,0 +1,72 @@
+{
+  "native_source": {
+    "path": "/tmp/raggard-resume-05/deps-review/frozen-source/native/inventory.py",
+    "sha256": "75d7a6405b0d3b6b0bb08a222a9fbefce5074afc3c9ba8b0243361d83fa4e5ad",
+    "bytes": 21917
+  },
+  "native_tests": {
+    "path": "/tmp/raggard-resume-05/deps-review/frozen-source/native/test_inventory.py",
+    "sha256": "a714129d85c8dc83611b7f0c9947f4b0292e5c7b3ba3a22adf71efaae67e5f86",
+    "bytes": 13267
+  },
+  "postgres_source": {
+    "path": "/tmp/raggard-resume-05/deps-review/frozen-source/postgres/qualify.py",
+    "sha256": "5ec9270029273a76e43537fee73217d15ff9d430a805ad6ee7a98b08501422af",
+    "bytes": 26803
+  },
+  "postgres_tests": {
+    "path": "/tmp/raggard-resume-05/deps-review/frozen-source/postgres/test_qualify.py",
+    "sha256": "4b1bee03fc87ad34a6e37f006abe148edefc68cb1c771f32f41da2bd70592c18",
+    "bytes": 5820
+  },
+  "native_replay": {
+    "path": "/tmp/raggard-resume-05/deps-review/native-replay-01/inventory.json",
+    "sha256": "2331ccaaa1ded900adac9e6d706cb2004070cf1d21a34dbc3102ca3e71e7c3e4",
+    "bytes": 1479087
+  },
+  "pg_setup_failure": {
+    "path": "/tmp/raggard-resume-05/pg-lab/review-gstack-01/evidence.json",
+    "sha256": "7662e96063eb7eb32567bdee2f44d50a6fa60bb694c80ebc8d9b02302d54c7eb",
+    "bytes": 7915
+  },
+  "pg_live_replay": {
+    "path": "/tmp/raggard-resume-05/pg-lab/review-gstack-02/evidence.json",
+    "sha256": "2175809234319228e260549a95ea2f28acc8c549e2ca61c7ad4557b55ab2261b",
+    "bytes": 25502
+  },
+  "pg_interruption": {
+    "path": "/tmp/raggard-resume-05/deps-review/interruption-result.json",
+    "sha256": "ecc74dd6e864b9f3a871581d15c7dd745e383e279843eb2af545a2a5a8a3b44d",
+    "bytes": 960
+  },
+  "provenance_probe": {
+    "path": "/tmp/raggard-resume-05/deps-review/adversarial/identity-probe-result.json",
+    "sha256": "3d0e5a62d025835c8bf6b365a37c4b9ff79ad35f8befbddd9317647293725b1c",
+    "bytes": 1160
+  },
+  "artifact_audit": {
+    "path": "/tmp/raggard-resume-05/deps-review/artifact-audit.json",
+    "sha256": "66ce81c773b04c83837732f8f41e344b539382d80df4316a02fafec927674a3f",
+    "bytes": 544
+  },
+  "evidence_integrity": {
+    "path": "/tmp/raggard-resume-05/deps-review/evidence-integrity.json",
+    "sha256": "183c69807d7034b18f23e0b7ebfe2b1d9a60905a463c7a12c9607375f5afc393",
+    "bytes": 2872
+  },
+  "review": {
+    "path": "/tmp/raggard-resume-05/deps-review/review.md",
+    "sha256": "29a413808e336094bba4b429c29dbe2cab1ba35a49824ea7743b6aaaaf7237ad",
+    "bytes": 7868
+  },
+  "test_audit": {
+    "path": "/tmp/raggard-resume-05/deps-review/test-audit.md",
+    "sha256": "a06644d7ed463eeb0bb5a83a553e6d5b386e65e55262a5c51e94e3aa3903bb43",
+    "bytes": 3826
+  },
+  "precision_gate": {
+    "path": "/tmp/raggard-resume-05/deps-review/precision-gate.txt",
+    "sha256": "ee24cd7e48a89f471d322ea4293ff0d074ef9d13f85b1b58a2813ecb6ee0d87a",
+    "bytes": 1274
+  }
+}

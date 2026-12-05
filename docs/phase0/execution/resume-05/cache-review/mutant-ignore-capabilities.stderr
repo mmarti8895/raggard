@@ -1,0 +1,16 @@
+..F..............
+======================================================================
+FAIL: test_capability_and_unbounded_memory_fail (__main__.BoundaryTests.test_capability_and_unbounded_memory_fail) (key='capability')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/ignore-capabilities/test_qualification.py", line 120, in test_capability_and_unbounded_memory_fail
+    self.assertEqual(qualification.classify_boundary(case, self.parent), "behavior_mismatch")
+AssertionError: 'observed' != 'behavior_mismatch'
+- observed
++ behavior_mismatch
+
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.040s
+
+FAILED (failures=1)

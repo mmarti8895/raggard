@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+    "--native-root",
+    "/tmp/raggard-resume-02/native-root",
+    "--native-manifest",
+    "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-02/native-artifacts.json",
+    "--evidence-dir",
+    "/tmp/raggard-resume-05/pg-lab/review-interruption-01"
+  ],
+  "trigger": "SIGTERM after literal first prepared-case evidence; matches timeout default signal",
+  "server_started": true,
+  "cases_before_signal": 1,
+  "signal_sent": "SIGTERM",
+  "evaluator_exit_code": -15,
+  "pidfile_remains_after_evaluator_exit": true,
+  "socket_remains_after_evaluator_exit": true,
+  "owned_pid": 3071146,
+  "data_directory_matches": true,
+  "owned_server_process_alive": true,
+  "reviewer_owned_cleanup_exit_code": 0,
+  "final_pidfile_absent": true,
+  "final_socket_absent": true
+}

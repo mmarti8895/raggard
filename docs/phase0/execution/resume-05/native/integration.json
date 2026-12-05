@@ -1,0 +1,41 @@
+{
+  "observed_at_utc": "2026-12-05T04:59:56.447327+00:00",
+  "unit": "RG-P0-DEPS-NATIVE-05",
+  "status": "integrated_verified",
+  "scope": "Native collector only; PG source withheld pending two review repairs",
+  "files": [
+    {
+      "source": "/tmp/raggard-resume-05/native/evaluation/dependencies/native_notices/inventory.py",
+      "destination": "evaluation/dependencies/native_notices/inventory.py",
+      "sha256": "75d7a6405b0d3b6b0bb08a222a9fbefce5074afc3c9ba8b0243361d83fa4e5ad"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/native/evaluation/dependencies/native_notices/test_inventory.py",
+      "destination": "evaluation/dependencies/native_notices/test_inventory.py",
+      "sha256": "a714129d85c8dc83611b7f0c9947f4b0292e5c7b3ba3a22adf71efaae67e5f86"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/native/evaluation/dependencies/native_notices/README.md",
+      "destination": "evaluation/dependencies/native_notices/README.md",
+      "sha256": "f8e753df70cee069e4e6765ec82d11b03c3a34e05ade774fd72137cff5295ade"
+    }
+  ],
+  "independent_review": "dependency-review/review.md",
+  "review_files_copied": 495,
+  "historical_source": "native/candidate-source",
+  "comment_only_bridge": "native/comment-review.json",
+  "repository_test": {
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/native_notices/test_inventory.py"
+    ],
+    "exit_code": 0,
+    "tests": 24,
+    "elapsed_seconds_reported": 0.43,
+    "output": "........................\n----------------------------------------------------------------------\nRan 24 tests in 0.430s\n\nOK\n"
+  },
+  "actual_collection_replay": "dependency-review/native-replay-01/inventory.json"
+}

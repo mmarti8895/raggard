@@ -1,0 +1,31 @@
+{
+  "task_id": "RG-P0-DEPS-CACHE-05-REVIEW-CORRECTION",
+  "status": "clean",
+  "findings": [],
+  "resolved": [
+    "preliminary boundary setup_failure exit mapping",
+    "raw capture versus encoded persisted text wording"
+  ],
+  "source_hashes": {
+    "qualify.py": "4d0e2e841ee4a7081a359fcfb5b727810bbce541f9fb7aa00ace8abfd6954ab8",
+    "test_qualification.py": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200",
+    "README.md": "2d523484d8c11ef1c5795bd90e47a10e4932c282db0d5478ca5705931478b6a6",
+    "source-manifest.json": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+    "worker.py": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+  },
+  "verified_tests": {
+    "normal": 18,
+    "optimized": 18,
+    "original_probe": 1
+  },
+  "mutation_guards": {
+    "unconditional_1": "killed",
+    "unconditional_2": "killed"
+  },
+  "manifest_entries_verified": 36,
+  "historical_artifacts_unchanged": 12,
+  "comments_and_docstrings": 0,
+  "review_scope": "Changed-source review; original full native adversarial read retained; no new agent or external model pass",
+  "new_live_replay": false,
+  "source_edits": []
+}

@@ -16,9 +16,9 @@ The feature playbook checkpoints are recorded below.
    - Shared mutable state. Each live run uses a new private cluster. Retained assets are read-only.
    - Smallest safe decomposition. One writer owns the coupled cluster and async pool lifecycle.
 4. Delegate code-writing to a Codex subagent with a specific scope. This worker is that scoped delegate. The lead owns independent review.
-5. Verify on the matching surface. Complete with 13 oracle tests and 13 actual case observations. See verification-final.json and run-04/evidence.json. Independent review remains pending with the lead.
+5. Verify on the matching surface. Initial and intermediate results are retained. Provenance and SIGTERM repairs pass 17 targeted tests, the live interruption regression, and all 13 observations in run-05. Independent review reproduced those results, then found a skipped FIFO. Two new failing-before cases now pass with the other tests, for 19 total. The actual retained FIFO probe is rejected. No live case code changed during this final preflight repair. Fresh review of that repair remains pending.
 6. Rebase into small, ordered commits. Skip. The lead integrates owned files without local commits.
 7. If the design is contested, `interrogate` before shipping. Skip. The lead accepted the synthesis.
 8. Run **Opening a PR**. Skip. This assignment returns local artifacts for review.
 
-Verify oracle logic with `python3 -I -B -O evaluation/dependencies/postgres_controls/test_qualify.py`. The CLI owns a fresh directory under /tmp/raggard-resume-05/pg-lab and captures commands, outcomes, hashes and shutdown there. The report will distinguish observed dependency defects from passing mitigations.
+Use the unchanged candidate interpreter and sanitized environment specified in evaluation/dependencies/postgres_controls/README.md for the oracle and provenance tests. The CLI owns a fresh directory under /tmp/raggard-resume-05/pg-lab and captures commands, outcomes, hashes and shutdown there. The report distinguishes observed dependency defects from passing mitigations.
