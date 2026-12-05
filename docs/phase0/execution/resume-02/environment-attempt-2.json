@@ -1,0 +1,26 @@
+{
+  "observed_at_utc": "2026-12-05T02:06:56.959851+00:00",
+  "argv": [
+    "uv",
+    "pip",
+    "sync",
+    "--no-config",
+    "--no-python-downloads",
+    "--python",
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "--require-hashes",
+    "--only-binary",
+    ":all:",
+    "--keyring-provider",
+    "disabled",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--cache-dir",
+    "/tmp/raggard-resume-02/uv-cache",
+    "docs/phase0/dependency-results/resolution/candidate.lock"
+  ],
+  "environment": "empty except PATH",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "Using Python 3.12.3 environment at: /tmp/raggard-resume-02/candidate-venv\nerror: Request failed after 3 retries in 4.8s\n  Caused by: Failed to fetch: `https://pypi.org/simple/json-repair/`\n  Caused by: error sending request for url (https://pypi.org/simple/json-repair/)\n  Caused by: client error (Connect)\n  Caused by: dns error\n  Caused by: failed to lookup address information: Name or service not known\n"
+}

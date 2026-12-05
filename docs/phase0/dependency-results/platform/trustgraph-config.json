@@ -1,0 +1,86 @@
+{
+  "url": "https://registry.npmjs.org/@trustgraph/config/latest",
+  "data": {
+    "bin": {
+      "trustgraph-config": "cli.js"
+    },
+    "bugs": {
+      "url": "https://github.com/trustgraph-ai/trustgraph-config/issues"
+    },
+    "dist": {
+      "shasum": "17eb802c572a89e0bab488d6a5eec2774ed80b1a",
+      "tarball": "https://registry.npmjs.org/@trustgraph/config/-/config-1.0.4.tgz",
+      "fileCount": 2,
+      "integrity": "sha512-XOrtTFAmZKdNLAe5G+1ux1+fe+mt0sh0PJvrA7zIT3nDCwWxi/aUFYr4zpDfrtkG1jCGTvmMKDT18hrPetZcmw==",
+      "signatures": [
+        {
+          "sig": "MEYCIQCZCC1U2lphBETP9OTThxSWF/1Im3WSc1IOS/baQYY/OQIhAJRBKw29iEPWW89Uo7G7MFh8TVhXXRPX+0dY5ASUT2ke",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        },
+        {
+          "sig": "MEYCIQCs36HTZCXavq8s+LZyIJSzHutIx3647ggXuhdMqhZFaQIhAJQgPWodXV6YUJ3aOsWgCUJVDFMJa3bnmqQ0Ly3Z6nFF",
+          "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+        }
+      ],
+      "attestations": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@trustgraph%2fconfig@1.0.4",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      },
+      "unpackedSize": 11236
+    },
+    "main": "cli.js",
+    "name": "@trustgraph/config",
+    "type": "module",
+    "engines": {
+      "node": ">=18"
+    },
+    "gitHead": "4e94449e65f09528032b9e0bd1c8527f9b033bc3",
+    "license": "Apache-2.0",
+    "scripts": {
+      "start": "node cli.js"
+    },
+    "_npmUser": {
+      "name": "GitHub Actions",
+      "email": "npm-oidc-no-reply@github.com",
+      "trustedPublisher": {
+        "id": "github",
+        "oidcConfigId": "2d384379-7e70-40ab-b168-14bac3381d86"
+      }
+    },
+    "homepage": "https://github.com/trustgraph-ai/trustgraph-config#readme",
+    "keywords": [
+      "trustgraph",
+      "cli",
+      "wizard",
+      "configuration"
+    ],
+    "repository": {
+      "url": "git+https://github.com/trustgraph-ai/trustgraph-config.git",
+      "type": "git"
+    },
+    "_npmVersion": "12.2.0",
+    "description": "TrustGraph Configuration CLI - Interactive terminal wizard",
+    "directories": {},
+    "maintainers": [
+      {
+        "name": "mark-trustgraph",
+        "email": "mark@trustgraph.ai"
+      }
+    ],
+    "_nodeVersion": "22.23.3",
+    "dependencies": {
+      "js-yaml": "^4.1.0",
+      "jsonata": "^2.0.5",
+      "@clack/prompts": "^0.11.0"
+    },
+    "_hasShrinkwrap": false,
+    "_npmOperationalInternal": {
+      "tmp": "tmp/config_1.0.4_1791404148843_0.5528731793891604",
+      "host": "s3://npm-registry-packages-npm-production"
+    },
+    "_id": "@trustgraph/config@1.0.4",
+    "version": "1.0.4"
+  }
+}

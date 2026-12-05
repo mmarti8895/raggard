@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-12-05T02:06:52.115902+00:00",
+  "argv": [
+    "uv",
+    "venv",
+    "--no-config",
+    "--no-python-downloads",
+    "--cache-dir",
+    "/tmp/raggard-resume-02/uv-cache",
+    "--python",
+    "/usr/bin/python3",
+    "/tmp/raggard-resume-02/candidate-venv"
+  ],
+  "environment": "empty except PATH",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Using CPython 3.12.3 interpreter at: /usr/bin/python3\nCreating virtual environment at: /tmp/raggard-resume-02/candidate-venv\n"
+}

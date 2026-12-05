@@ -1,0 +1,51 @@
+{
+  "candidates": [
+    {
+      "test": "evaluation/dependencies/test_sqlite_namespace.py::NamespaceCases.test_dotted_batch_error_contract",
+      "owner_boundary": "langgraph SQLite public API",
+      "verdict": "rewrite",
+      "finding": "IR-02"
+    }
+  ],
+  "retained": [
+    {
+      "test": "evaluation/dependencies/test_sqlite_namespace.py",
+      "contract": "namespace validation and matching behavior"
+    },
+    {
+      "test": "evaluation/dependencies/test_mcp_audience.py",
+      "contract": "configured intended-resource authentication before tool dispatch"
+    }
+  ],
+  "suppressed": [],
+  "loc_delta": {
+    "production": 0,
+    "test": 0
+  },
+  "status": "DONE",
+  "findings": [
+    {
+      "id": "IR-01",
+      "severity": "P2",
+      "status": "resolved",
+      "evidence": "evaluation/dependencies/README.md"
+    },
+    {
+      "id": "IR-02",
+      "severity": "P3",
+      "status": "resolved",
+      "evidence": "evaluation/dependencies/test_sqlite_namespace.py"
+    }
+  ],
+  "phase_qualification": "incomplete_blocked",
+  "open_review_findings": 0,
+  "final_checks": {
+    "planning_self_test": "exit 0; 170 requirements;42 tasks;8 mutations rejected",
+    "store_sync_fixed": "64 tests;0 failures;exit0",
+    "store_sync_negative": "64 tests;31 failures;exit1",
+    "retained_store_hashes": "match",
+    "maintenance_hashes": "53 checked;0 mismatch",
+    "osv": "71 requests/71 results;DiskCache alias pair only"
+  },
+  "saved_dashboard_credit": 0
+}

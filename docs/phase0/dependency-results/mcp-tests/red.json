@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/tmp/raggard-execution/lead/mcp-venv/bin/python",
+    "-I",
+    "-B",
+    "/tmp/raggard-execution/mcp-tests/test_audience.py",
+    "--validate-resource",
+    "off"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "TMPDIR": "/tmp/raggard-execution/mcp-tests"
+  },
+  "started_at": "2026-12-05T01:26:37.197731+00:00",
+  "exit_code": 1,
+  "test_sha256": "9e71d440272e3ede30851ea1086a079000b3e3e2ce0a05373c5562920d88cc89",
+  "log_sha256": "fceec3bd46c272ebf6c9a161c822496506c179e44044cd9aba9dd5baaebf0e50",
+  "log": "red.log",
+  "scope": "synthetic MCP 2.3.0 configuration proof; not production authorization"
+}

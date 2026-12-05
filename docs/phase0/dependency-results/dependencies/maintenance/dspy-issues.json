@@ -1,0 +1,520 @@
+{
+  "total_count": 1777,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11014",
+      "repository_url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "labels_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11014/labels{/name}",
+      "comments_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11014/comments",
+      "events_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11014/events",
+      "html_url": "https://github.com/stanfordnlp/dspy/issues/11014",
+      "id": 6749351202,
+      "node_id": "I_kwDOIv2ufM8AAAABkkrtIg",
+      "number": 11014,
+      "title": "[Bug] JSONAdapter (and ChatAdapter's JSON fallback) sends `response_format: json_schema` to DeepSeek, which answers 400",
+      "user": {
+        "login": "chaitanya0305",
+        "id": 111008956,
+        "node_id": "U_kgDOBp3cvA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/111008956?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/chaitanya0305",
+        "html_url": "https://github.com/chaitanya0305",
+        "followers_url": "https://api.github.com/users/chaitanya0305/followers",
+        "following_url": "https://api.github.com/users/chaitanya0305/following{/other_user}",
+        "gists_url": "https://api.github.com/users/chaitanya0305/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/chaitanya0305/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/chaitanya0305/subscriptions",
+        "organizations_url": "https://api.github.com/users/chaitanya0305/orgs",
+        "repos_url": "https://api.github.com/users/chaitanya0305/repos",
+        "events_url": "https://api.github.com/users/chaitanya0305/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/chaitanya0305/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 2,
+      "created_at": "2026-12-02T16:13:33Z",
+      "updated_at": "2026-12-04T05:59:17Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "## What happens\n\nWith `dspy.LM(\"deepseek/deepseek-flash\")` (or `deepseek-v4-pro`), every `JSONAdapter` call sends:\n\n```json\n\"response_format\": {\"type\": \"json_schema\", \"json_schema\": {\"name\": \"DSPyProgramOutputs\", ...}}\n```\n\nDeepSeek's Chat Completions API accepts only `response_format.type` `text` or `json_object` (https://api-docs.deepseek.com/api/create-chat-completion and https://api-docs.deepseek.com/guides/json_mode), so it rejects the request with a 400. The call ends in `LMInvalidRequestError`, and nothing falls back.\n\nThis also affects the default adapter. When `ChatAdapter` fails to parse a reply, it retries with `JSONAdapter`, and that retry sends `json_schema` and fails the same way.\n\n## Repro (offline, stub server that applies DeepSeek's documented rule)\n\n```python\nimport dspy\nlm = dspy.LM(\"deepseek/deepseek-flash\", api_key=\"k\", api_base=STUB_URL, cache=False, num_retries=0)\nwith dspy.context(lm=lm, adapter=dspy.JSONAdapter()):\n    dspy.Predict(\"question -> answer\")(question=\"hi\")\n# LMInvalidRequestError [deepseek/deepseek-flash] ... (invalid_request_error)\n# request body: response_format={\"type\": \"json_schema\", ...}\n\nwith dspy.context(lm=lm, adapter=dspy.ChatAdapter()):   # first reply not in [[ ## ]] format\n    dspy.Predict(\"question -> answer\")(question=\"hi\")\n# request 1: no response_format -> parse fails -> request 2: json_schema -> same 400\n```\n\n## Root cause\n\n- `dspy/adapters/json_adapter.py:62` picks `json_schema` whenever `lm.supports_response_schema` is True.\n- `dspy/clients/capabilities.py:207` takes that value from the model metadata snapshot. The snapshot is copied from LiteLLM's map, which has `supports_response_schema: true` for `deepseek/deepseek-flash` and `deepseek/deepseek-v4-pro`. Line 222 turns it off only when the lm15 preset has `json_schema == \"reject\"`.\n- The vendored lm15 `deepseek` preset (`dspy/_vendor/lm15/compat.py:743`) leaves `json_schema` unset. The comment at line 403 records that \"DeepSeek answers 400\", so the preset knows about the limit but does not say so in the field that DSPy reads.\n\n## Fix\n\nThe preset is upstream code (`dspy/_vendor/UPDATING.md`: do not edit `lm15/` by hand). The fix is to set `json_schema=\"reject\"` on lm15's `deepseek` preset. That fix is up as lm15-dev/lm15-python#35 (issue lm15-dev/lm15-python#34). DSPy then picks it up through the normal vendor update.\n\nVerified: with only that one-line preset change applied to `dspy/_vendor/lm15/compat.py`, the same repro sends `response_format={\"type\": \"json_object\"}`, the stub accepts it, and `Predict` returns `answer='4'` for `JSONAdapter`, `JSONAdapter(use_native_function_calling=True)` and the `ChatAdapter` fallback.\n\nDisclosure (per CONTRIBUTING): this was found in a sweep of DeepSeek integrations against DeepSeek's API docs, done with an AI coding agent. The repro, root cause and fix were checked again before filing.\n\nDSPy main @ ec1ec792\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11014/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11014/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10675",
+      "repository_url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "labels_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10675/labels{/name}",
+      "comments_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10675/comments",
+      "events_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10675/events",
+      "html_url": "https://github.com/stanfordnlp/dspy/issues/10675",
+      "id": 5933149064,
+      "node_id": "I_kwDOIv2ufM8AAAABYaSriA",
+      "number": 10675,
+      "title": "dspy.Reasoning: preserve exposed thinking and provider-native continuation through History",
+      "user": {
+        "login": "isaacbmiller",
+        "id": 17116851,
+        "node_id": "MDQ6VXNlcjE3MTE2ODUx",
+        "avatar_url": "https://avatars.githubusercontent.com/u/17116851?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/isaacbmiller",
+        "html_url": "https://github.com/isaacbmiller",
+        "followers_url": "https://api.github.com/users/isaacbmiller/followers",
+        "following_url": "https://api.github.com/users/isaacbmiller/following{/other_user}",
+        "gists_url": "https://api.github.com/users/isaacbmiller/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/isaacbmiller/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/isaacbmiller/subscriptions",
+        "organizations_url": "https://api.github.com/users/isaacbmiller/orgs",
+        "repos_url": "https://api.github.com/users/isaacbmiller/repos",
+        "events_url": "https://api.github.com/users/isaacbmiller/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/isaacbmiller/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 4,
+      "created_at": "2026-10-19T23:24:05Z",
+      "updated_at": "2026-12-03T15:48:43Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "COLLABORATOR",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "## Problem\n\nTwo reasoning-replay gaps remain in the normal Predict/adapter/History path after #10643. This is separate from the RLM History work in #10387, not an additional requirement for that PR.\n\n### 1. Exposed thinking is captured but omitted on replay\n\nWith native reasoning enabled, providers (including OSS-model endpoints) can return readable `reasoning_content`. DSPy captures it as `prediction.reasoning`, but even when callers store it in `dspy.History`, the next native call omits it because the adapter removes the reasoning field from the active signature.\n\nIllustrative sequence with a configured predictor whose signature includes History and `dspy.Reasoning`:\n\n```python\nfirst = predict(question=\"First\", history=dspy.History(messages=[]))\nhistory = dspy.History(messages=[{\"question\": \"First\", **first}])\nsecond = predict(question=\"Continue\", history=history)\n# first.reasoning exists and is stored, but is omitted from the next request.\n```\n\nVerified with two-call mocked-provider probes across ChatAdapter, JSONAdapter, and XMLAdapter on the newer-main integration: native thinking was captured and stored but omitted on replay. The explicit textual `plan` fallback replayed correctly. These were adapter checks, not live OSS-model measurements.\n\n### 2. Provider-native continuation state is lost at the high-level boundary\n\nThe typed LM backend already retains provider-native parts, including OpenAI Responses reasoning items/encrypted content, Anthropic signed/redacted thinking, and Gemini thought signatures. However, `dspy/clients/call_result.py:legacy_output()` projects thinking into readable `reasoning_content`, and `dspy.Reasoning` stores only `content: str`. Normal predictions and signature-field History do not carry the original native parts forward.\n\nThis is missing high-level integration, not a need to reimplement provider serialization. Readable thinking alone cannot substitute for opaque continuation state.\n\n## Desired behavior\n\n- Define replay behavior for exposed thinking versus explicit textual plans, respecting provider/model restrictions.\n- Preserve eligible native continuation through Predict → History → the next provider request, using existing typed message support.\n- Keep opaque state at the message/part level where necessary: Gemini signatures can belong to tool calls or answer text, not only reasoning fields.\n- Preserve state through supported save/load paths and define safe behavior for incompatible model/provider changes.\n\n## Acceptance checks\n\nTwo-turn tests should cover exposed thinking, OpenAI reasoning items, Anthropic signed/redacted blocks, and Gemini signatures on thinking/tool-call/text parts. Include empty readable summaries with nonempty opaque state, serialization/cache round-trips, and unchanged textual fallback behavior.\n\nReasoning continuity is **not** a guaranteed prompt-cache hit; the RLM benchmark's cached-input measurements do not establish native-reasoning reuse.\n\nReferences: [OpenAI reasoning continuation](https://developers.openai.com/api/docs/guides/reasoning#preserve-reasoning-across-calls), [Claude thinking caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#caching-with-thinking-blocks), [Gemini thought signatures](https://ai.google.dev/gemini-api/docs/generate-content/thought-signatures).\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10675/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10675/timeline",
+      "performed_via_github_app": {
+        "id": 1276151,
+        "client_id": "Iv23liQHiuVu9utPF8Wi",
+        "slug": "amp-for-github",
+        "node_id": "A_kwHODmsMH84AE3j3",
+        "owner": {
+          "login": "ampcode",
+          "id": 241896479,
+          "node_id": "O_kgDODmsMHw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/241896479?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/ampcode",
+          "html_url": "https://github.com/ampcode",
+          "followers_url": "https://api.github.com/users/ampcode/followers",
+          "following_url": "https://api.github.com/users/ampcode/following{/other_user}",
+          "gists_url": "https://api.github.com/users/ampcode/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/ampcode/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/ampcode/subscriptions",
+          "organizations_url": "https://api.github.com/users/ampcode/orgs",
+          "repos_url": "https://api.github.com/users/ampcode/repos",
+          "events_url": "https://api.github.com/users/ampcode/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/ampcode/received_events",
+          "type": "Organization",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "name": "Amp for GitHub",
+        "description": "The frontier agent",
+        "external_url": "https://ampcode.com",
+        "html_url": "https://github.com/apps/amp-for-github",
+        "created_at": "2025-05-14T17:20:52Z",
+        "updated_at": "2026-11-06T08:23:53Z",
+        "permissions": {
+          "actions": "write",
+          "checks": "read",
+          "contents": "write",
+          "deployments": "read",
+          "issues": "write",
+          "members": "read",
+          "merge_queues": "read",
+          "metadata": "read",
+          "pull_requests": "write",
+          "statuses": "read",
+          "workflows": "write"
+        },
+        "events": [
+          "issues",
+          "issue_comment",
+          "issue_dependencies",
+          "label",
+          "merge_group",
+          "merge_queue_entry",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "pull_request_review_thread",
+          "push",
+          "release",
+          "status",
+          "sub_issues",
+          "workflow_run"
+        ]
+      },
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11015",
+      "repository_url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "labels_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11015/labels{/name}",
+      "comments_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11015/comments",
+      "events_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11015/events",
+      "html_url": "https://github.com/stanfordnlp/dspy/issues/11015",
+      "id": 6754948170,
+      "node_id": "I_kwDOIv2ufM8AAAABkqBUSg",
+      "number": 11015,
+      "title": "[Feature] Add Aerospike as a retrieval backend",
+      "user": {
+        "login": "lszinv",
+        "id": 1141648,
+        "node_id": "MDQ6VXNlcjExNDE2NDg=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/1141648?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/lszinv",
+        "html_url": "https://github.com/lszinv",
+        "followers_url": "https://api.github.com/users/lszinv/followers",
+        "following_url": "https://api.github.com/users/lszinv/following{/other_user}",
+        "gists_url": "https://api.github.com/users/lszinv/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/lszinv/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/lszinv/subscriptions",
+        "organizations_url": "https://api.github.com/users/lszinv/orgs",
+        "repos_url": "https://api.github.com/users/lszinv/repos",
+        "events_url": "https://api.github.com/users/lszinv/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/lszinv/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 4989295597,
+          "node_id": "LA_kwDOIv2ufM8AAAABKWKb7Q",
+          "url": "https://api.github.com/repos/stanfordnlp/dspy/labels/enhancement",
+          "name": "enhancement",
+          "color": "a2eeef",
+          "default": true,
+          "description": "New feature or request",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-12-02T21:31:27Z",
+      "updated_at": "2026-12-02T21:31:27Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### What feature would you like to see?\n\nHi,\n\n I’m working on adding Aerospike as a retrieval backend for DSPy, following the pattern of the existing retriever integrations. This would allow users with passages and\n embeddings stored in Aerospike to retrieve relevant context for their DSPy programs.\n\n Before I go further, could you let me know whether this integration would be in scope and considered for a PR?\n\n### Would you like to contribute?\n\n- [x] Yes, I'd like to help implement this.\n- [ ] No, I just want to request it.\n\n### Additional Context\n\nThe proposed integration would provide an  AerospikeRM  compatible with DSPy’s existing retrieval interface, with optional dependencies, tests, and usage\n documentation, without changing existing retriever behavior.\n\n Are there particular interface requirements, packaging conventions, or contribution guidelines you’d like me to follow? I’d be happy to share an initial design or\n draft implementation for feedback.\n\n### Where does this request come from?\n\nOther (describe below)\n\n### What is your use case?\n\nThe use case is enabling DSPy retrieval-augmented generation (RAG) programs to retrieve context from passages and embeddings stored in Aerospike.\n\n For users already using Aerospike, this would allow them to reuse their existing data through DSPy’s retrieval interface without duplicating their corpus into a\n separate retrieval backend. The proposed integration would focus on retrieving relevant passages, leaving data ingestion and embedding generation under the user’s\n control.\n\n### AI contribution policy\n\n- [x] I am a human submitting this request myself, not a fully autonomous AI agent.",
+      "reactions": {
+        "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11015/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11015/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11009",
+      "repository_url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "labels_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11009/labels{/name}",
+      "comments_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11009/comments",
+      "events_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11009/events",
+      "html_url": "https://github.com/stanfordnlp/dspy/issues/11009",
+      "id": 6744282926,
+      "node_id": "I_kwDOIv2ufM8AAAABkf2XLg",
+      "number": 11009,
+      "title": "[Bug] Cache._transform_value reuses vectors across differently configured bound encoders",
+      "user": {
+        "login": "UnZHGPPT",
+        "id": 250818800,
+        "node_id": "U_kgDODvMw8A",
+        "avatar_url": "https://avatars.githubusercontent.com/u/250818800?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/UnZHGPPT",
+        "html_url": "https://github.com/UnZHGPPT",
+        "followers_url": "https://api.github.com/users/UnZHGPPT/followers",
+        "following_url": "https://api.github.com/users/UnZHGPPT/following{/other_user}",
+        "gists_url": "https://api.github.com/users/UnZHGPPT/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/UnZHGPPT/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/UnZHGPPT/subscriptions",
+        "organizations_url": "https://api.github.com/users/UnZHGPPT/orgs",
+        "repos_url": "https://api.github.com/users/UnZHGPPT/repos",
+        "events_url": "https://api.github.com/users/UnZHGPPT/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/UnZHGPPT/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 4989295592,
+          "node_id": "LA_kwDOIv2ufM8AAAABKWKb6A",
+          "url": "https://api.github.com/repos/stanfordnlp/dspy/labels/bug",
+          "name": "bug",
+          "color": "d73a4a",
+          "default": true,
+          "description": "Something isn't working",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 1,
+      "created_at": "2026-12-02T12:05:08Z",
+      "updated_at": "2026-12-02T13:14:35Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### What happened?\n\n\nI enabled phrase-aware retrieval for my knowledge base. I expected retrieval to use vectors generated by the phrase-aware encoder, but it reused vectors from the word-only encoder. As a result, phrase-based searches may return results that do not match the intended phrases.\n\nThis may happen because the vector cache does not distinguish between the two encoders.\n\n## Expected behavior\n\nPhrase-aware retrieval should use vectors generated by the phrase-aware encoder.\n\n##Actual behavior\n\nIt reuses vectors generated by the word-only encoder.\n\n### Steps to reproduce\n\nRun the following code:\n\n```python\nimport dspy\nimport numpy as np\nfrom sklearn.feature_extraction.text import HashingVectorizer\n\n\nclass RouteEncoder:\n    def __init__(self, max_ngram):\n        self.vectorizer = HashingVectorizer(\n            n_features=1024, ngram_range=(1, max_ngram),\n            alternate_sign=False, dtype=np.float32,\n        )\n\n    def encode(self, texts):\n        return self.vectorizer.transform(texts).toarray()\n\n\ndef main():\n    dspy.configure_cache(enable_disk_cache=False, enable_memory_cache=True)\n    dspy.configure(\n        lm=dspy.LM(\"deepseek/deepseek-flash\", model_type=\"chat\",\n                   api_base=\"https://api.deepseek.com/v1\", cache=False,\n                   temperature=0, max_tokens=1200, thinking={\"type\": \"disabled\"}),\n        adapter=dspy.ChatAdapter(use_native_function_calling=True, use_json_adapter_fallback=False),\n    )\n    routes = [\n        \"RED route: Visit the museum before the garden.\",\n        \"BLUE route: Visit the garden before the museum.\",\n    ]\n    query = \"Visit the garden before the museum.\"\n    word_encoder, phrase_encoder = RouteEncoder(1), RouteEncoder(2)\n    word_index = dspy.Embeddings(routes, dspy.Embedder(word_encoder.encode), k=1)\n    print(\"Initial keyword search:\", word_index(query).passages)\n    word_index.search_fn.close()\n\n    # Rebuild the same route catalog with phrase features so stop order matters.\n    phrase_index = dspy.Embeddings(routes, dspy.Embedder(phrase_encoder.encode), k=1)\n\n    def search_routes(query: str) -> str:\n        \"\"\"Return the best saved route for the requested visit order.\"\"\"\n        passages = phrase_index(query).passages\n        print(f\"search_routes({query!r}) -> {passages}\")\n        return \"\\n\".join(passages)\n\n    try:\n        agent = dspy.ReAct(\"request -> answer\", tools=[search_routes], max_iters=3)\n        result = agent(request=\"Use search_routes to find a saved route that visits the garden before the museum. Give its color and visit order.\")\n        print(result.answer)\n        assert \"BLUE\" in result.answer.upper(), \"Phrase-aware search failed to supply the matching BLUE route\"\n    finally:\n        phrase_index.search_fn.close()\n\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### DSPy version\n\n3.5.0",
+      "reactions": {
+        "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11009/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11009/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006",
+      "repository_url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "labels_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/labels{/name}",
+      "comments_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/comments",
+      "events_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/events",
+      "html_url": "https://github.com/stanfordnlp/dspy/issues/11006",
+      "id": 6739205012,
+      "node_id": "I_kwDOIv2ufM8AAAABkbAblA",
+      "number": 11006,
+      "title": "[Feature] Preserve example, prediction, and metric fields in structured evaluation JSON",
+      "user": {
+        "login": "ningsiyuan1024",
+        "id": 255516746,
+        "node_id": "U_kgDODzrgSg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/255516746?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ningsiyuan1024",
+        "html_url": "https://github.com/ningsiyuan1024",
+        "followers_url": "https://api.github.com/users/ningsiyuan1024/followers",
+        "following_url": "https://api.github.com/users/ningsiyuan1024/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ningsiyuan1024/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ningsiyuan1024/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ningsiyuan1024/subscriptions",
+        "organizations_url": "https://api.github.com/users/ningsiyuan1024/orgs",
+        "repos_url": "https://api.github.com/users/ningsiyuan1024/repos",
+        "events_url": "https://api.github.com/users/ningsiyuan1024/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ningsiyuan1024/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-12-02T07:14:39Z",
+      "updated_at": "2026-12-02T09:04:48Z",
+      "closed_at": "2026-12-02T09:04:47Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 6,
+        "name": "Not planned",
+        "category": "not_planned"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### What feature would you like to see?\n\nOffer a structured JSON export for `dspy.Evaluate` that preserves the example, prediction, and named metric in separate objects. This would let downstream tools recover the original fields even when a dataset and a metric share a name. The current flat export could remain the default for existing consumers.\n\n### Additional Context\n\nAn offline one-example evaluation used `dspy.Example(question=\"Q\", score=\"gold-source-label\")`, a predictor returning `dspy.Prediction(answer=\"A\")`, and a metric function named `score` returning `1.0`.\n\nThe in-memory example retained `score=\"gold-source-label\"`. With `save_as_json`, the file contained `[{\"question\":\"Q\",\"score\":1.0,\"answer\":\"A\"}]`. The gold label could no longer be recovered from the file. A row with separate `example`, `prediction`, and `metric` objects would preserve both meanings of `score` and make the exported artifact suitable for auditing or rescoring without the original dataset.\n\n[Current JSON export](https://github.com/stanfordnlp/dspy/blob/8faf1c2934138f37a8ffc041b78213e3e7b3655d/dspy/evaluate/evaluate.py#L223-L255)",
+      "reactions": {
+        "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "not_planned",
+      "pinned_comment": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

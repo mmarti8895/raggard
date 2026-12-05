@@ -1,0 +1,49 @@
+{
+  "url": "https://hub.docker.com/v2/repositories/trustgraph/trustgraph-flow/tags/2.8.17",
+  "retrieved_at": "2026-12-05T01:17:15.795545+00:00",
+  "data": {
+    "creator": 27932564,
+    "id": 1281450662,
+    "images": [
+      {
+        "architecture": "amd64",
+        "features": "",
+        "variant": null,
+        "digest": "sha256:5f0078d0c492da48b7f515b300f0937596ce9d9546ea41a69e40a16c741db6a2",
+        "os": "linux",
+        "os_features": "",
+        "os_version": null,
+        "size": 311708877,
+        "status": "active",
+        "last_pulled": "2026-12-02T02:59:19.917736426Z",
+        "last_pushed": "2026-08-24T13:59:45.617739606Z"
+      },
+      {
+        "architecture": "arm64",
+        "features": "",
+        "variant": "v8",
+        "digest": "sha256:6e7ee756d9319b72f846980a8e79eb610aa78f00dafe7d471ffef8be61b27276",
+        "os": "linux",
+        "os_features": "",
+        "os_version": null,
+        "size": 294056440,
+        "status": "active",
+        "last_pulled": "2026-11-23T10:44:59.57249778Z",
+        "last_pushed": "2026-08-24T13:57:52.908795492Z"
+      }
+    ],
+    "last_updated": "2026-08-24T14:04:05.25699Z",
+    "last_updater": 27932564,
+    "last_updater_username": "trustgraph",
+    "name": "2.8.17",
+    "repository": 24564279,
+    "full_size": 311708877,
+    "v2": true,
+    "tag_status": "active",
+    "tag_last_pulled": "2026-12-02T02:59:19.917736426Z",
+    "tag_last_pushed": "2026-08-24T14:04:05.25699Z",
+    "media_type": "application/vnd.oci.image.index.v1+json",
+    "content_type": "image",
+    "digest": "sha256:1da167a09a4cec5537d7e57484f16c99588e18a9e27a459cccd77af9ba408202"
+  }
+}

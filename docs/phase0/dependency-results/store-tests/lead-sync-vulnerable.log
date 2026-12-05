@@ -1,0 +1,2181 @@
+test_dotted_batch_error_contract (__main__.SyncNamespaceTests.test_dotted_batch_error_contract) ... ERROR
+test_mixed_batch_rejected_before_mutation_delete (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_delete) ... ERROR
+test_mixed_batch_rejected_before_mutation_get (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_get) ... ERROR
+test_mixed_batch_rejected_before_mutation_prefix (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_prefix) ... ERROR
+test_mixed_batch_rejected_before_mutation_put (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_put) ... ERROR
+test_mixed_batch_rejected_before_mutation_search (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_search) ... ERROR
+test_mixed_batch_rejected_before_mutation_suffix (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_suffix) ... ERROR
+test_prefix_case (__main__.SyncNamespaceTests.test_prefix_case) ... ERROR
+test_prefix_glob_metacharacters (__main__.SyncNamespaceTests.test_prefix_glob_metacharacters) ... ERROR
+test_prefix_numeric_sibling (__main__.SyncNamespaceTests.test_prefix_numeric_sibling) ... ERROR
+test_prefix_percent (__main__.SyncNamespaceTests.test_prefix_percent) ... ERROR
+test_prefix_text_sibling (__main__.SyncNamespaceTests.test_prefix_text_sibling) ... ERROR
+test_prefix_underscore (__main__.SyncNamespaceTests.test_prefix_underscore) ... ERROR
+test_reject_dotted_batch_delete (__main__.SyncNamespaceTests.test_reject_dotted_batch_delete) ... ERROR
+test_reject_dotted_batch_get (__main__.SyncNamespaceTests.test_reject_dotted_batch_get) ... ERROR
+test_reject_dotted_batch_prefix (__main__.SyncNamespaceTests.test_reject_dotted_batch_prefix) ... ERROR
+test_reject_dotted_batch_put (__main__.SyncNamespaceTests.test_reject_dotted_batch_put) ... ERROR
+test_reject_dotted_batch_search (__main__.SyncNamespaceTests.test_reject_dotted_batch_search) ... ERROR
+test_reject_dotted_batch_suffix (__main__.SyncNamespaceTests.test_reject_dotted_batch_suffix) ... ERROR
+test_reject_dotted_direct_delete (__main__.SyncNamespaceTests.test_reject_dotted_direct_delete) ... ERROR
+test_reject_dotted_direct_get (__main__.SyncNamespaceTests.test_reject_dotted_direct_get) ... ERROR
+test_reject_dotted_direct_prefix (__main__.SyncNamespaceTests.test_reject_dotted_direct_prefix) ... ERROR
+test_reject_dotted_direct_put (__main__.SyncNamespaceTests.test_reject_dotted_direct_put) ... ERROR
+test_reject_dotted_direct_search (__main__.SyncNamespaceTests.test_reject_dotted_direct_search) ... ERROR
+test_reject_dotted_direct_suffix (__main__.SyncNamespaceTests.test_reject_dotted_direct_suffix) ... ERROR
+test_reject_empty_label_batch_delete (__main__.SyncNamespaceTests.test_reject_empty_label_batch_delete) ... ERROR
+test_reject_empty_label_batch_get (__main__.SyncNamespaceTests.test_reject_empty_label_batch_get) ... ERROR
+test_reject_empty_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_empty_label_batch_prefix) ... ERROR
+test_reject_empty_label_batch_put (__main__.SyncNamespaceTests.test_reject_empty_label_batch_put) ... ERROR
+test_reject_empty_label_batch_search (__main__.SyncNamespaceTests.test_reject_empty_label_batch_search) ... ERROR
+test_reject_empty_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_empty_label_batch_suffix) ... ERROR
+test_reject_empty_label_direct_delete (__main__.SyncNamespaceTests.test_reject_empty_label_direct_delete) ... ERROR
+test_reject_empty_label_direct_get (__main__.SyncNamespaceTests.test_reject_empty_label_direct_get) ... ERROR
+test_reject_empty_label_direct_prefix (__main__.SyncNamespaceTests.test_reject_empty_label_direct_prefix) ... ERROR
+test_reject_empty_label_direct_put (__main__.SyncNamespaceTests.test_reject_empty_label_direct_put) ... ERROR
+test_reject_empty_label_direct_search (__main__.SyncNamespaceTests.test_reject_empty_label_direct_search) ... ERROR
+test_reject_empty_label_direct_suffix (__main__.SyncNamespaceTests.test_reject_empty_label_direct_suffix) ... ERROR
+test_reject_nonstring_label_batch_delete (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_delete) ... ERROR
+test_reject_nonstring_label_batch_get (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_get) ... ERROR
+test_reject_nonstring_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_prefix) ... ERROR
+test_reject_nonstring_label_batch_put (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_put) ... ERROR
+test_reject_nonstring_label_batch_search (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_search) ... ERROR
+test_reject_nonstring_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_suffix) ... ERROR
+test_reject_nonstring_label_direct_delete (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_delete) ... ERROR
+test_reject_nonstring_label_direct_get (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_get) ... ERROR
+test_reject_nonstring_label_direct_prefix (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_prefix) ... ERROR
+test_reject_nonstring_label_direct_put (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_put) ... ERROR
+test_reject_nonstring_label_direct_search (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_search) ... ERROR
+test_reject_nonstring_label_direct_suffix (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_suffix) ... ERROR
+test_reject_nul_label_batch_delete (__main__.SyncNamespaceTests.test_reject_nul_label_batch_delete) ... ERROR
+test_reject_nul_label_batch_get (__main__.SyncNamespaceTests.test_reject_nul_label_batch_get) ... ERROR
+test_reject_nul_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_nul_label_batch_prefix) ... ERROR
+test_reject_nul_label_batch_put (__main__.SyncNamespaceTests.test_reject_nul_label_batch_put) ... ERROR
+test_reject_nul_label_batch_search (__main__.SyncNamespaceTests.test_reject_nul_label_batch_search) ... ERROR
+test_reject_nul_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_nul_label_batch_suffix) ... ERROR
+test_reject_nul_label_direct_delete (__main__.SyncNamespaceTests.test_reject_nul_label_direct_delete) ... ERROR
+test_reject_nul_label_direct_get (__main__.SyncNamespaceTests.test_reject_nul_label_direct_get) ... ERROR
+test_reject_nul_label_direct_prefix (__main__.SyncNamespaceTests.test_reject_nul_label_direct_prefix) ... ERROR
+test_reject_nul_label_direct_put (__main__.SyncNamespaceTests.test_reject_nul_label_direct_put) ... ERROR
+test_reject_nul_label_direct_search (__main__.SyncNamespaceTests.test_reject_nul_label_direct_search) ... ERROR
+test_reject_nul_label_direct_suffix (__main__.SyncNamespaceTests.test_reject_nul_label_direct_suffix) ... ERROR
+test_suffix_boundaries_and_metacharacters (__main__.SyncNamespaceTests.test_suffix_boundaries_and_metacharacters) ... ERROR
+test_valid_direct_and_batch_controls (__main__.SyncNamespaceTests.test_valid_direct_and_batch_controls) ... ERROR
+test_wildcard_matches_exactly_one_segment (__main__.SyncNamespaceTests.test_wildcard_matches_exactly_one_segment) ... ERROR
+
+======================================================================
+ERROR: test_dotted_batch_error_contract (__main__.SyncNamespaceTests.test_dotted_batch_error_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_mixed_batch_rejected_before_mutation_delete (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_mixed_batch_rejected_before_mutation_get (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_mixed_batch_rejected_before_mutation_prefix (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_mixed_batch_rejected_before_mutation_put (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_mixed_batch_rejected_before_mutation_search (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_mixed_batch_rejected_before_mutation_suffix (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_prefix_case (__main__.SyncNamespaceTests.test_prefix_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_prefix_glob_metacharacters (__main__.SyncNamespaceTests.test_prefix_glob_metacharacters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_prefix_numeric_sibling (__main__.SyncNamespaceTests.test_prefix_numeric_sibling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_prefix_percent (__main__.SyncNamespaceTests.test_prefix_percent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_prefix_text_sibling (__main__.SyncNamespaceTests.test_prefix_text_sibling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_prefix_underscore (__main__.SyncNamespaceTests.test_prefix_underscore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_batch_delete (__main__.SyncNamespaceTests.test_reject_dotted_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_batch_get (__main__.SyncNamespaceTests.test_reject_dotted_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_batch_prefix (__main__.SyncNamespaceTests.test_reject_dotted_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_batch_put (__main__.SyncNamespaceTests.test_reject_dotted_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_batch_search (__main__.SyncNamespaceTests.test_reject_dotted_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_batch_suffix (__main__.SyncNamespaceTests.test_reject_dotted_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_direct_delete (__main__.SyncNamespaceTests.test_reject_dotted_direct_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_direct_get (__main__.SyncNamespaceTests.test_reject_dotted_direct_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_direct_prefix (__main__.SyncNamespaceTests.test_reject_dotted_direct_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_direct_put (__main__.SyncNamespaceTests.test_reject_dotted_direct_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_direct_search (__main__.SyncNamespaceTests.test_reject_dotted_direct_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_dotted_direct_suffix (__main__.SyncNamespaceTests.test_reject_dotted_direct_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_batch_delete (__main__.SyncNamespaceTests.test_reject_empty_label_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_batch_get (__main__.SyncNamespaceTests.test_reject_empty_label_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_empty_label_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_batch_put (__main__.SyncNamespaceTests.test_reject_empty_label_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_batch_search (__main__.SyncNamespaceTests.test_reject_empty_label_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_empty_label_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_direct_delete (__main__.SyncNamespaceTests.test_reject_empty_label_direct_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_direct_get (__main__.SyncNamespaceTests.test_reject_empty_label_direct_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_direct_prefix (__main__.SyncNamespaceTests.test_reject_empty_label_direct_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_direct_put (__main__.SyncNamespaceTests.test_reject_empty_label_direct_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_direct_search (__main__.SyncNamespaceTests.test_reject_empty_label_direct_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_empty_label_direct_suffix (__main__.SyncNamespaceTests.test_reject_empty_label_direct_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_batch_delete (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_batch_get (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_batch_put (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_batch_search (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_direct_delete (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_direct_get (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_direct_prefix (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_direct_put (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_direct_search (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nonstring_label_direct_suffix (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_batch_delete (__main__.SyncNamespaceTests.test_reject_nul_label_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_batch_get (__main__.SyncNamespaceTests.test_reject_nul_label_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_nul_label_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_batch_put (__main__.SyncNamespaceTests.test_reject_nul_label_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_batch_search (__main__.SyncNamespaceTests.test_reject_nul_label_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_nul_label_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_direct_delete (__main__.SyncNamespaceTests.test_reject_nul_label_direct_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_direct_get (__main__.SyncNamespaceTests.test_reject_nul_label_direct_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_direct_prefix (__main__.SyncNamespaceTests.test_reject_nul_label_direct_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_direct_put (__main__.SyncNamespaceTests.test_reject_nul_label_direct_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_direct_search (__main__.SyncNamespaceTests.test_reject_nul_label_direct_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_reject_nul_label_direct_suffix (__main__.SyncNamespaceTests.test_reject_nul_label_direct_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_suffix_boundaries_and_metacharacters (__main__.SyncNamespaceTests.test_suffix_boundaries_and_metacharacters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_valid_direct_and_batch_controls (__main__.SyncNamespaceTests.test_valid_direct_and_batch_controls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+======================================================================
+ERROR: test_wildcard_matches_exactly_one_segment (__main__.SyncNamespaceTests.test_wildcard_matches_exactly_one_segment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 87, in _callSetUp
+    self._callAsync(self.asyncSetUp)
+  File "/usr/lib/python3.12/unittest/async_case.py", line 104, in _callAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 150, in asyncSetUp
+    await self.seed()
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 53, in seed
+    await self.call("put", VICTIM, "record", {"owner": "bob"})
+  File "/tmp/raggard-execution/store-tests/test_sqlite_namespace.py", line 49, in call
+    result = getattr(self.store, name)(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py", line 940, in put
+    self.batch(
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1248, in batch
+    with self._cursor(transaction=True) as cur:
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/tmp/raggard-execution/lead/store-vulnerable-venv/lib/python3.12/site-packages/langgraph/store/sqlite/base.py", line 1050, in _cursor
+    self.conn.execute("BEGIN")
+sqlite3.OperationalError: cannot start a transaction within a transaction
+
+----------------------------------------------------------------------
+Ran 64 tests in 0.103s
+
+FAILED (errors=64)

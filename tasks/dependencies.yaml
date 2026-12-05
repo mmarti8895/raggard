@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "dependencies": {
+    "RG-P0-PLAN": [],
+    "RG-GATE-ARCH": [
+      "RG-P0-PLAN"
+    ],
+    "RG-P0-DEPS": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-P0-PLATFORM": [
+      "RG-P0-DEPS"
+    ],
+    "RG-P0-RUNTIME": [
+      "RG-P0-DEPS"
+    ],
+    "RG-GATE-IMPLEMENT": [
+      "RG-GATE-ARCH",
+      "RG-P0-DEPS",
+      "RG-P0-PLATFORM",
+      "RG-P0-RUNTIME"
+    ],
+    "RG-P0-FOUNDATION": [
+      "RG-GATE-IMPLEMENT"
+    ],
+    "RG-P0-DATABASE": [
+      "RG-P0-FOUNDATION"
+    ],
+    "RG-P0-AUTHORITY": [
+      "RG-P0-DATABASE"
+    ],
+    "RG-P0-BUDGET": [
+      "RG-P0-AUTHORITY"
+    ],
+    "RG-P0-SOURCE": [
+      "RG-P0-AUTHORITY"
+    ],
+    "RG-P0-SANDBOX": [
+      "RG-P0-BUDGET"
+    ],
+    "RG-P0-CREDENTIALS": [
+      "RG-P0-SOURCE"
+    ],
+    "RG-P0-CONNECTORS": [
+      "RG-P0-CREDENTIALS",
+      "RG-P0-SANDBOX"
+    ],
+    "RG-P0-INGESTION": [
+      "RG-P0-CONNECTORS"
+    ],
+    "RG-P0-SQL": [
+      "RG-P0-CONNECTORS",
+      "RG-P0-BUDGET"
+    ],
+    "RG-P0-SYNC": [
+      "RG-P0-INGESTION"
+    ],
+    "RG-P0-CODE": [
+      "RG-P0-INGESTION"
+    ],
+    "RG-P0-RETRIEVAL": [
+      "RG-P0-SYNC"
+    ],
+    "RG-P0-EVIDENCE": [
+      "RG-P0-RETRIEVAL",
+      "RG-P0-SQL",
+      "RG-P0-CODE",
+      "RG-P0-AUTHORITY"
+    ],
+    "RG-P0-ROUTING": [
+      "RG-P0-EVIDENCE",
+      "RG-P0-BUDGET",
+      "RG-P0-SANDBOX"
+    ],
+    "RG-P0-INTERFACES": [
+      "RG-P0-ROUTING"
+    ],
+    "RG-P0-RECURSION": [
+      "RG-P0-INTERFACES",
+      "RG-P0-SANDBOX"
+    ],
+    "RG-P0-NODES": [
+      "RG-P0-INTERFACES"
+    ],
+    "RG-P0-OPERATIONS": [
+      "RG-P0-INTERFACES",
+      "RG-P0-AUTHORITY"
+    ],
+    "RG-P0-MEMORY": [
+      "RG-P0-NODES"
+    ],
+    "RG-P0-UI": [
+      "RG-P0-NODES",
+      "RG-P0-CONNECTORS"
+    ],
+    "RG-P0-WORKFLOW": [
+      "RG-P0-NODES",
+      "RG-P0-MEMORY"
+    ],
+    "RG-P0-APPROVAL": [
+      "RG-P0-WORKFLOW"
+    ],
+    "RG-P0-TEMPLATES": [
+      "RG-P0-APPROVAL"
+    ],
+    "RG-P0-EVALUATION": [
+      "RG-P0-TEMPLATES",
+      "RG-P0-UI",
+      "RG-P0-OPERATIONS",
+      "RG-P0-RECURSION"
+    ],
+    "RG-P0-SECURITY-REGRESSION": [
+      "RG-P0-TEMPLATES",
+      "RG-P0-UI",
+      "RG-P0-OPERATIONS"
+    ],
+    "RG-P0-ACCEPTANCE": [
+      "RG-P0-EVALUATION",
+      "RG-P0-SECURITY-REGRESSION"
+    ],
+    "RG-P0-RELEASE": [
+      "RG-P0-ACCEPTANCE"
+    ],
+    "RG-P1-BUDGET": [
+      "RG-P0-AUTHORITY",
+      "RG-P0-BUDGET",
+      "RG-P0-RELEASE"
+    ],
+    "RG-P1-CONNECTORS": [
+      "RG-P0-CREDENTIALS",
+      "RG-P0-SANDBOX",
+      "RG-P0-CONNECTORS",
+      "RG-P0-RELEASE"
+    ],
+    "RG-P1-SYNC": [
+      "RG-P0-INGESTION",
+      "RG-P0-SYNC",
+      "RG-P0-RELEASE"
+    ],
+    "RG-P1-MEMORY": [
+      "RG-P0-NODES",
+      "RG-P0-MEMORY",
+      "RG-P0-RELEASE"
+    ],
+    "RG-P1-SELECTION": [
+      "RG-P0-NODES",
+      "RG-P0-RELEASE"
+    ],
+    "RG-P1-WORKFLOW": [
+      "RG-P0-NODES",
+      "RG-P0-MEMORY",
+      "RG-P0-WORKFLOW",
+      "RG-P0-RELEASE"
+    ],
+    "RG-P1-OPERATIONS": [
+      "RG-P0-INTERFACES",
+      "RG-P0-AUTHORITY",
+      "RG-P0-OPERATIONS",
+      "RG-P0-RELEASE"
+    ],
+    "RG-P2-CONNECTORS": [
+      "RG-P0-CREDENTIALS",
+      "RG-P0-SANDBOX",
+      "RG-P0-CONNECTORS",
+      "RG-P0-RELEASE"
+    ]
+  }
+}

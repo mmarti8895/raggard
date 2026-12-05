@@ -1,0 +1,274 @@
+{
+  "total_count": 1413,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006",
+      "repository_url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "labels_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/labels{/name}",
+      "comments_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/comments",
+      "events_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/events",
+      "html_url": "https://github.com/stanfordnlp/dspy/issues/11006",
+      "id": 6739205012,
+      "node_id": "I_kwDOIv2ufM8AAAABkbAblA",
+      "number": 11006,
+      "title": "[Feature] Preserve example, prediction, and metric fields in structured evaluation JSON",
+      "user": {
+        "login": "ningsiyuan1024",
+        "id": 255516746,
+        "node_id": "U_kgDODzrgSg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/255516746?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ningsiyuan1024",
+        "html_url": "https://github.com/ningsiyuan1024",
+        "followers_url": "https://api.github.com/users/ningsiyuan1024/followers",
+        "following_url": "https://api.github.com/users/ningsiyuan1024/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ningsiyuan1024/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ningsiyuan1024/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ningsiyuan1024/subscriptions",
+        "organizations_url": "https://api.github.com/users/ningsiyuan1024/orgs",
+        "repos_url": "https://api.github.com/users/ningsiyuan1024/repos",
+        "events_url": "https://api.github.com/users/ningsiyuan1024/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ningsiyuan1024/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-12-02T07:14:39Z",
+      "updated_at": "2026-12-02T09:04:48Z",
+      "closed_at": "2026-12-02T09:04:47Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 6,
+        "name": "Not planned",
+        "category": "not_planned"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### What feature would you like to see?\n\nOffer a structured JSON export for `dspy.Evaluate` that preserves the example, prediction, and named metric in separate objects. This would let downstream tools recover the original fields even when a dataset and a metric share a name. The current flat export could remain the default for existing consumers.\n\n### Additional Context\n\nAn offline one-example evaluation used `dspy.Example(question=\"Q\", score=\"gold-source-label\")`, a predictor returning `dspy.Prediction(answer=\"A\")`, and a metric function named `score` returning `1.0`.\n\nThe in-memory example retained `score=\"gold-source-label\"`. With `save_as_json`, the file contained `[{\"question\":\"Q\",\"score\":1.0,\"answer\":\"A\"}]`. The gold label could no longer be recovered from the file. A row with separate `example`, `prediction`, and `metric` objects would preserve both meanings of `score` and make the exported artifact suitable for auditing or rescoring without the original dataset.\n\n[Current JSON export](https://github.com/stanfordnlp/dspy/blob/8faf1c2934138f37a8ffc041b78213e3e7b3655d/dspy/evaluate/evaluate.py#L223-L255)",
+      "reactions": {
+        "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11006/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "not_planned",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574",
+      "repository_url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "labels_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574/labels{/name}",
+      "comments_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574/comments",
+      "events_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574/events",
+      "html_url": "https://github.com/stanfordnlp/dspy/issues/9574",
+      "id": 4220298670,
+      "node_id": "I_kwDOIv2ufM77jKWu",
+      "number": 9574,
+      "title": "[Bug] ParallelEvaluate `causes cannot schedule new futures after shutdown on long evals`",
+      "user": {
+        "login": "isaacbmiller",
+        "id": 17116851,
+        "node_id": "MDQ6VXNlcjE3MTE2ODUx",
+        "avatar_url": "https://avatars.githubusercontent.com/u/17116851?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/isaacbmiller",
+        "html_url": "https://github.com/isaacbmiller",
+        "followers_url": "https://api.github.com/users/isaacbmiller/followers",
+        "following_url": "https://api.github.com/users/isaacbmiller/following{/other_user}",
+        "gists_url": "https://api.github.com/users/isaacbmiller/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/isaacbmiller/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/isaacbmiller/subscriptions",
+        "organizations_url": "https://api.github.com/users/isaacbmiller/orgs",
+        "repos_url": "https://api.github.com/users/isaacbmiller/repos",
+        "events_url": "https://api.github.com/users/isaacbmiller/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/isaacbmiller/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 4989295609,
+          "node_id": "LA_kwDOIv2ufM8AAAABKWKb-Q",
+          "url": "https://api.github.com/repos/stanfordnlp/dspy/labels/help%20wanted",
+          "name": "help wanted",
+          "color": "008672",
+          "default": true,
+          "description": "Contributions are welcome!",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 6,
+      "created_at": "2026-04-07T20:05:34Z",
+      "updated_at": "2026-12-01T13:44:37Z",
+      "closed_at": "2026-12-01T13:44:37Z",
+      "assignee": null,
+      "author_association": "COLLABORATOR",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 5,
+        "name": "Done",
+        "category": "completed"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "dspy.Evaluate doesn't expose timeout. ParallelExecutor's 120s straggler timeout causes cannot schedule new futures after shutdown on long evals.\n\nsource: https://x.com/kargarisaac/status/2041596855172424159",
+      "reactions": {
+        "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "completed",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10886",
+      "repository_url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "labels_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10886/labels{/name}",
+      "comments_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10886/comments",
+      "events_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10886/events",
+      "html_url": "https://github.com/stanfordnlp/dspy/issues/10886",
+      "id": 6405357315,
+      "node_id": "I_kwDOIv2ufM8AAAABfcn_Aw",
+      "number": 10886,
+      "title": "Evaluate(save_as_csv=...) raises UnicodeEncodeError for non-ASCII results on Windows",
+      "user": {
+        "login": "simin-yuan",
+        "id": 281164480,
+        "node_id": "U_kgDOEMI6wA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/281164480?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/simin-yuan",
+        "html_url": "https://github.com/simin-yuan",
+        "followers_url": "https://api.github.com/users/simin-yuan/followers",
+        "following_url": "https://api.github.com/users/simin-yuan/following{/other_user}",
+        "gists_url": "https://api.github.com/users/simin-yuan/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/simin-yuan/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/simin-yuan/subscriptions",
+        "organizations_url": "https://api.github.com/users/simin-yuan/orgs",
+        "repos_url": "https://api.github.com/users/simin-yuan/repos",
+        "events_url": "https://api.github.com/users/simin-yuan/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/simin-yuan/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-11-15T14:44:08Z",
+      "updated_at": "2026-11-15T16:04:29Z",
+      "closed_at": "2026-11-15T16:04:29Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### What happened\n\n`Evaluate(save_as_csv=...)` writes the results with `open(save_as_csv, \"w\", newline=\"\")` — no `encoding`, so the platform default is used. On Windows with a non-UTF-8 locale (cp936 here) a result containing a character the locale cannot encode raises `UnicodeEncodeError` and no CSV is produced.\n\n`save_as_json` also opens its file without an encoding; it survives only because `json.dump` escapes non-ASCII by default.\n\n### Reproduction\n\n```python\nimport tempfile\nfrom pathlib import Path\n\nimport dspy\nfrom dspy.evaluate import Evaluate\n\n\ndef program(question):\n    return dspy.Prediction(answer=\"中文 🔥\")\n\n\ndef metric(example, prediction, trace=None):\n    return 1.0\n\n\ndevset = [dspy.Example(question=\"q\", answer=\"中文 🔥\").with_inputs(\"question\")]\nevaluator = Evaluate(devset=devset, metric=metric, display_progress=False)\nevaluator(program, save_as_csv=str(Path(tempfile.mkdtemp()) / \"results.csv\"))\n```\n\nOn Windows 11 with `locale.getpreferredencoding(False) == \"cp936\"`:\n\n```\ncsv.py:164: UnicodeEncodeError: 'gbk' codec can't encode character '\\U0001f525' in position 5: illegal multibyte sequence\n```\n\n### Expected\n\nThe CSV (and JSON) exports are written as UTF-8 regardless of the host locale.\n\n### Environment\n\n- Windows 11 10.0.22631, CPython 3.12.13\n- `dspy` 3.5.0\n\n### Proposed fix\n\nPass `encoding=\"utf-8\"` to both exports in `dspy/evaluate/evaluate.py`. I have a patch with a regression test that writes a result containing `中文 🔥` and asserts the CSV decodes as UTF-8; it fails on `main` here with the error above and passes with the patch. The rest of `tests/evaluate/test_evaluate.py` is unchanged (9 pre-existing failures before and after, 38 passed with the new test).",
+      "reactions": {
+        "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10886/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/stanfordnlp/dspy/issues/10886/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "completed",
+      "pinned_comment": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

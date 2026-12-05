@@ -1,0 +1,27 @@
+{
+  "observed_at_utc": "2026-12-05T02:07:28.188661+00:00",
+  "argv": [
+    "uv",
+    "pip",
+    "sync",
+    "--no-config",
+    "--no-python-downloads",
+    "--python",
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "--require-hashes",
+    "--only-binary",
+    ":all:",
+    "--keyring-provider",
+    "disabled",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--cache-dir",
+    "/tmp/raggard-resume-02/uv-cache",
+    "docs/phase0/dependency-results/resolution/candidate.lock"
+  ],
+  "environment": "empty except PATH",
+  "execution_context": "approved network access outside sandbox",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Using Python 3.12.3 environment at: /tmp/raggard-resume-02/candidate-venv\nResolved 71 packages in 1.47s\nDownloading dspy (1.1MiB)\nDownloading cryptography (4.7MiB)\nDownloading pydantic-core (2.2MiB)\nDownloading zstandard (5.3MiB)\nDownloading langsmith (1.1MiB)\n Downloaded langsmith\n Downloaded dspy\n Downloaded pydantic-core\n Downloaded cryptography\n Downloaded zstandard\nPrepared 71 packages in 2.45s\nInstalled 71 packages in 19ms\n + aiosqlite==0.22.1\n + annotated-doc==0.0.7\n + annotated-types==0.8.0\n + anyio==4.16.0\n + attrs==26.1.0\n + cachetools==8.0.5\n + certifi==2026.11.20\n + cffi==2.1.1\n + charset-normalizer==3.5.3\n + click==8.5.1\n + cloudpickle==3.1.3\n + cryptography==51.0.1\n + diskcache==5.6.3\n + distro==1.9.0\n + dspy==3.5.0\n + fastapi==0.165.1\n + gepa==0.1.4\n + h11==0.16.0\n + httpcore==1.0.9\n + httpcore2==2.18.0\n + httpx==0.29.0\n + httpx2==2.18.0\n + idna==3.21\n + json-repair==0.64.10\n + jsonpatch==1.48\n + jsonpointer==3.12\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + langchain-core==1.9.1\n + langchain-protocol==0.0.22\n + langgraph==1.2.25\n + langgraph-checkpoint==4.3.2\n + langgraph-checkpoint-postgres==3.1.3\n + langgraph-checkpoint-sqlite==3.1.2\n + langgraph-prebuilt==1.1.3\n + langgraph-sdk==0.4.14\n + langsmith==0.16.8\n + mcp==2.3.0\n + mcp-types==2.3.0\n + opentelemetry-api==1.46.1\n + orjson==3.13.0\n + ormsgpack==1.13.1\n + packaging==26.4\n + psycopg==3.3.9\n + psycopg-pool==3.3.3\n + pycparser==3.12\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pyjwt==2.15.1\n + python-multipart==0.0.34\n + pyyaml==6.0.4\n + referencing==0.37.0\n + regex==2026.12.2\n + requests==2.34.2\n + requests-toolbelt==1.0.0\n + rpds-py==2026.9.1\n + sniffio==1.3.1\n + sqlite-vec==0.1.9\n + sse-starlette==3.7.1\n + starlette==1.10.0\n + tenacity==9.2.1\n + tqdm==4.70.1\n + truststore==0.10.5\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + urllib3==2.8.0\n + uuid-utils==0.20.0\n + uvicorn==0.55.0\n + websockets==17.4\n + xxhash==4.1.0\n + zstandard==0.26.0\n"
+}

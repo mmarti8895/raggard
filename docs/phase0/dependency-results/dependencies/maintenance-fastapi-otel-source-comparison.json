@@ -1,0 +1,14 @@
+{
+  "method": "Static byte/source inspection only; no upstream imports or runtime calls.",
+  "fastapi_version": "0.165.1",
+  "otel_version": "1.46.1",
+  "source": "https://pypi.org/pypi/opentelemetry-api/1.46.1/json",
+  "wheel_url": "https://files.pythonhosted.org/packages/f1/f0/20152aa78eaed1f3546b5ab5694084370244c562f930f74c4ad8a31170dd/opentelemetry_api-1.46.1-py3-none-any.whl",
+  "wheel_sha256": "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5",
+  "pypi_sha256": "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5",
+  "hash_matches": true,
+  "fastapi_call": "            logger=_logs.get_logger(\n                \"fastapi\",\n                __version__,\n                config[\"logger_provider\"],\n                schema_url=_SCHEMA_URL,\n            )",
+  "otel_signature": "def get_logger(\n    name: str,\n    version: str | None = None,\n    logger_provider: LoggerProvider | None = None,\n    schema_url: str | None = None,\n    attributes: Attributes = None,\n) -> Logger:",
+  "alias_module": "# Copyright The OpenTelemetry Authors\n# SPDX-License-Identifier: Apache-2.0\n\"\"\"\nDeprecated alias of :mod:`opentelemetry.logs`.\n\n.. deprecated:: 1.46.0\n    This module will be removed in a future release. Use\n    :mod:`opentelemetry.logs` instead.\n\"\"\"\n\nimport warnings\n\n# pylint: disable-next=useless-import-alias\nfrom opentelemetry._logs import severity as severity\nfrom opentelemetry.logs import (\n    Logger,\n    LoggerProvider,\n    LogRecord,\n    NoOpLogger,\n    NoOpLoggerProvider,\n    SeverityNumber,\n    get_logger,\n    get_logger_provider,\n    set_logger_provider,\n)\n\nwarnings.warn(\n    \"The opentelemetry._logs module is deprecated since version 1.46.0 \"\n    \"and will be removed in a future release. \"\n    \"Use opentelemetry.logs instead.\",\n    DeprecationWarning,\n    stacklevel=2,\n)\n\n__all__ = [\n    \"LogRecord\",\n    \"Logger\",\n    \"LoggerProvider\",\n    \"NoOpLogger\",\n    \"NoOpLoggerProvider\",\n    \"SeverityNumber\",\n    \"get_logger\",\n    \"get_logger_provider\",\n    \"set_logger_provider\",\n]\n",
+  "conclusion": "The three positional arguments used by selected FastAPI match selected OTel1.46.1 get_logger signature. The issue report for1.46.0 does not establish this mismatch in1.46.1. Runtime telemetry behavior untested."
+}

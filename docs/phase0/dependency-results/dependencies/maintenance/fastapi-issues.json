@@ -1,0 +1,442 @@
+{
+  "total_count": 3564,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16871",
+      "repository_url": "https://api.github.com/repos/fastapi/fastapi",
+      "labels_url": "https://api.github.com/repos/fastapi/fastapi/issues/16871/labels{/name}",
+      "comments_url": "https://api.github.com/repos/fastapi/fastapi/issues/16871/comments",
+      "events_url": "https://api.github.com/repos/fastapi/fastapi/issues/16871/events",
+      "html_url": "https://github.com/fastapi/fastapi/issues/16871",
+      "id": 6798969702,
+      "node_id": "I_kwDOCZduT88AAAABlUALZg",
+      "number": 16871,
+      "title": "Telemetry raises TypeError on every request with opentelemetry-api 1.46.0 (positional get_logger call)",
+      "user": {
+        "login": "ssrjkk",
+        "id": 136786536,
+        "node_id": "U_kgDOCCcyaA",
+        "avatar_url": "https://avatars.githubusercontent.com/u/136786536?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ssrjkk",
+        "html_url": "https://github.com/ssrjkk",
+        "followers_url": "https://api.github.com/users/ssrjkk/followers",
+        "following_url": "https://api.github.com/users/ssrjkk/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ssrjkk/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ssrjkk/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ssrjkk/subscriptions",
+        "organizations_url": "https://api.github.com/users/ssrjkk/orgs",
+        "repos_url": "https://api.github.com/users/ssrjkk/repos",
+        "events_url": "https://api.github.com/users/ssrjkk/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ssrjkk/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 1,
+      "created_at": "2026-12-04T18:43:36Z",
+      "updated_at": "2026-12-04T18:46:00Z",
+      "closed_at": "2026-12-04T18:46:00Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 5,
+        "name": "Done",
+        "category": "completed"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "## The problem\n\nWith `opentelemetry-api` 1.46.0 installed, **every request to every FastAPI 0.165.x app raises**:\n\n```\n  File \".../fastapi/applications.py\", line 1229, in __call__\n    await self._native_telemetry(\n  File \".../fastapi/telemetry/_asgi.py\", line 332, in __call__\n    logger=_logs.get_logger(\nTypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given\n```\n\nThe gateway answers 500 to everything, including `/api/health`. This landed for us on 2026-12-04:\n`opentelemetry-api` 1.46.0 was published at 17:20:17Z and our next CI run (Windows `Build EXE` smoke\ntest, 4 of 16 checks in the Python job — 25 failed in `tests/channels`, 8 in `tests/core/test_status_api.py`)\nwent red with exactly this error.\n\n## Minimal repro\n\n`fastapi` 0.165.1, `opentelemetry-api` 1.46.0, nothing else configured:\n\n```python\nimport asyncio\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n@app.get(\"/api/health\")\nasync def health():\n    return {\"status\": \"ok\"}\n\nscope = {\"type\": \"http\", \"http_version\": \"1.1\", \"method\": \"GET\", \"path\": \"/api/health\",\n         \"raw_path\": b\"/api/health\", \"query_string\": b\"\", \"root_path\": \"\", \"scheme\": \"http\",\n         \"headers\": [(b\"host\", b\"127.0.0.1\")], \"client\": (\"127.0.0.1\", 1),\n         \"server\": (\"127.0.0.1\", 80)}\n\nasync def main():\n    out = []\n    async def receive(): return {\"type\": \"http.request\", \"body\": b\"\", \"more_body\": False}\n    async def send(m): out.append(m)\n    await app(scope, receive, send)\n    print([m for m in out if m[\"type\"] == \"http.response.start\"])\n\nasyncio.run(main())\n```\n\nMeasured in clean venvs, only `opentelemetry-api` swapped:\n\n| fastapi | opentelemetry-api | result |\n|---|---|---|\n| 0.165.1 | 1.46.0 | `TypeError: get_logger() takes 1 positional argument …` |\n| 0.165.1 | 1.45.3 | `[{'type': 'http.response.start', 'status': 200, …}]` |\n| 0.165.0 | 1.46.0 | same `TypeError` |\n\n`fastapi/telemetry/_asgi.py` is byte-identical between 0.165.0 and 0.165.1, so this is not a\nregression introduced by the patch release — it is the `opentelemetry-api` floor of `>=1.44.0`\nallowing 1.46.0.\n\n## Two things combine here\n\n1. **The configuration probe misses.** `fastapi/telemetry/_api.py` decides whether telemetry is on by\n   matching the global provider against a literal table:\n\n   ```python\n   _DEFERRED_PROVIDERS = frozenset({\n       (\"opentelemetry.trace\", \"ProxyTracerProvider\"),\n       (\"opentelemetry.metrics._internal\", \"_ProxyMeterProvider\"),\n       (\"opentelemetry._logs._internal\", \"ProxyLoggerProvider\"),\n   })\n   ```\n\n   In 1.46.0 the deferred provider moved: probed after `from opentelemetry import _logs`,\n   `_logs.get_logger_provider()` is `opentelemetry.logs._internal.ProxyLoggerProvider`, has no\n   `_unconfigured` attribute, and is not an `isinstance` of `_logs.NoOpLoggerProvider`. So the table\n   misses, `enabled()` returns `True`, and the middleware runs on an application that configured\n   nothing.\n\n2. **The call site is positional.** `_asgi.py:332` passes three positionals plus a keyword, while\n   1.46's `get_logger` is `(name, *, version, schema_url, attributes, logger_provider)`. Even\n   `version` and `logger_provider` have swapped meaning by position.\n\n## Suggested fix\n\nCall it with keywords at `_asgi.py:332` — that works on both 1.44/1.45 and 1.46:\n\n```python\nlogger=_logs.get_logger(\n    \"fastapi\",\n    version=__version__,\n    logger_provider=config[\"logger_provider\"],\n    schema_url=_SCHEMA_URL,\n)\n```\n\nand add the new module path to `_DEFERRED_PROVIDERS` (`(\"opentelemetry.logs._internal\",\n\"ProxyLoggerProvider\")`) so an unconfigured app stays unconfigured. A `>=1.44,<1.47` style ceiling\nwith a test matrix on both sides would also have caught this before release.\n\nWe currently hold `opentelemetry-api>=1.44,<1.46` in our own manifest as a stopgap, which is a\nsolution only for a downstream that can pin — not for the general case.\n\nEnvironment: Python 3.11 and 3.12, `fastapi` 0.165.0/0.165.1, `starlette` 1.10.0,\n`opentelemetry-api` 1.45.2/1.45.3/1.46.0.\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/fastapi/fastapi/issues/16871/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/fastapi/fastapi/issues/16871/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "completed",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16823",
+      "repository_url": "https://api.github.com/repos/fastapi/fastapi",
+      "labels_url": "https://api.github.com/repos/fastapi/fastapi/issues/16823/labels{/name}",
+      "comments_url": "https://api.github.com/repos/fastapi/fastapi/issues/16823/comments",
+      "events_url": "https://api.github.com/repos/fastapi/fastapi/issues/16823/events",
+      "html_url": "https://github.com/fastapi/fastapi/issues/16823",
+      "id": 6664570442,
+      "node_id": "I_kwDOCZduT88AAAABjT1GSg",
+      "number": 16823,
+      "title": "Telemetry exports credential-bearing query parameters verbatim (5-name, case-sensitive redaction)",
+      "user": {
+        "login": "amirkhakshour",
+        "id": 62012529,
+        "node_id": "MDQ6VXNlcjYyMDEyNTI5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/62012529?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/amirkhakshour",
+        "html_url": "https://github.com/amirkhakshour",
+        "followers_url": "https://api.github.com/users/amirkhakshour/followers",
+        "following_url": "https://api.github.com/users/amirkhakshour/following{/other_user}",
+        "gists_url": "https://api.github.com/users/amirkhakshour/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/amirkhakshour/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/amirkhakshour/subscriptions",
+        "organizations_url": "https://api.github.com/users/amirkhakshour/orgs",
+        "repos_url": "https://api.github.com/users/amirkhakshour/repos",
+        "events_url": "https://api.github.com/users/amirkhakshour/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/amirkhakshour/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 4,
+      "created_at": "2026-11-28T11:55:31Z",
+      "updated_at": "2026-11-29T10:33:24Z",
+      "closed_at": "2026-11-28T17:34:30Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 6,
+        "name": "Not planned",
+        "category": "not_planned"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description\n\nThe native telemetry middleware redacts `url.query` values only for five exact AWS/GCS names, matched case-sensitively. Every other credential-shaped parameter is exported verbatim to the tracer provider — i.e. to whatever collector is configured — and there is no way to keep tracing while suppressing the query string (`exclude` skips the whole request).\n\nExecuted against `05e6df7e9` with an in-memory span exporter:\n\n```python\nfrom opentelemetry.sdk.trace import TracerProvider\nfrom opentelemetry.sdk.trace.export import SimpleSpanProcessor\nfrom opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter\n\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\n\nexporter = InMemorySpanExporter()\nprovider = TracerProvider()\nprovider.add_span_processor(SimpleSpanProcessor(exporter))\napp = FastAPI(telemetry={\"tracer_provider\": provider, \"auto_configure\": False})\n\n\n@app.get(\"/reset/{token}\")\ndef reset(token: str):\n    return {\"ok\": True}\n\n\nwith TestClient(app) as client:\n    client.get(\"/reset/x\", params={\"access_token\": \"S3CRET\", \"SIG\": \"casevar\"})\n    client.get(\"/reset/x\", params={\"X-Amz-Signature\": \"AWS\", \"access_token\": \"S3CRET\"})\n\nfor span in exporter.get_finished_spans():\n    if \"url.query\" in (span.attributes or {}):\n        print(span.attributes[\"url.query\"])\n\n# access_token=S3CRET&SIG=casevar\n# X-Amz-Signature=REDACTED&access_token=S3CRET\n```\n\n`fastapi/telemetry/_asgi.py`:\n\n```python\n_SENSITIVE_QUERY_PARAMETERS = frozenset(\n    {\"X-Amz-Signature\", \"X-Amz-Credential\", \"X-Amz-Security-Token\", \"sig\", \"X-Goog-Signature\"}\n)\n...\n\"REDACTED\" if key in _SENSITIVE_QUERY_PARAMETERS else value\n```\n\n### Impact\n\nOAuth callbacks (`?code=`), bearer-style APIs (`?access_token=`), and `api_key` / `password` / `token` / `signature` are the common shapes, and none are covered. The control exists and is advertised by its presence, which makes the gap easy to miss during review: a deployment sees the five names redacted and assumes scrubbing is on. OTel's HTTP semconv guidance is to scrub sensitive query values in `url.query`.\n\n### Expected behaviour\n\nAt minimum:\n\n- match the covered names case-insensitively (`SIG=` leaks the same signature as `sig=`);\n- cover the conventional credential parameter names, since a closed five-name list is not a policy anyone can rely on.\n\n### Fix\n\nPR: https://github.com/fastapi/fastapi/pull/16819 — lowercase set, extended with the conventional credential names, compared via `key.lower()`; the test that asserted lowercase AWS names are exported unredacted now asserts `REDACTED`, and a new case covers the added names with a `client_id` negative control.\n\nA configuration knob for the name set is a reasonable follow-up if the default set is judged too opinionated; the present state is the opposite failure — a default that claims to scrub and scrubs almost nothing.\n\n### Provenance\n\nFound by a multi-lens automated audit; the snippet above was executed against `05e6df7e9` before filing.\n\n- Audit run: https://console.miniork.dev/r/Gc7qsaHJ_nt6AwPfzii_YA\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/fastapi/fastapi/issues/16823/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/fastapi/fastapi/issues/16823/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "not_planned",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16809",
+      "repository_url": "https://api.github.com/repos/fastapi/fastapi",
+      "labels_url": "https://api.github.com/repos/fastapi/fastapi/issues/16809/labels{/name}",
+      "comments_url": "https://api.github.com/repos/fastapi/fastapi/issues/16809/comments",
+      "events_url": "https://api.github.com/repos/fastapi/fastapi/issues/16809/events",
+      "html_url": "https://github.com/fastapi/fastapi/issues/16809",
+      "id": 6654172320,
+      "node_id": "I_kwDOCZduT88AAAABjJ6coA",
+      "number": 16809,
+      "title": "Issssam",
+      "user": {
+        "login": "drisba",
+        "id": 59898696,
+        "node_id": "MDQ6VXNlcjU5ODk4Njk2",
+        "avatar_url": "https://avatars.githubusercontent.com/u/59898696?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/drisba",
+        "html_url": "https://github.com/drisba",
+        "followers_url": "https://api.github.com/users/drisba/followers",
+        "following_url": "https://api.github.com/users/drisba/following{/other_user}",
+        "gists_url": "https://api.github.com/users/drisba/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/drisba/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/drisba/subscriptions",
+        "organizations_url": "https://api.github.com/users/drisba/orgs",
+        "repos_url": "https://api.github.com/users/drisba/repos",
+        "events_url": "https://api.github.com/users/drisba/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/drisba/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-11-27T20:42:43Z",
+      "updated_at": "2026-11-28T19:00:15Z",
+      "closed_at": "2026-11-28T08:31:03Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 6,
+        "name": "Not planned",
+        "category": "not_planned"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Privileged issue\n\n- [x] I'm @tiangolo or he asked me directly to create an issue here.\n\n### Issue Content\n\n_No response_",
+      "reactions": {
+        "url": "https://api.github.com/repos/fastapi/fastapi/issues/16809/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/fastapi/fastapi/issues/16809/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "not_planned",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16822",
+      "repository_url": "https://api.github.com/repos/fastapi/fastapi",
+      "labels_url": "https://api.github.com/repos/fastapi/fastapi/issues/16822/labels{/name}",
+      "comments_url": "https://api.github.com/repos/fastapi/fastapi/issues/16822/comments",
+      "events_url": "https://api.github.com/repos/fastapi/fastapi/issues/16822/events",
+      "html_url": "https://github.com/fastapi/fastapi/issues/16822",
+      "id": 6664569469,
+      "node_id": "I_kwDOCZduT88AAAABjT1CfQ",
+      "number": 16822,
+      "title": "`HTTPBasic(auto_error=False)` raises 401 for malformed credentials; b64decode silently drops junk characters",
+      "user": {
+        "login": "amirkhakshour",
+        "id": 62012529,
+        "node_id": "MDQ6VXNlcjYyMDEyNTI5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/62012529?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/amirkhakshour",
+        "html_url": "https://github.com/amirkhakshour",
+        "followers_url": "https://api.github.com/users/amirkhakshour/followers",
+        "following_url": "https://api.github.com/users/amirkhakshour/following{/other_user}",
+        "gists_url": "https://api.github.com/users/amirkhakshour/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/amirkhakshour/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/amirkhakshour/subscriptions",
+        "organizations_url": "https://api.github.com/users/amirkhakshour/orgs",
+        "repos_url": "https://api.github.com/users/amirkhakshour/repos",
+        "events_url": "https://api.github.com/users/amirkhakshour/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/amirkhakshour/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 1,
+      "created_at": "2026-11-28T11:55:27Z",
+      "updated_at": "2026-11-28T17:34:01Z",
+      "closed_at": "2026-11-28T17:34:01Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 6,
+        "name": "Not planned",
+        "category": "not_planned"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description\n\nTwo defects in `HTTPBasic.__call__` (`fastapi/security/http.py`), both reproduced against `05e6df7e9`.\n\n**1. `auto_error=False` still raises on a malformed header.** The docstring says: \"If `auto_error` is set to `False`, when the HTTP Basic authentication is not available, instead of erroring out, the dependency result will be `None`.\" A *missing* header behaves that way; a *malformed* one raises 401. `HTTPBearer(auto_error=False)` and `HTTPDigest(auto_error=False)` return `None` for a malformed scheme, so the three classes disagree.\n\n```python\nfrom fastapi import Depends, FastAPI\nfrom fastapi.security import HTTPBasic, HTTPBasicCredentials\nfrom fastapi.testclient import TestClient\n\nbasic = HTTPBasic(auto_error=False)\napp = FastAPI()\n\n\n@app.get(\"/who\")\ndef who(creds: HTTPBasicCredentials | None = Depends(basic)):\n    return {\"user\": creds.username if creds else None}\n\n\nclient = TestClient(app)\nprint(client.get(\"/who\").status_code)                                          # 200\nprint(client.get(\"/who\", headers={\"authorization\": \"Basic !!!\"}).status_code)  # 401\n```\n\nAn optional-auth chain `HTTPBasic(auto_error=False)` → `HTTPBearer(auto_error=False)` never reaches the second scheme when the client sends `Authorization: Basic <junk>` (a browser with a stale cached Basic credential, a proxy rewriting the header).\n\n**2. `b64decode(validate=False)` drops characters that are not base64.** `Basic Zm9vOmJhcg==!` authenticates as `foo`:\n\n```python\nprint(client.get(\"/who\", headers={\"authorization\": \"Basic Zm9vOmJhcg==!\"}).json())\n# {'user': 'foo'}\n```\n\nRFC 7617 credentials are base64; a value that needs characters discarded is not the value the client sent.\n\n### Expected behaviour\n\n- `auto_error=False` + malformed/missing/unusable credentials → dependency returns `None`; `auto_error=True` → 401 with `WWW-Authenticate`, as today.\n- Non-base64 characters in the credentials → rejected, never partially decoded.\n\n### Fix\n\nPR: https://github.com/fastapi/fastapi/pull/16818 — a `_not_authenticated()` helper honouring `auto_error`, `b64decode(param, validate=True)`, and a required `:` separator. With `auto_error=True` the status code does not change (still 401); the junk-character acceptance and the `auto_error=False` branch do. Two tests that pinned the old 401 were updated to the documented contract, and a new test pins the base64 rejection.\n\n### Provenance\n\nFound by a multi-lens automated audit; the snippets above were executed against `05e6df7e9` before filing.\n\n- Audit run: https://console.miniork.dev/r/Gc7qsaHJ_nt6AwPfzii_YA\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/fastapi/fastapi/issues/16822/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/fastapi/fastapi/issues/16822/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "not_planned",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16821",
+      "repository_url": "https://api.github.com/repos/fastapi/fastapi",
+      "labels_url": "https://api.github.com/repos/fastapi/fastapi/issues/16821/labels{/name}",
+      "comments_url": "https://api.github.com/repos/fastapi/fastapi/issues/16821/comments",
+      "events_url": "https://api.github.com/repos/fastapi/fastapi/issues/16821/events",
+      "html_url": "https://github.com/fastapi/fastapi/issues/16821",
+      "id": 6664568654,
+      "node_id": "I_kwDOCZduT88AAAABjT0_Tg",
+      "number": 16821,
+      "title": "Reflected XSS in /docs and /redoc when a docs app is mounted at a parameterized path",
+      "user": {
+        "login": "amirkhakshour",
+        "id": 62012529,
+        "node_id": "MDQ6VXNlcjYyMDEyNTI5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/62012529?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/amirkhakshour",
+        "html_url": "https://github.com/amirkhakshour",
+        "followers_url": "https://api.github.com/users/amirkhakshour/followers",
+        "following_url": "https://api.github.com/users/amirkhakshour/following{/other_user}",
+        "gists_url": "https://api.github.com/users/amirkhakshour/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/amirkhakshour/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/amirkhakshour/subscriptions",
+        "organizations_url": "https://api.github.com/users/amirkhakshour/orgs",
+        "repos_url": "https://api.github.com/users/amirkhakshour/repos",
+        "events_url": "https://api.github.com/users/amirkhakshour/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/amirkhakshour/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 1,
+      "created_at": "2026-11-28T11:55:23Z",
+      "updated_at": "2026-11-28T17:33:35Z",
+      "closed_at": "2026-11-28T17:33:35Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 6,
+        "name": "Not planned",
+        "category": "not_planned"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description\n\n`get_swagger_ui_html()` writes `openapi_url` and `oauth2_redirect_url` into single-quoted JavaScript string literals, and `get_redoc_html()` writes `openapi_url` into the `spec-url` attribute, without escaping. Both values come from the request `root_path`, which a parameterized `Mount` fills with the raw matched path prefix.\n\nExecuted against `05e6df7e9`:\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.testclient import TestClient\n\nsub = FastAPI()\napp = FastAPI()\napp.mount(\"/{tenant}\", sub)\n\nr = TestClient(app).get(\"/%27%2Balert(document.domain)%2B%27/docs\")\nprint(r.status_code)                          # 200\nprint(\"'+alert(document.domain)+'\" in r.text) # True\n```\n\nThe docs page then contains\n\n```html\nurl: ''+alert(document.domain)+'/openapi.json',\n```\n\ninside the `<script>` block; `/redoc` takes the same value into `<redoc spec-url=\"…\">`, where the quote breaks out of the attribute.\n\n### Impact\n\nReflected XSS on `/docs` and `/redoc` in any deployment that mounts a docs-bearing sub-application at a parameterized path — the natural shape for a multi-tenant gateway. The docs HTML is served by default, so no opt-in is required beyond the mount.\n\n### Expected behaviour\n\nThe URLs are HTML/JS-escaped before interpolation; a URL without special characters renders byte-identically.\n\n### Fix\n\nPR: https://github.com/fastapi/fastapi/pull/16817 — a JS-string escape helper for the two Swagger sinks and `html.escape(..., quote=True)` for the ReDoc attribute, with tests for the payload and for an ordinary `/docs` render.\n\n### Provenance\n\nFound by a multi-lens automated audit; the snippet above was executed against `05e6df7e9` before filing.\n\n- Audit run: https://console.miniork.dev/r/Gc7qsaHJ_nt6AwPfzii_YA\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/fastapi/fastapi/issues/16821/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/fastapi/fastapi/issues/16821/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "not_planned",
+      "pinned_comment": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}
