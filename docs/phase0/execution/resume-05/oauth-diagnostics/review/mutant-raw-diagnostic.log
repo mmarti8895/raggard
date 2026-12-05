@@ -1,0 +1,15 @@
+test_callback_diagnostics_count_listener_rejections_without_emitting_secrets (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_count_listener_rejections_without_emitting_secrets) ... FAIL
+
+======================================================================
+FAIL: test_callback_diagnostics_count_listener_rejections_without_emitting_secrets (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_count_listener_rejections_without_emitting_secrets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/mutant-raw-diagnostic/tests/test_oauth_eval.py", line 428, in test_callback_diagnostics_count_listener_rejections_without_emitting_secrets
+    self.assertEqual(result.get("callback_diagnostics"), {"status": "available", "rejections": expected})
+AssertionError: {'sta[436 chars]error': 0, 'synthetic-secret-field': 'synthetic-secret-value'}} != {'sta[436 chars]error': 0}}
+Diff is 852 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.292s
+
+FAILED (failures=1)

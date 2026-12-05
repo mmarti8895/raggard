@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "collector_sha256": "7fa91f7f86226527c8bfffcbfb896622ad1e30d1fbbfb656680d2b9fd290ba86",
+  "tests_sha256": "8078a1a75fe50d720fc9c4c0861bfaca3b666cbe523a8af29585cef321d1d704",
+  "inventory_sha256": "a6c424ac86994f37b6cd9d3adbe50009b0d881f7d711d34fcf0bc59b47963205",
+  "counts": {
+    "artifacts": 74,
+    "native_members": 134,
+    "notices": 119,
+    "host_libraries": 43,
+    "vendored_components": 2,
+    "commands": 231,
+    "unresolved": 13,
+    "retained_command_streams_verified": 459
+  },
+  "final_exit_code": 2,
+  "test_fixture": {
+    "path": "/usr/bin/true",
+    "sha256": "8a63c98320173f79e263115e10cefc170155e47d1fd4b5a70e4429d2699cae28",
+    "use": "inert ELF bytes only; never executed"
+  }
+}

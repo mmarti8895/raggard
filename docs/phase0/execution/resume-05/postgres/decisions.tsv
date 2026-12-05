@@ -1,0 +1,9 @@
+ts	phase	decision	why	evidence	result
+2026-12-05T04:37:09.446724+00:00	design	Use the selected independent PostgreSQL command	The lead compared designs and assigned one domain owner	../design/synthesis.md	accepted
+2026-12-05T04:37:09.446724+00:00	oracles	Reject missing samples and replacement backends	A successful reset needs a successful marker write and the same backend	oracle-red.json;oracle-green.json	9 tests pass after 7 assertion failures
+2026-12-05T04:37:09.446724+00:00	setup	Raise the native file bound and retain failed initialization	An 8 MiB limit is below PostgreSQL WAL segment size	run-01/init.stderr;run-02/init.json	corrected to 256 MiB and --no-clean
+2026-12-05T04:37:09.446724+00:00	setup	Use approved execution for private sockets	Normal sandbox execution denied Unix socket bind	run-02/postgres.log;run-03/evidence.json	scoped retry succeeded
+2026-12-05T04:37:09.446724+00:00	cancellation	Require handshake and worker cancellation evidence before a hang verdict	A timeout alone cannot demonstrate the reported cancellation defect	stalled-oracle-red.json;stalled-oracle-green.json	11 tests pass after 2 added failures
+2026-12-05T04:37:09.446724+00:00	completeness	Reject empty or missing-case suites	An empty collection previously satisfied all expected outcomes	completeness-red.json;completeness-green.json	13 tests pass after 1 added failure
+2026-12-05T04:37:09.446724+00:00	runtime	Record candidate defects separately from passing mitigations	Expected observations do not approve a failing dependency	run-04/evidence.json	13 expected observations
+2026-12-05T04:37:09.446724+00:00	cleanup	Stop only the fresh owned synthetic server and preserve data	No destructive database cleanup is needed for qualification	run-04/stop.json;run-04/evidence.json	exit 0 and absent PostgreSQL PID/socket

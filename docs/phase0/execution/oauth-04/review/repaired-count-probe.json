@@ -1,0 +1,20 @@
+[
+  {
+    "control": "expired",
+    "outcome": "deadline_exceeded",
+    "actual_connection_creations": 0,
+    "actual_request_calls": 0,
+    "request_attempts": 1,
+    "reported_inference_requests": 0,
+    "uncertain": 0
+  },
+  {
+    "control": "valid",
+    "outcome": "transport_completed",
+    "actual_connection_creations": 1,
+    "actual_request_calls": 1,
+    "request_attempts": 1,
+    "reported_inference_requests": 1,
+    "uncertain": 0
+  }
+]

@@ -1,0 +1,305 @@
+{
+  "task_id": "RG-P0-DEPS-PG-05",
+  "files": [
+    {
+      "path": "evaluation/dependencies/postgres_controls/README.md",
+      "bytes": 4120,
+      "sha256": "89bc22eadb971c5e14504f6fa7c3ffc6b492e677b758f86d772395aa89059022"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/qualify.py",
+      "bytes": 26803,
+      "sha256": "5ec9270029273a76e43537fee73217d15ff9d430a805ad6ee7a98b08501422af"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_qualify.py",
+      "bytes": 5820,
+      "sha256": "4b1bee03fc87ad34a6e37f006abe148edefc68cb1c771f32f41da2bd70592c18"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/REPORT.md",
+      "bytes": 4892,
+      "sha256": "919f45e29421b5d365955ea5bf48ae7d1a7d4bd9222d7329cc4280ac5ef07e52"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/completeness-green.json",
+      "bytes": 2226,
+      "sha256": "0185968626753b0cdf73ee619568d9f1acf416c296966c5e23501a1129387e2c"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/completeness-red.json",
+      "bytes": 2927,
+      "sha256": "f7650165e59e02ec4b18d8b30f4ab1d1f7bb07f93dbd157377331c945b33a6f2"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/decisions.tsv",
+      "bytes": 1815,
+      "sha256": "ba783d81b6b94f70a3df5c74c948d943b397eb7b6e7b61ea2e767832617dc0c8"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/oracle-green.json",
+      "bytes": 1565,
+      "sha256": "e3ae9d535aaa585605d0b3a1116f895ae0a636896d097dee3c056f07722fdfe1"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/oracle-red.json",
+      "bytes": 7331,
+      "sha256": "6cea87fa26769985a05372288999a7a02c23da31720cefc60ad95cec9ac04c5c"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/plan.md",
+      "bytes": 2508,
+      "sha256": "1adebac4fe0d7e6a0003ec12e9f332cabe189c858418e368909861a157639296"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/red-source.txt",
+      "bytes": 963,
+      "sha256": "d807611e3eead789eeaf41b7f273638c5d4c39a48ad605dc9a54aa450308426b"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-01/evidence.json",
+      "bytes": 4519,
+      "sha256": "9afdbf42ade33fde21d01e1b5b6f62b0525eb490629ffe6c47753975315d1cf1"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-01/init.json",
+      "bytes": 1013,
+      "sha256": "882871b679ec9d6fcc4b8b60ddece6281df006cf32c60bf09eeb936031ca287b"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-01/init.stderr",
+      "bytes": 216,
+      "sha256": "685102062e93843aaeb7c94d64efc01e5f53860d6c2dd507b578eed575404044"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-01/init.stdout",
+      "bytes": 631,
+      "sha256": "41ee65d86db3dd5774b38479501e83b9423c91b50822e26253e66021a94be1da"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-02/evidence.json",
+      "bytes": 6068,
+      "sha256": "b144721b04b66ebf26223e7a82203a95135e520059e8d8b2d069598336fd4081"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-02/init.json",
+      "bytes": 1060,
+      "sha256": "2641172b64219ea7e92cb21faadbe7f763d08da7c4bd576e28cb7f9d1c662eed"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-02/init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-02/init.stdout",
+      "bytes": 961,
+      "sha256": "2cd2d8dbb4538a40a16adee0b5b4ef4d56eca2ebd04a5a386bce66ef9ffb222c"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-02/postgres.log",
+      "bytes": 626,
+      "sha256": "d3c7d2fc954b051a7b08dd587a31cb9bfb239a6427ecadc977891102c0c60a12"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-02/start.json",
+      "bytes": 1285,
+      "sha256": "79f630f0d3ebb1e95ff5bc81205376ea8864d0ff5a89a14bfc2af38efa6127b8"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-02/start.stderr",
+      "bytes": 55,
+      "sha256": "68163daf2e45c333e2188acee2a6e317ff4af1121a228b1eeb9fbb67c3988a50"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-02/start.stdout",
+      "bytes": 48,
+      "sha256": "acf6663bfb9ac711bf408caab8ba4de54161af5877454b1e1c4b3abca6050efd"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/evidence.json",
+      "bytes": 23605,
+      "sha256": "244fabb92df4b1a8a32a1e404c86eb5f6ca9563c8d7f386462404fffb132da26"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/init.json",
+      "bytes": 1062,
+      "sha256": "d05965502295ec973f7d44d7214fc6803af5c632811d0b3630df1d8379b61171"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/init.stdout",
+      "bytes": 961,
+      "sha256": "d5e5195a4b4451b6fef952e71714610da0d6eb6209885cd2038628f386f08057"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/postgres.log",
+      "bytes": 6777,
+      "sha256": "d8f56764e3d2431d8f9d37411cd30d79781aa8eb6bf9a1e2f06278d0140952a3"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/stalled-managed.json",
+      "bytes": 975,
+      "sha256": "e5ef038d27cf975fa14ce145da8a44f0e2c4bb3afd6c71d67bef9cc3469cb0fa"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/stalled-managed.stderr",
+      "bytes": 103,
+      "sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/stalled-managed.stdout",
+      "bytes": 270,
+      "sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/stalled-unclosed.json",
+      "bytes": 962,
+      "sha256": "3bfe714fe486c16a62e0d1b85bb4a677cd3ca5f436cfb8d380ec10b0d0ba9015"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/stalled-unclosed.stderr",
+      "bytes": 39,
+      "sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/stalled-unclosed.stdout",
+      "bytes": 212,
+      "sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/start.json",
+      "bytes": 1287,
+      "sha256": "3cf9cd6f4ed8fa46548196f46cf3b5a5d8296b89e06d84d9e5343737efa02b81"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/start.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/start.stdout",
+      "bytes": 52,
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/stop.json",
+      "bytes": 754,
+      "sha256": "44200e2a490c510bf8d1fedfa5265e885e4f2b6615f6341cd09853e29535a374"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/stop.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-03/stop.stdout",
+      "bytes": 56,
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/evidence.json",
+      "bytes": 25334,
+      "sha256": "e3ea59c7d5d43e099b7ac8189c76e27b4ed1dff7a447698dd3a6b0315bab9468"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/init.json",
+      "bytes": 1062,
+      "sha256": "9ea65ba1ce4db007bb02599e181c2094f60e903ba7b387febc2b97f3bc9f9190"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/init.stdout",
+      "bytes": 961,
+      "sha256": "35a0d1180cdd6a3b2303dc2d11ab6f14d355ce3596b50a0075066e4970827a92"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/postgres.log",
+      "bytes": 6777,
+      "sha256": "4d6dbe12a6c293942ba295b880dc2e97463f9d41159cf9e43b0ee1c3716bfdab"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/stalled-managed.json",
+      "bytes": 975,
+      "sha256": "e89b4c908d5f69ed909ca877641616602d54e6219c71543e28e757f529f48b76"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/stalled-managed.stderr",
+      "bytes": 103,
+      "sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/stalled-managed.stdout",
+      "bytes": 270,
+      "sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/stalled-unclosed.json",
+      "bytes": 962,
+      "sha256": "712706b05f4e82ef7a7b581a0062457e501bb1cda9862063e253f82053023652"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/stalled-unclosed.stderr",
+      "bytes": 39,
+      "sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/stalled-unclosed.stdout",
+      "bytes": 212,
+      "sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/start.json",
+      "bytes": 1287,
+      "sha256": "43532e89a546d6df49f67808027eb61bcb234dcdabd25f08485ec8a8f0d086b5"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/start.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/start.stdout",
+      "bytes": 52,
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/stop.json",
+      "bytes": 754,
+      "sha256": "0446a193ed8be49f7bac66b77ce4422eef9011c9dc480d47866d1cb49f4df549"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/stop.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/run-04/stop.stdout",
+      "bytes": 56,
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/stalled-oracle-green.json",
+      "bytes": 1918,
+      "sha256": "1581b2812dca8c541fd341d9bf0461ac9a28a562f9cf1d8af94c42432dc34b74"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/stalled-oracle-red.json",
+      "bytes": 3348,
+      "sha256": "da06250a7dba8f74849c46dee8bded9c56230ab17b172e48668ba21e7f418c3d"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/postgres/verification-final.json",
+      "bytes": 2342,
+      "sha256": "6ba0b78918a2a5ba885bcffe408040adca5b2db5c5e7a8f55dbf5788b2112588"
+    }
+  ]
+}

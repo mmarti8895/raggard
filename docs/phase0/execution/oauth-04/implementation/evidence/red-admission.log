@@ -1,0 +1,17 @@
+test_one_smoke_has_durable_admission_exact_payload_and_usage (test_oauth_eval.SmokeBehavior.test_one_smoke_has_durable_admission_exact_payload_and_usage) ... FAIL
+
+======================================================================
+FAIL: test_one_smoke_has_durable_admission_exact_payload_and_usage (test_oauth_eval.SmokeBehavior.test_one_smoke_has_durable_admission_exact_payload_and_usage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/implementation/tests/test_oauth_eval.py", line 279, in test_one_smoke_has_durable_admission_exact_payload_and_usage
+    self.assertEqual(admission["outcome"], "admitted")
+AssertionError: 'completed' != 'admitted'
+- completed
++ admitted
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.255s
+
+FAILED (failures=1)

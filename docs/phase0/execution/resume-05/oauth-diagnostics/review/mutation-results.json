@@ -1,0 +1,175 @@
+[
+  {
+    "snapshot": "base-original",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-review/base-original/tests",
+      "-v"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "seconds": 12.556,
+    "summary": [
+      "Ran 41 tests in 12.304s",
+      "OK"
+    ],
+    "assertion_failure": false,
+    "error_count_present": false
+  },
+  {
+    "snapshot": "feature-red-base",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests",
+      "-v",
+      "-k",
+      "diagnostic"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 1.154,
+    "summary": [
+      "Ran 6 tests in 0.887s",
+      "FAILED (failures=21)"
+    ],
+    "assertion_failure": true,
+    "error_count_present": false
+  },
+  {
+    "snapshot": "mutant-uncapped",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-review/mutant-uncapped/tests",
+      "-v",
+      "-k",
+      "counts_saturate"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 0.38,
+    "summary": [
+      "Ran 1 test in 0.144s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "error_count_present": false
+  },
+  {
+    "snapshot": "mutant-wrong-category",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-review/mutant-wrong-category/tests",
+      "-v",
+      "-k",
+      "classification"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 0.311,
+    "summary": [
+      "Ran 1 test in 0.099s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "error_count_present": false
+  },
+  {
+    "snapshot": "mutant-false-not-started",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-review/mutant-false-not-started/tests",
+      "-v",
+      "-k",
+      "not_started_before"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 0.308,
+    "summary": [
+      "Ran 1 test in 0.089s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "error_count_present": false
+  },
+  {
+    "snapshot": "mutant-false-unavailable",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-review/mutant-false-unavailable/tests",
+      "-v",
+      "-k",
+      "unavailable_on"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 0.551,
+    "summary": [
+      "Ran 1 test in 0.330s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "error_count_present": false
+  },
+  {
+    "snapshot": "mutant-raw-diagnostic",
+    "command": [
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/tmp/raggard-resume-05/oauth-review/mutant-raw-diagnostic/tests",
+      "-v",
+      "-k",
+      "count_listener"
+    ],
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "seconds": 0.512,
+    "summary": [
+      "Ran 1 test in 0.292s",
+      "FAILED (failures=1)"
+    ],
+    "assertion_failure": true,
+    "error_count_present": false
+  }
+]

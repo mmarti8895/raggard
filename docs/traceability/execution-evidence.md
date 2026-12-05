@@ -18,3 +18,5 @@ The [continuation report](../phase0/execution/resume-02/REPORT.md), [PostgreSQL 
 The [owner-decision intake](../phase0/execution/resume-02/owner-decisions.md) records OpenAI API access, the $0 evaluation cap, admin-configurable spending and data encryption at rest/in transit. The last two directions require explicit contract/ADR and acceptance specification before production; they are not silently inserted into the preserved PRDs or counted as implemented requirements.
 
 The subsequent [OAuth readiness report](../phase0/execution/oauth-03/REPORT.md) preserves the owner's ChatGPT Pro direction. No credential, account-model or inference test has run. This supplemental task record leaves the approved 42-task graph and all 170 product acceptance states unchanged.
+
+[RG-P0-OAUTH-04](../phase0/execution/oauth-04/REPORT.md) adds the reviewed evaluation CLI and memory guard, with 41 OAuth behavioral cases, seven memory cases and three independently reproduced/repaired defects. These controls qualify the bounded local evaluator only. Live owner consent, account grants/catalog, billing and inference remain pending; no production acceptance status changes.

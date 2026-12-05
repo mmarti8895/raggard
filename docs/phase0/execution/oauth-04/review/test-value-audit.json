@@ -1,0 +1,202 @@
+{
+  "candidates": [],
+  "retained": [
+    {
+      "test": "verified/tests/test_oauth_eval.py:243:test_authorize_only_without_required_preflight_cannot_report_success",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:252:test_authorize_only_signed_positive_and_persistence",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:280:test_one_smoke_has_durable_admission_exact_payload_and_usage",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:295:test_billing_gate_precedes_authorization",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:301:test_inference_confirmation_requires_previously_verified_registration",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:309:test_callback_attack_then_positive_control",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:331:test_consent_denial_consumes_without_exchange",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:339:test_denial_description_with_spaces_is_consumed",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:347:test_issued_identifier_without_example_prefix_is_bound_to_signed_audience",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:355:test_callback_expiry_and_replay_have_no_second_exchange",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:371:test_invalid_identity_variants_never_reach_catalog",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:389:test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:411:test_both_grants_are_mandatory",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:421:test_token_response_types_are_strict",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:431:test_registration_reused_and_failed_reauthorization_does_not_replace_identity",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:448:test_changed_returning_client_rejected_before_valid_callback",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:457:test_hostile_discovery_never_contacts_its_destination",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:467:test_redirects_and_errors_never_retry_or_forward_bearer",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:480:test_duplicate_and_deep_json_are_rejected",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:493:test_stream_terminal_errors_duplicates_truncation_and_bad_usage",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:514:test_missing_usage_is_explicit_not_successful_usage_claim",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:520:test_fragmented_multiline_sse_succeeds",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:526:test_admission_persistence_failure_blocks_dispatch",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:540:test_symlinks_permissions_and_concurrent_registration_fail_closed",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:558:test_symlink_record_not_followed_or_replaced",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:567:test_revocation_failure_visible_and_no_secret_evidence",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:577:test_unconfirmed_cleanup_when_exchange_does_not_return_refresh_token",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:590:test_short_lived_token_cannot_start_a_stream",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:597:test_environment_api_key_does_not_change_billing_or_payload",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:603:test_catalog_injection_is_never_printed_or_dispatched",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:612:test_network_total_deadline_rejects_slow_trickle",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:619:test_absolute_deadline_covers_real_http_header_parser",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:660:test_expired_reservation_is_not_reported_as_written_request",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:674:test_supervisor_bounds_stalled_network_without_relying_on_python_alarm",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:692:test_supervisor_accepts_completed_network_deadline_frames",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:718:test_supervisor_does_not_timeout_completed_work_after_parent_scheduling_delay",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:745:test_cancelled_stream_cleans_up",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:755:test_revocation_has_independent_budget_after_exhausted_dispatch_deadline",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:765:test_second_dispatch_is_denied_at_transport_boundary",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:773:test_cli_without_operation_does_not_authorize",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/tests/test_oauth_eval.py:779:test_supervisor_kills_stalled_worker_with_sanitized_status",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/test_memory_guard.py:69:test_real_kernel_protects_current_and_future_memory",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/test_memory_guard.py:108:test_zero_memory_lock_limit_denies_before_credential_step",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/test_memory_guard.py:114:test_active_or_invalid_resume_device_denies",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/test_memory_guard.py:128:test_unavailable_resume_check_denies_without_error_details",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/test_memory_guard.py:140:test_unsupported_platform_denies",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/test_memory_guard.py:147:test_failed_dumpability_control_denies",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    },
+    {
+      "test": "verified/test_memory_guard.py:165:test_unproven_memory_lock_accounting_denies",
+      "contract": "Independent protocol, storage, security, platform, or public CLI boundary; see test-value-audit.md."
+    }
+  ],
+  "suppressed": [],
+  "loc_delta": {
+    "production": 0,
+    "test": 0
+  }
+}

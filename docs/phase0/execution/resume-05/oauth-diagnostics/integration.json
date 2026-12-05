@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "source": "/tmp/raggard-resume-05/oauth/evaluation/oauth/oauth_eval.py",
+      "destination": "evaluation/oauth/oauth_eval.py",
+      "sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py",
+      "destination": "evaluation/oauth/tests/test_oauth_eval.py",
+      "sha256": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/oauth/evaluation/oauth/README.md",
+      "destination": "evaluation/oauth/README.md",
+      "sha256": "b64d8f603867a1e0151694c469650f07960f97b19b419879dbde0fddf1a534cf"
+    }
+  ],
+  "review": "review/REPORT.md",
+  "source_review_accepted": true,
+  "integrated_regression": "pending",
+  "no_comments_review": {
+    "result": "no changed comments or suppressions",
+    "source_files_unchanged_by_reviewer": true
+  }
+}

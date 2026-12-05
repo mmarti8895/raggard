@@ -1,0 +1,21 @@
+[
+  {
+    "manifest": "docs/phase0/execution/oauth-04/artifact-manifest.json",
+    "entries": 104,
+    "matched": 104,
+    "mismatches": [],
+    "missing": []
+  },
+  {
+    "manifest": "docs/phase0/execution/resume-02/artifact-manifest.json",
+    "entries": 926,
+    "matched": 922,
+    "mismatches": [
+      "docs/phase0/decisions.tsv",
+      "docs/traceability/execution-evidence.md",
+      "tasks/STATUS.md",
+      "tasks/backlog.yaml"
+    ],
+    "missing": []
+  }
+]

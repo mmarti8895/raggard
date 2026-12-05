@@ -1,0 +1,46 @@
+test_admission_persistence_failure_blocks_dispatch (test_oauth_eval.SmokeBehavior.test_admission_persistence_failure_blocks_dispatch) ... ok
+test_authorize_only_signed_positive_and_persistence (test_oauth_eval.SmokeBehavior.test_authorize_only_signed_positive_and_persistence) ... ok
+test_authorize_only_without_required_preflight_cannot_report_success (test_oauth_eval.SmokeBehavior.test_authorize_only_without_required_preflight_cannot_report_success) ... ok
+test_billing_gate_precedes_authorization (test_oauth_eval.SmokeBehavior.test_billing_gate_precedes_authorization) ... ok
+test_both_grants_are_mandatory (test_oauth_eval.SmokeBehavior.test_both_grants_are_mandatory) ... ok
+test_callback_attack_then_positive_control (test_oauth_eval.SmokeBehavior.test_callback_attack_then_positive_control) ... ok
+test_callback_expiry_and_replay_have_no_second_exchange (test_oauth_eval.SmokeBehavior.test_callback_expiry_and_replay_have_no_second_exchange) ... ok
+test_cancelled_stream_cleans_up (test_oauth_eval.SmokeBehavior.test_cancelled_stream_cleans_up) ... ok
+test_catalog_injection_is_never_printed_or_dispatched (test_oauth_eval.SmokeBehavior.test_catalog_injection_is_never_printed_or_dispatched) ... ok
+test_changed_returning_client_rejected_before_valid_callback (test_oauth_eval.SmokeBehavior.test_changed_returning_client_rejected_before_valid_callback) ... ok
+test_cli_without_operation_does_not_authorize (test_oauth_eval.SmokeBehavior.test_cli_without_operation_does_not_authorize) ... ok
+test_consent_denial_consumes_without_exchange (test_oauth_eval.SmokeBehavior.test_consent_denial_consumes_without_exchange) ... ok
+test_duplicate_and_deep_json_are_rejected (test_oauth_eval.SmokeBehavior.test_duplicate_and_deep_json_are_rejected) ... ok
+test_environment_api_key_does_not_change_billing_or_payload (test_oauth_eval.SmokeBehavior.test_environment_api_key_does_not_change_billing_or_payload) ... ok
+test_fragmented_multiline_sse_succeeds (test_oauth_eval.SmokeBehavior.test_fragmented_multiline_sse_succeeds) ... ok
+test_hostile_discovery_never_contacts_its_destination (test_oauth_eval.SmokeBehavior.test_hostile_discovery_never_contacts_its_destination) ... ok
+test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) ... ok
+test_missing_usage_is_explicit_not_successful_usage_claim (test_oauth_eval.SmokeBehavior.test_missing_usage_is_explicit_not_successful_usage_claim) ... ok
+test_network_total_deadline_rejects_slow_trickle (test_oauth_eval.SmokeBehavior.test_network_total_deadline_rejects_slow_trickle) ... ok
+test_one_smoke_has_durable_admission_exact_payload_and_usage (test_oauth_eval.SmokeBehavior.test_one_smoke_has_durable_admission_exact_payload_and_usage) ... ok
+test_redirects_and_errors_never_retry_or_forward_bearer (test_oauth_eval.SmokeBehavior.test_redirects_and_errors_never_retry_or_forward_bearer) ... ok
+test_registration_reused_and_failed_reauthorization_does_not_replace_identity (test_oauth_eval.SmokeBehavior.test_registration_reused_and_failed_reauthorization_does_not_replace_identity) ... ok
+test_revocation_failure_visible_and_no_secret_evidence (test_oauth_eval.SmokeBehavior.test_revocation_failure_visible_and_no_secret_evidence) ... ok
+test_second_dispatch_is_denied_at_transport_boundary (test_oauth_eval.SmokeBehavior.test_second_dispatch_is_denied_at_transport_boundary) ... ok
+test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) ... ok
+test_stream_terminal_errors_duplicates_truncation_and_bad_usage (test_oauth_eval.SmokeBehavior.test_stream_terminal_errors_duplicates_truncation_and_bad_usage) ... ok
+test_supervisor_kills_stalled_worker_with_sanitized_status (test_oauth_eval.SmokeBehavior.test_supervisor_kills_stalled_worker_with_sanitized_status) ... ok
+test_symlink_record_not_followed_or_replaced (test_oauth_eval.SmokeBehavior.test_symlink_record_not_followed_or_replaced) ... ok
+test_symlinks_permissions_and_concurrent_registration_fail_closed (test_oauth_eval.SmokeBehavior.test_symlinks_permissions_and_concurrent_registration_fail_closed) ... ok
+test_token_response_types_are_strict (test_oauth_eval.SmokeBehavior.test_token_response_types_are_strict) ... FAIL
+
+======================================================================
+FAIL: test_token_response_types_are_strict (test_oauth_eval.SmokeBehavior.test_token_response_types_are_strict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/implementation/tests/test_oauth_eval.py", line 386, in test_token_response_types_are_strict
+    self.assertEqual(result["outcome"], "token_rejected")
+AssertionError: 'internal_failure' != 'token_rejected'
+- internal_failure
++ token_rejected
+
+
+----------------------------------------------------------------------
+Ran 30 tests in 10.310s
+
+FAILED (failures=1)

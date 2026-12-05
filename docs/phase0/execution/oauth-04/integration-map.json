@@ -1,0 +1,437 @@
+[
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/oauth_eval.py",
+    "destination": "evaluation/oauth/oauth_eval.py",
+    "sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/memory_guard.py",
+    "destination": "evaluation/oauth/memory_guard.py",
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/tests/test_oauth_eval.py",
+    "destination": "evaluation/oauth/tests/test_oauth_eval.py",
+    "sha256": "61521610eecd4ea17f89ca4f5e23f5d373bbda14784b7970540763c61eff1bcf"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/README.md",
+    "destination": "evaluation/oauth/README.md",
+    "sha256": "88eebe0682a2b44420c0504815308a357c997d274877763f74cc951c1ed98f47"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/platform/test_memory_guard.py",
+    "destination": "evaluation/oauth/test_memory_guard.py",
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/green-boundaries.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/green-boundaries.log",
+    "sha256": "0f9a4e3485ad0d9d8066e43a6aeaf6e736838c18141662fafa7518c835358e55"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/green-independent-review.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/green-independent-review.log",
+    "sha256": "0df71b467b92bcf38f511bd784f6648455d745ca205844a091d0249a1234e808"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/green-supervisor-scheduling.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/green-supervisor-scheduling.log",
+    "sha256": "15efa51cf380e01e50603540feea42e12736a1402d52bead809c6ef695e684be"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/memory-guard-integration.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/memory-guard-integration.log",
+    "sha256": "c7659b0cfc51124823291ecbfa462957187c76dbebc6f0552688484dcbc25f5b"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/red-admission.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/red-admission.log",
+    "sha256": "e98dcf5c63e8ebcdf4afc014bdffc2dfb10f5a8025e8c86ca5b5821a94466ec3"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/red-boundaries.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/red-boundaries.log",
+    "sha256": "3df182fd0604dacafc83a740c2e195c684a42db9a46b2847fe5038bff8a23bb0"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/red-cleanup-uncertainty.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/red-cleanup-uncertainty.log",
+    "sha256": "2d93ff8fc64270af2da5bfbc2c64a950caf8b5d3d714836e59b2175dbff9d7e9"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/red-independent-review.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/red-independent-review.log",
+    "sha256": "36b810fcc64caf0f81c944284d85b65ebcaac76f336acdcb5f3943a59b14057e"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/red-preflight.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/red-preflight.log",
+    "sha256": "887ab5ed6be8513699ae9efdf4355f922a65ea075112bbaba1497a1838270e49"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/red-review-regressions.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/red-review-regressions.log",
+    "sha256": "7f44602d43adf16e08ffc7d058077709b59c59c2f46bdd5bde5d7607b5bb8aca"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/evidence/red-supervisor-scheduling.log",
+    "destination": "docs/phase0/execution/oauth-04/implementation/evidence/red-supervisor-scheduling.log",
+    "sha256": "0f381f85609f8b10b3734db97129641ff1494ad19bc0d12c9d114b94d7a459db"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/platform/evidence/green-tests.txt",
+    "destination": "docs/phase0/execution/oauth-04/platform/evidence/green-tests.txt",
+    "sha256": "7c89a4e76ab3c1caa01bd450f341722db3c78bd0bb5506ed430443992a3682ff"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/platform/evidence/kernel-observations.json",
+    "destination": "docs/phase0/execution/oauth-04/platform/evidence/kernel-observations.json",
+    "sha256": "ca3b97f41a230c237ec54073fbb8521e01b533fe0583cf4d91f42e367c0a6123"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/platform/evidence/notes.md",
+    "destination": "docs/phase0/execution/oauth-04/platform/evidence/notes.md",
+    "sha256": "27c39e4acd2f124e72a512be7d08c4e36992e62f48604c37c8f3ae541a9531cc"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/platform/evidence/probe.py",
+    "destination": "docs/phase0/execution/oauth-04/platform/evidence/probe.py",
+    "sha256": "32a7a04070b81c88bb591878d1d49065f93b070e9235bfbc218f7512d1fa1f6e"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/platform/evidence/red-tests.txt",
+    "destination": "docs/phase0/execution/oauth-04/platform/evidence/red-tests.txt",
+    "sha256": "2f02d3f61823bd31fa2c2730c7d8183f076eb5469a032557c3517ccf3215e35d"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/platform/evidence/task.json",
+    "destination": "docs/phase0/execution/oauth-04/platform/evidence/task.json",
+    "sha256": "6acc81c754403ca90d8696d15acad3a6b3be217f96837731d92be8574964d108"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/implementation/task.json",
+    "destination": "docs/phase0/execution/oauth-04/implementation/task.json",
+    "sha256": "960a152edac70720d1ab91bb247df701fd8c54dfc751188d2ac312500fe9a138"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/lead/public-readiness.json",
+    "destination": "docs/phase0/execution/oauth-04/public-readiness.json",
+    "sha256": "d07134f1c7041a4dc30625192f212a8425a6189cdcdfde3529f4a269c108debc"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/final-probe.json",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/final-probe.json",
+    "sha256": "ab448b85f339cdb2dddb61bc3977bcb532d19536ca3fc6c1c040eea773f7aaba"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/probe.py",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/probe.py",
+    "sha256": "53a08ba9732ef6b848bf09b102715dc94f63ac8372d642802340612d848abeb3"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/repaired-probe.json",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/repaired-probe.json",
+    "sha256": "81e973b2c16eb9ee16303faf6c820b0081132daf6815bcc49402df03382f024f"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/repaired-report.md",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/repaired-report.md",
+    "sha256": "2ce64b217b88ae823508fd63177085fe3fcae4876a56a1a13e853ae734f4eea6"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/repaired_probe.py",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/repaired_probe.py",
+    "sha256": "bc5f49ba24998adf437ad562d88d6290e0745f9ea711c45de2b23513f34ae7ea"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/report.md",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/report.md",
+    "sha256": "986c15de75f2f8df7cb0165c37c4668eab54b41072f73277fab715f615b486e3"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/verified-header-probe.json",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/verified-header-probe.json",
+    "sha256": "34e66cb5e9472353775a38fb0ec5d3b0071aa79e06b2c8cb1e5797844734a9f1"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/verified-report.md",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/verified-report.md",
+    "sha256": "1c40f66590190c4aeb46aed0d831f7338e74c13f9879429ceb8bc733292c8d8f"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/verified-watchdog-delayed.jsonl",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/verified-watchdog-delayed.jsonl",
+    "sha256": "df8b2f53bad3824cc6c13bd569a5c17a93658c337a1bdb2937e207528d1fe24d"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/verified-watchdog-positive.jsonl",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/verified-watchdog-positive.jsonl",
+    "sha256": "465e7ef8dab1846fd4560e009502d4fa699e4b8120b1d89290a06d26e264488e"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/verified_watchdog_probe.py",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/verified_watchdog_probe.py",
+    "sha256": "55834c7c6b95e0063885e4ba24949f0dd88d69f072c025c8cb4bd46928917f80"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/watchdog-delayed.jsonl",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/watchdog-delayed.jsonl",
+    "sha256": "0bde34ed5355fed8671d2bdd65a06b90aa31d1677663c80774e67f557e8c96f7"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/watchdog-positive.jsonl",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/watchdog-positive.jsonl",
+    "sha256": "465e7ef8dab1846fd4560e009502d4fa699e4b8120b1d89290a06d26e264488e"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/adversarial/watchdog_probe.py",
+    "destination": "docs/phase0/execution/oauth-04/review/adversarial/watchdog_probe.py",
+    "sha256": "a824660f0b495aff9ad221f936e59ac4dd46aaa760f4061e79d3245ff4563c3b"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/count-probe.json",
+    "destination": "docs/phase0/execution/oauth-04/review/count-probe.json",
+    "sha256": "799efe36bfed43d4fbfe3d0d13d8c07fb5fd9579406bfd6b37d27bda23bac97e"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/count-probe.py",
+    "destination": "docs/phase0/execution/oauth-04/review/count-probe.py",
+    "sha256": "6832c51790b4e6184e349210ef68ca8db2bb61b0008a12cf4d3bb21ef3c4e9bc"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/draft-tests-secure-directory.log",
+    "destination": "docs/phase0/execution/oauth-04/review/draft-tests-secure-directory.log",
+    "sha256": "13cd09a5c56d7f91221cc42d777062eaf17ab2423857053977a1412557bf9268"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/draft-tests.log",
+    "destination": "docs/phase0/execution/oauth-04/review/draft-tests.log",
+    "sha256": "93628d83597d4503a6bcccc6a76897492153353fbb91e3c3d8ba9612bde9a215"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/final/SHA256SUMS",
+    "destination": "docs/phase0/execution/oauth-04/review/final/SHA256SUMS",
+    "sha256": "d5f0e25232dbd9160d23099371504800d7b61d68c240749550e6218acc62a0da"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/final/memory_guard.py",
+    "destination": "docs/phase0/execution/oauth-04/review/final/memory_guard.py",
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/final/oauth_eval.py",
+    "destination": "docs/phase0/execution/oauth-04/review/final/oauth_eval.py",
+    "sha256": "33aec0517642e63cc23354a4a346b582eefac1b66fd381399f8089fb39c9462d"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/final/test_memory_guard.py",
+    "destination": "docs/phase0/execution/oauth-04/review/final/test_memory_guard.py",
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/final/tests/test_oauth_eval.py",
+    "destination": "docs/phase0/execution/oauth-04/review/final/tests/test_oauth_eval.py",
+    "sha256": "0f2d04e4fe6fbe4ffb5c7b386f6b7bae646a6ac0b1716118571e32ebc1d3eaf3"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/final-tests.log",
+    "destination": "docs/phase0/execution/oauth-04/review/final-tests.log",
+    "sha256": "5153d6caabe168b0d3efde10c8dcb644813a57969366f237fd3a3489c8da3093"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/findings.jsonl",
+    "destination": "docs/phase0/execution/oauth-04/review/findings.jsonl",
+    "sha256": "5a0d0bcf795291454133bb4f3c351ddee84066828657b4430efc076b9847b7ba"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/independent-secret-triage.json",
+    "destination": "docs/phase0/execution/oauth-04/review/independent-secret-triage.json",
+    "sha256": "bf43fe7cad59a4056cc8133b9612c9869a5fe63381da5e59db99a29716286039"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/integrated-memory-probe.json",
+    "destination": "docs/phase0/execution/oauth-04/review/integrated-memory-probe.json",
+    "sha256": "d9950ca1ea8bb5565716fea001b3567a298dbcab6a9788856a064ec66b3d461d"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/integrated-memory-probe.py",
+    "destination": "docs/phase0/execution/oauth-04/review/integrated-memory-probe.py",
+    "sha256": "6eb85c746b10b57e2698227b647f80ed80013a040656ed68848770be5bc8c0d0"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/memory-tests.log",
+    "destination": "docs/phase0/execution/oauth-04/review/memory-tests.log",
+    "sha256": "6b1965ea991c9696816837c2c9f298bc5345de3563134d91bab7b99081c8fbff"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/precision-gate.txt",
+    "destination": "docs/phase0/execution/oauth-04/review/precision-gate.txt",
+    "sha256": "038e68d31522153ad34b221eddc7dce8c627c91bc1f5eedd61ac38297bcd5a63"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repair-diff.txt",
+    "destination": "docs/phase0/execution/oauth-04/review/repair-diff.txt",
+    "sha256": "7355afe42a13dee358a4e97492382c0587215cf4cc9b419bfe7f17422e9a67fa"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repair-findings.jsonl",
+    "destination": "docs/phase0/execution/oauth-04/review/repair-findings.jsonl",
+    "sha256": "61b3e55d6a3aaa50e01971c67748b55f5ed49e003bcd5dbd0953933ad706546a"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repair-precision-gate.txt",
+    "destination": "docs/phase0/execution/oauth-04/review/repair-precision-gate.txt",
+    "sha256": "ccd44e0093464990b8a12b98ba74c5ef10f93d627d6034fd0c3a168f413a555e"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired/SHA256SUMS",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired/SHA256SUMS",
+    "sha256": "547579acac53b9731c3133798e537dcc48a29142cbb745d8f9bac95d7c1286bb"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired/memory_guard.py",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired/memory_guard.py",
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired/oauth_eval.py",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired/oauth_eval.py",
+    "sha256": "283521f2f88782822fbb488c134b754a5ce2731a9234df6b890b101bdc7ca3b5"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired/test_memory_guard.py",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired/test_memory_guard.py",
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired/tests/test_oauth_eval.py",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired/tests/test_oauth_eval.py",
+    "sha256": "a69587787edfad8353125d1842ea93de48f375607801a2ee765915cddf11fbe7"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired-count-probe.json",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired-count-probe.json",
+    "sha256": "864e79d02ac092c821d057ea2b1516c1761ce5d5a1a4a7347cff80bb6430fbf4"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired-count-probe.py",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired-count-probe.py",
+    "sha256": "56e3a5730e99f055da1796768989a6792b85e73cecd72e9028f8e2c19f051821"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired-integrated-memory-probe.json",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired-integrated-memory-probe.json",
+    "sha256": "f6924fe46579133c8ba1095c99968bde20fd4d31193ac104a12cb088cc3238b6"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired-integrated-memory-probe.py",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired-integrated-memory-probe.py",
+    "sha256": "e111de3ed33e56ad7592f4be189dfc98cce542903fa481f1b6c326f361dec5a6"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired-memory-tests.log",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired-memory-tests.log",
+    "sha256": "d29954ae8b7f873caa7cb4358d73d7f581846bfb6feef5a0940201bea800069d"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/repaired-tests.log",
+    "destination": "docs/phase0/execution/oauth-04/review/repaired-tests.log",
+    "sha256": "25763d77b8c4d8a176b81cb06af235a8384d7dbeea03424abca3321fd5763f1d"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/report.md",
+    "destination": "docs/phase0/execution/oauth-04/review/report.md",
+    "sha256": "0ea774d2ded281e66e1daa29f0960bdfa0faa8b73e06bb43de74d59c48668ade"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/review-cycle-1.md",
+    "destination": "docs/phase0/execution/oauth-04/review/review-cycle-1.md",
+    "sha256": "51b633e5514ce2072bc59d55da3bf616db43c16e5451bd83630ffdf97b6b073d"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/review-cycle-2.md",
+    "destination": "docs/phase0/execution/oauth-04/review/review-cycle-2.md",
+    "sha256": "e51c0f3fe8138c0fc22470503c0201ef7eb2d883d9c06314449b29581687f780"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/snapshot/SHA256SUMS",
+    "destination": "docs/phase0/execution/oauth-04/review/snapshot/SHA256SUMS",
+    "sha256": "54724df5b35575fd301ec31cff037dc19282e7e705b3eb8c69134c8f71c23d26"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/snapshot/memory_guard.py",
+    "destination": "docs/phase0/execution/oauth-04/review/snapshot/memory_guard.py",
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/snapshot/oauth_eval.py",
+    "destination": "docs/phase0/execution/oauth-04/review/snapshot/oauth_eval.py",
+    "sha256": "b789c2f6c4cbb4953b18bfa24a49323e62e44cefb000725cd3e334c5704a92b1"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/snapshot/test_memory_guard.py",
+    "destination": "docs/phase0/execution/oauth-04/review/snapshot/test_memory_guard.py",
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py",
+    "destination": "docs/phase0/execution/oauth-04/review/snapshot/tests/test_oauth_eval.py",
+    "sha256": "f56af7aea6933c89a12e5c044323b63e1312be5dfcfb0a63f55e7afce570399c"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/test-value-audit.json",
+    "destination": "docs/phase0/execution/oauth-04/review/test-value-audit.json",
+    "sha256": "57a0d8444cc3da3da51fda363767040a2c386528ec576595913c381784ac4c25"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/test-value-audit.md",
+    "destination": "docs/phase0/execution/oauth-04/review/test-value-audit.md",
+    "sha256": "c2b2d48f559033fd30fe26adb0e96ca0146d1e0138f070ab12701f2955278774"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/test-value-mechanical.txt",
+    "destination": "docs/phase0/execution/oauth-04/review/test-value-mechanical.txt",
+    "sha256": "6eece7ba09e4d1ef0455882d0fd35870aeaa05dc313f2f2c7c7f48f5e7b6a809"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/verified/SHA256SUMS",
+    "destination": "docs/phase0/execution/oauth-04/review/verified/SHA256SUMS",
+    "sha256": "df344f7103bd5b331f93b70c0d3145b5ab6e692ddf7b8d84e288142dcf47205b"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/verified/memory_guard.py",
+    "destination": "docs/phase0/execution/oauth-04/review/verified/memory_guard.py",
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/verified/oauth_eval.py",
+    "destination": "docs/phase0/execution/oauth-04/review/verified/oauth_eval.py",
+    "sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/verified/test_memory_guard.py",
+    "destination": "docs/phase0/execution/oauth-04/review/verified/test_memory_guard.py",
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/verified/tests/test_oauth_eval.py",
+    "destination": "docs/phase0/execution/oauth-04/review/verified/tests/test_oauth_eval.py",
+    "sha256": "61521610eecd4ea17f89ca4f5e23f5d373bbda14784b7970540763c61eff1bcf"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/verified-integrated-memory-probe.json",
+    "destination": "docs/phase0/execution/oauth-04/review/verified-integrated-memory-probe.json",
+    "sha256": "f6924fe46579133c8ba1095c99968bde20fd4d31193ac104a12cb088cc3238b6"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/verified-integrated-memory-probe.py",
+    "destination": "docs/phase0/execution/oauth-04/review/verified-integrated-memory-probe.py",
+    "sha256": "a17b39fcf5f262f09f04ebe1ffa66f6a8948ce3c63e4429e74796a045c56c5af"
+  },
+  {
+    "source": "/tmp/raggard-oauth-04/review/verified-tests.log",
+    "destination": "docs/phase0/execution/oauth-04/review/verified-tests.log",
+    "sha256": "6a61ee7899acff148f9230bc51b4e7a2e639b5e4839c4446c9ccf079d81a1eed"
+  }
+]

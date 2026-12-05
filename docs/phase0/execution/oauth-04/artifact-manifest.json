@@ -1,0 +1,418 @@
+{
+  "docs/phase0/decisions.tsv": {
+    "sha256": "6d017788e8ec2b777e91a61b666c51904ccc629c887f973c3ce819d506ec5beb",
+    "bytes": 12941
+  },
+  "docs/phase0/execution/oauth-04/REPORT.md": {
+    "sha256": "5203fdfc25c4a1d3041126d19227a7a871a23a52c45b40311a8911bdb0ba4fd0",
+    "bytes": 5427
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/green-boundaries.log": {
+    "sha256": "0f9a4e3485ad0d9d8066e43a6aeaf6e736838c18141662fafa7518c835358e55",
+    "bytes": 5232
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/green-independent-review.log": {
+    "sha256": "0df71b467b92bcf38f511bd784f6648455d745ca205844a091d0249a1234e808",
+    "bytes": 6053
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/green-supervisor-scheduling.log": {
+    "sha256": "15efa51cf380e01e50603540feea42e12736a1402d52bead809c6ef695e684be",
+    "bytes": 6249
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/memory-guard-integration.log": {
+    "sha256": "c7659b0cfc51124823291ecbfa462957187c76dbebc6f0552688484dcbc25f5b",
+    "bytes": 40
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/red-admission.log": {
+    "sha256": "e98dcf5c63e8ebcdf4afc014bdffc2dfb10f5a8025e8c86ca5b5821a94466ec3",
+    "bytes": 882
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/red-boundaries.log": {
+    "sha256": "3df182fd0604dacafc83a740c2e195c684a42db9a46b2847fe5038bff8a23bb0",
+    "bytes": 5001
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/red-cleanup-uncertainty.log": {
+    "sha256": "2d93ff8fc64270af2da5bfbc2c64a950caf8b5d3d714836e59b2175dbff9d7e9",
+    "bytes": 930
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/red-independent-review.log": {
+    "sha256": "36b810fcc64caf0f81c944284d85b65ebcaac76f336acdcb5f3943a59b14057e",
+    "bytes": 8501
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/red-preflight.log": {
+    "sha256": "887ab5ed6be8513699ae9efdf4355f922a65ea075112bbaba1497a1838270e49",
+    "bytes": 975
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/red-review-regressions.log": {
+    "sha256": "7f44602d43adf16e08ffc7d058077709b59c59c2f46bdd5bde5d7607b5bb8aca",
+    "bytes": 7660
+  },
+  "docs/phase0/execution/oauth-04/implementation/evidence/red-supervisor-scheduling.log": {
+    "sha256": "0f381f85609f8b10b3734db97129641ff1494ad19bc0d12c9d114b94d7a459db",
+    "bytes": 1995
+  },
+  "docs/phase0/execution/oauth-04/implementation/task.json": {
+    "sha256": "960a152edac70720d1ab91bb247df701fd8c54dfc751188d2ac312500fe9a138",
+    "bytes": 3209
+  },
+  "docs/phase0/execution/oauth-04/integration-map.json": {
+    "sha256": "c318aa59c3704c76cc01df93bb36da0a0b7d4f4e3c4d646d5c25204def7c4ce4",
+    "bytes": 21759
+  },
+  "docs/phase0/execution/oauth-04/live-attempt.json": {
+    "sha256": "db360d9406974bb51f8b2a48c31b78921893b2950c1fe759b6770e07f129cd9a",
+    "bytes": 419
+  },
+  "docs/phase0/execution/oauth-04/plan.md": {
+    "sha256": "cda0eef69e4b90bae87d6e770de85716d99d3bec7f4f3e7d408b09a4a75311c6",
+    "bytes": 3827
+  },
+  "docs/phase0/execution/oauth-04/platform/evidence/green-tests.txt": {
+    "sha256": "7c89a4e76ab3c1caa01bd450f341722db3c78bd0bb5506ed430443992a3682ff",
+    "bytes": 1016
+  },
+  "docs/phase0/execution/oauth-04/platform/evidence/kernel-observations.json": {
+    "sha256": "ca3b97f41a230c237ec54073fbb8521e01b533fe0583cf4d91f42e367c0a6123",
+    "bytes": 766
+  },
+  "docs/phase0/execution/oauth-04/platform/evidence/notes.md": {
+    "sha256": "27c39e4acd2f124e72a512be7d08c4e36992e62f48604c37c8f3ae541a9531cc",
+    "bytes": 4645
+  },
+  "docs/phase0/execution/oauth-04/platform/evidence/probe.py": {
+    "sha256": "32a7a04070b81c88bb591878d1d49065f93b070e9235bfbc218f7512d1fa1f6e",
+    "bytes": 2083
+  },
+  "docs/phase0/execution/oauth-04/platform/evidence/red-tests.txt": {
+    "sha256": "2f02d3f61823bd31fa2c2730c7d8183f076eb5469a032557c3517ccf3215e35d",
+    "bytes": 14458
+  },
+  "docs/phase0/execution/oauth-04/platform/evidence/task.json": {
+    "sha256": "6acc81c754403ca90d8696d15acad3a6b3be217f96837731d92be8574964d108",
+    "bytes": 2312
+  },
+  "docs/phase0/execution/oauth-04/public-readiness.json": {
+    "sha256": "d07134f1c7041a4dc30625192f212a8425a6189cdcdfde3529f4a269c108debc",
+    "bytes": 809
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/final-probe.json": {
+    "sha256": "ab448b85f339cdb2dddb61bc3977bcb532d19536ca3fc6c1c040eea773f7aaba",
+    "bytes": 594
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/probe.py": {
+    "sha256": "53a08ba9732ef6b848bf09b102715dc94f63ac8372d642802340612d848abeb3",
+    "bytes": 3710
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/repaired-probe.json": {
+    "sha256": "81e973b2c16eb9ee16303faf6c820b0081132daf6815bcc49402df03382f024f",
+    "bytes": 592
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/repaired-report.md": {
+    "sha256": "2ce64b217b88ae823508fd63177085fe3fcae4876a56a1a13e853ae734f4eea6",
+    "bytes": 6257
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/repaired_probe.py": {
+    "sha256": "bc5f49ba24998adf437ad562d88d6290e0745f9ea711c45de2b23513f34ae7ea",
+    "bytes": 3836
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/report.md": {
+    "sha256": "986c15de75f2f8df7cb0165c37c4668eab54b41072f73277fab715f615b486e3",
+    "bytes": 6477
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/verified-header-probe.json": {
+    "sha256": "34e66cb5e9472353775a38fb0ec5d3b0071aa79e06b2c8cb1e5797844734a9f1",
+    "bytes": 592
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/verified-report.md": {
+    "sha256": "1c40f66590190c4aeb46aed0d831f7338e74c13f9879429ceb8bc733292c8d8f",
+    "bytes": 3508
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/verified-watchdog-delayed.jsonl": {
+    "sha256": "df8b2f53bad3824cc6c13bd569a5c17a93658c337a1bdb2937e207528d1fe24d",
+    "bytes": 113
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/verified-watchdog-positive.jsonl": {
+    "sha256": "465e7ef8dab1846fd4560e009502d4fa699e4b8120b1d89290a06d26e264488e",
+    "bytes": 114
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/verified_watchdog_probe.py": {
+    "sha256": "55834c7c6b95e0063885e4ba24949f0dd88d69f072c025c8cb4bd46928917f80",
+    "bytes": 1566
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/watchdog-delayed.jsonl": {
+    "sha256": "0bde34ed5355fed8671d2bdd65a06b90aa31d1677663c80774e67f557e8c96f7",
+    "bytes": 296
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/watchdog-positive.jsonl": {
+    "sha256": "465e7ef8dab1846fd4560e009502d4fa699e4b8120b1d89290a06d26e264488e",
+    "bytes": 114
+  },
+  "docs/phase0/execution/oauth-04/review/adversarial/watchdog_probe.py": {
+    "sha256": "a824660f0b495aff9ad221f936e59ac4dd46aaa760f4061e79d3245ff4563c3b",
+    "bytes": 1498
+  },
+  "docs/phase0/execution/oauth-04/review/count-probe.json": {
+    "sha256": "799efe36bfed43d4fbfe3d0d13d8c07fb5fd9579406bfd6b37d27bda23bac97e",
+    "bytes": 357
+  },
+  "docs/phase0/execution/oauth-04/review/count-probe.py": {
+    "sha256": "6832c51790b4e6184e349210ef68ca8db2bb61b0008a12cf4d3bb21ef3c4e9bc",
+    "bytes": 1267
+  },
+  "docs/phase0/execution/oauth-04/review/draft-tests-secure-directory.log": {
+    "sha256": "13cd09a5c56d7f91221cc42d777062eaf17ab2423857053977a1412557bf9268",
+    "bytes": 5002
+  },
+  "docs/phase0/execution/oauth-04/review/draft-tests.log": {
+    "sha256": "93628d83597d4503a6bcccc6a76897492153353fbb91e3c3d8ba9612bde9a215",
+    "bytes": 35772
+  },
+  "docs/phase0/execution/oauth-04/review/final/SHA256SUMS": {
+    "sha256": "d5f0e25232dbd9160d23099371504800d7b61d68c240749550e6218acc62a0da",
+    "bytes": 480
+  },
+  "docs/phase0/execution/oauth-04/review/final/memory_guard.py": {
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2",
+    "bytes": 2461
+  },
+  "docs/phase0/execution/oauth-04/review/final/oauth_eval.py": {
+    "sha256": "33aec0517642e63cc23354a4a346b582eefac1b66fd381399f8089fb39c9462d",
+    "bytes": 41003
+  },
+  "docs/phase0/execution/oauth-04/review/final/test_memory_guard.py": {
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f",
+    "bytes": 7402
+  },
+  "docs/phase0/execution/oauth-04/review/final/tests/test_oauth_eval.py": {
+    "sha256": "0f2d04e4fe6fbe4ffb5c7b386f6b7bae646a6ac0b1716118571e32ebc1d3eaf3",
+    "bytes": 34932
+  },
+  "docs/phase0/execution/oauth-04/review/final-tests.log": {
+    "sha256": "5153d6caabe168b0d3efde10c8dcb644813a57969366f237fd3a3489c8da3093",
+    "bytes": 4927
+  },
+  "docs/phase0/execution/oauth-04/review/findings.jsonl": {
+    "sha256": "5a0d0bcf795291454133bb4f3c351ddee84066828657b4430efc076b9847b7ba",
+    "bytes": 1965
+  },
+  "docs/phase0/execution/oauth-04/review/independent-secret-triage.json": {
+    "sha256": "bf43fe7cad59a4056cc8133b9612c9869a5fe63381da5e59db99a29716286039",
+    "bytes": 714
+  },
+  "docs/phase0/execution/oauth-04/review/integrated-memory-probe.json": {
+    "sha256": "d9950ca1ea8bb5565716fea001b3567a298dbcab6a9788856a064ec66b3d461d",
+    "bytes": 93
+  },
+  "docs/phase0/execution/oauth-04/review/integrated-memory-probe.py": {
+    "sha256": "6eb85c746b10b57e2698227b647f80ed80013a040656ed68848770be5bc8c0d0",
+    "bytes": 611
+  },
+  "docs/phase0/execution/oauth-04/review/memory-tests.log": {
+    "sha256": "6b1965ea991c9696816837c2c9f298bc5345de3563134d91bab7b99081c8fbff",
+    "bytes": 1001
+  },
+  "docs/phase0/execution/oauth-04/review/precision-gate.txt": {
+    "sha256": "038e68d31522153ad34b221eddc7dce8c627c91bc1f5eedd61ac38297bcd5a63",
+    "bytes": 773
+  },
+  "docs/phase0/execution/oauth-04/review/repair-diff.txt": {
+    "sha256": "7355afe42a13dee358a4e97492382c0587215cf4cc9b419bfe7f17422e9a67fa",
+    "bytes": 15540
+  },
+  "docs/phase0/execution/oauth-04/review/repair-findings.jsonl": {
+    "sha256": "61b3e55d6a3aaa50e01971c67748b55f5ed49e003bcd5dbd0953933ad706546a",
+    "bytes": 1065
+  },
+  "docs/phase0/execution/oauth-04/review/repair-precision-gate.txt": {
+    "sha256": "ccd44e0093464990b8a12b98ba74c5ef10f93d627d6034fd0c3a168f413a555e",
+    "bytes": 433
+  },
+  "docs/phase0/execution/oauth-04/review/repaired/SHA256SUMS": {
+    "sha256": "547579acac53b9731c3133798e537dcc48a29142cbb745d8f9bac95d7c1286bb",
+    "bytes": 492
+  },
+  "docs/phase0/execution/oauth-04/review/repaired/memory_guard.py": {
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2",
+    "bytes": 2461
+  },
+  "docs/phase0/execution/oauth-04/review/repaired/oauth_eval.py": {
+    "sha256": "283521f2f88782822fbb488c134b754a5ce2731a9234df6b890b101bdc7ca3b5",
+    "bytes": 45390
+  },
+  "docs/phase0/execution/oauth-04/review/repaired/test_memory_guard.py": {
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f",
+    "bytes": 7402
+  },
+  "docs/phase0/execution/oauth-04/review/repaired/tests/test_oauth_eval.py": {
+    "sha256": "a69587787edfad8353125d1842ea93de48f375607801a2ee765915cddf11fbe7",
+    "bytes": 42638
+  },
+  "docs/phase0/execution/oauth-04/review/repaired-count-probe.json": {
+    "sha256": "864e79d02ac092c821d057ea2b1516c1761ce5d5a1a4a7347cff80bb6430fbf4",
+    "bytes": 451
+  },
+  "docs/phase0/execution/oauth-04/review/repaired-count-probe.py": {
+    "sha256": "56e3a5730e99f055da1796768989a6792b85e73cecd72e9028f8e2c19f051821",
+    "bytes": 1375
+  },
+  "docs/phase0/execution/oauth-04/review/repaired-integrated-memory-probe.json": {
+    "sha256": "f6924fe46579133c8ba1095c99968bde20fd4d31193ac104a12cb088cc3238b6",
+    "bytes": 93
+  },
+  "docs/phase0/execution/oauth-04/review/repaired-integrated-memory-probe.py": {
+    "sha256": "e111de3ed33e56ad7592f4be189dfc98cce542903fa481f1b6c326f361dec5a6",
+    "bytes": 614
+  },
+  "docs/phase0/execution/oauth-04/review/repaired-memory-tests.log": {
+    "sha256": "d29954ae8b7f873caa7cb4358d73d7f581846bfb6feef5a0940201bea800069d",
+    "bytes": 1001
+  },
+  "docs/phase0/execution/oauth-04/review/repaired-tests.log": {
+    "sha256": "25763d77b8c4d8a176b81cb06af235a8384d7dbeea03424abca3321fd5763f1d",
+    "bytes": 6053
+  },
+  "docs/phase0/execution/oauth-04/review/report.md": {
+    "sha256": "0ea774d2ded281e66e1daa29f0960bdfa0faa8b73e06bb43de74d59c48668ade",
+    "bytes": 12716
+  },
+  "docs/phase0/execution/oauth-04/review/review-cycle-1.md": {
+    "sha256": "51b633e5514ce2072bc59d55da3bf616db43c16e5451bd83630ffdf97b6b073d",
+    "bytes": 10403
+  },
+  "docs/phase0/execution/oauth-04/review/review-cycle-2.md": {
+    "sha256": "e51c0f3fe8138c0fc22470503c0201ef7eb2d883d9c06314449b29581687f780",
+    "bytes": 2425
+  },
+  "docs/phase0/execution/oauth-04/review/snapshot/SHA256SUMS": {
+    "sha256": "54724df5b35575fd301ec31cff037dc19282e7e705b3eb8c69134c8f71c23d26",
+    "bytes": 492
+  },
+  "docs/phase0/execution/oauth-04/review/snapshot/memory_guard.py": {
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2",
+    "bytes": 2461
+  },
+  "docs/phase0/execution/oauth-04/review/snapshot/oauth_eval.py": {
+    "sha256": "b789c2f6c4cbb4953b18bfa24a49323e62e44cefb000725cd3e334c5704a92b1",
+    "bytes": 41425
+  },
+  "docs/phase0/execution/oauth-04/review/snapshot/test_memory_guard.py": {
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f",
+    "bytes": 7402
+  },
+  "docs/phase0/execution/oauth-04/review/snapshot/tests/test_oauth_eval.py": {
+    "sha256": "f56af7aea6933c89a12e5c044323b63e1312be5dfcfb0a63f55e7afce570399c",
+    "bytes": 33188
+  },
+  "docs/phase0/execution/oauth-04/review/test-value-audit.json": {
+    "sha256": "57a0d8444cc3da3da51fda363767040a2c386528ec576595913c381784ac4c25",
+    "bytes": 11719
+  },
+  "docs/phase0/execution/oauth-04/review/test-value-audit.md": {
+    "sha256": "c2b2d48f559033fd30fe26adb0e96ca0146d1e0138f070ab12701f2955278774",
+    "bytes": 6653
+  },
+  "docs/phase0/execution/oauth-04/review/test-value-mechanical.txt": {
+    "sha256": "6eece7ba09e4d1ef0455882d0fd35870aeaa05dc313f2f2c7c7f48f5e7b6a809",
+    "bytes": 27511
+  },
+  "docs/phase0/execution/oauth-04/review/verified/SHA256SUMS": {
+    "sha256": "df344f7103bd5b331f93b70c0d3145b5ab6e692ddf7b8d84e288142dcf47205b",
+    "bytes": 492
+  },
+  "docs/phase0/execution/oauth-04/review/verified/memory_guard.py": {
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2",
+    "bytes": 2461
+  },
+  "docs/phase0/execution/oauth-04/review/verified/oauth_eval.py": {
+    "sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076",
+    "bytes": 45635
+  },
+  "docs/phase0/execution/oauth-04/review/verified/test_memory_guard.py": {
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f",
+    "bytes": 7402
+  },
+  "docs/phase0/execution/oauth-04/review/verified/tests/test_oauth_eval.py": {
+    "sha256": "61521610eecd4ea17f89ca4f5e23f5d373bbda14784b7970540763c61eff1bcf",
+    "bytes": 44304
+  },
+  "docs/phase0/execution/oauth-04/review/verified-integrated-memory-probe.json": {
+    "sha256": "f6924fe46579133c8ba1095c99968bde20fd4d31193ac104a12cb088cc3238b6",
+    "bytes": 93
+  },
+  "docs/phase0/execution/oauth-04/review/verified-integrated-memory-probe.py": {
+    "sha256": "a17b39fcf5f262f09f04ebe1ffa66f6a8948ce3c63e4429e74796a045c56c5af",
+    "bytes": 614
+  },
+  "docs/phase0/execution/oauth-04/review/verified-tests.log": {
+    "sha256": "6a61ee7899acff148f9230bc51b4e7a2e639b5e4839c4446c9ccf079d81a1eed",
+    "bytes": 6249
+  },
+  "docs/phase0/execution/oauth-04/task.json": {
+    "sha256": "594ea72cde8c015940795b8e2b0445e3adcb53b6e95cc137e789e4f6ed4b608e",
+    "bytes": 2003
+  },
+  "docs/phase0/execution/oauth-04/verification/checkpoint.json": {
+    "sha256": "6f6ae6f849e7b36395199361d38d046a734d15520256797871ddd600b260fdfe",
+    "bytes": 1662
+  },
+  "docs/phase0/execution/oauth-04/verification/evidence-secret-scan.json": {
+    "sha256": "38362553f3ef23ee8fd6baffcf3870fa7e096d4fcce764283c8e52b92bc4b1ed",
+    "bytes": 1214
+  },
+  "docs/phase0/execution/oauth-04/verification/final-evidence-secret-scan.json": {
+    "sha256": "38362553f3ef23ee8fd6baffcf3870fa7e096d4fcce764283c8e52b92bc4b1ed",
+    "bytes": 1214
+  },
+  "docs/phase0/execution/oauth-04/verification/memory-tests.json": {
+    "sha256": "3fc3e0771b9d5bcecf7b9cfe83fb3f261e9d3b40b0794a5015ddea4237987c9a",
+    "bytes": 1286
+  },
+  "docs/phase0/execution/oauth-04/verification/oauth-tests.json": {
+    "sha256": "a743f5f9a43953279a08ea7fc6776932e907fb418cef9dd125c93dc55b70195b",
+    "bytes": 6614
+  },
+  "docs/phase0/execution/oauth-04/verification/planning.json": {
+    "sha256": "5eb905f632ed719ee26cad0018a7cf83b99a346e9040e09192ac62454947899c",
+    "bytes": 778
+  },
+  "docs/phase0/execution/oauth-04/verification/secret-triage.json": {
+    "sha256": "f763c1ee70ac4bf1e78e50b8e7e272a857f9ab2a944cabe3a9a589cc4ce9e789",
+    "bytes": 729
+  },
+  "docs/phase0/execution/oauth-04/verification/source-secret-scan.json": {
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "docs/traceability/execution-evidence.md": {
+    "sha256": "f39496585ef51fa91aa0066fc171a9dfa6deea2ca6399d597d2d6d19b5037ca6",
+    "bytes": 4213
+  },
+  "evaluation/oauth/README.md": {
+    "sha256": "88eebe0682a2b44420c0504815308a357c997d274877763f74cc951c1ed98f47",
+    "bytes": 6704
+  },
+  "evaluation/oauth/memory_guard.py": {
+    "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2",
+    "bytes": 2461
+  },
+  "evaluation/oauth/oauth_eval.py": {
+    "sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076",
+    "bytes": 45635
+  },
+  "evaluation/oauth/test_memory_guard.py": {
+    "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f",
+    "bytes": 7402
+  },
+  "evaluation/oauth/tests/test_oauth_eval.py": {
+    "sha256": "61521610eecd4ea17f89ca4f5e23f5d373bbda14784b7970540763c61eff1bcf",
+    "bytes": 44304
+  },
+  "tasks/STATUS.md": {
+    "sha256": "d31fe858c781e682af7531261f67cae77b99255d1c4c8288eeea50eeaa556931",
+    "bytes": 7402
+  },
+  "tasks/backlog.yaml": {
+    "sha256": "affe52d3a93499d42623ae732c14dbc5c5c21c7b5d7c250d0570890a299ea9bd",
+    "bytes": 159054
+  }
+}

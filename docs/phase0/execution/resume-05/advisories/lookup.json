@@ -1,0 +1,43 @@
+{
+  "observed_at_utc": "2026-12-05T04:22:10.260200+00:00",
+  "endpoint": "https://api.osv.dev/v1/querybatch",
+  "queries": 71,
+  "results": 71,
+  "findings": [
+    {
+      "query": {
+        "package": {
+          "name": "diskcache",
+          "ecosystem": "PyPI"
+        },
+        "version": "5.6.3"
+      },
+      "result": {
+        "vulns": [
+          {
+            "id": "GHSA-w8v5-vhqr-4h9v",
+            "modified": "2026-09-10T03:50:36.025928Z"
+          },
+          {
+            "id": "PYSEC-2026-2447",
+            "modified": "2026-07-13T16:31:44.266546Z"
+          }
+        ]
+      }
+    }
+  ],
+  "request_sha256": "06f3c3c20fdbbe866d32ee74eab94c0d8639e5f48c2d1ce1f19f68273a088752",
+  "response_sha256": "f92a83c30e4c79455ea0b46b4947c4c22b44878185e1e0a547f40436126144f6",
+  "initial_attempt": {
+    "exit_code": 6,
+    "stderr": "curl: (6) Could not resolve host: api.osv.dev"
+  },
+  "scoped_retry_exit_code": 0,
+  "scope": "Fresh lookup for the same 71 pinned Python package identities. Excludes native, vendored, model, runtime and container coverage; no no-vulnerability guarantee.",
+  "public_advisory_read": {
+    "url": "https://github.com/advisories/GHSA-w8v5-vhqr-4h9v",
+    "affected": "diskcache <=5.6.3",
+    "patched_version": "None listed",
+    "summary": "The reviewed advisory describes code execution when an attacker can write serialized cache contents that a victim later reads."
+  }
+}

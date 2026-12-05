@@ -1,0 +1,25 @@
+{
+  "observed_at_utc": "2026-12-05T04:44:20.442839+00:00",
+  "argv": [
+    "/home/mars/.local/bin/uv",
+    "lock",
+    "--project",
+    "/tmp/raggard-resume-05/sbom",
+    "--offline",
+    "--no-index",
+    "--find-links",
+    "/tmp/raggard-resume-02/artifacts/wheels",
+    "--no-build",
+    "--no-python-downloads",
+    "--python",
+    "/usr/bin/python3.12",
+    "--keyring-provider",
+    "disabled",
+    "--cache-dir",
+    "/tmp/raggard-resume-05/sbom/cache"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Using CPython 3.12.3 interpreter at: /usr/bin/python3.12\nResolved 72 packages in 60ms\n",
+  "scope": "Evaluation-only offline format conversion with all71 versions constrained. No package installation or application lock modification."
+}

@@ -1,0 +1,3 @@
+Pre-Landing Review: 1 issues (1 critical, 0 informational)
+[CRITICAL] (confidence: 10/10, blocking: yes) oauth_eval.py:938 (also: oauth_eval.py:940, oauth_eval.py:948, oauth_eval.py:969) — Supervisor reports timeout after a successful worker exit
+  Fix: Observe already-completed child exit and drain bounded queued operation frames before classifying the current active deadline; retain the hard timeout without increasing grace.

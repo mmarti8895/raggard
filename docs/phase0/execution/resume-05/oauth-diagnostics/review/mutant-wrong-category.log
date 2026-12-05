@@ -1,0 +1,18 @@
+test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) ... 
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='unknown_parameter') ... FAIL
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='unknown_parameter')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/mutant-wrong-category/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: 'duplicate_parameter' != 'unknown_parameter'
+- duplicate_parameter
++ unknown_parameter
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.099s
+
+FAILED (failures=1)

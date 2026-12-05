@@ -1,0 +1,74 @@
+{
+  "snapshot_hash_match": true,
+  "contract_and_adr_count": 15,
+  "all_match": true,
+  "files": {
+    "docs/adr/0001-scope-and-naming.md": {
+      "expected": "5bb75757ed057d44a435137abafdf5926daf9474193bca64292d09928f3dd17a",
+      "actual": "5bb75757ed057d44a435137abafdf5926daf9474193bca64292d09928f3dd17a"
+    },
+    "docs/adr/0002-module-boundaries.md": {
+      "expected": "66ed1da36382789045cccc72576fd74a46256bddd0ac2ce42ab3d6e09f129c26",
+      "actual": "66ed1da36382789045cccc72576fd74a46256bddd0ac2ce42ab3d6e09f129c26"
+    },
+    "docs/adr/0003-authority-and-context.md": {
+      "expected": "41013c5f1d1826d2133c3f5f034db31ab6426cacc7e0bfe5a52b0ac6144301f4",
+      "actual": "41013c5f1d1826d2133c3f5f034db31ab6426cacc7e0bfe5a52b0ac6144301f4"
+    },
+    "docs/adr/0004-budget-and-approval-clocks.md": {
+      "expected": "8350798c5219da91e40111c40b41effb1d401c71e60c3de5df56a5298016d688",
+      "actual": "8350798c5219da91e40111c40b41effb1d401c71e60c3de5df56a5298016d688"
+    },
+    "docs/adr/0005-isolation-and-secrets.md": {
+      "expected": "b232a2ad45738f707d7fe124ccf5752e8ef83fa8d82d6ed4fcb9fb8908199ac9",
+      "actual": "b232a2ad45738f707d7fe124ccf5752e8ef83fa8d82d6ed4fcb9fb8908199ac9"
+    },
+    "docs/adr/0006-persistence-and-recovery.md": {
+      "expected": "38d769e360791544ac7c9d78184172bcb79cf066821f9f82130a7c8f09712fac",
+      "actual": "38d769e360791544ac7c9d78184172bcb79cf066821f9f82130a7c8f09712fac"
+    },
+    "docs/adr/0007-adoption-and-runtime.md": {
+      "expected": "62e150d17cba88712ba3e3a13b9a90e1038760f7ed2422a63ba71707ce334a00",
+      "actual": "62e150d17cba88712ba3e3a13b9a90e1038760f7ed2422a63ba71707ce334a00"
+    },
+    "docs/adr/README.md": {
+      "expected": "3d8b14e1a5f97c981d193695fb885adb7c3301a29b4f648bb20e196d1f42d62b",
+      "actual": "3d8b14e1a5f97c981d193695fb885adb7c3301a29b4f648bb20e196d1f42d62b"
+    },
+    "docs/contracts/README.md": {
+      "expected": "5d517b556addb36eff3a849d2b380ded700b8749ec7814dec5ffbda4ed261c8a",
+      "actual": "5d517b556addb36eff3a849d2b380ded700b8749ec7814dec5ffbda4ed261c8a"
+    },
+    "docs/contracts/connectors.md": {
+      "expected": "88066e7daae643e856c9748a0c01b1cdbb89807be9d2ba149a4c0987ad213171",
+      "actual": "88066e7daae643e856c9748a0c01b1cdbb89807be9d2ba149a4c0987ad213171"
+    },
+    "docs/contracts/context-nodes.md": {
+      "expected": "4f17013e66db4e1627e1ad3062d2cdc6d4f35db1c428b6a8b48b3f6a786effd8",
+      "actual": "4f17013e66db4e1627e1ad3062d2cdc6d4f35db1c428b6a8b48b3f6a786effd8"
+    },
+    "docs/contracts/database.md": {
+      "expected": "1c84c45fba76d9a258767d5db1dd5302af29dd704e0a7ffaeb1b2bd9da3ac22c",
+      "actual": "1c84c45fba76d9a258767d5db1dd5302af29dd704e0a7ffaeb1b2bd9da3ac22c"
+    },
+    "docs/contracts/domain.md": {
+      "expected": "e459d9f9255534e16bf9e07741271cde2a1a6ec70017c0c1f6f8e5007949ad06",
+      "actual": "e459d9f9255534e16bf9e07741271cde2a1a6ec70017c0c1f6f8e5007949ad06"
+    },
+    "docs/contracts/interfaces.md": {
+      "expected": "e8021d06a1a97f32f3826bf9356bca33fd880f7578d34fe2d521b8b961f21e86",
+      "actual": "e8021d06a1a97f32f3826bf9356bca33fd880f7578d34fe2d521b8b961f21e86"
+    },
+    "docs/contracts/workflows.md": {
+      "expected": "9c9671e9c300b70f90a3de81fc316e94841eb946d55a2801b337a97b95c5b10f",
+      "actual": "9c9671e9c300b70f90a3de81fc316e94841eb946d55a2801b337a97b95c5b10f"
+    }
+  },
+  "scope": "Architecture boundaries, contract direction, recorded clarifications and evaluation protocol. Execute unblocked empirical Phase 0 work.",
+  "conditions": [
+    "Empirical dependency, platform and runtime gates remain mandatory.",
+    "No assumed production identity, deployment, model/data transfer, distribution license or security exception decisions.",
+    "No push, merge, deployment or publication.",
+    "RG-GATE-IMPLEMENT still requires accepted evidence."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "billing_verified": false,
+  "callback_diagnostics": {
+    "rejections": {
+      "attempt_unavailable": 0,
+      "authority_or_body": 0,
+      "callback_target": 0,
+      "client_binding": 0,
+      "client_shape": 0,
+      "code_shape": 0,
+      "connection_error": 0,
+      "consent_denied": 0,
+      "duplicate_parameter": 0,
+      "error_shape": 0,
+      "header_shape": 0,
+      "provider_text_shape": 0,
+      "query_shape": 0,
+      "request_format": 0,
+      "request_incomplete": 0,
+      "response_conflict": 0,
+      "state_mismatch": 0,
+      "state_shape": 0,
+      "unknown_parameter": 1
+    },
+    "status": "available"
+  },
+  "cleanup": "confirmed",
+  "elapsed_ms": 144,
+  "http_status": {
+    "catalog": 200,
+    "discovery": 200,
+    "jwks": 200,
+    "responses": 0,
+    "revoke": 200,
+    "token": 200
+  },
+  "inference_requests": 0,
+  "input_sha256": "b9fbc1f885d05d9c66415892545bf90dea8ce631be1d8554b839dd7fa8c1c455",
+  "metadata_sha256": "863431bb5ba1dad14fb976609b4487301c453a952255352097f0a04426aa9748",
+  "model_sha256": "2157c258d116fb31463ee66f6e2303e5e1688cd6f0d7d3b8ab95c478b3b43b7b",
+  "model_slug": "synthetic-model-1",
+  "outcome": "authorized_catalog",
+  "paid_cost": "unknown",
+  "phase": "outcome",
+  "plan_only_operator_confirmed": false,
+  "profile_sha256": "c51c66b8967cc91458481670607068ca6b8bec6ff2f54d4407ea324a96cd6405",
+  "provider_generation_cap": "deferred",
+  "request_attempts": {
+    "catalog": 1,
+    "discovery": 1,
+    "jwks": 1,
+    "responses": 0,
+    "revoke": 1,
+    "token": 1
+  },
+  "request_writes_completed": {
+    "catalog": 1,
+    "discovery": 1,
+    "jwks": 1,
+    "responses": 0,
+    "revoke": 1,
+    "token": 1
+  },
+  "request_writes_uncertain": {
+    "catalog": 0,
+    "discovery": 0,
+    "jwks": 0,
+    "responses": 0,
+    "revoke": 0,
+    "token": 0
+  },
+  "run_id": "ff30a40ffe574f688054ef209b468ede",
+  "source_doc_hashes": {
+    "independent_design_review": "a61442d65b1642c0cd158bf5183d0c21d86ba432b26f4126ca2f3c225e2c8093",
+    "selected_design": "1ab9ee8d22e47a04079f0526de95cca3d8c59f0104b13119830ac5811960c839"
+  },
+  "task_id": "RG-P0-OAUTH-04",
+  "usage": null
+}

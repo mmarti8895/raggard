@@ -1,0 +1,56 @@
+{
+  "id": "RG-P0-OAUTH-04",
+  "parent_tasks": [
+    "RG-P0-DEPS",
+    "RG-P0-RUNTIME"
+  ],
+  "requirement_refs": [
+    "FR-10",
+    "CORE-015",
+    "CORE-016",
+    "CORE-017"
+  ],
+  "status": "blocked_owner_login",
+  "owner": "lead",
+  "scope": "One official ChatGPT OAuth authorization/catalog evaluation with protected credentials and redacted evidence",
+  "non_goals": [
+    "Production integration",
+    "Paid inference",
+    "Provider output-cap acceptance",
+    "Unapproved push/merge/deploy/publish"
+  ],
+  "prerequisites_verified": [
+    "Exact source reviewed independently",
+    "41 OAuth behavioral tests passed after integration",
+    "7 real/denied memory tests passed after integration",
+    "Public discovery and JWKS HTTP200",
+    "Scoped secret findings triaged"
+  ],
+  "acceptance_remaining": [
+    "Fresh owner browser login/consent",
+    "Verified live identity and both plan grants",
+    "Actual account model catalog",
+    "Observed cleanup/revocation result"
+  ],
+  "paid_evaluation_allowance_usd": 0,
+  "live_mode": "authorize_only",
+  "inference_authorized_for_current_run": false,
+  "model_calls_observed": 0,
+  "provider_output_cap": "deferred_for_evaluation_product_acceptance_pending",
+  "verification_commands": [
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 /tmp/raggard-resume-02/candidate-venv/bin/python -I -B -m unittest discover -s evaluation/oauth/tests -v",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 /tmp/raggard-resume-02/candidate-venv/bin/python -I -B evaluation/oauth/test_memory_guard.py",
+    "python3 scripts/verify_planning.py --self-test"
+  ],
+  "completion_evidence": [
+    "verification/oauth-tests.json",
+    "verification/memory-tests.json",
+    "verification/planning.json",
+    "review/report.md",
+    "review/independent-secret-triage.json"
+  ],
+  "source_sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076",
+  "updated_at_utc": "2026-12-05T04:18:04.350804+00:00",
+  "last_observed_outcome": "callback_timeout",
+  "last_outcome_evidence": "../resume-05/oauth-prior-outcome.json"
+}
