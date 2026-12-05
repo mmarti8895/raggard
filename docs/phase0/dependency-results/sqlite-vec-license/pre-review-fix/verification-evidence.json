@@ -1,0 +1,52 @@
+{
+  "task_id": "RG-P0-DEPS-LICENSES-03",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "scope": "Exact sqlite-vec 0.1.9 source-license and wheel/release correspondence evidence only",
+  "non_goals": [
+    "distribution approval",
+    "changing wheel bytes",
+    "reproducible build",
+    "native closure",
+    "dependency adoption"
+  ],
+  "command": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-O",
+    "/tmp/raggard-resume-02/licenses/verify_sqlite_vec_license_evidence.py"
+  ],
+  "exit_code": 0,
+  "log": "logs/source-license-verification.log",
+  "log_sha256": "818e4cfb4957a2eda066634ef9aae3d465e8ea6ea9b2824cc64b8b2ea323a6f6",
+  "source_code_executed": false,
+  "upstream_downloads": [
+    {
+      "tool": "GitHub connector",
+      "resources": "tag, commit, immutable tree, source license/helper/README/workflow files",
+      "result": "retrieved"
+    },
+    {
+      "tool": "GitHub connector",
+      "resources": "release download endpoints",
+      "result": "404, fallback required"
+    },
+    {
+      "tool": "sandboxed urllib",
+      "resources": "three exact release assets",
+      "exit_code": 1,
+      "result": "DNS failure"
+    },
+    {
+      "tool": "approved urllib retry",
+      "resources": "three exact release assets",
+      "exit_code": 0,
+      "result": "all published hashes and sizes match"
+    }
+  ]
+}

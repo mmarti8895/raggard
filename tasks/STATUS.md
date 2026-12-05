@@ -1,47 +1,43 @@
 # Raggard execution status
 
-## Active continuation RG-P0-DEPS-RESUME-02
+Updated 2026-12-04 America/New_York / 2026-12-05 UTC. Current phase: **Phase 0 empirical qualification — blocked, not complete.** Architecture approval remains recorded in [the approval record](../docs/phase0/execution/architecture-approval.json). RG-P0-DEPS has additional partial observed evidence. RG-P0-PLATFORM and RG-P0-RUNTIME are dependency-blocked; RG-GATE-IMPLEMENT remains closed.
 
-The owner requested execution of the approved plan again on 2026-12-04 America/New_York. The lead is resuming independent Phase 0 qualification while the benchmark host and model/provider decisions remain pending. No production gate is accepted by this continuation.
+## Current owner decisions
 
-The lead owns all repository integration, task state, traceability and the append-only decision log. Native specialists own separate temporary artifact directories for Python artifact/license evidence and DSPy cache experiments. A third specialist independently verified recovery evidence. No concurrent specialist writes this checkout.
+OpenAI API access is available, with **$0 evaluation spending**. Paid model and embedding calls remain disabled. The lead selected the development host for local checks as delegated; no gaming-PC access is assumed. This host has 12 CPUs and 14.93 GiB RAM, below the approved 8 vCPU / 32 GiB reference benchmark. No reference target changed.
 
-The run plan is [resume-02/plan.md](../docs/phase0/execution/resume-02/plan.md). The new [planning baseline](../docs/phase0/execution/resume-02/planning-baseline.json) passed. Full task acceptance remains blocked until its documented criteria and owner inputs are satisfied.
+The owner subsequently selected **ChatGPT Pro OAuth for local evaluation** and deferred provider `max_output_tokens` testing on that route. The $0 paid allowance remains unchanged. [OAuth readiness](../docs/phase0/execution/oauth-03/REPORT.md) records public discovery HTTP 200, two specialist designs and independent review. The owner enabled full session access and directed continuation. [The current plan](../docs/phase0/execution/oauth-04/plan.md) prepares the selected one-shot evaluator and synthetic security tests. Browser automation remains unavailable, so the reviewed evaluator will use a manual same-host sign-in link. No account grant, model catalog or inference is yet observed. Credential/callback controls and subscription-only billing must pass before use. Production output-cap acceptance remains pending.
 
-Updated 2026-12-04 America/New_York / 2026-12-05 UTC. Current phase: Phase 0 empirical qualification. **Blocked, not complete.** Architecture approval is recorded in [the approval record](../docs/phase0/execution/architecture-approval.json). RG-P0-DEPS has partial observed evidence; RG-P0-PLATFORM and RG-P0-RUNTIME remain dependency-blocked. Production implementation remains behind RG-GATE-IMPLEMENT. No production application code was implemented.
+The owner also requires an admin-configurable spending limit and data encryption at rest and in transit. [Owner decisions](../docs/phase0/execution/resume-02/owner-decisions.md) records these directions and affected requirements. Contract/ADR and acceptance details must be made explicit before production; the PRD snapshots remain preserved.
 
-## Actual progress
+## Completed bounded work
 
-- Architecture approval recorded after checking all 55 inherited artifact hashes. The original manifest remains an immutable historical snapshot.
-- Native specialists independently handled artifact provenance, platform feasibility, security and tests; the lead integrated all repository changes. A fresh reviewer applied installed gstack test-audit in report-only mode.
-- Resolved 71 Python candidate packages with hashes; retained exact metadata and initial/corrected OSV responses. New store advisory changed candidates to PostgreSQL adapter 3.1.3 and SQLite adapter 3.1.2. DiskCache 5.6.3 remains flagged, not waived.
-- Real SQLite sync/async matrix: 128 unique tests; 62 failures on the older adapter and zero on the fixed candidate. Real MCP ASGI/tool-dispatch test: nine subcases; three failures with resource validation off and none with it on. These are dependency experiments, not Raggard requirement completion.
-- Artifact/source inspection, bounded maintenance research, exact DSPy cache inspection and immutable platform evidence retained. Historical TrustGraph 2.8.17 templates were found; upstream now marks that line EOL. 2.11.9 is an unadopted evaluation candidate.
-- Independent review found temporary-path reproduction and brittle error-prose assertions. Durable hash-lock reproduction instructions were added; the prose assertion was removed while preserving exception-type and data-preservation checks. Both full SQLite controls were rerun.
-- Canonical requirements and RTM link partial evidence without marking product acceptance passed. Planning verifier checks 170 requirements, 42 tasks and eight negative mutations.
+- Recovered approved architecture, task graph, manifests and both PRDs. Planning checks preserve all 170 requirement records and 42 tasks and reject eight negative mutations.
+- Installed the unchanged hash-locked 71-package candidate environment into a disposable directory; consistency check passed. All 71 selected wheels pass byte, identity, WHEEL and RECORD checks. Embedded licenses/notices were collected, with sqlite-vec's missing wheel notices still unresolved. Exact source-license correspondence is supplemental evidence, not adoption approval.
+- Ran actual PostgreSQL namespace controls: 128 tests, 62 assertion failures on adapter 3.1.1 and all 128 passing on 3.1.3. No errors/skips. Independent samples reproduced the defect and fix. The owned Unix-socket-only test server is stopped.
+- Ran seven actual DSPy cache/serializer scenarios with synthetic engines and no provider calls. Default and late-disable controls demonstrate real cache activity; disabled sync/async/concurrent paths and serializer controls pass. Independent rerun reproduced the expected outcomes. DiskCache and OS containment gates remain unresolved.
+- Integrated behavioral evidence helpers and corrected three independently found defects. Wheel tests pass 13 cases; cache guard checks pass 15; trace checker passes 16; 20 safeguard mutations are detected; license verifier passes 12. Existing SQLite 128-case and MCP nine-subcase controls retain expected outcomes in the full environment.
+- Secret scans retained eight worktree and three local-history candidates. Independent triage verified all as hashes or a public example, with no reported real credential or rule suppression.
 
-Evidence: [consolidated report](../docs/phase0/dependency-results/REPORT.md), [reproduction guide](../evaluation/dependencies/README.md), [traceability](../docs/traceability/execution-evidence.md), [decision trail](../docs/phase0/decisions.tsv). [Independent review](../docs/phase0/execution/independent-review.md) closed both findings with no new blocking review defect. [Planning regression](../docs/phase0/execution/planning-regression.json) passed. The [execution manifest](../docs/phase0/execution/artifact-manifest.json) freezes this handoff; none of these approves dependencies for production.
+The lead owns all repository integration. Native specialists used non-overlapping temporary directories, with at most four concurrent agents including the lead. Pstack drove the work and installed gstack skills supplied independent engineering-plan review and test audit. [The continuation report](../docs/phase0/execution/resume-02/REPORT.md) records scope, actual evidence, corrections and limits. [The reproduction guide](../evaluation/dependencies/RESUME-02.md), [traceability ledger](../docs/traceability/execution-evidence.md) and [decision trail](../docs/phase0/decisions.tsv) are repository-owned recovery artifacts.
 
-## External blockers and security gates
+## Blockers and remaining work
 
-Two owner questions remain pending: provide a qualifying evaluation host (or explicitly revise the benchmark protocol), and identify permitted model/embedding providers, model choices, budget and local-only constraints. Do not infer either answer from elapsed time.
+1. DiskCache advisory reachability outside the measured response-cache paths, real worker OS containment and runtime assets remain unqualified. No waiver is granted; optional recursion and product caching remain disabled.
+2. Complete native/vendored/model/image licenses, notices, SBOM and security scans remain open. The artifact inventory is not a complete product SBOM or legal approval.
+3. Remaining exact PostgreSQL driver/pool/index and broader integration/replacement checks are engineering work, not completed by the namespace matrix.
+4. A common frozen model/embedding/corpus configuration is needed for real platform/runtime trials. It must respect the $0 evaluation cap; no-cost local choices still require exact artifact/license/hardware qualification.
+5. The current host cannot meet the reference memory requirement. A qualifying host or explicitly approved protocol revision is needed for reference acceptance. The gaming PC's specifications and connection method are unknown.
 
-The approved reference benchmark requires 8 vCPU / 32 GiB Linux. This host has 12 CPUs and 16,034,983,936 bytes RAM (about 14.93 GiB), with roughly 3–4 GiB available at observation. Docker 29.1.3 and Compose 5.1.3 respond, but no service was started and no container smoke result is claimed. A smaller run cannot meet the approved reference benchmark. Provider/model choices also determine model licenses, runtime assets, generated platform deployment and allowed data transfer; those portions of RG-P0-DEPS cannot be finalized without the inputs.
+These are incomplete qualification/security gates. No production requirement is marked implemented and no benchmark score is claimed. Further production work cannot proceed through RG-GATE-IMPLEMENT.
 
-Security gates remain closed: DiskCache startup/non-reachability and scoped cache behavior, DSPy OS containment and runtime-asset closure, PostgreSQL behavior, Graphiti ingress isolation if selected, full transitive/native/image/model licenses and scans, and measured broker/budget/revocation paths. Remaining engineering work is explicitly not claimed complete merely because external inputs are pending. No vulnerability waiver or production enablement was made. Optional recursion stays disabled.
+## Recovery order
 
-## Recovery and next ordered work
+1. Read AGENTS.md, both PRDs, architecture/plan/DoD/security, RTM, current backlog/dependencies and this status. Inspect Git state without discarding existing changes. The OAuth continuation observed HEAD `bc15cd3`; the lead did not create that commit. Earlier recovery HEAD and untracked-file notes describe historical starting states.
+2. Read the [continuation report](../docs/phase0/execution/resume-02/REPORT.md), [owner decisions](../docs/phase0/execution/resume-02/owner-decisions.md) and [integration map](../docs/phase0/execution/resume-02/integration-map.json). Verify the final handoff manifest. Historical manifests are immutable snapshots, not assertions that later edited files still match.
+3. Resume RG-P0-DEPS with exact runtime-asset/containment qualification and remaining dependency closure. Preserve the zero-spend decision and security gates. Use the durable test sources, not undocumented temporary state.
+   The scoped `RG-P0-OAUTH-03` recovery record is [task.json](../docs/phase0/execution/oauth-03/task.json). Resume its one-shot evaluation only after the browser prerequisite and independent review conditions are satisfied. Its design selection is not dependency or production approval.
+4. Once RG-P0-DEPS is actually accepted, run RG-P0-PLATFORM and RG-P0-RUNTIME against identical frozen fixtures on a suitable host. Record measured results and independent review.
+5. Stop at RG-GATE-IMPLEMENT for explicit acceptance of the empirical decisions. Then incorporate the budget-UI and encryption intake through reviewed contracts/requirements before implementation.
 
-1. Read AGENTS.md, both PRDs, architecture/plan/DoD/security, RTM, task graph and this status. Inspect Git state and retained evidence. Most project files were already untracked; do not discard them or use an empty tracked diff as completion evidence.
-2. Confirm the owner answers and qualifying host. Preserve the 32 GiB protocol unless explicitly revised, recording the decision and comparability limits.
-3. Resume RG-P0-DEPS: reconstruct isolated environments from retained locks, freeze model/platform/native assets, complete SBOM/license/advisory closure, and qualify cache-disabled DSPy plus selected PostgreSQL paths. Recheck reported driver/pool/index issues against selected exact versions; no automatic upgrades. The deferred cache fixture has syntax evidence only.
-4. Once RG-P0-DEPS is verified and independently reviewed, execute RG-P0-PLATFORM and RG-P0-RUNTIME against common frozen fixtures. No benchmark scores or runtime mediation results exist yet.
-5. Integrate measured adopt/import/extend/build decisions and stop at RG-GATE-IMPLEMENT for acceptance. All application tasks remain blocked until that gate is met.
-
-Temporary environments live under /tmp/raggard-execution; durable reproduction uses repository test files and hash locks. The SQLite async suite needed an explicitly approved execution context because even a standard-library thread control stalled in the sandbox. Retain that distinction; do not bypass unrelated security controls.
-
-## Methodology checkpoint
-
-Pstack poteto playbook: Frame and workflow design complete; execution loop performed through bounded dependency checks; full phase acceptance blocked. Audit trail and handoff persisted. Principles applied: model the domain with scoped namespace fixtures; prove behavior with actual red/green controls; separate shared state through non-overlapping specialist artifacts and one repository integrator. Gstack independent test audit complements this workflow; no browser QA or performance pass is applicable or claimed.
-
-Lead owns repository integration, task state and traceability. At most four native agents were concurrent; specialists wrote separate temporary artifacts, not overlapping production files. Future implementation writers require isolated ownership/worktrees. No external development orchestrator, global tool upgrade, push, merge, deployment, publication or real credential use occurred.
+Temporary environments remain under `/tmp/raggard-execution` and `/tmp/raggard-resume-02`; they are disposable. The temporary PostgreSQL server is stopped, with data retained. No real credential, application implementation, automatic framework upgrade, remote push, merge, deployment or publication occurred.

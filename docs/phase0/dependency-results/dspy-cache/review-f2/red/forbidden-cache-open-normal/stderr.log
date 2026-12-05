@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/cache/review-f2/before-summarize_trace.py", line 28, in <module>
+    assert mutations > 0 if control else mutations == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

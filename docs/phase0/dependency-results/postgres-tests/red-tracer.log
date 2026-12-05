@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 281, in <module>
+    print("ENVIRONMENT_JSON " + json.dumps(environment(), sort_keys=True), flush=True)
+                                           ^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 260, in environment
+    with psycopg.connect(DSN, autocommit=True, row_factory=dict_row) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/psycopg/connection.py", line 126, in connect
+    raise last_ex.with_traceback(None)
+psycopg.OperationalError: connection is bad: connection to server on socket "/tmp/raggard-resume-02/pgsocket/.s.PGSQL.55432" failed: Operation not permitted
+	Is the server running locally and accepting connections on that socket?

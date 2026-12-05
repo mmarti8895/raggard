@@ -335,17 +335,26 @@
         "docs/phase0/dependency-results/REPORT.md",
         "docs/phase0/dependency-results/store-tests/evidence.json",
         "docs/phase0/dependency-results/mcp-tests/evidence.json",
-        "docs/traceability/execution-evidence.md"
+        "docs/traceability/execution-evidence.md",
+        "docs/phase0/execution/resume-02/REPORT.md",
+        "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json",
+        "docs/phase0/dependency-results/dspy-cache/run-05/evidence.json",
+        "docs/phase0/dependency-results/postgres-tests/evidence.json",
+        "docs/phase0/execution/resume-02/owner-decisions.md",
+        "docs/phase0/execution/oauth-03/REPORT.md"
       ],
       "remaining_work": [
-        "Complete selected model/platform/native asset and transitive license/SBOM/advisory closure after evaluation configuration is supplied.",
-        "Run real PostgreSQL, DSPy disabled-cache and runtime-asset qualification; keep unresolved security findings and recursion disabled.",
-        "Resolve maintenance/compatibility findings and prove replaceability; do not infer acceptance from release numbers."
+        "Complete native/vendored/container/model/runtime license, SBOM, notice and advisory closure. The 71-wheel inventory is collected evidence, not dependency approval.",
+        "Resolve DiskCache advisory reachability beyond the tested response-cache paths, OS containment and runtime assets. Recursion and product caching remain disabled; no waiver.",
+        "Qualify remaining exact driver/pool/index and integration paths. PostgreSQL namespace red/green and seven DSPy response-cache/serializer scenarios now have measured evidence.",
+        "Freeze a permitted no-cost model/embedding configuration and common fixtures for the platform/runtime trials; paid evaluation spending is explicitly $0.",
+        "Specify owner-directed admin budget UI and all-data encryption in reviewed requirements/contracts before production. Preserve approved PRD snapshots.",
+        "Complete maintenance/replacement proof and independent acceptance; do not infer whole-task completion from passing bounded experiments."
       ],
       "blockers": [
-        "Evaluation model/embedding provider, model artifacts/license/egress policy and finite spending authorization remain unspecified; full selected-artifact closure cannot be finalized.",
-        "Approved reference benchmark needs32GiB RAM; available host has14.93GiB total. Need qualifying host or explicit benchmark protocol revision.",
-        "DiskCache reachability, runtime containment and full license/native/model/image closure remain unqualified; no security exception granted."
+        "Owner selected ChatGPT Pro OAuth for a bounded evaluation with provider output-cap testing deferred. Paid evaluation spending stays $0. The session browser is unavailable; no OAuth grant, model catalog or inference has run. Exact model/embedding/runtime qualification and production budget acceptance remain open.",
+        "This chosen development host has 14.93 GiB RAM and cannot satisfy the approved 8 vCPU / 32 GiB reference benchmark. Gaming-PC specifications/access are unknown; no benchmark protocol revision approved.",
+        "DiskCache security finding, OS containment and full native/model/image/license closure remain unresolved. RG-P0-DEPS and the production implementation gate cannot pass."
       ]
     },
     {
@@ -442,6 +451,9 @@
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "blockers": [
         "RG-P0-DEPS incomplete; see docs/phase0/dependency-results/REPORT.md and tasks/STATUS.md."
+      ],
+      "partial_evidence": [
+        "docs/phase0/execution/oauth-03/REPORT.md"
       ]
     },
     {

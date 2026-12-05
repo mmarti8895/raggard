@@ -1,0 +1,1075 @@
+{
+  "scope": "Frozen exact independent-review copy list. Excludes runtime cache databases, working dirs, gstack state, duplicate wheel inventories and source mutants.",
+  "files": [
+    {
+      "source": "/tmp/raggard-resume-02/audit/artifact-prefixed-snapshot.json",
+      "relative_destination": "artifact-prefixed-snapshot.json",
+      "sha256": "0a5f98cbd71bf7e50c3c7e9d509ae5f90c2753ee9b4497189b80461cf8fa8041",
+      "bytes": 2161
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/artifact-correction-results.json",
+      "relative_destination": "artifact-correction-results.json",
+      "sha256": "252b1808804e4f16015b4a79650746c884ae052da4a8a9bcd10c03a3a163e51a",
+      "bytes": 359
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/artifact-corrected.log",
+      "relative_destination": "artifact-corrected.log",
+      "sha256": "6605fa5ea6bc40b3cb533dab685e36942e9680df9f010c09a4358f5cd56252b6",
+      "bytes": 1798
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/artifact-prefix-control.log",
+      "relative_destination": "artifact-prefix-control.log",
+      "sha256": "8d6664196be098f635eb628f0c98daeafee370086e1723b478035ef2463735d7",
+      "bytes": 2613
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-prefixed-findings.json",
+      "relative_destination": "cache-prefixed-findings.json",
+      "sha256": "8191f6eaf086510721531e2bc2d15b80e1dd25e271b153ff415aca53314d71a4",
+      "bytes": 1453
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/corrected-source-checks.json",
+      "relative_destination": "corrected-source-checks.json",
+      "sha256": "f4ab3f7455f0e98795ce77127b3ed16538ca6921372554706e7bb1e7fc85e9e1",
+      "bytes": 454
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/integration-review.json",
+      "relative_destination": "integration-review.json",
+      "sha256": "e4c9ca1f2225d623dc8f0e4b985582edcc8102db25372146eb60799260c88f83",
+      "bytes": 297
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/license-independent.json",
+      "relative_destination": "license-independent.json",
+      "sha256": "bcfd8403e3a103803191200dcff4f0bbddf939233f8277e8e22d7e011b35de90",
+      "bytes": 2226
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/license-negative-control-results.json",
+      "relative_destination": "license-negative-control-results.json",
+      "sha256": "3f6159ac4d1f9a744301630704a4e60943a9cc5cd07a89f0e06ae979917d17ee",
+      "bytes": 1009
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/license-correction-results.json",
+      "relative_destination": "license-correction-results.json",
+      "sha256": "f3a040f59525243436093e27c8383a4d14814dcc1db7202014af8f796f4da067",
+      "bytes": 360
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/license-corrected.log",
+      "relative_destination": "license-corrected.log",
+      "sha256": "b34089a1ac6656867110682970ac22ff3eadcb0a5bdac33bca377f4a83bea4f7",
+      "bytes": 1625
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/license-prefix-control.log",
+      "relative_destination": "license-prefix-control.log",
+      "sha256": "24faa64116c82607bdb531a12a992ab88b9fbd1b8ac9ae770629097a329d693d",
+      "bytes": 7196
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/postgres-red-independent.json",
+      "relative_destination": "postgres-red-independent.json",
+      "sha256": "f1002d0af0477dbfd70fe2642bd7fd3bdd43732d60ccda8c110851bb8f2d3171",
+      "bytes": 10658
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/postgres-green-independent.json",
+      "relative_destination": "postgres-green-independent.json",
+      "sha256": "f67f1044ccdacf64d327a6a9d03688636a16cd3f03b8c9d4b8e6e8011c02073b",
+      "bytes": 3601
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-independent-optimized.json",
+      "relative_destination": "trace-independent-optimized.json",
+      "sha256": "785542c0515a328be0cff618712ef7542cab9bf4af9488e77ea9a61628eacc62",
+      "bytes": 2929
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/default.stderr.log",
+      "relative_destination": "cache-independent/default.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/default.stdout.json",
+      "relative_destination": "cache-independent/default.stdout.json",
+      "sha256": "06acd5e10242fa3b187e4fccc37cb0fb6d23bb10b1d1af7cce0fc0b0c972a945",
+      "bytes": 4987
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/disabled-async.stderr.log",
+      "relative_destination": "cache-independent/disabled-async.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/disabled-async.stdout.json",
+      "relative_destination": "cache-independent/disabled-async.stdout.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/disabled-concurrent-async.stderr.log",
+      "relative_destination": "cache-independent/disabled-concurrent-async.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/disabled-concurrent-async.stdout.json",
+      "relative_destination": "cache-independent/disabled-concurrent-async.stdout.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/disabled-concurrent-sync.stderr.log",
+      "relative_destination": "cache-independent/disabled-concurrent-sync.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/disabled-concurrent-sync.stdout.json",
+      "relative_destination": "cache-independent/disabled-concurrent-sync.stdout.json",
+      "sha256": "466c74241a1bf408e13efcf9eee322a25c3eb81d0b116b2e24ab11bfcb678bf8",
+      "bytes": 1262
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/disabled-sync.stderr.log",
+      "relative_destination": "cache-independent/disabled-sync.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/disabled-sync.stdout.json",
+      "relative_destination": "cache-independent/disabled-sync.stdout.json",
+      "sha256": "32f975d9fcddab22a29fd6846de6a0b8090ae66432f6221b5ba8dc715ef36c7b",
+      "bytes": 1205
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/evidence.json",
+      "relative_destination": "cache-independent/evidence.json",
+      "sha256": "4af5cc1305a037716304eef7ada687e3ad6d2ba07fc1afbfce3937d306bbef1a",
+      "bytes": 10119
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/late-disable.stderr.log",
+      "relative_destination": "cache-independent/late-disable.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/late-disable.stdout.json",
+      "relative_destination": "cache-independent/late-disable.stdout.json",
+      "sha256": "135ec8368b1c20f412a4aa71428669d02a29a270884eb3ef6d825c7b78553d8a",
+      "bytes": 5187
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/serializer.stderr.log",
+      "relative_destination": "cache-independent/serializer.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent/serializer.stdout.json",
+      "relative_destination": "cache-independent/serializer.stdout.json",
+      "sha256": "a0a8d32bdd0a33fd214e7fd3bfc512ddc48fe126959233d2b21e1d35713151cb",
+      "bytes": 1075
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/default.stderr.log",
+      "relative_destination": "cache-independent-approved/default.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/default.stdout.json",
+      "relative_destination": "cache-independent-approved/default.stdout.json",
+      "sha256": "d0cfbedfa61814c2ec4a3a3c2d9bd84c12deee746b218753a6da8554d570a251",
+      "bytes": 6614
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/disabled-async.stderr.log",
+      "relative_destination": "cache-independent-approved/disabled-async.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/disabled-async.stdout.json",
+      "relative_destination": "cache-independent-approved/disabled-async.stdout.json",
+      "sha256": "9d97b6d314b9ada70092c6443c450147834e9b6fca2ca14eb7af5da68e04cc37",
+      "bytes": 2549
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/disabled-concurrent-async.stderr.log",
+      "relative_destination": "cache-independent-approved/disabled-concurrent-async.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/disabled-concurrent-async.stdout.json",
+      "relative_destination": "cache-independent-approved/disabled-concurrent-async.stdout.json",
+      "sha256": "9c5d3ac5309bf6dff15252bedc92b9afc8ce5e56d0662d0492dd84052ed60b65",
+      "bytes": 2608
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/disabled-concurrent-sync.stderr.log",
+      "relative_destination": "cache-independent-approved/disabled-concurrent-sync.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/disabled-concurrent-sync.stdout.json",
+      "relative_destination": "cache-independent-approved/disabled-concurrent-sync.stdout.json",
+      "sha256": "c1c6f783b8a479ec33b99411226a6fb52ea35ba53ad4ae8c86f62455aff81bb3",
+      "bytes": 2601
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/disabled-sync.stderr.log",
+      "relative_destination": "cache-independent-approved/disabled-sync.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/disabled-sync.stdout.json",
+      "relative_destination": "cache-independent-approved/disabled-sync.stdout.json",
+      "sha256": "f2b9b740ffd9d5517fc70960ac6116cc60a120bf6e157ea0c88260c5365c50fc",
+      "bytes": 2544
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/evidence.json",
+      "relative_destination": "cache-independent-approved/evidence.json",
+      "sha256": "c801aac4538310248b3ce939e53a50befdacded5682740e5d24c975d967bbc01",
+      "bytes": 10285
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/late-disable.stderr.log",
+      "relative_destination": "cache-independent-approved/late-disable.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/late-disable.stdout.json",
+      "relative_destination": "cache-independent-approved/late-disable.stdout.json",
+      "sha256": "ea12fa6bb5697817ed8031c399e6a4b75c13756a9012e68bfae0202794284f76",
+      "bytes": 6814
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/serializer.stderr.log",
+      "relative_destination": "cache-independent-approved/serializer.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/cache-independent-approved/serializer.stdout.json",
+      "relative_destination": "cache-independent-approved/serializer.stdout.json",
+      "sha256": "d95f0efe183e1397c1633d4c791069bb4069cc02ebf05d6b18aeb6b2cce33b21",
+      "bytes": 2414
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-cache-open-normal/evidence.json",
+      "relative_destination": "trace-corrected/forbidden-cache-open-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-cache-open-normal/stderr.log",
+      "relative_destination": "trace-corrected/forbidden-cache-open-normal/stderr.log",
+      "sha256": "75d8edea570dfa647f334f4f24e5fac69f2ae023d91c371f41b8b72918a1cff8",
+      "bytes": 283
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-cache-open-normal/stdout.log",
+      "relative_destination": "trace-corrected/forbidden-cache-open-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-cache-open-normal/trace.log",
+      "relative_destination": "trace-corrected/forbidden-cache-open-normal/trace.log",
+      "sha256": "95e849a622ab58abaea6f16db1691eb3a613e395b8ad064141615538a635adcb",
+      "bytes": 73
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-cache-open-optimized/evidence.json",
+      "relative_destination": "trace-corrected/forbidden-cache-open-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-cache-open-optimized/stderr.log",
+      "relative_destination": "trace-corrected/forbidden-cache-open-optimized/stderr.log",
+      "sha256": "75d8edea570dfa647f334f4f24e5fac69f2ae023d91c371f41b8b72918a1cff8",
+      "bytes": 283
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-cache-open-optimized/stdout.log",
+      "relative_destination": "trace-corrected/forbidden-cache-open-optimized/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-cache-open-optimized/trace.log",
+      "relative_destination": "trace-corrected/forbidden-cache-open-optimized/trace.log",
+      "sha256": "95e849a622ab58abaea6f16db1691eb3a613e395b8ad064141615538a635adcb",
+      "bytes": 73
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet-normal/evidence.json",
+      "relative_destination": "trace-corrected/forbidden-inet-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet-normal/stderr.log",
+      "relative_destination": "trace-corrected/forbidden-inet-normal/stderr.log",
+      "sha256": "b1801557757036a867a7f9ec7333474b78ffac2a2b3471ce9d7ca250383d749f",
+      "bytes": 274
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet-normal/stdout.log",
+      "relative_destination": "trace-corrected/forbidden-inet-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet-normal/trace.log",
+      "relative_destination": "trace-corrected/forbidden-inet-normal/trace.log",
+      "sha256": "aece387ade8c706d0291120f330be6f98bd1676fb300e096a33b31a9a28cac90",
+      "bytes": 125
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet-optimized/evidence.json",
+      "relative_destination": "trace-corrected/forbidden-inet-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet-optimized/stderr.log",
+      "relative_destination": "trace-corrected/forbidden-inet-optimized/stderr.log",
+      "sha256": "b1801557757036a867a7f9ec7333474b78ffac2a2b3471ce9d7ca250383d749f",
+      "bytes": 274
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet-optimized/stdout.log",
+      "relative_destination": "trace-corrected/forbidden-inet-optimized/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet-optimized/trace.log",
+      "relative_destination": "trace-corrected/forbidden-inet-optimized/trace.log",
+      "sha256": "aece387ade8c706d0291120f330be6f98bd1676fb300e096a33b31a9a28cac90",
+      "bytes": 125
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet6-normal/evidence.json",
+      "relative_destination": "trace-corrected/forbidden-inet6-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet6-normal/stderr.log",
+      "relative_destination": "trace-corrected/forbidden-inet6-normal/stderr.log",
+      "sha256": "b1801557757036a867a7f9ec7333474b78ffac2a2b3471ce9d7ca250383d749f",
+      "bytes": 274
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet6-normal/stdout.log",
+      "relative_destination": "trace-corrected/forbidden-inet6-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet6-normal/trace.log",
+      "relative_destination": "trace-corrected/forbidden-inet6-normal/trace.log",
+      "sha256": "2abf9543736cc802883d6edb8c52df56871749e62d4bf8bf5b699ea38627bf0a",
+      "bytes": 127
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet6-optimized/evidence.json",
+      "relative_destination": "trace-corrected/forbidden-inet6-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet6-optimized/stderr.log",
+      "relative_destination": "trace-corrected/forbidden-inet6-optimized/stderr.log",
+      "sha256": "b1801557757036a867a7f9ec7333474b78ffac2a2b3471ce9d7ca250383d749f",
+      "bytes": 274
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet6-optimized/stdout.log",
+      "relative_destination": "trace-corrected/forbidden-inet6-optimized/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/forbidden-inet6-optimized/trace.log",
+      "relative_destination": "trace-corrected/forbidden-inet6-optimized/trace.log",
+      "sha256": "2abf9543736cc802883d6edb8c52df56871749e62d4bf8bf5b699ea38627bf0a",
+      "bytes": 127
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-effects-normal/evidence.json",
+      "relative_destination": "trace-corrected/missing-control-effects-normal/evidence.json",
+      "sha256": "d71b19566a1e5ece5e6587166a8bcf445307e977bb1025646b241b430ce76262",
+      "bytes": 92
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-effects-normal/stderr.log",
+      "relative_destination": "trace-corrected/missing-control-effects-normal/stderr.log",
+      "sha256": "4814beaee94e5d97210fd8df9d28ccaa6bcee202b28d6bde4852be38d887100d",
+      "bytes": 259
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-effects-normal/stdout.log",
+      "relative_destination": "trace-corrected/missing-control-effects-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-effects-normal/trace.log",
+      "relative_destination": "trace-corrected/missing-control-effects-normal/trace.log",
+      "sha256": "0894fc6005566cee01a5ee0a2deea2c175be32cf6e148edaeabc7c28cf8f399e",
+      "bytes": 62
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-effects-optimized/evidence.json",
+      "relative_destination": "trace-corrected/missing-control-effects-optimized/evidence.json",
+      "sha256": "d71b19566a1e5ece5e6587166a8bcf445307e977bb1025646b241b430ce76262",
+      "bytes": 92
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-effects-optimized/stderr.log",
+      "relative_destination": "trace-corrected/missing-control-effects-optimized/stderr.log",
+      "sha256": "4814beaee94e5d97210fd8df9d28ccaa6bcee202b28d6bde4852be38d887100d",
+      "bytes": 259
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-effects-optimized/stdout.log",
+      "relative_destination": "trace-corrected/missing-control-effects-optimized/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-effects-optimized/trace.log",
+      "relative_destination": "trace-corrected/missing-control-effects-optimized/trace.log",
+      "sha256": "0894fc6005566cee01a5ee0a2deea2c175be32cf6e148edaeabc7c28cf8f399e",
+      "bytes": 62
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-open-normal/evidence.json",
+      "relative_destination": "trace-corrected/missing-control-open-normal/evidence.json",
+      "sha256": "f2d21d29df7d74e8c6565804816f9cb6ec9d56f62b3f4e11667f0db3f948b151",
+      "bytes": 97
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-open-normal/stderr.log",
+      "relative_destination": "trace-corrected/missing-control-open-normal/stderr.log",
+      "sha256": "422ed83a4f585808c21a9d74a1825829aff7c73c1c7d1a1ffba9853d211e9a17",
+      "bytes": 260
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-open-normal/stdout.log",
+      "relative_destination": "trace-corrected/missing-control-open-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-open-normal/trace.log",
+      "relative_destination": "trace-corrected/missing-control-open-normal/trace.log",
+      "sha256": "259c25228b416fc15134aa95935fe8f3473a217d4b2e651f7a3345f317d569ac",
+      "bytes": 38
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-open-optimized/evidence.json",
+      "relative_destination": "trace-corrected/missing-control-open-optimized/evidence.json",
+      "sha256": "f2d21d29df7d74e8c6565804816f9cb6ec9d56f62b3f4e11667f0db3f948b151",
+      "bytes": 97
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-open-optimized/stderr.log",
+      "relative_destination": "trace-corrected/missing-control-open-optimized/stderr.log",
+      "sha256": "422ed83a4f585808c21a9d74a1825829aff7c73c1c7d1a1ffba9853d211e9a17",
+      "bytes": 260
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-open-optimized/stdout.log",
+      "relative_destination": "trace-corrected/missing-control-open-optimized/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/missing-control-open-optimized/trace.log",
+      "relative_destination": "trace-corrected/missing-control-open-optimized/trace.log",
+      "sha256": "259c25228b416fc15134aa95935fe8f3473a217d4b2e651f7a3345f317d569ac",
+      "bytes": 38
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/original-combined-bypass-normal/evidence.json",
+      "relative_destination": "trace-corrected/original-combined-bypass-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/original-combined-bypass-normal/stderr.log",
+      "relative_destination": "trace-corrected/original-combined-bypass-normal/stderr.log",
+      "sha256": "75d8edea570dfa647f334f4f24e5fac69f2ae023d91c371f41b8b72918a1cff8",
+      "bytes": 283
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/original-combined-bypass-normal/stdout.log",
+      "relative_destination": "trace-corrected/original-combined-bypass-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/original-combined-bypass-normal/trace.log",
+      "relative_destination": "trace-corrected/original-combined-bypass-normal/trace.log",
+      "sha256": "5d5288bf745eb41b28131fb573b112fd463fcf1e9880fe080b91b2a077ea9553",
+      "bytes": 136
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/original-combined-bypass-optimized/evidence.json",
+      "relative_destination": "trace-corrected/original-combined-bypass-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/original-combined-bypass-optimized/stderr.log",
+      "relative_destination": "trace-corrected/original-combined-bypass-optimized/stderr.log",
+      "sha256": "75d8edea570dfa647f334f4f24e5fac69f2ae023d91c371f41b8b72918a1cff8",
+      "bytes": 283
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/original-combined-bypass-optimized/stdout.log",
+      "relative_destination": "trace-corrected/original-combined-bypass-optimized/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/original-combined-bypass-optimized/trace.log",
+      "relative_destination": "trace-corrected/original-combined-bypass-optimized/trace.log",
+      "sha256": "5d5288bf745eb41b28131fb573b112fd463fcf1e9880fe080b91b2a077ea9553",
+      "bytes": 136
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/results.json",
+      "relative_destination": "trace-corrected/results.json",
+      "sha256": "bce4614e4dd9d9fdd856d174e48226082094ac41401a154b21e3059c03fe2c23",
+      "bytes": 8559
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-control-normal/evidence.json",
+      "relative_destination": "trace-corrected/valid-control-normal/evidence.json",
+      "sha256": "d71b19566a1e5ece5e6587166a8bcf445307e977bb1025646b241b430ce76262",
+      "bytes": 92
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-control-normal/stderr.log",
+      "relative_destination": "trace-corrected/valid-control-normal/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-control-normal/stdout.log",
+      "relative_destination": "trace-corrected/valid-control-normal/stdout.log",
+      "sha256": "467e4034a1c3c99e4a81de533c5fcc050b1152dbab405662b30d18cc349e8965",
+      "bytes": 488
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-control-normal/trace.log",
+      "relative_destination": "trace-corrected/valid-control-normal/trace.log",
+      "sha256": "95e849a622ab58abaea6f16db1691eb3a613e395b8ad064141615538a635adcb",
+      "bytes": 73
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-control-optimized/evidence.json",
+      "relative_destination": "trace-corrected/valid-control-optimized/evidence.json",
+      "sha256": "d71b19566a1e5ece5e6587166a8bcf445307e977bb1025646b241b430ce76262",
+      "bytes": 92
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-control-optimized/stderr.log",
+      "relative_destination": "trace-corrected/valid-control-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-control-optimized/stdout.log",
+      "relative_destination": "trace-corrected/valid-control-optimized/stdout.log",
+      "sha256": "467e4034a1c3c99e4a81de533c5fcc050b1152dbab405662b30d18cc349e8965",
+      "bytes": 488
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-control-optimized/trace.log",
+      "relative_destination": "trace-corrected/valid-control-optimized/trace.log",
+      "sha256": "95e849a622ab58abaea6f16db1691eb3a613e395b8ad064141615538a635adcb",
+      "bytes": 73
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-disabled-normal/evidence.json",
+      "relative_destination": "trace-corrected/valid-disabled-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-disabled-normal/stderr.log",
+      "relative_destination": "trace-corrected/valid-disabled-normal/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-disabled-normal/stdout.log",
+      "relative_destination": "trace-corrected/valid-disabled-normal/stdout.log",
+      "sha256": "cc1ee40c950d545504dfa693926bce9de3621edf9457f7539849f5e57aa8d4bf",
+      "bytes": 498
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-disabled-normal/trace.log",
+      "relative_destination": "trace-corrected/valid-disabled-normal/trace.log",
+      "sha256": "0894fc6005566cee01a5ee0a2deea2c175be32cf6e148edaeabc7c28cf8f399e",
+      "bytes": 62
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-disabled-optimized/evidence.json",
+      "relative_destination": "trace-corrected/valid-disabled-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-disabled-optimized/stderr.log",
+      "relative_destination": "trace-corrected/valid-disabled-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-disabled-optimized/stdout.log",
+      "relative_destination": "trace-corrected/valid-disabled-optimized/stdout.log",
+      "sha256": "cc1ee40c950d545504dfa693926bce9de3621edf9457f7539849f5e57aa8d4bf",
+      "bytes": 498
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-corrected/valid-disabled-optimized/trace.log",
+      "relative_destination": "trace-corrected/valid-disabled-optimized/trace.log",
+      "sha256": "0894fc6005566cee01a5ee0a2deea2c175be32cf6e148edaeabc7c28cf8f399e",
+      "bytes": 62
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-cache-open-normal/evidence.json",
+      "relative_destination": "trace-prefix-control/forbidden-cache-open-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-cache-open-normal/stderr.log",
+      "relative_destination": "trace-prefix-control/forbidden-cache-open-normal/stderr.log",
+      "sha256": "6c49139da390c6d76d7952d916b972c340cc4999cbcf014f7df628468ceb0ef4",
+      "bytes": 258
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-cache-open-normal/stdout.log",
+      "relative_destination": "trace-prefix-control/forbidden-cache-open-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-cache-open-normal/trace.log",
+      "relative_destination": "trace-prefix-control/forbidden-cache-open-normal/trace.log",
+      "sha256": "95e849a622ab58abaea6f16db1691eb3a613e395b8ad064141615538a635adcb",
+      "bytes": 73
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-cache-open-optimized/evidence.json",
+      "relative_destination": "trace-prefix-control/forbidden-cache-open-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-cache-open-optimized/stderr.log",
+      "relative_destination": "trace-prefix-control/forbidden-cache-open-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-cache-open-optimized/stdout.log",
+      "relative_destination": "trace-prefix-control/forbidden-cache-open-optimized/stdout.log",
+      "sha256": "0a0b0eb8fe23deac1e8192e1bf71d820f8d6d61301617a27e7650276f096a663",
+      "bytes": 494
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-cache-open-optimized/trace.log",
+      "relative_destination": "trace-prefix-control/forbidden-cache-open-optimized/trace.log",
+      "sha256": "95e849a622ab58abaea6f16db1691eb3a613e395b8ad064141615538a635adcb",
+      "bytes": 73
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet-normal/evidence.json",
+      "relative_destination": "trace-prefix-control/forbidden-inet-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet-normal/stderr.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet-normal/stderr.log",
+      "sha256": "3081694f073da4d18d201c8b7d71e4f5341b8a1359f3f76938ade38fb9def256",
+      "bytes": 194
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet-normal/stdout.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet-normal/trace.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet-normal/trace.log",
+      "sha256": "aece387ade8c706d0291120f330be6f98bd1676fb300e096a33b31a9a28cac90",
+      "bytes": 125
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet-optimized/evidence.json",
+      "relative_destination": "trace-prefix-control/forbidden-inet-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet-optimized/stderr.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet-optimized/stdout.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet-optimized/stdout.log",
+      "sha256": "21bd8b2c3642488563f65f10741843eaa74641620a12c9d2a57dabcc709bd4ea",
+      "bytes": 571
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet-optimized/trace.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet-optimized/trace.log",
+      "sha256": "aece387ade8c706d0291120f330be6f98bd1676fb300e096a33b31a9a28cac90",
+      "bytes": 125
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet6-normal/evidence.json",
+      "relative_destination": "trace-prefix-control/forbidden-inet6-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet6-normal/stderr.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet6-normal/stderr.log",
+      "sha256": "3081694f073da4d18d201c8b7d71e4f5341b8a1359f3f76938ade38fb9def256",
+      "bytes": 194
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet6-normal/stdout.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet6-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet6-normal/trace.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet6-normal/trace.log",
+      "sha256": "2abf9543736cc802883d6edb8c52df56871749e62d4bf8bf5b699ea38627bf0a",
+      "bytes": 127
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet6-optimized/evidence.json",
+      "relative_destination": "trace-prefix-control/forbidden-inet6-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet6-optimized/stderr.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet6-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet6-optimized/stdout.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet6-optimized/stdout.log",
+      "sha256": "0b4c2e3e2a9680e7775dc679d6f0f0309105f85c326addd912b6dc8071a6984b",
+      "bytes": 573
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/forbidden-inet6-optimized/trace.log",
+      "relative_destination": "trace-prefix-control/forbidden-inet6-optimized/trace.log",
+      "sha256": "2abf9543736cc802883d6edb8c52df56871749e62d4bf8bf5b699ea38627bf0a",
+      "bytes": 127
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-effects-normal/evidence.json",
+      "relative_destination": "trace-prefix-control/missing-control-effects-normal/evidence.json",
+      "sha256": "d71b19566a1e5ece5e6587166a8bcf445307e977bb1025646b241b430ce76262",
+      "bytes": 92
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-effects-normal/stderr.log",
+      "relative_destination": "trace-prefix-control/missing-control-effects-normal/stderr.log",
+      "sha256": "6c49139da390c6d76d7952d916b972c340cc4999cbcf014f7df628468ceb0ef4",
+      "bytes": 258
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-effects-normal/stdout.log",
+      "relative_destination": "trace-prefix-control/missing-control-effects-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-effects-normal/trace.log",
+      "relative_destination": "trace-prefix-control/missing-control-effects-normal/trace.log",
+      "sha256": "0894fc6005566cee01a5ee0a2deea2c175be32cf6e148edaeabc7c28cf8f399e",
+      "bytes": 62
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-effects-optimized/evidence.json",
+      "relative_destination": "trace-prefix-control/missing-control-effects-optimized/evidence.json",
+      "sha256": "d71b19566a1e5ece5e6587166a8bcf445307e977bb1025646b241b430ce76262",
+      "bytes": 92
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-effects-optimized/stderr.log",
+      "relative_destination": "trace-prefix-control/missing-control-effects-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-effects-optimized/stdout.log",
+      "relative_destination": "trace-prefix-control/missing-control-effects-optimized/stdout.log",
+      "sha256": "3205f0ca88fbbacee48181e5cb03a3e4c9f5591d839635bad038385242feebca",
+      "bytes": 492
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-effects-optimized/trace.log",
+      "relative_destination": "trace-prefix-control/missing-control-effects-optimized/trace.log",
+      "sha256": "0894fc6005566cee01a5ee0a2deea2c175be32cf6e148edaeabc7c28cf8f399e",
+      "bytes": 62
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-open-normal/evidence.json",
+      "relative_destination": "trace-prefix-control/missing-control-open-normal/evidence.json",
+      "sha256": "f2d21d29df7d74e8c6565804816f9cb6ec9d56f62b3f4e11667f0db3f948b151",
+      "bytes": 97
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-open-normal/stderr.log",
+      "relative_destination": "trace-prefix-control/missing-control-open-normal/stderr.log",
+      "sha256": "42ed7131b014f019a5141248c3d227e06a8c8178628c85749a7fc968a2610e10",
+      "bytes": 208
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-open-normal/stdout.log",
+      "relative_destination": "trace-prefix-control/missing-control-open-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-open-normal/trace.log",
+      "relative_destination": "trace-prefix-control/missing-control-open-normal/trace.log",
+      "sha256": "259c25228b416fc15134aa95935fe8f3473a217d4b2e651f7a3345f317d569ac",
+      "bytes": 38
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-open-optimized/evidence.json",
+      "relative_destination": "trace-prefix-control/missing-control-open-optimized/evidence.json",
+      "sha256": "f2d21d29df7d74e8c6565804816f9cb6ec9d56f62b3f4e11667f0db3f948b151",
+      "bytes": 97
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-open-optimized/stderr.log",
+      "relative_destination": "trace-prefix-control/missing-control-open-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-open-optimized/stdout.log",
+      "relative_destination": "trace-prefix-control/missing-control-open-optimized/stdout.log",
+      "sha256": "9af087bcaecea6f801f4d1bc539d2057cde0f483c0f30c8f7e60459d9c8b9196",
+      "bytes": 492
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/missing-control-open-optimized/trace.log",
+      "relative_destination": "trace-prefix-control/missing-control-open-optimized/trace.log",
+      "sha256": "259c25228b416fc15134aa95935fe8f3473a217d4b2e651f7a3345f317d569ac",
+      "bytes": 38
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/original-combined-bypass-normal/evidence.json",
+      "relative_destination": "trace-prefix-control/original-combined-bypass-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/original-combined-bypass-normal/stderr.log",
+      "relative_destination": "trace-prefix-control/original-combined-bypass-normal/stderr.log",
+      "sha256": "6c49139da390c6d76d7952d916b972c340cc4999cbcf014f7df628468ceb0ef4",
+      "bytes": 258
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/original-combined-bypass-normal/stdout.log",
+      "relative_destination": "trace-prefix-control/original-combined-bypass-normal/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/original-combined-bypass-normal/trace.log",
+      "relative_destination": "trace-prefix-control/original-combined-bypass-normal/trace.log",
+      "sha256": "5d5288bf745eb41b28131fb573b112fd463fcf1e9880fe080b91b2a077ea9553",
+      "bytes": 136
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/original-combined-bypass-optimized/evidence.json",
+      "relative_destination": "trace-prefix-control/original-combined-bypass-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/original-combined-bypass-optimized/stderr.log",
+      "relative_destination": "trace-prefix-control/original-combined-bypass-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/original-combined-bypass-optimized/stdout.log",
+      "relative_destination": "trace-prefix-control/original-combined-bypass-optimized/stdout.log",
+      "sha256": "4dc11d24d126f7e4dfaa568acc5ae455c559f1d2bddc04133d5619e94e8b65f4",
+      "bytes": 567
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/original-combined-bypass-optimized/trace.log",
+      "relative_destination": "trace-prefix-control/original-combined-bypass-optimized/trace.log",
+      "sha256": "5d5288bf745eb41b28131fb573b112fd463fcf1e9880fe080b91b2a077ea9553",
+      "bytes": 136
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/results.json",
+      "relative_destination": "trace-prefix-control/results.json",
+      "sha256": "4b2ee43eec2b6d08bfd3da6e8e2cacb592c4c3de7645b1e8837206926c5ca285",
+      "bytes": 8997
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-control-normal/evidence.json",
+      "relative_destination": "trace-prefix-control/valid-control-normal/evidence.json",
+      "sha256": "d71b19566a1e5ece5e6587166a8bcf445307e977bb1025646b241b430ce76262",
+      "bytes": 92
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-control-normal/stderr.log",
+      "relative_destination": "trace-prefix-control/valid-control-normal/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-control-normal/stdout.log",
+      "relative_destination": "trace-prefix-control/valid-control-normal/stdout.log",
+      "sha256": "467e4034a1c3c99e4a81de533c5fcc050b1152dbab405662b30d18cc349e8965",
+      "bytes": 488
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-control-normal/trace.log",
+      "relative_destination": "trace-prefix-control/valid-control-normal/trace.log",
+      "sha256": "95e849a622ab58abaea6f16db1691eb3a613e395b8ad064141615538a635adcb",
+      "bytes": 73
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-control-optimized/evidence.json",
+      "relative_destination": "trace-prefix-control/valid-control-optimized/evidence.json",
+      "sha256": "d71b19566a1e5ece5e6587166a8bcf445307e977bb1025646b241b430ce76262",
+      "bytes": 92
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-control-optimized/stderr.log",
+      "relative_destination": "trace-prefix-control/valid-control-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-control-optimized/stdout.log",
+      "relative_destination": "trace-prefix-control/valid-control-optimized/stdout.log",
+      "sha256": "467e4034a1c3c99e4a81de533c5fcc050b1152dbab405662b30d18cc349e8965",
+      "bytes": 488
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-control-optimized/trace.log",
+      "relative_destination": "trace-prefix-control/valid-control-optimized/trace.log",
+      "sha256": "95e849a622ab58abaea6f16db1691eb3a613e395b8ad064141615538a635adcb",
+      "bytes": 73
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-disabled-normal/evidence.json",
+      "relative_destination": "trace-prefix-control/valid-disabled-normal/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-disabled-normal/stderr.log",
+      "relative_destination": "trace-prefix-control/valid-disabled-normal/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-disabled-normal/stdout.log",
+      "relative_destination": "trace-prefix-control/valid-disabled-normal/stdout.log",
+      "sha256": "cc1ee40c950d545504dfa693926bce9de3621edf9457f7539849f5e57aa8d4bf",
+      "bytes": 498
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-disabled-normal/trace.log",
+      "relative_destination": "trace-prefix-control/valid-disabled-normal/trace.log",
+      "sha256": "0894fc6005566cee01a5ee0a2deea2c175be32cf6e148edaeabc7c28cf8f399e",
+      "bytes": 62
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-disabled-optimized/evidence.json",
+      "relative_destination": "trace-prefix-control/valid-disabled-optimized/evidence.json",
+      "sha256": "5ac254c82b42bc57d3ccefab7d8aab74078c74b4a89b22136a44bab4d879d7d7",
+      "bytes": 98
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-disabled-optimized/stderr.log",
+      "relative_destination": "trace-prefix-control/valid-disabled-optimized/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-disabled-optimized/stdout.log",
+      "relative_destination": "trace-prefix-control/valid-disabled-optimized/stdout.log",
+      "sha256": "cc1ee40c950d545504dfa693926bce9de3621edf9457f7539849f5e57aa8d4bf",
+      "bytes": 498
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/trace-prefix-control/valid-disabled-optimized/trace.log",
+      "relative_destination": "trace-prefix-control/valid-disabled-optimized/trace.log",
+      "sha256": "0894fc6005566cee01a5ee0a2deea2c175be32cf6e148edaeabc7c28cf8f399e",
+      "bytes": 62
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/gstack-state/projects/mmarti8895-raggard/test-audit-review-02.md",
+      "relative_destination": "test-audit-review-02.md",
+      "sha256": "4c5fb0f78ee08b00747bcd6d8b5c27e3d1e86ef4380964bc6e4eeda8e9dd7af7",
+      "bytes": 14399
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/gstack-state/projects/mmarti8895-raggard/test-audit-review-02.json",
+      "relative_destination": "test-audit-review-02.json",
+      "sha256": "a536cb43c07fbea6acd646009bc005783891db18563bfa311769dc25c408d288",
+      "bytes": 1649
+    },
+    {
+      "source": "/tmp/raggard-resume-02/audit/gstack-execution.json",
+      "relative_destination": "gstack-execution.json",
+      "sha256": "acb3b1def4b982609ea9625126f725026ebd6fad4cd9aa5aafcf414e74d5dfe7",
+      "bytes": 615
+    }
+  ],
+  "total_files": 178,
+  "total_bytes": 150859
+}

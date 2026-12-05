@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "dir",
+    "--redact=100",
+    "--no-banner",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/tmp/raggard-resume-02/gitleaks-worktree.json",
+    "."
+  ],
+  "exit_code": 1,
+  "findings": 8,
+  "observed_output": "scan completed in 2.18s; leaks found: 8",
+  "report": "gitleaks-worktree.json",
+  "interpretation": "Scanner candidates retained without suppression; independent triage verifies these8 as false positives. Not an absolute proof of absence."
+}

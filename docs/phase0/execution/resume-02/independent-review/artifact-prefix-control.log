@@ -1,0 +1,42 @@
+test_valid_artifact_positive_control_without_import (audit_loaded.ArtifactCliTests.test_valid_artifact_positive_control_without_import) ... ok
+test_missing_record_rejected (audit_loaded.ArtifactCliTests.test_missing_record_rejected) ... FAIL
+test_missing_wheel_metadata_rejected (audit_loaded.ArtifactCliTests.test_missing_wheel_metadata_rejected) ... FAIL
+test_unsupported_wheel_version_rejected (audit_loaded.ArtifactCliTests.test_unsupported_wheel_version_rejected) ... FAIL
+test_wheel_tag_mismatch_rejected (audit_loaded.ArtifactCliTests.test_wheel_tag_mismatch_rejected) ... FAIL
+
+======================================================================
+FAIL: test_missing_record_rejected (audit_loaded.ArtifactCliTests.test_missing_record_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 110, in test_missing_record_rejected
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_missing_wheel_metadata_rejected (audit_loaded.ArtifactCliTests.test_missing_wheel_metadata_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 115, in test_missing_wheel_metadata_rejected
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_unsupported_wheel_version_rejected (audit_loaded.ArtifactCliTests.test_unsupported_wheel_version_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 120, in test_unsupported_wheel_version_rejected
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_wheel_tag_mismatch_rejected (audit_loaded.ArtifactCliTests.test_wheel_tag_mismatch_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 125, in test_wheel_tag_mismatch_rejected
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.066s
+
+FAILED (failures=4)

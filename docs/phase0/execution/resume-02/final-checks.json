@@ -1,0 +1,69 @@
+{
+  "observed_at_utc": "2026-12-05T02:41:20.521279+00:00",
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/verify_planning.py",
+        "--self-test"
+      ],
+      "exit_code": 0,
+      "stdout": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "preserved": [
+    {
+      "path": "PRD.md",
+      "sha256": "2b6f7f9b300643e52a368ee33fc64334166438153c509376bcaafadbcc1c6155",
+      "unchanged_from_head": true
+    },
+    {
+      "path": "docs/requirements/resource-integration/PRD.md",
+      "sha256": "6ef1e351f5501365d90cf6ff4666afbc5b0a858f52b69cc1d8623ce79ef2277a",
+      "unchanged_from_head": true
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "22cb96359e9f614bae990ef92f7d59aefccd9974b3b1be630b04e038572b427e",
+      "unchanged_from_head": true
+    },
+    {
+      "path": "tasks/dependencies.yaml",
+      "sha256": "0d820ecf7d32f669e5b9231c204484a9882d64446106430c55d76611a633a20c",
+      "unchanged_from_head": true
+    },
+    {
+      "path": "docs/phase0/artifact-manifest.json",
+      "sha256": "8dd65d5ddfd23ef6bbf91988f85ab1272a66a62a0a651decce1809b9300a252b",
+      "unchanged_from_head": true
+    },
+    {
+      "path": "docs/phase0/execution/artifact-manifest.json",
+      "sha256": "2b1d06a9d7c8bec91f00df54b3ae744255216cb7ff7b82ae3c2aa780ad8cf3b3",
+      "unchanged_from_head": true
+    },
+    {
+      "path": "docs/phase0/dependency-results/resolution/candidate.lock",
+      "sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+      "unchanged_from_head": true
+    }
+  ],
+  "observed_head": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6",
+  "lead_commit_created": false,
+  "git_status": " M ARCHITECTURE.md\n M docs/phase0/decisions.tsv\n M docs/phase0/dependency-results/REPORT.md\n M docs/phase0/execution/resume-02/plan.md\n M docs/traceability/execution-evidence.md\n M docs/traceability/requirements.json\n M eval/manifests/dependencies.json\n M evaluation/dependencies/README.md\n M tasks/STATUS.md\n M tasks/backlog.yaml\n?? docs/phase0/dependency-results/dspy-cache/\n?? docs/phase0/dependency-results/postgres-tests/\n?? docs/phase0/dependency-results/sqlite-vec-license/\n?? docs/phase0/dependency-results/wheel-artifacts/\n?? docs/phase0/execution/resume-02/REPORT.md\n?? docs/phase0/execution/resume-02/candidate-pip-check.json\n?? docs/phase0/execution/resume-02/candidate-psycopg-import.json\n?? docs/phase0/execution/resume-02/decision-log-format.json\n?? docs/phase0/execution/resume-02/git-diff-check-final.json\n?? docs/phase0/execution/resume-02/git-diff-check.json\n?? docs/phase0/execution/resume-02/independent-review/\n?? docs/phase0/execution/resume-02/initial-setup-failures.json\n?? docs/phase0/execution/resume-02/installed-python-inventory.json\n?? docs/phase0/execution/resume-02/integration-map.json\n?? docs/phase0/execution/resume-02/integration-verification.json\n?? docs/phase0/execution/resume-02/native-artifacts.json\n?? docs/phase0/execution/resume-02/native-candidate-metadata.json\n?? docs/phase0/execution/resume-02/native-library-discovery.json\n?? docs/phase0/execution/resume-02/native-readiness.json\n?? docs/phase0/execution/resume-02/owner-decisions.md\n?? docs/phase0/execution/resume-02/planning-final.json\n?? docs/phase0/execution/resume-02/postgres-init.json\n?? docs/phase0/execution/resume-02/postgres-integration.json\n?? docs/phase0/execution/resume-02/postgres-start-final.json\n?? docs/phase0/execution/resume-02/postgres-start-retry.json\n?? docs/phase0/execution/resume-02/postgres-start.json\n?? docs/phase0/execution/resume-02/postgres-stop-retry.json\n?? docs/phase0/execution/resume-02/postgres-stop.json\n?? docs/phase0/execution/resume-02/regression/\n?? docs/phase0/execution/resume-02/secret-scan/\n?? docs/phase0/execution/resume-02/task-state.json\n?? evaluation/dependencies/RESUME-02.md\n?? evaluation/dependencies/dspy_cache/\n?? evaluation/dependencies/test_postgres_namespace.py\n?? evaluation/dependencies/wheel_artifacts/\n",
+  "temporary_postgres_pidfile_present": false,
+  "temporary_postgres_socket_present": false,
+  "scope": "Final planning, formatting, source preservation and owned-server cleanup; behavioral test results are linked separately."
+}

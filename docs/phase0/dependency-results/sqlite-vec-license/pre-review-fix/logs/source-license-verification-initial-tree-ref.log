@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/licenses/verify_sqlite_vec_license_evidence.py", line 81, in <module>
+    main()
+  File "/tmp/raggard-resume-02/licenses/verify_sqlite_vec_license_evidence.py", line 29, in main
+    require(commit['tree']['sha'] == tree['sha'] and not tree['truncated'], 'source tree mismatch')
+  File "/tmp/raggard-resume-02/licenses/verify_sqlite_vec_license_evidence.py", line 16, in require
+    raise ValueError(message)
+ValueError: source tree mismatch

@@ -1,0 +1,55 @@
+{
+  "method": "GitHub connector text retrieval. Patch serialization added one newline, removed only when the resulting exact bytes matched the immutable Git tree blob. No upstream source executed.",
+  "files": [
+    {
+      "source_path": "LICENSE-MIT",
+      "local_path": "source/LICENSE-MIT",
+      "commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+      "source_url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/LICENSE-MIT",
+      "bytes": 1068,
+      "sha256": "6ce72bbe12d975bd5286e5ab0a064c069693300c47bccbc57bec18485f1621ea",
+      "git_blob_sha1": "9c106bc48c760f7ed9f5b8255dea7adeef029cbe",
+      "matches_tree": true
+    },
+    {
+      "source_path": "LICENSE-APACHE",
+      "local_path": "source/LICENSE-APACHE",
+      "commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+      "source_url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/LICENSE-APACHE",
+      "bytes": 10931,
+      "sha256": "a38070a94d4afd9cd710e3ce67bd1de78097cfe1784c1f0109ac95d3c196bfdc",
+      "git_blob_sha1": "abbef71fa08fc8040d469ea4e6e99f0ff8edd6cb",
+      "matches_tree": true
+    },
+    {
+      "source_path": ".github/workflows/release.yaml",
+      "local_path": "source/release.yaml",
+      "commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+      "source_url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/.github/workflows/release.yaml",
+      "bytes": 13116,
+      "sha256": "320a01023f7a0547ed8baa7a6bb1ae3e5e537f24e788045dd11ed40ad0354121",
+      "git_blob_sha1": "277ae9e6dda7369fd5794bfc9c0ed87a2fe0ff61",
+      "matches_tree": true
+    },
+    {
+      "source_path": "bindings/python/extra_init.py",
+      "local_path": "source/extra_init.py",
+      "commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+      "source_url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/bindings/python/extra_init.py",
+      "bytes": 1404,
+      "sha256": "12038b99f015816f51364c6febc14749cab33553ab0d15583c657e08356f911e",
+      "git_blob_sha1": "267bc41624d28094605ca484f1cc8c1ecc645d1e",
+      "matches_tree": true
+    },
+    {
+      "source_path": "README.md",
+      "local_path": "source/README.md",
+      "commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+      "source_url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/README.md",
+      "bytes": 9390,
+      "sha256": "9116ef6e0b78eb0caf5c6bb6419ccf4f8c6523967eef2045928c33dc66053d64",
+      "git_blob_sha1": "f367dcf6ac8a3da75bca39403337af255688c8b9",
+      "matches_tree": true
+    }
+  ]
+}

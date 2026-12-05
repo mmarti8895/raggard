@@ -1,0 +1,35 @@
+[
+  {
+    "name": "planning",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "d20013",
+      "wall_time_seconds": 0.183257382,
+      "exit_code": 0,
+      "original_token_count": 138,
+      "output": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n"
+    }
+  },
+  {
+    "name": "diff_check_and_stat",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "8abb16",
+      "wall_time_seconds": 0.000013245,
+      "exit_code": 0,
+      "original_token_count": 64,
+      "output": " docs/phase0/decisions.tsv               | 3 +++\n docs/traceability/execution-evidence.md | 3 +++\n tasks/STATUS.md                         | 5 ++++-\n tasks/backlog.yaml                      | 8 ++++++--\n 4 files changed, 16 insertions(+), 3 deletions(-)\n"
+    }
+  },
+  {
+    "name": "new_oauth_artifact_secret_scan",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "afb1e1",
+      "wall_time_seconds": 0.007097866,
+      "exit_code": 0,
+      "original_token_count": 25,
+      "output": "\u001b[90m10:05PM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 19.5ms\n\u001b[90m10:05PM\u001b[0m \u001b[32mINF\u001b[0m no leaks found\n"
+    }
+  }
+]

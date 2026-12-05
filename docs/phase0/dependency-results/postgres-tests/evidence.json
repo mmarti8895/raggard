@@ -1,0 +1,144 @@
+{
+  "task_id": "RG-P0-DEPS-POSTGRES-02",
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "status": "bounded_namespace_experiment_passed",
+  "dependency_acceptance": "incomplete",
+  "source_fixture": "evaluation/dependencies/test_sqlite_namespace.py",
+  "source_fixture_sha256": "a3c3e20fbf31a228ae548e5ef56c62cbdaff1e085964371473d7e6fd0faa55e4",
+  "fixture_sha256": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9",
+  "assertion_preservation": "NamespaceCases and operation/generator ASTs match the original SQLite fixture exactly. No assertion changed between PostgreSQL control and candidate runs.",
+  "red": {
+    "record": "red-full.json",
+    "log": "red-full.log",
+    "store_version": "3.1.1",
+    "tests_run": 128,
+    "failures": 62,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 1,
+    "failure_categories": {
+      "explicit_dotted_batch_rejection": 2,
+      "mixed_batch_data_preservation": 12,
+      "invalid_namespace_batch_rejection": 48
+    }
+  },
+  "green": {
+    "record": "green-full.json",
+    "log": "green-full.log",
+    "store_version": "3.1.3",
+    "tests_run": 128,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "positive_controls": "Both sync and async test_valid_direct_and_batch_controls pass on both versions.",
+  "environment": {
+    "async_store_source": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/langgraph/store/postgres/aio.py",
+    "libpq_version": 160015,
+    "packages": {
+      "langgraph-checkpoint": "4.3.2",
+      "langgraph-checkpoint-postgres": "3.1.3",
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "psycopg_implementation": "python",
+    "script_sha256": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9",
+    "server": {
+      "database": "postgres",
+      "network_address": null,
+      "role": "raggard_eval",
+      "version": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit"
+    },
+    "store_source": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/langgraph/store/postgres/base.py"
+  },
+  "execution_context": "The initial sandbox run was denied at Unix socket connect before tests. Normal require_escalated review approved the exact private-socket tests with a sanitized environment. No production isolation claim.",
+  "initial_setup_denial_record": "red-tracer.json",
+  "focused_red_record": "red-tracer-approved.json",
+  "cleanup": "Both child processes exited. Connections close through unittest cleanup/context managers. 257 uniquely named synthetic schemas intentionally remain for inspection; lead owns server shutdown.",
+  "limitations": [
+    "Single connection stores, public synchronous and asynchronous APIs; no pool workload or concurrency incident closure.",
+    "Native PostgreSQL and libpq were supplied by lead; complete native/license/SBOM/advisory closure remains separate.",
+    "Only psycopg Python implementation tested; no psycopg_c or psycopg_binary qualification.",
+    "No Raggard authentication, authorization, row-level security or cross-tenant policy proof.",
+    "No vector index, embedding/model, checkpoint durability, TTL sweeper, benchmark or production adoption claim."
+  ],
+  "next_checks": [
+    "Independent reviewer verifies fixture and reproduces selected/full matrix as authorized.",
+    "Lead records exact native artifact provenance, license and scan limits and stops temporary PostgreSQL after inspection.",
+    "Continue remaining driver/pool/index and broader dependency qualification without treating this result as full acceptance."
+  ],
+  "principles_applied": {
+    "Model the Domain": "Retained tuple namespaces and operation records in one common matrix.",
+    "Test Behavior, Not Implementation": "Public store APIs exercise real database state; positive controls and victim snapshots distinguish rejection from universal failure.",
+    "Prove It Works": "Ran identical assertions against actual old and fixed PostgreSQL adapter wheels and the real local server."
+  },
+  "artifacts": [
+    {
+      "path": "test_postgres_namespace.py",
+      "sha256": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9",
+      "bytes": 13593
+    },
+    {
+      "path": "fixture-plan.json",
+      "sha256": "0a0ed194ae44dd0e3dfaf03684dca32952f9dab9fb3436b5c0b7bdf78be8557c",
+      "bytes": 2809
+    },
+    {
+      "path": "fixture-preflight.json",
+      "sha256": "c36d833fce30ccce41018b7877d2ad785774ce14b76fe033ccaeb9f228c3ff0a",
+      "bytes": 5337
+    },
+    {
+      "path": "red-tracer.json",
+      "sha256": "f790a844c53de00efba2db8efacc8c0218072b9e948148cf671b0dea07c2836f",
+      "bytes": 1808
+    },
+    {
+      "path": "red-tracer.log",
+      "sha256": "b82db43f9348cc74efe1ec661ffcf185cdd55401733dbd1f8467b55052906964",
+      "bytes": 918
+    },
+    {
+      "path": "red-tracer-approved.json",
+      "sha256": "f42bc5bf081bb3f191470a0a184b5b00bd59237312193e8a382e2240ad0e65b9",
+      "bytes": 3473
+    },
+    {
+      "path": "red-tracer-approved.log",
+      "sha256": "cc5f5cacc49346f70916188b8a9a620108d43f1b3e4b7949d40df9612015b5cf",
+      "bytes": 2418
+    },
+    {
+      "path": "red-full.json",
+      "sha256": "b9021498715786a75cdf73f3e27a359915c37ea44be77ff50675be76f7867bcf",
+      "bytes": 127447
+    },
+    {
+      "path": "red-full.log",
+      "sha256": "c5f2e3d475e7eef07f854d6326181799de3826a5a3c47e8a5daaf0c019086b07",
+      "bytes": 118057
+    },
+    {
+      "path": "green-full.json",
+      "sha256": "16e94ce3d61c2db35db3aa3094a4b9a6354a84f085db6ff331bf134aad5126db",
+      "bytes": 17248
+    },
+    {
+      "path": "green-full.log",
+      "sha256": "7fa360c801ba954660c13bcd59113be56a1adeab83107f1a11b8e2e04d99bb39",
+      "bytes": 15140
+    }
+  ],
+  "observed_defect_examples": [
+    "3.1.1 batch get of namespace (tenant.bob,) returned the record owned by namespace (tenant,bob).",
+    "3.1.1 batch put through the dotted namespace overwrote the seeded victim; batch delete removed it.",
+    "3.1.1 mixed batches committed the otherwise valid write before rejection was required.",
+    "Invalid nonstring/NUL inputs reached lower-level errors instead of the required InvalidNamespaceError."
+  ]
+}

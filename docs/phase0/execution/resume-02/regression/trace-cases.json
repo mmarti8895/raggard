@@ -1,0 +1,287 @@
+{
+  "checker_sha256": "e1181e9823cc3d7cf778528740e24b3540c76f7e332d7293544bf8c6b309ca1b",
+  "passed": 16,
+  "results": [
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/valid-disabled-normal/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/valid-disabled-normal/evidence.json"
+      ],
+      "case": "valid-disabled",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "optimized": false,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/valid-control-normal/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/valid-control-normal/evidence.json"
+      ],
+      "case": "valid-control",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "optimized": false,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-cache-open-normal/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-cache-open-normal/evidence.json"
+      ],
+      "case": "forbidden-cache-open",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": false,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/missing-control-effects-normal/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/missing-control-effects-normal/evidence.json"
+      ],
+      "case": "missing-control-effects",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": false,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/missing-control-open-normal/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/missing-control-open-normal/evidence.json"
+      ],
+      "case": "missing-control-open",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": false,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-inet-normal/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-inet-normal/evidence.json"
+      ],
+      "case": "forbidden-inet",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": false,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-inet6-normal/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-inet6-normal/evidence.json"
+      ],
+      "case": "forbidden-inet6",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": false,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/original-combined-bypass-normal/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/original-combined-bypass-normal/evidence.json"
+      ],
+      "case": "original-combined-bypass",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": false,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/valid-disabled-optimized/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/valid-disabled-optimized/evidence.json"
+      ],
+      "case": "valid-disabled",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "optimized": true,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/valid-control-optimized/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/valid-control-optimized/evidence.json"
+      ],
+      "case": "valid-control",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "optimized": true,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-cache-open-optimized/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-cache-open-optimized/evidence.json"
+      ],
+      "case": "forbidden-cache-open",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": true,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/missing-control-effects-optimized/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/missing-control-effects-optimized/evidence.json"
+      ],
+      "case": "missing-control-effects",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": true,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/missing-control-open-optimized/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/missing-control-open-optimized/evidence.json"
+      ],
+      "case": "missing-control-open",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": true,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-inet-optimized/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-inet-optimized/evidence.json"
+      ],
+      "case": "forbidden-inet",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": true,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-inet6-optimized/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/forbidden-inet6-optimized/evidence.json"
+      ],
+      "case": "forbidden-inet6",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": true,
+      "passed": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/original-combined-bypass-optimized/trace.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/integrated-checks/trace-cases/original-combined-bypass-optimized/evidence.json"
+      ],
+      "case": "original-combined-bypass",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "optimized": true,
+      "passed": true
+    }
+  ],
+  "total": 16
+}

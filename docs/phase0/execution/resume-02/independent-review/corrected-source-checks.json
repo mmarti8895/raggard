@@ -1,0 +1,19 @@
+{
+  "postgres_source_verification": [
+    {
+      "label": "green",
+      "wheel_sha_matches": true,
+      "source_files": 9,
+      "mismatches": []
+    },
+    {
+      "label": "red",
+      "wheel_sha_matches": true,
+      "source_files": 9,
+      "mismatches": []
+    }
+  ],
+  "artifact_frozen_hash_mismatches": [],
+  "inventory_corrected_byte_identical": true,
+  "inventory_sha256": "8313756af302a4c40aad8bafe29a5a769f50e95b0c3c0ef087ae63872cfb7cb7"
+}

@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-12-05T02:37:41.899316+00:00",
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "git",
+    "--redact=100",
+    "--no-banner",
+    "--log-opts=--all",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/tmp/raggard-resume-02/gitleaks-git.json",
+    "."
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "\u001b[90m9:37PM\u001b[0m \u001b[32mINF\u001b[0m 2 commits scanned.\n\u001b[90m9:37PM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 5.6s\n\u001b[90m9:37PM\u001b[0m \u001b[31mWRN\u001b[0m leaks found: 3\n",
+  "findings": 3,
+  "scope": "All local Git history; remote-only history not fetched"
+}

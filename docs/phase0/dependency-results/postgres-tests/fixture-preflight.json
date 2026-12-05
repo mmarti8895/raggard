@@ -1,0 +1,126 @@
+{
+  "source_fixture": "/home/mars/Desktop/projects/raggard/evaluation/dependencies/test_sqlite_namespace.py",
+  "source_fixture_sha256": "a3c3e20fbf31a228ae548e5ef56c62cbdaff1e085964371473d7e6fd0faa55e4",
+  "postgres_fixture": "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py",
+  "postgres_fixture_sha256": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9",
+  "artifact_source_checks": {
+    "green": {
+      "wheel": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+      "wheel_sha256": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4",
+      "source_files": [
+        {
+          "path": "langgraph/checkpoint/postgres/__init__.py",
+          "sha256": "d1701a76ca1df8a400fca6bcaa6a792a34f9745f41273543aa61bc687008d94f",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/_ainternal.py",
+          "sha256": "ce6c3860b22695d2f047f12e5040184c839d1383af83f2003e6f20eafdfc392c",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/_internal.py",
+          "sha256": "72e06fb1eedab351adb8c92ed12c66cbf9a09f957e225baa6f3602cda6b720f3",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/aio.py",
+          "sha256": "0496238140f8ed99c9b2358dd93eef7f1692cbfa800a36e291821d9dc2645f72",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/base.py",
+          "sha256": "b56dbf515665d96a3f79ea26ab217f8d9a3d63973f50ff3afaa499805430b190",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/shallow.py",
+          "sha256": "78d8cf4576a2d642aec49719e9089afa19165c53d54bf65f6ba737ec35b5eac8",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/store/postgres/__init__.py",
+          "sha256": "1c3df4c5c3dfe1b6b5296a2f5fa7b93527aea1181e52bd043b523f27847a96fe",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/store/postgres/aio.py",
+          "sha256": "a0362f730898e615f6101537c6be0fefc6dcea2a45883ac9717a89e5daf8e57c",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/store/postgres/base.py",
+          "sha256": "d17a3fd90e9d74930ddc1b4ee5ce8f30c20d1d972bf446d3412009c83798abf3",
+          "wheel_bytes_match": true
+        }
+      ],
+      "all_source_files_match": true
+    },
+    "red": {
+      "wheel": "/tmp/raggard-execution/dependencies/artifacts/langgraph_checkpoint_postgres-3.1.1-py3-none-any.whl",
+      "wheel_sha256": "6e353aecd8150de144fef8e51a49076f58b7d6830d4cf51392b7ad4d79832ba7",
+      "source_files": [
+        {
+          "path": "langgraph/checkpoint/postgres/__init__.py",
+          "sha256": "3b50ca22427f29f621318b5ab7303815ef069a882c1e0f96ab7f623408ba22ed",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/_ainternal.py",
+          "sha256": "ce6c3860b22695d2f047f12e5040184c839d1383af83f2003e6f20eafdfc392c",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/_internal.py",
+          "sha256": "72e06fb1eedab351adb8c92ed12c66cbf9a09f957e225baa6f3602cda6b720f3",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/aio.py",
+          "sha256": "31bf96bd0f55aed1e2e811e94a74cf7a404d130de4bf61f6752399d8563f7aab",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/base.py",
+          "sha256": "435424725ce05366ea3671efaed9a7c15f2b4a100205daaa96845723912ef112",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/checkpoint/postgres/shallow.py",
+          "sha256": "e8152b45e778a8a65fae0ae747fd296f415add10719d76cd13e3be2fad4fc691",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/store/postgres/__init__.py",
+          "sha256": "1c3df4c5c3dfe1b6b5296a2f5fa7b93527aea1181e52bd043b523f27847a96fe",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/store/postgres/aio.py",
+          "sha256": "a0362f730898e615f6101537c6be0fefc6dcea2a45883ac9717a89e5daf8e57c",
+          "wheel_bytes_match": true
+        },
+        {
+          "path": "langgraph/store/postgres/base.py",
+          "sha256": "b9722a5c119f126528b50550250b8497a25a17b63b934be242ad18a4741e1878",
+          "wheel_bytes_match": true
+        }
+      ],
+      "all_source_files_match": true
+    }
+  },
+  "expected_cases": 128,
+  "expected_sync_cases": 64,
+  "expected_async_cases": 64,
+  "regression_categories": {
+    "valid_direct_batch_controls": 2,
+    "explicit_dotted_batch_victim_preservation": 2,
+    "suffix_boundaries_and_metacharacters": 2,
+    "wildcard_one_segment": 2,
+    "invalid_paths_direct_batch": 96,
+    "invalid_mixed_batch_prevalidation": 12,
+    "prefix_boundary_cases": 12
+  },
+  "runtime_status": "not_run_awaiting_private_socket",
+  "driver_native_preconditions": "libpq and server are prepared by lead; public factories require autocommit for concurrent index setup. No pool, vector extension or model required."
+}

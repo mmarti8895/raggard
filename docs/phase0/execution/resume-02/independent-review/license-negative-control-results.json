@@ -1,0 +1,16 @@
+[
+  {
+    "label": "positive",
+    "status": "source_license_evidence_recovered_distribution_unreviewed",
+    "licenses_count": 2,
+    "stdout": "{\"status\": \"source_license_evidence_recovered_distribution_unreviewed\", \"source_licenses\": 2, \"wheel_manifest_match\": true, \"native_payload_match\": true, \"wheel_notice_deficiency\": \"unchanged\", \"distribution_approval\": \"not_granted\"}\n",
+    "verifier_sha256": "6342410851ec270587266e873d10f16f003ec4d51e84519687ad7b0db059fce7"
+  },
+  {
+    "label": "missing-license-manifest",
+    "status": "source_license_evidence_recovered_distribution_unreviewed",
+    "licenses_count": 0,
+    "stdout": "{\"status\": \"source_license_evidence_recovered_distribution_unreviewed\", \"source_licenses\": 0, \"wheel_manifest_match\": true, \"native_payload_match\": true, \"wheel_notice_deficiency\": \"unchanged\", \"distribution_approval\": \"not_granted\"}\n",
+    "verifier_sha256": "6342410851ec270587266e873d10f16f003ec4d51e84519687ad7b0db059fce7"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "state": "frozen_for_independent_review",
+  "review_finding": "RG-P0-DEPS-REVIEW-02-F1",
+  "files": {
+    "inspect_python_artifacts.py": {
+      "sha256": "0170e9c6ecffd04766042a5193e97f5c8528642fbd915bd968c880174c30f645",
+      "bytes": 11194
+    },
+    "test_inspect_python_artifacts.py": {
+      "sha256": "42a571ab0368ac29e5951d3c52fcf9609ed0cd797dfb47759dde884d77af0fb8",
+      "bytes": 6823
+    },
+    "select_and_fetch_wheels.py": {
+      "sha256": "5aca6d39a4b3d323f93a75b32e9c1a8d3178590cd0021f3d81207ef9dd044e6c",
+      "bytes": 6542
+    },
+    "README.md": {
+      "sha256": "58494f94f69d071a0baab32eddf21b61465b41eb73147c2bd005d96644b07b5e",
+      "bytes": 2371
+    },
+    "REPORT.md": {
+      "sha256": "f1b5ba946119b7d357f9f855310ec4f749e61fc62a08b4845097682336a5b06c",
+      "bytes": 10696
+    },
+    "verification-evidence.json": {
+      "sha256": "0a0772b9c2c779aa549dca6f419ec9e4f81d821097eed23f16e5ad3aa6247fe1",
+      "bytes": 2915
+    },
+    "selected-wheels.json": {
+      "sha256": "1c33881201578c5d2a3c5168a89effe3086a44047198ec991c9d72bf41fce1e1",
+      "bytes": 39344
+    },
+    "python-artifact-inventory.json": {
+      "sha256": "8313756af302a4c40aad8bafe29a5a769f50e95b0c3c0ef087ae63872cfb7cb7",
+      "bytes": 474498
+    },
+    "task.json": {
+      "sha256": "cd64cd18d63cf42bb26da2fe95424364d7424f06d0a6867f871ced970960f65e",
+      "bytes": 1457
+    }
+  }
+}

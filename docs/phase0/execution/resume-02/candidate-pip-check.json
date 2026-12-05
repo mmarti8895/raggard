@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-12-05T02:10:30.530236+00:00",
+  "argv": [
+    "uv",
+    "pip",
+    "check",
+    "--no-config",
+    "--python",
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "--cache-dir",
+    "/tmp/raggard-resume-02/uv-cache"
+  ],
+  "environment": "sanitized PATH LANG TMPDIR; no credentials",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "Using Python 3.12.3 environment at: /tmp/raggard-resume-02/candidate-venv\nChecked 71 packages in 1ms\nAll installed packages are compatible\n"
+}

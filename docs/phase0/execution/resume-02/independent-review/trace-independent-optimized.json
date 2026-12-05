@@ -1,0 +1,92 @@
+{
+  "inet_connect_bind_send_calls": 0,
+  "limits": "Observed exact synthetic run only. Python audit hooks do not mediate native libc calls. No OS sandbox claim.",
+  "nscd_unix_connect_attempts": 16,
+  "other_local_calls": [
+    "2774570 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774596 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774596 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774596 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774596 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774596 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774596 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774596 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774597 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774664 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774790 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774664 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774791 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774790 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774791 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774664 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774792 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774791 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774790 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774793 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774792 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774791 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774790 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774791 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774793 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1",
+    "2774794 sendto(5, \"\\0\", 1, 0, NULL, 0)  = 1"
+  ],
+  "scenarios": [
+    {
+      "cache_path_syscalls": {
+        "mkdir": 17,
+        "newfstatat": 560,
+        "openat": 211,
+        "unlink": 96
+      },
+      "non_stat_cache_calls": 324,
+      "scenario": "default"
+    },
+    {
+      "cache_path_syscalls": {
+        "mkdir": 17,
+        "newfstatat": 560,
+        "openat": 211,
+        "unlink": 96
+      },
+      "non_stat_cache_calls": 324,
+      "scenario": "late-disable"
+    },
+    {
+      "cache_path_syscalls": {
+        "newfstatat": 2
+      },
+      "non_stat_cache_calls": 0,
+      "scenario": "disabled-sync"
+    },
+    {
+      "cache_path_syscalls": {
+        "newfstatat": 2
+      },
+      "non_stat_cache_calls": 0,
+      "scenario": "disabled-async"
+    },
+    {
+      "cache_path_syscalls": {
+        "newfstatat": 2
+      },
+      "non_stat_cache_calls": 0,
+      "scenario": "disabled-concurrent-sync"
+    },
+    {
+      "cache_path_syscalls": {
+        "newfstatat": 2
+      },
+      "non_stat_cache_calls": 0,
+      "scenario": "disabled-concurrent-async"
+    },
+    {
+      "cache_path_syscalls": {
+        "newfstatat": 2
+      },
+      "non_stat_cache_calls": 0,
+      "scenario": "serializer"
+    }
+  ],
+  "trace_bytes": 11157201,
+  "trace_sha256": "978fd96c193c576eb51caf1b4695dee28e2310d56a856b1fcbbbc065d9affe14"
+}

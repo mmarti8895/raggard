@@ -1,0 +1,60 @@
+{
+  "task_id": "RG-P0-DEPS-LICENSES-03",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "review_finding": "RG-P0-DEPS-REVIEW-02-F3",
+  "scope": "Exact source-license completeness and byte binding. Not distribution approval.",
+  "results": [
+    {
+      "name": "source-license-f3-red-reproduced",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/tmp/raggard-resume-02/licenses/test_sqlite_vec_license_evidence.py"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "LICENSE_VERIFIER": "/tmp/raggard-resume-02/licenses/pre-review-fix/verify_sqlite_vec_license_evidence.py"
+      },
+      "exit_code": 1,
+      "log": "logs/source-license-f3-red-reproduced.log",
+      "log_sha256": "c0a03d9a0edd4eba3f96ca1760307ba83fc5fbe404f3fbba586823ee34078d02"
+    },
+    {
+      "name": "source-license-f3-green",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "/tmp/raggard-resume-02/licenses/test_sqlite_vec_license_evidence.py"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "log": "logs/source-license-f3-green.log",
+      "log_sha256": "512c1d1a635db9d14e4d971261fbf601f9ce81559163e25c020f31a52917f6a2"
+    },
+    {
+      "name": "source-license-verification",
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/licenses/verify_sqlite_vec_license_evidence.py"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "log": "logs/source-license-verification.log",
+      "log_sha256": "818e4cfb4957a2eda066634ef9aae3d465e8ea6ea9b2824cc64b8b2ea323a6f6"
+    }
+  ],
+  "candidate_code_executed": false,
+  "source_license_evidence_sha256": "bcfd8403e3a103803191200dcff4f0bbddf939233f8277e8e22d7e011b35de90"
+}

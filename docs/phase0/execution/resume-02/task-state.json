@@ -1,0 +1,60 @@
+{
+  "task_id": "RG-P0-DEPS-RESUME-02",
+  "parent_task": "RG-P0-DEPS",
+  "parent_status": "blocked",
+  "phase_complete": false,
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "owner": "lead",
+  "methodology": "pstack",
+  "independent_verification": "installed gstack engineering-plan review and test audit",
+  "max_concurrent_native_agents_including_lead": 4,
+  "evaluation_budget_usd": 0,
+  "paid_calls": 0,
+  "reference_host_qualified": false,
+  "units": [
+    {
+      "id": "RG-P0-DEPS-RECOVERY-02",
+      "status": "bounded_checks_passed",
+      "evidence": "planning-baseline.json"
+    },
+    {
+      "id": "RG-P0-DEPS-ARTIFACTS-02",
+      "status": "collection_verified_license_acceptance_blocked",
+      "evidence": "../../dependency-results/wheel-artifacts/verification-evidence.json"
+    },
+    {
+      "id": "RG-P0-DEPS-CACHE-02",
+      "status": "bounded_behavior_passed_security_acceptance_blocked",
+      "evidence": "../../dependency-results/dspy-cache/run-05/evidence.json"
+    },
+    {
+      "id": "RG-P0-DEPS-POSTGRES-02",
+      "status": "bounded_namespace_matrix_passed",
+      "evidence": "../../dependency-results/postgres-tests/evidence.json"
+    },
+    {
+      "id": "RG-P0-DEPS-LICENSES-03",
+      "status": "source_recovered_distribution_unreviewed",
+      "evidence": "../../dependency-results/sqlite-vec-license/verification-evidence.json"
+    },
+    {
+      "id": "RG-P0-DEPS-REVIEW-02",
+      "status": "three_findings_resolved_final_integration_review_passed_with_qualification_limits",
+      "evidence": "independent-review/"
+    }
+  ],
+  "next_unit": "Exact runtime-asset/license and OS-containment qualification before any recursion enablement; owner/host constraints and remaining engineering work are in STATUS.md",
+  "no_product_acceptance_claim": true,
+  "pending_owner_information": {
+    "requested_at_utc": "2026-12-05T02:39:44.247785+00:00",
+    "purpose": "Reference benchmark host qualification; does not block completed local synthetic checks",
+    "question": "Gaming PC OS, RAM, CPU/GPU, and approved access method. Current development host has14.93GiB; approved reference needs32GiB.",
+    "status": "awaiting_reply",
+    "no_inferred_approval": true
+  }
+}
