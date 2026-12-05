@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "purpose": "Candidate inventory references; no automated approval semantics",
+  "status": "partial_unqualified",
+  "recorded_at_utc": "2026-12-05T01:37:49.026283+00:00",
+  "candidate_lock": "docs/phase0/dependency-results/resolution/candidate.lock",
+  "inventory": "docs/phase0/dependency-results/resolution/resolved-inventory.json",
+  "report": "docs/phase0/dependency-results/REPORT.md",
+  "advisory_query": "docs/phase0/dependency-results/resolution/osv-request.json",
+  "advisory_response": "docs/phase0/dependency-results/resolution/osv-response.json",
+  "missing_closure": [
+    "container layers and services",
+    "native libpq",
+    "Deno/Pyodide/WASM assets",
+    "model/embedding artifacts and licenses",
+    "full installed transitive SBOM and license review",
+    "behavioral DSPy/cache/OS containment",
+    "PostgreSQL behavior"
+  ]
+}

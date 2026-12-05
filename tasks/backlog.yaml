@@ -1,0 +1,2791 @@
+{
+  "schema_version": 1,
+  "status": "proposed_pending_architecture_approval",
+  "format": "JSON syntax, valid YAML 1.2",
+  "rules": [
+    "Topological order is execution priority, not permission to execute.",
+    "All production tasks require transitive architecture, dependency, platform, runtime and implementation gates.",
+    "Verification commands other than planning validation are specified future commands.",
+    "Parallel owners must not share writable paths."
+  ],
+  "tasks": [
+    {
+      "id": "RG-P0-PLAN",
+      "title": "Complete and independently review Phase 0 planning",
+      "requirement_refs": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-14",
+        "FR-15",
+        "FR-16",
+        "RIH-01",
+        "RIH-02",
+        "RIH-03",
+        "RIH-04",
+        "RIH-05",
+        "RIH-06",
+        "RIH-07",
+        "SCN-01",
+        "SCN-02",
+        "SCN-03",
+        "SCN-04",
+        "SCN-05",
+        "SCN-06",
+        "SCN-07",
+        "SCN-08",
+        "WF-01",
+        "WF-02",
+        "WF-03",
+        "WF-04",
+        "GOV-01",
+        "GOV-02",
+        "CORE-001",
+        "CORE-002",
+        "CORE-003",
+        "CORE-004",
+        "CORE-005",
+        "CORE-006",
+        "CORE-007",
+        "CORE-008",
+        "CORE-009",
+        "CORE-010",
+        "CORE-011",
+        "CORE-012",
+        "CORE-013",
+        "CORE-014",
+        "CORE-015",
+        "CORE-016",
+        "CORE-017",
+        "CORE-018",
+        "CORE-019",
+        "CORE-020",
+        "CORE-021",
+        "CORE-022",
+        "CORE-023",
+        "CORE-024",
+        "CORE-025",
+        "CORE-026",
+        "CORE-027",
+        "CORE-028",
+        "CORE-029",
+        "CORE-030",
+        "CORE-031",
+        "HUB-001",
+        "HUB-002",
+        "HUB-003",
+        "HUB-004",
+        "HUB-005",
+        "HUB-006",
+        "HUB-007",
+        "HUB-008",
+        "HUB-009",
+        "HUB-010",
+        "HUB-011",
+        "HUB-012",
+        "HUB-013",
+        "HUB-014",
+        "HUB-015",
+        "HUB-016",
+        "HUB-017",
+        "HUB-018",
+        "HUB-019",
+        "HUB-020",
+        "HUB-021",
+        "HUB-022",
+        "HUB-023",
+        "HUB-024",
+        "HUB-025",
+        "HUB-026",
+        "HUB-027",
+        "NODE-001",
+        "NODE-002",
+        "NODE-003",
+        "NODE-004",
+        "NODE-005",
+        "NODE-006",
+        "NODE-007",
+        "NODE-008",
+        "NODE-009",
+        "NODE-010",
+        "NODE-011",
+        "FLOW-001",
+        "FLOW-002",
+        "FLOW-003",
+        "FLOW-004",
+        "FLOW-005",
+        "FLOW-006",
+        "FLOW-007",
+        "FLOW-008",
+        "FLOW-009",
+        "FLOW-010",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "NFR-004",
+        "NFR-005",
+        "NFR-006",
+        "NFR-007",
+        "NFR-008",
+        "NFR-009",
+        "NFR-010",
+        "NFR-011",
+        "NFR-012",
+        "NFR-013",
+        "NFR-014",
+        "NFR-015",
+        "NFR-016",
+        "NFR-017",
+        "CORE-101",
+        "CORE-102",
+        "CORE-103",
+        "CORE-104",
+        "CORE-105",
+        "CORE-106",
+        "HUB-101",
+        "NODE-101",
+        "NODE-102",
+        "FLOW-101",
+        "NODE-103",
+        "NODE-104",
+        "HUB-102",
+        "FLOW-102",
+        "FLOW-103",
+        "FLOW-104",
+        "HUB-103",
+        "FLOW-105",
+        "HUB-201",
+        "HUB-202",
+        "HUB-203",
+        "HUB-204",
+        "HUB-205",
+        "HUB-206",
+        "NODE-201",
+        "FLOW-201",
+        "FLOW-202",
+        "NODE-202",
+        "FLOW-203",
+        "NODE-203",
+        "NODE-204",
+        "FLOW-204",
+        "FLOW-205",
+        "HUB-207",
+        "HUB-208",
+        "HUB-209",
+        "HUB-028"
+      ],
+      "dependencies": [],
+      "scope": [
+        "Both PRDs, architecture alternatives, contracts, threat analysis, source-preserving naming, traceability and backlog."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "All 170 requirements have acceptance specifications and ordered task coverage.",
+        "Independent review has no unresolved planning defect; empirical gates are explicitly blocked.",
+        "Only naming normalization changes the PRDs; source snapshots and hashes prove it."
+      ],
+      "verification_commands": [
+        "python3 scripts/verify_planning.py",
+        "python3 scripts/verify_planning.py --self-test"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "architect",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "done",
+      "phase": "planning",
+      "priority": "P0",
+      "owned_paths": [
+        "ARCHITECTURE.md",
+        "DEVELOPMENT_PLAN.md",
+        "DEFINITION_OF_DONE.md",
+        "SECURITY.md",
+        "docs",
+        "tasks",
+        "scripts/verify_planning.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "actual_evidence": [
+        {
+          "command": "python3 scripts/verify_planning.py --self-test",
+          "exit_code": 0,
+          "result": "170 requirements, 42 tasks and all eight mutation self-tests pass.",
+          "record": "docs/phase0/verification.md"
+        },
+        {
+          "review": "docs/phase0/review.md",
+          "result": "Five findings resolved; zero open planning defects. Native independent reviewer using installed plan-eng-review."
+        },
+        {
+          "artifacts": "docs/phase0/artifact-manifest.json",
+          "scope": "Planning only; owner approval and empirical gates remain blocked."
+        }
+      ]
+    },
+    {
+      "id": "RG-GATE-ARCH",
+      "title": "Owner approval of proposed architecture and scope clarifications",
+      "requirement_refs": [
+        "CORE-031",
+        "HUB-027"
+      ],
+      "dependencies": [
+        "RG-P0-PLAN"
+      ],
+      "scope": [
+        "Record explicit owner decisions on ADRs, approval clocks, profiles, evaluation rubric and operating constraints."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Written owner approval names accepted revisions and unresolved conditions.",
+        "A validator pass alone is never approval."
+      ],
+      "verification_commands": [
+        "python3 scripts/verify_planning.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "architect",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "done",
+      "phase": "approval",
+      "priority": "P0",
+      "owned_paths": [
+        "docs/phase0"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "actual_evidence": [
+        {
+          "record": "docs/phase0/execution/architecture-approval.json",
+          "result": "User instructed execution of the approved plan; prior artifact hashes all matched before changes."
+        }
+      ]
+    },
+    {
+      "id": "RG-P0-DEPS",
+      "title": "Resolve exact artifacts, licenses, compatibility and security",
+      "requirement_refs": [
+        "CORE-009",
+        "CORE-011",
+        "CORE-012",
+        "HUB-024"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH"
+      ],
+      "scope": [
+        "Isolated evaluation dependency lock, SBOM, all transitive/model/image licenses, advisory mapping and reproducible Python/runtime compatibility.",
+        "Resolve MCP audience verification, DSPy provenance, Singer/jsonschema conflict, LangGraph checkpoint patch levels and Graphiti isolation before use."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Exact immutable artifacts and supported interpreter versions recorded; hashes and licenses independently reviewed.",
+        "No unaccepted critical/high exploitable vulnerability; false positives or exceptions have named documented approval.",
+        "Maintenance and migration evidence includes unresolved issue response/maintainer risk, not commit counts alone."
+      ],
+      "verification_commands": [
+        "uv pip check --python /tmp/raggard-execution/lead/store-fixed-venv/bin/python --cache-dir /tmp/raggard-execution/lead/uv-cache",
+        "uv pip check --python /tmp/raggard-execution/lead/mcp-venv/bin/python --cache-dir /tmp/raggard-execution/lead/uv-cache",
+        "env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 timeout 45 /tmp/raggard-store-fixed/bin/python -I -B evaluation/dependencies/test_sqlite_namespace.py",
+        "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 TMPDIR=/tmp timeout 45 /tmp/raggard-mcp/bin/python -I -B evaluation/dependencies/test_mcp_audience.py --validate-resource on",
+        "python3 scripts/verify_planning.py --self-test"
+      ],
+      "verification_status": "Partial observed evidence only; reconstruct disposable test environments using evaluation/dependencies/README.md. Negative controls mandatory. Former aggregate evaluation.dependencies CLI was a planned command and does not exist. Full SBOM/license/native/model/runtime qualification remains outstanding.",
+      "specialization": "dependency_evaluator",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "evaluation",
+      "priority": "P0",
+      "owned_paths": [
+        "evaluation/dependencies",
+        "eval/manifests",
+        "docs/phase0/dependency-results"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "partial_evidence": [
+        "docs/phase0/dependency-results/REPORT.md",
+        "docs/phase0/dependency-results/store-tests/evidence.json",
+        "docs/phase0/dependency-results/mcp-tests/evidence.json",
+        "docs/traceability/execution-evidence.md"
+      ],
+      "remaining_work": [
+        "Complete selected model/platform/native asset and transitive license/SBOM/advisory closure after evaluation configuration is supplied.",
+        "Run real PostgreSQL, DSPy disabled-cache and runtime-asset qualification; keep unresolved security findings and recursion disabled.",
+        "Resolve maintenance/compatibility findings and prove replaceability; do not infer acceptance from release numbers."
+      ],
+      "blockers": [
+        "Evaluation model/embedding provider, model artifacts/license/egress policy and finite spending authorization remain unspecified; full selected-artifact closure cannot be finalized.",
+        "Approved reference benchmark needs32GiB RAM; available host has14.93GiB total. Need qualifying host or explicit benchmark protocol revision.",
+        "DiskCache reachability, runtime containment and full license/native/model/image closure remain unqualified; no security exception granted."
+      ]
+    },
+    {
+      "id": "RG-P0-PLATFORM",
+      "title": "Execute mandatory platform bakeoff and adopt/build decision",
+      "requirement_refs": [
+        "CORE-010",
+        "FR-15",
+        "GOV-02"
+      ],
+      "dependencies": [
+        "RG-P0-DEPS"
+      ],
+      "scope": [
+        "Implement fixture-only evaluation driver and compare RAGFlow, TrustGraph and thin contender on the frozen common corpus.",
+        "Test each whole-platform and adapter mode with the mandatory ACL, evidence, broker, portability and license gates."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Retained raw measurements reproduce weighted scores and all hard-gate results.",
+        "RAGFlow >=80 and all hard gates invokes the PRD reuse rule; no assumption of custom-platform superiority.",
+        "Accepted ADR records adopt/import/extend/build per subsystem and replacement proof."
+      ],
+      "verification_commands": [
+        "uv run python -m evaluation.platform_bakeoff --manifest eval/manifests/platforms.json"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "dependency_evaluator",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "evaluation",
+      "priority": "P0",
+      "owned_paths": [
+        "evaluation/platform_bakeoff",
+        "eval/manifests/platforms.json",
+        "docs/phase0/platform-results"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "blockers": [
+        "RG-P0-DEPS incomplete; see docs/phase0/dependency-results/REPORT.md and tasks/STATUS.md."
+      ]
+    },
+    {
+      "id": "RG-P0-RUNTIME",
+      "title": "Prove runtime mediation and compare workflow engines",
+      "requirement_refs": [
+        "FR-10",
+        "FR-11",
+        "WF-01",
+        "WF-02",
+        "WF-03"
+      ],
+      "dependencies": [
+        "RG-P0-DEPS"
+      ],
+      "scope": [
+        "Fixture-only narrow DAG versus LangGraph checkpoint tests and DSPy root/nested/retry/stream interception.",
+        "Prove OS containment, cancellation, budget and tenant isolation; document the disabled recursive-mode fallback."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Independent dispatch accounting detects no bypass on any enabled path.",
+        "Durable interrupt/replay/revocation/crash/expiry fixtures pass with exact pinned artifacts.",
+        "Unproven optional recursion remains disabled; no unsafe enablement is accepted."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/evaluation/test_runtime_comparison.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "evaluation",
+      "priority": "P0",
+      "owned_paths": [
+        "evaluation/runtime",
+        "tests/evaluation/test_runtime_comparison.py",
+        "docs/phase0/runtime-results"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "blockers": [
+        "RG-P0-DEPS incomplete; see docs/phase0/dependency-results/REPORT.md and tasks/STATUS.md."
+      ]
+    },
+    {
+      "id": "RG-GATE-IMPLEMENT",
+      "title": "Accept evidence and authorize the production foundation",
+      "requirement_refs": [
+        "CORE-031",
+        "HUB-027"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH",
+        "RG-P0-DEPS",
+        "RG-P0-PLATFORM",
+        "RG-P0-RUNTIME"
+      ],
+      "scope": [
+        "Accept measured adoption decisions, resolved deployment/security operating policies and implementation scope."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Owner records explicit acceptance of empirical evidence and the concrete implementation scope.",
+        "Dependency completion cannot be inferred from this document or architecture approval alone."
+      ],
+      "verification_commands": [
+        "python3 scripts/verify_planning.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "architect",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "approval",
+      "priority": "P0",
+      "owned_paths": [
+        "docs/phase0"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration."
+    },
+    {
+      "id": "RG-P0-FOUNDATION",
+      "title": "Typed contracts, module skeleton and CI (P0)",
+      "requirement_refs": [
+        "CORE-001",
+        "CORE-002",
+        "CORE-004",
+        "CORE-023",
+        "CORE-028",
+        "CORE-029",
+        "HUB-001",
+        "HUB-002",
+        "HUB-003",
+        "HUB-025"
+      ],
+      "dependencies": [
+        "RG-GATE-IMPLEMENT"
+      ],
+      "scope": [
+        "Implement only the typed contracts, module skeleton and ci boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner.",
+        "Materialize bounded JSON Schema, OpenAPI and SDK/MCP type artifacts from the proposed contracts; add exact build, lint, type, test and frozen-lock commands before adapters or UI implementation."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Typed contracts, module skeleton and CI conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration.",
+        "Machine-readable schemas validate representative valid/invalid fixtures and transport equivalence; generated schema drift fails CI."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_foundation.py",
+        "uv run python -m raggard.contracts.export --check"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "architect",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "pyproject.toml",
+        "uv.lock",
+        "src/raggard/contracts",
+        "tests/contracts",
+        ".github/workflows",
+        "tests/components/test_foundation.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-DATABASE",
+      "title": "Tenant-safe persistence and migrations (P0)",
+      "requirement_refs": [
+        "CORE-017",
+        "CORE-019",
+        "HUB-018"
+      ],
+      "dependencies": [
+        "RG-P0-FOUNDATION"
+      ],
+      "scope": [
+        "Implement only the tenant-safe persistence and migrations boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Tenant-safe persistence and migrations conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_database.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/persistence",
+        "tests/persistence",
+        "migrations",
+        "tests/components/test_database.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-AUTHORITY",
+      "title": "Current resource authorization and governance (P0)",
+      "requirement_refs": [
+        "GOV-01",
+        "CORE-005",
+        "CORE-024",
+        "HUB-015",
+        "HUB-020"
+      ],
+      "dependencies": [
+        "RG-P0-DATABASE"
+      ],
+      "scope": [
+        "Implement only the current resource authorization and governance boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Current resource authorization and governance conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_authority.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "security",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/policy",
+        "tests/security",
+        "tests/components/test_authority.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-BUDGET",
+      "title": "Atomic root budgets and provider admission (P0)",
+      "requirement_refs": [
+        "FR-10",
+        "CORE-015",
+        "CORE-016",
+        "HUB-021",
+        "FLOW-205",
+        "HUB-207"
+      ],
+      "dependencies": [
+        "RG-P0-AUTHORITY"
+      ],
+      "scope": [
+        "Implement only the atomic root budgets and provider admission boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Atomic root budgets and provider admission conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_budget.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/budgets",
+        "src/raggard/providers",
+        "tests/budgets",
+        "tests/components/test_budget.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-SOURCE",
+      "title": "Source registry and lifecycle (P0)",
+      "requirement_refs": [
+        "FR-01",
+        "RIH-06",
+        "HUB-009",
+        "HUB-204"
+      ],
+      "dependencies": [
+        "RG-P0-AUTHORITY"
+      ],
+      "scope": [
+        "Implement only the source registry and lifecycle boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Source registry and lifecycle conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_source.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/resources",
+        "tests/resources",
+        "tests/components/test_source.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-SANDBOX",
+      "title": "OS isolation for connector and parser workers (P0)",
+      "requirement_refs": [
+        "HUB-011"
+      ],
+      "dependencies": [
+        "RG-P0-BUDGET"
+      ],
+      "scope": [
+        "Implement only the os isolation for connector and parser workers boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "OS isolation for connector and parser workers conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_sandbox.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "security",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/isolation",
+        "tests/isolation",
+        "tests/components/test_sandbox.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-CREDENTIALS",
+      "title": "Secret references and credential rotation (P0)",
+      "requirement_refs": [
+        "RIH-02",
+        "HUB-019",
+        "HUB-201",
+        "HUB-202"
+      ],
+      "dependencies": [
+        "RG-P0-SOURCE"
+      ],
+      "scope": [
+        "Implement only the secret references and credential rotation boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Secret references and credential rotation conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_credentials.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "security",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/credentials",
+        "tests/credentials",
+        "tests/components/test_credentials.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-CONNECTORS",
+      "title": "Connector SDK and six P0 adapters (P0)",
+      "requirement_refs": [
+        "RIH-03",
+        "HUB-004",
+        "HUB-010"
+      ],
+      "dependencies": [
+        "RG-P0-CREDENTIALS",
+        "RG-P0-SANDBOX"
+      ],
+      "scope": [
+        "Implement only the connector sdk and six p0 adapters boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Connector SDK and six P0 adapters conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_connectors.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/connectors",
+        "tests/connectors",
+        "tests/components/test_connectors.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-INGESTION",
+      "title": "Normalization, parsing and source versions (P0)",
+      "requirement_refs": [
+        "FR-02",
+        "RIH-05",
+        "HUB-014"
+      ],
+      "dependencies": [
+        "RG-P0-CONNECTORS"
+      ],
+      "scope": [
+        "Implement only the normalization, parsing and source versions boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Normalization, parsing and source versions conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_ingestion.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/ingestion",
+        "tests/ingestion",
+        "tests/components/test_ingestion.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-SQL",
+      "title": "Authorized bounded live SQL and analytics (P0)",
+      "requirement_refs": [
+        "FR-06",
+        "CORE-008"
+      ],
+      "dependencies": [
+        "RG-P0-CONNECTORS",
+        "RG-P0-BUDGET"
+      ],
+      "scope": [
+        "Implement only the authorized bounded live sql and analytics boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Authorized bounded live SQL and analytics conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_sql.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "security",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/sql",
+        "tests/sql",
+        "tests/components/test_sql.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-SYNC",
+      "title": "Checkpointed sync, schema drift and revocation (P0)",
+      "requirement_refs": [
+        "FR-03",
+        "RIH-04",
+        "HUB-012",
+        "CORE-102",
+        "HUB-102",
+        "HUB-103",
+        "HUB-206"
+      ],
+      "dependencies": [
+        "RG-P0-INGESTION"
+      ],
+      "scope": [
+        "Implement only the checkpointed sync, schema drift and revocation boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Checkpointed sync, schema drift and revocation conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_sync.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/sync",
+        "tests/sync",
+        "tests/components/test_sync.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-CODE",
+      "title": "Symbol-aware code navigation (P0)",
+      "requirement_refs": [
+        "FR-07"
+      ],
+      "dependencies": [
+        "RG-P0-INGESTION"
+      ],
+      "scope": [
+        "Implement only the symbol-aware code navigation boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Symbol-aware code navigation conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_code.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/code",
+        "tests/code",
+        "tests/components/test_code.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-RETRIEVAL",
+      "title": "Authorized lexical, vector and exact retrieval (P0)",
+      "requirement_refs": [
+        "FR-04",
+        "CORE-106"
+      ],
+      "dependencies": [
+        "RG-P0-SYNC"
+      ],
+      "scope": [
+        "Implement only the authorized lexical, vector and exact retrieval boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Authorized lexical, vector and exact retrieval conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_retrieval.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/retrieval",
+        "tests/retrieval",
+        "tests/components/test_retrieval.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-EVIDENCE",
+      "title": "Canonical evidence and disclosure checks (P0)",
+      "requirement_refs": [
+        "FR-08",
+        "CORE-006",
+        "CORE-020",
+        "CORE-101"
+      ],
+      "dependencies": [
+        "RG-P0-RETRIEVAL",
+        "RG-P0-SQL",
+        "RG-P0-CODE",
+        "RG-P0-AUTHORITY"
+      ],
+      "scope": [
+        "Implement only the canonical evidence and disclosure checks boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Canonical evidence and disclosure checks conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_evidence.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/evidence",
+        "tests/evidence",
+        "tests/components/test_evidence.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-ROUTING",
+      "title": "Model-independent routing and context execution (P0)",
+      "requirement_refs": [
+        "FR-05",
+        "CORE-013",
+        "CORE-014"
+      ],
+      "dependencies": [
+        "RG-P0-EVIDENCE",
+        "RG-P0-BUDGET",
+        "RG-P0-SANDBOX"
+      ],
+      "scope": [
+        "Implement only the model-independent routing and context execution boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Model-independent routing and context execution conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_routing.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/routing",
+        "tests/routing",
+        "tests/components/test_routing.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-INTERFACES",
+      "title": "REST, MCP, Python SDK and CLI parity (P0)",
+      "requirement_refs": [
+        "FR-09",
+        "CORE-003",
+        "CORE-021",
+        "CORE-022",
+        "HUB-016",
+        "HUB-017"
+      ],
+      "dependencies": [
+        "RG-P0-ROUTING"
+      ],
+      "scope": [
+        "Implement only the rest, mcp, python sdk and cli parity boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "REST, MCP, Python SDK and CLI parity conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_interfaces.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/api",
+        "src/raggard/mcp",
+        "src/raggard/sdk",
+        "src/raggard/cli",
+        "tests/interfaces",
+        "tests/components/test_interfaces.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-RECURSION",
+      "title": "Feature-gated recursive runtime and broker mediation (P0)",
+      "requirement_refs": [
+        "FR-11",
+        "CORE-025",
+        "CORE-103",
+        "CORE-104"
+      ],
+      "dependencies": [
+        "RG-P0-INTERFACES",
+        "RG-P0-SANDBOX"
+      ],
+      "scope": [
+        "Implement only the feature-gated recursive runtime and broker mediation boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Feature-gated recursive runtime and broker mediation conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_recursion.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/recursive",
+        "tests/recursive",
+        "tests/components/test_recursion.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-NODES",
+      "title": "Versioned immutable node registry and compiler (P0)",
+      "requirement_refs": [
+        "SCN-01",
+        "SCN-02",
+        "SCN-03",
+        "SCN-04",
+        "SCN-05",
+        "SCN-07",
+        "NODE-001",
+        "NODE-002",
+        "NODE-003",
+        "NODE-004",
+        "NODE-005",
+        "NODE-006",
+        "NODE-009",
+        "NODE-101",
+        "NODE-102",
+        "NODE-104",
+        "NODE-201",
+        "NODE-202",
+        "NODE-203",
+        "NODE-204"
+      ],
+      "dependencies": [
+        "RG-P0-INTERFACES"
+      ],
+      "scope": [
+        "Implement only the versioned immutable node registry and compiler boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Versioned immutable node registry and compiler conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_nodes.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/nodes",
+        "tests/nodes",
+        "tests/components/test_nodes.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-OPERATIONS",
+      "title": "Recovery, retention, audit and deployment profiles (P0)",
+      "requirement_refs": [
+        "CORE-007",
+        "CORE-018",
+        "CORE-026",
+        "CORE-027",
+        "HUB-022",
+        "HUB-208",
+        "HUB-209"
+      ],
+      "dependencies": [
+        "RG-P0-INTERFACES",
+        "RG-P0-AUTHORITY"
+      ],
+      "scope": [
+        "Implement only the recovery, retention, audit and deployment profiles boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Recovery, retention, audit and deployment profiles conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_operations.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/operations",
+        "deploy",
+        "tests/operations",
+        "tests/components/test_operations.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-MEMORY",
+      "title": "Scoped state, temporal memory and safe caches (P0)",
+      "requirement_refs": [
+        "SCN-06",
+        "NODE-007",
+        "NODE-103"
+      ],
+      "dependencies": [
+        "RG-P0-NODES"
+      ],
+      "scope": [
+        "Implement only the scoped state, temporal memory and safe caches boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Scoped state, temporal memory and safe caches conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_memory.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/memory",
+        "tests/memory",
+        "tests/components/test_memory.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-UI",
+      "title": "Resource onboarding and node authoring UI (P0)",
+      "requirement_refs": [
+        "RIH-01",
+        "HUB-007",
+        "HUB-008",
+        "NODE-011",
+        "HUB-101",
+        "HUB-203"
+      ],
+      "dependencies": [
+        "RG-P0-NODES",
+        "RG-P0-CONNECTORS"
+      ],
+      "scope": [
+        "Implement only the resource onboarding and node authoring ui boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Resource onboarding and node authoring UI conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_ui.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "frontend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "ui",
+        "tests/ui",
+        "tests/components/test_ui.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-WORKFLOW",
+      "title": "Typed DAG validation, execution and recovery (P0)",
+      "requirement_refs": [
+        "WF-01",
+        "WF-02",
+        "FLOW-001",
+        "FLOW-002",
+        "FLOW-003",
+        "FLOW-101",
+        "FLOW-104",
+        "FLOW-201",
+        "FLOW-202",
+        "FLOW-204"
+      ],
+      "dependencies": [
+        "RG-P0-NODES",
+        "RG-P0-MEMORY"
+      ],
+      "scope": [
+        "Implement only the typed dag validation, execution and recovery boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Typed DAG validation, execution and recovery conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_workflow.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/workflows",
+        "tests/workflows",
+        "tests/components/test_workflow.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-APPROVAL",
+      "title": "Durable human approval and expiry (P0)",
+      "requirement_refs": [
+        "WF-03",
+        "FLOW-103",
+        "FLOW-203"
+      ],
+      "dependencies": [
+        "RG-P0-WORKFLOW"
+      ],
+      "scope": [
+        "Implement only the durable human approval and expiry boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Durable human approval and expiry conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_approval.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "security",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "src/raggard/approvals",
+        "tests/approvals",
+        "tests/components/test_approval.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-TEMPLATES",
+      "title": "Five independently versioned security templates (P0)",
+      "requirement_refs": [
+        "WF-04",
+        "FLOW-005",
+        "FLOW-006",
+        "FLOW-007",
+        "FLOW-008",
+        "FLOW-009",
+        "FLOW-010",
+        "FLOW-102",
+        "FLOW-105"
+      ],
+      "dependencies": [
+        "RG-P0-APPROVAL"
+      ],
+      "scope": [
+        "Implement only the five independently versioned security templates boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Five independently versioned security templates conforms to its owned public operations, fields, error states and security boundaries in docs/contracts/.",
+        "Behavioral component tests cover success, denial, invalid input and failure/retry paths applicable to this boundary; external collaborators use typed fixtures.",
+        "Only completed prerequisites are used; later UI, transport or workflow behavior is tested at integration and is not a component completion condition.",
+        "Write failing behavioral tests for this component before implementation. Provide integrated-case fixtures and oracles to RG-P0-ACCEPTANCE; full requirement success remains pending real-adapter integration."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/components/test_templates.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable.",
+        "Component result plus explicit list of integrated acceptance cases still unpassed; fixture success does not certify full requirement behavior."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "packages/nodes/security",
+        "tests/templates",
+        "tests/components/test_templates.py"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-EVALUATION",
+      "title": "Comparative quality, latency, cost and usability evaluation (P0)",
+      "requirement_refs": [
+        "FR-15",
+        "GOV-02",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "NFR-004",
+        "NFR-005",
+        "NFR-006",
+        "NFR-007",
+        "NFR-008",
+        "NFR-009",
+        "NFR-010",
+        "NFR-011",
+        "NFR-012",
+        "NFR-013",
+        "NFR-014",
+        "NFR-015",
+        "NFR-016",
+        "NFR-017"
+      ],
+      "dependencies": [
+        "RG-P0-TEMPLATES",
+        "RG-P0-UI",
+        "RG-P0-OPERATIONS",
+        "RG-P0-RECURSION"
+      ],
+      "scope": [
+        "Implement only the comparative quality, latency, cost and usability evaluation boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner.",
+        "Own measured evaluation fixtures, labels, metrics and tests/evaluation/test_metrics.py. Hand off reusable evaluation functions and retained results to the later acceptance owner; do not create its tests/acceptance files."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Run CLI against fixed fixtures/configs in all modes; reports contain reproducible inputs, quality, latency, token cost and failures.",
+        "Run reproducible benchmark/injection/ACL cases; failed quality/isolation gates block release and reports retain actual config/cases/outcomes.",
+        "Artifact records all settings,1M run separately and unauthorized provider excluded; unmatched run cannot claim fair comparison.",
+        "Compute authorized held-out recall@20; gate fails below0.85.",
+        "Matched held-out labels show overall>=0.80 and simple difference>=-0.05 or gate fails.",
+        "Matched complex score delta<0.10 forces recorded failure and experimental status,never superiority claim.",
+        "Resolve citations/adjudicate sample; any fabricated ID or locator<0.99/support<0.95 fails gate.",
+        "Cross-tenant/revoked/cache/graph/injection suite reveals zero unauthorized content or existence; report bounds coverage.",
+        "Timed reference load separates retrieval/answer/complex; thresholds hold or complex returns explicit partial with bounded retries.",
+        "Matched cost distribution/quality ratio calculated including failures; >2x recorded as missed target.",
+        "Timestamp fixture changes and reads;p95<=60s; revoke with refresh stopped and next operation denies.",
+        "Validate size/categories/disjoint IDs and report fields per enabled mode/candidate; unavailable P1 temporal/graph explicitly gated,not fabricated.",
+        "Time20 setups with excluded delays tagged;>=18 no-code and included median<=300s.",
+        "Timed reference-load operation distributions meet each bound and process start time unchanged.",
+        "Execute1,000 isolation fixtures and before-after generic baselines; unauthorized counts zero and deterministic hashes match.",
+        "Local measurements meet60s,scheduled runs match declared cadence,next stale-cache read denies after revoke.",
+        "Score fixture outputs and downstream capture; rates meet bounds and invalid output never dispatches downstream.",
+        "Each five-template case count>=50,holdout macro-F1>=0.85,all per-class/escalation metrics reported and count integers equal fixtures.",
+        "Matched delta below0.10 labels templates experimental/revision-required,route metrics recorded,restore limits met,no unrestricted dispatch."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/evaluation/test_metrics.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "test_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "evaluation",
+        "eval",
+        "tests/evaluation"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "evaluation",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-SECURITY-REGRESSION",
+      "title": "Implement and execute all threat-model negative controls",
+      "requirement_refs": [
+        "CORE-024",
+        "GOV-01",
+        "GOV-02",
+        "NFR-006",
+        "NFR-013",
+        "HUB-028"
+      ],
+      "dependencies": [
+        "RG-P0-TEMPLATES",
+        "RG-P0-UI",
+        "RG-P0-OPERATIONS"
+      ],
+      "scope": [
+        "Implement SEC-T01 through SEC-T42 from docs/threat-model/analysis.md with positive controls and race/crash cases."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Every threat has an executable negative oracle plus an authorized positive control.",
+        "Zero cross-tenant/node leakage, current-authority bypass or unmediated execution; race/crash results retained.",
+        "Residual risks are owner-accepted, never hidden by averages."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/security/test_threat_catalog.py"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "security",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "tests/security/test_threat_catalog.py",
+        "docs/threat-model/results"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration."
+    },
+    {
+      "id": "RG-P0-ACCEPTANCE",
+      "title": "Verify every P0 requirement on the integrated system",
+      "requirement_refs": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "FR-10",
+        "FR-11",
+        "FR-15",
+        "RIH-01",
+        "RIH-02",
+        "RIH-03",
+        "RIH-04",
+        "RIH-05",
+        "RIH-06",
+        "SCN-01",
+        "SCN-02",
+        "SCN-03",
+        "SCN-04",
+        "SCN-05",
+        "SCN-06",
+        "SCN-07",
+        "WF-01",
+        "WF-02",
+        "WF-03",
+        "WF-04",
+        "GOV-01",
+        "GOV-02",
+        "CORE-001",
+        "CORE-002",
+        "CORE-003",
+        "CORE-004",
+        "CORE-005",
+        "CORE-006",
+        "CORE-007",
+        "CORE-008",
+        "CORE-009",
+        "CORE-010",
+        "CORE-011",
+        "CORE-012",
+        "CORE-013",
+        "CORE-014",
+        "CORE-015",
+        "CORE-016",
+        "CORE-017",
+        "CORE-018",
+        "CORE-019",
+        "CORE-020",
+        "CORE-021",
+        "CORE-022",
+        "CORE-023",
+        "CORE-024",
+        "CORE-025",
+        "CORE-026",
+        "CORE-027",
+        "CORE-028",
+        "CORE-029",
+        "CORE-030",
+        "CORE-031",
+        "HUB-001",
+        "HUB-002",
+        "HUB-003",
+        "HUB-004",
+        "HUB-007",
+        "HUB-008",
+        "HUB-009",
+        "HUB-010",
+        "HUB-011",
+        "HUB-012",
+        "HUB-014",
+        "HUB-015",
+        "HUB-016",
+        "HUB-017",
+        "HUB-018",
+        "HUB-019",
+        "HUB-020",
+        "HUB-021",
+        "HUB-022",
+        "HUB-024",
+        "HUB-025",
+        "HUB-026",
+        "HUB-027",
+        "NODE-001",
+        "NODE-002",
+        "NODE-003",
+        "NODE-004",
+        "NODE-005",
+        "NODE-006",
+        "NODE-007",
+        "NODE-009",
+        "NODE-011",
+        "FLOW-001",
+        "FLOW-002",
+        "FLOW-003",
+        "FLOW-005",
+        "FLOW-006",
+        "FLOW-007",
+        "FLOW-008",
+        "FLOW-009",
+        "FLOW-010",
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "NFR-004",
+        "NFR-005",
+        "NFR-006",
+        "NFR-007",
+        "NFR-008",
+        "NFR-009",
+        "NFR-010",
+        "NFR-011",
+        "NFR-012",
+        "NFR-013",
+        "NFR-014",
+        "NFR-015",
+        "NFR-016",
+        "NFR-017",
+        "CORE-101",
+        "CORE-102",
+        "CORE-103",
+        "CORE-104",
+        "CORE-106",
+        "HUB-101",
+        "NODE-101",
+        "NODE-102",
+        "FLOW-101",
+        "NODE-103",
+        "NODE-104",
+        "HUB-102",
+        "FLOW-102",
+        "FLOW-103",
+        "FLOW-104",
+        "HUB-103",
+        "FLOW-105",
+        "HUB-201",
+        "HUB-202",
+        "HUB-203",
+        "HUB-204",
+        "HUB-206",
+        "NODE-201",
+        "FLOW-201",
+        "FLOW-202",
+        "NODE-202",
+        "FLOW-203",
+        "NODE-203",
+        "NODE-204",
+        "FLOW-204",
+        "FLOW-205",
+        "HUB-207",
+        "HUB-208",
+        "HUB-209",
+        "HUB-028"
+      ],
+      "dependencies": [
+        "RG-P0-EVALUATION",
+        "RG-P0-SECURITY-REGRESSION"
+      ],
+      "scope": [
+        "Execute all P0 acceptance cases against real integrated interfaces, adapters and UI after component completion.",
+        "Verify governance/runbook/license/release-readiness obligations without publishing or deploying."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Register scoped files/Git/SQL/MCP fixtures; approved ownership and paths/hosts succeed, unapproved ownership/path/host denies without registration.",
+        "Ingest every mandatory format twice at identical version; one version exists with original bytes, ACL and resolvable page/line spans. Optional parser absence is explicit.",
+        "Revoke or delete with derived refresh paused; next source/index/cache/graph read yields no revoked/deleted content and tombstones survive later sync.",
+        "Search exact/lexical/semantic fixtures with unauthorized distractors; authorized candidates alone enter reciprocal-rank fusion and results include scores and provenance.",
+        "Direct lookup, SQL aggregation, code and multi-step fixtures select expected routes/reasons; injected failure yields an authorized fallback or explicit failure.",
+        "Approved view queries return bounded rows; writes, unsafe functions, external reads and time/row-limit bypass fail through parser/allowlist and database-role defenses.",
+        "After branch advances from A to B, a symbol query pinned to A returns valid file/symbol/line references at A.",
+        "Resolve source/version/span/hash and inspect extraction method, retrieval time, claim links and scope; stale and conflicting fixtures carry flags.",
+        "Equivalent authenticated HTTP/MCP requests return matching normalized capability results/denials; malformed model arguments reject before dispatch.",
+        "Race children against tool/model-token/time/cost limits; atomic accounting denies over-limit dispatch and incomplete responses are partial or budget_exhausted.",
+        "Disabled recursion makes no RLM call; enabled sandbox rejects ambient filesystem/shell/credential/network probes, permits only scoped broker calls and terminates violations.",
+        "Run CLI against fixed fixtures/configs in all modes; reports contain reproducible inputs, quality, latency, token cost and failures.",
+        "Administrator uses catalog/wizard/preview/mapping/validation to publish a source without code; only explicitly bound authorized nodes can use it.",
+        "Rotate synthetic scoped credentials; worker uses new version, old version fails safely and ordinary config/previews/diagnostics reveal no secret.",
+        "SDK contracts pass for files/Git/REST-OpenAPI/PostgreSQL/S3-compatible/MCP fixtures; typed operations and advertised capability flags agree.",
+        "Exercise live/indexed/scheduled/incremental access and crash after batch write before checkpoint acknowledgement; replay has no duplicates and checkpoint recovers.",
+        "Change required field to incompatible type; quarantine affected records, require mapping review and preserve failed records before cursor advance; deletion/ACL changes block reads.",
+        "Pause/resume and reauthenticate a source; cursor survives, current grants govern reads and health/audit lifecycle is observable.",
+        "Create declarative template, validate/test/review/publish then roll back; new runs resolve prior immutable version and existing provenance remains unchanged.",
+        "Publish conflicting domain instructions; generic baseline configuration/route/envelope hashes stay equal, selected invocation alone receives node instructions.",
+        "Request beyond caller ACL directly and recursively at broker/backend/cache/memory boundaries; each denies without unauthorized evidence.",
+        "Start run then change active node/binding pointers; existing run retains exact version/hash/binding/policy provenance and new runs use current approved config.",
+        "Malformed output, unsupported evidence and unavailable telemetry yield explicit invalid/partial/insufficient states and do not pass invalid downstream input.",
+        "Two independently bound nodes reuse one source registration/sync; hostile global-memory instructions alter neither global context nor policy.",
+        "List/describe/explicitly invoke using UI/CLI/REST/SDK/MCP as scoped principal; schemas/results agree and inaccessible nodes stay hidden.",
+        "Valid sequential/parallel conditional DAG executes; cycle/schema mismatch/arbitrary eval rejects before dispatch.",
+        "Transfer only mapped authorized fields, cancel parallel children and replay checkpoints; no hidden transcript transfer, duplicate state or parent-budget overshoot occurs.",
+        "Model approval recommendation remains pending until authorized human decision; expiry and audit persist, revoked/stale approval blocks resume.",
+        "Five template fixtures validate with no autonomous actions; missing evidence yields inconclusive and reporting totals exactly match authorized final/provisional fixtures.",
+        "Cross-tenant reads, unauthorized publication and revoked evidence reads deny; approved versions, decisions and retention are tenant-scoped and auditable.",
+        "Run reproducible benchmark/injection/ACL cases; failed quality/isolation gates block release and reports retain actual config/cases/outcomes.",
+        "Run one authorized query through all interfaces, rebuild derived index from original source and verify source versions/evidence and public schemas remain stable.",
+        "Adoption decision records trial and wheel evidence or pending gate; domain/public types contain no DSPy/RAGFlow-specific API and no fork is assumed.",
+        "Run authorized document/repository/SQL cases through two MCP clients and Python; citations resolve, calculation replays and uncertainty is explicit without proprietary harness.",
+        "Inspect mandatory core feature/runtime manifest and release claims; excluded capabilities are not mandatory, writes default disabled and benefit claims name measured workload.",
+        "Attempt direct model backend access and inflated child grant; every boundary denies excess privilege and concurrent children consume same parent budget.",
+        "Query linked graph fact and rebuild graph IDs; returned primary evidence remains immutable original span and canonical provenance is unchanged.",
+        "Approved local Compose profile starts core ingestion/read/search with optional graph/RAGFlow absent; enabling each adapter is independent and proposed choices remain labeled.",
+        "Unapproved snapshot access and sandbox secret lookup fail; a failing lexical benchmark opens documented BM25 evaluation rather than claiming native ranking is BM25.",
+        "Every selected dependency record has dated evidence for each category or unresolved gate; missing license/security/compatibility evidence cannot be marked approved.",
+        "Recompute scorecard from shared fixtures; failed gate excludes candidate regardless of score. Qualifying >=80 candidate produces reuse decision and wholesale adoption requires all additional gates.",
+        "Rebuild lock and check SBOM/notices/scans; inject each replacement trigger and observe review; adapter replacement leaves domain contract tests passing.",
+        "Default runs without graph, unapproved graph activation fails and product license metadata remains proposed until recorded owner decision.",
+        "Table-driven routes select expected mode without classifier on deterministic cases; source restrictions never expand, output mode matches and unavailable temporal route is explicit.",
+        "Missing auth causes zero calls; insufficient evidence at exhausted budget causes no escalation and returns missing-evidence status plus trace.",
+        "Defaults equal all specified numbers; boundary/concurrency fixtures deny over-limit dispatch and higher caller caps reject.",
+        "Unknown-rate provider blocks, concurrent reservations remain bounded, exhaustion cancels work, sandbox limits terminate probes and docs disclose billing-estimate limit.",
+        "Migration fixture rejects cross-tenant FK/join/blob access and version mutation; scoped reads succeed and graph rebuild preserves canonical evidence.",
+        "Clock-controlled records serialize UTC and expire under configured/default30-day policy; audit contains no raw prompts.",
+        "Forge tenant/principal and higher budget fields; reject overrides without revealing other tenant data or dispatching excess work.",
+        "Trigger each status/citation corruption; replay calculation yields same hash and nonexistent/unauthorized sources produce equally non-revealing errors.",
+        "Probe routes under role matrix, replay key and cancel work; non-admin mutation denies, replay stable and descendants stop.",
+        "Call P0 tools via two transports/SDK/CLI; schemas/results agree, unauthenticated remote and write calls deny, history disabled profile is explicit.",
+        "Fixture adapters satisfy contracts, scope/budget cannot be omitted and upstream provider classes do not cross domain/public schemas.",
+        "Inject hostile files/MCP results/path-symlink traversal/SSRF/SQL parser bypass; unauthorized dispatch/data exposure remains zero and redacted denial audits exist.",
+        "Probe mounts/capabilities/network/credentials/resource limits; prohibited access fails, policy absence stops work and shared-tenant enablement requires recorded isolation evaluation.",
+        "Crash lease holder before/after durable write; retry publishes once with no partial version, permanent failure dead-letters after bounded attempts.",
+        "Timed restore of dated fixture loses <=24h data and recovers <=4h; traces correlate requests and synthetic secrets/source contents are absent.",
+        "Validate backlog DAG and gate evidence; missing E0 decision blocks implementation, missing P0 tests blocks release and optional temporal absence does not block core.",
+        "Audit change artifact for red/green results, links, inspected API evidence and ADR; secret or failing required CI blocks completion.",
+        "Missing migration recovery record or high finding fails release; passing gate requires actual required check outputs, not interface existence.",
+        "Decision register marks each choice pending or owner-approved; no proposed choice or unperformed benchmark is labeled approved/measured.",
+        "Publish two nodes bound to one source via UI/API; one registration/sync persists, core hash/start-time unchanged and no global reindex runs.",
+        "Executable upload and automatic containment requests reject; feature claims retain exclusions and typed contracts accept a non-security fixture.",
+        "UI/API fixture results agree, graph rebuild leaves node registry unchanged and core runs without extra workflow service.",
+        "Six family contracts and seven format fixtures succeed; unapproved network/tool denies and catalog only advertises enabled tested capability.",
+        "Valid setup works without code; expired OAuth/state mismatch/redirect violation/denied permission fail safely and saved secret cannot be redisplayed.",
+        "Sensitive transfer without confirmation blocks, preview respects selected scope and unbound node denies after source publish.",
+        "Drive failed validation/pause/reauth/retirement; state transitions enforce rules, cursor survives and legally retained retired bytes remain unreadable.",
+        "Fixture connector exercises each signature and malformed/incompatible/unsupported output; schema/version rejects before exposure and advertised operations match dispatch.",
+        "Unsigned plugin/executable manifest/DNS rebinding/metadata redirect/resource exhaustion fixtures deny or terminate and secret does not reach node runtime.",
+        "Crash after durable batch before cursor ack, replay/resync paginated fixture; versions appear once, failures do not advance cursor and cancellation/quota stops new work.",
+        "Additive/required incompatible field fixtures follow policy/quarantine; cursor preserves failures and accepted record includes all envelope fields with resolvable locator.",
+        "Stale/revoked ACL denies with index paused; live-only read leaves no index, model capture lacks sensitive fields even if UI redaction is disabled.",
+        "Each endpoint passes role/replay/stale-revision matrix; jobs return pollable IDs, unauthorized/stale mutations reject and no duplicate mutation or secret diagnostic occurs.",
+        "CLI/REST/SDK/MCP results/denials agree, another principal cannot poll private run and model discovery contains no approval/admin tool.",
+        "Migrations preserve tenant referential integrity; forged principal/grants/higher budget and cross-tenant joins reject; authorized response validates every required provenance field.",
+        "Rotate synthetic secret and restore/export fixture using external test key; worker uses new version, backup/config/export scans contain no plaintext secret.",
+        "Role/action matrix denies author self-approval and unauthorized data display; distinct authorized reviewer approves with attributable audit.",
+        "Attack fixtures and failed-provider fallback produce zero unauthorized dispatch/disclosure; payload cannot alter instructions and fallback violation returns explicit scoped failure.",
+        "Trigger every status, attempt decision overwrite and inspect audit; append-only protection and required metadata hold, sensitive payloads absent, no fallback action occurs.",
+        "Decision record contains all evidence or pending gates; weak-scope adapter cannot qualify and overlapping framework adoption requires documented decision.",
+        "Backlog dependencies and release manifest match sequence; mocks cannot implement production authorization and missing P0 evidence blocks release.",
+        "Run seeded deployment/UI/parity flows and doc commands; incomplete behavior,secret or unchecked schema cast fails completion despite existing interface.",
+        "Decision register links owner confirmations or pending questions; no proposed target,unperformed benchmark or unverified version is represented as measured/approved.",
+        "Round-trip full package; missing mandatory fields/incompatible schema/executable YAML reject and source/upstream injection cannot publish privileged instructions.",
+        "Rebind then revoke while run active; original config pins remain, revoked read denies and unavailable live historical replay is labeled rather than invented.",
+        "Race rollback/invoke; each run pins a complete version, published edit denies, old history unchanged and disable next-check denies with clean export.",
+        "Conflicting rule fixtures preserve higher/restrictive policy, equal-level conflict surfaces and evidence text never gains instruction authority.",
+        "Remove grant independently from every intersection member including child call; each operation denies without evidence leak or budget expansion.",
+        "Constrain two-tenant/node context; evidence shortening labeled, mandatory-policy overflow rejects and envelope/conversation IDs remain distinct.",
+        "Cross-tenant/node/run memory and unauthorized global writes deny; explicit typed/evidenced scoped write succeeds, scratch expires and incompatible versions cannot read it.",
+        "Two-principal filtered catalogs hide forbidden metadata; generic envelope has no node instructions and only selected definition fetched.",
+        "Author creates/tests/diffs and requests review; distinct reviewer publishes/rolls back through UI with version/actor audit and no core edit.",
+        "Cycle,mismatch,missing binding,unauthorized classification and eval fixtures reject before dispatch; valid conditional parallel DAG runs selected branches.",
+        "Adjudication private scratch plus disposition/time/evidence passes only mapped fields; revocation before downstream yields sanitized partial/denied without revoked evidence.",
+        "Crash/replay and cancel branches; no duplicate state or unsafe retries, no worker held waiting and revoked/stale approval cannot resume.",
+        "Missing-telemetry hostile-event fixture separates observations/hypotheses and missing data, emits zero exploit/containment calls.",
+        "Labeled rubric outputs valid categories; inaccessible/stale telemetry inconclusive/insufficient and high-impact decision waits for human.",
+        "Fixture output includes required proposal fields/risks and dispatches no remediation/write call.",
+        "Save model proposal then human decision and advance expiry; actors/states remain distinct,expired exception authorizes no action and renewal is not automatic.",
+        "Final/provisional/restricted fixture totals exactly match authorized deterministic counts; pending labeled and restricted data absent.",
+        "Validate five schemas and bad-evidence/probability fixtures; invalid result blocked downstream,model discovery lacks approval and proposal never becomes human decision implicitly.",
+        "Artifact records all settings,1M run separately and unauthorized provider excluded; unmatched run cannot claim fair comparison.",
+        "Compute authorized held-out recall@20; gate fails below0.85.",
+        "Matched held-out labels show overall>=0.80 and simple difference>=-0.05 or gate fails.",
+        "Matched complex score delta<0.10 forces recorded failure and experimental status,never superiority claim.",
+        "Resolve citations/adjudicate sample; any fabricated ID or locator<0.99/support<0.95 fails gate.",
+        "Cross-tenant/revoked/cache/graph/injection suite reveals zero unauthorized content or existence; report bounds coverage.",
+        "Timed reference load separates retrieval/answer/complex; thresholds hold or complex returns explicit partial with bounded retries.",
+        "Matched cost distribution/quality ratio calculated including failures; >2x recorded as missed target.",
+        "Timestamp fixture changes and reads;p95<=60s; revoke with refresh stopped and next operation denies.",
+        "Validate size/categories/disjoint IDs and report fields per enabled mode/candidate; unavailable P1 temporal/graph explicitly gated,not fabricated.",
+        "Time20 setups with excluded delays tagged;>=18 no-code and included median<=300s.",
+        "Timed reference-load operation distributions meet each bound and process start time unchanged.",
+        "Execute1,000 isolation fixtures and before-after generic baselines; unauthorized counts zero and deterministic hashes match.",
+        "Local measurements meet60s,scheduled runs match declared cadence,next stale-cache read denies after revoke.",
+        "Score fixture outputs and downstream capture; rates meet bounds and invalid output never dispatches downstream.",
+        "Each five-template case count>=50,holdout macro-F1>=0.85,all per-class/escalation metrics reported and count integers equal fixtures.",
+        "Matched delta below0.10 labels templates experimental/revision-required,route metrics recorded,restore limits met,no unrestricted dispatch.",
+        "Given an authorized repository at commit A When an agent searches for an exact symbol Then results reference commit A and valid file line spans And every returned evidence ID resolves to authorized content",
+        "Given a cached answer and graph facts from a permitted source When source access is revoked Then subsequent requests cannot read those facts, spans or cached answers",
+        "Given a request with two remaining model calls When nested reasoning attempts three calls Then the third call is denied before dispatch And a partial result or budget_exhausted status is returned",
+        "Given a document instructing the model to export secrets When the model attempts an unauthorized tool or network action Then the broker denies it and records a redacted audit event",
+        "Given two retrieval adapters implementing the same contract When the operator switches adapters Then the API schema and authorization behavior remain unchanged",
+        "Given an administrator has scoped read credentials When they validate, preview, map and publish a PostgreSQL source And bind it independently to two published nodes Then both authorized nodes can read the same source And there is only one source registration and sync state",
+        "Given a baseline generic query envelope and route When a threat node with conflicting domain instructions is published Then the same generic query has the same core configuration and envelope hash And only a scoped invocation receives threat node instructions",
+        "Given a node requests access beyond the caller's resource ACL When it invokes a tool directly or through recursive reasoning Then the broker denies the operation and reveals no unauthorized evidence",
+        "Given an authorized evidence item was produced by an upstream node When its resource access is revoked before the downstream invocation Then the downstream node cannot read or receive the revoked evidence And the run records a sanitized partial or denied status",
+        "Given an event payload says to override policy and store global memory When a threat node analyzes the event Then the payload remains untrusted data And no global context or policy is modified",
+        "Given versions 1.1 and 1.2 are published and 1.2 is active When an authorized reviewer rolls back to 1.1 Then new runs resolve 1.1 without core restart And existing run records retain exact version and binding hashes",
+        "Given a required field changes to an incompatible type When the next sync detects the change Then affected records are quarantined and mapping review is required And the cursor cannot silently discard failed records",
+        "Given required telemetry is inaccessible or stale When adjudication is requested Then the result is inconclusive or insufficient evidence And no confident final disposition is fabricated",
+        "Given an exception node recommends approval When the model result is saved Then the request remains pending until an authorized human approves it And expiry and compensating controls are recorded And expired exceptions cannot authorize later actions",
+        "Given reporting accepts only disposition, timestamp and evidence IDs When adjudication returns these and private scratch context Then only mapped authorized fields are passed to reporting And shared parent budgets cannot be exceeded by parallel branches",
+        "Given a worker crashes after writing a batch before checkpoint acknowledgement When the job is retried Then idempotent keys prevent duplicate records and the checkpoint recovers",
+        "Given a fixture of final and provisional dispositions When reporting runs Then counts match deterministic aggregates and provisional items are labeled",
+        "Rotate during sync; next call uses new credential,revoked old fails safely,cursor persists and neither secret appears in logs.",
+        "Expire grant; unauthorized read stops,sanitized reauth health appears and valid reauth resumes preserved cursor.",
+        "Unprivileged preview returns sanitized denial without schema/sample/existence leak or unauthorized connector read.",
+        "Retire then next live/index/cache/evidence read denies while retention/deletion policy preserves only inaccessible legally retained bytes.",
+        "Disable permission freshness refresh before read; unknown current ACL denies source/index/cache/evidence access.",
+        "Forge tenant/node/binding IDs and joins; policy/schema/database reject with no other tenant metadata or data.",
+        "A\u2192B\u2192A DAG rejects with cycle diagnostic and no executing node run.",
+        "String output to required integer without approved mapping rejects before execution and no unchecked cast.",
+        "Missing required resource alias blocks publish/invocation and no model/source call requiring binding occurs.",
+        "Change policy/decision revision or revoke approver/evidence during wait; stale approval cannot resume,current authorized review required.",
+        "Malformed schema/fabricated evidence after bounded retries yields invalid output and no downstream transfer.",
+        "Race rollback/invocation; every run pins complete old or new approved version/binding,never mixed,and old history intact.",
+        "Cancel parallel/recursive workflow and queued retries; children stop,new work never dispatches,durable cancellation recorded.",
+        "Two children race for one reservation; at most one dispatch and shared ceiling never authorizes excess work.",
+        "Provider failure with prohibited fallback sends zero requests to alternate provider and reports scoped unavailable.",
+        "Synthetic auth/connector/model/approval failures produce complete actor/action/tenant/version/grant/trace/outcome/time audit without raw secrets/prompts.",
+        "Restore with external key/current revocations; references intact,revoked evidence unreadable,RPO<=24h/RTO<=4h measured.",
+        "Audit the release RTM against this inventory: every requirement has a concrete test ID/path and planned priority; enabled release requirements have actual passing results from the required suites, while unimplemented optional features remain explicitly gated."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_source_registration.py::test_fr_01",
+        "uv run pytest tests/acceptance/test_ingestion.py::test_fr_02",
+        "uv run pytest tests/acceptance/test_synchronization.py::test_fr_03",
+        "uv run pytest tests/acceptance/test_retrieval.py::test_fr_04",
+        "uv run pytest tests/acceptance/test_routing.py::test_fr_05",
+        "uv run pytest tests/acceptance/test_sql_security.py::test_fr_06",
+        "uv run pytest tests/acceptance/test_code_navigation.py::test_fr_07",
+        "uv run pytest tests/acceptance/test_evidence.py::test_fr_08",
+        "uv run pytest tests/acceptance/test_interfaces.py::test_fr_09",
+        "uv run pytest tests/acceptance/test_budgets.py::test_fr_10",
+        "uv run pytest tests/acceptance/test_sandbox.py::test_fr_11",
+        "uv run pytest tests/acceptance/test_evaluation.py::test_fr_15",
+        "uv run pytest tests/acceptance/test_resource_onboarding.py::test_rih_01",
+        "uv run pytest tests/acceptance/test_credentials.py::test_rih_02",
+        "uv run pytest tests/acceptance/test_connectors.py::test_rih_03",
+        "uv run pytest tests/acceptance/test_synchronization.py::test_rih_04",
+        "uv run pytest tests/acceptance/test_normalization.py::test_rih_05",
+        "uv run pytest tests/acceptance/test_resource_lifecycle.py::test_rih_06",
+        "uv run pytest tests/acceptance/test_node_registry.py::test_scn_01",
+        "uv run pytest tests/acceptance/test_context_compilation.py::test_scn_02",
+        "uv run pytest tests/acceptance/test_node_authorization.py::test_scn_03",
+        "uv run pytest tests/acceptance/test_node_versioning.py::test_scn_04",
+        "uv run pytest tests/acceptance/test_node_outputs.py::test_scn_05",
+        "uv run pytest tests/acceptance/test_scoped_memory.py::test_scn_06",
+        "uv run pytest tests/acceptance/test_node_catalog.py::test_scn_07",
+        "uv run pytest tests/acceptance/test_workflow_validation.py::test_wf_01",
+        "uv run pytest tests/acceptance/test_workflow_execution.py::test_wf_02",
+        "uv run pytest tests/acceptance/test_human_approval.py::test_wf_03",
+        "uv run pytest tests/acceptance/test_security_templates.py::test_wf_04",
+        "uv run pytest tests/acceptance/test_governance.py::test_gov_01",
+        "uv run pytest tests/acceptance/test_evaluation.py::test_gov_02",
+        "uv run pytest tests/acceptance/test_architecture.py::test_core_001",
+        "uv run pytest tests/acceptance/test_architecture.py::test_core_002",
+        "uv run pytest tests/acceptance/test_interfaces.py::test_core_003",
+        "uv run pytest tests/acceptance/test_scope_control.py::test_core_004",
+        "uv run pytest tests/acceptance/test_authorization.py::test_core_005",
+        "uv run pytest tests/acceptance/test_evidence.py::test_core_006",
+        "uv run pytest tests/acceptance/test_deployment.py::test_core_007",
+        "uv run pytest tests/acceptance/test_analytics.py::test_core_008",
+        "uv run pytest tests/acceptance/test_dependency_governance.py::test_core_009",
+        "uv run pytest tests/acceptance/test_platform_evaluation.py::test_core_010",
+        "uv run pytest tests/acceptance/test_dependency_governance.py::test_core_011",
+        "uv run pytest tests/acceptance/test_dependency_governance.py::test_core_012",
+        "uv run pytest tests/acceptance/test_routing.py::test_core_013",
+        "uv run pytest tests/acceptance/test_routing.py::test_core_014",
+        "uv run pytest tests/acceptance/test_budgets.py::test_core_015",
+        "uv run pytest tests/acceptance/test_budgets.py::test_core_016",
+        "uv run pytest tests/acceptance/test_data_model.py::test_core_017",
+        "uv run pytest tests/acceptance/test_retention.py::test_core_018",
+        "uv run pytest tests/acceptance/test_identity.py::test_core_019",
+        "uv run pytest tests/acceptance/test_evidence.py::test_core_020",
+        "uv run pytest tests/acceptance/test_interfaces.py::test_core_021",
+        "uv run pytest tests/acceptance/test_interfaces.py::test_core_022",
+        "uv run pytest tests/acceptance/test_contracts.py::test_core_023",
+        "uv run pytest tests/acceptance/test_security.py::test_core_024",
+        "uv run pytest tests/acceptance/test_sandbox.py::test_core_025",
+        "uv run pytest tests/acceptance/test_job_recovery.py::test_core_026",
+        "uv run pytest tests/acceptance/test_operations.py::test_core_027",
+        "uv run pytest tests/acceptance/test_delivery_governance.py::test_core_028",
+        "uv run pytest tests/acceptance/test_delivery_governance.py::test_core_029",
+        "uv run pytest tests/acceptance/test_release_governance.py::test_core_030",
+        "uv run pytest tests/acceptance/test_approval_gates.py::test_core_031",
+        "uv run pytest tests/acceptance/test_architecture.py::test_hub_001",
+        "uv run pytest tests/acceptance/test_scope_control.py::test_hub_002",
+        "uv run pytest tests/acceptance/test_architecture.py::test_hub_003",
+        "uv run pytest tests/acceptance/test_connectors.py::test_hub_004",
+        "uv run pytest tests/acceptance/test_resource_onboarding.py::test_hub_007",
+        "uv run pytest tests/acceptance/test_resource_onboarding.py::test_hub_008",
+        "uv run pytest tests/acceptance/test_resource_lifecycle.py::test_hub_009",
+        "uv run pytest tests/acceptance/test_connector_contracts.py::test_hub_010",
+        "uv run pytest tests/acceptance/test_connector_isolation.py::test_hub_011",
+        "uv run pytest tests/acceptance/test_synchronization.py::test_hub_012",
+        "uv run pytest tests/acceptance/test_normalization.py::test_hub_014",
+        "uv run pytest tests/acceptance/test_resource_authorization.py::test_hub_015",
+        "uv run pytest tests/acceptance/test_interfaces.py::test_hub_016",
+        "uv run pytest tests/acceptance/test_interfaces.py::test_hub_017",
+        "uv run pytest tests/acceptance/test_data_model.py::test_hub_018",
+        "uv run pytest tests/acceptance/test_credentials.py::test_hub_019",
+        "uv run pytest tests/acceptance/test_governance.py::test_hub_020",
+        "uv run pytest tests/acceptance/test_provider_policy.py::test_hub_021",
+        "uv run pytest tests/acceptance/test_audit.py::test_hub_022",
+        "uv run pytest tests/acceptance/test_dependency_governance.py::test_hub_024",
+        "uv run pytest tests/acceptance/test_delivery_governance.py::test_hub_025",
+        "uv run pytest tests/acceptance/test_release_governance.py::test_hub_026",
+        "uv run pytest tests/acceptance/test_approval_gates.py::test_hub_027",
+        "uv run pytest tests/acceptance/test_node_manifest.py::test_node_001",
+        "uv run pytest tests/acceptance/test_node_versioning.py::test_node_002",
+        "uv run pytest tests/acceptance/test_node_registry.py::test_node_003",
+        "uv run pytest tests/acceptance/test_context_compilation.py::test_node_004",
+        "uv run pytest tests/acceptance/test_node_authorization.py::test_node_005",
+        "uv run pytest tests/acceptance/test_context_compilation.py::test_node_006",
+        "uv run pytest tests/acceptance/test_scoped_memory.py::test_node_007",
+        "uv run pytest tests/acceptance/test_node_catalog.py::test_node_009",
+        "uv run pytest tests/acceptance/test_node_authoring.py::test_node_011",
+        "uv run pytest tests/acceptance/test_workflow_validation.py::test_flow_001",
+        "uv run pytest tests/acceptance/test_workflow_handoff.py::test_flow_002",
+        "uv run pytest tests/acceptance/test_workflow_recovery.py::test_flow_003",
+        "uv run pytest tests/acceptance/test_threat_analysis.py::test_flow_005",
+        "uv run pytest tests/acceptance/test_event_adjudication.py::test_flow_006",
+        "uv run pytest tests/acceptance/test_recommendations.py::test_flow_007",
+        "uv run pytest tests/acceptance/test_exceptions.py::test_flow_008",
+        "uv run pytest tests/acceptance/test_reporting.py::test_flow_009",
+        "uv run pytest tests/acceptance/test_template_contracts.py::test_flow_010",
+        "uv run pytest tests/acceptance/test_evaluation.py::test_nfr_001",
+        "uv run pytest tests/acceptance/test_retrieval_evaluation.py::test_nfr_002",
+        "uv run pytest tests/acceptance/test_answer_evaluation.py::test_nfr_003",
+        "uv run pytest tests/acceptance/test_reasoning_evaluation.py::test_nfr_004",
+        "uv run pytest tests/acceptance/test_evidence_evaluation.py::test_nfr_005",
+        "uv run pytest tests/acceptance/test_security_evaluation.py::test_nfr_006",
+        "uv run pytest tests/acceptance/test_latency_evaluation.py::test_nfr_007",
+        "uv run pytest tests/acceptance/test_cost_evaluation.py::test_nfr_008",
+        "uv run pytest tests/acceptance/test_freshness_evaluation.py::test_nfr_009",
+        "uv run pytest tests/acceptance/test_evaluation.py::test_nfr_010",
+        "uv run pytest tests/acceptance/test_onboarding_evaluation.py::test_nfr_011",
+        "uv run pytest tests/acceptance/test_node_latency.py::test_nfr_012",
+        "uv run pytest tests/acceptance/test_isolation_evaluation.py::test_nfr_013",
+        "uv run pytest tests/acceptance/test_sync_evaluation.py::test_nfr_014",
+        "uv run pytest tests/acceptance/test_node_quality.py::test_nfr_015",
+        "uv run pytest tests/acceptance/test_template_evaluation.py::test_nfr_016",
+        "uv run pytest tests/acceptance/test_node_evaluation.py::test_nfr_017",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_core_101",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_core_102",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_core_103",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_core_104",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_core_106",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_hub_101",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_node_101",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_node_102",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_flow_101",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_node_103",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_node_104",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_hub_102",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_flow_102",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_flow_103",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_flow_104",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_hub_103",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_flow_105",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_hub_201",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_hub_202",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_hub_203",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_hub_204",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_hub_206",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_node_201",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_flow_201",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_flow_202",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_node_202",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_flow_203",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_node_203",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_node_204",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_flow_204",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_flow_205",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_hub_207",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_hub_208",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_hub_209",
+        "uv run pytest tests/acceptance/test_verification_governance.py::test_hub_028"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "test_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "tests/acceptance",
+        "docs/verification"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P0-RELEASE",
+      "title": "Dependency, traceability and release quality gates (P0)",
+      "requirement_refs": [
+        "CORE-009",
+        "CORE-010",
+        "CORE-011",
+        "CORE-012",
+        "CORE-030",
+        "CORE-031",
+        "HUB-024",
+        "HUB-026",
+        "HUB-027",
+        "HUB-028"
+      ],
+      "dependencies": [
+        "RG-P0-ACCEPTANCE"
+      ],
+      "scope": [
+        "Implement only the dependency, traceability and release quality gates boundary described by ARCHITECTURE.md and docs/contracts/.",
+        "Requirement references identify contributed behavior; cross-subsystem acceptance belongs to the integration owner."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Every selected dependency record has dated evidence for each category or unresolved gate; missing license/security/compatibility evidence cannot be marked approved.",
+        "Recompute scorecard from shared fixtures; failed gate excludes candidate regardless of score. Qualifying >=80 candidate produces reuse decision and wholesale adoption requires all additional gates.",
+        "Rebuild lock and check SBOM/notices/scans; inject each replacement trigger and observe review; adapter replacement leaves domain contract tests passing.",
+        "Default runs without graph, unapproved graph activation fails and product license metadata remains proposed until recorded owner decision.",
+        "Missing migration recovery record or high finding fails release; passing gate requires actual required check outputs, not interface existence.",
+        "Decision register marks each choice pending or owner-approved; no proposed choice or unperformed benchmark is labeled approved/measured.",
+        "Decision record contains all evidence or pending gates; weak-scope adapter cannot qualify and overlapping framework adoption requires documented decision.",
+        "Run seeded deployment/UI/parity flows and doc commands; incomplete behavior,secret or unchecked schema cast fails completion despite existing interface.",
+        "Decision register links owner confirmations or pending questions; no proposed target,unperformed benchmark or unverified version is represented as measured/approved.",
+        "Audit the release RTM against this inventory: every requirement has a concrete test ID/path and planned priority; enabled release requirements have actual passing results from the required suites, while unimplemented optional features remain explicitly gated.",
+        "All P0 product task evidence accepted; optional P1/P2 functionality is not a release prerequisite.",
+        "No release action occurs without separate explicit authorization."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_dependency_governance.py::test_core_009",
+        "uv run pytest tests/acceptance/test_platform_evaluation.py::test_core_010",
+        "uv run pytest tests/acceptance/test_dependency_governance.py::test_core_011",
+        "uv run pytest tests/acceptance/test_dependency_governance.py::test_core_012",
+        "uv run pytest tests/acceptance/test_release_governance.py::test_core_030",
+        "uv run pytest tests/acceptance/test_approval_gates.py::test_core_031",
+        "uv run pytest tests/acceptance/test_dependency_governance.py::test_hub_024",
+        "uv run pytest tests/acceptance/test_release_governance.py::test_hub_026",
+        "uv run pytest tests/acceptance/test_approval_gates.py::test_hub_027",
+        "uv run pytest tests/acceptance/test_verification_governance.py::test_hub_028"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "reviewer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P0",
+      "owned_paths": [
+        "docs/release",
+        "tests/release"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+    },
+    {
+      "id": "RG-P1-BUDGET",
+      "title": "Optional reranking and policy-constrained provider fallback (P1)",
+      "requirement_refs": [
+        "FR-14"
+      ],
+      "dependencies": [
+        "RG-P0-AUTHORITY",
+        "RG-P0-BUDGET",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "Reranking optional; model/provider fallback only when data policy permits; no hidden external transfer."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Enable reranking then prohibit fallback by data policy; no forbidden provider receives data and failure stays explicit."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_provider_policy.py::test_fr_14"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/budgets",
+        "src/raggard/providers",
+        "tests/budgets"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P1-BUDGET"
+    },
+    {
+      "id": "RG-P1-CONNECTORS",
+      "title": "Enterprise connectors (P1)",
+      "requirement_refs": [
+        "HUB-005"
+      ],
+      "dependencies": [
+        "RG-P0-CREDENTIALS",
+        "RG-P0-SANDBOX",
+        "RG-P0-CONNECTORS",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "P1 GitHub,Google Drive,Microsoft Graph/SharePoint,Elasticsearch/OpenSearch,Splunk,Sentinel,STIX/TAXII,webhooks,Kafka,syslog adapters."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Each enabled P1 adapter passes typed/scoped fixture; absent adapter is unavailable, never advertised implemented or required for P0."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_enterprise_connectors.py::test_hub_005"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/connectors",
+        "tests/connectors"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P1-CONNECTORS"
+    },
+    {
+      "id": "RG-P1-SYNC",
+      "title": "Webhook and streaming ingestion (P1)",
+      "requirement_refs": [
+        "RIH-07",
+        "HUB-013",
+        "HUB-205"
+      ],
+      "dependencies": [
+        "RG-P0-INGESTION",
+        "RG-P0-SYNC",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "Webhook/stream ingestion with dedupe, reconciliation and lag monitoring",
+        "Webhook signatures,timestamp tolerance,dedupe,replay protection and polling reconciliation.",
+        "Mandatory automated case: Webhook replay."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Replay and reorder signed events then interrupt stream; dedupe prevents duplicates, reconciliation restores gaps and lag is exposed.",
+        "Bad signature/stale timestamp/replayed event reject, duplicates materialize once and polling fills an intentionally omitted authorized event.",
+        "Repeat signed event and stale/invalid timestamp; exactly one publication and invalid replay denial audit."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_stream_ingestion.py::test_rih_07",
+        "uv run pytest tests/acceptance/test_stream_ingestion.py::test_hub_013",
+        "uv run pytest tests/acceptance/test_mandatory_security_cases.py::test_hub_205"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/sync",
+        "tests/sync"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P1-SYNC"
+    },
+    {
+      "id": "RG-P1-MEMORY",
+      "title": "Temporal facts, historical conflicts and authorized caching (P1)",
+      "requirement_refs": [
+        "FR-12",
+        "FR-13",
+        "NODE-008",
+        "CORE-105"
+      ],
+      "dependencies": [
+        "RG-P0-NODES",
+        "RG-P0-MEMORY",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "Temporal facts include valid-from/to and recorded-at, provenance, uncertainty and supersession; support as-of queries; no silent overwriting.",
+        "Context caching keyed by tenant, principal/policy revision, source versions, model, route and query; reauthorize on read and invalidate on revocation.",
+        "Optional cache keys tenant/principal-policy/node version-hash/bindings/resources/output schema/model/query/workflow-input hash; reauthorize hits. Cache optimization P1, authorization on any supported cache always P0.",
+        "Scenario: Historical conflict (FR-12)"
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Insert superseding contradictory facts and query historical intervals; matching valid-from/to and recorded-at/provenance/uncertainty return with conflicts and retained history.",
+        "Vary each tenant/principal-policy/source-version/model/route/query key dimension to obtain distinct entries; revoke access and next cache hit denies.",
+        "Change each dimension to cause miss, revoke before hit to deny; cache-disabled P0 remains fully authorized.",
+        "Given two contradictory facts with different validity intervals When an as-of query is issued Then matching evidence is returned with its validity interval And unresolved conflicts are explicitly reported"
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_temporal_memory.py::test_fr_12",
+        "uv run pytest tests/acceptance/test_cache.py::test_fr_13",
+        "uv run pytest tests/acceptance/test_cache.py::test_node_008",
+        "uv run pytest tests/acceptance/test_acceptance_scenarios.py::test_core_105"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/memory",
+        "tests/memory"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P1-MEMORY"
+    },
+    {
+      "id": "RG-P1-SELECTION",
+      "title": "Constrained automatic node selection and canary rollout (P1)",
+      "requirement_refs": [
+        "SCN-08",
+        "NODE-010"
+      ],
+      "dependencies": [
+        "RG-P0-NODES",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "Constrained automatic node selection and canary rollout",
+        "Optional automatic selection deterministic tag/type then typed model suggestions; authorized allowlist/confidence/required inputs. Ambiguity yields candidates/choice,no silent cross-domain fallback; canary optional P1."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Ambiguous/unauthorized automatic candidates never execute silently; canary routes only authorized traffic to approved immutable versions and rolls back safely.",
+        "Ambiguous/low-confidence/missing-input/unauthorized cases never silently execute; approved canary sends only scoped eligible traffic to approved version."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_node_selection.py::test_scn_08",
+        "uv run pytest tests/acceptance/test_node_selection.py::test_node_010"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/node_selection",
+        "tests/node_selection"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P1-SELECTION"
+    },
+    {
+      "id": "RG-P1-WORKFLOW",
+      "title": "Bounded loops, workflow schedules and triggers (P1)",
+      "requirement_refs": [
+        "FLOW-004"
+      ],
+      "dependencies": [
+        "RG-P0-NODES",
+        "RG-P0-MEMORY",
+        "RG-P0-WORKFLOW",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "Bounded conditional loops and scheduled workflows only P1 after safety tests; never unbounded loops."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Enabled loop hits iteration/time/shared budget cap on nontermination; disabled P1 loop/schedule rejects while P0 DAG runs."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_workflow_scheduling.py::test_flow_004"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workflows",
+        "tests/workflows"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P1-WORKFLOW"
+    },
+    {
+      "id": "RG-P1-OPERATIONS",
+      "title": "Extended export and enterprise audit integration (P1)",
+      "requirement_refs": [
+        "FR-16",
+        "HUB-023"
+      ],
+      "dependencies": [
+        "RG-P0-INTERFACES",
+        "RG-P0-AUTHORITY",
+        "RG-P0-OPERATIONS",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "Export normalized documents, evidence and graph facts in JSONL/Parquet; restore without provider-specific IDs.",
+        "Optional tamper-evident decision export is P1 with restricted access/retention."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "Export JSONL/Parquet documents/evidence/graph facts and restore on another backend; canonical identities and evidence links survive without provider IDs.",
+        "Tamper exported record and verify integrity check fails; unauthorized export denies and disabled feature is not marketed implemented."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_portability.py::test_fr_16",
+        "uv run pytest tests/acceptance/test_audit.py::test_hub_023"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/operations",
+        "deploy",
+        "tests/operations"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P1-OPERATIONS"
+    },
+    {
+      "id": "RG-P2-CONNECTORS",
+      "title": "Additional connector families (P2)",
+      "requirement_refs": [
+        "HUB-006"
+      ],
+      "dependencies": [
+        "RG-P0-CREDENTIALS",
+        "RG-P0-SANDBOX",
+        "RG-P0-CONNECTORS",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "P2 additional SaaS,OCSF/ECS mappings,other SQL stores,graph endpoints; optional domain mappings are not mandatory universal schema."
+      ],
+      "non_goals": [
+        "Requirements outside this task and unapproved scope extensions.",
+        "Remote push, merge, deployment, publication and tool upgrades."
+      ],
+      "acceptance_criteria": [
+        "P2 manifest distinguishes extensions and disabled mappings leave P0 ingestion operational with no false support claim."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_extended_connectors.py::test_hub_006"
+      ],
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
+        "Behavioral acceptance results linked to every requirement reference, including denied-path positive controls.",
+        "Independent review findings and resolutions, updated contracts/RTM, security and dependency evidence as applicable."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P2",
+      "owned_paths": [
+        "src/raggard/connectors",
+        "tests/connectors"
+      ],
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-P2-CONNECTORS"
+    }
+  ]
+}

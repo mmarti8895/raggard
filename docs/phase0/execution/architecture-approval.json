@@ -1,0 +1,15 @@
+{
+  "task_id": "RG-GATE-ARCH",
+  "approved_by": "repository owner via current user instruction",
+  "recorded_at_utc": "2026-12-05T01:14:42.207857+00:00",
+  "instruction": "Execute the approved Raggard development plan.",
+  "approved_snapshot": "docs/phase0/artifact-manifest.json",
+  "snapshot_sha256": "8dd65d5ddfd23ef6bbf91988f85ab1272a66a62a0a651decce1809b9300a252b",
+  "scope": "Architecture boundaries, contract direction, recorded clarifications and evaluation protocol. Execute unblocked empirical Phase 0 work.",
+  "conditions": [
+    "Empirical dependency, platform and runtime gates remain mandatory.",
+    "No assumed production identity, deployment, model/data transfer, distribution license or security exception decisions.",
+    "No push, merge, deployment or publication.",
+    "RG-GATE-IMPLEMENT still requires accepted evidence."
+  ]
+}

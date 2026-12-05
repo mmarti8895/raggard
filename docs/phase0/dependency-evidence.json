@@ -1,0 +1,2714 @@
+{
+  "accessed_at_utc": "2026-12-05T00:35:39Z",
+  "local_research_date": "2026-12-04 America/New_York",
+  "method": "GitHub connector primary GET retrieval; web primary docs/security retrieval. Commit sample <=100, default branch, June 7 through December 4 UTC, not a census.",
+  "repositories": {
+    "postgres/postgres": {
+      "repository_url": "https://api.github.com/repos/postgres/postgres",
+      "archived": false,
+      "ref": "a775ff711a0ce9efaa405f9a7d92c6f49d3413f8",
+      "additional_ref": "REL_19_0",
+      "latest_release": null,
+      "activity": {
+        "url": "https://api.github.com/repos/postgres/postgres/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 94,
+        "observed_nonbot_90": 94,
+        "unique_nonbot_authors_180": 19,
+        "unique_nonbot_authors_90": 19,
+        "sample": [
+          {
+            "sha": "a775ff711a0ce9efaa405f9a7d92c6f49d3413f8",
+            "url": "https://github.com/postgres/postgres/commit/a775ff711a0ce9efaa405f9a7d92c6f49d3413f8",
+            "date": "2026-12-04T19:39:07Z",
+            "author": "jchampio",
+            "message": "Further improve ssl_groups description/internals"
+          },
+          {
+            "sha": "9cd6fe0d0ab671626734cfd469c78578e3dfdf00",
+            "url": "https://github.com/postgres/postgres/commit/9cd6fe0d0ab671626734cfd469c78578e3dfdf00",
+            "date": "2026-12-04T19:08:16Z",
+            "author": "jchampio",
+            "message": "Improve the description of the ssl_groups GUC"
+          },
+          {
+            "sha": "a069c996804d018a59052b04fb93654c9a6da3b2",
+            "url": "https://github.com/postgres/postgres/commit/a069c996804d018a59052b04fb93654c9a6da3b2",
+            "date": "2026-12-04T12:35:36Z",
+            "author": "danielgustafsson",
+            "message": "doc: Remove reference to TODO in bug reporting guidelines and link FAQ"
+          },
+          {
+            "sha": "f4849f291551f80b68043425610a1eeab34e9644",
+            "url": "https://github.com/postgres/postgres/commit/f4849f291551f80b68043425610a1eeab34e9644",
+            "date": "2026-12-04T11:52:15Z",
+            "author": "danielgustafsson",
+            "message": "Fix off-by-one in -T tablespace mapping length check"
+          },
+          {
+            "sha": "76ac7f718d86dc0b6444668b53bf3e340517a9e8",
+            "url": "https://github.com/postgres/postgres/commit/76ac7f718d86dc0b6444668b53bf3e340517a9e8",
+            "date": "2026-12-04T08:25:34Z",
+            "author": "j-naylor",
+            "message": "Specialize the sorting of pagetable entries for bitmap heap scans"
+          }
+        ]
+      },
+      "files": {
+        "COPYRIGHT": {
+          "url": "https://raw.githubusercontent.com/postgres/postgres/REL_19_0/COPYRIGHT",
+          "content_excerpt": "PostgreSQL Database Management System\n(also known as Postgres, formerly known as Postgres95)\n\nPortions Copyright (c) 1996-2026, PostgreSQL Global Development Group\n\nPortions Copyright (c) 1994, The Regents of the University of California\n\nPermission to use, copy, modify, and distribute this software and its\ndocumentation for any purpose, without fee, and without a written agreement\nis hereby grant"
+        }
+      }
+    },
+    "stanfordnlp/dspy": {
+      "repository_url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "archived": false,
+      "ref": "3.5.0",
+      "latest_release": {
+        "tag": "3.5.0",
+        "published_at": "2026-11-10T16:25:47Z",
+        "url": "https://github.com/stanfordnlp/dspy/releases/tag/3.5.0"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/stanfordnlp/dspy/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 98,
+        "observed_nonbot_90": 98,
+        "unique_nonbot_authors_180": 12,
+        "unique_nonbot_authors_90": 12,
+        "sample": [
+          {
+            "sha": "e014d6766b38919b7c1c8717d8d6e7dd0b2c0840",
+            "url": "https://github.com/stanfordnlp/dspy/commit/e014d6766b38919b7c1c8717d8d6e7dd0b2c0840",
+            "date": "2026-12-03T14:10:40Z",
+            "author": "isaacbmiller",
+            "message": "chore(dspy): refresh metadata provenance to LiteLLM 1.112.1 (#11017)"
+          },
+          {
+            "sha": "58a83e3a2d74e7083b42ea2fcd304b5a4014dc01",
+            "url": "https://github.com/stanfordnlp/dspy/commit/58a83e3a2d74e7083b42ea2fcd304b5a4014dc01",
+            "date": "2026-12-02T17:30:05Z",
+            "author": "isaacbmiller",
+            "message": "docs(dspy): ask for AI contribution disclosures in issue and PR templates (#11012)"
+          },
+          {
+            "sha": "ec1ec7923ffd621183582d53b88debb039829744",
+            "url": "https://github.com/stanfordnlp/dspy/commit/ec1ec7923ffd621183582d53b88debb039829744",
+            "date": "2026-12-02T14:15:39Z",
+            "author": "isaacbmiller",
+            "message": "Refresh model metadata from LiteLLM 1.112.0 (#11011)"
+          },
+          {
+            "sha": "8faf1c2934138f37a8ffc041b78213e3e7b3655d",
+            "url": "https://github.com/stanfordnlp/dspy/commit/8faf1c2934138f37a8ffc041b78213e3e7b3655d",
+            "date": "2026-12-01T13:44:34Z",
+            "author": "santino18727-debug",
+            "message": "fix(evaluate): expose timeout/straggler_limit and harden straggler resubmission (#9574) (#9912)"
+          },
+          {
+            "sha": "bba944560b58d71684ee8a7e953ef4478c55c869",
+            "url": "https://github.com/stanfordnlp/dspy/commit/bba944560b58d71684ee8a7e953ef4478c55c869",
+            "date": "2026-11-29T14:15:03Z",
+            "author": "isaacbmiller",
+            "message": "Refresh model metadata provenance to LiteLLM 1.111.1 (#10983)"
+          }
+        ]
+      },
+      "files": {
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\n## Reporting a Vulnerability\n\nIf you think you have identified a security issue, please do not open a public issue.\n\nUse GitHub Private Vulnerability Reporting if possible. Click `Security` then `Report a vulnerability` to report.\n\nIf private reporting is unavailable, contact the maintainers at `isaac@dspy.ai`.\n\nInclude enough detail for the maintainers to reproduce, validate, and assess the report, and redact any secrets before sharing a report.\n\n## Disclosure Process\n\nWe aim to acknowledge reports as fast as possible and coordinate a fix. The resolution times are best-effort, and will vary based on the reported severity and complexity.\n\nPlease avoid publicly disclosing a vulnerability until the maintainers have had a reasonable opportunity to investigate and remediate it.\n"
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/LICENSE",
+          "content_excerpt": "MIT License\n\nCopyright (c) 2023 Stanford Future Data Systems\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to p"
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/pyproject.toml",
+          "content_excerpt": "#replace_package_version_marker\nversion=\"3.4.1\"\nlicense = {file = \"LICENSE\"}\nrequires-python = \">=3.10, <3.16\"\ndependencies = [\n    \"pydantic>=2.11.0\",\n    \"jsonschema>=4.0.0\",\n    # gepa declares requires-python <3.15.\n    \"gepa>=0.1.4,<0.2.0; python_version < '3.15'\",\n[project.optional-dependencies]\nmcp = [\"mcp; python_version >= '3.10'\"]\ndeno = [\"deno>=2.4.5,<3.0.0\"]\nlangchain = [\"langchain_core>=0.3.0\"]\n    # Exclude the affected releases instead of requiring MCP 2 or dropping older working LiteLLM versions.\n    \"mcp>=1.2.0; python_version >= '3.10'\",  # FastMCP powers the offline test server.\n    \"langchain_core>=0.3.0\",\nrequired-version = \">=0.13.4\"\ntarget-version = \"py310\""
+        },
+        "dspy/predict/rlm.py": {
+          "url": "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/dspy/predict/rlm.py",
+          "content_excerpt": "import pydantic\n    futures = [node for node in body if isinstance(node, ast.ImportFrom) and node.module == \"__future__\"]\n    if isinstance(value, pydantic.BaseModel):\n        if issubclass(annotation, pydantic.BaseModel) and annotation not in _seen:\n            except (ValueError, pydantic.ValidationError) as e:\n        \"\"\"Async version: Use extract module when max iterations reached.\"\"\"\n        \"\"\"Async version: Execute one iteration.\"\"\"\n        \"\"\"Async version of forward(). Execute RLM to produce outputs."
+        },
+        "dspy/primitives/python_interpreter.py": {
+          "url": "https://raw.githubusercontent.com/stanfordnlp/dspy/3.5.0/dspy/primitives/python_interpreter.py",
+          "content_excerpt": "from pydantic import BaseModel\nfrom pydantic_core import PydanticSerializationError, to_jsonable_python\nfrom dspy.primitives.deno_utils import deno_subprocess_env\n    (denoland/deno#9607), so --allow-read / --allow-write entries must be\ndef _find_deno_executable() -> str:\n        from deno import find_deno_bin\n        return shutil.which(\"deno\") or \"deno\"\n        return find_deno_bin()\n        return shutil.which(\"deno\") or \"deno\"\ndef _get_deno_version(deno_executable: str) -> tuple[int, int, int] | None:\n            [deno_executable, \"--version\"],\n            env=deno_subprocess_env(),\n    match = re.match(r\"deno (\\d+)\\.(\\d+)\\.(\\d+)\", result.stdout)\ndef _validate_deno_version(deno_executable: str) -> None:\n    version = _get_deno_version(deno_executable)\n    if version is None:\n            f\"Unable to determine the Deno version from {deno_executable!r}. \"\n            'Install a compatible runtime with `pip install \"dspy[deno]\"`, or pass a custom `deno_command`.'\n    if not (MIN_DENO_VERSION <= version < MAX_DENO_VERSION):\n        version_text = \".\".join(map(str, version))\n            f\"Unsupported Deno version {version_text}. PythonInterpreter supports Deno >=2.0.0,<3.0.0. \"\n            'Install a compatible runtime with `pip install \"dspy[deno]\"`, or pass a custom `deno_command`.'\ndef _dump_pydantic(value: BaseModel) -> Any:\n        return _make_jsonable(_dump_pydantic(value))\n        Install the managed Deno runtime with ``pip install \"dspy[deno]\"``, or\n        deno_command: list[str] | None = None,\n            deno_command: command list to launch Deno.\n        if isinstance(deno_command, dict):\n            raise TypeError(\"deno_command must be a list of strings, not a dict\")\n        self._uses_default_deno_command = not deno_command\n        if deno_command:\n            self.deno_command = list(deno_command)\n            deno_executable = _find_deno_executable()\n                deno_executable,\n                \"--node-modules-dir=false\","
+        }
+      }
+    },
+    "getzep/graphiti": {
+      "repository_url": "https://api.github.com/repos/getzep/graphiti",
+      "archived": false,
+      "ref": "mcp-v1.1.5",
+      "additional_ref": "v0.32.1",
+      "latest_release": {
+        "tag": "v0.32.1",
+        "published_at": "2026-11-24T16:29:11Z",
+        "url": "https://github.com/getzep/graphiti/releases/tag/v0.32.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/getzep/graphiti/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 71,
+        "observed_nonbot_90": 71,
+        "unique_nonbot_authors_180": 11,
+        "unique_nonbot_authors_90": 11,
+        "sample": [
+          {
+            "sha": "736cc2a1bf96a375242c94d2642b5ecb1b1fe1e2",
+            "url": "https://github.com/getzep/graphiti/commit/736cc2a1bf96a375242c94d2642b5ecb1b1fe1e2",
+            "date": "2026-12-01T17:22:21Z",
+            "author": "mehulp93",
+            "message": "test: check that the read gets the edge endpoints from the relationship"
+          },
+          {
+            "sha": "5b9681755e338fa6d7355001f1cec7b83d49205f",
+            "url": "https://github.com/getzep/graphiti/commit/5b9681755e338fa6d7355001f1cec7b83d49205f",
+            "date": "2026-12-01T17:22:21Z",
+            "author": "mehulp93",
+            "message": "fix: keep the edge endpoint keys in storage and remove them on read"
+          },
+          {
+            "sha": "18d4cbaadce98079cdba129510a38e751377514d",
+            "url": "https://github.com/getzep/graphiti/commit/18d4cbaadce98079cdba129510a38e751377514d",
+            "date": "2026-12-01T17:22:21Z",
+            "author": "mehulp93",
+            "message": "Run the reserved-key tests in the Relate CI job"
+          },
+          {
+            "sha": "54f681d6046adc328f315089b6defe110d1088f7",
+            "url": "https://github.com/getzep/graphiti/commit/54f681d6046adc328f315089b6defe110d1088f7",
+            "date": "2026-12-01T17:22:21Z",
+            "author": "mehulp93",
+            "message": "Skip Relate cases when the optional package is missing"
+          },
+          {
+            "sha": "201deb4e0ef93f309a50b293415c459c6d9c2399",
+            "url": "https://github.com/getzep/graphiti/commit/201deb4e0ef93f309a50b293415c459c6d9c2399",
+            "date": "2026-12-01T17:22:21Z",
+            "author": "mehulp93",
+            "message": "Stop storing the edge endpoint keys on all databases"
+          }
+        ]
+      },
+      "files": {
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/getzep/graphiti/v0.32.1/pyproject.toml",
+          "content_excerpt": "version = \"0.32.1\"\nlicense = \"Apache-2.0\"\nrequires-python = \">=3.10,<4\"\ndependencies = [\n    \"pydantic>=2.11.5\",\n    \"neo4j>=5.26.0\",\n[project.optional-dependencies]\nfalkordb = [\"falkordb>=1.1.2,<2.0.0\"]\n# redis<9 pin: redis-py 8.x breaks falkordblite's embedded server startup\nfalkordblite = [\"falkordblite>=0.5.0; python_version>='3.12'\", \"redis<9; python_version>='3.12'\"]\ngliner2 = [\"gliner2>=1.2.0; python_version>='3.11'\"]\nneo4j-opensearch = [\"boto3>=1.39.16\", \"opensearch-py>=3.0.0\"]\nneptune = [\"langchain-aws>=0.2.29\", \"opensearch-py>=3.0.0\", \"boto3>=1.39.16\"]\nrelate = [\"relate-db==1.0.1; python_version>='3.11'\"]\n    \"falkordb>=1.1.2,<2.0.0\",\n    \"relate-db==1.0.1; python_version>='3.11'\",\n    \"langchain-aws>=0.2.29\",\n    \"langchain-openai>=0.2.6\",\nconstraint-dependencies = [\"pillow>=13.0.0\"]\n\"graphiti_core/driver/relate/_session/*.py\" = [\"SIM\"]\nignore = [\"graphiti_core/driver/relate/_session\"]"
+        },
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/getzep/graphiti/v0.32.1/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\n## Supported Versions\n\n| Version | Supported |\n| --- | --- |\n| Latest `0.x` release | Yes |\n| Older releases | No |\n\n## Scope\n\nThis policy covers the `graphiti-core` library.\n\nThe MCP server (`mcp_server/`) and the REST server (`server/`) are reference implementations. These servers show how to put Graphiti behind a protocol. These servers are not hardened for production use:\n\n- The servers have no authentication and no authorization.\n- The servers have no prompt-injection protection. The servers send episode content and tool input to the configured LLM without a filter.\n- The servers do not isolate callers from each other. Any caller can read, change, or delete data in any `group_id`.\n- The example Docker Compose files use default database credentials.\n\nThese limits are intentional. Do not expose these servers to an untrusted network. If you deploy a server, put it behind your own authentication, authorization, and network controls. For production options, see [Reference MCP and REST servers](README.md#reference-mcp-and-rest-servers).\n\nGraphiti gives the same trust to all episodes in a `group_id`. A newer episode can change or invalidate facts from an older episode. The application must decide which content to ingest and into which `group_id`.\n\nThese reports are out of scope:\n\n- Missing authentication, missing authorization, or default credentials in the reference servers.\n- Missing prompt-injection protection in the reference servers.\n- Untrusted episode content that adds, changes, or invalidates facts in the same `group_id`.\n\n## Reporting a Vulnerabili"
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/getzep/graphiti/v0.32.1/LICENSE",
+          "content_excerpt": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n     "
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/getzep/graphiti/mcp-v1.1.5/README.md",
+          "content_excerpt": "| **Entities** (nodes) | People, products, policies, concepts — with summaries that evolve over time |\n> The simplest way to install Neo4j is via [Neo4j Desktop](https://neo4j.com/download/). It provides a user-friendly\n> docker run -p 6379:6379 -p 3000:3000 -it --rm falkordb/falkordb:latest\npip install graphiti-core[falkordb]\nuv add graphiti-core[falkordb]\n# or embedded version (requires Python 3.12+)\npip install graphiti-core[falkordblite]\nuv add graphiti-core[falkordblite]\npip install graphiti-core[relate]\nuv add graphiti-core[relate]\nfrom graphiti_core.driver.relate_driver import RelateDriver\ndriver = RelateDriver('/path/to/graph.relate')\npip install graphiti-core[falkordb,anthropic,google-genai]\n6. Searching for nodes using predefined search recipes\n  This will start the Neo4j Docker service and related components.\n  docker compose --profile falkordb up\n  This will start the FalkorDB Docker service and related components.\nThe `mcp_server` and `server` directories contain reference implementations of an MCP server and a REST server. These\nThe `mcp_server` directory contains a reference Model Context Protocol (MCP) server for Graphiti. This server\n- Group management for organizing related data\nFor detailed setup instructions and usage examples, see the [MCP server README](mcp_server/README.md).\n- **Neo4j**: Database name defaults to `neo4j` (hardcoded in Neo4jDriver)\nfrom graphiti_core.driver.neo4j_driver import Neo4jDriver\n    user=\"neo4j\",\nfrom graphiti_core.driver.falkordb_driver import FalkorDriver\n    username=\"falkor_user\",  # Optional\n    password=\"falkor_password\",  # Optional\n# from redislite.async_falkordb_client import AsyncFalkorDB\n# falkordb_client = AsyncFalkorDB(dbfilename='/path/to/database.db')\n# driver = FalkorDriver(falkor_db=falkordb_client)\n    \"neo4j\",\n    \"neo4j\",\n    \"neo4j\",\nbefore it resolves nodes. This lookup is supported by Neo4j and FalkorDB.\nfrom pydantic import BaseModel"
+        }
+      }
+    },
+    "modelcontextprotocol/python-sdk": {
+      "repository_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+      "archived": false,
+      "ref": "v2.3.0",
+      "latest_release": {
+        "tag": "v2.3.0",
+        "published_at": "2026-10-02T22:02:27Z",
+        "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.3.0"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 89,
+        "observed_nonbot_90": 49,
+        "unique_nonbot_authors_180": 5,
+        "unique_nonbot_authors_90": 3,
+        "sample": [
+          {
+            "sha": "77001c96f9507be0f4d009b83210a384a5e08bda",
+            "url": "https://github.com/modelcontextprotocol/python-sdk/commit/77001c96f9507be0f4d009b83210a384a5e08bda",
+            "date": "2026-11-05T10:45:39Z",
+            "author": "Kludex",
+            "message": "Generate single-line `model_config` in surface types (#3820)"
+          },
+          {
+            "sha": "82adc272e85c12f620df21db34b6086ed7619548",
+            "url": "https://github.com/modelcontextprotocol/python-sdk/commit/82adc272e85c12f620df21db34b6086ed7619548",
+            "date": "2026-11-05T10:32:35Z",
+            "author": "Kludex",
+            "message": "Keep unknown keys on client and server capabilities (#3812)"
+          },
+          {
+            "sha": "d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14",
+            "url": "https://github.com/modelcontextprotocol/python-sdk/commit/d7845c073a2b9ba5ab2817ecf93d3e45ef24cd14",
+            "date": "2026-10-27T11:15:09Z",
+            "author": "Kludex",
+            "message": "Carry `capabilities.extensions` on legacy `initialize` handshakes (#3776)"
+          },
+          {
+            "sha": "a525a3d9bece967d91534b746a6c842931b7b4ec",
+            "url": "https://github.com/modelcontextprotocol/python-sdk/commit/a525a3d9bece967d91534b746a6c842931b7b4ec",
+            "date": "2026-10-24T20:19:26Z",
+            "author": "Kludex",
+            "message": "Give bare `dict`, `set` and `frozenset` return annotations structured output (#3758)"
+          },
+          {
+            "sha": "5a3a23af65def4d636864d55701ff9395cad92d0",
+            "url": "https://github.com/modelcontextprotocol/python-sdk/commit/5a3a23af65def4d636864d55701ff9395cad92d0",
+            "date": "2026-10-24T17:53:50Z",
+            "author": "Kludex",
+            "message": "Treat `typing.Dict[str, X]` return annotations like `dict[str, X]` (#3756)"
+          }
+        ]
+      },
+      "files": {
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.3.0/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\nThank you for helping keep the Model Context Protocol and its ecosystem secure.\n\n## Supported Versions\n\n| Version                                  | Line                    | Support                                     |\n| ---------------------------------------- | ----------------------- | ------------------------------------------- |\n| 2.x (newest release)                     | current stable (`main`) | bug fixes, security fixes, new features     |\n| 1.x newest release (`v1.x` branch)       | maintenance             | critical bug fixes and security fixes       |\n| older 1.x releases, and all pre-releases | unsupported             | upgrade to the newest 1.x release or to 2.x |\n\nOnly the newest release of a supported line receives fixes, so reproduce against\nit before reporting. If your project depends on `mcp` and is not yet ready for\n2.x, keep a `<2` upper bound on your `mcp` requirement and follow the\n[migration guide](https://py.sdk.modelcontextprotocol.io/migration/) when you\nmigrate.\n\n## Reporting Security Issues\n\nIf you discover a security vulnerability in this repository, please report it through\nthe [GitHub Security Advisory process](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability)\nfor this repository.\n\nPlease **do not** report security vulnerabilities through public GitHub issues, discussions,\nor pull requests.\n\n## What to Include\n\nTo help us triage and respond quickly, please include:\n\n- A description of the vulnerabil"
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.3.0/LICENSE",
+          "content_excerpt": "MIT License\n\nCopyright (c) 2024 Anthropic, PBC\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons "
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.3.0/pyproject.toml",
+          "content_excerpt": "name = \"mcp\"\ndynamic = [\"version\", \"dependencies\"]\nrequires-python = \">=3.10\"\nkeywords = [\"mcp\", \"llm\", \"automation\"]\nlicense = { text = \"MIT\" }\n[project.optional-dependencies]\nmcp = \"mcp.cli:app [cli]\"\nrequired-version = \">=0.9.5\"\n# (astral-sh/uv#5190). Pinning here narrows that to known-good versions. Covers\n# the workspace builds (hatchling + uv-dynamic-versioning) and the legacy\nbuild-constraint-dependencies = [\n    \"uv-dynamic-versioning==0.14.0\",\n    # We add mcp[cli] so `uv sync` considers the extras.\n    \"mcp[cli]\",\n    \"mcp-example-stories\",\n    # pydantic-settings is used only by examples (simple-auth, mcpserver/text_me);\n    \"pydantic-settings>=2.5.2\",\n    \"tomli>=2.0; python_version < '3.11'\",\n    # stack (its `markdown`/`pymdownx` dependencies) to compute heading ids.\nrequires = [\"hatchling\", \"uv-dynamic-versioning\"]\n[tool.hatch.version]\nsource = \"uv-dynamic-versioning\"\n[tool.uv-dynamic-versioning]\n[tool.hatch.metadata.hooks.uv-dynamic-versioning]\ndependencies = [\n    \"anyio>=4.10; python_version >= '3.14'\",\n    \"anyio>=4.9; python_version < '3.14'\",\n    \"mcp-types=={{ version }}\",\n    \"pydantic>=2.12.0\",\n    \"starlette>=0.48.0; python_version >= '3.14'\",\n    \"starlette>=0.27; python_version < '3.14'\",\n    \"jsonschema>=4.20.0\",\npackages = [\"src/mcp\"]\n    \"src/mcp\",\n    \"src/mcp-types/mcp_types\","
+        }
+      }
+    },
+    "docling-project/docling": {
+      "repository_url": "https://api.github.com/repos/docling-project/docling",
+      "archived": false,
+      "ref": "v2.156.0",
+      "latest_release": {
+        "tag": "v2.156.0",
+        "published_at": "2026-12-02T10:11:54Z",
+        "url": "https://github.com/docling-project/docling/releases/tag/v2.156.0"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/docling-project/docling/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 94,
+        "observed_nonbot_90": 94,
+        "unique_nonbot_authors_180": 51,
+        "unique_nonbot_authors_90": 51,
+        "sample": [
+          {
+            "sha": "a0bd0155522ad8d058d78a642f65b7fb4335a652",
+            "url": "https://github.com/docling-project/docling/commit/a0bd0155522ad8d058d78a642f65b7fb4335a652",
+            "date": "2026-12-04T16:23:27Z",
+            "author": "kartsan03",
+            "message": "fix(docx,xlsx,pptx): keep every level of multi-level chart categories (#5683)"
+          },
+          {
+            "sha": "c58d312a0eaaecaa94401ed7e566b99141c1c0d8",
+            "url": "https://github.com/docling-project/docling/commit/c58d312a0eaaecaa94401ed7e566b99141c1c0d8",
+            "date": "2026-12-04T13:13:37Z",
+            "author": "PeterStaar-IBM",
+            "message": "feat(xml): add wikitext xml backend (#5536)"
+          },
+          {
+            "sha": "63524ccd3249a038abb61fbd86f479186bf79795",
+            "url": "https://github.com/docling-project/docling/commit/63524ccd3249a038abb61fbd86f479186bf79795",
+            "date": "2026-12-04T08:00:26Z",
+            "author": "iruzen-dono",
+            "message": "fix(msword): load .docm, .dotx and .dotm instead of failing before extraction (#5652)"
+          },
+          {
+            "sha": "673cfc7e213a2f84b1be1a135a0b25a79f8c15c4",
+            "url": "https://github.com/docling-project/docling/commit/673cfc7e213a2f84b1be1a135a0b25a79f8c15c4",
+            "date": "2026-12-04T07:57:15Z",
+            "author": "amal-antony-dev",
+            "message": "feat(xlsx): render elapsed-time number formats (#5647)"
+          },
+          {
+            "sha": "9fff49337485017edf8d135bfeb1541d26a1c06d",
+            "url": "https://github.com/docling-project/docling/commit/9fff49337485017edf8d135bfeb1541d26a1c06d",
+            "date": "2026-12-03T17:38:48Z",
+            "author": "saiteja-018",
+            "message": "fix(csv): accept any separator named by the sep= hint (#5285)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/docling-project/docling/v2.156.0/LICENSE",
+          "content_excerpt": "MIT License\n\nCopyright The Docling Contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons"
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/docling-project/docling/v2.156.0/pyproject.toml",
+          "content_excerpt": "version = \"2.156.0\"  # DO NOT EDIT, updated automatically\ndescription = \"Modular version of the Docling package: SDK and CLI for parsing PDF, DOCX, HTML, and more, to a unified document representation for powering downstream workflows such as gen AI applications.\"\nlicense = \"MIT\"\nrequires-python = '>=3.10,<4.0'\ndependencies = [\n  'pydantic>=2.0.0,<3.0.0',\n  'pydantic-settings>=2.3.0,<3.0.0',\n[project.optional-dependencies]\n  'mlx-whisper>=0.4.3 ; python_version >= \"3.10\" and sys_platform == \"darwin\" and platform_machine == \"arm64\"',\n# openai-whisper dependencies need torch: this extra must stay torch-free.\n  'mlx-audio>=0.6.4,<0.7.0 ; python_version >= \"3.10\" and sys_platform == \"darwin\" and platform_machine == \"arm64\"',\n  'onnxruntime>=1.7.0,<1.24 ; python_version < \"3.11\"',\n  'onnxruntime>=1.7.0,<2.0.0 ; python_version >= \"3.11\" and python_version < \"3.14\"',\n  'onnxruntime>=1.24.1,<2.0.0 ; python_version >= \"3.14\"',\n  'nemotron-ocr>=2.0.0 ; python_version == \"3.12\" and sys_platform == \"linux\" and platform_machine == \"x86_64\"',\n  'onnxruntime<1.24 ; python_version < \"3.11\" and sys_platform == \"darwin\"',\n  'onnxruntime<2.0.0 ; python_version >= \"3.11\" and python_version < \"3.14\" and sys_platform == \"darwin\"',\n  'onnxruntime>=1.24.1,<2.0.0 ; python_version >= \"3.14\" and sys_platform == \"darwin\"',\n  'onnxruntime-gpu<1.24 ; python_version < \"3.11\" and (sys_platform == \"linux\" or sys_platform == \"win32\")',\n  'onnxruntime-gpu<2.0.0 ; python_version >= \"3.11\" and python_version < \"3.14\" and (sys_platform == \"linux\" or sys_platform == \"win32\")',\n  'onnxruntime-gpu>=1.24.1,<2.0.0 ; python_version >= \"3.14\" and (sys_platform == \"linux\" or sys_platform == \"win32\")',\n  'mlx-vlm>=0.7.0,<1.0.0 ; python_version >= \"3.10\" and sys_platform == \"darwin\" and platform_machine == \"arm64\"',\n  \"pydantic (>=2.0.0,<3.0.0)\",\n  \"pydantic-settings (>=2.3.0,<3.0.0)\",\n  \"griffe-pydantic~=1.1\",\n  \"langchain-huggingface>=0.0.3\",\n  \"langchain-milvus~=0.1\",\n  \"langchain-text-splitters>=0.2\",\n  'gliner>=0.2.21 ; python_version < \"3.14\"',\n  'langchain-core>=0.3.81',\n  'pandas>=2.1.4,<3.0.0 ; python_version < \"3.11\"',\n  'pandas>=2.1.4,<4.0.0 ; python_version >= \"3.11\"',\noverride-dependencies = [\n  \"ml_pdf_model: PDF conversion tests that download or execute document AI model code.\",\ntarget-version = \"py310\""
+        }
+      }
+    },
+    "trustgraph-ai/trustgraph": {
+      "repository_url": "https://api.github.com/repos/trustgraph-ai/trustgraph",
+      "archived": false,
+      "ref": "v2.8.17",
+      "latest_release": {
+        "tag": "v2.8.17",
+        "published_at": "2026-09-08T20:38:27Z",
+        "url": "https://github.com/trustgraph-ai/trustgraph/releases/tag/v2.8.17"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/trustgraph-ai/trustgraph/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 100,
+        "observed_nonbot_90": 100,
+        "unique_nonbot_authors_180": 8,
+        "unique_nonbot_authors_90": 8,
+        "sample": [
+          {
+            "sha": "89fea6fc564551243905a145e8747e6202acc3f9",
+            "url": "https://github.com/trustgraph-ai/trustgraph/commit/89fea6fc564551243905a145e8747e6202acc3f9",
+            "date": "2026-12-03T21:53:56Z",
+            "author": "JackColquitt",
+            "message": "Rearrange links in README for better visibility (#1289)"
+          },
+          {
+            "sha": "62dc5b9a62d55253205c8dffc9fdf2e3ca75d9b3",
+            "url": "https://github.com/trustgraph-ai/trustgraph/commit/62dc5b9a62d55253205c8dffc9fdf2e3ca75d9b3",
+            "date": "2026-11-30T02:05:18Z",
+            "author": "JackColquitt",
+            "message": "Fix typo in project description heading (#1266)"
+          },
+          {
+            "sha": "4b67b10394ef106de0048792e786afb60576974d",
+            "url": "https://github.com/trustgraph-ai/trustgraph/commit/4b67b10394ef106de0048792e786afb60576974d",
+            "date": "2026-11-30T00:35:26Z",
+            "author": "JackColquitt",
+            "message": "Revise README to reflect hypergraph terminology (#1265)"
+          },
+          {
+            "sha": "715903717389757bae5e1cefc5f5f1826677e615",
+            "url": "https://github.com/trustgraph-ai/trustgraph/commit/715903717389757bae5e1cefc5f5f1826677e615",
+            "date": "2026-11-28T21:33:47Z",
+            "author": "cybermaggedon",
+            "message": "Merge branch 'release/v3.0'"
+          },
+          {
+            "sha": "a175b05038665cef3b02d625b8a6b554323ed1e0",
+            "url": "https://github.com/trustgraph-ai/trustgraph/commit/a175b05038665cef3b02d625b8a6b554323ed1e0",
+            "date": "2026-11-28T18:48:08Z",
+            "author": "shlokbam",
+            "message": "fix(agent): keep the space between words when a streamed thought is split (#1254)"
+          }
+        ]
+      },
+      "files": {
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/trustgraph-ai/trustgraph/v2.8.17/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\nTrustGraph is an open-source AI graph processing pipeline. We take security\nseriously and appreciate the responsible disclosure of vulnerabilities by the\ncommunity.\n\n## Supported Versions\n\nSecurity updates are only provided for the latest stable release line.\nVersions prior to 2.0.0 are end-of-life and will not receive security patches.\n\n| Version   | Supported          |\n| --------- | ------------------ |\n| >= 2.0.0  | :white_check_mark: |\n| < 2.0.0   | :x:                |\n\nIf you are running a version older than 2.0.0, we strongly recommend upgrading\nto the latest 2.x release before reporting a vulnerability, as the issue may\nalready be resolved.\n\n## Reporting a Vulnerability\n\n**Please do not report security vulnerabilities through public GitHub issues,\npull requests, or discussions.** Doing so could expose users of TrustGraph to\nrisk before a fix is available.\n\nInstead, report security vulnerabilities by emailing the TrustGraph security\nteam directly:\n\n📧 **[info@trustgraph.ai](mailto:info@trustgraph.ai)**\n\nPlease include as much of the following information as possible to help us\ntriage and resolve the issue quickly:\n\n- A clear description of the vulnerability and its potential impact\n- The affected component(s) and version(s) of TrustGraph\n- Step-by-step instructions to reproduce the issue\n- Proof-of-concept code or a minimal reproducing example (if applicable)\n- Any suggested mitigations or patches (if you have them)\n\n## What to Expect\n\nAfter submitting a report, you can expect the following process:\n\n1. **Acknowledgement** — We will acknowledge re"
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/trustgraph-ai/trustgraph/v2.8.17/LICENSE",
+          "content_excerpt": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n    "
+        },
+        "trustgraph-base/pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/trustgraph-ai/trustgraph/v2.8.17/trustgraph-base/pyproject.toml",
+          "content_excerpt": "dynamic = [\"version\"]\nrequires-python = \">=3.8\"\ndependencies = [\nversion = {attr = \"trustgraph.base_version.__version__\"}"
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/trustgraph-ai/trustgraph/v2.8.17/README.md",
+          "content_excerpt": "[![PyPI version](https://img.shields.io/pypi/v/trustgraph.svg)](https://pypi.org/project/trustgraph/) ![License](https://img.shields.io/badge/license-Apache%202.0-blue) ![E2E Tests](https://github.com/trustgraph-ai/trustgraph/actions/workflows/release.yaml/badge.svg)\nThese aren't retrieval problems. They are structural problems. Context needs to be organized, versioned, and composable — exactly the way software infrastructure is.\nContext Cores decouple what agents know from how agents are deployed. Build once. Run in Docker locally, Kubernetes in production, or on any cloud. Pin a version. Roll back. Promote across environments. This is context engineering — and it works because knowledge is finally treated like the infrastructure it is.\n- **Fact-Level Provenance**: Every node and edge in the graph carries strict provenance. When an agent makes a claim, you can trace it back to the exact source document, the time it was ingested, and the extraction method used to derive it.\nWithin a workspace, a `Collection` groups related holons, graph structures, embeddings, and documents together — think of it as a dedicated shelf in a library, scoped to a specific domain, project, or customer.\nHow many times have you cloned a repo and opened the `.env.example` to see the dozens of API keys for 3rd party dependencies needed to make the services work? There are only 3 things in TrustGraph that might need an API key:\n**TrustGraph** is licensed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).\n       http://www.apache.org/licenses/LICENSE-2.0"
+        }
+      }
+    },
+    "duckdb/duckdb": {
+      "repository_url": "https://api.github.com/repos/duckdb/duckdb",
+      "archived": false,
+      "ref": "v2.0.1",
+      "latest_release": {
+        "tag": "v2.0.1",
+        "published_at": "2026-11-20T13:34:16Z",
+        "url": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/duckdb/duckdb/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 97,
+        "observed_nonbot_90": 97,
+        "unique_nonbot_authors_180": 8,
+        "unique_nonbot_authors_90": 8,
+        "sample": [
+          {
+            "sha": "68f07121dea12e1fd5abb4ae9d8b7fda20dab91a",
+            "url": "https://github.com/duckdb/duckdb/commit/68f07121dea12e1fd5abb4ae9d8b7fda20dab91a",
+            "date": "2026-12-04T17:55:13Z",
+            "author": "lnkuiper",
+            "message": "Estimate join output before its post-join filters (#29845)"
+          },
+          {
+            "sha": "f5af6612fe98a47fbc64214fe0e474d2da2058b6",
+            "url": "https://github.com/duckdb/duckdb/commit/f5af6612fe98a47fbc64214fe0e474d2da2058b6",
+            "date": "2026-12-04T16:51:53Z",
+            "author": "hannes",
+            "message": "Fix a batch of wrong results and internal errors found by extended testing (#29769)"
+          },
+          {
+            "sha": "c14cbc46a3fc03de9c6fab32e93be32e5b4bbc4c",
+            "url": "https://github.com/duckdb/duckdb/commit/c14cbc46a3fc03de9c6fab32e93be32e5b4bbc4c",
+            "date": "2026-12-04T16:02:58Z",
+            "author": "lnkuiper",
+            "message": "Restore spatial's explicit extension loader includes"
+          },
+          {
+            "sha": "b5a3688c00165b96307e6cea236fef220aab4dfb",
+            "url": "https://github.com/duckdb/duckdb/commit/b5a3688c00165b96307e6cea236fef220aab4dfb",
+            "date": "2026-12-04T15:54:11Z",
+            "author": "lnkuiper",
+            "message": "Restore Quack's explicit PhysicalOperator include"
+          },
+          {
+            "sha": "dfe3227de20cde97ca90665e4a6bb797628447d1",
+            "url": "https://github.com/duckdb/duckdb/commit/dfe3227de20cde97ca90665e4a6bb797628447d1",
+            "date": "2026-12-04T15:47:27Z",
+            "author": "lnkuiper",
+            "message": "Separate HTTP request errors from exceptions (#29759)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/duckdb/duckdb/v2.0.1/LICENSE",
+          "content_excerpt": "Copyright 2018-2026 Stichting DuckDB Foundation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons"
+        },
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/duckdb/duckdb/v2.0.1/SECURITY.md",
+          "content_excerpt": "# DuckDB Security Vulnerability Response Policy\n\nPlease see the \"[Securing DuckDB](https://duckdb.org/docs/current/operations_manual/securing_duckdb/overview)\" page first. To quote:\n> DuckDB is a powerful analytical database engine. It can read and write files, access the network, load extensions, and use system resources. Like any powerful tool, these capabilities require appropriate configuration when working with sensitive data or in shared environments.\n\n## Security Model\n\nDuckDB is an embedded engine: it runs in the host process, with the privileges of that process. It has no internal privilege boundary and no notion of an untrusted user inside the engine. DuckDB trusts the embedding application to use its APIs correctly and control which SQL is executed. Column values processed by that SQL may be untrusted.\n\n### SQL\n\nSQL is executable code, comparable to Bash or Python. A query can read and write local files, open network connections, install and load extensions, and consume unbounded CPU, memory and disk. Executing untrusted SQL is therefore unsafe by design, and a query doing any of the above is not a vulnerability.\n\nThis also applies to non-SQL APIs: file paths, table names, `ATTACH` targets and filter expressions can all trigger file or network access.\n\nTo run untrusted SQL, sandbox at the OS level (container, VM, or [DuckDB-Wasm](https://duckdb.org/docs/stable/clients/wasm/overview)). The settings in [Securing DuckDB](https://duckdb.org/docs/current/operations_manual/securing_duckdb/overview) are defense in depth. Bypasses of these settings are bugs, but are not "
+        }
+      }
+    },
+    "pgvector/pgvector": {
+      "repository_url": "https://api.github.com/repos/pgvector/pgvector",
+      "archived": false,
+      "ref": "a9c15caacf4d6ecdc1cfa4411699002e7239b387",
+      "additional_ref": "v0.8.7",
+      "latest_release": null,
+      "observed_stable_tag": "v0.8.7",
+      "tag_date": "2026-10-01T17:26:23Z",
+      "activity": {
+        "url": "https://api.github.com/repos/pgvector/pgvector/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 100,
+        "observed_nonbot_90": 100,
+        "unique_nonbot_authors_180": 2,
+        "unique_nonbot_authors_90": 2,
+        "sample": [
+          {
+            "sha": "a9c15caacf4d6ecdc1cfa4411699002e7239b387",
+            "url": "https://github.com/pgvector/pgvector/commit/a9c15caacf4d6ecdc1cfa4411699002e7239b387",
+            "date": "2026-12-04T21:35:33Z",
+            "author": "ankane",
+            "message": "Improved HNSW vacuuming test to catch recent scan-build issue [skip ci]"
+          },
+          {
+            "sha": "2dbef83b56456ed28d732a6d7b1cd4810f5b12f6",
+            "url": "https://github.com/pgvector/pgvector/commit/2dbef83b56456ed28d732a6d7b1cd4810f5b12f6",
+            "date": "2026-12-04T14:29:36Z",
+            "author": "ankane",
+            "message": "Updated naming [skip ci]"
+          },
+          {
+            "sha": "965fad91f15075728052c39f9cba93ef4b01a95f",
+            "url": "https://github.com/pgvector/pgvector/commit/965fad91f15075728052c39f9cba93ef4b01a95f",
+            "date": "2026-12-04T14:27:51Z",
+            "author": "ankane",
+            "message": "Updated comment [skip ci]"
+          },
+          {
+            "sha": "1e3869f44628715ca113b32b9ef355e0f135c0b3",
+            "url": "https://github.com/pgvector/pgvector/commit/1e3869f44628715ca113b32b9ef355e0f135c0b3",
+            "date": "2026-12-04T14:27:27Z",
+            "author": "ankane",
+            "message": "Copy level as well [skip ci]"
+          },
+          {
+            "sha": "aa045b72add78cc30faac641f90b7264e8903713",
+            "url": "https://github.com/pgvector/pgvector/commit/aa045b72add78cc30faac641f90b7264e8903713",
+            "date": "2026-12-04T13:46:02Z",
+            "author": "ankane",
+            "message": "Copy entry point to avoid updating in-place [skip ci]"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/LICENSE",
+          "content_excerpt": "Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group\n\nPortions Copyright (c) 1994, The Regents of the University of California\n\nPermission to use, copy, modify, and distribute this software and its\ndocumentation for any purpose, without fee, and without a written agreement\nis hereby granted, provided that the above copyright notice and this\nparagraph and the following two paragrap"
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/README.md",
+          "content_excerpt": "Ensure [C++ support in Visual Studio](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170#download-and-install-the-tools) is installed and run `x64 Native Tools Command Prompt for VS [version]` as administrator. Then use `nmake` to build:\nJavaScript, TypeScript | [pgvector-node](https://github.com/pgvector/pgvector-node)\nNote: Replace `18` with your Postgres server version\nNote: Replace `18` with your Postgres server version\nThis adds pgvector to the [Postgres image](https://hub.docker.com/_/postgres) (replace `18` with your Postgres server version, and run it the same way).\nNote: Replace `18` with your Postgres server version\nNote: Replace `18` with your Postgres server version\n[Install](#installation) the latest version (use the same method as the original installation). Then in each database you want to upgrade, run:\nYou can check the version in the current database with:\nSELECT extversion FROM pg_extension WHERE extname = 'vector';"
+        }
+      }
+    },
+    "infiniflow/ragflow": {
+      "repository_url": "https://api.github.com/repos/infiniflow/ragflow",
+      "archived": false,
+      "ref": "v1.0.0",
+      "latest_release": {
+        "tag": "v1.0.0",
+        "published_at": "2026-11-06T12:31:31Z",
+        "url": "https://github.com/infiniflow/ragflow/releases/tag/v1.0.0"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/infiniflow/ragflow/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 97,
+        "observed_nonbot_90": 97,
+        "unique_nonbot_authors_180": 31,
+        "unique_nonbot_authors_90": 31,
+        "sample": [
+          {
+            "sha": "89a42372675afd022de94a415e941e7bbe1200f2",
+            "url": "https://github.com/infiniflow/ragflow/commit/89a42372675afd022de94a415e941e7bbe1200f2",
+            "date": "2026-12-04T15:32:39Z",
+            "author": "xenxenxen00",
+            "message": "feat: add UncensoredLabs as a model provider (#23129)"
+          },
+          {
+            "sha": "f782a69a00e37e31350d057df81e7d4890e54f2d",
+            "url": "https://github.com/infiniflow/ragflow/commit/f782a69a00e37e31350d057df81e7d4890e54f2d",
+            "date": "2026-12-04T15:31:30Z",
+            "author": "JinHai-CN",
+            "message": "cli: add more ingestor commands (#23193)"
+          },
+          {
+            "sha": "29ff3279c9c0a3c3a24c92a978d7f1969865073a",
+            "url": "https://github.com/infiniflow/ragflow/commit/29ff3279c9c0a3c3a24c92a978d7f1969865073a",
+            "date": "2026-12-04T15:14:05Z",
+            "author": "JinHai-CN",
+            "message": "add ingestor infra (#23192)"
+          },
+          {
+            "sha": "a18c60ba17a40aab7ee7daae25ff3b41ed5d398d",
+            "url": "https://github.com/infiniflow/ragflow/commit/a18c60ba17a40aab7ee7daae25ff3b41ed5d398d",
+            "date": "2026-12-04T12:11:49Z",
+            "author": "wangq8",
+            "message": "Use group instead of page by page in memory (#23184)"
+          },
+          {
+            "sha": "18b1637b0c3b1ab8e3c77d0769a7aad954fa3520",
+            "url": "https://github.com/infiniflow/ragflow/commit/18b1637b0c3b1ab8e3c77d0769a7aad954fa3520",
+            "date": "2026-12-04T12:04:14Z",
+            "author": "wangq8",
+            "message": "Enforce database manul migration (#23160)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/infiniflow/ragflow/v1.0.0/LICENSE",
+          "content_excerpt": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n     "
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/infiniflow/ragflow/v1.0.0/pyproject.toml",
+          "content_excerpt": "version = \"1.0.0\"\nlicense-files = [\"LICENSE\"]\nrequires-python = \">=3.13,<3.14\"\ndependencies = [\nconstraint-dependencies = [\nexclude-dependencies = [\noverride-dependencies = [\n    'mcp.server',"
+        }
+      }
+    },
+    "alexzhang13/rlm": {
+      "repository_url": "https://api.github.com/repos/alexzhang13/rlm",
+      "archived": false,
+      "ref": "v0.1.3",
+      "latest_release": {
+        "tag": "v0.1.3",
+        "published_at": "2026-06-26T01:03:02Z",
+        "url": "https://github.com/alexzhang13/rlm/releases/tag/v0.1.3"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/alexzhang13/rlm/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 20,
+        "capped": false,
+        "observed_nonbot_180": 20,
+        "observed_nonbot_90": 13,
+        "unique_nonbot_authors_180": 3,
+        "unique_nonbot_authors_90": 3,
+        "sample": [
+          {
+            "sha": "e11f1a8f8ee4490686e16dd6463233abe08a07eb",
+            "url": "https://github.com/alexzhang13/rlm/commit/e11f1a8f8ee4490686e16dd6463233abe08a07eb",
+            "date": "2026-11-21T19:02:09Z",
+            "author": "alexzhang13",
+            "message": "Keep speculative execution docs focused on usage"
+          },
+          {
+            "sha": "580596f171991db13a9b9df9f8603624ca44091c",
+            "url": "https://github.com/alexzhang13/rlm/commit/580596f171991db13a9b9df9f8603624ca44091c",
+            "date": "2026-11-21T19:02:09Z",
+            "author": "alexzhang13",
+            "message": "Clarify streaming and speculative execution comments"
+          },
+          {
+            "sha": "c5bb26050638587378a2d479e2e3519e20235cf2",
+            "url": "https://github.com/alexzhang13/rlm/commit/c5bb26050638587378a2d479e2e3519e20235cf2",
+            "date": "2026-11-21T19:02:09Z",
+            "author": "alexzhang13",
+            "message": "Integrate experimental spec-ptc for LM and recursive queries"
+          },
+          {
+            "sha": "a4c35a6087408d20837fb82ba7b4ba0b9f901c80",
+            "url": "https://github.com/alexzhang13/rlm/commit/a4c35a6087408d20837fb82ba7b4ba0b9f901c80",
+            "date": "2026-11-21T19:02:09Z",
+            "author": "alexzhang13",
+            "message": "Shorten streaming comments and docstrings"
+          },
+          {
+            "sha": "b41e2595012890076d9c8853daac779c34a782bf",
+            "url": "https://github.com/alexzhang13/rlm/commit/b41e2595012890076d9c8853daac779c34a782bf",
+            "date": "2026-11-21T19:02:09Z",
+            "author": "alexzhang13",
+            "message": "Add streaming as an optional client capability"
+          }
+        ]
+      },
+      "files": {
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/alexzhang13/rlm/v0.1.3/pyproject.toml",
+          "content_excerpt": "version = \"0.1.3\"\nlicense = \"MIT\"\nrequires-python = \">=3.11\"\ndependencies = [\n[project.optional-dependencies]\ntarget-version = \"py311\""
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/alexzhang13/rlm/v0.1.3/LICENSE",
+          "content_excerpt": "MIT License\n\nCopyright (c) 2025 Alex Zhang\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to w"
+        }
+      }
+    },
+    "psycopg/psycopg": {
+      "repository_url": "https://api.github.com/repos/psycopg/psycopg",
+      "archived": false,
+      "ref": "cf5249be01e0e397ef0872ba20e1cef2b72aba78",
+      "additional_ref": "3.3.9",
+      "latest_release": null,
+      "observed_stable_tag": "3.3.9",
+      "tag_date": "2026-11-11T22:50:29Z",
+      "activity": {
+        "url": "https://api.github.com/repos/psycopg/psycopg/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 100,
+        "observed_nonbot_90": 100,
+        "unique_nonbot_authors_180": 11,
+        "unique_nonbot_authors_90": 11,
+        "sample": [
+          {
+            "sha": "cf5249be01e0e397ef0872ba20e1cef2b72aba78",
+            "url": "https://github.com/psycopg/psycopg/commit/cf5249be01e0e397ef0872ba20e1cef2b72aba78",
+            "date": "2026-12-04T23:57:02Z",
+            "author": "dvarrazzo",
+            "message": "Merge pull request #1488 from patrick-immometrica/fix-pool-resize-overgrow"
+          },
+          {
+            "sha": "39b2d2e0e1599eccb3fe4def59c784f0733862b1",
+            "url": "https://github.com/psycopg/psycopg/commit/39b2d2e0e1599eccb3fe4def59c784f0733862b1",
+            "date": "2026-12-04T23:56:12Z",
+            "author": "patrick-immometrica",
+            "message": "fix(pool): don't overshoot max_size when resize() raises min_size"
+          },
+          {
+            "sha": "0410b7db347883c83c3fe51ac36a657a7fa74269",
+            "url": "https://github.com/psycopg/psycopg/commit/0410b7db347883c83c3fe51ac36a657a7fa74269",
+            "date": "2026-12-04T23:55:00Z",
+            "author": "dvarrazzo",
+            "message": "Merge pull request #1481 from arapuandrei/fix-1475-wait-cancellation"
+          },
+          {
+            "sha": "7043785e2fb92a91c2e838d88dfd438ee3cdb3e5",
+            "url": "https://github.com/psycopg/psycopg/commit/7043785e2fb92a91c2e838d88dfd438ee3cdb3e5",
+            "date": "2026-12-04T23:54:02Z",
+            "author": "dvarrazzo",
+            "message": "test(pool): simplify the tests to verify correct wait cleanup"
+          },
+          {
+            "sha": "95b9c2d71a9532aa87d05af70b742b714f9bdca1",
+            "url": "https://github.com/psycopg/psycopg/commit/95b9c2d71a9532aa87d05af70b742b714f9bdca1",
+            "date": "2026-12-04T23:54:02Z",
+            "author": "Andrew-cod",
+            "message": "Fix pool wait cleanup after cancellation"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/psycopg/psycopg/3.3.9/LICENSE.txt",
+          "content_excerpt": "                   GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 3, 29 June 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license document, but changing it is not allowed.\n\n\n  This version of the GNU Lesser General Public License incorporates\nthe terms and conditions of version 3"
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/psycopg/psycopg/cf5249be01e0e397ef0872ba20e1cef2b72aba78/pyproject.toml",
+          "content_excerpt": ""
+        },
+        "psycopg/pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/psycopg/psycopg/3.3.9/psycopg/pyproject.toml",
+          "content_excerpt": "version = \"3.3.9\"\n# - `docs/news.rst` to declare this as the current version or an unreleased one;\n# - `psycopg_c/pyproject.toml` to the same version;\n# - the `c ` and `binary` \"optional-dependencies\" below to the same version.\n# NOTE: you can use `tools/bump_version.py` to maintain versions.\nlicense = \"LGPL-3.0-only\"\nlicense-files = [\"LICENSE.txt\"]\nrequires-python = \">= 3.10\"\ndependencies = [\n    \"typing-extensions >= 4.6; python_version < '3.13'\",\n[project.optional-dependencies]"
+        }
+      }
+    },
+    "HKUDS/LightRAG": {
+      "repository_url": "https://api.github.com/repos/HKUDS/LightRAG",
+      "archived": false,
+      "ref": "v1.5.8",
+      "latest_release": {
+        "tag": "v1.5.8",
+        "published_at": "2026-11-23T22:42:30Z",
+        "url": "https://github.com/HKUDS/LightRAG/releases/tag/v1.5.8"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/HKUDS/LightRAG/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 97,
+        "observed_nonbot_90": 97,
+        "unique_nonbot_authors_180": 11,
+        "unique_nonbot_authors_90": 11,
+        "sample": [
+          {
+            "sha": "6f0807b6d22d377e77f0b85bd5996a7031b60253",
+            "url": "https://github.com/HKUDS/LightRAG/commit/6f0807b6d22d377e77f0b85bd5996a7031b60253",
+            "date": "2026-12-04T18:58:21Z",
+            "author": "danielaskdd",
+            "message": "Merge pull request #4914 from zhengqiuyang/fix/lightrag-audit"
+          },
+          {
+            "sha": "85eb478874886d0832776cc22fb66fcaaa7c39f2",
+            "url": "https://github.com/HKUDS/LightRAG/commit/85eb478874886d0832776cc22fb66fcaaa7c39f2",
+            "date": "2026-12-04T18:35:34Z",
+            "author": "danielaskdd",
+            "message": "Merge pull request #4893 from kongxinjun/fix/openai-retry-backoff"
+          },
+          {
+            "sha": "b861cee8cd603aa65eec632edde0570b9bf652f6",
+            "url": "https://github.com/HKUDS/LightRAG/commit/b861cee8cd603aa65eec632edde0570b9bf652f6",
+            "date": "2026-12-04T18:28:50Z",
+            "author": "danielaskdd",
+            "message": "test(utils): make the embedded-NUL pin fail without the fix on POSIX"
+          },
+          {
+            "sha": "1f2e1b7ee95a469eb4d8e286602ded0693bfd0a6",
+            "url": "https://github.com/HKUDS/LightRAG/commit/1f2e1b7ee95a469eb4d8e286602ded0693bfd0a6",
+            "date": "2026-12-04T18:18:16Z",
+            "author": "danielaskdd",
+            "message": "test(openai): fold the Retry-After HTTP-date case into the header table"
+          },
+          {
+            "sha": "c5b11fbeee5af2315064747c2d0c14405ac95f64",
+            "url": "https://github.com/HKUDS/LightRAG/commit/c5b11fbeee5af2315064747c2d0c14405ac95f64",
+            "date": "2026-12-04T18:09:59Z",
+            "author": "danielaskdd",
+            "message": "fix(openai): size the completion 429 budget from the queue timeout"
+          }
+        ]
+      },
+      "files": {
+        "setup.py": {
+          "url": "https://raw.githubusercontent.com/HKUDS/LightRAG/v1.5.8/setup.py",
+          "content_excerpt": ""
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/HKUDS/LightRAG/v1.5.8/LICENSE",
+          "content_excerpt": "MIT License\n\nCopyright (c) 2025 LightRAG Team\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons t"
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/HKUDS/LightRAG/v1.5.8/pyproject.toml",
+          "content_excerpt": "dynamic = [\"version\"]\nlicense = {text = \"MIT\"}\nrequires-python = \">=3.11\"\ndependencies = [\n    \"pydantic\",\n[project.optional-dependencies]\n# Test framework dependencies (for CI/CD and testing)\n    # Core dependencies\n    \"pydantic\",\n    # API-specific dependencies\n    # Document processing dependencies (required for API document upload functionality)\n    \"langchain-text-splitters>=0.3,<2\",\n    \"langchain-experimental>=0.3.2,<1\",  # >=0.3.2: SemanticChunker gained min_chunk_size\n    # Capped at the minor version: spaCy models are trained per minor release\n    # and the pinned 3.8.0 models declare spacy_version \">=3.8.0,<3.9.0\" in\n# Offline deployment dependencies (layered design for flexibility)\n    # Storage backend dependencies\n    \"neo4j>=5.0.0,<7.0.0\",\n    # LLM provider dependencies\n    \"llama-index-llms-openai>=0.6.12\",  # Explicitly require version that supports openai 2.x\n    # ragas (<=0.4.3) imports langchain_community.chat_models.vertexai at\n    # import time; langchain-community 0.4.2 deleted that module, which\n    \"langchain-community<0.4.2\",\n    # LLM observability and tracing dependencies\nversion = {attr = \"lightrag._version.__version__\"}\n    \"*.egg\", \".*\", \"_darcs\", \"build\", \"CVS\", \"dist\", \"node_modules\", \"venv\",\ntarget-version = \"py311\"\n# ruff version pinned in .pre-commit-config.yaml (0.15.17)."
+        },
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/HKUDS/LightRAG/v1.5.8/SECURITY.md",
+          "content_excerpt": "# Reporting Security Issues\n\nThe LightRAG team and community take security bugs seriously. We appreciate your efforts to responsibly disclose your findings, and will make every effort to acknowledge your contributions.\n\nTo report a security issue, please use the GitHub Security Advisory:  [Report a Vulnerability](https://github.com/HKUDS/LightRAG/security/advisories/new)\n\nThe LightRAG team will send a response indicating the next steps in handling your report. After the initial reply to your report, the security team will keep you informed of the progress towards a fix and full announcement, and may ask for additional information or guidance.\n\nReport security bugs in third-party modules to the person or team maintaining the module.\n\n### Supported Versions\n\nThe following versions currently being supported with security updates.\n\n| Version | Supported          |\n| ------- | ------------------ |\n| 1.2.x   | :x:                |\n| 1.3.x   | :white_check_mark: |\n"
+        }
+      }
+    },
+    "run-llama/llama_index": {
+      "repository_url": "https://api.github.com/repos/run-llama/llama_index",
+      "archived": false,
+      "ref": "v0.14.26",
+      "latest_release": {
+        "tag": "v0.14.26",
+        "published_at": "2026-11-13T22:38:15Z",
+        "url": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/run-llama/llama_index/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 65,
+        "observed_nonbot_90": 65,
+        "unique_nonbot_authors_180": 23,
+        "unique_nonbot_authors_90": 23,
+        "sample": [
+          {
+            "sha": "abf5e30743f8c2c46fce69c9a935091e10423fb9",
+            "url": "https://github.com/run-llama/llama_index/commit/abf5e30743f8c2c46fce69c9a935091e10423fb9",
+            "date": "2026-12-02T21:17:00Z",
+            "author": "meyerkev",
+            "message": "chore(deps): drop the Python 3.10 Pillow 12 fork from 50 storage/vector-store dev locks (#24678)"
+          },
+          {
+            "sha": "11a1889d9b8ea16edc3e951bbbabbc78612ea2b1",
+            "url": "https://github.com/run-llama/llama_index/commit/11a1889d9b8ea16edc3e951bbbabbc78612ea2b1",
+            "date": "2026-12-02T20:08:57Z",
+            "author": "meyerkev",
+            "message": "test(couchbase): import SDK types from public modules (#24657)"
+          },
+          {
+            "sha": "7f001324414d12b3baaed82e5e6cfaa729088b7e",
+            "url": "https://github.com/run-llama/llama_index/commit/7f001324414d12b3baaed82e5e6cfaa729088b7e",
+            "date": "2026-12-02T20:08:44Z",
+            "author": "meyerkev",
+            "message": "fix(weaviate): request an HNSW vector index in the default schema (#24656)"
+          },
+          {
+            "sha": "fcdd9772aef73ece12dac9d1e73d76122407d961",
+            "url": "https://github.com/run-llama/llama_index/commit/fcdd9772aef73ece12dac9d1e73d76122407d961",
+            "date": "2026-12-02T20:08:18Z",
+            "author": "meyerkev",
+            "message": "fix(lancedb): quote ids as SQL string literals in delete/get_nodes (#24655)"
+          },
+          {
+            "sha": "85c90481999e95530b41622c021ba19d4d099ef7",
+            "url": "https://github.com/run-llama/llama_index/commit/85c90481999e95530b41622c021ba19d4d099ef7",
+            "date": "2026-12-02T20:08:01Z",
+            "author": "meyerkev",
+            "message": "fix(tools-playwright): make test_extract_text robust to live-site drift (#24654)"
+          }
+        ]
+      },
+      "files": {
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/run-llama/llama_index/v0.14.26/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\nBefore reporting a vulnerability, please review In-Scope Targets and Out-of-Scope Targets below.\n\n## In-Scope Targets\n\nOnly the main umbrella package `llama-index` is eligible for bug bounties through the\n[Huntr platform](https://huntr.com/repos/run-llama/llama_index), along with its first-degree dependencies part of this\nGithub repository:\n\n- llama-index-core\n- llama-index-embeddings-openai\n- llama-index-llms-openai\n- llama-index-cli\n\n## Out of Scope Targets\n\nAll out of scope targets defined by huntr as well as:\n\n- Code documented with security notices. This will be decided done on a case by\n  case basis, but likely will not be eligible for a bounty as the code is already\n  documented with guidelines for developers that should be followed for making their\n  application secure.\n- Any integration hosted in this GitHub repository that's not a first-degree dependency\n  of the `llama-index` package.\n\nOut of scope targets can still be responsibly disclosed to the team through the\n[\"Report a vulnerability\"](https://github.com/run-llama/llama_index/security/advisories/new) button on GitHub.\n\n## Threat Model\n\n`llama-index` is a Python library intended to be used inside a trusted execution environment (e.g., server-side backend code, scheduled jobs, local scripts). When you embed `llama-index` in a network-facing service (FastAPI, Flask, Django, etc.) you are creating a new attack surface that is **outside of the scope** of this project.\n\nSpecifically:\n\n- Validation and sanitization of **all** user-supplied input (including text, URLs, file paths, and model parame"
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/run-llama/llama_index/v0.14.26/LICENSE",
+          "content_excerpt": "The MIT License\n\nCopyright (c) Jerry Liu\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to who"
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/run-llama/llama_index/v0.14.26/pyproject.toml",
+          "content_excerpt": "dependencies = [\nlicense = \"MIT\"\nrequires-python = \">=3.11,<4.0\"\nversion = \"0.14.26\"\nplugins = \"pydantic.mypy\"\npython_version = \"3.9\"\ntarget-version = \"py312\""
+        }
+      }
+    },
+    "deepset-ai/haystack": {
+      "repository_url": "https://api.github.com/repos/deepset-ai/haystack",
+      "archived": false,
+      "ref": "v3.5.0",
+      "latest_release": {
+        "tag": "v3.5.0",
+        "published_at": "2026-11-10T12:34:55Z",
+        "url": "https://github.com/deepset-ai/haystack/releases/tag/v3.5.0"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/deepset-ai/haystack/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 55,
+        "observed_nonbot_90": 55,
+        "unique_nonbot_authors_180": 44,
+        "unique_nonbot_authors_90": 44,
+        "sample": [
+          {
+            "sha": "7f27984528dfdaa4a990aba54f2cff430b1f41c0",
+            "url": "https://github.com/deepset-ai/haystack/commit/7f27984528dfdaa4a990aba54f2cff430b1f41c0",
+            "date": "2026-12-04T16:58:27Z",
+            "author": "Utkarsh-upadhyay9",
+            "message": "fix: recognize CRLF blank lines as passage boundaries in DocumentSplitter (#14054)"
+          },
+          {
+            "sha": "78970d29887ba68728df503fb8a9de9b64d8c522",
+            "url": "https://github.com/deepset-ai/haystack/commit/78970d29887ba68728df503fb8a9de9b64d8c522",
+            "date": "2026-12-04T15:48:03Z",
+            "author": "zhenqiangZ",
+            "message": "feat: add opt-in bounded concurrency to `LLMEvaluator.run_async` (#13993)"
+          },
+          {
+            "sha": "182e3f7e50c00961c9c7b482f2a6273b758d2528",
+            "url": "https://github.com/deepset-ai/haystack/commit/182e3f7e50c00961c9c7b482f2a6273b758d2528",
+            "date": "2026-12-04T13:31:55Z",
+            "author": "1AbdullahButt",
+            "message": "fix: keep statements that share a line in one PythonCodeSplitter chunk (#13752)"
+          },
+          {
+            "sha": "a6a75d2972b113c313b532c20ab00063e1af7277",
+            "url": "https://github.com/deepset-ai/haystack/commit/a6a75d2972b113c313b532c20ab00063e1af7277",
+            "date": "2026-12-04T12:06:04Z",
+            "author": "HareeshDaxton",
+            "message": "feat: add extract_metadata option to HTMLToDocument (#14011)"
+          },
+          {
+            "sha": "3632b25325a7943eaea9fe6ba3ca9329fbf1d615",
+            "url": "https://github.com/deepset-ai/haystack/commit/3632b25325a7943eaea9fe6ba3ca9329fbf1d615",
+            "date": "2026-12-04T09:33:38Z",
+            "author": "yogev-nimble",
+            "message": "docs: add WebRouter search and fetcher component guides (#14062)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/deepset-ai/haystack/v3.5.0/LICENSE",
+          "content_excerpt": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n    "
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/deepset-ai/haystack/v3.5.0/pyproject.toml",
+          "content_excerpt": "dynamic = [\"version\"]\nlicense = \"Apache-2.0\"\nrequires-python = \">=3.11\"\ndependencies = [\n  \"pydantic>=2.12.0\",       # tool parameter JSON schemas differ below 2.11; 2.12 is the first with Python 3.14 wheels\n  \"pydantic>=2.14.0; python_version >= '3.15'\",  # first with Python 3.15 wheels\n  \"jsonschema\",             # JsonSchemaValidator, Tool\ndependencies = [\n# we override dependencies from the default environment\ndependencies = [\n[tool.hatch.version]\npattern = \"(?P<version>.+)\"\nminversion = \"6.0\"\n  # or require special setup (e.g. installing system dependencies, running Docker containers)\n# Deliberately above the 3.11 floor in `requires-python`: numpy's stubs use PEP 695 `type`\npython_version = \"3.12\"\n# Exclude package versions published within the last 24 hours to protect against supply chain\n# attacks via compromised dependencies. uv resolves this relative to the current clock at"
+        },
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/deepset-ai/haystack/v3.5.0/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\n## Report a Vulnerability\n\nIf you have found a security vulnerability in Haystack, please report via email to\n[opensource-security@deepset.ai](mailto:opensource-security@deepset.ai).\n\nIn your message, please include:\n\n1. Reproducible steps to trigger the vulnerability.\n2. An explanation of what makes you think there is a vulnerability.\n3. Any information you may have on active exploitations of the vulnerability (zero-day).\n4. An explanation of why you believe the vulnerability is not out of scope. See the Out of Scope section below.\n\nWe encourage reports that are meaningful, high-impact, and reviewed by a human before submission. Fully automated or AI-generated reports submitted without human review and validation are unlikely to meet this bar and risk being declined.\n\n## Out of Scope\n\nHaystack is a framework intended to run inside a trusted execution environment. It assumes that the application built with it has already validated and sanitized user-supplied input before passing it to the framework. Validation and sanitization of input, for example URLs, file paths, filter expressions, and queries, are the responsibility of the application, not Haystack.\n\nAny vulnerability that can only be triggered by passing unsanitized, attacker-controlled input to Haystack is considered out of scope. This reflects a conscious design decision after evaluating the trade-offs and risks: as a framework, Haystack cannot and should not enforce input validation on behalf of every application that uses it.\n\nThe following areas have been deliberately scoped out below and we as"
+        }
+      }
+    },
+    "fastapi/fastapi": {
+      "repository_url": "https://api.github.com/repos/fastapi/fastapi",
+      "archived": false,
+      "ref": "0.165.1",
+      "latest_release": {
+        "tag": "0.165.1",
+        "published_at": "2026-12-03T13:10:50Z",
+        "url": "https://github.com/fastapi/fastapi/releases/tag/0.165.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/fastapi/fastapi/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 8,
+        "observed_nonbot_90": 8,
+        "unique_nonbot_authors_180": 2,
+        "unique_nonbot_authors_90": 2,
+        "sample": [
+          {
+            "sha": "f3f5ed6a73dbfe3ddd8b1d7cc0f6e22da99162f2",
+            "url": "https://github.com/fastapi/fastapi/commit/f3f5ed6a73dbfe3ddd8b1d7cc0f6e22da99162f2",
+            "date": "2026-12-03T16:55:16Z",
+            "author": "tiangolo",
+            "message": "📝 Document CSRF risks when using Pydantic's `Json` type (#16866)"
+          },
+          {
+            "sha": "8f57e886cc04973eac9cf13c7bb6aabc982b16dd",
+            "url": "https://github.com/fastapi/fastapi/commit/8f57e886cc04973eac9cf13c7bb6aabc982b16dd",
+            "date": "2026-12-03T12:56:04Z",
+            "author": "tiangolo",
+            "message": "🐛 Fix multiple file upload pickers in Swagger UI (#16861)"
+          },
+          {
+            "sha": "ea96c78a4867a3bb99f811819b73d0fbcc6a5711",
+            "url": "https://github.com/fastapi/fastapi/commit/ea96c78a4867a3bb99f811819b73d0fbcc6a5711",
+            "date": "2026-12-03T10:31:02Z",
+            "author": "YuriiMotov",
+            "message": "⬆️ Bump ty to 0.0.110 (#16452)"
+          },
+          {
+            "sha": "be61cd7be17cf8c56f9f519336f0349bf5b72d27",
+            "url": "https://github.com/fastapi/fastapi/commit/be61cd7be17cf8c56f9f519336f0349bf5b72d27",
+            "date": "2026-12-01T18:58:23Z",
+            "author": "tiangolo",
+            "message": "🔧 Update sponsors: remove SerpApi (#16856)"
+          },
+          {
+            "sha": "dc6670757e983cfa9e9acf1324e7928f9038535d",
+            "url": "https://github.com/fastapi/fastapi/commit/dc6670757e983cfa9e9acf1324e7928f9038535d",
+            "date": "2026-12-01T10:26:00Z",
+            "author": "YuriiMotov",
+            "message": "⬆️ Bump Sentry SDK to 3.0.0 (#16802)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/fastapi/fastapi/0.165.1/LICENSE",
+          "content_excerpt": "The MIT License (MIT)\n\nCopyright (c) 2018 Sebastián Ramírez\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to pe"
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/fastapi/fastapi/0.165.1/pyproject.toml",
+          "content_excerpt": "dynamic = [\"version\"]\nlicense = \"MIT\"\nlicense-files = [\"LICENSE\"]\nrequires-python = \">=3.11\"\ndependencies = [\n    \"pydantic>=2.9.0\",\n[project.optional-dependencies]\n    \"pydantic-settings >=2.0.0\",\n    \"pydantic-extra-types >=2.0.0\",\n    \"pydantic-settings >=2.0.0\",\n    \"pydantic-extra-types >=2.0.0\",\n    \"pydantic-settings >=2.0.0\",\n    \"pydantic-extra-types >=2.0.0\",\n    \"pydantic >=2.9.0,<3.0.0\",\n    \"pydantic-settings >=2.1.0,<3.0.0\",\n    \"pydantic-ai-slim[openai] >=2.0.0\",\nversion = { source = \"file\", path = \"fastapi/__init__.py\" }\nplugins = [\"pydantic.mypy\"]\nminversion = \"9.0\"\n    \"docs_src/dependencies/tutorial013.py\",  # temporary code example?\n    \"docs_src/dependencies/tutorial014.py\",  # temporary code example?\n    \"docs_src/pydantic_v1_in_v2/tutorial001.py\",\n    \"docs_src/pydantic_v1_in_v2/tutorial002.py\",\n    \"docs_src/pydantic_v1_in_v2/tutorial003.py\",\n    \"docs_src/pydantic_v1_in_v2/tutorial004.py\",\n\"docs_src/dependencies/tutorial007.py\" = [\"F821\"]\n\"docs_src/dependencies/tutorial008.py\" = [\"F821\"]\n\"docs_src/dependencies/tutorial008_non_an.py\" = [\"F821\"]\n\"docs_src/dependencies/tutorial008b.py\" = [\"B904\"]\n\"docs_src/dependencies/tutorial008b_non_an.py\" = [\"B904\"]\n\"docs_src/dependencies/tutorial010.py\" = [\"F821\"]\n\"tests/test_schema_compat_pydantic_v2.py\" = [\"UP042\"]\nknown-third-party = [\"fastapi\", \"pydantic\", \"starlette\"]\n    \"docs_src/dependencies/tutorial007.py\",\n    \"docs_src/dependencies/tutorial008.py\","
+        }
+      }
+    },
+    "tree-sitter/tree-sitter": {
+      "repository_url": "https://api.github.com/repos/tree-sitter/tree-sitter",
+      "archived": false,
+      "ref": "v0.27.2",
+      "latest_release": {
+        "tag": "v0.27.2",
+        "published_at": "2026-11-07T11:03:47Z",
+        "url": "https://github.com/tree-sitter/tree-sitter/releases/tag/v0.27.2"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/tree-sitter/tree-sitter/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 92,
+        "observed_nonbot_90": 92,
+        "unique_nonbot_authors_180": 5,
+        "unique_nonbot_authors_90": 5,
+        "sample": [
+          {
+            "sha": "5556c5629a08c28adb6362a54928c0d051f49ab5",
+            "url": "https://github.com/tree-sitter/tree-sitter/commit/5556c5629a08c28adb6362a54928c0d051f49ab5",
+            "date": "2026-12-04T05:50:52Z",
+            "author": "clason",
+            "message": "build(deps): bump binaryen to v134"
+          },
+          {
+            "sha": "44487b81fa8ed30a1817619862fa703c2ceeda45",
+            "url": "https://github.com/tree-sitter/tree-sitter/commit/44487b81fa8ed30a1817619862fa703c2ceeda45",
+            "date": "2026-12-04T03:39:59Z",
+            "author": "WillLillis",
+            "message": "fix(lib): prefer a missing token that completes the input"
+          },
+          {
+            "sha": "4b31ee1754cde590e2aaf884d9d1316325d2612a",
+            "url": "https://github.com/tree-sitter/tree-sitter/commit/4b31ee1754cde590e2aaf884d9d1316325d2612a",
+            "date": "2026-12-03T19:59:20Z",
+            "author": "WillLillis",
+            "message": "fix(docs): clarify how tokens that can match the empty string are lexed"
+          },
+          {
+            "sha": "84d8087500a2b1f3b46abbd662625bb8073d13bc",
+            "url": "https://github.com/tree-sitter/tree-sitter/commit/84d8087500a2b1f3b46abbd662625bb8073d13bc",
+            "date": "2026-12-03T19:59:20Z",
+            "author": "WillLillis",
+            "message": "refactor(generate): group the empty token checks for merging lex states"
+          },
+          {
+            "sha": "76865e9bea4c52923d211e661b4d49c1256d9c06",
+            "url": "https://github.com/tree-sitter/tree-sitter/commit/76865e9bea4c52923d211e661b4d49c1256d9c06",
+            "date": "2026-12-03T19:59:20Z",
+            "author": "WillLillis",
+            "message": "fix(generate): don't add separators to a lex state with an empty token"
+          }
+        ]
+      },
+      "files": {
+        "Cargo.toml": {
+          "url": "https://raw.githubusercontent.com/tree-sitter/tree-sitter/v0.27.2/Cargo.toml",
+          "content_excerpt": "license = \"MIT\"\nrust-version = \"1.90\"\nversion = \"0.27.2\"\nmultiple_crate_versions = \"allow\"\ntuple_array_conversions = \"allow\"\n[workspace.dependencies]\n], version = \"4.5.58\" }\nctrlc = { features = [ \"termination\" ], version = \"3.5.2\" }\ndialoguer = { features = [ \"fuzzy-select\" ], version = \"0.12.0\" }\nhashbrown = { default-features = false, version = \"0.17.1\" }\nlog = { features = [ \"std\" ], version = \"0.4.30\" }\nsemver = { features = [ \"serde\" ], version = \"1.0.27\" }\nserde = { features = [ \"derive\" ], version = \"1.0.228\" }\nserde_json = { features = [ \"preserve_order\" ], version = \"1.0.150\" }\ntree-sitter = { path = \"./lib\", version = \"0.27.2\" }\ntree-sitter-config = { path = \"./crates/config\", version = \"0.27.2\" }\ntree-sitter-generate = { default-features = false, path = \"./crates/generate\", version = \"0.27.2\" }\ntree-sitter-highlight = { path = \"./crates/highlight\", version = \"0.27.2\" }\ntree-sitter-loader = { path = \"./crates/loader\", version = \"0.27.2\" }\ntree-sitter-tags = { path = \"./crates/tags\", version = \"0.27.2\" }\ntree-sitter-language = { path = \"./crates/language\", version = \"0.1.9\" }"
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/tree-sitter/tree-sitter/v0.27.2/LICENSE",
+          "content_excerpt": "The MIT License (MIT)\n\nCopyright (c) 2018 Max Brunsfeld\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit"
+        }
+      }
+    },
+    "langchain-ai/langgraph": {
+      "repository_url": "https://api.github.com/repos/langchain-ai/langgraph",
+      "archived": false,
+      "ref": "1.2.25",
+      "latest_release": {
+        "tag": "1.2.25",
+        "published_at": "2026-12-01T15:43:20Z",
+        "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/langchain-ai/langgraph/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 78,
+        "observed_nonbot_90": 78,
+        "unique_nonbot_authors_180": 15,
+        "unique_nonbot_authors_90": 15,
+        "sample": [
+          {
+            "sha": "1947e3b58703d9a1f62db6a29af3376c44ad0c25",
+            "url": "https://github.com/langchain-ai/langgraph/commit/1947e3b58703d9a1f62db6a29af3376c44ad0c25",
+            "date": "2026-12-04T21:47:31Z",
+            "author": "jdrogers940",
+            "message": "fix(cli): avoid Hadolint warnings for local Python packages (#10006)"
+          },
+          {
+            "sha": "7ad8cdad86f12631f6531fddbd4091eca8b0f3c1",
+            "url": "https://github.com/langchain-ai/langgraph/commit/7ad8cdad86f12631f6531fddbd4091eca8b0f3c1",
+            "date": "2026-12-04T15:43:42Z",
+            "author": "eliornl",
+            "message": "feat(sdk-py): type gap stream events (#10017)"
+          },
+          {
+            "sha": "1f6eb47e2ec5da3f5a700a006ca42e2098009a68",
+            "url": "https://github.com/langchain-ai/langgraph/commit/1f6eb47e2ec5da3f5a700a006ca42e2098009a68",
+            "date": "2026-12-04T15:40:30Z",
+            "author": "eliornl",
+            "message": "fix(langgraph): stop sync stream waiter from taking a max_concurrency worker (#10018)"
+          },
+          {
+            "sha": "6ebd394d4281792d71f4beee720aeb6ef206a9a1",
+            "url": "https://github.com/langchain-ai/langgraph/commit/6ebd394d4281792d71f4beee720aeb6ef206a9a1",
+            "date": "2026-12-04T03:35:59Z",
+            "author": "eliornl",
+            "message": "docs(sdk-py): clarify what stream_resumable controls (#10012)"
+          },
+          {
+            "sha": "84b42d3b38a592ec4a8118685bd277913f6c766e",
+            "url": "https://github.com/langchain-ai/langgraph/commit/84b42d3b38a592ec4a8118685bd277913f6c766e",
+            "date": "2026-12-02T19:59:10Z",
+            "author": "ccurme",
+            "message": "chore: remove obsolete Python 3.10 compatibility paths (#9985)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/langchain-ai/langgraph/1.2.25/LICENSE",
+          "content_excerpt": "MIT License\n\nCopyright (c) 2024 LangChain, Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons"
+        },
+        "libs/langgraph/pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/langchain-ai/langgraph/1.2.25/libs/langgraph/pyproject.toml",
+          "content_excerpt": "version = \"1.2.25\"\nrequires-python = \">=3.10\"\nlicense = \"MIT\"\nlicense-files = ['LICENSE']\ndependencies = [\n    \"langchain-core>=1.4.7,<2\",\n    \"pydantic>=2.7.4\",\nHomepage = \"https://docs.langchain.com/oss/python/langgraph/overview\"\nDocumentation = \"https://reference.langchain.com/python/langgraph/\"\nSource = \"https://github.com/langchain-ai/langgraph/tree/main/libs/langgraph\"\nChangelog = \"https://github.com/langchain-ai/langgraph/releases\"\nTwitter = \"https://x.com/langchain_oss\"\nSlack = \"https://www.langchain.com/join-community\"\n    \"langchain-core>=1.0.0\",\n    \"langgraph-cli; python_version < '3.14'\",\n    \"langgraph-cli[inmem]; python_version < '3.14'\",\ntarget-version = \"py310\"\nignore-words-list = \"infor,thead,stdio,nd,jupyter,lets,lite,uis,deque,langgraph,langchain,pydantic,typing,async,await,coroutine,iterable,iterables,serializable,deserializable,checkpointer,checkpointing,stateful,statefulness,prebuilt,prebuilt,supervisor,supervisory,swarm,swarming,multiactor,multiactors,subgraph,subgraphs,workflow,workflows,streaming,streamable,streamed,streamer,streamers,streaming,streamable,streamed,streamer,streamers\""
+        }
+      }
+    },
+    "pydantic/pydantic": {
+      "repository_url": "https://api.github.com/repos/pydantic/pydantic",
+      "archived": false,
+      "ref": "v2.14.4",
+      "latest_release": {
+        "tag": "v2.14.4",
+        "published_at": "2026-11-19T13:50:36Z",
+        "url": "https://github.com/pydantic/pydantic/releases/tag/v2.14.4"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/pydantic/pydantic/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 82,
+        "observed_nonbot_90": 82,
+        "unique_nonbot_authors_180": 23,
+        "unique_nonbot_authors_90": 23,
+        "sample": [
+          {
+            "sha": "10737eebc71a7d079cbd8f8522315c912e89a029",
+            "url": "https://github.com/pydantic/pydantic/commit/10737eebc71a7d079cbd8f8522315c912e89a029",
+            "date": "2026-12-03T15:30:20Z",
+            "author": "davidhewitt",
+            "message": "Add `actions.lock`, dependabot for pre-commit, group updates, and fix backport dependabot (#14476)"
+          },
+          {
+            "sha": "d9c7ac50cf3b1c6c273179eabe656252fdae60e3",
+            "url": "https://github.com/pydantic/pydantic/commit/d9c7ac50cf3b1c6c273179eabe656252fdae60e3",
+            "date": "2026-11-29T16:10:41Z",
+            "author": "LearnerX16",
+            "message": "Use a named direct reference for Git installs with extras (#14422)"
+          },
+          {
+            "sha": "644ff99832be4e34e9276ee0b8ced93381c8870e",
+            "url": "https://github.com/pydantic/pydantic/commit/644ff99832be4e34e9276ee0b8ced93381c8870e",
+            "date": "2026-11-29T16:10:17Z",
+            "author": "LearnerX16",
+            "message": "Remove redundant global pre-commit installation (#14423)"
+          },
+          {
+            "sha": "287379323250d4eea6e122189a129ae3313f8d0b",
+            "url": "https://github.com/pydantic/pydantic/commit/287379323250d4eea6e122189a129ae3313f8d0b",
+            "date": "2026-11-29T15:11:19Z",
+            "author": "Viicos",
+            "message": "Fix quadratic behavior of `to_snake()` on long uppercase sequences (#14441)"
+          },
+          {
+            "sha": "2497e321d04a4fe24571d1f6cb8d36a50419e79a",
+            "url": "https://github.com/pydantic/pydantic/commit/2497e321d04a4fe24571d1f6cb8d36a50419e79a",
+            "date": "2026-11-29T15:05:18Z",
+            "author": "Viicos",
+            "message": "Fix `str()` errors being swallowed when serializing `Decimal` and `Fraction` in JSON mode (#14440)"
+          }
+        ]
+      },
+      "files": {
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/pydantic/pydantic/v2.14.4/pyproject.toml",
+          "content_excerpt": "name = 'pydantic'\n    {name = 'Terrence Dorsey', email = 'terry@pydantic.dev'},\n    {name = 'David Montague', email = 'david@pydantic.dev'},\nlicense = 'MIT'\nlicense-files = ['LICENSE']\nrequires-python = '>=3.10'\ndependencies = [\n    # Keep this in sync with the version in the `check_pydantic_core_version()` function:\n    'pydantic-core==2.50.5',\ndynamic = ['version', 'readme']\n[project.optional-dependencies]\nHomepage = 'https://github.com/pydantic/pydantic'\nDocumentation = 'https://pydantic.dev/docs/validation/latest/get-started/'\nSource = 'https://github.com/pydantic/pydantic'\nChangelog = 'https://pydantic.dev/docs/validation/latest/get-started/changelog/'\n    'jsonschema',\n    'mcp==2.3.0',\n    'google-genai==2.34.0; python_version >= \"3.11\"',\n    'pydantic-settings',\n    # To build pydantic wheel for run code feature on dev docs:\n    'pydantic-extra-types>=2.10.6',\n    'pydantic-docs',\n    'pytest-memray; platform_python_implementation == \"CPython\" and platform_system != \"Windows\" and python_version < \"3.15\"',\n    'memray; platform_python_implementation == \"CPython\" and platform_system != \"Windows\" and python_version < \"3.15\"',\n    'pydantic-settings',\n[tool.hatch.version]\npath = 'pydantic/version.py'\n# see https://github.com/pydantic/pydantic/pull/4542\n    '/pydantic',\n    {text = \"\\n... see [here](https://pydantic.dev/docs/validation/latest/get-started/changelog/#v2100b1-2024-11-06) for earlier changes.\\n\"},\n    {pattern = '(\\s+)#(\\d+)', replacement = '\\1[#\\2](https://github.com/pydantic/pydantic/issues/\\2)'},\nrequired-version = '>=0.13.0'\npydantic-core = { workspace = true }\npydantic-docs = { git = \"https://github.com/pydantic/pydantic-docs\" }\n    \"pydantic-core\","
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/pydantic/pydantic/v2.14.4/LICENSE",
+          "content_excerpt": "The MIT License (MIT)\n\nCopyright (c) 2017 to present Pydantic Services Inc. and individual contributors.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, "
+        },
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/pydantic/pydantic/v2.14.4/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\nIf you think you have identified a security issue with Pydantic, **do not open a public issue**.\n\nTo responsibly report a security issue, please navigate to the \"Security\" tab of the repository, and click\n[\"Report a vulnerability\"](https://github.com/pydantic/pydantic/security/advisories/new).\n\nBe sure to include clear details in your report:\n\n* The affected version(s).\n* A [MRE](https://en.wikipedia.org/wiki/Minimal_reproducible_example) of the issue. If possible, avoid complex setups\n  (e.g. multiple files, repositories to clone, Docker setups). The MRE should make the issue obvious at a glance,\n  without requiring maintainers to break it down to understand what is going on.\n* The section of the [threat model](#threat-model) the issue falls under. If it doesn't fit any of them,\n  explain why it should still be considered a security issue.\n* Usage of AI tools to find or write up the issue is accepted. However, by submitting the report, you attest that you\n  have reviewed and verified its content yourself. Repeated nonsensical reports may result in a ban from the\n  Pydantic GitHub organization.\n\n## Supported versions\n\nSecurity fixes are only made to the latest minor release of Pydantic V2, and are published as a new patch release.\nFixes are not backported to older minor releases. Reports must be reproducible on the latest release.\n\nMaintainers may still publish advisories for issues affecting older releases, depending on the severity.\n\n## Threat model\n\nThis section describes the security boundaries and assumptions of Pydantic. Its goal is to be transparen"
+        }
+      }
+    },
+    "facebook/react": {
+      "repository_url": "https://api.github.com/repos/facebook/react",
+      "ref": "main",
+      "latest_release": null,
+      "activity": {
+        "url": "https://api.github.com/repos/facebook/react/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 0,
+        "capped": false,
+        "observed_nonbot_180": 0,
+        "observed_nonbot_90": 0,
+        "unique_nonbot_authors_180": 0,
+        "unique_nonbot_authors_90": 0,
+        "sample": []
+      },
+      "files": {}
+    },
+    "astral-sh/uv": {
+      "repository_url": "https://api.github.com/repos/astral-sh/uv",
+      "archived": false,
+      "ref": "0.13.13",
+      "latest_release": {
+        "tag": "0.13.13",
+        "published_at": "2026-12-04T15:28:05Z",
+        "url": "https://github.com/astral-sh/uv/releases/tag/0.13.13"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/astral-sh/uv/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 67,
+        "observed_nonbot_90": 67,
+        "unique_nonbot_authors_180": 13,
+        "unique_nonbot_authors_90": 13,
+        "sample": [
+          {
+            "sha": "03d0f8f8fec327067e9295136b3308018d76faee",
+            "url": "https://github.com/astral-sh/uv/commit/03d0f8f8fec327067e9295136b3308018d76faee",
+            "date": "2026-12-04T21:34:00Z",
+            "author": "charliermarsh",
+            "message": "Stabilize the order of inferred dependency group conflicts (#23561)"
+          },
+          {
+            "sha": "d20f02778cf9fe073a6b8efc96f01f5fe1ae4392",
+            "url": "https://github.com/astral-sh/uv/commit/d20f02778cf9fe073a6b8efc96f01f5fe1ae4392",
+            "date": "2026-12-04T20:31:20Z",
+            "author": "ewdurbin",
+            "message": "Use targeted checkouts and 2-vCPU runners for pull request reviews (#23559)"
+          },
+          {
+            "sha": "dfaf065da328171e8e5ce1d5847572f2fefcc648",
+            "url": "https://github.com/astral-sh/uv/commit/dfaf065da328171e8e5ce1d5847572f2fefcc648",
+            "date": "2026-12-04T18:22:39Z",
+            "author": "woodruffw",
+            "message": "Standardize setup-uv usage (#23534)"
+          },
+          {
+            "sha": "6f05b13f9499b9901541bd6105fc161060be0697",
+            "url": "https://github.com/astral-sh/uv/commit/6f05b13f9499b9901541bd6105fc161060be0697",
+            "date": "2026-12-04T14:39:11Z",
+            "author": "AlexxRussell",
+            "message": "Fix `uv -V` comment in `docs/getting-started/help.md` (#23532)"
+          },
+          {
+            "sha": "1dfae6acce49a42a07d17b4a7c20c7cbfe6bd20d",
+            "url": "https://github.com/astral-sh/uv/commit/1dfae6acce49a42a07d17b4a7c20c7cbfe6bd20d",
+            "date": "2026-12-04T14:29:55Z",
+            "author": "EliteTK",
+            "message": "Add clarifying comment for code reading PEP 832 redirect files (#23546)"
+          }
+        ]
+      },
+      "files": {
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/astral-sh/uv/0.13.13/pyproject.toml",
+          "content_excerpt": "version = \"0.13.13\"\nrequires-python = \">=3.8\"\nlicense=\"MIT OR Apache-2.0\"\nlicense-files = [\"LICENSE-APACHE\", \"LICENSE-MIT\"]\nmajor-labels = []  # We do not use the major version number yet\nversion_files = [\n  \"crates/uv-version/Cargo.toml\",\nbuild-constraint-dependencies = [\n    { requirement = \"tomli==2.4.1; python_version < '3.11'\", hashes = [\ndocs = { requires-python = \">=3.12\" }\ndocker = { requires-python = \">=3.12\" }\nrelease = { requires-python = \">=3.14\" }"
+        },
+        "LICENSE-MIT": {
+          "url": "https://raw.githubusercontent.com/astral-sh/uv/0.13.13/LICENSE-MIT",
+          "content_excerpt": "MIT License\n\nCopyright (c) 2025-2026 Astral Software Inc.\nCopyright (c) 2026 OpenAI\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of"
+        },
+        "Cargo.toml": {
+          "url": "https://raw.githubusercontent.com/astral-sh/uv/0.13.13/Cargo.toml",
+          "content_excerpt": "rust-version = \"1.98.0\"\nlicense = \"MIT OR Apache-2.0\"\n[workspace.dependencies]\nuv = { version = \"0.13.13\", path = \"crates/uv\", default-features = false }\nuv-audit = { version = \"0.0.105\", path = \"crates/uv-audit\" }\nuv-audit-operations = { version = \"0.0.105\", path = \"crates/uv-audit-operations\" }\nuv-auth = { version = \"0.0.105\", path = \"crates/uv-auth\" }\nuv-bin-install = { version = \"0.0.105\", path = \"crates/uv-bin-install\" }\nuv-build-backend = { version = \"0.0.105\", path = \"crates/uv-build-backend\" }\nuv-build-commands = { version = \"0.0.105\", path = \"crates/uv-build-commands\" }\nuv-build-frontend = { version = \"0.0.105\", path = \"crates/uv-build-frontend\" }\nuv-cache = { version = \"0.0.105\", path = \"crates/uv-cache\" }\nuv-cache-info = { version = \"0.0.105\", path = \"crates/uv-cache-info\" }\nuv-cache-key = { version = \"0.0.105\", path = \"crates/uv-cache-key\" }\nuv-cli = { version = \"0.0.105\", path = \"crates/uv-cli\" }\nuv-client = { version = \"0.0.105\", path = \"crates/uv-client\" }\nuv-command-support = { version = \"0.0.105\", path = \"crates/uv-command-support\" }\nuv-configuration = { version = \"0.0.105\", path = \"crates/uv-configuration\" }\nuv-console = { version = \"0.0.105\", path = \"crates/uv-console\" }\nuv-dirs = { version = \"0.0.105\", path = \"crates/uv-dirs\" }\nuv-dispatch = { version = \"0.0.105\", path = \"crates/uv-dispatch\" }\nuv-distribution = { version = \"0.0.105\", path = \"crates/uv-distribution\" }\nuv-distribution-filename = { version = \"0.0.105\", path = \"crates/uv-distribution-filename\" }\nuv-distribution-types = { version = \"0.0.105\", path = \"crates/uv-distribution-types\" }\nuv-environment-operations = { version = \"0.0.105\", path = \"crates/uv-environment-operations\" }\nuv-errors = { version = \"0.0.105\", path = \"crates/uv-errors\" }\nuv-extract = { version = \"0.0.105\", path = \"crates/uv-extract\" }\nuv-fastid = { version = \"0.0.105\", path = \"crates/uv-fastid\" }\nuv-flags = { version = \"0.0.105\", path = \"crates/uv-flags\" }\nuv-fs = { version = \"0.0.105\", path = \"crates/uv-fs\", features = [\nuv-git = { version = \"0.0.105\", path = \"crates/uv-git\" }\nuv-git-types = { version = \"0.0.105\", path = \"crates/uv-git-types\" }\nuv-globfilter = { version = \"0.0.105\", path = \"crates/uv-globfilter\" }\nuv-install-operations = { version = \"0.0.105\", path = \"crates/uv-install-operations\" }\nuv-install-wheel = { version = \"0.0.105\", path = \"crates/uv-install-wheel\", default-features = false }"
+        },
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/astral-sh/uv/0.13.13/SECURITY.md",
+          "content_excerpt": "# Security policy\n\nuv is a Python package manager. Due to the design of the Python packaging ecosystem and the dynamic\nnature of Python itself, there are many cases where uv can execute arbitrary code. For example:\n\n- uv invokes Python interpreters on the system to retrieve metadata\n- uv builds source distributions as described by PEP 517\n- uv may build packages from the requested package indexes\n\nThese are not considered vulnerabilities in uv. If you think uv's stance in these areas can be\nhardened, please file an issue for a new feature.\n\nIf you believe you have found a vulnerability that is in scope for the project, please contact us as\ndescribed in the organization\n[Security Policy](https://github.com/astral-sh/.github/blob/main/SECURITY.md).\n"
+        },
+        "LICENSE-APACHE": {
+          "url": "https://raw.githubusercontent.com/astral-sh/uv/0.13.13/LICENSE-APACHE",
+          "content_excerpt": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n     "
+        }
+      }
+    },
+    "singer-io/singer-python": {
+      "repository_url": "https://api.github.com/repos/singer-io/singer-python",
+      "archived": false,
+      "ref": "f9c3c1870d13eb32684896f20373846606b33a31",
+      "additional_ref": "v6.9.0",
+      "latest_release": null,
+      "observed_stable_tag": "v6.9.0",
+      "tag_date": "2026-11-02T15:09:41Z",
+      "activity": {
+        "url": "https://api.github.com/repos/singer-io/singer-python/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 1,
+        "capped": false,
+        "observed_nonbot_180": 1,
+        "observed_nonbot_90": 1,
+        "unique_nonbot_authors_180": 1,
+        "unique_nonbot_authors_90": 1,
+        "sample": [
+          {
+            "sha": "f9c3c1870d13eb32684896f20373846606b33a31",
+            "url": "https://github.com/singer-io/singer-python/commit/f9c3c1870d13eb32684896f20373846606b33a31",
+            "date": "2026-11-02T14:19:50Z",
+            "author": "dbohan-33",
+            "message": "Check SINGER_SUPPRESS_SKIPPED_STREAM_LOG env var to gate Skipping str… (#198)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/singer-io/singer-python/v6.9.0/LICENSE",
+          "content_excerpt": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n    "
+        },
+        "setup.py": {
+          "url": "https://raw.githubusercontent.com/singer-io/singer-python/v6.9.0/setup.py",
+          "content_excerpt": "      version='6.9.0',\n          'jsonschema>=2.6.0,==2.*',"
+        }
+      }
+    },
+    "airbytehq/airbyte": {
+      "repository_url": "https://api.github.com/repos/airbytehq/airbyte",
+      "archived": false,
+      "ref": "v2.0.0",
+      "latest_release": {
+        "tag": "v2.0.0",
+        "published_at": "2025-10-15T21:21:41Z",
+        "url": "https://github.com/airbytehq/airbyte/releases/tag/v2.0.0"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/airbytehq/airbyte/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 85,
+        "observed_nonbot_90": 85,
+        "unique_nonbot_authors_180": 14,
+        "unique_nonbot_authors_90": 14,
+        "sample": [
+          {
+            "sha": "5c8b78f0eada7295320b381e5b67dead881341bf",
+            "url": "https://github.com/airbytehq/airbyte/commit/5c8b78f0eada7295320b381e5b67dead881341bf",
+            "date": "2026-12-04T23:09:16Z",
+            "author": "rodireich",
+            "message": "chore(destination-mssql): move to java-connector-base 2.0.6 and keep TLS compatibility (#94030)"
+          },
+          {
+            "sha": "6871da25ddc81d99239bb10ac5f969450cd7ce57",
+            "url": "https://github.com/airbytehq/airbyte/commit/6871da25ddc81d99239bb10ac5f969450cd7ce57",
+            "date": "2026-12-04T23:07:40Z",
+            "author": "rodireich",
+            "message": "chore(source-mssql): move to java-connector-base 2.0.6 and keep TLS compatibility (#85246)"
+          },
+          {
+            "sha": "5b5dc94caa694b97a657255df2d79eaf55f225f7",
+            "url": "https://github.com/airbytehq/airbyte/commit/5b5dc94caa694b97a657255df2d79eaf55f225f7",
+            "date": "2026-12-04T20:54:31Z",
+            "author": "rodireich",
+            "message": "chore(source-oracle): update base image to java-connector-base 2.0.6 (#94027)"
+          },
+          {
+            "sha": "3d1f07771370478df4118ad9ac2ef6aebfbdea94",
+            "url": "https://github.com/airbytehq/airbyte/commit/3d1f07771370478df4118ad9ac2ef6aebfbdea94",
+            "date": "2026-12-04T20:52:00Z",
+            "author": "rodireich",
+            "message": "chore(destination-gcs-data-lake): update base image to java-connector-base 2.0.6 (#94016)"
+          },
+          {
+            "sha": "22e246d435618083e59f79467a55f4a24b83eeb9",
+            "url": "https://github.com/airbytehq/airbyte/commit/22e246d435618083e59f79467a55f4a24b83eeb9",
+            "date": "2026-12-04T20:46:28Z",
+            "author": "rodireich",
+            "message": "chore(destination-customer-io): update base image to java-connector-base 2.0.6 (#94015)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/airbytehq/airbyte/v2.0.0/LICENSE",
+          "content_excerpt": "Elastic License 2.0 (ELv2)\n\n**Acceptance**\nBy using the software, you agree to all of the terms and conditions below.\n\n**Copyright License**\nThe licensor grants you a non-exclusive, royalty-free, worldwide, non-sublicensable, non-transferable license to use, copy, distribute, make available, and prepare derivative works of the software, in each case subject to the limitations and conditions below\n"
+        },
+        "LICENSE_SHORT": {
+          "url": "https://raw.githubusercontent.com/airbytehq/airbyte/v2.0.0/LICENSE_SHORT",
+          "content_excerpt": "Copyright (c) 2025 Airbyte, Inc., all rights reserved."
+        },
+        "README.md": {
+          "url": "https://raw.githubusercontent.com/airbytehq/airbyte/v2.0.0/README.md",
+          "content_excerpt": "<a href=\"https://github.com/airbytehq/airbyte/tree/master/docs/project-overview/licenses\" target=\"_blank\">\n    <img src=\"https://img.shields.io/static/v1?label=license&message=MIT&color=white\" alt=\"License\">\n<a href=\"https://github.com/airbytehq/airbyte/tree/master/docs/project-overview/licenses\" target=\"_blank\">\n    <img src=\"https://img.shields.io/static/v1?label=license&message=ELv2&color=white\" alt=\"License\">\nSee the [LICENSE](docs/project-overview/licenses/) file for licensing information, and our [FAQ](docs/project-overview/licenses/license-faq.md) for any questions you may have on that topic."
+        }
+      }
+    },
+    "open-policy-agent/opa": {
+      "repository_url": "https://api.github.com/repos/open-policy-agent/opa",
+      "archived": false,
+      "ref": "v1.23.0",
+      "latest_release": {
+        "tag": "v1.23.0",
+        "published_at": "2026-11-26T18:16:54Z",
+        "url": "https://github.com/open-policy-agent/opa/releases/tag/v1.23.0"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/open-policy-agent/opa/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 87,
+        "observed_nonbot_90": 87,
+        "unique_nonbot_authors_180": 23,
+        "unique_nonbot_authors_90": 23,
+        "sample": [
+          {
+            "sha": "0a793606112067966e1a40cbb8d548cd7abba09f",
+            "url": "https://github.com/open-policy-agent/opa/commit/0a793606112067966e1a40cbb8d548cd7abba09f",
+            "date": "2026-12-04T21:58:57Z",
+            "author": "BrianCMaloney",
+            "message": "v1/bundle: enforce path separator boundary when checking tarball skipDir prefixes (#9633)"
+          },
+          {
+            "sha": "218979c7e058b2b9769a6260be34b0271ed58736",
+            "url": "https://github.com/open-policy-agent/opa/commit/218979c7e058b2b9769a6260be34b0271ed58736",
+            "date": "2026-12-04T16:36:11Z",
+            "author": "sspaink",
+            "message": "ast: share built-in function state across external lookups (#9705)"
+          },
+          {
+            "sha": "4bfeffc49fed887ce374a87b8b2fd7a5197a1d3b",
+            "url": "https://github.com/open-policy-agent/opa/commit/4bfeffc49fed887ce374a87b8b2fd7a5197a1d3b",
+            "date": "2026-12-04T16:05:03Z",
+            "author": "srenatus",
+            "message": "ast: reuse built-in function types across external lookups"
+          },
+          {
+            "sha": "9849c20d07523a136137e014cad10fabc39a4c94",
+            "url": "https://github.com/open-policy-agent/opa/commit/9849c20d07523a136137e014cad10fabc39a4c94",
+            "date": "2026-12-03T22:28:53Z",
+            "author": "c879873067877881111",
+            "message": "server: apply decoding limits to the diagnostic listener (#9689)"
+          },
+          {
+            "sha": "379af34446fdcb5c035ae7bcea07317345e42a90",
+            "url": "https://github.com/open-policy-agent/opa/commit/379af34446fdcb5c035ae7bcea07317345e42a90",
+            "date": "2026-12-03T21:51:20Z",
+            "author": "kanywst",
+            "message": "docs: add mcp-opa-authz to the OPA ecosystem (#9692)"
+          }
+        ]
+      },
+      "files": {
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/open-policy-agent/opa/v1.23.0/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\nPlease refer to the [OPA Security Policy](https://www.openpolicyagent.org/security)\nfor details on how to report security issues, our disclosure policy, and how to\nreceive notifications about security issues."
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/open-policy-agent/opa/v1.23.0/LICENSE",
+          "content_excerpt": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n     "
+        }
+      }
+    },
+    "dlt-hub/dlt": {
+      "repository_url": "https://api.github.com/repos/dlt-hub/dlt",
+      "archived": false,
+      "ref": "1.33.0",
+      "latest_release": {
+        "tag": "1.33.0",
+        "published_at": "2026-12-02T23:00:18Z",
+        "url": "https://github.com/dlt-hub/dlt/releases/tag/1.33.0"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/dlt-hub/dlt/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 97,
+        "observed_nonbot_90": 97,
+        "unique_nonbot_authors_180": 29,
+        "unique_nonbot_authors_90": 29,
+        "sample": [
+          {
+            "sha": "d0da61d35fb84fc86e6bae6b162fe843064bb037",
+            "url": "https://github.com/dlt-hub/dlt/commit/d0da61d35fb84fc86e6bae6b162fe843064bb037",
+            "date": "2026-12-02T21:49:38Z",
+            "author": "rudolfix",
+            "message": "Merge branch 'master' into devel"
+          },
+          {
+            "sha": "23362ac0ef207d15af26cd49731989b5b09413d8",
+            "url": "https://github.com/dlt-hub/dlt/commit/23362ac0ef207d15af26cd49731989b5b09413d8",
+            "date": "2026-12-02T21:43:42Z",
+            "author": "rudolfix",
+            "message": "bumps to version 1.33.0 (#4725)"
+          },
+          {
+            "sha": "7db3aaa2c7863182afed820e9f4a7af0e1c44f9c",
+            "url": "https://github.com/dlt-hub/dlt/commit/7db3aaa2c7863182afed820e9f4a7af0e1c44f9c",
+            "date": "2026-12-02T15:19:07Z",
+            "author": "rudolfix",
+            "message": "(feat) profiles and environments rework (#4653)"
+          },
+          {
+            "sha": "dfcafa48670a9aa7855ee4b2ef6b237842d79901",
+            "url": "https://github.com/dlt-hub/dlt/commit/dfcafa48670a9aa7855ee4b2ef6b237842d79901",
+            "date": "2026-12-02T15:11:57Z",
+            "author": "rudolfix",
+            "message": "fix(destinations): make follow-up sql jobs atomic and retry-safe (#4720)"
+          },
+          {
+            "sha": "2d8dc6944603c608e54d8b5cbc314baf462a2148",
+            "url": "https://github.com/dlt-hub/dlt/commit/2d8dc6944603c608e54d8b5cbc314baf462a2148",
+            "date": "2026-12-02T08:02:28Z",
+            "author": "rudolfix",
+            "message": "fix(load): finish interrupted package aborts without losing data (#4723)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/dlt-hub/dlt/1.33.0/LICENSE.txt",
+          "content_excerpt": "\n\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n   "
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/dlt-hub/dlt/1.33.0/pyproject.toml",
+          "content_excerpt": "version = \"1.33.0\"\nrequires-python = \">=3.10, <3.15\"\nlicense = \"Apache-2.0\"\ndependencies = [\n    # enables pyodide install, mind that 3.10.1 is a buggy version and should be yanked\n    \"orjson>=3.11.0 ; python_version > '3.13' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'\",\n    \"win-precise-time>=1.4.2 ; os_name == 'nt' and python_version < '3.13'\",\n[project.optional-dependencies]\n    \"dlthub-client>=0.33.0a0,<1; python_version > '3.10'\",\n    \"pyarrow>=21.0.0\",  # minimum version that supports CDC (https://huggingface.co/blog/parquet-cdc)\n    \"snowflake-connector-python>=4.4.0 ; python_version >= '3.14'\",\n    \"qdrant-client[fastembed]>=1.8 ; python_version <= '3.13'\",\n    \"qdrant-client>=1.8 ; python_version > '3.13'\"\n    \"databricks-sql-connector>=2.9.3 ; python_version <= '3.12'\",\n    \"databricks-sql-connector>=3.6.0 ; python_version >= '3.13'\",\n    \"pydantic-ai-slim[anthropic,openai,google,mcp,spec]>=2.45.0\",\n# NOTE: add only dependencies used for linting, type checking etc. anything else goes to pipeline group\n# we use those deps in common tests to make sure they work without extra dependencies so if you add them\n# NOTE: those dependencies are used to test built in sources\n# NOTE: those dependencies are used to test pipelines, do not include what is in extras for destinations\n    \"cffi>=1.18 ; python_version >= '3.14'\",\n    \"pydantic>=2.10\",\nairflow = [\"apache-airflow>=2.8.0,<3 ; python_version < '3.13'\"]\n    \"ibis-framework[duckdb, postgres, bigquery, snowflake, mssql, clickhouse, databricks]>=12.0.0 ; python_version < '3.13'\",\n    \"ibis-framework[duckdb, postgres, bigquery, snowflake, clickhouse, databricks]>=12.0.0 ; python_version >= '3.13'\",\n    \"dbt-redshift>=1.7.0; python_version < '3.14'\",\n    \"dbt-sqlserver>=1.7.0 ; python_version < '3.13'\",\n    \"dbt-fabric>=1.7.0 ; python_version < '3.13'\",\n    \"fastmcp>=3.1.0\",\n    \"mowidgets>=0.2.1 ; python_version >= '3.11'\",\n# cyclopts (via fastmcp) pulls in docstring-parser which conflicts with\noverride-dependencies = [\"docstring-parser ; sys_platform == 'never'\"]\ntarget-version = \"py310\"\npython_version = \"3.10\"\n    \"pydantic_ai\","
+        }
+      }
+    },
+    "microsoft/TypeScript": {
+      "repository_url": "https://api.github.com/repos/microsoft/TypeScript",
+      "archived": false,
+      "ref": "v7.0.2",
+      "latest_release": {
+        "tag": "v7.0.2",
+        "published_at": "2026-08-20T18:09:49Z",
+        "url": "https://github.com/microsoft/TypeScript/releases/tag/v7.0.2"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/microsoft/TypeScript/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 90,
+        "observed_nonbot_90": 90,
+        "unique_nonbot_authors_180": 17,
+        "unique_nonbot_authors_90": 17,
+        "sample": [
+          {
+            "sha": "eb0111caf4d72c4b9fc3614bac1b8620b1666a64",
+            "url": "https://github.com/microsoft/TypeScript/commit/eb0111caf4d72c4b9fc3614bac1b8620b1666a64",
+            "date": "2026-12-04T23:47:31Z",
+            "author": "RyanCavanaugh",
+            "message": "Avoid qualifying intrinsic JSX tag names (#65762)"
+          },
+          {
+            "sha": "ec35c7edc162c6eab2d0bd6f10f30ce877620cd1",
+            "url": "https://github.com/microsoft/TypeScript/commit/ec35c7edc162c6eab2d0bd6f10f30ce877620cd1",
+            "date": "2026-12-04T21:29:57Z",
+            "author": "RyanCavanaugh",
+            "message": "Don't treat U+0085 and U+200B as whitespace (#65764)"
+          },
+          {
+            "sha": "2c4877c0610d83b38879d57e868495aee406327f",
+            "url": "https://github.com/microsoft/TypeScript/commit/2c4877c0610d83b38879d57e868495aee406327f",
+            "date": "2026-12-04T21:24:32Z",
+            "author": "RyanCavanaugh",
+            "message": "Respect lexical shadowing when binding expando assignments (#65760)"
+          },
+          {
+            "sha": "9206fa0a10a882aab84447846ab2ba016f0bdc7c",
+            "url": "https://github.com/microsoft/TypeScript/commit/9206fa0a10a882aab84447846ab2ba016f0bdc7c",
+            "date": "2026-12-04T21:23:50Z",
+            "author": "RyanCavanaugh",
+            "message": "Fix invalid `export default namespace` in declaration emit for expandos on JS `export default class` (#65733)"
+          },
+          {
+            "sha": "f95cc69b486bc6c6f8cb81418c4d46e44ecc556a",
+            "url": "https://github.com/microsoft/TypeScript/commit/f95cc69b486bc6c6f8cb81418c4d46e44ecc556a",
+            "date": "2026-12-04T21:23:38Z",
+            "author": "RyanCavanaugh",
+            "message": "Keep renamed reserved-word expando locals private in declaration emit (#65606)"
+          }
+        ]
+      },
+      "files": {
+        "package.json": {
+          "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v7.0.2/package.json",
+          "content_excerpt": "    \"version\": \"6.0.0\",\n    \"license\": \"Apache-2.0\",\n        \"node\": \">=14.17\"\n        \"@types/node\": \"latest\",\n        \"azure-devops-node-api\": \"^15.1.3\",\n        \"setup-hooks\": \"node scripts/link-hooks.mjs\"\n        \"node\": \"22.22.0\","
+        },
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v7.0.2/SECURITY.md",
+          "content_excerpt": "<!-- BEGIN MICROSOFT SECURITY.MD V0.0.9 BLOCK -->\n\n## Security\n\nMicrosoft takes the security of our software products and services seriously, which includes all source code repositories managed through our GitHub organizations.\n\nIf you believe you have found a security vulnerability in any Microsoft-owned repository that meets [Microsoft's definition of a security vulnerability](https://aka.ms/security.md/definition), please report it to us as described below.\n\n## Reporting Security Issues\n\n**Please do not report security vulnerabilities through public GitHub issues.**\n\nInstead, please report them to the Microsoft Security Response Center (MSRC) at [https://msrc.microsoft.com/create-report](https://aka.ms/security.md/msrc/create-report).\n\nYou should receive a response within 24 hours. If for some reason you do not, please follow up using the messaging functionality found at the bottom of the Activity tab on your vulnerability report on [https://msrc.microsoft.com/report/vulnerability](https://msrc.microsoft.com/report/vulnerability/) or via email as described in the instructions at the bottom of [https://msrc.microsoft.com/create-report](https://aka.ms/security.md/msrc/create-report). Additional information can be found at [microsoft.com/msrc](https://www.microsoft.com/msrc) or on MSRC's [FAQ page for reporting an issue](https://www.microsoft.com/en-us/msrc/faqs-report-an-issue).\n\nPlease include the requested information listed below (as much as you can provide) to help us better understand the nature and scope of the possible issue:\n\n  * Type of issue (e.g. buffer overflow"
+        },
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v7.0.2/LICENSE.txt",
+          "content_excerpt": "Apache License\r\n\r\nVersion 2.0, January 2004\r\n\r\nhttp://www.apache.org/licenses/ \r\n\r\nTERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\r\n\r\n1. Definitions.\r\n\r\n\"License\" shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.\r\n\r\n\"Licensor\" shall mean the copyright owner or entity authorized by the copyright owner that i"
+        }
+      }
+    },
+    "open-telemetry/opentelemetry-python": {
+      "repository_url": "https://api.github.com/repos/open-telemetry/opentelemetry-python",
+      "archived": false,
+      "ref": "v1.46.1",
+      "latest_release": {
+        "tag": "v1.46.1",
+        "published_at": "2026-12-04T21:26:20Z",
+        "url": "https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.46.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/open-telemetry/opentelemetry-python/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 77,
+        "observed_nonbot_90": 77,
+        "unique_nonbot_authors_180": 30,
+        "unique_nonbot_authors_90": 30,
+        "sample": [
+          {
+            "sha": "d39646290cf4ab40bf97939d9caafa452496aa93",
+            "url": "https://github.com/open-telemetry/opentelemetry-python/commit/d39646290cf4ab40bf97939d9caafa452496aa93",
+            "date": "2026-12-04T20:22:51Z",
+            "author": "herin049",
+            "message": "fix(logs): allow optional arguments of 'get_logger' to be passed positionally again (#6018)"
+          },
+          {
+            "sha": "75d3a81e3ff9814bfb89f370d4fd681ef856a498",
+            "url": "https://github.com/open-telemetry/opentelemetry-python/commit/75d3a81e3ff9814bfb89f370d4fd681ef856a498",
+            "date": "2026-12-04T16:27:52Z",
+            "author": "aabmass",
+            "message": "opentelemetry-sdk: add timeout_millis to Logs SDK shutdown() (#6008)"
+          },
+          {
+            "sha": "4810b9ab65b8a2fb14bca3a4c7073b847daa92e7",
+            "url": "https://github.com/open-telemetry/opentelemetry-python/commit/4810b9ab65b8a2fb14bca3a4c7073b847daa92e7",
+            "date": "2026-12-04T15:33:34Z",
+            "author": "lmolkova",
+            "message": "Add experimental span type to Tracer API and SDK (#5819)"
+          },
+          {
+            "sha": "a909e180951772fb80aba7bdbaa71195cfc57c9e",
+            "url": "https://github.com/open-telemetry/opentelemetry-python/commit/a909e180951772fb80aba7bdbaa71195cfc57c9e",
+            "date": "2026-12-04T08:18:47Z",
+            "author": "aabmass",
+            "message": "opentelemetry-sdk: make Logs SDK signatures forward-compatible (#6007)"
+          },
+          {
+            "sha": "47f9eb9c527a7efd11f6c51255bd9a67d2b84ea6",
+            "url": "https://github.com/open-telemetry/opentelemetry-python/commit/47f9eb9c527a7efd11f6c51255bd9a67d2b84ea6",
+            "date": "2026-12-03T03:52:40Z",
+            "author": "herin049",
+            "message": "exporters: stabilize logs signal (#5733)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-python/v1.46.1/LICENSE",
+          "content_excerpt": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n     "
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/open-telemetry/opentelemetry-python/v1.46.1/pyproject.toml",
+          "content_excerpt": "version = \"0.0.0\" # This is not used.\nrequires-python = \">=3.10\"\ndependencies = [\nrequired-version = \">=0.6.0\"\ntarget-version = \"py310\"\ninput-file-type = \"jsonschema\"\ntarget-python-version = \"3.10\""
+        }
+      }
+    },
+    "meltano/meltano": {
+      "repository_url": "https://api.github.com/repos/meltano/meltano",
+      "archived": false,
+      "ref": "v4.4.1",
+      "latest_release": {
+        "tag": "v4.4.1",
+        "published_at": "2026-10-07T10:57:42Z",
+        "url": "https://github.com/meltano/meltano/releases/tag/v4.4.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/meltano/meltano/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 63,
+        "observed_nonbot_90": 63,
+        "unique_nonbot_authors_180": 8,
+        "unique_nonbot_authors_90": 8,
+        "sample": [
+          {
+            "sha": "531adf1e278f7f0367dc18a66debae08ba341db6",
+            "url": "https://github.com/meltano/meltano/commit/531adf1e278f7f0367dc18a66debae08ba341db6",
+            "date": "2026-12-04T11:36:37Z",
+            "author": "kidlab",
+            "message": "perf: Stop settings lookups from slowing down with every env var (#10468)"
+          },
+          {
+            "sha": "a437c68a648fd7ed2da44d1efa2ab7de85d7875c",
+            "url": "https://github.com/meltano/meltano/commit/a437c68a648fd7ed2da44d1efa2ab7de85d7875c",
+            "date": "2026-12-04T10:17:06Z",
+            "author": "aphethean1",
+            "message": "docs: Fix SEO issues reported by Ahrefs for docs.meltano.com (#10478)"
+          },
+          {
+            "sha": "8ad7c28f59bd5b1c0ec3fbc195b2695f90a92c75",
+            "url": "https://github.com/meltano/meltano/commit/8ad7c28f59bd5b1c0ec3fbc195b2695f90a92c75",
+            "date": "2026-12-03T01:14:42Z",
+            "author": "ReubenFrankel",
+            "message": "ci: Ignore accepted filelock advisories in Grype scans (#10472)"
+          },
+          {
+            "sha": "801574c11d672289835154d9b0cd26d23837ac69",
+            "url": "https://github.com/meltano/meltano/commit/801574c11d672289835154d9b0cd26d23837ac69",
+            "date": "2026-12-03T00:47:32Z",
+            "author": "ReubenFrankel",
+            "message": "ci: Only fail each Docker image on its own Grype alerts (#10471)"
+          },
+          {
+            "sha": "15c50ddd0e80379960616946aa861d17def2dcb2",
+            "url": "https://github.com/meltano/meltano/commit/15c50ddd0e80379960616946aa861d17def2dcb2",
+            "date": "2026-12-02T23:27:08Z",
+            "author": "ReubenFrankel",
+            "message": "chore: Ignore new filelock advisories in uv audit (#10470)"
+          }
+        ]
+      },
+      "files": {
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/meltano/meltano/v4.4.1/pyproject.toml",
+          "content_excerpt": "version = \"4.4.1\"\nrequires-python = \">=3.10\"\nlicense = \"MIT\"\nlicense-files = [\ndependencies = [\n  \"backports-strenum>=1.3.1,<2 ; python_version < '3.11'\",\n  \"importlib-metadata>=5 ; python_version < '3.12'\",\n  \"jsonschema>=4.23,<5\",\n[project.optional-dependencies]\n  \"types-jsonschema>=4.23.0.20240813,<5\",\n  '''once:The 'version' field in meltano.yml is deprecated.*:DeprecationWarning''',\nminversion = \"9\"\nname = \"cz_version_bump\"\nversion = \"4.4.1\"\nbump_message = \"chore: Bump version $current_version → $new_version\"\nversion_files = [\n  \"pyproject.toml:^version =\",\n  'docs/package.json:^  \"version\":',\nrequired-version = \">=0.16.0\"\n\"src/meltano/migrations/versions/*\" = [\noverride-dependencies = [\n  \"sqlalchemy>=2.0.35,<2.1 ; python_version < '3.11'\",\n  \"sqlalchemy>=2.1.0rc1,<2.2 ; python_version >= '3.11'\",\nrequired-version = \">=0.9.17\""
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/meltano/meltano/v4.4.1/LICENSE",
+          "content_excerpt": "Copyright Arch Data, Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software "
+        }
+      }
+    },
+    "neo4j/neo4j": {
+      "repository_url": "https://api.github.com/repos/neo4j/neo4j",
+      "archived": false,
+      "ref": "3.2.0-alpha08",
+      "latest_release": {
+        "tag": "3.2.0-alpha08",
+        "published_at": "2017-04-11T08:47:47Z",
+        "url": "https://github.com/neo4j/neo4j/releases/tag/3.2.0-alpha08"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/neo4j/neo4j/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 99,
+        "observed_nonbot_90": 99,
+        "unique_nonbot_authors_180": 41,
+        "unique_nonbot_authors_90": 41,
+        "sample": [
+          {
+            "sha": "2994b43b44f35bf6520bd2667ab181bb76a45585",
+            "url": "https://github.com/neo4j/neo4j/commit/2994b43b44f35bf6520bd2667ab181bb76a45585",
+            "date": "2026-10-20T08:27:45Z",
+            "author": "fbiville",
+            "message": "fix: pin snappy-java version ()"
+          },
+          {
+            "sha": "2dc210bb3bb398d320c5e76ca20b512275059bb4",
+            "url": "https://github.com/neo4j/neo4j/commit/2dc210bb3bb398d320c5e76ca20b512275059bb4",
+            "date": "2026-10-19T11:17:32Z",
+            "author": "MishaDemianenko",
+            "message": "Bump neo4j dependencies ()"
+          },
+          {
+            "sha": "9630074c1056b6a987b787f1080ee5243079749d",
+            "url": "https://github.com/neo4j/neo4j/commit/9630074c1056b6a987b787f1080ee5243079749d",
+            "date": "2026-10-19T09:39:41Z",
+            "author": "zimmre",
+            "message": "Reinstate flushAndForce in GBPTree checkpoint outside of checkpoint lock ()"
+          },
+          {
+            "sha": "eaa00ca9d84bb77c1180f716913da33394cd8bc5",
+            "url": "https://github.com/neo4j/neo4j/commit/eaa00ca9d84bb77c1180f716913da33394cd8bc5",
+            "date": "2026-10-09T15:25:23Z",
+            "author": "JoelBergstrand",
+            "message": "fix(cypher-shell): avoid jline mask-thread corruption on dumb-terminal password prompts ()"
+          },
+          {
+            "sha": "746aa20561f08a0ff5bb60ecf52a94afe4e5a8db",
+            "url": "https://github.com/neo4j/neo4j/commit/746aa20561f08a0ff5bb60ecf52a94afe4e5a8db",
+            "date": "2026-10-09T11:47:17Z",
+            "author": "FlorentinD",
+            "message": "fix: drop tools.jackson.core management from arrow-bom ()"
+          }
+        ]
+      },
+      "files": {}
+    },
+    "kuzudb/kuzu": {
+      "repository_url": "https://api.github.com/repos/kuzudb/kuzu",
+      "archived": true,
+      "ref": "v0.11.3",
+      "latest_release": {
+        "tag": "v0.11.3",
+        "published_at": "2025-10-10T14:32:42Z",
+        "url": "https://github.com/kuzudb/kuzu/releases/tag/v0.11.3"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/kuzudb/kuzu/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 0,
+        "capped": false,
+        "observed_nonbot_180": 0,
+        "observed_nonbot_90": 0,
+        "unique_nonbot_authors_180": 0,
+        "unique_nonbot_authors_90": 0,
+        "sample": []
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/kuzudb/kuzu/v0.11.3/LICENSE",
+          "content_excerpt": "MIT License\n\nCopyright (c) 2022-2024 Kùzu Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons "
+        }
+      }
+    },
+    "tree-sitter/py-tree-sitter": {
+      "repository_url": "https://api.github.com/repos/tree-sitter/py-tree-sitter",
+      "archived": false,
+      "ref": "v0.27.0",
+      "latest_release": {
+        "tag": "v0.27.0",
+        "published_at": "2026-11-23T09:41:54Z",
+        "url": "https://github.com/tree-sitter/py-tree-sitter/releases/tag/v0.27.0"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/tree-sitter/py-tree-sitter/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 58,
+        "capped": false,
+        "observed_nonbot_180": 51,
+        "observed_nonbot_90": 40,
+        "unique_nonbot_authors_180": 9,
+        "unique_nonbot_authors_90": 6,
+        "sample": [
+          {
+            "sha": "767d4278c4cfc5e230d84c2eedf1a98d9b51285f",
+            "url": "https://github.com/tree-sitter/py-tree-sitter/commit/767d4278c4cfc5e230d84c2eedf1a98d9b51285f",
+            "date": "2026-12-02T10:58:38Z",
+            "author": "YukaSadaoka",
+            "message": "fix: use a stack-local tree cursor."
+          },
+          {
+            "sha": "8baa01a3fe13a7834289bf9447ef2bcaa3fae6bf",
+            "url": "https://github.com/tree-sitter/py-tree-sitter/commit/8baa01a3fe13a7834289bf9447ef2bcaa3fae6bf",
+            "date": "2026-11-29T10:35:46Z",
+            "author": "ObserverOfTime",
+            "message": "refactor(module): use multi-phase initialization"
+          },
+          {
+            "sha": "fdadb17c19171753045e568d5674771c4c178565",
+            "url": "https://github.com/tree-sitter/py-tree-sitter/commit/fdadb17c19171753045e568d5674771c4c178565",
+            "date": "2026-11-23T09:45:57Z",
+            "author": "ObserverOfTime",
+            "message": "ci: add valgrind job"
+          },
+          {
+            "sha": "79cb0b8e43cf12a9cdbd6613956176d1695020a2",
+            "url": "https://github.com/tree-sitter/py-tree-sitter/commit/79cb0b8e43cf12a9cdbd6613956176d1695020a2",
+            "date": "2026-11-23T09:10:28Z",
+            "author": "ObserverOfTime",
+            "message": "fix(parser): fix use after free in dealloc"
+          },
+          {
+            "sha": "a451e3103cee5a2990aeeccf36c04a19b948f284",
+            "url": "https://github.com/tree-sitter/py-tree-sitter/commit/a451e3103cee5a2990aeeccf36c04a19b948f284",
+            "date": "2026-11-23T08:33:19Z",
+            "author": "ObserverOfTime",
+            "message": "chore: release 0.27.0"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/tree-sitter/py-tree-sitter/v0.27.0/LICENSE",
+          "content_excerpt": "The MIT License (MIT)\n\nCopyright (c) 2019 Max Brunsfeld, GitHub\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and t"
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/tree-sitter/py-tree-sitter/v0.27.0/pyproject.toml",
+          "content_excerpt": "version = \"0.27.0\"\nrequires-python = \">=3.11\"\n[project.optional-dependencies]\ntarget-version = \"py311\""
+        }
+      }
+    },
+    "docker/compose": {
+      "repository_url": "https://api.github.com/repos/docker/compose",
+      "archived": false,
+      "ref": "v5.8.1",
+      "latest_release": {
+        "tag": "v5.8.1",
+        "published_at": "2026-11-27T13:24:04Z",
+        "url": "https://github.com/docker/compose/releases/tag/v5.8.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/docker/compose/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 84,
+        "observed_nonbot_90": 84,
+        "unique_nonbot_authors_180": 13,
+        "unique_nonbot_authors_90": 13,
+        "sample": [
+          {
+            "sha": "2beea81d5c5981b98b3643793e26d41110e4dddf",
+            "url": "https://github.com/docker/compose/commit/2beea81d5c5981b98b3643793e26d41110e4dddf",
+            "date": "2026-12-04T11:19:49Z",
+            "author": "Benehiko",
+            "message": "registry: give the secrets engine version check 1 second"
+          },
+          {
+            "sha": "3071911455a47c742be5e9b02236289ac669f7c3",
+            "url": "https://github.com/docker/compose/commit/3071911455a47c742be5e9b02236289ac669f7c3",
+            "date": "2026-12-04T11:19:49Z",
+            "author": "Benehiko",
+            "message": "registry: wait for the Docker Desktop prompt only when the secrets engine answers"
+          },
+          {
+            "sha": "1a897bbff91dbe41020a8b6d1a6fca23afb206e6",
+            "url": "https://github.com/docker/compose/commit/1a897bbff91dbe41020a8b6d1a6fca23afb206e6",
+            "date": "2026-12-04T11:19:49Z",
+            "author": "Benehiko",
+            "message": "registry: authorize with Secrets Engine before reading the Docker Desktop session"
+          },
+          {
+            "sha": "759e16690677a04768bfe8e9d6b5231c4e362e6a",
+            "url": "https://github.com/docker/compose/commit/759e16690677a04768bfe8e9d6b5231c4e362e6a",
+            "date": "2026-12-04T07:24:10Z",
+            "author": "glours",
+            "message": "fix(prompt): stop waiting for a confirmation once canceled"
+          },
+          {
+            "sha": "6191ce7163ee4202fa5f3c6cf869a211e4b07980",
+            "url": "https://github.com/docker/compose/commit/6191ce7163ee4202fa5f3c6cf869a211e4b07980",
+            "date": "2026-12-04T07:18:42Z",
+            "author": "glours",
+            "message": "fix(bridge): mount transformation inputs read-only"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/docker/compose/v5.8.1/LICENSE",
+          "content_excerpt": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n    "
+        }
+      }
+    },
+    "hashicorp/vault": {
+      "repository_url": "https://api.github.com/repos/hashicorp/vault",
+      "archived": false,
+      "ref": "v2.2.2",
+      "latest_release": {
+        "tag": "v2.2.2",
+        "published_at": "2026-11-12T00:08:40Z",
+        "url": "https://github.com/hashicorp/vault/releases/tag/v2.2.2"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/hashicorp/vault/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 100,
+        "observed_nonbot_90": 100,
+        "unique_nonbot_authors_180": 1,
+        "unique_nonbot_authors_90": 1,
+        "sample": [
+          {
+            "sha": "1dbd3f21bceca24be1b451bdc071e2d8711686a3",
+            "url": "https://github.com/hashicorp/vault/commit/1dbd3f21bceca24be1b451bdc071e2d8711686a3",
+            "date": "2026-12-04T23:01:53Z",
+            "author": "hc-github-team-secure-vault-core",
+            "message": "Merge remote-tracking branch 'remotes/from/ce/main'"
+          },
+          {
+            "sha": "da4e27e6ce5c0492320b92c53cb578cf864a6167",
+            "url": "https://github.com/hashicorp/vault/commit/da4e27e6ce5c0492320b92c53cb578cf864a6167",
+            "date": "2026-12-04T22:09:26Z",
+            "author": "hc-github-team-secure-vault-core",
+            "message": "Update vault-plugin-auth-gcp to v0.24.3 (#21455) (#21529)"
+          },
+          {
+            "sha": "ff1e6a0c7608b79f2636866455b6765e2d29a618",
+            "url": "https://github.com/hashicorp/vault/commit/ff1e6a0c7608b79f2636866455b6765e2d29a618",
+            "date": "2026-12-04T21:01:56Z",
+            "author": "hc-github-team-secure-vault-core",
+            "message": "Merge remote-tracking branch 'remotes/from/ce/main'"
+          },
+          {
+            "sha": "d156e7b8be0b4f4322e063b400af4ad26bc42fb4",
+            "url": "https://github.com/hashicorp/vault/commit/d156e7b8be0b4f4322e063b400af4ad26bc42fb4",
+            "date": "2026-12-04T20:55:30Z",
+            "author": "hc-github-team-secure-vault-core",
+            "message": "VAULT-50436 fix(ui): return to entities list on cancel (#21430) (#21489)"
+          },
+          {
+            "sha": "5ad216011dc0d5d4b2067155a6c10f193d1227a2",
+            "url": "https://github.com/hashicorp/vault/commit/5ad216011dc0d5d4b2067155a6c10f193d1227a2",
+            "date": "2026-12-04T20:01:54Z",
+            "author": "hc-github-team-secure-vault-core",
+            "message": "Merge remote-tracking branch 'remotes/from/ce/main'"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/hashicorp/vault/v2.2.2/LICENSE",
+          "content_excerpt": "License text copyright (c) 2020 MariaDB Corporation Ab, All Rights Reserved.\n\"Business Source License\" is a trademark of MariaDB Corporation Ab.\n\nParameters\n\nLicensor:             International Business Machines Corporation (IBM)\nLicensed Work:        Vault Version 1.15.0 or later. The Licensed Work is (c) 2024\n                      IBM Corp.\nAdditional Use Grant: You may make production use of th"
+        }
+      }
+    },
+    "react/react": {
+      "repository_url": "https://api.github.com/repos/react/react",
+      "archived": false,
+      "ref": "v19.3.1",
+      "latest_release": {
+        "tag": "v19.3.1",
+        "published_at": "2026-10-14T17:06:15Z",
+        "url": "https://github.com/react/react/releases/tag/v19.3.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/react/react/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 100,
+        "observed_nonbot_90": 100,
+        "unique_nonbot_authors_180": 26,
+        "unique_nonbot_authors_90": 26,
+        "sample": [
+          {
+            "sha": "1b7f0e2940856d3bf7aaf4be97b5f236691feec3",
+            "url": "https://github.com/react/react/commit/1b7f0e2940856d3bf7aaf4be97b5f236691feec3",
+            "date": "2026-12-04T16:17:44Z",
+            "author": "dhruv-techdev",
+            "message": "[compiler] Keep labels on breaks out of a loop from inside a switch (#38546)"
+          },
+          {
+            "sha": "65cb72f3257a847b44b8f318f9d81b275681f294",
+            "url": "https://github.com/react/react/commit/65cb72f3257a847b44b8f318f9d81b275681f294",
+            "date": "2026-12-03T21:37:57Z",
+            "author": "SamChou19815",
+            "message": "[RN] Write TouchedViewDataAtPoint as one object type (#38544)"
+          },
+          {
+            "sha": "f0e50bd4d29b3f89c3d6df0493e89282116f2db1",
+            "url": "https://github.com/react/react/commit/f0e50bd4d29b3f89c3d6df0493e89282116f2db1",
+            "date": "2026-12-03T16:17:20Z",
+            "author": "gaearon",
+            "message": "Fix boundary stuck on its fallback when a nested fallback suspends (#38514)"
+          },
+          {
+            "sha": "7b277e7c05e630b8ef6d5e36845cbd023330fadc",
+            "url": "https://github.com/react/react/commit/7b277e7c05e630b8ef6d5e36845cbd023330fadc",
+            "date": "2026-12-03T16:17:20Z",
+            "author": "gaearon",
+            "message": "Fix Activity revealed without a committed transition (#38513)"
+          },
+          {
+            "sha": "6a4aab55647bed92567edd127b0deb5ff72b1e20",
+            "url": "https://github.com/react/react/commit/6a4aab55647bed92567edd127b0deb5ff72b1e20",
+            "date": "2026-12-03T14:28:12Z",
+            "author": "rubennorte",
+            "message": "[RN] Read view transition flag from React Native feature flags (#38518)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/react/react/v19.3.1/LICENSE",
+          "content_excerpt": "MIT License\n\nCopyright (c) Meta Platforms, Inc. and affiliates.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and t"
+        },
+        "package.json": {
+          "url": "https://raw.githubusercontent.com/react/react/v19.3.1/package.json",
+          "content_excerpt": "    \"@rollup/plugin-node-resolve\": \"^15.0.1\",\n    \"build\": \"node ./scripts/rollup/build-all-release-channels.js\",\n    \"build-for-flight-dev\": \"cross-env RELEASE_CHANNEL=experimental node ./scripts/rollup/build.js react/index,react/jsx,react.react-server,react-dom/index,react-dom/client,react-dom/server,react-dom.react-server,react-dom-server.node,react-dom-server-legacy.node,scheduler,react-server-dom-webpack/,react-server-dom-unbundled/ --type=NODE_DEV,ESM_PROD,NODE_ES2015 && mv ./build/node_modules ./build/oss-experimental\",\n    \"build-for-flight-prod\": \"cross-env RELEASE_CHANNEL=experimental node ./scripts/rollup/build.js react/index,react/jsx,react.react-server,react-dom/index,react-dom/client,react-dom/server,react-dom.react-server,react-dom-server.node,react-dom-server-legacy.node,scheduler,react-server-dom-webpack/,react-server-dom-unbundled/ --type=NODE_PROD,ESM_PROD,NODE_ES2015 && mv ./build/node_modules ./build/oss-experimental\",\n    \"build-for-vt-dev\": \"cross-env RELEASE_CHANNEL=experimental node ./scripts/rollup/build.js react/index,react/jsx,react-dom/index,react-dom/client,react-dom/server,react-dom-server.node,react-dom-server-legacy.node,scheduler --type=NODE_DEV && mv ./build/node_modules ./build/oss-experimental\",\n    \"linc\": \"node ./scripts/tasks/linc.js\",\n    \"lint\": \"node ./scripts/tasks/eslint.js\",\n    \"lint-build\": \"node ./scripts/rollup/validate/index.js\",\n    \"extract-errors\": \"node scripts/error-codes/extract-errors.js\",\n    \"postinstall\": \"node ./scripts/flow/createFlowConfigs.js\",\n    \"test\": \"node ./scripts/jest/jest-cli.js\",\n    \"test-stable\": \"node ./scripts/jest/jest-cli.js --release-channel=stable\",\n    \"test-www\": \"node ./scripts/jest/jest-cli.js --release-channel=www-modern\",\n    \"test-classic\": \"node ./scripts/jest/jest-cli.js --release-channel=www-classic\",\n    \"test-build-devtools\": \"node ./scripts/jest/jest-cli.js --build --project devtools --release-channel=experimental\",\n    \"flow\": \"node ./scripts/tasks/flow.js\",\n    \"flow-ci\": \"node ./scripts/tasks/flow-ci.js\",\n    \"prettier\": \"node ./scripts/prettier/index.js write-changed\",\n    \"prettier-all\": \"node ./scripts/prettier/index.js write\",\n    \"prettier-check\": \"node ./scripts/prettier/index.js\",\n    \"version-check\": \"node ./scripts/tasks/version-check.js\",\n    \"download-build\": \"node ./scripts/release/download-experimental-build.js\",\n    \"download-build-for-head\": \"node ./scripts/release/download-experimental-build.js --commit=$(git rev-parse HEAD)\",\n    \"download-build-in-codesandbox-ci\": \"yarn build --type=node react/index react.react-server react-dom/index react-dom/client react-dom/src/server react-dom/test-utils react-dom.react-server scheduler/index react/jsx-runtime react/jsx-dev-runtime react-server-dom-webpack\",\n    \"check-release-dependencies\": \"node ./scripts/release/check-release-dependencies\",\n    \"generate-inline-fizz-runtime\": \"node ./scripts/rollup/generate-inline-fizz-runtime.js\",\n    \"generate-changelog\": \"node ./scripts/tasks/generate-changelog/index.js\",\n    \"flags\": \"node ./scripts/flags/flags.js\""
+        },
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/react/react/v19.3.1/SECURITY.md",
+          "content_excerpt": "# Reporting Security Issues\n\nIf you believe you have found a security vulnerability in React, we encourage you to let us know right away. We will investigate all legitimate reports and do our best to quickly fix the problem.\n\nPlease refer to the following page for our responsible disclosure policy, reward guidelines, and those things that should not be reported:\n\nhttps://www.facebook.com/whitehat\n"
+        }
+      }
+    },
+    "meltano/sdk": {
+      "repository_url": "https://api.github.com/repos/meltano/sdk",
+      "archived": false,
+      "ref": "v0.54.9",
+      "latest_release": {
+        "tag": "v0.54.9",
+        "published_at": "2026-10-19T17:04:20Z",
+        "url": "https://github.com/meltano/sdk/releases/tag/v0.54.9"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/meltano/sdk/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 54,
+        "observed_nonbot_90": 54,
+        "unique_nonbot_authors_180": 4,
+        "unique_nonbot_authors_90": 4,
+        "sample": [
+          {
+            "sha": "ef253e86eb9c2e43dff08b5ffc61de27193109f4",
+            "url": "https://github.com/meltano/sdk/commit/ef253e86eb9c2e43dff08b5ffc61de27193109f4",
+            "date": "2026-12-04T13:13:53Z",
+            "author": "ReubenFrankel",
+            "message": "docs: open the source links in a new tab (#3879)"
+          },
+          {
+            "sha": "f121355c8427fac961d331a3040b212aded3395e",
+            "url": "https://github.com/meltano/sdk/commit/f121355c8427fac961d331a3040b212aded3395e",
+            "date": "2026-12-04T12:44:22Z",
+            "author": "ReubenFrankel",
+            "message": "docs: name the branch or tag in the source links of each docs version (#3878)"
+          },
+          {
+            "sha": "b3313cd842fb5b125a229429a00d15bebd2e24f7",
+            "url": "https://github.com/meltano/sdk/commit/b3313cd842fb5b125a229429a00d15bebd2e24f7",
+            "date": "2026-12-04T11:12:04Z",
+            "author": "ReubenFrankel",
+            "message": "docs: point the source links to the file that defines each object (#3876)"
+          },
+          {
+            "sha": "84c58aaf4c237708cb9fd99e9ed8364c1ff944a3",
+            "url": "https://github.com/meltano/sdk/commit/84c58aaf4c237708cb9fd99e9ed8364c1ff944a3",
+            "date": "2026-12-03T23:50:46Z",
+            "author": "Nazib65",
+            "message": "feat(taps): Respect the `Retry-After` header in the default REST backoff (#3672)"
+          },
+          {
+            "sha": "093f579d41e0316cbbe074d7037bf70a38994599",
+            "url": "https://github.com/meltano/sdk/commit/093f579d41e0316cbbe074d7037bf70a38994599",
+            "date": "2026-11-26T17:36:07Z",
+            "author": "ReubenFrankel",
+            "message": "chore: Update templates (#3872)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/meltano/sdk/v0.54.9/LICENSE",
+          "content_excerpt": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n     "
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/meltano/sdk/v0.54.9/pyproject.toml",
+          "content_excerpt": "    \"version\",\nlicense = \"Apache-2.0\"\nlicense-files = [\"LICENSE\"]\nrequires-python = \">=3.10\"\ndependencies = [\n    'backports-datetime-fromisoformat>=2.0.1; python_version<\"3.11\"',\n    'importlib-metadata>=6.5; python_version<\"3.12\"',\n    \"jsonschema>=4.16.0\",\n    \"typing-extensions>=4.5.0; python_version < '3.13'\",\n[project.optional-dependencies]\n    \"backports-zstd>=1.0.0; python_version < '3.14'\",\n    \"fastjsonschema>=2.19.1\",\n    \"types-jsonschema>=4.17.0.6\",\n[tool.hatch.version]\nfallback-version = \"0.0.0\"\nminversion = \"9\"\nname = \"cz_version_bump\"\nversion = \"0.54.8\"\nversion_files = [\n    # Legacy dependencies\nrequired-version = \">=0.15\"\nrequired-version = \">=0.5.19\""
+        }
+      }
+    },
+    "duckdb/duckdb-python": {
+      "repository_url": "https://api.github.com/repos/duckdb/duckdb-python",
+      "archived": false,
+      "ref": "v2.0.1",
+      "latest_release": {
+        "tag": "v2.0.1",
+        "published_at": "2026-11-20T13:39:35Z",
+        "url": "https://github.com/duckdb/duckdb-python/releases/tag/v2.0.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/duckdb/duckdb-python/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 93,
+        "observed_nonbot_90": 93,
+        "unique_nonbot_authors_180": 1,
+        "unique_nonbot_authors_90": 1,
+        "sample": [
+          {
+            "sha": "7a66d1ad6348e7e25e575e94eccfa046e37872cc",
+            "url": "https://github.com/duckdb/duckdb-python/commit/7a66d1ad6348e7e25e575e94eccfa046e37872cc",
+            "date": "2026-12-03T12:19:48Z",
+            "author": "evertlammerts",
+            "message": "End an interrupted query in a kernel as Query interrupted (#812)"
+          },
+          {
+            "sha": "e612ac1bbe7243274d599a19bdc40e12779b9922",
+            "url": "https://github.com/duckdb/duckdb-python/commit/e612ac1bbe7243274d599a19bdc40e12779b9922",
+            "date": "2026-12-03T11:11:47Z",
+            "author": "evertlammerts",
+            "message": "Assert only what holds on any machine in the progress widget tests"
+          },
+          {
+            "sha": "b91a728ed97203de1d8a80fc86f817ffd1585a67",
+            "url": "https://github.com/duckdb/duckdb-python/commit/b91a728ed97203de1d8a80fc86f817ffd1585a67",
+            "date": "2026-12-02T22:00:50Z",
+            "author": "evertlammerts",
+            "message": "Leave the widget's release, the display's GIL and the cursor's widget as they are on main"
+          },
+          {
+            "sha": "77d524dfecc68efd5555c34699dc63ef0a8424e5",
+            "url": "https://github.com/duckdb/duckdb-python/commit/77d524dfecc68efd5555c34699dc63ef0a8424e5",
+            "date": "2026-12-02T19:35:26Z",
+            "author": "evertlammerts",
+            "message": "Hand an interrupt met by the progress widget back to the query, and test the widget in CI"
+          },
+          {
+            "sha": "be48f55d315f58ef01b0d54af9a5f8bccad89841",
+            "url": "https://github.com/duckdb/duckdb-python/commit/be48f55d315f58ef01b0d54af9a5f8bccad89841",
+            "date": "2026-12-02T18:02:25Z",
+            "author": "evertlammerts",
+            "message": "Give a cursor the Jupyter progress bar and release its widget under the GIL"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/duckdb/duckdb-python/v2.0.1/LICENSE",
+          "content_excerpt": "Copyright 2018-2026 Stichting DuckDB Foundation\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons"
+        },
+        "pyproject.toml": {
+          "url": "https://raw.githubusercontent.com/duckdb/duckdb-python/v2.0.1/pyproject.toml",
+          "content_excerpt": "dynamic = [\"version\"]\nrequires-python = \">=3.11.0\"\n[project.optional-dependencies]\nminimum-version = \"0.10\"\ncmake.version = \">=3.29.0\"\nninja.version = \">=1.10\"\nmetadata.version.provider = \"duckdb_packaging.build_info\"\n# The version this branch releases next. A release forces exactly this version, a\nrelease_version = \"2.0.1\"\n    \"external/duckdb/scripts/ci/release_version.txt\",\n# test dependencies can be installed on as many platforms we build wheel for. Especially picky are:\n# make sure that all test and dev dependencies can be resolved on these platforms, which are all platforms we currently\n    \"python_version >= '3.11' and sys_platform == 'darwin' and platform_machine == 'arm64'\",\n    \"python_version >= '3.11' and sys_platform == 'darwin' and platform_machine == 'x86_64'\",\n    \"python_version >= '3.11' and sys_platform == 'win32' and platform_machine == 'AMD64'\",\n    \"python_version >= '3.11' and sys_platform == 'win32' and platform_machine == 'ARM64'\",\n    \"python_version >= '3.11' and sys_platform == 'linux' and platform_machine == 'x86_64'\",\n    \"python_version >= '3.11' and sys_platform == 'linux' and platform_machine == 'aarch64'\",\n    \"python_version >= '3.11' and sys_platform == 'darwin' and platform_machine == 'arm64'\",\n    \"python_version >= '3.11' and sys_platform == 'darwin' and platform_machine == 'x86_64'\",\n    \"python_version >= '3.11' and sys_platform == 'win32' and platform_machine == 'AMD64'\",\n    \"python_version >= '3.11' and sys_platform == 'win32' and platform_machine == 'ARM64'\",\n    \"python_version >= '3.11' and sys_platform == 'linux' and platform_machine == 'x86_64'\",\n    \"python_version >= '3.11' and sys_platform == 'linux' and platform_machine == 'aarch64'\",\n# We just need pytorch for tests, wihtout GPU acceleration. PyPI doesn't host a cpu-only version for Linux, so we have\n# todo: adjust for windows arm64 while test dependencies become available\ntest = [ # dependencies used for running tests\n    \"adbc-driver-manager>=1.10.0; python_version < '3.15' and (sys_platform != 'win32' or platform_machine != 'ARM64')\",\n    \"pyarrow>=23.0.0,<26; python_version < '3.12' and (sys_platform != 'win32' or platform_machine != 'ARM64')\",\n    \"pyarrow>=23.0.0; python_version >= '3.12' and (sys_platform != 'win32' or platform_machine != 'ARM64')\",\n    \"torch>=2.2.2; python_version < '3.13' and ( sys_platform != 'win32' or platform_machine != 'ARM64' )\",\n    \"torch>=2.2.2,<2.12.1; python_version > '3.11' and python_version < '3.13' and sys_platform == 'win32' and platform_machine == 'ARM64'\",\n    \"torch>=2.2.2,<2.11.0; python_version >= '3.13' and python_version < '3.14' and ( sys_platform != 'darwin' or platform_machine != 'x86_64' ) and ( sys_platform != 'win32' or platform_machine != 'ARM64' )\",\n    \"torch>=2.10.0; python_version >= '3.14' and ( sys_platform != 'darwin' or platform_machine != 'x86_64' ) and ( sys_platform != 'win32' or platform_machine != 'ARM64' )\",\n    \"tensorflow==2.14.0; sys_platform == 'darwin' and python_version < '3.12'\","
+        }
+      }
+    },
+    "kubernetes/kubernetes": {
+      "repository_url": "https://api.github.com/repos/kubernetes/kubernetes",
+      "archived": false,
+      "ref": "v1.37.3",
+      "latest_release": {
+        "tag": "v1.37.3",
+        "published_at": "2026-11-25T14:55:41Z",
+        "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.37.3"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 67,
+        "observed_nonbot_90": 67,
+        "unique_nonbot_authors_180": 16,
+        "unique_nonbot_authors_90": 16,
+        "sample": [
+          {
+            "sha": "1414f8308b7e0b95b09febe251ef4c16cf07484d",
+            "url": "https://github.com/kubernetes/kubernetes/commit/1414f8308b7e0b95b09febe251ef4c16cf07484d",
+            "date": "2026-12-04T15:21:42Z",
+            "author": "dims",
+            "message": "apiextensions: test that the OpenAPI builder keeps no heap per CRD"
+          },
+          {
+            "sha": "01a454aa9bbee5c0362503462cbd3a173909c322",
+            "url": "https://github.com/kubernetes/kubernetes/commit/01a454aa9bbee5c0362503462cbd3a173909c322",
+            "date": "2026-12-04T02:40:40Z",
+            "author": "dims",
+            "message": "apiextensions: stop go-restful from keeping a regexp per CRD route"
+          },
+          {
+            "sha": "98de737bb6f8da768b5bdeb6781bea64482c7141",
+            "url": "https://github.com/kubernetes/kubernetes/commit/98de737bb6f8da768b5bdeb6781bea64482c7141",
+            "date": "2026-12-04T02:34:28Z",
+            "author": "dims",
+            "message": "client-go: match HTTP/2 stream errors with errors.As"
+          },
+          {
+            "sha": "9e04099552957d7192a8043c01c658d03a43fa1a",
+            "url": "https://github.com/kubernetes/kubernetes/commit/9e04099552957d7192a8043c01c658d03a43fa1a",
+            "date": "2026-12-01T11:18:18Z",
+            "author": "AkihiroSuda",
+            "message": "cri-api: KEP-5714: clarify when the runtime MUST fail for cgroup namespaces"
+          },
+          {
+            "sha": "ca59b798938846cc6b7fd0311c9852f31984326a",
+            "url": "https://github.com/kubernetes/kubernetes/commit/ca59b798938846cc6b7fd0311c9852f31984326a",
+            "date": "2026-11-30T22:29:49Z",
+            "author": "jpbetz",
+            "message": "apiserver: wait for kube-system namespace before CLE leader election"
+          }
+        ]
+      },
+      "files": {
+        "LICENSES": {
+          "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.37.3/LICENSES",
+          "error": "HTTPError: 400: GitHub Fetch URL points to a directory, not a file (Response: None)",
+          "content_excerpt": null
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.37.3/LICENSE",
+          "content_excerpt": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n    "
+        }
+      }
+    },
+    "redis/redis": {
+      "repository_url": "https://api.github.com/repos/redis/redis",
+      "archived": false,
+      "ref": "8.12.1",
+      "latest_release": {
+        "tag": "8.12.1",
+        "published_at": "2026-12-04T15:54:53Z",
+        "url": "https://github.com/redis/redis/releases/tag/8.12.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/redis/redis/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 97,
+        "observed_nonbot_90": 97,
+        "unique_nonbot_authors_180": 42,
+        "unique_nonbot_authors_90": 42,
+        "sample": [
+          {
+            "sha": "ff28c55fcc15a84016b2e5571713406d09b8fc01",
+            "url": "https://github.com/redis/redis/commit/ff28c55fcc15a84016b2e5571713406d09b8fc01",
+            "date": "2026-12-03T12:45:40Z",
+            "author": "moticless",
+            "message": "Add tail fast path to zzlInsert for listpack sorted sets (#16335)"
+          },
+          {
+            "sha": "41da8361b1be208fe84a0302195c888e84afb5ac",
+            "url": "https://github.com/redis/redis/commit/41da8361b1be208fe84a0302195c888e84afb5ac",
+            "date": "2026-12-03T12:06:04Z",
+            "author": "moticless",
+            "message": "Fix flaky HPERSIST AOF replay test under slow fsync (#16422)"
+          },
+          {
+            "sha": "d2fba1fcbbc67741908efcb92d541e6ee86cc5ed",
+            "url": "https://github.com/redis/redis/commit/d2fba1fcbbc67741908efcb92d541e6ee86cc5ed",
+            "date": "2026-12-03T06:30:37Z",
+            "author": "mpozniak95",
+            "message": "Stream: format reply IDs on the stack instead of an sds per ID (#16056)"
+          },
+          {
+            "sha": "44225d054be54788a9e873644c48b0b8e38468e1",
+            "url": "https://github.com/redis/redis/commit/44225d054be54788a9e873644c48b0b8e38468e1",
+            "date": "2026-12-02T11:48:44Z",
+            "author": "wozhenbang2004",
+            "message": "Fix premature WAITAOF acknowledgments after AOF rewrite (#16366)"
+          },
+          {
+            "sha": "4f7d6acadd8a54380f9fbcbcc98bcfe6b413f52d",
+            "url": "https://github.com/redis/redis/commit/4f7d6acadd8a54380f9fbcbcc98bcfe6b413f52d",
+            "date": "2026-12-02T08:14:09Z",
+            "author": "sggeorgiev",
+            "message": "Reply ZPOP and ZRANDMEMBER members in place without a temporary sds (#16288)"
+          }
+        ]
+      },
+      "files": {
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/redis/redis/8.12.1/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\n## Supported Versions\n\nRedis is generally backward compatible with very few exceptions, so we\nrecommend users to always use the latest version to experience stability,\nperformance and security.\n\nWe generally backport security issues to a single previous major version,\nunless this is not possible or feasible with a reasonable effort.\n\n| Version | Supported                                                              |\n|---------|------------------------------------------------------------------------|\n| 8.10.x  | :white_check_mark:                                                     |\n| 8.8.x   | :white_check_mark:                                                     |\n| 8.6.x   | :white_check_mark:                                                     |\n| 8.4.x   | :white_check_mark:                                                     |\n| 8.2.x   | :white_check_mark:                                                     |\n| 8.0.x   | :x:                                                                    |\n| 7.4.x   | :white_check_mark:                                                     |\n| 7.2.x   | :white_check_mark: support extended till 7.4 end of support            |\n| < 7.2.x | :x:                                                                    |\n| 6.2.x   | :white_check_mark: support extended                                    |\n| < 6.2.x | :x:                                                                    |\n\n## Reporting a Vulnerability\n\nIf you believe you have found a security vulnerability, to ensure proper review \nand assessment, we kindly as"
+        },
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/redis/redis/8.12.1/LICENSE.txt",
+          "content_excerpt": "Starting with Redis 8, Redis Open Source is moving to a tri-licensing model with all new Redis code\ncontributions governed by the updated Redis Software Grant and Contributor License Agreement.\nAfter this release, contributions are subject to your choice of: (a) the Redis Source Available License v2\n(RSALv2);or (b) the Server Side Public License v1 (SSPLv1); or (c) the GNU Affero General Public Li"
+        }
+      }
+    },
+    "apache/kafka": {
+      "repository_url": "https://api.github.com/repos/apache/kafka",
+      "archived": false,
+      "ref": "33ad0889c237a5aa686810ad51ca737d873a87c9",
+      "latest_release": null,
+      "observed_stable_tag": "4.4.0",
+      "activity": {
+        "url": "https://api.github.com/repos/apache/kafka/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 100,
+        "observed_nonbot_90": 100,
+        "unique_nonbot_authors_180": 53,
+        "unique_nonbot_authors_90": 53,
+        "sample": [
+          {
+            "sha": "33ad0889c237a5aa686810ad51ca737d873a87c9",
+            "url": "https://github.com/apache/kafka/commit/33ad0889c237a5aa686810ad51ca737d873a87c9",
+            "date": "2026-12-04T23:56:46Z",
+            "author": "unknowntpo",
+            "message": "KAFKA-21266 Compute the effective min ISR from the target partition (#23895)"
+          },
+          {
+            "sha": "fea0dd35193357099ea84cdbc050658f67368ae6",
+            "url": "https://github.com/apache/kafka/commit/fea0dd35193357099ea84cdbc050658f67368ae6",
+            "date": "2026-12-04T22:26:14Z",
+            "author": "suzhiking",
+            "message": "MINOR: Use a fresh Streams config per invocation in JoinStoreIntegrationTest (#24516)"
+          },
+          {
+            "sha": "b246ff0336bf13cdc08589e7617482c53d7ceba1",
+            "url": "https://github.com/apache/kafka/commit/b246ff0336bf13cdc08589e7617482c53d7ceba1",
+            "date": "2026-12-04T21:09:14Z",
+            "author": "muralibasani",
+            "message": "KAFKA-20328: [3/3] Headers-aware store test coverage, completeness guards and two NPE fixes (#24326)"
+          },
+          {
+            "sha": "4118e28102277483d9abea4c36515f6a7176baee",
+            "url": "https://github.com/apache/kafka/commit/4118e28102277483d9abea4c36515f6a7176baee",
+            "date": "2026-12-04T19:15:45Z",
+            "author": "muralibasani",
+            "message": "KAFKA-13152: Add input.buffer.max.bytes based on KIP-770 (#22458)"
+          },
+          {
+            "sha": "004cc81db647428ee008332a393d0fe89d108f2b",
+            "url": "https://github.com/apache/kafka/commit/004cc81db647428ee008332a393d0fe89d108f2b",
+            "date": "2026-12-04T17:26:44Z",
+            "author": "fru1tworld",
+            "message": "MINOR: Fix stale configuration links in the log cleaner docs (#21942)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE-binary": {
+          "url": "https://raw.githubusercontent.com/apache/kafka/33ad0889c237a5aa686810ad51ca737d873a87c9/LICENSE-binary",
+          "content_excerpt": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n    "
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/apache/kafka/33ad0889c237a5aa686810ad51ca737d873a87c9/LICENSE",
+          "content_excerpt": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n    "
+        },
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/apache/kafka/33ad0889c237a5aa686810ad51ca737d873a87c9/SECURITY.md",
+          "content_excerpt": "<!--\n Licensed to the Apache Software Foundation (ASF) under one or more\n contributor license agreements.  See the NOTICE file distributed with\n this work for additional information regarding copyright ownership.\n The ASF licenses this file to You under the Apache License, Version 2.0\n (the \"License\"); you may not use this file except in compliance with\n the License.  You may obtain a copy of the License at\n\n    http://www.apache.org/licenses/LICENSE-2.0\n\n Unless required by applicable law or agreed to in writing, software\n distributed under the License is distributed on an \"AS IS\" BASIS,\n WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n See the License for the specific language governing permissions and\n limitations under the License.\n-->\n\n# Security Policy\n\n## Reporting a Vulnerability\n\nReport suspected security vulnerabilities privately to `security@kafka.apache.org`,\nfollowing the [ASF security process](https://www.apache.org/security/). Do **not**\nopen public GitHub issues or pull requests, file public JIRA tickets, or post to\nmailing lists for unpatched vulnerabilities.\n\nDisclosed CVEs and their affected version ranges are published at\n[kafka.apache.org/cve-list](https://kafka.apache.org/cve-list).\n\n## Security Model\n\nWhat is in and out of scope, how reports are classified, and the list of known\nnon-findings are documented in the Apache Kafka security model under\n[docs/security/](./docs/security/):\n\n- Core model: [docs/security/security-model.md](./docs/security/security-model.md)\n- Kafka Connect: [docs/security/security-model-connect.md](./do"
+        }
+      }
+    },
+    "opensearch-project/OpenSearch": {
+      "repository_url": "https://api.github.com/repos/opensearch-project/OpenSearch",
+      "archived": false,
+      "ref": "3.10.1",
+      "latest_release": {
+        "tag": "3.10.1",
+        "published_at": "2026-11-24T22:48:46Z",
+        "url": "https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/opensearch-project/OpenSearch/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 87,
+        "observed_nonbot_90": 87,
+        "unique_nonbot_authors_180": 39,
+        "unique_nonbot_authors_90": 39,
+        "sample": [
+          {
+            "sha": "23e6f2c9d6c8b38058064ea28459d6290b0c8197",
+            "url": "https://github.com/opensearch-project/OpenSearch/commit/23e6f2c9d6c8b38058064ea28459d6290b0c8197",
+            "date": "2026-12-04T22:05:33Z",
+            "author": "Tomczik76",
+            "message": "Fix star-tree terms on the date dimension (#23798)"
+          },
+          {
+            "sha": "4ff045c235a49aa6e78f7f4ed2d418dfa832990b",
+            "url": "https://github.com/opensearch-project/OpenSearch/commit/4ff045c235a49aa6e78f7f4ed2d418dfa832990b",
+            "date": "2026-12-04T15:38:24Z",
+            "author": "peterzhuamazon",
+            "message": "Remove copy-linked-issue-labels workflow (OpenSearch) (#23876)"
+          },
+          {
+            "sha": "9933ac132d25147bd090489ca83015a884b72e31",
+            "url": "https://github.com/opensearch-project/OpenSearch/commit/9933ac132d25147bd090489ca83015a884b72e31",
+            "date": "2026-12-04T03:19:06Z",
+            "author": "Tomczik76",
+            "message": "Fix star-tree ignoring must_not clauses (#23794)"
+          },
+          {
+            "sha": "77843e44cd043cc2f38979262366d7bb9161d499",
+            "url": "https://github.com/opensearch-project/OpenSearch/commit/77843e44cd043cc2f38979262366d7bb9161d499",
+            "date": "2026-12-03T22:09:10Z",
+            "author": "xxgj",
+            "message": "Fix race in ApproximateScoreQuery rewrite (#23827)"
+          },
+          {
+            "sha": "8aa8384b54282330250652826378186cf2009aa5",
+            "url": "https://github.com/opensearch-project/OpenSearch/commit/8aa8384b54282330250652826378186cf2009aa5",
+            "date": "2026-12-03T21:57:45Z",
+            "author": "willyborankin",
+            "message": "Refactor GCS repository code (#23826)"
+          }
+        ]
+      },
+      "files": {
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/opensearch-project/OpenSearch/3.10.1/SECURITY.md",
+          "content_excerpt": "## Reporting a Vulnerability\n\nIf you discover a potential security issue in this project we ask that you notify OpenSearch Security directly via email to security@opensearch.org. Please do **not** create a public GitHub issue.\n\nThe full security response is defined [here](https://github.com/opensearch-project/.github/blob/main/SECURITY.md).\n"
+        },
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/opensearch-project/OpenSearch/3.10.1/LICENSE.txt",
+          "content_excerpt": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n     "
+        }
+      }
+    },
+    "git/git": {
+      "repository_url": "https://api.github.com/repos/git/git",
+      "archived": false,
+      "ref": "566b6997dd4710b625c0882cf10a7443bf52d183",
+      "latest_release": null,
+      "observed_stable_tag": "v2.56.1",
+      "activity": {
+        "url": "https://api.github.com/repos/git/git/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 100,
+        "observed_nonbot_90": 100,
+        "unique_nonbot_authors_180": 15,
+        "unique_nonbot_authors_90": 15,
+        "sample": [
+          {
+            "sha": "566b6997dd4710b625c0882cf10a7443bf52d183",
+            "url": "https://github.com/git/git/commit/566b6997dd4710b625c0882cf10a7443bf52d183",
+            "date": "2026-11-30T16:25:13Z",
+            "author": "gitster",
+            "message": "Git 2.98-rc0"
+          },
+          {
+            "sha": "86e79b2795e3ce3b0ad7685edd368574b0c8b9f2",
+            "url": "https://github.com/git/git/commit/86e79b2795e3ce3b0ad7685edd368574b0c8b9f2",
+            "date": "2026-11-29T19:32:57Z",
+            "author": "gitster",
+            "message": "The 26th batch"
+          },
+          {
+            "sha": "3bfbb52c36662f2f9cf137c08ed305c7dc3b0f17",
+            "url": "https://github.com/git/git/commit/3bfbb52c36662f2f9cf137c08ed305c7dc3b0f17",
+            "date": "2026-11-29T19:32:57Z",
+            "author": "gitster",
+            "message": "Merge branch 'ob/setup-comment-typo'"
+          },
+          {
+            "sha": "5a28e2139993cf7c46e28e287064a69e73309063",
+            "url": "https://github.com/git/git/commit/5a28e2139993cf7c46e28e287064a69e73309063",
+            "date": "2026-11-29T19:32:57Z",
+            "author": "gitster",
+            "message": "Merge branch 'ob/lazyload-comment-fix'"
+          },
+          {
+            "sha": "b1c2dea0ac68e47665b260a20cf2c8a372939a81",
+            "url": "https://github.com/git/git/commit/b1c2dea0ac68e47665b260a20cf2c8a372939a81",
+            "date": "2026-11-29T19:32:57Z",
+            "author": "gitster",
+            "message": "Merge branch 'ob/doc-myfirstcontribution-link-fix'"
+          }
+        ]
+      },
+      "files": {
+        "SECURITY.md": {
+          "url": "https://raw.githubusercontent.com/git/git/566b6997dd4710b625c0882cf10a7443bf52d183/SECURITY.md",
+          "content_excerpt": "# Security Policy\n\n## Reporting a vulnerability\n\nPlease send a detailed mail to git-security@googlegroups.com to\nreport vulnerabilities in Git.\n\nEven when unsure whether the bug in question is an exploitable\nvulnerability, it is recommended to send the report to\ngit-security@googlegroups.com (and obviously not to discuss the\nissue anywhere else).\n\nSee the [security boundary\ndocumentation](https://git-scm.com/docs/gitsecurityboundary) for a\ndiscussion of what Git considers to be within its security boundary.\n\nVulnerabilities are expected to be discussed _only_ on that\nlist, and not in public, until the official announcement on the\nGit mailing list on the release date.\n\nExamples for details to include:\n\n- Ideally a short description (or a script) to demonstrate an\n  exploit.\n- The affected platforms and scenarios (the vulnerability might\n  only affect setups with case-sensitive file systems, for\n  example).\n- The name and affiliation of the security researchers who are\n  involved in the discovery, if any.\n- Whether the vulnerability has already been disclosed.\n- How long an embargo would be required to be safe.\n\n## Supported Versions\n\nThere are no official \"Long Term Support\" versions in Git.\nInstead, the maintenance track (i.e. the versions based on the\nmost recently published feature release, also known as \".0\"\nversion) sees occasional updates with bug fixes.\n\nFixes to vulnerabilities are made for the maintenance track for\nthe latest feature release and merged up to the in-development\nbranches. The Git project makes no formal guarantee for any\nolder maintenance tracks to re"
+        },
+        "COPYING": {
+          "url": "https://raw.githubusercontent.com/git/git/566b6997dd4710b625c0882cf10a7443bf52d183/COPYING",
+          "content_excerpt": "\n Note that the only valid version of the GPL as far as this project\n is concerned is _this_ particular version of the license (ie v2, not\n v2.2 or v3.x or whatever), unless explicitly otherwise stated.\n\n HOWEVER, in order to allow a migration to GPLv3 if that seems like\n a good idea, I also ask that people involved with the project make\n their preferences known. In particular, if you trust me to "
+        }
+      }
+    },
+    "FalkorDB/FalkorDB": {
+      "repository_url": "https://api.github.com/repos/FalkorDB/FalkorDB",
+      "archived": false,
+      "ref": "v6.2.1",
+      "latest_release": {
+        "tag": "v6.2.1",
+        "published_at": "2026-11-24T09:11:20Z",
+        "url": "https://github.com/FalkorDB/FalkorDB/releases/tag/v6.2.1"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/FalkorDB/FalkorDB/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 98,
+        "observed_nonbot_90": 98,
+        "unique_nonbot_authors_180": 4,
+        "unique_nonbot_authors_90": 4,
+        "sample": [
+          {
+            "sha": "b182e7f2ff29ec607dde084df510361eb40cc3a7",
+            "url": "https://github.com/FalkorDB/FalkorDB/commit/b182e7f2ff29ec607dde084df510361eb40cc3a7",
+            "date": "2026-12-02T23:12:07Z",
+            "author": "DvirDukhan",
+            "message": "ci(perf): soak does not judge an op only one engine runs as a throughput regression (#4144)"
+          },
+          {
+            "sha": "084feec5d05e82a9f48144f55573761ba5f87c52",
+            "url": "https://github.com/FalkorDB/FalkorDB/commit/084feec5d05e82a9f48144f55573761ba5f87c52",
+            "date": "2026-12-02T19:11:24Z",
+            "author": "DvirDukhan",
+            "message": "ci(perf): fix the remaining bot review findings on the merged perf PRs (#4143)"
+          },
+          {
+            "sha": "05146aab2c0d553d745651f4bdb06dc38148c17f",
+            "url": "https://github.com/FalkorDB/FalkorDB/commit/05146aab2c0d553d745651f4bdb06dc38148c17f",
+            "date": "2026-12-02T19:05:25Z",
+            "author": "AviAvni",
+            "message": "feat(index): the native Range index is the default; RediSearch keeps Fulltext and Vector (#3751)"
+          },
+          {
+            "sha": "e0c55ecb7ae62b15480509a7a8016506b63a1838",
+            "url": "https://github.com/FalkorDB/FalkorDB/commit/e0c55ecb7ae62b15480509a7a8016506b63a1838",
+            "date": "2026-12-02T08:52:45Z",
+            "author": "AviAvni",
+            "message": "feat(index): the geo kind, and the xfail ledger closes (#2527)"
+          },
+          {
+            "sha": "1b25085088d3dafeceb964b6655f5fff54ddc1a5",
+            "url": "https://github.com/FalkorDB/FalkorDB/commit/1b25085088d3dafeceb964b6655f5fff54ddc1a5",
+            "date": "2026-12-02T08:32:39Z",
+            "author": "gkorland",
+            "message": "perf(eval): dispatch boolean connectives without the stack machine (#2638)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE-AGPL": {
+          "url": "https://raw.githubusercontent.com/FalkorDB/FalkorDB/v6.2.1/LICENSE-AGPL",
+          "content_excerpt": "                    GNU AFFERO GENERAL PUBLIC LICENSE\n                       Version 3, 19 November 2007\n\n Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>\n Everyone is permitted to copy and distribute verbatim copies\n of this license document, but changing it is not allowed.\n\n                            Preamble\n\n  The GNU Affero General Public License is a free, copyleft lice"
+        },
+        "LICENSE": {
+          "url": "https://raw.githubusercontent.com/FalkorDB/FalkorDB/v6.2.1/LICENSE",
+          "content_excerpt": "Unless otherwise noted, FalkorDB is dual-licensed under either:\n\n* The Server Side Public License, version 1 (SSPL-1.0); see LICENSE-SSPL.\n* The GNU Affero General Public License, version 3 (AGPL-3.0-only); see LICENSE-AGPL.\n\nYou may choose either license.\n\nThird-party components may be subject to their own license terms and notices.\n"
+        },
+        "LICENSE-SSPL": {
+          "url": "https://raw.githubusercontent.com/FalkorDB/FalkorDB/v6.2.1/LICENSE-SSPL",
+          "content_excerpt": "                     Server Side Public License\n                     VERSION 1, OCTOBER 16, 2018\n\n                    Copyright © 2018 MongoDB, Inc.\n\n  Everyone is permitted to copy and distribute verbatim copies of this\n  license document, but changing it is not allowed.\n\n                       TERMS AND CONDITIONS\n\n  0. Definitions.\n\n  “This License” refers to Server Side Public License.\n\n  “Cop"
+        }
+      }
+    },
+    "elastic/elasticsearch": {
+      "repository_url": "https://api.github.com/repos/elastic/elasticsearch",
+      "archived": false,
+      "ref": "v9.5.7",
+      "latest_release": {
+        "tag": "v9.5.7",
+        "published_at": "2026-11-23T13:21:48Z",
+        "url": "https://github.com/elastic/elasticsearch/releases/tag/v9.5.7"
+      },
+      "activity": {
+        "url": "https://api.github.com/repos/elastic/elasticsearch/commits?since=2026-06-07T00:00:00Z&until=2026-12-05T00:00:00Z&per_page=100",
+        "returned": 100,
+        "capped": true,
+        "observed_nonbot_180": 90,
+        "observed_nonbot_90": 90,
+        "unique_nonbot_authors_180": 51,
+        "unique_nonbot_authors_90": 51,
+        "sample": [
+          {
+            "sha": "9df8350a3d7445f8f1a4defb1c62ae963a4ef869",
+            "url": "https://github.com/elastic/elasticsearch/commit/9df8350a3d7445f8f1a4defb1c62ae963a4ef869",
+            "date": "2026-12-04T23:52:52Z",
+            "author": "jordan-powers",
+            "message": "Remove mutes for tests with closed issues (#168674)"
+          },
+          {
+            "sha": "aa86758ba72f6506b288a2e4212b1d1c97de724f",
+            "url": "https://github.com/elastic/elasticsearch/commit/aa86758ba72f6506b288a2e4212b1d1c97de724f",
+            "date": "2026-12-04T23:32:11Z",
+            "author": "joegallo",
+            "message": "Fail the document when writing the ingest result to the request throws (#168825)"
+          },
+          {
+            "sha": "303d7e63bbc3c6f85a0aa91b5d6d5ae9c6725c11",
+            "url": "https://github.com/elastic/elasticsearch/commit/303d7e63bbc3c6f85a0aa91b5d6d5ae9c6725c11",
+            "date": "2026-12-04T21:14:09Z",
+            "author": "bpintea",
+            "message": "ESQL:DS: ESQL: Declare partition column types with partition_types (#168070)"
+          },
+          {
+            "sha": "620bbb3c1ef166e1980c9e7c3b181c376c93d079",
+            "url": "https://github.com/elastic/elasticsearch/commit/620bbb3c1ef166e1980c9e7c3b181c376c93d079",
+            "date": "2026-12-04T20:19:07Z",
+            "author": "fang-xing-esql",
+            "message": "ESQL: Check who may delete a stream task and stored stream (#168740)"
+          },
+          {
+            "sha": "88c636f6f369b3cadd3b1d4889e7fa4424646dfc",
+            "url": "https://github.com/elastic/elasticsearch/commit/88c636f6f369b3cadd3b1d4889e7fa4424646dfc",
+            "date": "2026-12-04T20:17:54Z",
+            "author": "wanjinhao1",
+            "message": "Implement mutateInstance in three serialization tests (#164867)"
+          }
+        ]
+      },
+      "files": {
+        "LICENSE.txt": {
+          "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.5.7/LICENSE.txt",
+          "content_excerpt": "Source code in this repository is covered by (i) a triple license under the \"GNU\nAffero General Public License v3.0 only\", \"the Server Side Public License, v 1\",\nand the \"Elastic License 2.0\", or (ii) an \"Apache License 2.0\" compatible\nlicense or (iii) solely under the \"Elastic License 2.0\", in each case, as noted\nin the applicable header. The default throughout the repository is a triple\nlicense "
+        }
+      }
+    }
+  }
+}

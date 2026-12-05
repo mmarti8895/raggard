@@ -1,0 +1,442 @@
+{
+  "total_count": 745,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1530",
+      "repository_url": "https://api.github.com/repos/psycopg/psycopg",
+      "labels_url": "https://api.github.com/repos/psycopg/psycopg/issues/1530/labels{/name}",
+      "comments_url": "https://api.github.com/repos/psycopg/psycopg/issues/1530/comments",
+      "events_url": "https://api.github.com/repos/psycopg/psycopg/issues/1530/events",
+      "html_url": "https://github.com/psycopg/psycopg/issues/1530",
+      "id": 6782510917,
+      "node_id": "I_kwDODr8FiM8AAAABlETnRQ",
+      "number": 1530,
+      "title": "DB memory leak when using prepare_threshold=0 with SQLAlchemy pool_pre_ping=True",
+      "user": {
+        "login": "colonist4",
+        "id": 33120599,
+        "node_id": "MDQ6VXNlcjMzMTIwNTk5",
+        "avatar_url": "https://avatars.githubusercontent.com/u/33120599?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/colonist4",
+        "html_url": "https://github.com/colonist4",
+        "followers_url": "https://api.github.com/users/colonist4/followers",
+        "following_url": "https://api.github.com/users/colonist4/following{/other_user}",
+        "gists_url": "https://api.github.com/users/colonist4/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/colonist4/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/colonist4/subscriptions",
+        "organizations_url": "https://api.github.com/users/colonist4/orgs",
+        "repos_url": "https://api.github.com/users/colonist4/repos",
+        "events_url": "https://api.github.com/users/colonist4/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/colonist4/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 2,
+      "created_at": "2026-12-04T01:41:32Z",
+      "updated_at": "2026-12-05T01:03:17Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 8,
+        "name": "In review",
+        "category": "started"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Situation\n\nWe use psycopg 3 through SQLAlchemy with `prepare_threshold=0` and `pool_pre_ping=True`. Our PostgreSQL (Aurora) instance kept losing memory and finally failed over because it ran out of memory.\n\nWhen we dumped the memory contexts of each backend, long-lived connections each held about 3,000 prepared statements whose query text was just `;`. SQLAlchemy's psycopg dialect pings with `cursor.execute(\";\")`, so every pool checkout left one more statement on the server.\n\n### How to reproduce\n\n```python\nimport psycopg\n\nDSN = \"dbname=postgres\"\n\nfor threshold in (0, 5, None):\n    with psycopg.connect(DSN, autocommit=True, prepare_threshold=threshold) as conn:\n        for _ in range(50):\n            conn.execute(\";\")\n        n = conn.execute(\n            \"SELECT count(*) FROM pg_prepared_statements\", prepare=False\n        ).fetchone()[0]\n        print(f\"prepare_threshold={threshold}: {n} prepared statements on the server\")\n```\n\n```\nprepare_threshold=0: 50 prepared statements on the server\nprepare_threshold=5: 0 prepared statements on the server\nprepare_threshold=None: 0 prepared statements on the server\n```\n\nTested with psycopg 3.2.9 and 3.3.9 on PostgreSQL 16.\n\n### Symptom\n\n- Each execution of `;` prepares a new statement (`_pg3_N`) on the server, and psycopg never deallocates it.\n- psycopg does not track these statements, so `prepared_max` does not limit them.\n- They are freed only by `DEALLOCATE ALL` on rollback or by closing the connection. On connections that only commit, the backend memory grows without limit (about 2 KB per statement).\n\nThe same thing happens with `execute(\";\", prepare=True)`, and with a prepared query that fails at execution (e.g. `SELECT 1 / 0`).\n\n### Possible fix\n\nIn `PrepareManager.validate()`, when `_check_results()` rejects the result, the key is removed from `_names` and `_counts`, but the statement that was just prepared on the server is not deallocated ([_preparing.py#L170-L172](https://github.com/psycopg/psycopg/blob/34bcde9a8cb67fd76ccf1fc4d7677ca84bb16ccf/psycopg/psycopg/_preparing.py#L170-L172)). Queueing it for deallocation fixes all three cases in our tests:\n\n```diff\n         if not self._check_results(results):\n             self._names.pop(key, None)\n             self._counts.pop(key, None)\n+            if prep is Prepare.SHOULD:\n+                self._to_flush.append(name)\n         else:\n             self._rotate()\n```\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/psycopg/psycopg/issues/1530/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/psycopg/psycopg/issues/1530/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1497",
+      "repository_url": "https://api.github.com/repos/psycopg/psycopg",
+      "labels_url": "https://api.github.com/repos/psycopg/psycopg/issues/1497/labels{/name}",
+      "comments_url": "https://api.github.com/repos/psycopg/psycopg/issues/1497/comments",
+      "events_url": "https://api.github.com/repos/psycopg/psycopg/issues/1497/events",
+      "html_url": "https://github.com/psycopg/psycopg/issues/1497",
+      "id": 6373449793,
+      "node_id": "I_kwDODr8FiM8AAAABe-MgQQ",
+      "number": 1497,
+      "title": "Race condition in test_copy_concurrency causing tests fail randomly",
+      "user": {
+        "login": "hosiet",
+        "id": 8443926,
+        "node_id": "MDQ6VXNlcjg0NDM5MjY=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/8443926?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/hosiet",
+        "html_url": "https://github.com/hosiet",
+        "followers_url": "https://api.github.com/users/hosiet/followers",
+        "following_url": "https://api.github.com/users/hosiet/following{/other_user}",
+        "gists_url": "https://api.github.com/users/hosiet/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/hosiet/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/hosiet/subscriptions",
+        "organizations_url": "https://api.github.com/users/hosiet/orgs",
+        "repos_url": "https://api.github.com/users/hosiet/repos",
+        "events_url": "https://api.github.com/users/hosiet/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/hosiet/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 3,
+      "created_at": "2026-11-13T14:35:57Z",
+      "updated_at": "2026-12-05T00:29:19Z",
+      "closed_at": "2026-12-05T00:29:19Z",
+      "assignee": null,
+      "author_association": "CONTRIBUTOR",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 5,
+        "name": "Done",
+        "category": "completed"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "Disclaimer: this issue report and patch was drafted by GPT 6.1 Sol and manually revised and approved by a human.\n\n* * *\n\nWhile working on Debian's packaging related to psycopy, I noticed that `tests/test_copy.py::test_copy_concurrency` intermittently fails because its final assertion requires an ordering that the connection lock does not guarantee.\n\nDebian observed this with psycopg 3.3.5 on riscv64 but it also applies to upstream git HEAD as of 2026-11-13. The copied rows pass their equality check before the execution-log assertion fails.\n\n```text\nAt index 3 diff: 'worker_completed' != 'exited_copy'\n```\n\n[Debian failure log](https://ci.debian.net/data/autopkgtest/testing/riscv64/p/psycopg3/77833266/log.gz)\n\n## Cause\n\nThe COPY thread appends `exited_copy` after leaving `with cur.copy(...)`. At that point, `Cursor.copy()` has released `conn.lock`. A waiting worker can acquire it, execute its query and append `worker_completed` before the COPY thread appends `exited_copy`.\n\n```text\nCOPY thread       releases conn.lock\nworker thread     completes SELECT 1 and appends worker_completed\nCOPY thread       appends exited_copy\n```\n\nThe test rejects this valid schedule. The same test structure is present in upstream master at bced8a8993064a378d5ca852215d99f73f4c6cae .\n\n## Reproduction\n\nSave the following plugin as `force_copy_race.py` in the checkout root. It pauses the COPY thread immediately after the connection lock is released until a worker completes, forcing the schedule above.\n\n<details>\n<summary>force_copy_race.py</summary>\n\n```python\n\"\"\"Force a legal thread switch after Cursor.copy() releases its lock.\n\nLoad with pytest -p force_copy_race and put this directory on PYTHONPATH.\nOnly the synchronous test_copy_concurrency test is instrumented.\n\"\"\"\nimport inspect\nimport threading\n\nimport pytest\nfrom psycopg import Cursor\n\n\n@pytest.fixture(autouse=True)\ndef force_copy_race(request):\n    if request.node.originalname != \"test_copy_concurrency\" or \"async\" in request.node.module.__name__:\n        yield\n        return\n\n    worker_finished = threading.Event()\n    copy_function = inspect.unwrap(Cursor.copy)\n    lines, first_line = inspect.getsourcelines(copy_function)\n    release_line = next(\n        first_line + offset\n        for offset, line in enumerate(lines)\n        if \"self._select_current_result(0)\" in line\n    )\n    forced = []\n\n    def trace(frame, event, arg):\n        if event == \"return\" and frame.f_code.co_name == \"worker_task\":\n            worker_finished.set()\n        if (\n            event == \"line\"\n            and frame.f_code is copy_function.__code__\n            and frame.f_lineno == release_line\n        ):\n            # This runs after the real lock has been released. Give a waiting\n            # worker time to finish before the COPY thread resumes.\n            forced.append(worker_finished.wait(5))\n        return trace\n\n    previous_trace = threading.gettrace()\n    threading.settrace(trace)\n    try:\n        yield\n    finally:\n        threading.settrace(previous_trace)\n    assert forced and all(forced), \"the intended post-unlock schedule was not exercised\"\n```\n\n</details>\n\nWith a running PostgreSQL server and an existing UTF-8 database accessible through `PSYCOPG_TEST_DSN`, run from the checkout root:\n\n```sh\nuv venv --python 3.14 .venv\nuv pip install --python .venv/bin/python pytest anyio packaging pytest-timeout\nexport PSYCOPG_IMPL=python\nexport PSYCOPG_TEST_DSN='dbname=psycopg_test'\nexport PYTHONPATH=\"$PWD/psycopg:$PWD/psycopg_pool:$PWD\"\n.venv/bin/python -m pytest -p force_copy_race \\\n    tests/test_copy.py::test_copy_concurrency -v --timeout=20\n```\n\nThe original test reproduced the same assertion in 5/5 instrumented runs. An initial uninstrumented run passed.\n\n## Proposed fix\n\nRecord `copy_body_done` at the end of the COPY body, while the connection lock is still held. Compare worker completions against that marker. The patch updates the async source and the generated sync test.\n\n### Proposed patch\n\n```diff\nFrom: Boyuan Yang <byang@debian.org>\nDate: Fri, 13 Nov 2026 09:17:59 -0500\nSubject: [PATCH] tests: record COPY completion before releasing the connection lock\n\nThe synchronous test can record worker_completed before exited_copy even\nwhen Cursor.copy() correctly holds the connection lock for the complete\nCOPY operation. Once the context manager releases the lock, a waiting\nworker may run before the COPY thread appends its final log entry.\n\nRecord copy_body_done at the end of the protected body and assert that\nworkers complete after that marker. Update the async source and its\ngenerated synchronous counterpart.\n\n---\ndiff --git a/tests/test_copy_async.py b/tests/test_copy_async.py\n--- a/tests/test_copy_async.py\n+++ b/tests/test_copy_async.py\n@@ -1008,8 +1008,9 @@\n             wrote_second.set()\n             await can_proceed.wait()\n \n-        # Copy context exited, lock should now be released\n-        execution_log.append(\"exited_copy\")\n+            # Record completion while the connection lock is still held.\n+            # A worker may run as soon as the context manager releases it.\n+            execution_log.append(\"copy_body_done\")\n \n     async def worker_task():\n         \"\"\"\n@@ -1055,12 +1056,12 @@\n     rows = await cur.fetchall()\n     assert rows == [(1, \"first\"), (2, \"second\")]\n \n-    # Verify that all workers completed AFTER copy exited\n+    # Verify that all workers completed after the COPY body.\n     assert execution_log == [\n         \"entered_copy\",\n         \"wrote_row_1\",\n         \"wrote_row_2\",\n-        \"exited_copy\",\n+        \"copy_body_done\",\n         \"worker_completed\",\n         \"worker_completed\",\n         \"worker_completed\",\ndiff --git a/tests/test_copy.py b/tests/test_copy.py\n--- a/tests/test_copy.py\n+++ b/tests/test_copy.py\n@@ -989,8 +989,9 @@\n             wrote_second.set()\n             can_proceed.wait()\n \n-        # Copy context exited, lock should now be released\n-        execution_log.append(\"exited_copy\")\n+            # Record completion while the connection lock is still held.\n+            # A worker may run as soon as the context manager releases it.\n+            execution_log.append(\"copy_body_done\")\n \n     def worker_task():\n         \"\"\"\n@@ -1036,12 +1037,12 @@\n     rows = cur.fetchall()\n     assert rows == [(1, \"first\"), (2, \"second\")]\n \n-    # Verify that all workers completed AFTER copy exited\n+    # Verify that all workers completed after the COPY body.\n     assert execution_log == [\n         \"entered_copy\",\n         \"wrote_row_1\",\n         \"wrote_row_2\",\n-        \"exited_copy\",\n+        \"copy_body_done\",\n         \"worker_completed\",\n         \"worker_completed\",\n         \"worker_completed\",\n```\n\nPlease feel free to take this patch; I waive all my copyright on the drafted texts and diff.",
+      "reactions": {
+        "url": "https://api.github.com/repos/psycopg/psycopg/issues/1497/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/psycopg/psycopg/issues/1497/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "completed",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1502",
+      "repository_url": "https://api.github.com/repos/psycopg/psycopg",
+      "labels_url": "https://api.github.com/repos/psycopg/psycopg/issues/1502/labels{/name}",
+      "comments_url": "https://api.github.com/repos/psycopg/psycopg/issues/1502/comments",
+      "events_url": "https://api.github.com/repos/psycopg/psycopg/issues/1502/events",
+      "html_url": "https://github.com/psycopg/psycopg/issues/1502",
+      "id": 6481356104,
+      "node_id": "I_kwDODr8FiM8AAAABglGlSA",
+      "number": 1502,
+      "title": "AsyncConnectionPool: a cancel that reaches a worker mid-connect is swallowed, so asyncio.run() never returns if the pool was not closed",
+      "user": {
+        "login": "LeaderOFGnomes",
+        "id": 146802743,
+        "node_id": "U_kgDOCMAINw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/146802743?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/LeaderOFGnomes",
+        "html_url": "https://github.com/LeaderOFGnomes",
+        "followers_url": "https://api.github.com/users/LeaderOFGnomes/followers",
+        "following_url": "https://api.github.com/users/LeaderOFGnomes/following{/other_user}",
+        "gists_url": "https://api.github.com/users/LeaderOFGnomes/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/LeaderOFGnomes/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/LeaderOFGnomes/subscriptions",
+        "organizations_url": "https://api.github.com/users/LeaderOFGnomes/orgs",
+        "repos_url": "https://api.github.com/users/LeaderOFGnomes/repos",
+        "events_url": "https://api.github.com/users/LeaderOFGnomes/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/LeaderOFGnomes/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 1,
+      "created_at": "2026-11-19T02:57:14Z",
+      "updated_at": "2026-12-05T00:16:04Z",
+      "closed_at": "2026-12-05T00:16:04Z",
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 5,
+        "name": "Done",
+        "category": "completed"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "**Versions:** psycopg 3.3.9, psycopg-pool 3.3.3, Python 3.12.16, Linux. The same code is on master (`psycopg_pool/pool_async.py`).\n\n**What happens**\n\nIf an exception escapes the main coroutine of `asyncio.run()` while an `AsyncConnectionPool` is still open and one of its workers is connecting to a server that accepted the TCP connection but has not answered yet, `asyncio.run()` never returns. The process stays alive, and the original exception is never raised or printed.\n\n**Reproduction**\n\n```python\nimport asyncio\nimport logging\nimport socket\nimport threading\n\nfrom psycopg_pool import AsyncConnectionPool\n\nlogging.basicConfig(level=logging.WARNING)\n\n\ndef silent_server() -> int:\n    \"\"\"A TCP port that accepts connections and never answers (a server that hangs).\"\"\"\n    sock = socket.socket()\n    sock.bind((\"127.0.0.1\", 0))\n    sock.listen()\n    held = []\n\n    def accept_forever():\n        while True:\n            held.append(sock.accept()[0])\n\n    threading.Thread(target=accept_forever, daemon=True).start()\n    return sock.getsockname()[1]\n\n\nasync def main():\n    port = silent_server()\n    pool = AsyncConnectionPool(f\"host=127.0.0.1 port={port} dbname=x user=x\", min_size=1, open=False)\n    await pool.open()  # wait=False: a worker starts connecting in the background\n    await asyncio.sleep(0.1)\n    raise RuntimeError(\"startup failed elsewhere, before pool.close()\")\n\n\nasyncio.run(main())  # expected: RuntimeError; actual: never returns\n```\n\nOutput, then nothing (the process has to be killed):\n\n```text\nWARNING:psycopg.pool:error connecting in 'pool-1': \n```\n\n**What we think happens**\n\n`asyncio.run()` cancels the pending tasks and waits for them (`asyncio.runners._cancel_all_tasks`). The worker is in `_add_connection()`, awaiting `self._connect()`. In `pool_async.py`, `CLIENT_EXCEPTIONS = (Exception, asyncio.CancelledError)`, so `except CLIENT_EXCEPTIONS as ex:` catches the `CancelledError` and logs it as a connection error. That is why the message after the colon is empty: `str(CancelledError())` is `''`. A retry is scheduled, and the worker goes back to `await q.get()` in `worker()`. The task's only cancellation has been used up, so the `gather()` in `_cancel_all_tasks` waits forever.\n\nA stack dump at that point shows the main thread in `runners._cancel_all_tasks`. The task `pool-1-worker-0` is in state \"cancelling\" at `pool_async.py:679` (`if isinstance((task := (await q.get())), StopWorker)`).\n\n**Expected**\n\nA worker task that is cancelled ends: it re-raises `CancelledError`, or at least does not go back to its loop. Then `asyncio.run()` can finish and raise the original exception.\n\n**Workaround**\n\nClose the pool on every exit path (`try/finally: await pool.close()`, or `async with`). After `close()` has queued a `StopWorker`, the worker ends once it is back at `q.get()`. `open(wait=True, timeout=...)` also helps, because `wait()` closes the pool on timeout.\n\nWe understand why `CancelledError` is caught on the client side, where it keeps the pool consistent when a caller is cancelled. The issue is only that a worker's own cancellation never ends the worker.\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/psycopg/psycopg/issues/1502/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/psycopg/psycopg/issues/1502/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "completed",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1512",
+      "repository_url": "https://api.github.com/repos/psycopg/psycopg",
+      "labels_url": "https://api.github.com/repos/psycopg/psycopg/issues/1512/labels{/name}",
+      "comments_url": "https://api.github.com/repos/psycopg/psycopg/issues/1512/comments",
+      "events_url": "https://api.github.com/repos/psycopg/psycopg/issues/1512/events",
+      "html_url": "https://github.com/psycopg/psycopg/issues/1512",
+      "id": 6594376643,
+      "node_id": "I_kwDODr8FiM8AAAABiQ4zww",
+      "number": 1512,
+      "title": "Pool stats update is not thread-safe (free-threading issue)",
+      "user": {
+        "login": "dvarrazzo",
+        "id": 199429,
+        "node_id": "MDQ6VXNlcjE5OTQyOQ==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/199429?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/dvarrazzo",
+        "html_url": "https://github.com/dvarrazzo",
+        "followers_url": "https://api.github.com/users/dvarrazzo/followers",
+        "following_url": "https://api.github.com/users/dvarrazzo/following{/other_user}",
+        "gists_url": "https://api.github.com/users/dvarrazzo/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/dvarrazzo/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/dvarrazzo/subscriptions",
+        "organizations_url": "https://api.github.com/users/dvarrazzo/orgs",
+        "repos_url": "https://api.github.com/users/dvarrazzo/repos",
+        "events_url": "https://api.github.com/users/dvarrazzo/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/dvarrazzo/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-11-25T00:35:28Z",
+      "updated_at": "2026-12-05T00:11:20Z",
+      "closed_at": "2026-12-05T00:11:19Z",
+      "assignee": null,
+      "author_association": "MEMBER",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 5,
+        "name": "Done",
+        "category": "completed"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "Pool stats are updated with a pattern such as `self._stats[self._USAGE_MS] += ...` which is normally safe enough thanks to the GIL but which proves unreliable in free-threading runs. See [this job failure](https://github.com/psycopg/psycopg/actions/runs/45495886447/job/138806151911) for example.",
+      "reactions": {
+        "url": "https://api.github.com/repos/psycopg/psycopg/issues/1512/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/psycopg/psycopg/issues/1512/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "completed",
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1466",
+      "repository_url": "https://api.github.com/repos/psycopg/psycopg",
+      "labels_url": "https://api.github.com/repos/psycopg/psycopg/issues/1466/labels{/name}",
+      "comments_url": "https://api.github.com/repos/psycopg/psycopg/issues/1466/comments",
+      "events_url": "https://api.github.com/repos/psycopg/psycopg/issues/1466/events",
+      "html_url": "https://github.com/psycopg/psycopg/issues/1466",
+      "id": 6114350035,
+      "node_id": "I_kwDODr8FiM8AAAABbHGT0w",
+      "number": 1466,
+      "title": "AsyncConnectionPool.check() swallows task cancellation and drops a healthy connection unclosed",
+      "user": {
+        "login": "Alexkane",
+        "id": 3787947,
+        "node_id": "MDQ6VXNlcjM3ODc5NDc=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/3787947?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Alexkane",
+        "html_url": "https://github.com/Alexkane",
+        "followers_url": "https://api.github.com/users/Alexkane/followers",
+        "following_url": "https://api.github.com/users/Alexkane/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Alexkane/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Alexkane/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Alexkane/subscriptions",
+        "organizations_url": "https://api.github.com/users/Alexkane/orgs",
+        "repos_url": "https://api.github.com/users/Alexkane/repos",
+        "events_url": "https://api.github.com/users/Alexkane/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Alexkane/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "closed",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-10-30T06:25:28Z",
+      "updated_at": "2026-12-05T00:02:59Z",
+      "closed_at": "2026-12-05T00:02:59Z",
+      "assignee": null,
+      "author_association": "CONTRIBUTOR",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 5,
+        "name": "Done",
+        "category": "completed"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "`AsyncConnectionPool.check()` catches `CancelledError` together with the exceptions that mean \"broken connection\". A task cancellation during a check is swallowed: `check()` returns normally, the connection being tested (a healthy one) is logged as broken, counted in `connections_lost`, replaced, and never closed. So `asyncio.wait_for(pool.check(), t)` can't bound a check.\n\nSame as #1401, in `check()` instead of the `getconn()` callback.\n\nAlso, `check()` empties the pool before testing. If a `BaseException` escapes the loop (`KeyboardInterrupt`, or the cancellation once the above is fixed) the connections not yet tested are lost while `_nconns` still counts them, and the pool stays short until restart. This part affects the sync pool too.\n\nReproducer (master e1fc504e):\n\n```python\nimport asyncio, psycopg_pool\n\nasync def main():\n    async with psycopg_pool.AsyncConnectionPool(\"\", min_size=3) as p:\n        await p.wait()\n        orig = p.check_connection\n        async def slow(conn):\n            await asyncio.sleep(0.2)\n            await orig(conn)\n        p.check_connection = slow\n\n        t = asyncio.create_task(p.check())\n        await asyncio.sleep(0.1)\n        t.cancel()\n        try:\n            await t\n            print(\"cancellation swallowed\")\n        except asyncio.CancelledError:\n            print(\"ok\")\n        print(p.get_stats()[\"connections_lost\"])\n\nasyncio.run(main())\n```\n\nprints `cancellation swallowed` and `1`.\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/psycopg/psycopg/issues/1466/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/psycopg/psycopg/issues/1466/timeline",
+      "performed_via_github_app": null,
+      "state_reason": "completed",
+      "pinned_comment": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

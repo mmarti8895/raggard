@@ -1,0 +1,36 @@
+{
+  "scope": "SQLite namespace regression only; not full Raggard authorization or Postgres/runtime approval",
+  "python": "3.12.3",
+  "test_file": "evaluation/dependencies/test_sqlite_namespace.py",
+  "test_sha256": "a3c3e20fbf31a228ae548e5ef56c62cbdaff1e085964371473d7e6fd0faa55e4",
+  "negative_control": {
+    "sqlite_adapter": "3.1.1",
+    "exit_code": 1,
+    "tests": 128,
+    "failures": 62,
+    "log": "red-full.log"
+  },
+  "patched": {
+    "sqlite_adapter": "3.1.2",
+    "exit_code": 0,
+    "tests": 128,
+    "failures": 0,
+    "log": "green-full.log"
+  },
+  "common_dependency_pins": "../resolution/store-shared-constraints.txt",
+  "observations": [
+    "Initial sync fixture used default sqlite transaction mode; corrected to upstream factory isolation_level=None before meaningful red/green.",
+    "Async sandbox runs timed out, as did stdlib asyncio.to_thread control; approved outside-sandbox control returned42. Full test runs used approved outside-sandbox execution with sanitized environment.",
+    "Initial unittest discovery counted async class twice via loop-variable alias; alias removed and final128 unique cases rerun unchanged assertions.",
+    "A specialist turn was interrupted by a content-risk filter. The lead inspected benign local in-memory tests, corrected harness issues and executed final red/green directly.",
+    "Independent review removed an unnecessary exact upstream exception-message assertion; InvalidNamespaceError and victim preservation remain. Both full128-case suites rerun with same62 failures red and0 green."
+  ],
+  "commands": {
+    "red": "env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 timeout 45 /tmp/raggard-execution/lead/store-vulnerable-venv/bin/python -I -B /tmp/raggard-execution/store-tests/test_sqlite_namespace.py",
+    "green": "env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 timeout 45 /tmp/raggard-execution/lead/store-fixed-venv/bin/python -I -B /tmp/raggard-execution/store-tests/test_sqlite_namespace.py"
+  },
+  "log_hashes": {
+    "red-full.log": "7f0f4b1c7ea6c33dbbdf3abf45f2682e3786125ca972033c8b30d40d0a0c850e",
+    "green-full.log": "6f5969d277980d0c196d6ba507b09590aa4cf305eeeed6fdcedb1fbb980868bf"
+  }
+}

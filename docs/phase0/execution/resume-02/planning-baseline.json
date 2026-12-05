@@ -1,0 +1,9 @@
+{
+  "task_id": "RG-P0-DEPS-RECOVERY-02",
+  "observed_at_utc": "2026-12-05T02:06:23.324444+00:00",
+  "command": "python3 -B scripts/verify_planning.py --self-test",
+  "exit_code": 0,
+  "stdout": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n",
+  "stderr": "",
+  "scope": "Planning invariants only; no product acceptance or dependency approval."
+}

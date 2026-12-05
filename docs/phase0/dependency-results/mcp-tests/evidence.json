@@ -1,0 +1,164 @@
+{
+  "wheel": "/tmp/raggard-execution/dependencies/artifacts/mcp-2.3.0-py3-none-any.whl",
+  "wheel_sha256": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377",
+  "installed_mcp_python_files_compared": 124,
+  "source_mismatches": [],
+  "packages": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1"
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.0"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.0"
+    },
+    {
+      "name": "idna",
+      "version": "3.21"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1"
+    },
+    {
+      "name": "mcp",
+      "version": "2.3.0"
+    },
+    {
+      "name": "mcp-types",
+      "version": "2.3.0"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.1"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5"
+    },
+    {
+      "name": "PyJWT",
+      "version": "2.15.1"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1"
+    },
+    {
+      "name": "sse-starlette",
+      "version": "3.7.1"
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0"
+    }
+  ],
+  "interpreter": "/tmp/raggard-execution/lead/mcp-venv/bin/python",
+  "red": {
+    "command": [
+      "/tmp/raggard-execution/lead/mcp-venv/bin/python",
+      "-I",
+      "-B",
+      "/tmp/raggard-execution/mcp-tests/test_audience.py",
+      "--validate-resource",
+      "off"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "TMPDIR": "/tmp/raggard-execution/mcp-tests"
+    },
+    "started_at": "2026-12-05T01:26:37.197731+00:00",
+    "exit_code": 1,
+    "test_sha256": "9e71d440272e3ede30851ea1086a079000b3e3e2ce0a05373c5562920d88cc89",
+    "log_sha256": "fceec3bd46c272ebf6c9a161c822496506c179e44044cd9aba9dd5baaebf0e50",
+    "log": "red.log",
+    "scope": "synthetic MCP 2.3.0 configuration proof; not production authorization"
+  },
+  "green": {
+    "command": [
+      "/tmp/raggard-execution/lead/mcp-venv/bin/python",
+      "-I",
+      "-B",
+      "/tmp/raggard-execution/mcp-tests/test_audience.py",
+      "--validate-resource",
+      "on"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "TMPDIR": "/tmp/raggard-execution/mcp-tests"
+    },
+    "started_at": "2026-12-05T01:26:43.619516+00:00",
+    "exit_code": 0,
+    "test_sha256": "9e71d440272e3ede30851ea1086a079000b3e3e2ce0a05373c5562920d88cc89",
+    "log_sha256": "89dd9920f04be50dc912cc2a7699e8e48ec59decb97b618546dff9572a0ab2b0",
+    "log": "green.log",
+    "scope": "synthetic MCP 2.3.0 configuration proof; not production authorization"
+  },
+  "production_authorization_qualified": false
+}

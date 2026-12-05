@@ -1,0 +1,494 @@
+# TrustGraph Configuration Builder - Dialog Flow (State Machine)
+# Each step declares its own transitions to the next state(s)
+
+flow:
+  id: "trustgraph-config"
+  title: "TrustGraph Configuration Builder"
+  version: "1.0"
+  start: version
+
+steps:
+
+  # ─────────────────────────────────────────────────────────────
+  # Version Selection
+  # ─────────────────────────────────────────────────────────────
+  version:
+    title: "Which TrustGraph version?"
+    state_key: version
+    input:
+      type: select
+      options:
+        - label: "TrustGraph 3.1"
+          value: "3.1"
+          description: "Extended orchestration with new action types, end-to-end execution flows, and enhanced planner capabilities"
+          badge: alpha
+        - label: "TrustGraph 3.0"
+          value: "3.0"
+          description: "Execution orchestration engine with versioned knowledge graphs, action services, and planner-driven workflows"
+          badge: alpha
+        - label: "TrustGraph 2.11"
+          value: "2.11"
+          description: "Improved ontology support with CLI ontology utilities and NL-to-SPARQL retrieval"
+          badge: stable
+          recommended: true
+        - label: "TrustGraph 2.10"
+          value: "2.10"
+          description: "SHACL-AF policy filtering, IAM user context, guided graph traversal, TriG/named graph support, and streaming policy service"
+          badge: stable
+        - label: "TrustGraph 2.9"
+          value: "2.9"
+          description: "Plugin UI architecture with DCAT catalog support for richer, extensible deployments"
+          badge: stable
+    transitions:
+      - next: platform
+
+  # ─────────────────────────────────────────────────────────────
+  # Platform Selection
+  # ─────────────────────────────────────────────────────────────
+  platform:
+    title: "Which platform?"
+    description: "Choose how you'll run the TrustGraph containers"
+    state_key: platform
+    input:
+      type: select
+      options:
+        - label: "Docker Compose"
+          value: "docker-compose"
+          icon: "docker"
+          description: "Easy to install on MacOS and Linux. Great for evaluation and learning. May not be well suited to production deployments."
+          recommended: true
+        - label: "Podman Compose"
+          value: "podman-compose"
+          icon: "podman"
+          description: "Feature-compatible with Docker Compose, default for most Linux systems. May not be well suited to production deployments."
+        - label: "Minikube"
+          value: "minikube"
+          icon: "minikube"
+          description: "Stand-alone Kubernetes for small-to-medium deployments. Good for learning Kubernetes. Single node cluster limits production use."
+        - label: "Google Kubernetes Engine (GKE)"
+          value: "gke"
+          icon: "google-cloud"
+          description: "Managed Kubernetes on Google Cloud. Production-ready with full observability and scalability."
+        - label: "AWS EKS"
+          value: "eks"
+          icon: "aws"
+          description: "Elastic Kubernetes Service on AWS infrastructure. Suitable for production deployment."
+        - label: "Azure AKS"
+          value: "aks"
+          icon: "azure"
+          description: "Azure Kubernetes Service on Microsoft infrastructure. Suitable for production deployment."
+        - label: "Scaleway Kubernetes"
+          value: "scw"
+          icon: "scaleway"
+          description: "Managed Kubernetes on Scaleway European cloud infrastructure. Suitable for production deployment."
+        - label: "OVHCloud Kubernetes"
+          value: "ovh"
+          icon: "ovhcloud"
+          description: "Managed Kubernetes on OVHCloud European infrastructure. Suitable for production deployment."
+        - label: "Alibaba Cloud Kubernetes (ACK)"
+          value: "ali"
+          icon: "alibabacloud"
+          description: "Managed Kubernetes on Alibaba Cloud (ACK). Suitable for production deployment."
+    transitions:
+      - next: pubsub
+
+  # ─────────────────────────────────────────────────────────────
+  # Pub/Sub Messaging (>= 2.2 only)
+  # ─────────────────────────────────────────────────────────────
+  pubsub:
+    title: "Which pub/sub messaging system?"
+    description: "The messaging fabric used for communication between TrustGraph services"
+    state_key: pubsub
+    input:
+      type: select
+      options:
+        - label: "Apache Pulsar"
+          value: "pulsar"
+          icon: "pulsar"
+          description: "Distributed messaging and streaming platform. Feature-rich and scalable, but higher resource usage."
+          recommended: true
+        - label: "RabbitMQ"
+          value: "rabbitmq"
+          icon: "rabbitmq"
+          description: "Lightweight, widely-adopted message broker. Lower resource usage, good for smaller deployments."
+    transitions:
+      - next: graph-store
+
+  # ─────────────────────────────────────────────────────────────
+  # Graph Store
+  # ─────────────────────────────────────────────────────────────
+  graph-store:
+    title: "Which graph store?"
+    description: "Where TrustGraph stores the knowledge graph"
+    state_key: graph_store
+    input:
+      type: select
+      options:
+        - label: "Apache Cassandra"
+          value: "cassandra"
+          icon: "cassandra"
+          description: "NoSQL database with fast read/write at scale. TrustGraph integrates a graph schema."
+          recommended: true
+        # - label: "Neo4j"
+        #   value: "neo4j"
+        #   icon: "neo4j"
+        #   description: "Native graph database with Cypher query language"
+        # - label: "Memgraph"
+        #   value: "memgraph"
+        #   icon: "memgraph"
+        #   description: "In-memory graph database with Cypher query language. High performance for real-time analytics."
+        # - label: "FalkorDB"
+        #   value: "falkordb"
+        #   icon: "falkordb"
+        #   description: "High-performance graph database optimized for low-latency queries. Based on GraphBLAS."
+    transitions:
+      - next: vector-db
+
+  # ─────────────────────────────────────────────────────────────
+  # Vector Database
+  # ─────────────────────────────────────────────────────────────
+  vector-db:
+    title: "Which vector database?"
+    description: "Stores embeddings for semantic search and RAG"
+    state_key: vector_db
+    input:
+      type: select
+      options:
+        - label: "Qdrant"
+          value: "qdrant"
+          icon: "qdrant"
+          description: "High RPS, minimal latency, fast indexing with accuracy control"
+          recommended: true
+        # - label: "Milvus"
+        #   value: "milvus"
+        #   icon: "milvus"
+        #   description: "Open-source vector database built for scale"
+        # - label: "Pinecone"
+        #   value: "pinecone"
+        #   icon: "pinecone"
+        #   description: "Managed vector database service (requires API key)"
+    transitions:
+      - next: row-store
+
+  # ─────────────────────────────────────────────────────────────
+  # Row Store
+  # ─────────────────────────────────────────────────────────────
+  row-store:
+    title: "Which row data store?"
+    description: "Storage for row/tabular data"
+    state_key: row_store
+    input:
+      type: select
+      options:
+        - label: "Apache Cassandra"
+          value: "cassandra"
+          icon: "cassandra"
+          description: "NoSQL database with fast read/write performance at scale. Used for row storage in TrustGraph."
+    transitions:
+      - next: database
+
+  # ─────────────────────────────────────────────────────────────
+  # Database Deployment (>= 2.5 only)
+  # ─────────────────────────────────────────────────────────────
+  database:
+    title: "Which database to deploy?"
+    description: "Backing database for the librarian, config and knowledge stores. Required regardless of the chosen graph store."
+    state_key: database
+    input:
+      type: select
+      options:
+        - label: "Apache Cassandra"
+          value: "cassandra"
+          icon: "cassandra"
+          description: "NoSQL database deployed for the librarian, config and knowledge stores."
+          recommended: true
+    transitions:
+      - next: object-store
+
+  # ─────────────────────────────────────────────────────────────
+  # Object Store Deployment (>= 2.5 only)
+  # ─────────────────────────────────────────────────────────────
+  object-store:
+    title: "Which object store?"
+    description: "S3-compatible object storage used by the librarian"
+    state_key: object_store
+    input:
+      type: select
+      options:
+        - label: "Garage"
+          value: "garage"
+          description: "Lightweight, self-hosted S3-compatible object store. Low resource usage."
+          recommended: true
+    transitions:
+      - next: model-deployment
+
+  # ─────────────────────────────────────────────────────────────
+  # Model Deployment
+  # ─────────────────────────────────────────────────────────────
+  model-deployment:
+    title: "How will you run the LLM?"
+    description: "Choose where the language model runs"
+    state_key: model_deployment
+    input:
+      type: select
+      options:
+        # Local / Self-hosted
+        - label: "Ollama"
+          value: "ollama"
+          icon: "ollama"
+          description: "Run LLMs locally. Bundles model weights, configs, and data into a single package. No external API dependencies."
+        - label: "Llamafile"
+          value: "llamafile"
+          icon: "llamafile"
+          description: "Single-file LLM distribution with embedded inference server. Runs on most computers with no dependencies."
+        - label: "LM Studio"
+          value: "lm-studio"
+          icon: "lm-studio"
+          description: "Easy local LLM running. Very usable, great support. Commercial, free for personal use."
+        # Cloud API Providers
+        - label: "Near AI"
+          value: "near-ai"
+          icon: "near"
+          description: "Multi-model inference gateway with access to Claude, GPT, Gemini, DeepSeek, Grok and more. Requires API key."
+        - label: "OpenAI"
+          value: "openai"
+          icon: "openai"
+          description: "Industry-leading models (GPT-4, etc). Requires API key."
+        - label: "Claude (Anthropic)"
+          value: "claude"
+          icon: "anthropic"
+          description: "Helpful, honest, and harmless AI models. Designed to be trustworthy and reliable. Requires API key."
+        - label: "Mistral"
+          value: "mistral"
+          icon: "mistral"
+          description: "Efficient models excelling in multilingual tasks, code generation, and reasoning. Strong performance relative to size. Requires API key."
+        - label: "Cohere"
+          value: "cohere"
+          icon: "cohere"
+          description: "Cloud-agnostic AI with high security, privacy, and customization. Supports on-premises and private cloud. Requires API key."
+        - label: "DeepSeek"
+          value: "deepseek"
+          icon: "deepseek"
+          description: "High-performance reasoning and general-purpose models. Requires API key."
+        - label: "DashScope (Alibaba Cloud)"
+          value: "dashscope"
+          icon: "alibabacloud"
+          description: "Alibaba Cloud's model platform hosting Qwen models. Requires DashScope API key."
+        - label: "GLM (Zhipu AI)"
+          value: "glm"
+          icon: "zhipu"
+          description: "Zhipu AI's GLM family of models. Requires API key."
+        # Cloud Platform Services
+        - label: "Azure AI"
+          value: "azure"
+          icon: "azure"
+          description: "Azure Endpoint Services for building, deploying, and managing AI applications. Requires Azure subscription."
+        - label: "Azure OpenAI"
+          value: "azure-openai"
+          icon: "azure"
+          description: "OpenAI models hosted on Azure infrastructure. Requires Azure subscription."
+        - label: "Amazon Bedrock"
+          value: "bedrock"
+          icon: "aws"
+          description: "Fully managed service for generative AI on AWS. Multiple model providers available. Requires AWS account."
+        - label: "Google AI Studio"
+          value: "google-ai-studio"
+          icon: "google"
+          description: "Integrated environment to prototype and experiment with Google's generative AI models. Requires Google account."
+        - label: "Vertex AI"
+          value: "vertex-ai"
+          icon: "google-cloud"
+          description: "Google Cloud platform for training and deploying ML models. Requires GCP account."
+        # Self-hosted inference servers
+        - label: "vLLM"
+          value: "vllm"
+          icon: "vllm"
+          description: "High-throughput LLM serving engine. Self-hosted with OpenAI-compatible API."
+        - label: "Text Generation Inference (TGI)"
+          value: "tgi"
+          icon: "huggingface"
+          description: "Hugging Face's production-ready inference server. Self-hosted with high performance."
+    transitions:
+      - next: max-output-tokens
+
+  # ─────────────────────────────────────────────────────────────
+  # Max Output Tokens
+  # ─────────────────────────────────────────────────────────────
+  max-output-tokens:
+    title: "Maximum output tokens?"
+    description: "Limits the length of LLM responses"
+    state_key: max_output_tokens
+    input:
+      type: number
+      default: 4096
+      min: 256
+      max: 65536
+      step: 256
+    transitions:
+      - next: mcp-server-enabled
+
+  # ─────────────────────────────────────────────────────────────
+  # MCP Server Toggle
+  # ─────────────────────────────────────────────────────────────
+  mcp-server-enabled:
+    title: "Enable MCP server?"
+    description: "Deploy an MCP server to allow MCP clients to interact with TrustGraph"
+    state_key: mcp_server.enabled
+    input:
+      type: toggle
+      default: true
+    transitions:
+      - next: advanced-options
+
+  # ─────────────────────────────────────────────────────────────
+  # Advanced Options Toggle
+  # ─────────────────────────────────────────────────────────────
+  advanced-options:
+    title: "Configure advanced options?"
+    description: "Customise embeddings, image-to-text, and other optional features"
+    state_key: advanced.enabled
+    input:
+      type: toggle
+      default: false
+    transitions:
+      - when: "advanced.enabled = true"
+        next: embeddings-enabled
+      - next: review
+
+  # ─────────────────────────────────────────────────────────────
+  # Embeddings Configuration Toggle (advanced)
+  # ─────────────────────────────────────────────────────────────
+  embeddings-enabled:
+    title: "Configure embeddings engine?"
+    description: "Customize the embeddings model used for semantic search"
+    state_key: embeddings.enabled
+    input:
+      type: toggle
+      default: false
+    transitions:
+      - when: "embeddings.enabled = true"
+        next: embeddings-engine
+      - next: image-to-text
+
+  # ─────────────────────────────────────────────────────────────
+  # Embeddings Engine (conditional)
+  # ─────────────────────────────────────────────────────────────
+  embeddings-engine:
+    title: "Which embeddings engine?"
+    state_key: embeddings.engine
+    input:
+      type: select
+      options:
+        - label: "FastEmbed"
+          value: "fastembed"
+          icon: "fastembed"
+          description: "Lightweight, fast Python library for embedding generation. Small container image and quick start time."
+          recommended: true
+        - label: "HuggingFace sentence-transformers"
+          value: "huggingface-sentence-transformers"
+          icon: "huggingface"
+          description: "Support for a large number of open/community models. Use for non-standard models. Larger container image and longer start time due to PyTorch dependencies."
+        - label: "Ollama"
+          value: "ollama"
+          icon: "ollama"
+          description: "Use Ollama for embeddings. Requires Ollama to be running with an embedding model loaded."
+    transitions:
+      - next: image-to-text
+
+  # ─────────────────────────────────────────────────────────────
+  # Image-to-Text (advanced)
+  # ─────────────────────────────────────────────────────────────
+  image-to-text:
+    title: "Which image-to-text engine?"
+    description: "Describe images with a vision-capable model for use in document processing"
+    state_key: image_to_text
+    input:
+      type: select
+      options:
+        - label: "None"
+          value: "none"
+          description: "No image-to-text processing"
+          recommended: true
+        - label: "OpenAI-compatible"
+          value: "openai"
+          icon: "openai"
+          description: "Use an OpenAI-compatible vision endpoint to describe images. Reuses the OpenAI API credentials."
+    transitions:
+      - when: "version = '2.9'"
+        next: review
+      - next: decision-scoring
+
+  # ─────────────────────────────────────────────────────────────
+  # Decision Scoring (2.10+ advanced)
+  # ─────────────────────────────────────────────────────────────
+  decision-scoring:
+    title: "Decision model support?"
+    description: "Deploy a fast decision scoring model for evaluating choices"
+    state_key: decision_scoring
+    input:
+      type: select
+      options:
+        - label: "None"
+          value: "none"
+          description: "No decision scoring model"
+          recommended: true
+        - label: "Laya"
+          value: "laya"
+          description: "Fast 'system 1' scoring model for decision evaluation"
+    transitions:
+      - when: "version = '2.10'"
+        next: cloze
+      - next: field-extraction
+
+  # ─────────────────────────────────────────────────────────────
+  # Field Extraction (2.11+ advanced)
+  # ─────────────────────────────────────────────────────────────
+  field-extraction:
+    title: "Field extraction model support?"
+    description: "Deploy a fast field extraction model for span tagging"
+    state_key: field_extraction
+    input:
+      type: select
+      options:
+        - label: "None"
+          value: "none"
+          description: "No field extraction model"
+          recommended: true
+        - label: "Span"
+          value: "span"
+          description: "Fast 'system 1' span-tagging model for field extraction"
+    transitions:
+      - next: cloze
+
+  # ─────────────────────────────────────────────────────────────
+  # Cloze Model (2.10+ advanced)
+  # ─────────────────────────────────────────────────────────────
+  cloze:
+    title: "Cloze model support?"
+    description: "Deploy a cloze model for vector fill-in-the-blank text generation"
+    state_key: cloze
+    input:
+      type: select
+      options:
+        - label: "None"
+          value: "none"
+          description: "No cloze model"
+          recommended: true
+        - label: "Transformer"
+          value: "transformer"
+          description: "Transformer-based cloze model for fill-in-the-blank text generation"
+    transitions:
+      - next: review
+
+  # ─────────────────────────────────────────────────────────────
+  # Review & Generate (terminal)
+  # ─────────────────────────────────────────────────────────────
+  review:
+    title: "Review your configuration"
+    type: review
+    actions:
+      - id: generate
+        label: "Generate"
+        icon: "rocket"
+        description: "Generate the configuration package as a ZIP file"
+    transitions: []  # terminal state

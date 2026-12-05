@@ -1,0 +1,14 @@
+{
+  "source_commit": "4e9db7a83e71e4c36315a2402ae7ffd0c6493404",
+  "source_archive_sha256": "b8599384fb728cf1e23b00d699d3bec9de20dd29523d1174e2a0df199c23e5bb",
+  "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd",
+  "same_count": 275,
+  "changed": {
+    "dspy/__metadata__.py": "--- source/dspy/__metadata__.py\n+++ wheel/dspy/__metadata__.py\n@@ -1,7 +1,7 @@\n #replace_package_name_marker\n __name__=\"dspy\"\n #replace_package_version_marker\n-__version__=\"3.4.1\"\n+__version__=\"3.5.0\"\n __description__=\"DSPy\"\n __url__=\"https://github.com/stanfordnlp/dspy\"\n __author__=\"Omar Khattab\"\n"
+  },
+  "source_only": [
+    "dspy/_vendor/lm15/lm15-python2.code-workspace",
+    "dspy/datasets/alfworld/base_config.yml"
+  ],
+  "wheel_only": []
+}
