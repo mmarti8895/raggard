@@ -1,0 +1,74 @@
+{
+  "inspect_python_artifacts.py": {
+    "sha256": "056234f1086a96e2eb7d880c216cf15b24dca6ccf9d75e624442f6020fafbca6",
+    "bytes": 9769
+  },
+  "test_inspect_python_artifacts.py": {
+    "sha256": "1dfab44f2434311964214655728488155ce9f8ecc1dffc855117ed118fce44e4",
+    "bytes": 5016
+  },
+  "select_and_fetch_wheels.py": {
+    "sha256": "5aca6d39a4b3d323f93a75b32e9c1a8d3178590cd0021f3d81207ef9dd044e6c",
+    "bytes": 6542
+  },
+  "README.md": {
+    "sha256": "06648451b785b2e1b2ba1b56b332aad522af7456213846eb29f7fd992d0ace12",
+    "bytes": 2042
+  },
+  "REPORT.md": {
+    "sha256": "c96ac12a322af29a0139ef4f36a06ef5bb7ebef6bf935f8e7fee7c364aec83d9",
+    "bytes": 9407
+  },
+  "verification-evidence.json": {
+    "sha256": "1eeb38d41f3b8305c4a881da31d1591bcfede3a32a8ee7530f933ba0556b95bc",
+    "bytes": 2394
+  },
+  "selected-wheels.json": {
+    "sha256": "1c33881201578c5d2a3c5168a89effe3086a44047198ec991c9d72bf41fce1e1",
+    "bytes": 39344
+  },
+  "python-artifact-inventory.json": {
+    "sha256": "844edb7de87126802779386d79108750baf674959d347b21c291a0dac2820cd5",
+    "bytes": 460945
+  },
+  "review_finding": {
+    "id": "RG-P0-DEPS-REVIEW-02-F1",
+    "priority": "P2",
+    "file": "inspect_python_artifacts.py",
+    "lines": [
+      67,
+      91,
+      128,
+      148
+    ],
+    "description": "Absent required RECORD and WHEEL metadata still permits exit 0 and collected_unreviewed. Existing positive test fixture lacks both and asserts successful collection.",
+    "repro": "Execute test_inspect_python_artifacts.ArtifactCliTests.run_case() unmodified; subprocess runs CLI under -I -B -O.",
+    "observed": {
+      "exit_code": 0,
+      "status": "collected_unreviewed",
+      "record_validation": "missing"
+    },
+    "current_suite": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0
+    },
+    "legacy_red": {
+      "tests": 6,
+      "failures": 5,
+      "errors": 0
+    },
+    "inventory_reproduction": {
+      "exit_code": 2,
+      "byte_identical": true,
+      "missing_license_evidence": [
+        "sqlite-vec"
+      ]
+    },
+    "selection_reproduction": {
+      "exit_code": 0,
+      "byte_identical": true,
+      "packages": 71
+    }
+  }
+}

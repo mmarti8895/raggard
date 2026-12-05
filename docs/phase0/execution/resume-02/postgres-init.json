@@ -1,0 +1,25 @@
+{
+  "observed_at_utc": "2026-12-05T02:16:16.265558+00:00",
+  "argv": [
+    "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/initdb",
+    "-D",
+    "/tmp/raggard-resume-02/pgdata",
+    "-L",
+    "/tmp/raggard-resume-02/native-root/usr/share/postgresql/16",
+    "--no-locale",
+    "--encoding=UTF8",
+    "--auth-local=trust",
+    "--auth-host=reject",
+    "--username=raggard_eval",
+    "--data-checksums"
+  ],
+  "environment": {
+    "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu"
+  },
+  "exit_code": 0,
+  "stdout": "The files belonging to this database system will be owned by user \"mars\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are enabled.\n\ncreating directory /tmp/raggard-resume-02/pgdata ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... America/New_York\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... ok\nsyncing data to disk ... ok\n\nSuccess. You can now start the database server using:\n\n    /tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/pg_ctl -D /tmp/raggard-resume-02/pgdata -l logfile start\n\n",
+  "stderr": "",
+  "scope": "New disposable synthetic database only; no production or system cluster"
+}

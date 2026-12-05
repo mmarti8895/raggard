@@ -1,0 +1,317 @@
+{
+  "detected": 20,
+  "fixture_sha256": "b68a46db376e4db944a3712cdca2059a0648686cae12de38d424e54f0dab70c7",
+  "results": [
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/phase.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "phase",
+      "mutation_sha256": "7d60f0fcca77c765ae9046b1c72500c2790da80a87d0b25160bade497bdf4f27",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/phase.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "phase",
+      "mutation_sha256": "7d60f0fcca77c765ae9046b1c72500c2790da80a87d0b25160bade497bdf4f27",
+      "optimized": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/event.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "event",
+      "mutation_sha256": "23ce29a358d67d5fcaecaee38132cfa71ea36789e91d191655142f54918d1098",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/event.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "event",
+      "mutation_sha256": "23ce29a358d67d5fcaecaee38132cfa71ea36789e91d191655142f54918d1098",
+      "optimized": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/address.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "address",
+      "mutation_sha256": "e81ab7062ff0cd3f90cfbc7efb7f976741a419d19a5324016823457a3b8af15f",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/address.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "address",
+      "mutation_sha256": "e81ab7062ff0cd3f90cfbc7efb7f976741a419d19a5324016823457a3b8af15f",
+      "optimized": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/family.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "family",
+      "mutation_sha256": "f266ba8ba87d5af9d9222931ccd1254996586c28d22c390215267bb16744373e",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/family.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "family",
+      "mutation_sha256": "f266ba8ba87d5af9d9222931ccd1254996586c28d22c390215267bb16744373e",
+      "optimized": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/type.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "type",
+      "mutation_sha256": "4ade945fa280fde9919b95595ca1342417e104ac17fa0dc4af8e75f6c4d12a43",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/type.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "type",
+      "mutation_sha256": "4ade945fa280fde9919b95595ca1342417e104ac17fa0dc4af8e75f6c4d12a43",
+      "optimized": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/protocol.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "protocol",
+      "mutation_sha256": "c86ef1b20b0b8bbabc052fc8adcd7a52857dd3496e2c8870a2c859a038422639",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/protocol.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "protocol",
+      "mutation_sha256": "c86ef1b20b0b8bbabc052fc8adcd7a52857dd3496e2c8870a2c859a038422639",
+      "optimized": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/function.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "function",
+      "mutation_sha256": "2f823807feb3e464e881584eff7f07fd407191d1cadfb7fbb48242a70954cff6",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/function.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "function",
+      "mutation_sha256": "2f823807feb3e464e881584eff7f07fd407191d1cadfb7fbb48242a70954cff6",
+      "optimized": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/source.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "source",
+      "mutation_sha256": "6795f705f533169d2ca3b963534cbbdafd4eae49a664a546cf964cdc5ae908fc",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/source.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "source",
+      "mutation_sha256": "6795f705f533169d2ca3b963534cbbdafd4eae49a664a546cf964cdc5ae908fc",
+      "optimized": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/aggregate.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "aggregate",
+      "mutation_sha256": "fa06bbf5ff47fa0871a9707bd75b1988c8803d96fb9b9d2e2655728e991b5fba",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/aggregate.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "aggregate",
+      "mutation_sha256": "fa06bbf5ff47fa0871a9707bd75b1988c8803d96fb9b9d2e2655728e991b5fba",
+      "optimized": true
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/denial.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "denial",
+      "mutation_sha256": "3e670d2296a5fa0d07da99281adc9ad68a8ac4cfacbdc1914ce38b3642254187",
+      "optimized": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py",
+        "--fixture",
+        "/tmp/raggard-resume-02/cache/review-f2/mutation-checks/denial.py"
+      ],
+      "detected": true,
+      "exit_code": 1,
+      "mutation": "denial",
+      "mutation_sha256": "3e670d2296a5fa0d07da99281adc9ad68a8ac4cfacbdc1914ce38b3642254187",
+      "optimized": true
+    }
+  ],
+  "total": 20
+}

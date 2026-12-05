@@ -1,0 +1,34 @@
+{
+  "state": "frozen_for_independent_review",
+  "review_finding": "RG-P0-DEPS-REVIEW-02-F3",
+  "files": {
+    "verify_sqlite_vec_license_evidence.py": {
+      "sha256": "16cedac2440ed32e6094a16291ff40e5f3085a349825de890dcbc8897765f470",
+      "bytes": 7216
+    },
+    "test_sqlite_vec_license_evidence.py": {
+      "sha256": "bf504a605c6472e3b2dce6412216710625eab5d5dd15b48e2f3f5084ee34ecce",
+      "bytes": 5185
+    },
+    "record_f3_verification.py": {
+      "sha256": "bed04bc0dfadc9a72a5e656534fa1beb0d383fac7fc5ad14c21c89deab84196a",
+      "bytes": 1653
+    },
+    "source-evidence.json": {
+      "sha256": "5a1ebeec66552a46a210d70f1a3faf6b61b39f439ae91f45e58a6c204f5a8d5f",
+      "bytes": 2689
+    },
+    "sqlite-vec-license-evidence.json": {
+      "sha256": "bcfd8403e3a103803191200dcff4f0bbddf939233f8277e8e22d7e011b35de90",
+      "bytes": 2226
+    },
+    "verification-evidence.json": {
+      "sha256": "7171d9927bb7bcbad47a63259573a44d6315ee456df1a8693ced71bbb6c99459",
+      "bytes": 1872
+    },
+    "REPORT.md": {
+      "sha256": "543695eecdb2e7b4beea0cbf271fdc1d15e2f18182577e463b71407f29f88655",
+      "bytes": 6591
+    }
+  }
+}

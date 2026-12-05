@@ -1,0 +1,18 @@
+{
+  "command": [
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "timeout",
+    "10",
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "-c",
+    "import asyncio; print(asyncio.run(asyncio.to_thread(lambda: 42)), flush=True)"
+  ],
+  "execution_context": "approved outside sandbox",
+  "exit_code": 0,
+  "stdout": "42\n"
+}

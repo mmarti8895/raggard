@@ -1,0 +1,50 @@
+{
+  "commands": [
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 python3 -I -B test_trace_checker.py --checker review-f2/before-summarize_trace.py --evidence-dir review-f2/red",
+      "exit_code": 1,
+      "result": "10/16 expected outcomes; six optimized forbidden cases accepted"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 python3 -I -B test_trace_checker.py --checker summarize_trace.py --evidence-dir review-f2/green",
+      "exit_code": 0,
+      "result": "16/16 expected outcomes"
+    },
+    {
+      "checks": 15,
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 15 /tmp/raggard-resume-02/candidate-venv/bin/python -I -B test_fixture_gates.py",
+      "exit_code": 0,
+      "stdout": "review-f2/gates-normal.json"
+    },
+    {
+      "checks": 15,
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 15 /tmp/raggard-resume-02/candidate-venv/bin/python -I -B -O test_fixture_gates.py",
+      "exit_code": 0,
+      "stdout": "review-f2/gates-optimized.json"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 timeout 30 /tmp/raggard-resume-02/candidate-venv/bin/python -I -B test_gate_mutations.py --evidence-dir review-f2/mutation-checks-final",
+      "exit_code": 0,
+      "result": "20/20 mutants rejected with AssertionError"
+    },
+    {
+      "command": "python3 -I -B -O summarize_trace.py --trace run-05-syscalls.log --evidence run-05/evidence.json",
+      "exit_code": 0,
+      "result": "Byte-identical to original summary",
+      "stdout": "review-f2/run-05-trace-summary-optimized.json"
+    }
+  ],
+  "cwd": "/tmp/raggard-resume-02/cache",
+  "finding": "RG-P0-DEPS-REVIEW-02-F2",
+  "guard_change": "None. Classification-only unit tests inject synthetic stack metadata. Actual socket/process denial remains unchanged.",
+  "main_fixture_unchanged_sha256": "b68a46db376e4db944a3712cdca2059a0648686cae12de38d424e54f0dab70c7",
+  "retained_before": [
+    "review-f2/before-summarize_trace.py",
+    "review-f2/before-test_fixture_gates.py",
+    "review-f2/before-HANDOFF.json",
+    "review-f2/before-verification.json"
+  ],
+  "review_limits": "Dependency advisory, scoped authorization, credential/audit and OS containment gates remain unresolved.",
+  "status": "author-fixed-awaiting-independent-review",
+  "updated_at": "2026-12-05T02:27:54.525248+00:00"
+}

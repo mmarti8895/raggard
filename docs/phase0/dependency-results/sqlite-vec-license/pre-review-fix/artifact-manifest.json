@@ -1,0 +1,130 @@
+{
+  "scope": "Exact source-license recovery supplement; no distribution or adoption approval",
+  "files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 4861,
+      "sha256": "3913b46dbd11a0f1b63a10a8a3e4618f2a6f171132eca9c503b3a3eabf9a0817"
+    },
+    {
+      "path": "checksums.txt",
+      "bytes": 2286,
+      "sha256": "d769550da143ea7995aaaa9253b912ae1c96670460a5f798a569a9ee1af6b423"
+    },
+    {
+      "path": "commit.json",
+      "bytes": 1105,
+      "sha256": "dd5e82e855c5af8c8098d0e6572c2f9aa3a679ea39835a4d25b944ff87bb007e"
+    },
+    {
+      "path": "fetch_release_assets.py",
+      "bytes": 1966,
+      "sha256": "41b0ae7ad849050dbd3f83b20f356e0422990d3a88b3e789b81860240843b72e"
+    },
+    {
+      "path": "logs/release-fetch-approved.log",
+      "bytes": 1047,
+      "sha256": "fc1fb15904981f2f47fead2c7db02a2a982803d01d9953b00ae4c7bb49676954"
+    },
+    {
+      "path": "logs/release-fetch-sandbox.log",
+      "bytes": 2595,
+      "sha256": "6a5333b0f8ac5f1fa387b9e8ff545962045bf4114d7d8b7f6430df29f91cecc9"
+    },
+    {
+      "path": "logs/source-license-verification-initial-tree-ref.log",
+      "bytes": 507,
+      "sha256": "cdfb4bc0f6a2ec8604e2e692a71c0d83504fec2d5178f51b1367eed5028cfb0e"
+    },
+    {
+      "path": "logs/source-license-verification.log",
+      "bytes": 234,
+      "sha256": "818e4cfb4957a2eda066634ef9aae3d465e8ea6ea9b2824cc64b8b2ea323a6f6"
+    },
+    {
+      "path": "release-download-evidence.json",
+      "bytes": 1143,
+      "sha256": "446aa06f640cc6d14722b2d4c9320f6657c489d2947f061bf62416e1015ac908"
+    },
+    {
+      "path": "release.json",
+      "bytes": 47358,
+      "sha256": "4539878ec594092dd697dc78bac27457a82d65f50c03989f430f6ded270dd887"
+    },
+    {
+      "path": "resolved-source-tree.json",
+      "bytes": 71186,
+      "sha256": "b0ea503c4bd030a6e171696d08e8f74ed5362e4411609d656fadde0e302e959d"
+    },
+    {
+      "path": "source/LICENSE-APACHE",
+      "bytes": 10931,
+      "sha256": "a38070a94d4afd9cd710e3ce67bd1de78097cfe1784c1f0109ac95d3c196bfdc"
+    },
+    {
+      "path": "source/LICENSE-MIT",
+      "bytes": 1068,
+      "sha256": "6ce72bbe12d975bd5286e5ab0a064c069693300c47bccbc57bec18485f1621ea"
+    },
+    {
+      "path": "source/README.md",
+      "bytes": 9390,
+      "sha256": "9116ef6e0b78eb0caf5c6bb6419ccf4f8c6523967eef2045928c33dc66053d64"
+    },
+    {
+      "path": "source/extra_init.py",
+      "bytes": 1404,
+      "sha256": "12038b99f015816f51364c6febc14749cab33553ab0d15583c657e08356f911e"
+    },
+    {
+      "path": "source/release.yaml",
+      "bytes": 13116,
+      "sha256": "320a01023f7a0547ed8baa7a6bb1ae3e5e537f24e788045dd11ed40ad0354121"
+    },
+    {
+      "path": "source-evidence.json",
+      "bytes": 2689,
+      "sha256": "5a1ebeec66552a46a210d70f1a3faf6b61b39f439ae91f45e58a6c204f5a8d5f"
+    },
+    {
+      "path": "source-tree.json",
+      "bytes": 71186,
+      "sha256": "9c2726c8d5605fde1fee514fc7b7f605c90af6b97351d9216a42ab7685fac341"
+    },
+    {
+      "path": "sqlite-dist-manifest.json",
+      "bytes": 14255,
+      "sha256": "835069bf534e478b2b576dd41a468281746192731d9197511f30f07425a84c44"
+    },
+    {
+      "path": "sqlite-vec-0.1.9-loadable-linux-x86_64.tar.gz",
+      "bytes": 61507,
+      "sha256": "b959baa1d8dc88861b1edb337b8587178cdcb12d60b4998f9d10b6a82052d5d7"
+    },
+    {
+      "path": "sqlite-vec-license-evidence.json",
+      "bytes": 2226,
+      "sha256": "bcfd8403e3a103803191200dcff4f0bbddf939233f8277e8e22d7e011b35de90"
+    },
+    {
+      "path": "sqlite-vec-pypi-metadata.json",
+      "bytes": 5310,
+      "sha256": "1b801eb34fb5687391deaca1f157e42c90ab5917d008308dcbc7fc81acd207f7"
+    },
+    {
+      "path": "tag-ref.json",
+      "bytes": 336,
+      "sha256": "1906bc5f4f79aa37f8b79833154d636dc1cecf53c6a637cce36ef94de657a264"
+    },
+    {
+      "path": "verification-evidence.json",
+      "bytes": 1378,
+      "sha256": "ace96b8856c4ff6e0d5b8886dfab64c661fc399002ea6bf6434f66f761aa0629"
+    },
+    {
+      "path": "verify_sqlite_vec_license_evidence.py",
+      "bytes": 5226,
+      "sha256": "6342410851ec270587266e873d10f16f003ec4d51e84519687ad7b0db059fce7"
+    }
+  ]
+}

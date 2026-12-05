@@ -1,0 +1,18 @@
+{
+  "observed_at_utc": "2026-12-05T02:14:12.097586+00:00",
+  "failures": [
+    {
+      "command": "uv venv --no-config --no-python-downloads --python /usr/bin/python3 /tmp/raggard-resume-02/candidate-venv",
+      "exit_code": 2,
+      "error": "Default uv cache under /home/mars/.cache/uv was read-only; no environment created.",
+      "correction": "Explicit --cache-dir under the owned temporary directory."
+    },
+    {
+      "command": "uv pip sync --python /tmp/raggard-resume-02/candidate-venv/bin/python ...",
+      "exit_code": 2,
+      "error": "Environment did not exist after failed creation.",
+      "correction": "Subsequent setup runner stops on a failed prerequisite."
+    }
+  ],
+  "scope": "Setup diagnostics only; not behavioral failures."
+}

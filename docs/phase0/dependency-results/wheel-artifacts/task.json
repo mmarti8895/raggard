@@ -1,0 +1,43 @@
+{
+  "id": "RG-P0-DEPS-ARTIFACTS-02",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-GATE-ARCH",
+    "existing 71-pin candidate.lock"
+  ],
+  "scope": "Exact selected Python wheels, artifact inventory, embedded license evidence and non-executing reproduction tooling",
+  "non_goals": [
+    "production adoption",
+    "candidate imports or installs",
+    "new versions",
+    "model/provider selection",
+    "full product SBOM",
+    "native license closure",
+    "runtime security acceptance"
+  ],
+  "owned_paths": [
+    "/tmp/raggard-resume-02/artifacts/"
+  ],
+  "status": "bounded_evidence_complete_with_unresolved_license_gap",
+  "acceptance": [
+    "71 selected wheel hashes verified against retained metadata and lock",
+    "all 71 wheel RECORDs verified",
+    "no candidate code imported or installed by this lane",
+    "license gaps explicitly retained",
+    "behavioral red/green controls and reproduction evidence retained",
+    "13 CLI tests pass; required WHEEL/RECORD failures reproduced against preserved pre-fix collector"
+  ],
+  "verification": "verification-evidence.json",
+  "remaining": [
+    "sqlite-vec embedded license evidence missing",
+    "all license obligations unreviewed",
+    "native and vendored transitive closure unreviewed",
+    "independent integration review pending"
+  ],
+  "review_finding": "RG-P0-DEPS-REVIEW-02-F1 corrected; independent rerun pending"
+}

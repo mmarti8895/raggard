@@ -1,0 +1,480 @@
+{
+  "scope": "ARTIFACTS-02 temporary handoff. Integrity only, not approval.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2042,
+      "sha256": "06648451b785b2e1b2ba1b56b332aad522af7456213846eb29f7fd992d0ace12"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 9407,
+      "sha256": "c96ac12a322af29a0139ef4f36a06ef5bb7ebef6bf935f8e7fee7c364aec83d9"
+    },
+    {
+      "path": "fetch-evidence.json",
+      "bytes": 16435,
+      "sha256": "b7fa738b2127940cc8b4f944d3f67ff988a1488626306ff95a4d8ee9d673e267"
+    },
+    {
+      "path": "inspect_python_artifacts.py",
+      "bytes": 9769,
+      "sha256": "056234f1086a96e2eb7d880c216cf15b24dca6ccf9d75e624442f6020fafbca6"
+    },
+    {
+      "path": "legacy_inspect_artifacts.py",
+      "bytes": 3318,
+      "sha256": "a8e85323edb5bbfdd6d87291148c837f7a3fc020db6e239573cd763a2bffb296"
+    },
+    {
+      "path": "logs/collector-final-green.log",
+      "bytes": 1327,
+      "sha256": "4de06f0b4c9c565e503a60e7ce3dde1df21223b1af7b94666ab4ee25466f48a7"
+    },
+    {
+      "path": "logs/collector-final-red.log",
+      "bytes": 3551,
+      "sha256": "f76e52deec10171665aa379739b18896ab08d0ed1260b212af26e2d953463686"
+    },
+    {
+      "path": "logs/collector-green.log",
+      "bytes": 920,
+      "sha256": "0ecae768a35f4c359abfec5960912077ffa9c2a11f105c5aba13a845b085f721"
+    },
+    {
+      "path": "logs/collector-red.log",
+      "bytes": 3551,
+      "sha256": "9730d9dba22a219f04d1fd6421cca0e346365876c569397454e6ec166cbf9240"
+    },
+    {
+      "path": "logs/fetch-approved.log",
+      "bytes": 13956,
+      "sha256": "e86f3fc589915154db4224e5b1f729c5e7aff140c85e6bc6315b2eaa1d49dc32"
+    },
+    {
+      "path": "logs/fetch-sandbox.log",
+      "bytes": 2745,
+      "sha256": "010a38609e63857af9704626dd40051900cb1321f35ad6324f72a34abf1ad924"
+    },
+    {
+      "path": "logs/inventory-final.log",
+      "bytes": 140,
+      "sha256": "3da8703530671be1afdb81c07e2834a763e43000c74afd061de28969c5a7c769"
+    },
+    {
+      "path": "logs/inventory-reproduction.log",
+      "bytes": 140,
+      "sha256": "3da8703530671be1afdb81c07e2834a763e43000c74afd061de28969c5a7c769"
+    },
+    {
+      "path": "logs/inventory.log",
+      "bytes": 148,
+      "sha256": "a4aa2139818de3ec14a743a32fcdee4a21f765ebfd1068911219e56e8aa9bc52"
+    },
+    {
+      "path": "logs/license-name-red.log",
+      "bytes": 2452,
+      "sha256": "92dcf4e9b7c0d1677fa605f9bfaddec2475f35f2325285e54385f984b5694fad"
+    },
+    {
+      "path": "logs/pip-compatible-tags.log",
+      "bytes": 37663,
+      "sha256": "ec5e223c3f74541a993b303f5abbb3882c8b91dd91274444e1b5a62e11ed7f73"
+    },
+    {
+      "path": "python-artifact-inventory-reproduction.json",
+      "bytes": 460945,
+      "sha256": "844edb7de87126802779386d79108750baf674959d347b21c291a0dac2820cd5"
+    },
+    {
+      "path": "python-artifact-inventory.json",
+      "bytes": 460945,
+      "sha256": "844edb7de87126802779386d79108750baf674959d347b21c291a0dac2820cd5"
+    },
+    {
+      "path": "record_verification.py",
+      "bytes": 2243,
+      "sha256": "0d84962af5ef0fcd7eadadd3ba8118c816421acd7d6eca1e7b8e66e95c887263"
+    },
+    {
+      "path": "select_and_fetch_wheels.py",
+      "bytes": 6542,
+      "sha256": "5aca6d39a4b3d323f93a75b32e9c1a8d3178590cd0021f3d81207ef9dd044e6c"
+    },
+    {
+      "path": "selected-wheels.json",
+      "bytes": 39344,
+      "sha256": "1c33881201578c5d2a3c5168a89effe3086a44047198ec991c9d72bf41fce1e1"
+    },
+    {
+      "path": "task.json",
+      "bytes": 1269,
+      "sha256": "1750051b664c5ac9e26eb6d89a4b0cdf99a90f09b30a43245230ac80f62ca9a7"
+    },
+    {
+      "path": "test_inspect_python_artifacts.py",
+      "bytes": 5016,
+      "sha256": "1dfab44f2434311964214655728488155ce9f8ecc1dffc855117ed118fce44e4"
+    },
+    {
+      "path": "verification-evidence.json",
+      "bytes": 2394,
+      "sha256": "1eeb38d41f3b8305c4a881da31d1591bcfede3a32a8ee7530f933ba0556b95bc"
+    },
+    {
+      "path": "wheels/aiosqlite-0.22.1-py3-none-any.whl",
+      "bytes": 17405,
+      "sha256": "21c002eb13823fad740196c5a2e9d8e62f6243bd9e7e4a1f87fb5e44ecb4fceb"
+    },
+    {
+      "path": "wheels/annotated_doc-0.0.7-py3-none-any.whl",
+      "bytes": 5286,
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6"
+    },
+    {
+      "path": "wheels/annotated_types-0.8.0-py3-none-any.whl",
+      "bytes": 13427,
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    },
+    {
+      "path": "wheels/anyio-4.16.0-py3-none-any.whl",
+      "bytes": 134521,
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+    },
+    {
+      "path": "wheels/attrs-26.1.0-py3-none-any.whl",
+      "bytes": 67548,
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+    },
+    {
+      "path": "wheels/cachetools-8.0.5-py3-none-any.whl",
+      "bytes": 19843,
+      "sha256": "bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6"
+    },
+    {
+      "path": "wheels/certifi-2026.11.20-py3-none-any.whl",
+      "bytes": 127913,
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    },
+    {
+      "path": "wheels/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 221822,
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+    },
+    {
+      "path": "wheels/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "bytes": 257134,
+      "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6"
+    },
+    {
+      "path": "wheels/click-8.5.1-py3-none-any.whl",
+      "bytes": 126163,
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "path": "wheels/cloudpickle-3.1.3-py3-none-any.whl",
+      "bytes": 22399,
+      "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb"
+    },
+    {
+      "path": "wheels/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 4922676,
+      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54"
+    },
+    {
+      "path": "wheels/diskcache-5.6.3-py3-none-any.whl",
+      "bytes": 45550,
+      "sha256": "5e31b2d5fbad117cc363ebaf6b689474db18a1f6438bc82358b024abd4c2ca19"
+    },
+    {
+      "path": "wheels/distro-1.9.0-py3-none-any.whl",
+      "bytes": 20277,
+      "sha256": "7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2"
+    },
+    {
+      "path": "wheels/dspy-3.5.0-py3-none-any.whl",
+      "bytes": 1188661,
+      "sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+    },
+    {
+      "path": "wheels/fastapi-0.165.1-py3-none-any.whl",
+      "bytes": 159878,
+      "sha256": "67064692e45839910709f7d39e1ebaafcc7af022e3b2e1d3a80eea6baceb3c8b"
+    },
+    {
+      "path": "wheels/gepa-0.1.4-py3-none-any.whl",
+      "bytes": 290167,
+      "sha256": "12b971039599625c156d2231f6d72a29c31a22e9c237689459b5f1a3c353f532"
+    },
+    {
+      "path": "wheels/h11-0.16.0-py3-none-any.whl",
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "path": "wheels/httpcore-1.0.9-py3-none-any.whl",
+      "bytes": 78784,
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    },
+    {
+      "path": "wheels/httpcore2-2.18.0-py3-none-any.whl",
+      "bytes": 87148,
+      "sha256": "6e41b9eb2ab5ec4a295cdb5aafe829bc927870fea18c08b68a59e38401727486"
+    },
+    {
+      "path": "wheels/httpx-0.29.0-py3-none-any.whl",
+      "bytes": 73532,
+      "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1"
+    },
+    {
+      "path": "wheels/httpx2-2.18.0-py3-none-any.whl",
+      "bytes": 99738,
+      "sha256": "38208e71fc37da11d103abdcfa47811d3c18eb0f4d1bcab87c7734fc8857e9bf"
+    },
+    {
+      "path": "wheels/idna-3.21-py3-none-any.whl",
+      "bytes": 69750,
+      "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+    },
+    {
+      "path": "wheels/json_repair-0.64.10-py3-none-any.whl",
+      "bytes": 55822,
+      "sha256": "4e2bc466cae5f6846b539d6c582f1346a6328f0a4894a7a05942a56bde10a4ea"
+    },
+    {
+      "path": "wheels/jsonpatch-1.48-py3-none-any.whl",
+      "bytes": 27220,
+      "sha256": "389f25f006940b7bc939c33ca0f6cf8875527dc70599520652a269040ce40b63"
+    },
+    {
+      "path": "wheels/jsonpointer-3.12-py3-none-any.whl",
+      "bytes": 10562,
+      "sha256": "89f391335ee2719ae72149e1bf30a4d4c7c5d92f15a3f53faa8d20cc7c6c7f19"
+    },
+    {
+      "path": "wheels/jsonschema-4.26.0-py3-none-any.whl",
+      "bytes": 90630,
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+    },
+    {
+      "path": "wheels/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "bytes": 18437,
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+    },
+    {
+      "path": "wheels/langchain_core-1.9.1-py3-none-any.whl",
+      "bytes": 595159,
+      "sha256": "e23990cb49cc5c0a608e635b69c9580f6a8f99dfe3d27e2722fac3e1afe65ff5"
+    },
+    {
+      "path": "wheels/langchain_protocol-0.0.22-py3-none-any.whl",
+      "bytes": 7579,
+      "sha256": "d264998a507b735320c15a7b366051cbf41e21f771bea1b03a911f2c58af02e7"
+    },
+    {
+      "path": "wheels/langgraph-1.2.25-py3-none-any.whl",
+      "bytes": 265953,
+      "sha256": "0a715309a4b379e5006f0bd0226f8c11cf7d8a18e09c5dbaed82d153d639965c"
+    },
+    {
+      "path": "wheels/langgraph_checkpoint-4.3.2-py3-none-any.whl",
+      "bytes": 58321,
+      "sha256": "60e02eb2c2eefc4c22fb1549f1c90b85ce9617377604596c5f34fbd6af0bd6e9"
+    },
+    {
+      "path": "wheels/langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+      "bytes": 52048,
+      "sha256": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4"
+    },
+    {
+      "path": "wheels/langgraph_checkpoint_sqlite-3.1.2-py3-none-any.whl",
+      "bytes": 41844,
+      "sha256": "249640b84efd4872585a9ce596a63c2593e543f748341791591aeaf4c878329c"
+    },
+    {
+      "path": "wheels/langgraph_prebuilt-1.1.3-py3-none-any.whl",
+      "bytes": 42512,
+      "sha256": "7b55eb1c2004348b73b9af9e2f81e5f3eda47dcf13d885ccb4195538426c55ce"
+    },
+    {
+      "path": "wheels/langgraph_sdk-0.4.14-py3-none-any.whl",
+      "bytes": 171310,
+      "sha256": "d47a6755890ae537aa80613a3138680ac77f5d256a2d3953af95a96328e6964d"
+    },
+    {
+      "path": "wheels/langsmith-0.16.8-py3-none-any.whl",
+      "bytes": 1101701,
+      "sha256": "f19eff665883d8395938fa42dfc714b4eaa70ad5ed2a2ff4f8615fabb1d2babb"
+    },
+    {
+      "path": "wheels/mcp-2.3.0-py3-none-any.whl",
+      "bytes": 368664,
+      "sha256": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377"
+    },
+    {
+      "path": "wheels/mcp_types-2.3.0-py3-none-any.whl",
+      "bytes": 69108,
+      "sha256": "968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d"
+    },
+    {
+      "path": "wheels/opentelemetry_api-1.46.1-py3-none-any.whl",
+      "bytes": 65371,
+      "sha256": "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5"
+    },
+    {
+      "path": "wheels/orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 130612,
+      "sha256": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641"
+    },
+    {
+      "path": "wheels/ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 273922,
+      "sha256": "f817950f3c268af028bcd764a7d9c7c9743f358d00f34ea0962a9dbfee3b3889"
+    },
+    {
+      "path": "wheels/packaging-26.4-py3-none-any.whl",
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "path": "wheels/psycopg-3.3.9-py3-none-any.whl",
+      "bytes": 219041,
+      "sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+    },
+    {
+      "path": "wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+      "bytes": 40304,
+      "sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37"
+    },
+    {
+      "path": "wheels/pycparser-3.12-py3-none-any.whl",
+      "bytes": 62600,
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+    },
+    {
+      "path": "wheels/pydantic-2.14.4-py3-none-any.whl",
+      "bytes": 494865,
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+    },
+    {
+      "path": "wheels/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 2264846,
+      "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d"
+    },
+    {
+      "path": "wheels/pyjwt-2.15.1-py3-none-any.whl",
+      "bytes": 33860,
+      "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"
+    },
+    {
+      "path": "wheels/python_multipart-0.0.34-py3-none-any.whl",
+      "bytes": 32585,
+      "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91"
+    },
+    {
+      "path": "wheels/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 849249,
+      "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0"
+    },
+    {
+      "path": "wheels/referencing-0.37.0-py3-none-any.whl",
+      "bytes": 26766,
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+    },
+    {
+      "path": "wheels/regex-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 821896,
+      "sha256": "0f936d294db51e03444eebf1f59b7293ee37d8293d876ed82032a4214667701c"
+    },
+    {
+      "path": "wheels/requests-2.34.2-py3-none-any.whl",
+      "bytes": 73075,
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+    },
+    {
+      "path": "wheels/requests_toolbelt-1.0.0-py2.py3-none-any.whl",
+      "bytes": 54481,
+      "sha256": "cccfdd665f0a24fcf4726e690f65639d272bb0637b9b92dfd91a5568ccf6bd06"
+    },
+    {
+      "path": "wheels/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 371261,
+      "sha256": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab"
+    },
+    {
+      "path": "wheels/sniffio-1.3.1-py3-none-any.whl",
+      "bytes": 10235,
+      "sha256": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2"
+    },
+    {
+      "path": "wheels/sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+      "bytes": 163388,
+      "sha256": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786"
+    },
+    {
+      "path": "wheels/sse_starlette-3.7.1-py3-none-any.whl",
+      "bytes": 18969,
+      "sha256": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f"
+    },
+    {
+      "path": "wheels/starlette-1.10.0-py3-none-any.whl",
+      "bytes": 80571,
+      "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4"
+    },
+    {
+      "path": "wheels/tenacity-9.2.1-py3-none-any.whl",
+      "bytes": 32310,
+      "sha256": "9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e"
+    },
+    {
+      "path": "wheels/tqdm-4.70.1-py3-none-any.whl",
+      "bytes": 80199,
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+    },
+    {
+      "path": "wheels/truststore-0.10.5-py3-none-any.whl",
+      "bytes": 19017,
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"
+    },
+    {
+      "path": "wheels/typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "path": "wheels/typing_inspection-0.4.5-py3-none-any.whl",
+      "bytes": 14874,
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+    },
+    {
+      "path": "wheels/urllib3-2.8.0-py3-none-any.whl",
+      "bytes": 135717,
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+    },
+    {
+      "path": "wheels/uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 331710,
+      "sha256": "ffa0842a682f65b565befbfcf792b7b029edfb3cffaeb8dc382c458f49980591"
+    },
+    {
+      "path": "wheels/uvicorn-0.55.0-py3-none-any.whl",
+      "bytes": 87457,
+      "sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d"
+    },
+    {
+      "path": "wheels/websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "bytes": 226321,
+      "sha256": "9ae1429ee9e52b139167ed0169757806a27ed7307e942e8c62037a9184e9843b"
+    },
+    {
+      "path": "wheels/xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "bytes": 472238,
+      "sha256": "34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac"
+    },
+    {
+      "path": "wheels/zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 5567724,
+      "sha256": "9ee8f2c780ebbb80bc8e801f27a75d47a9472a278fc2135cca7cec4656e53b34"
+    }
+  ]
+}

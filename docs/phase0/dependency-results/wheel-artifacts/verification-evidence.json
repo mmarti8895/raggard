@@ -1,0 +1,82 @@
+[
+  {
+    "label": "review-fix-red-reproduced",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "ARTIFACT_COLLECTOR": "/tmp/raggard-resume-02/artifacts/pre-review-fix/inspect_python_artifacts.py"
+    },
+    "exit_code": 1,
+    "log": "logs/review-fix-red-reproduced.log",
+    "log_sha256": "df7956fd328a039df12da902abac8d06ec7063c612efc3d40c98b93765c6bfe0"
+  },
+  {
+    "label": "collector-final-red",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/tmp/raggard-resume-02/artifacts/pre-review-fix/test_inspect_python_artifacts.py",
+      "ArtifactCliTests.test_valid_artifact_positive_control_without_import",
+      "ArtifactCliTests.test_corrupt_bytes_rejected_even_with_optimization",
+      "ArtifactCliTests.test_mismatched_package_name_rejected_even_with_optimization",
+      "ArtifactCliTests.test_mismatched_version_rejected_even_with_optimization",
+      "ArtifactCliTests.test_missing_license_evidence_stays_unresolved",
+      "ArtifactCliTests.test_archive_traversal_member_rejected"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "ARTIFACT_COLLECTOR": "/tmp/raggard-resume-02/artifacts/legacy_inspect_artifacts.py"
+    },
+    "exit_code": 1,
+    "log": "logs/collector-final-red.log",
+    "log_sha256": "f8a679c181a1386c24b569f7df1f3e7d2a506cd46b9a88d6670fce1a5b816da9"
+  },
+  {
+    "label": "collector-final-green",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "log": "logs/collector-final-green.log",
+    "log_sha256": "ce08c987d1e5d1913cee2c7d27c0169877d949f8f4e568bbcd16106eddbe5fd4"
+  },
+  {
+    "label": "inventory-reproduction",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "/tmp/raggard-resume-02/artifacts/inspect_python_artifacts.py",
+      "--metadata-dir",
+      "/home/mars/Desktop/projects/raggard/docs/phase0/dependency-results/resolution/metadata",
+      "--wheel-dir",
+      "/tmp/raggard-resume-02/artifacts/wheels",
+      "--selection",
+      "/tmp/raggard-resume-02/artifacts/selected-wheels.json",
+      "--output",
+      "/tmp/raggard-resume-02/artifacts/python-artifact-inventory-reproduction.json"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin"
+    },
+    "exit_code": 2,
+    "log": "logs/inventory-reproduction.log",
+    "log_sha256": "3da8703530671be1afdb81c07e2834a763e43000c74afd061de28969c5a7c769"
+  },
+  {
+    "label": "deterministic-inventory-output",
+    "original_sha256": "8313756af302a4c40aad8bafe29a5a769f50e95b0c3c0ef087ae63872cfb7cb7",
+    "reproduction_sha256": "8313756af302a4c40aad8bafe29a5a769f50e95b0c3c0ef087ae63872cfb7cb7",
+    "byte_identical": true
+  }
+]

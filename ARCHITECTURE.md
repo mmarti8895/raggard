@@ -77,7 +77,7 @@ Ingestion stages immutable data under a constrained connector identity. Publicat
 
 Import maintained libraries for transport/schema validation, database access, parsing, telemetry and bounded inference only after exact-version checks. Use HTTP adapters for independently deployed platforms. RAGFlow's observed Python constraint excludes direct import into a Python 3.12 core; separate service evaluation remains possible. DSPy is a candidate recursive reasoner, never the security boundary. LangGraph is a runtime alternative, not a default dependency. A simple PostgreSQL DAG must be compared against its durability/isolation costs before adoption. Graphiti remains optional and its reference servers cannot be treated as a production authorization layer.
 
-The full evidence and adopt/import/extend/build/defer register is in [dependency research](docs/phase0/dependency-research.md). Licenses and advisories attach to exact artifacts, not names. No package lock or vulnerability-clean result exists yet. [Platform evaluation](docs/phase0/platform-evaluation.md) defines the decisive experiment.
+The full evidence and adopt/import/extend/build/defer register is in [dependency research](docs/phase0/dependency-research.md). Licenses and advisories attach to exact artifacts, not names. Experimental hash locks are retained in [dependency evidence](docs/phase0/dependency-results/REPORT.md). An approved production lock and complete security qualification remain outstanding. [Platform evaluation](docs/phase0/platform-evaluation.md) defines the decisive experiment.
 
 ## Contracts and decisions
 

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/cache/test_fixture_gates.py", line 78, in <module>
+    raise AssertionError("Forbidden event was permitted: " + label)
+AssertionError: Forbidden event was permitted: valid_probe_remains_denied_and_is_classified

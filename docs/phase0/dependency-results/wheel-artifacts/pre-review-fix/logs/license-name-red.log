@@ -1,0 +1,30 @@
+test_archive_traversal_member_rejected (__main__.ArtifactCliTests.test_archive_traversal_member_rejected) ... ok
+test_corrupt_bytes_rejected_even_with_optimization (__main__.ArtifactCliTests.test_corrupt_bytes_rejected_even_with_optimization) ... ok
+test_declared_licence_spelling_is_collected (__main__.ArtifactCliTests.test_declared_licence_spelling_is_collected) ... FAIL
+test_declared_license_path_is_collected_without_filename_heuristics (__main__.ArtifactCliTests.test_declared_license_path_is_collected_without_filename_heuristics) ... FAIL
+test_internal_record_mismatch_rejected (__main__.ArtifactCliTests.test_internal_record_mismatch_rejected) ... ok
+test_mismatched_package_name_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_package_name_rejected_even_with_optimization) ... ok
+test_mismatched_version_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_version_rejected_even_with_optimization) ... ok
+test_missing_license_evidence_stays_unresolved (__main__.ArtifactCliTests.test_missing_license_evidence_stays_unresolved) ... ok
+test_valid_artifact_positive_control_without_import (__main__.ArtifactCliTests.test_valid_artifact_positive_control_without_import) ... ok
+
+======================================================================
+FAIL: test_declared_licence_spelling_is_collected (__main__.ArtifactCliTests.test_declared_licence_spelling_is_collected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 77, in test_declared_licence_spelling_is_collected
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : 
+
+======================================================================
+FAIL: test_declared_license_path_is_collected_without_filename_heuristics (__main__.ArtifactCliTests.test_declared_license_path_is_collected_without_filename_heuristics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 82, in test_declared_license_path_is_collected_without_filename_heuristics
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : 
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.809s
+
+FAILED (failures=2)

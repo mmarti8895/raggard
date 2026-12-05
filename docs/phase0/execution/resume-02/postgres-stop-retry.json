@@ -1,0 +1,26 @@
+{
+  "observed_at_utc": "2026-12-05T02:28:02.360222+00:00",
+  "argv": [
+    "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/pg_ctl",
+    "-D",
+    "/tmp/raggard-resume-02/pgdata",
+    "-m",
+    "fast",
+    "-w",
+    "-t",
+    "10",
+    "stop"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu"
+  },
+  "execution_context": "Same approved process namespace as server startup; sandbox cannot signal that server",
+  "exit_code": 0,
+  "stdout": "waiting for server to shut down.... done\nserver stopped\n",
+  "stderr": "",
+  "pidfile_present_after": false,
+  "socket_present_after": false,
+  "scope": "Stop only the owned temporary synthetic database; retain data for inspection."
+}

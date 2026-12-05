@@ -1,0 +1,17 @@
+test_altered_license_with_matching_untrusted_hashes_rejected (audit_license_tests.SourceLicenseCliTests.test_altered_license_with_matching_untrusted_hashes_rejected) ... ok
+test_duplicate_required_entry_rejected (audit_license_tests.SourceLicenseCliTests.test_duplicate_required_entry_rejected) ... ok
+test_missing_apache_file_rejected (audit_license_tests.SourceLicenseCliTests.test_missing_apache_file_rejected) ... ok
+test_missing_mit_file_rejected (audit_license_tests.SourceLicenseCliTests.test_missing_mit_file_rejected) ... ok
+test_omitted_apache_entry_and_file_rejected (audit_license_tests.SourceLicenseCliTests.test_omitted_apache_entry_and_file_rejected) ... ok
+test_omitted_both_license_entries_and_files_rejected (audit_license_tests.SourceLicenseCliTests.test_omitted_both_license_entries_and_files_rejected) ... ok
+test_omitted_mit_entry_and_file_rejected (audit_license_tests.SourceLicenseCliTests.test_omitted_mit_entry_and_file_rejected) ... ok
+test_valid_exact_evidence_positive (audit_license_tests.SourceLicenseCliTests.test_valid_exact_evidence_positive) ... ok
+test_wrong_git_blob_rejected (audit_license_tests.SourceLicenseCliTests.test_wrong_git_blob_rejected) ... ok
+test_wrong_local_path_rejected (audit_license_tests.SourceLicenseCliTests.test_wrong_local_path_rejected) ... ok
+test_wrong_sha256_rejected (audit_license_tests.SourceLicenseCliTests.test_wrong_sha256_rejected) ... ok
+test_wrong_source_path_rejected (audit_license_tests.SourceLicenseCliTests.test_wrong_source_path_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.953s
+
+OK

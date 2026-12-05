@@ -1,0 +1,80 @@
+{
+  "changes": "Temporary fixture/evidence only; no repository or production edits",
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "timeout",
+        "55",
+        "prlimit",
+        "--fsize=67108864:67108864",
+        "strace",
+        "-f",
+        "-qq",
+        "-s",
+        "160",
+        "-e",
+        "trace=%file,%network",
+        "-o",
+        "/tmp/raggard-resume-02/cache/run-05-syscalls.log",
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/runner.py",
+        "--python",
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "--evidence-dir",
+        "/tmp/raggard-resume-02/cache/run-05"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "timeout",
+        "15",
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/test_fixture_gates.py"
+      ],
+      "exit_code": 0,
+      "stdout": "gate-controls.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-02/cache/summarize_trace.py",
+        "--trace",
+        "/tmp/raggard-resume-02/cache/run-05-syscalls.log",
+        "--evidence",
+        "/tmp/raggard-resume-02/cache/run-05/evidence.json"
+      ],
+      "exit_code": 0,
+      "stdout": "run-05-trace-summary.json"
+    }
+  ],
+  "execution_context": "approved outside sandbox for dependency execution; source/gate controls used sandbox",
+  "expected_failing_controls": 2,
+  "final_scenarios": 7,
+  "fixture_gate_checks": 8,
+  "frozen_at": "2026-12-05T02:19:46.315140+00:00",
+  "passing_scenarios": 5,
+  "runtime_source_matches_evidence": true,
+  "security_qualification": "Not granted; advisory, scoped authorization, native containment and recursion gates remain open",
+  "syntax_files": [
+    "runner.py",
+    "summarize_trace.py",
+    "test_dspy_cache.py",
+    "test_fixture_gates.py"
+  ],
+  "task": "RG-P0-DEPS-CACHE-02"
+}

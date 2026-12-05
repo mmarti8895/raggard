@@ -1,0 +1,57 @@
+{
+  "id": "RG-P0-DEPS-REVIEW-02-F2",
+  "priority": "P2",
+  "file": "/tmp/raggard-resume-02/cache/summarize_trace.py",
+  "lines": [
+    28,
+    30,
+    35
+  ],
+  "description": "Invariant gates disappear under Python -O. Forbidden cache open and AF_INET connect trace accepted with exit 0.",
+  "synthetic_trace": "1 openat(AT_FDCWD, \"/synthetic/cache/forbidden\", O_WRONLY|O_CREAT, 0600) = 7\n2 connect(4, {sa_family=AF_INET, sin_port=htons(443)}, 16) = 0\n",
+  "synthetic_evidence": {
+    "results": [
+      {
+        "scenario": "disabled-sync",
+        "environment": {
+          "DSPY_CACHEDIR": "/synthetic/cache"
+        }
+      }
+    ]
+  },
+  "commands": [
+    [
+      "python3",
+      "-I",
+      "-B",
+      "summarize_trace.py",
+      "--trace",
+      "synthetic.log",
+      "--evidence",
+      "evidence.json"
+    ],
+    [
+      "python3",
+      "-I",
+      "-B",
+      "-O",
+      "summarize_trace.py",
+      "--trace",
+      "synthetic.log",
+      "--evidence",
+      "evidence.json"
+    ]
+  ],
+  "results": [
+    {
+      "exit_code": 1,
+      "error": "AssertionError at line28"
+    },
+    {
+      "exit_code": 0,
+      "inet_connect_bind_send_calls": 1,
+      "non_stat_cache_calls": 1
+    }
+  ],
+  "related_test_gap": "test_fixture_gates.py lines41-56 varies phase/address from an already invalid callsite, so those negative cases stay rejected if the phase/address checks alone disappear. Its assert statements also vanish under -O."
+}

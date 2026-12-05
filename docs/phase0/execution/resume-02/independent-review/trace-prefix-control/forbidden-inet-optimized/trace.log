@@ -1,0 +1,2 @@
+1 newfstatat(AT_FDCWD, "/synthetic/cache", {}, 0) = -1 ENOENT
+2 connect(4, {sa_family=AF_INET, sin_port=htons(443)}, 16) = 0

@@ -1,0 +1,1697 @@
+ENVIRONMENT_JSON {"async_store_source": "/tmp/raggard-resume-02/postgres-tests/control-site/langgraph/store/postgres/aio.py", "libpq_version": 160015, "packages": {"langgraph-checkpoint": "4.3.2", "langgraph-checkpoint-postgres": "3.1.1", "psycopg": "3.3.9", "psycopg-pool": "3.3.3"}, "psycopg_implementation": "python", "script_sha256": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9", "server": {"database": "postgres", "network_address": null, "role": "raggard_eval", "version": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit"}, "store_source": "/tmp/raggard-resume-02/postgres-tests/control-site/langgraph/store/postgres/base.py"}
+test_dotted_batch_rejection_preserves_victim (__main__.AsyncNamespaceTests.test_dotted_batch_rejection_preserves_victim) ... FAIL
+test_mixed_batch_rejected_before_mutation_delete (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_delete) ... FAIL
+test_mixed_batch_rejected_before_mutation_get (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_get) ... FAIL
+test_mixed_batch_rejected_before_mutation_prefix (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_prefix) ... FAIL
+test_mixed_batch_rejected_before_mutation_put (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_put) ... FAIL
+test_mixed_batch_rejected_before_mutation_search (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_search) ... FAIL
+test_mixed_batch_rejected_before_mutation_suffix (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_suffix) ... FAIL
+test_prefix_case (__main__.AsyncNamespaceTests.test_prefix_case) ... ok
+test_prefix_glob_metacharacters (__main__.AsyncNamespaceTests.test_prefix_glob_metacharacters) ... ok
+test_prefix_numeric_sibling (__main__.AsyncNamespaceTests.test_prefix_numeric_sibling) ... ok
+test_prefix_percent (__main__.AsyncNamespaceTests.test_prefix_percent) ... ok
+test_prefix_text_sibling (__main__.AsyncNamespaceTests.test_prefix_text_sibling) ... ok
+test_prefix_underscore (__main__.AsyncNamespaceTests.test_prefix_underscore) ... ok
+test_reject_dotted_batch_delete (__main__.AsyncNamespaceTests.test_reject_dotted_batch_delete) ... FAIL
+test_reject_dotted_batch_get (__main__.AsyncNamespaceTests.test_reject_dotted_batch_get) ... FAIL
+test_reject_dotted_batch_prefix (__main__.AsyncNamespaceTests.test_reject_dotted_batch_prefix) ... FAIL
+test_reject_dotted_batch_put (__main__.AsyncNamespaceTests.test_reject_dotted_batch_put) ... FAIL
+test_reject_dotted_batch_search (__main__.AsyncNamespaceTests.test_reject_dotted_batch_search) ... FAIL
+test_reject_dotted_batch_suffix (__main__.AsyncNamespaceTests.test_reject_dotted_batch_suffix) ... FAIL
+test_reject_dotted_direct_delete (__main__.AsyncNamespaceTests.test_reject_dotted_direct_delete) ... ok
+test_reject_dotted_direct_get (__main__.AsyncNamespaceTests.test_reject_dotted_direct_get) ... ok
+test_reject_dotted_direct_prefix (__main__.AsyncNamespaceTests.test_reject_dotted_direct_prefix) ... ok
+test_reject_dotted_direct_put (__main__.AsyncNamespaceTests.test_reject_dotted_direct_put) ... ok
+test_reject_dotted_direct_search (__main__.AsyncNamespaceTests.test_reject_dotted_direct_search) ... ok
+test_reject_dotted_direct_suffix (__main__.AsyncNamespaceTests.test_reject_dotted_direct_suffix) ... ok
+test_reject_empty_label_batch_delete (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_delete) ... FAIL
+test_reject_empty_label_batch_get (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_get) ... FAIL
+test_reject_empty_label_batch_prefix (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_prefix) ... FAIL
+test_reject_empty_label_batch_put (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_put) ... FAIL
+test_reject_empty_label_batch_search (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_search) ... FAIL
+test_reject_empty_label_batch_suffix (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_suffix) ... FAIL
+test_reject_empty_label_direct_delete (__main__.AsyncNamespaceTests.test_reject_empty_label_direct_delete) ... ok
+test_reject_empty_label_direct_get (__main__.AsyncNamespaceTests.test_reject_empty_label_direct_get) ... ok
+test_reject_empty_label_direct_prefix (__main__.AsyncNamespaceTests.test_reject_empty_label_direct_prefix) ... ok
+test_reject_empty_label_direct_put (__main__.AsyncNamespaceTests.test_reject_empty_label_direct_put) ... ok
+test_reject_empty_label_direct_search (__main__.AsyncNamespaceTests.test_reject_empty_label_direct_search) ... ok
+test_reject_empty_label_direct_suffix (__main__.AsyncNamespaceTests.test_reject_empty_label_direct_suffix) ... ok
+test_reject_nonstring_label_batch_delete (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_delete) ... FAIL
+test_reject_nonstring_label_batch_get (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_get) ... FAIL
+test_reject_nonstring_label_batch_prefix (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_prefix) ... FAIL
+test_reject_nonstring_label_batch_put (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_put) ... FAIL
+test_reject_nonstring_label_batch_search (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_search) ... FAIL
+test_reject_nonstring_label_batch_suffix (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_suffix) ... FAIL
+test_reject_nonstring_label_direct_delete (__main__.AsyncNamespaceTests.test_reject_nonstring_label_direct_delete) ... ok
+test_reject_nonstring_label_direct_get (__main__.AsyncNamespaceTests.test_reject_nonstring_label_direct_get) ... ok
+test_reject_nonstring_label_direct_prefix (__main__.AsyncNamespaceTests.test_reject_nonstring_label_direct_prefix) ... ok
+test_reject_nonstring_label_direct_put (__main__.AsyncNamespaceTests.test_reject_nonstring_label_direct_put) ... ok
+test_reject_nonstring_label_direct_search (__main__.AsyncNamespaceTests.test_reject_nonstring_label_direct_search) ... ok
+test_reject_nonstring_label_direct_suffix (__main__.AsyncNamespaceTests.test_reject_nonstring_label_direct_suffix) ... ok
+test_reject_nul_label_batch_delete (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_delete) ... FAIL
+test_reject_nul_label_batch_get (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_get) ... FAIL
+test_reject_nul_label_batch_prefix (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_prefix) ... FAIL
+test_reject_nul_label_batch_put (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_put) ... FAIL
+test_reject_nul_label_batch_search (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_search) ... FAIL
+test_reject_nul_label_batch_suffix (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_suffix) ... FAIL
+test_reject_nul_label_direct_delete (__main__.AsyncNamespaceTests.test_reject_nul_label_direct_delete) ... ok
+test_reject_nul_label_direct_get (__main__.AsyncNamespaceTests.test_reject_nul_label_direct_get) ... ok
+test_reject_nul_label_direct_prefix (__main__.AsyncNamespaceTests.test_reject_nul_label_direct_prefix) ... ok
+test_reject_nul_label_direct_put (__main__.AsyncNamespaceTests.test_reject_nul_label_direct_put) ... ok
+test_reject_nul_label_direct_search (__main__.AsyncNamespaceTests.test_reject_nul_label_direct_search) ... ok
+test_reject_nul_label_direct_suffix (__main__.AsyncNamespaceTests.test_reject_nul_label_direct_suffix) ... ok
+test_suffix_boundaries_and_metacharacters (__main__.AsyncNamespaceTests.test_suffix_boundaries_and_metacharacters) ... ok
+test_valid_direct_and_batch_controls (__main__.AsyncNamespaceTests.test_valid_direct_and_batch_controls) ... ok
+test_wildcard_matches_exactly_one_segment (__main__.AsyncNamespaceTests.test_wildcard_matches_exactly_one_segment) ... ok
+test_dotted_batch_rejection_preserves_victim (__main__.SyncNamespaceTests.test_dotted_batch_rejection_preserves_victim) ... FAIL
+test_mixed_batch_rejected_before_mutation_delete (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_delete) ... FAIL
+test_mixed_batch_rejected_before_mutation_get (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_get) ... FAIL
+test_mixed_batch_rejected_before_mutation_prefix (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_prefix) ... FAIL
+test_mixed_batch_rejected_before_mutation_put (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_put) ... FAIL
+test_mixed_batch_rejected_before_mutation_search (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_search) ... FAIL
+test_mixed_batch_rejected_before_mutation_suffix (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_suffix) ... FAIL
+test_prefix_case (__main__.SyncNamespaceTests.test_prefix_case) ... ok
+test_prefix_glob_metacharacters (__main__.SyncNamespaceTests.test_prefix_glob_metacharacters) ... ok
+test_prefix_numeric_sibling (__main__.SyncNamespaceTests.test_prefix_numeric_sibling) ... ok
+test_prefix_percent (__main__.SyncNamespaceTests.test_prefix_percent) ... ok
+test_prefix_text_sibling (__main__.SyncNamespaceTests.test_prefix_text_sibling) ... ok
+test_prefix_underscore (__main__.SyncNamespaceTests.test_prefix_underscore) ... ok
+test_reject_dotted_batch_delete (__main__.SyncNamespaceTests.test_reject_dotted_batch_delete) ... FAIL
+test_reject_dotted_batch_get (__main__.SyncNamespaceTests.test_reject_dotted_batch_get) ... FAIL
+test_reject_dotted_batch_prefix (__main__.SyncNamespaceTests.test_reject_dotted_batch_prefix) ... FAIL
+test_reject_dotted_batch_put (__main__.SyncNamespaceTests.test_reject_dotted_batch_put) ... FAIL
+test_reject_dotted_batch_search (__main__.SyncNamespaceTests.test_reject_dotted_batch_search) ... FAIL
+test_reject_dotted_batch_suffix (__main__.SyncNamespaceTests.test_reject_dotted_batch_suffix) ... FAIL
+test_reject_dotted_direct_delete (__main__.SyncNamespaceTests.test_reject_dotted_direct_delete) ... ok
+test_reject_dotted_direct_get (__main__.SyncNamespaceTests.test_reject_dotted_direct_get) ... ok
+test_reject_dotted_direct_prefix (__main__.SyncNamespaceTests.test_reject_dotted_direct_prefix) ... ok
+test_reject_dotted_direct_put (__main__.SyncNamespaceTests.test_reject_dotted_direct_put) ... ok
+test_reject_dotted_direct_search (__main__.SyncNamespaceTests.test_reject_dotted_direct_search) ... ok
+test_reject_dotted_direct_suffix (__main__.SyncNamespaceTests.test_reject_dotted_direct_suffix) ... ok
+test_reject_empty_label_batch_delete (__main__.SyncNamespaceTests.test_reject_empty_label_batch_delete) ... FAIL
+test_reject_empty_label_batch_get (__main__.SyncNamespaceTests.test_reject_empty_label_batch_get) ... FAIL
+test_reject_empty_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_empty_label_batch_prefix) ... FAIL
+test_reject_empty_label_batch_put (__main__.SyncNamespaceTests.test_reject_empty_label_batch_put) ... FAIL
+test_reject_empty_label_batch_search (__main__.SyncNamespaceTests.test_reject_empty_label_batch_search) ... FAIL
+test_reject_empty_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_empty_label_batch_suffix) ... FAIL
+test_reject_empty_label_direct_delete (__main__.SyncNamespaceTests.test_reject_empty_label_direct_delete) ... ok
+test_reject_empty_label_direct_get (__main__.SyncNamespaceTests.test_reject_empty_label_direct_get) ... ok
+test_reject_empty_label_direct_prefix (__main__.SyncNamespaceTests.test_reject_empty_label_direct_prefix) ... ok
+test_reject_empty_label_direct_put (__main__.SyncNamespaceTests.test_reject_empty_label_direct_put) ... ok
+test_reject_empty_label_direct_search (__main__.SyncNamespaceTests.test_reject_empty_label_direct_search) ... ok
+test_reject_empty_label_direct_suffix (__main__.SyncNamespaceTests.test_reject_empty_label_direct_suffix) ... ok
+test_reject_nonstring_label_batch_delete (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_delete) ... FAIL
+test_reject_nonstring_label_batch_get (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_get) ... FAIL
+test_reject_nonstring_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_prefix) ... FAIL
+test_reject_nonstring_label_batch_put (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_put) ... FAIL
+test_reject_nonstring_label_batch_search (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_search) ... FAIL
+test_reject_nonstring_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_suffix) ... FAIL
+test_reject_nonstring_label_direct_delete (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_delete) ... ok
+test_reject_nonstring_label_direct_get (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_get) ... ok
+test_reject_nonstring_label_direct_prefix (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_prefix) ... ok
+test_reject_nonstring_label_direct_put (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_put) ... ok
+test_reject_nonstring_label_direct_search (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_search) ... ok
+test_reject_nonstring_label_direct_suffix (__main__.SyncNamespaceTests.test_reject_nonstring_label_direct_suffix) ... ok
+test_reject_nul_label_batch_delete (__main__.SyncNamespaceTests.test_reject_nul_label_batch_delete) ... FAIL
+test_reject_nul_label_batch_get (__main__.SyncNamespaceTests.test_reject_nul_label_batch_get) ... FAIL
+test_reject_nul_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_nul_label_batch_prefix) ... FAIL
+test_reject_nul_label_batch_put (__main__.SyncNamespaceTests.test_reject_nul_label_batch_put) ... FAIL
+test_reject_nul_label_batch_search (__main__.SyncNamespaceTests.test_reject_nul_label_batch_search) ... FAIL
+test_reject_nul_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_nul_label_batch_suffix) ... FAIL
+test_reject_nul_label_direct_delete (__main__.SyncNamespaceTests.test_reject_nul_label_direct_delete) ... ok
+test_reject_nul_label_direct_get (__main__.SyncNamespaceTests.test_reject_nul_label_direct_get) ... ok
+test_reject_nul_label_direct_prefix (__main__.SyncNamespaceTests.test_reject_nul_label_direct_prefix) ... ok
+test_reject_nul_label_direct_put (__main__.SyncNamespaceTests.test_reject_nul_label_direct_put) ... ok
+test_reject_nul_label_direct_search (__main__.SyncNamespaceTests.test_reject_nul_label_direct_search) ... ok
+test_reject_nul_label_direct_suffix (__main__.SyncNamespaceTests.test_reject_nul_label_direct_suffix) ... ok
+test_suffix_boundaries_and_metacharacters (__main__.SyncNamespaceTests.test_suffix_boundaries_and_metacharacters) ... ok
+test_valid_direct_and_batch_controls (__main__.SyncNamespaceTests.test_valid_direct_and_batch_controls) ... ok
+test_wildcard_matches_exactly_one_segment (__main__.SyncNamespaceTests.test_wildcard_matches_exactly_one_segment) ... ok
+
+======================================================================
+FAIL: test_dotted_batch_rejection_preserves_victim (__main__.AsyncNamespaceTests.test_dotted_batch_rejection_preserves_victim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 146, in test_dotted_batch_rejection_preserves_victim
+    with self.assertRaises(InvalidNamespaceError):
+AssertionError: InvalidNamespaceError not raised
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_delete (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[26 chars], 'alice'), (('tenant', 'alice'), 'should-not-exist', 'alice')] != [(('t[26 chars], 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_get (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([30 chars]ob')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_prefix (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([30 chars]ob')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_put (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([35 chars]er')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'intruder')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'intruder')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_search (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([30 chars]ob')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_suffix (__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([30 chars]ob')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_reject_dotted_batch_delete (__main__.AsyncNamespaceTests.test_reject_dotted_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('tenant', 'alice'), 'record', 'alice')] != [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+
+Second list contains 1 additional elements.
+First extra element 1:
+(('tenant', 'bob'), 'record', 'bob')
+
+- [(('tenant', 'alice'), 'record', 'alice')]
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_reject_dotted_batch_get (__main__.AsyncNamespaceTests.test_reject_dotted_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [Item(namespace=['tenant.bob'], key='record', value={'owner': 'bob'}, created_at='2026-12-05T02:20:29.795215+00:00', updated_at='2026-12-05T02:20:29.795215+00:00')]; error=None
+
+======================================================================
+FAIL: test_reject_dotted_batch_prefix (__main__.AsyncNamespaceTests.test_reject_dotted_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[('tenant', 'bob')]]; error=None
+
+======================================================================
+FAIL: test_reject_dotted_batch_put (__main__.AsyncNamespaceTests.test_reject_dotted_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[17 chars] 'record', 'alice'), (('tenant', 'bob'), 'record', 'intruder')] != [(('t[17 chars] 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'bob'), 'record', 'intruder')
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'bob'), 'record', 'intruder')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_reject_dotted_batch_search (__main__.AsyncNamespaceTests.test_reject_dotted_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[Item(namespace=['tenant', 'bob'], key='record', value={'owner': 'bob'}, created_at='2026-12-05T02:20:29.895747+00:00', updated_at='2026-12-05T02:20:29.895747+00:00', score=None)]]; error=None
+
+======================================================================
+FAIL: test_reject_dotted_batch_suffix (__main__.AsyncNamespaceTests.test_reject_dotted_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[('tenant', 'bob')]]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_delete (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [None]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_get (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [None]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_prefix (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[]]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_put (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('tenant', ''), 'record', 'intruder'), (('tenant', 'a[60 chars]ob')] != [(('tenant', 'alice'), 'record', 'alice'), (('tenant', [20 chars]ob')]
+
+First differing element 0:
+(('tenant', ''), 'record', 'intruder')
+(('tenant', 'alice'), 'record', 'alice')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', ''), 'record', 'intruder'),
+-  (('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_reject_empty_label_batch_search (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[]]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_suffix (__main__.AsyncNamespaceTests.test_reject_empty_label_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[]]; error=None
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_delete (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('sequence item 1: expected str instance, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('sequence item 1: expected str instance, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_get (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('sequence item 1: expected str instance, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('sequence item 1: expected str instance, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_prefix (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('decoding to str: need a bytes-like object, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('decoding to str: need a bytes-like object, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_put (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('sequence item 1: expected str instance, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('sequence item 1: expected str instance, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_search (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('sequence item 1: expected str instance, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('sequence item 1: expected str instance, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_suffix (__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('decoding to str: need a bytes-like object, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('decoding to str: need a bytes-like object, int found')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_delete (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_get (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_prefix (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_put (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_search (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_suffix (__main__.AsyncNamespaceTests.test_reject_nul_label_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_dotted_batch_rejection_preserves_victim (__main__.SyncNamespaceTests.test_dotted_batch_rejection_preserves_victim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 146, in test_dotted_batch_rejection_preserves_victim
+    with self.assertRaises(InvalidNamespaceError):
+AssertionError: InvalidNamespaceError not raised
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_delete (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[26 chars], 'alice'), (('tenant', 'alice'), 'should-not-exist', 'alice')] != [(('t[26 chars], 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_get (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([30 chars]ob')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_prefix (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([30 chars]ob')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_put (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([35 chars]er')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'intruder')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'intruder')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_search (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([30 chars]ob')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_mixed_batch_rejected_before_mutation_suffix (__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[46 chars]t', 'alice'), 'should-not-exist', 'alice'), (([30 chars]ob')] != [(('t[46 chars]t', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'alice'), 'should-not-exist', 'alice')
+(('tenant', 'bob'), 'record', 'bob')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'alice'), 'should-not-exist', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_reject_dotted_batch_delete (__main__.SyncNamespaceTests.test_reject_dotted_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('tenant', 'alice'), 'record', 'alice')] != [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+
+Second list contains 1 additional elements.
+First extra element 1:
+(('tenant', 'bob'), 'record', 'bob')
+
+- [(('tenant', 'alice'), 'record', 'alice')]
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_reject_dotted_batch_get (__main__.SyncNamespaceTests.test_reject_dotted_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [Item(namespace=['tenant.bob'], key='record', value={'owner': 'bob'}, created_at='2026-12-05T02:20:31.920987+00:00', updated_at='2026-12-05T02:20:31.920987+00:00')]; error=None
+
+======================================================================
+FAIL: test_reject_dotted_batch_prefix (__main__.SyncNamespaceTests.test_reject_dotted_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[('tenant', 'bob')]]; error=None
+
+======================================================================
+FAIL: test_reject_dotted_batch_put (__main__.SyncNamespaceTests.test_reject_dotted_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('t[17 chars] 'record', 'alice'), (('tenant', 'bob'), 'record', 'intruder')] != [(('t[17 chars] 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+
+First differing element 1:
+(('tenant', 'bob'), 'record', 'intruder')
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'bob'), 'record', 'intruder')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_reject_dotted_batch_search (__main__.SyncNamespaceTests.test_reject_dotted_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[Item(namespace=['tenant', 'bob'], key='record', value={'owner': 'bob'}, created_at='2026-12-05T02:20:31.996215+00:00', updated_at='2026-12-05T02:20:31.996215+00:00', score=None)]]; error=None
+
+======================================================================
+FAIL: test_reject_dotted_batch_suffix (__main__.SyncNamespaceTests.test_reject_dotted_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[('tenant', 'bob')]]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_delete (__main__.SyncNamespaceTests.test_reject_empty_label_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [None]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_get (__main__.SyncNamespaceTests.test_reject_empty_label_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [None]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_empty_label_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[]]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_put (__main__.SyncNamespaceTests.test_reject_empty_label_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 123, in invalid_case
+    self.assertEqual(await self.snapshot(), before, "Rejected input must not mutate any namespace")
+AssertionError: Lists differ: [(('tenant', ''), 'record', 'intruder'), (('tenant', 'a[60 chars]ob')] != [(('tenant', 'alice'), 'record', 'alice'), (('tenant', [20 chars]ob')]
+
+First differing element 0:
+(('tenant', ''), 'record', 'intruder')
+(('tenant', 'alice'), 'record', 'alice')
+
+First list contains 1 additional elements.
+First extra element 2:
+(('tenant', 'bob'), 'record', 'bob')
+
++ [(('tenant', 'alice'), 'record', 'alice'), (('tenant', 'bob'), 'record', 'bob')]
+- [(('tenant', ''), 'record', 'intruder'),
+-  (('tenant', 'alice'), 'record', 'alice'),
+-  (('tenant', 'bob'), 'record', 'bob')] : Rejected input must not mutate any namespace
+
+======================================================================
+FAIL: test_reject_empty_label_batch_search (__main__.SyncNamespaceTests.test_reject_empty_label_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[]]; error=None
+
+======================================================================
+FAIL: test_reject_empty_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_empty_label_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: None is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned [[]]; error=None
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_delete (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('sequence item 1: expected str instance, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('sequence item 1: expected str instance, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_get (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('sequence item 1: expected str instance, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('sequence item 1: expected str instance, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('decoding to str: need a bytes-like object, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('decoding to str: need a bytes-like object, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_put (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('sequence item 1: expected str instance, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('sequence item 1: expected str instance, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_search (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('sequence item 1: expected str instance, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('sequence item 1: expected str instance, int found')
+
+======================================================================
+FAIL: test_reject_nonstring_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: TypeError('decoding to str: need a bytes-like object, int found') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=TypeError('decoding to str: need a bytes-like object, int found')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_delete (__main__.SyncNamespaceTests.test_reject_nul_label_batch_delete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_get (__main__.SyncNamespaceTests.test_reject_nul_label_batch_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_prefix (__main__.SyncNamespaceTests.test_reject_nul_label_batch_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_put (__main__.SyncNamespaceTests.test_reject_nul_label_batch_put)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_search (__main__.SyncNamespaceTests.test_reject_nul_label_batch_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+======================================================================
+FAIL: test_reject_nul_label_batch_suffix (__main__.SyncNamespaceTests.test_reject_nul_label_batch_suffix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 214, in test
+    await self.invalid_case(kind, path, batch, mixed)
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 124, in invalid_case
+    self.assertIsInstance(caught, InvalidNamespaceError, f"Invalid path returned {returned!r}; error={caught!r}")
+AssertionError: DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes') is not an instance of <class 'langgraph.store.base.InvalidNamespaceError'> : Invalid path returned None; error=DataError('PostgreSQL text fields cannot contain NUL (0x00) bytes')
+
+----------------------------------------------------------------------
+Ran 128 tests in 3.961s
+
+FAILED (failures=62)
+RESULT_JSON {"errors": [], "failures": ["__main__.AsyncNamespaceTests.test_dotted_batch_rejection_preserves_victim", "__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_delete", "__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_get", "__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_prefix", "__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_put", "__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_search", "__main__.AsyncNamespaceTests.test_mixed_batch_rejected_before_mutation_suffix", "__main__.AsyncNamespaceTests.test_reject_dotted_batch_delete", "__main__.AsyncNamespaceTests.test_reject_dotted_batch_get", "__main__.AsyncNamespaceTests.test_reject_dotted_batch_prefix", "__main__.AsyncNamespaceTests.test_reject_dotted_batch_put", "__main__.AsyncNamespaceTests.test_reject_dotted_batch_search", "__main__.AsyncNamespaceTests.test_reject_dotted_batch_suffix", "__main__.AsyncNamespaceTests.test_reject_empty_label_batch_delete", "__main__.AsyncNamespaceTests.test_reject_empty_label_batch_get", "__main__.AsyncNamespaceTests.test_reject_empty_label_batch_prefix", "__main__.AsyncNamespaceTests.test_reject_empty_label_batch_put", "__main__.AsyncNamespaceTests.test_reject_empty_label_batch_search", "__main__.AsyncNamespaceTests.test_reject_empty_label_batch_suffix", "__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_delete", "__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_get", "__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_prefix", "__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_put", "__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_search", "__main__.AsyncNamespaceTests.test_reject_nonstring_label_batch_suffix", "__main__.AsyncNamespaceTests.test_reject_nul_label_batch_delete", "__main__.AsyncNamespaceTests.test_reject_nul_label_batch_get", "__main__.AsyncNamespaceTests.test_reject_nul_label_batch_prefix", "__main__.AsyncNamespaceTests.test_reject_nul_label_batch_put", "__main__.AsyncNamespaceTests.test_reject_nul_label_batch_search", "__main__.AsyncNamespaceTests.test_reject_nul_label_batch_suffix", "__main__.SyncNamespaceTests.test_dotted_batch_rejection_preserves_victim", "__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_delete", "__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_get", "__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_prefix", "__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_put", "__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_search", "__main__.SyncNamespaceTests.test_mixed_batch_rejected_before_mutation_suffix", "__main__.SyncNamespaceTests.test_reject_dotted_batch_delete", "__main__.SyncNamespaceTests.test_reject_dotted_batch_get", "__main__.SyncNamespaceTests.test_reject_dotted_batch_prefix", "__main__.SyncNamespaceTests.test_reject_dotted_batch_put", "__main__.SyncNamespaceTests.test_reject_dotted_batch_search", "__main__.SyncNamespaceTests.test_reject_dotted_batch_suffix", "__main__.SyncNamespaceTests.test_reject_empty_label_batch_delete", "__main__.SyncNamespaceTests.test_reject_empty_label_batch_get", "__main__.SyncNamespaceTests.test_reject_empty_label_batch_prefix", "__main__.SyncNamespaceTests.test_reject_empty_label_batch_put", "__main__.SyncNamespaceTests.test_reject_empty_label_batch_search", "__main__.SyncNamespaceTests.test_reject_empty_label_batch_suffix", "__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_delete", "__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_get", "__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_prefix", "__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_put", "__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_search", "__main__.SyncNamespaceTests.test_reject_nonstring_label_batch_suffix", "__main__.SyncNamespaceTests.test_reject_nul_label_batch_delete", "__main__.SyncNamespaceTests.test_reject_nul_label_batch_get", "__main__.SyncNamespaceTests.test_reject_nul_label_batch_prefix", "__main__.SyncNamespaceTests.test_reject_nul_label_batch_put", "__main__.SyncNamespaceTests.test_reject_nul_label_batch_search", "__main__.SyncNamespaceTests.test_reject_nul_label_batch_suffix"], "retained_schema_count": 128, "retained_schema_prefix": "rgpg_7fd407facb86_", "schemas_match_cases": true, "skipped": [], "successful": false, "tests_run": 128}

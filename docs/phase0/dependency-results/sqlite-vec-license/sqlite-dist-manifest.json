@@ -1,0 +1,301 @@
+{
+  "build_info": {
+    "sqlite_dist_version": "TODO"
+  },
+  "artifacts": [
+    {
+      "kind": "sqlpkg",
+      "name": "sqlpkg.json",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/sqlpkg/sqlpkg.json",
+      "checksum_sha256": "462f6bcdc0e298d5cabad33013f633ab72ca28076725a77c1774e8e41ee2b1a4",
+      "size": 417
+    },
+    {
+      "kind": "spm",
+      "name": "spm.json",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/spm/spm.json",
+      "checksum_sha256": "a60a3f8630d667d2211e374d983ca0568682ddccd0421329ef49c1ac39f4abda",
+      "size": 5365
+    },
+    {
+      "kind": "amalgamation",
+      "name": "sqlite-vec-0.1.9-amalgamation.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/amalgamation/sqlite-vec-0.1.9-amalgamation.tar.gz",
+      "checksum_sha256": "3acd67cb4aff080c7050926fd3cf8227905fe5b7ee3829d8ee5024ab1283cf61",
+      "size": 53872
+    },
+    {
+      "kind": "amalgamation",
+      "name": "sqlite-vec-0.1.9-amalgamation.zip",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/amalgamation/sqlite-vec-0.1.9-amalgamation.zip",
+      "checksum_sha256": "b87cdda12112657ba5ab8842f0088a4090982eaf41f22b2bd6d495b81765a8c9",
+      "size": 54035
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-android-aarch64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-android-aarch64.tar.gz",
+      "checksum_sha256": "76f60d4d2d89d2e5070ef8f1868c52b140a10200dbe98b0c2ca7a4d02d483eaa",
+      "size": 60162
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-iossimulator-x86_64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-iossimulator-x86_64.tar.gz",
+      "checksum_sha256": "eb49248e616b0cedfd59d60d79bfa579c877b14118265d699a53dd0716b8ac48",
+      "size": 49255
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-ios-aarch64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-ios-aarch64.tar.gz",
+      "checksum_sha256": "3cb77b829cc42fe0544608790e19d87efd61076639bd8b78d68f4fefb8fb8561",
+      "size": 45352
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-android-i686.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-android-i686.tar.gz",
+      "checksum_sha256": "d1a75768502e1ab050828e1e993833c622d81808233bba988c7f266607f63581",
+      "size": 57427
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-macos-x86_64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-macos-x86_64.tar.gz",
+      "checksum_sha256": "53ad76e400786515e2edcaed2f01271dda846316390b761fadbd2dcf56aa4713",
+      "size": 51404
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-linux-x86_64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-linux-x86_64.tar.gz",
+      "checksum_sha256": "b959baa1d8dc88861b1edb337b8587178cdcb12d60b4998f9d10b6a82052d5d7",
+      "size": 61507
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-macos-aarch64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-macos-aarch64.tar.gz",
+      "checksum_sha256": "8282126333399ddfe98bbbcc7a1936e7252625aac49df056a98be602e46bfd29",
+      "size": 50836
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-android-x86_64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-android-x86_64.tar.gz",
+      "checksum_sha256": "11e0b3db8b1386644966788c29c90d4f2f17689985b924e0ee57936d48e55cf7",
+      "size": 56954
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-windows-x86_64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-windows-x86_64.tar.gz",
+      "checksum_sha256": "51581189d52066b4dfc6631f6d7a3eab7dedc2260656ab09ca97ab3fb8165983",
+      "size": 143162
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-linux-aarch64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-linux-aarch64.tar.gz",
+      "checksum_sha256": "ea03d39541e478fab5974253c461e1cb5d77742f69e40cf96e3fad5bc309a37c",
+      "size": 61046
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-iossimulator-aarch64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-iossimulator-aarch64.tar.gz",
+      "checksum_sha256": "7db1a8077ac496b79bb0a386ab6bfa5bd507cb45c9431ab644c69bf17f597070",
+      "size": 47788
+    },
+    {
+      "kind": "github-release-loadable",
+      "name": "sqlite-vec-0.1.9-loadable-android-armv7a.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-loadable-android-armv7a.tar.gz",
+      "checksum_sha256": "637a4d38cbff2c46e296451381c25c062920455d03ddc1df955cfa0f7b5df3f0",
+      "size": 56622
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.9-static-iossimulator-x86_64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-static-iossimulator-x86_64.tar.gz",
+      "checksum_sha256": "64d9c2201f1f7e17871f8b55f3adb5f02ef84a10edf7500df3e1f4b40cb39f81",
+      "size": 167044
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.9-static-ios-aarch64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-static-ios-aarch64.tar.gz",
+      "checksum_sha256": "c5580d94aeb641d4c300f86df6bec4504e4954fdda83f79d695b7e5dfa7026e8",
+      "size": 169908
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.9-static-macos-x86_64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-static-macos-x86_64.tar.gz",
+      "checksum_sha256": "a951999f740d46fdc8b1caa0520a7338a82df7047c644967b317b62dc89a9e54",
+      "size": 56485
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.9-static-linux-x86_64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-static-linux-x86_64.tar.gz",
+      "checksum_sha256": "8daf62e5c4e8f149f79a315930ccd658c739dc377dc877b901161fcb641e2ee6",
+      "size": 69947
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.9-static-macos-aarch64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-static-macos-aarch64.tar.gz",
+      "checksum_sha256": "3d9fe464fa7ec1ed6ee48baa72ced3aff95a46fd88d2d8cffca32392897791cf",
+      "size": 61344
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.9-static-linux-aarch64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-static-linux-aarch64.tar.gz",
+      "checksum_sha256": "1cef2bb022a0f8514aa6478015f212df29961d7bffe7ee78b07b411151ddd93e",
+      "size": 68682
+    },
+    {
+      "kind": "github-release-static",
+      "name": "sqlite-vec-0.1.9-static-iossimulator-aarch64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/github_releases/sqlite-vec-0.1.9-static-iossimulator-aarch64.tar.gz",
+      "checksum_sha256": "cb2d2cfacdb2939c67635f9ed27c47ae3f5f915d60d99961a8b57f4f5eb2d1c2",
+      "size": 172947
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.9-py3-none-macosx_10_6_x86_64.whl",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/pip/sqlite_vec-0.1.9-py3-none-macosx_10_6_x86_64.whl",
+      "checksum_sha256": "1b62a7f0a060d9475575d4e599bbf94a13d85af896bc1ce86ee80d1b5b48e5fb",
+      "size": 131171
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/pip/sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+      "checksum_sha256": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786",
+      "size": 163388
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.9-py3-none-macosx_11_0_arm64.whl",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/pip/sqlite_vec-0.1.9-py3-none-macosx_11_0_arm64.whl",
+      "checksum_sha256": "1d52e30513bae4cc9778ddbf6145610434081be4c3afe57cd877893bad9f6b6c",
+      "size": 165434
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.9-py3-none-win_amd64.whl",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/pip/sqlite_vec-0.1.9-py3-none-win_amd64.whl",
+      "checksum_sha256": "4a28dc12fa4b53d7b1dced22da2488fade444e96b5d16fd2d698cd670675cf32",
+      "size": 292804
+    },
+    {
+      "kind": "pip",
+      "name": "sqlite_vec-0.1.9-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/pip/sqlite_vec-0.1.9-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "checksum_sha256": "4e921e592f24a5f9a18f590b6ddd530eb637e2d474e3b1972f9bbeb773aa3cb9",
+      "size": 160076
+    },
+    {
+      "kind": "datasette",
+      "name": "datasette_sqlite_vec-0.1.9-py3-none-any.whl",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/datasette/datasette_sqlite_vec-0.1.9-py3-none-any.whl",
+      "checksum_sha256": "4203e25e8336261399279e380c5ec13a4126dbff40b86c6be9ec1a0f9b61e4c0",
+      "size": 2245
+    },
+    {
+      "kind": "sqlite-utils",
+      "name": "sqlite_utils_sqlite_vec-0.1.9-py3-none-any.whl",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/sqlite_utils/sqlite_utils_sqlite_vec-0.1.9-py3-none-any.whl",
+      "checksum_sha256": "cd9ba71e266b7e4d5e9b0819435dd293d6d1a8ee8099e14e7e5a54ceda67fbd1",
+      "size": 2317
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-wasm-demo.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/npm/sqlite-vec-wasm-demo.tar.gz",
+      "checksum_sha256": "48ce40481e519c3f77295bdee88422e89e980f41ec887010c3d4eb8bff0e16b7",
+      "size": 2073961
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-darwin-x64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/npm/sqlite-vec-darwin-x64.tar.gz",
+      "checksum_sha256": "f2aac6d27eb8fcb23701c81bf7062308506bb9aaef9fa020d131fb6850227050",
+      "size": 51772
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-linux-x64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/npm/sqlite-vec-linux-x64.tar.gz",
+      "checksum_sha256": "d75c33662b3ce690d122a5f4285a3acf2f6ba288c46331a7b1fad593b6da2908",
+      "size": 61837
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-darwin-arm64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/npm/sqlite-vec-darwin-arm64.tar.gz",
+      "checksum_sha256": "d4cc82d89dd2179298d82f02d058d78877d79bf1ecbaaab608c2c6e577c89f3a",
+      "size": 51193
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-windows-x64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/npm/sqlite-vec-windows-x64.tar.gz",
+      "checksum_sha256": "d1ecef6e86cb0a7db8718800a667802e54069cf8db71ce23f6f8867fc42511e3",
+      "size": 143554
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec-linux-arm64.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/npm/sqlite-vec-linux-arm64.tar.gz",
+      "checksum_sha256": "96a03e2ac0906b035085ec4e2307dd8076fb02673b8f5bb6659a5f4feeacd892",
+      "size": 61362
+    },
+    {
+      "kind": "npm",
+      "name": "sqlite-vec.tar.gz",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/npm/sqlite-vec.tar.gz",
+      "checksum_sha256": "99ae8b2159aa2d25a0186b7b07d8ef21478370af2f9755d905f8055f8b67307b",
+      "size": 1257
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.9-x86_64-darwin.gem",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/gem/sqlite-vec-0.1.9-x86_64-darwin.gem",
+      "checksum_sha256": "8a8d16c86c8d011359b0ab6f933dc9859f1cc265be6a8a9ac20ecd06cb3b8d32",
+      "size": 55296
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.9-x86_64-linux.gem",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/gem/sqlite-vec-0.1.9-x86_64-linux.gem",
+      "checksum_sha256": "772389c3bf68e7976cfdd8e7c74e820245007e03294808b9b05cdbbf5b02f398",
+      "size": 65536
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.9-arm64-darwin.gem",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/gem/sqlite-vec-0.1.9-arm64-darwin.gem",
+      "checksum_sha256": "f319ab08757741811c6f2f7d2b58c1b9009460e899e1b69d99fdab288286d9bf",
+      "size": 54784
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.9-x86_64-mingw32.gem",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/gem/sqlite-vec-0.1.9-x86_64-mingw32.gem",
+      "checksum_sha256": "2e1bdf74fd98bc2441ee5248433fad3217ecb62c830acf200d9556e274d04cad",
+      "size": 146944
+    },
+    {
+      "kind": "gem",
+      "name": "sqlite-vec-0.1.9-arm64-linux.gem",
+      "path": "/home/runner/work/sqlite-vec/sqlite-vec/.sqlite-dist/gem/sqlite-vec-0.1.9-arm64-linux.gem",
+      "checksum_sha256": "f1802b3c6b28598d4112b1eaf6acd0dc40a9f8006b2c4fbe8ffd38ba477b9d18",
+      "size": 65024
+    }
+  ]
+}

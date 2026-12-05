@@ -1,6 +1,6 @@
 # Dependency qualification experiments
 
-These synthetic tests contribute to RG-P0-DEPS (CORE-009, CORE-011, CORE-012, HUB-024). They exercise actual installed upstream libraries. They do not implement Raggard or qualify its authentication, authorization, tenant isolation, PostgreSQL store, sandbox or production deployment.
+These synthetic tests contribute to RG-P0-DEPS (CORE-009, CORE-011, CORE-012, HUB-024). They exercise actual installed upstream libraries. They do not implement Raggard or qualify its authentication, authorization, tenant isolation, sandbox or production deployment. The [second-run guide](RESUME-02.md) adds wheel integrity, real PostgreSQL namespace controls and DSPy cache experiments; it does not qualify the whole PostgreSQL store.
 
 The lead retained Python 3.12.3 test environments under `/tmp/raggard-execution/lead`. These directories are disposable. Reconstruct on a suitable Linux Python 3.12 host using the repository-owned hash locks below. Installation needs registry access and executes candidate libraries during tests; use a credential-free isolated evaluation environment. Do not sync these experimental locks into the application or global interpreter.
 
