@@ -1,0 +1,17 @@
+{
+  "inet_connect_bind_send_calls": 0,
+  "limits": "Observed exact synthetic run only. Python audit hooks do not mediate native libc calls. No OS sandbox claim.",
+  "nscd_unix_connect_attempts": 0,
+  "other_local_calls": [],
+  "scenarios": [
+    {
+      "cache_path_syscalls": {
+        "mkdir": 1
+      },
+      "non_stat_cache_calls": 1,
+      "scenario": "late-disable"
+    }
+  ],
+  "trace_bytes": 38,
+  "trace_sha256": "259c25228b416fc15134aa95935fe8f3473a217d4b2e651f7a3345f317d569ac"
+}

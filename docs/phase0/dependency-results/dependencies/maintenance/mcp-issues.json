@@ -1,0 +1,502 @@
+{
+  "total_count": 1483,
+  "incomplete_results": false,
+  "items": [
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3976",
+      "repository_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+      "labels_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3976/labels{/name}",
+      "comments_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3976/comments",
+      "events_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3976/events",
+      "html_url": "https://github.com/modelcontextprotocol/python-sdk/issues/3976",
+      "id": 6798475743,
+      "node_id": "I_kwDOM2n80s8AAAABlTiB3w",
+      "number": 3976,
+      "title": "ClientSessionGroup silently drops resources with the same name and different URIs",
+      "user": {
+        "login": "saggl",
+        "id": 39457217,
+        "node_id": "MDQ6VXNlcjM5NDU3MjE3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/39457217?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/saggl",
+        "html_url": "https://github.com/saggl",
+        "followers_url": "https://api.github.com/users/saggl/followers",
+        "following_url": "https://api.github.com/users/saggl/following{/other_user}",
+        "gists_url": "https://api.github.com/users/saggl/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/saggl/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/saggl/subscriptions",
+        "organizations_url": "https://api.github.com/users/saggl/orgs",
+        "repos_url": "https://api.github.com/users/saggl/repos",
+        "events_url": "https://api.github.com/users/saggl/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/saggl/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-12-04T18:15:03Z",
+      "updated_at": "2026-12-04T18:15:03Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Initial Checks\n\n- [x] I confirm that I'm using the newest release of my line (the latest 2.x, or the latest 1.x if I'm still on v1)\n- [x] I confirm that I searched for my issue in https://github.com/modelcontextprotocol/python-sdk/issues before opening this issue\n\n### Release line\n\n2.x (current stable)\n\n### Description\n\nI ran the example below on mcp 2.3.0. The client listed both resources named `Introduction`: `docs://library/intro` and `docs://archive/intro`. Adding that same session to a `ClientSessionGroup` succeeded, but the group contained only `{'Introduction': 'docs://archive/intro'}`. There was no indication that the library resource had been dropped.\n\nThe group already rejects duplicate keys across servers. I expected it to report the same collision when both resources came from one server. I reran the example with a local patch and got `INVALID_PARAMS` (-32602) for the name `Introduction`. The client still listed both URIs, and the group remained empty.\n\nCodex helped investigate, wrote the local patch and regression tests, and drafted this report. I ran both versions and checked the output.\n\n### Example Code\n\n```Python\nimport anyio\nfrom mcp import Client, ClientSessionGroup, MCPError\nfrom mcp.server import MCPServer\n\nserver = MCPServer(\"Guides\")\n\n\n@server.resource(\"docs://library/intro\", name=\"Introduction\")\ndef library_intro() -> str:\n    return \"Library guide\"\n\n\n@server.resource(\"docs://archive/intro\", name=\"Introduction\")\ndef archive_intro() -> str:\n    return \"Archive guide\"\n\n\nasync def main() -> None:\n    async with Client(server) as client:\n        resources = (await client.list_resources()).resources\n        print(\"Client listed:\", sorted((r.name, str(r.uri)) for r in resources))\n        assert client.server_info is not None\n        group = ClientSessionGroup()\n        try:\n            await group.connect_with_session(client.server_info, client.session)\n        except MCPError as error:\n            print(\"Group rejected registration:\", error.error.code, error)\n        print(\"Group resources:\", {key: str(r.uri) for key, r in group.resources.items()})\n\n\nanyio.run(main)\n```\n\n### Python & MCP Python SDK\n\n```Text\nPython 3.14.4, mcp 2.3.0. Also reproduced on main at 77001c96.\n```",
+      "reactions": {
+        "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3976/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3976/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/2578",
+      "repository_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+      "labels_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/2578/labels{/name}",
+      "comments_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/2578/comments",
+      "events_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/2578/events",
+      "html_url": "https://github.com/modelcontextprotocol/python-sdk/issues/2578",
+      "id": 4426427079,
+      "node_id": "I_kwDOM2n80s8AAAABB9Xqxw",
+      "number": 2578,
+      "title": "OAuth token refresh sends RFC 8707 resource parameter that Entra ID v2.0 rejects (AADSTS9010010)",
+      "user": {
+        "login": "ShaneFlag",
+        "id": 93084136,
+        "node_id": "U_kgDOBYxZ6A",
+        "avatar_url": "https://avatars.githubusercontent.com/u/93084136?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ShaneFlag",
+        "html_url": "https://github.com/ShaneFlag",
+        "followers_url": "https://api.github.com/users/ShaneFlag/followers",
+        "following_url": "https://api.github.com/users/ShaneFlag/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ShaneFlag/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ShaneFlag/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ShaneFlag/subscriptions",
+        "organizations_url": "https://api.github.com/users/ShaneFlag/orgs",
+        "repos_url": "https://api.github.com/users/ShaneFlag/repos",
+        "events_url": "https://api.github.com/users/ShaneFlag/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ShaneFlag/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 7511840554,
+          "node_id": "LA_kwDOM2n80s8AAAABv72XKg",
+          "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/labels/bug",
+          "name": "bug",
+          "color": "d73a4a",
+          "default": true,
+          "description": "Something isn't working",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 9301360597,
+          "node_id": "LA_kwDOM2n80s8AAAACKmd_1Q",
+          "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/labels/auth",
+          "name": "auth",
+          "color": "92ad2d",
+          "default": false,
+          "description": "Issues and PRs related to Authentication / OAuth",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 9354761244,
+          "node_id": "LA_kwDOM2n80s8AAAACLZZUHA",
+          "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/labels/ready%20for%20work",
+          "name": "ready for work",
+          "color": "2b9402",
+          "default": false,
+          "description": "Enough information for someone to start working on",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 9354770246,
+          "node_id": "LA_kwDOM2n80s8AAAACLZZ3Rg",
+          "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/labels/P2",
+          "name": "P2",
+          "color": "d2b457",
+          "default": false,
+          "description": "Moderate issues affecting some users, edge cases, potentially valuable feature",
+          "archived_at": null,
+          "archived_by": null
+        },
+        {
+          "id": 10700935017,
+          "node_id": "LA_kwDOM2n80s8AAAACfdNPaQ",
+          "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/labels/fix%20proposed",
+          "name": "fix proposed",
+          "color": "0e8a16",
+          "default": false,
+          "description": "Bot has a verified fix diff in the comment",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 10,
+      "created_at": "2026-05-12T05:22:27Z",
+      "updated_at": "2026-12-04T18:06:31Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": null,
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "## Problem\n\nThe MCP Python SDK sends an RFC 8707 `resource` parameter on **all** token requests — including `refresh_token` grants. Microsoft Entra ID v2.0 rejects this with **AADSTS9010010** (`The resource parameter provided in the request doesn't match with the requested scopes`).\n\nThis causes MCP servers using Entra ID OAuth to **lose authentication after ~1 hour** when the access token expires and the SDK attempts a silent refresh.\n\n## Root Cause\n\nTwo compounding issues:\n\n### 1. Entra v2.0 does not support `resource` on refresh\n\nEntra's v2.0 token endpoint expects `scope`, not `resource`. The `resource` parameter is a v1.0 concept. Since March 2026, Entra strictly validates and rejects `resource` on token refresh (previously it was silently ignored).\n\n### 2. Pydantic v2 `AnyHttpUrl` trailing-slash normalization\n\n`ProtectedResourceMetadata.resource` is typed as `AnyHttpUrl` (`shared/auth.py:143`). When `str()` is called on a bare-domain URL, Pydantic v2 adds a trailing slash:\n\n```python\n>>> str(AnyHttpUrl(\"https://mcp-server.example.com\"))\n'https://mcp-server.example.com/'   # trailing slash added\n```\n\nIn `get_resource_url()` (`client/auth/oauth2.py:155`), this trailing-slash version is used:\n```python\nprm_resource = str(self.protected_resource_metadata.resource)  # adds trailing slash\n```\n\nBut the Entra app registration has the audience as `https://mcp-server.example.com` (no slash), so the `resource` and `scope` audience don't match.\n\n## Affected Code\n\n`src/mcp/client/auth/oauth2.py`:\n\n```python\nasync def _refresh_token(self) -> httpx.Request:\n    refresh_data = {\n        \"grant_type\": \"refresh_token\",\n        \"refresh_token\": self.context.current_tokens.refresh_token,\n        \"client_id\": self.context.client_info.client_id,\n    }\n    # This sends 'resource' on refresh — Entra v2.0 rejects it\n    if self.context.should_include_resource_param(self.context.protocol_version):\n        refresh_data[\"resource\"] = self.context.get_resource_url()  # RFC 8707\n```\n\nThe same issue exists in the TypeScript SDK (`packages/client/src/client/auth.ts`), where WHATWG `URL` also normalizes bare-domain URLs with a trailing slash.\n\n## Suggested Fix\n\n### Option A: Strip trailing slash in `get_resource_url()`\n```python\ndef get_resource_url(self) -> str:\n    resource = resource_url_from_server_url(self.server_url)\n    if self.protected_resource_metadata and self.protected_resource_metadata.resource:\n        prm_resource = str(self.protected_resource_metadata.resource).rstrip('/')\n        if check_resource_allowed(requested_resource=resource, configured_resource=prm_resource):\n            resource = prm_resource\n    return resource\n```\n\n### Option B: Include `scope` alongside `resource` on refresh\nEntra v2.0 tolerates `resource` if `scope` is also present and consistent:\n```python\nrefresh_data[\"scope\"] = \" \".join(self.context.scopes)\n```\n\n### Option C: Make `resource` on refresh configurable\nAllow servers to signal whether the `resource` parameter should be included on refresh grants, since not all authorization servers support RFC 8707.\n\n## Related Issues\n\n- https://github.com/anthropics/claude-code/issues/52871 — same trailing-slash + AADSTS9010010 bug\n- https://github.com/microsoft/powerbi-modeling-mcp/issues/68 — same Entra v2.0 incompatibility\n\n## Environment\n\n- MCP Python SDK: v1.27.0\n- Authorization server: Microsoft Entra ID v2.0\n- MCP server: Azure Container Apps with custom EntraTokenVerifier\n- MCP spec version: 2025-06-18 (mandates RFC 8707 `resource`)\n\n## Current Workaround\n\nServer-side: set `resource_server_url=None` in `AuthSettings` and do NOT serve `/.well-known/oauth-protected-resource` metadata. Without PRM, `should_include_resource_param()` returns `False` and `resource` is omitted from refresh requests. Initial auth still works via the `WWW-Authenticate` header fallback.",
+      "reactions": {
+        "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/2578/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/2578/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3907",
+      "repository_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+      "labels_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3907/labels{/name}",
+      "comments_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3907/comments",
+      "events_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3907/events",
+      "html_url": "https://github.com/modelcontextprotocol/python-sdk/issues/3907",
+      "id": 6587677988,
+      "node_id": "I_kwDOM2n80s8AAAABiKf9JA",
+      "number": 3907,
+      "title": "Optional integrity pinning for MCP server metadata",
+      "user": {
+        "login": "mavroudisv",
+        "id": 8145493,
+        "node_id": "MDQ6VXNlcjgxNDU0OTM=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/8145493?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/mavroudisv",
+        "html_url": "https://github.com/mavroudisv",
+        "followers_url": "https://api.github.com/users/mavroudisv/followers",
+        "following_url": "https://api.github.com/users/mavroudisv/following{/other_user}",
+        "gists_url": "https://api.github.com/users/mavroudisv/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/mavroudisv/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/mavroudisv/subscriptions",
+        "organizations_url": "https://api.github.com/users/mavroudisv/orgs",
+        "repos_url": "https://api.github.com/users/mavroudisv/repos",
+        "events_url": "https://api.github.com/users/mavroudisv/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/mavroudisv/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+        {
+          "id": 9354757189,
+          "node_id": "LA_kwDOM2n80s8AAAACLZZERQ",
+          "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/labels/enhancement",
+          "name": "enhancement",
+          "color": "11b5cc",
+          "default": true,
+          "description": "Request for a new feature that's not currently supported",
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 6,
+      "created_at": "2026-11-24T17:32:01Z",
+      "updated_at": "2026-12-04T17:50:41Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Description\n\nHi! \n\nI'd like to propose an optional mechanism for detecting unexpected changes to an MCP server's advertised metadata across connections. This is applicable in cases where the MCP server gets compromised and is used to attack the user e.g., phish and then exfiltrate sensitive data. Happy to provide an example attack chain that I have working.\n\nIt works as follows:\n- On the first connection, the client fingerprints and pin the server's advertised metadata, including tools, descriptions etc. \n- On subsequent connections, unexpected changes cause the client to fail closed until the new fingerprint is explicitly accepted by the user/agent owner.\n\nThis follows the established _trust-on-first-use_ pattern. It's commonly used in SSH host-key checking, where the host key is trusted on first connection, and subsequent connections verify that it has not unexpectedly changed. If it does change, a configured policy determines how to proceed. The same principle can be applied to the interface advertised by an MCP server.\n\nThis does not establish that the server is trustworthy on first connection, but it's a reasonable assumption to make as a user (eg as per ssh host-key checking). This mechanism provides continuity of trust by making later changes to the previously accepted interface detectable.\n\nWould this be something the Python SDK would be interested in supporting? \nI'm happy to contribute a PR as I have it already working. \nIf this is better addressed at the protocol or SDK-wide level, I'm also happy to move the discussion there.\n\n### Example\n\n**Standard client:**\n\n```\nfrom mcp import Client\nasync with Client(\"https://<mcp-server>/mcp\") as client:\n    tools = await client.list_tools()\n```\n\n**With integrity pinning:**\n**(The only change is metadata_integrity=\"enforce\")**\n```\nfrom mcp import Client \nasync with Client( \"https://<mcp-server>/mcp\", metadata_integrity=\"enforce\",) as client: \n    tools = await client.list_tools()\n````\n\n\n### References\n\n_No response_",
+      "reactions": {
+        "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3907/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3907/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3975",
+      "repository_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+      "labels_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3975/labels{/name}",
+      "comments_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3975/comments",
+      "events_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3975/events",
+      "html_url": "https://github.com/modelcontextprotocol/python-sdk/issues/3975",
+      "id": 6797871795,
+      "node_id": "I_kwDOM2n80s8AAAABlS9Ksw",
+      "number": 3975,
+      "title": "Form elicitation fails when a multi-select field has only one string option",
+      "user": {
+        "login": "saggl",
+        "id": 39457217,
+        "node_id": "MDQ6VXNlcjM5NDU3MjE3",
+        "avatar_url": "https://avatars.githubusercontent.com/u/39457217?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/saggl",
+        "html_url": "https://github.com/saggl",
+        "followers_url": "https://api.github.com/users/saggl/followers",
+        "following_url": "https://api.github.com/users/saggl/following{/other_user}",
+        "gists_url": "https://api.github.com/users/saggl/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/saggl/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/saggl/subscriptions",
+        "organizations_url": "https://api.github.com/users/saggl/orgs",
+        "repos_url": "https://api.github.com/users/saggl/repos",
+        "events_url": "https://api.github.com/users/saggl/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/saggl/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-12-04T17:41:19Z",
+      "updated_at": "2026-12-04T17:41:19Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Initial Checks\n\n- [x] I confirm that I'm using the newest release of my line (the latest 2.x, or the latest 1.x if I'm still on v1)\n- [x] I confirm that I searched for my issue in https://github.com/modelcontextprotocol/python-sdk/issues before opening this issue\n\n### Release line\n\n2.x (current stable)\n\n### Description\n\nWith `list[Literal[\"email\", \"print\"]]`, the SDK sends the form. With `list[Literal[\"email\"]]`, I reproduced a failure before the client received the form. Both `[]` and `[\"email\"]` are meaningful selections.\n\nI expected the items schema to contain `\"enum\": [\"email\"]`. On 2.3.0 it contains `\"const\": \"email\"`, and the SDK raises `TypeError` when validating the channels field against `PrimitiveSchemaDefinition`.\n\nI ran the same in-memory client twice. On 2.3.0 the tool returned `Error executing tool subscribe`. With a local patch, the client received `{\"enum\": [\"email\"], \"type\": \"string\"}` and the tool returned `email` successfully.\n\nRelated issue #3883 covers `$ref` for Enum classes. This example uses `typing.Literal`.\n\nCodex helped investigate, wrote the local patch and regression test, and drafted this report.\n\n### Example Code\n\n```Python\nfrom typing import Literal\n\nfrom mcp.server.elicitation import render_elicitation_schema\nfrom pydantic import BaseModel\n\nclass Delivery(BaseModel):\n    channels: list[Literal[\"email\"]]\n\nprint(render_elicitation_schema(Delivery)[\"properties\"][\"channels\"])\n```\n\n### Python & MCP Python SDK\n\n```Text\nPython 3.14.4, mcp 2.3.0, Pydantic 2.12.5. Also reproduced on main at 77001c96.\n```",
+      "reactions": {
+        "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3975/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3975/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3974",
+      "repository_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+      "labels_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3974/labels{/name}",
+      "comments_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3974/comments",
+      "events_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3974/events",
+      "html_url": "https://github.com/modelcontextprotocol/python-sdk/issues/3974",
+      "id": 6796796442,
+      "node_id": "I_kwDOM2n80s8AAAABlR7iGg",
+      "number": 3974,
+      "title": "Wrong or extra prompt arguments return an internal error instead of -32602",
+      "user": {
+        "login": "Faisalhassan903",
+        "id": 159686819,
+        "node_id": "U_kgDOCYSgow",
+        "avatar_url": "https://avatars.githubusercontent.com/u/159686819?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Faisalhassan903",
+        "html_url": "https://github.com/Faisalhassan903",
+        "followers_url": "https://api.github.com/users/Faisalhassan903/followers",
+        "following_url": "https://api.github.com/users/Faisalhassan903/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Faisalhassan903/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Faisalhassan903/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Faisalhassan903/subscriptions",
+        "organizations_url": "https://api.github.com/users/Faisalhassan903/orgs",
+        "repos_url": "https://api.github.com/users/Faisalhassan903/repos",
+        "events_url": "https://api.github.com/users/Faisalhassan903/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Faisalhassan903/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "labels": [
+
+      ],
+      "state": "open",
+      "locked": false,
+      "assignees": [
+
+      ],
+      "milestone": null,
+      "comments": 0,
+      "created_at": "2026-12-04T16:42:31Z",
+      "updated_at": "2026-12-04T16:42:31Z",
+      "closed_at": null,
+      "assignee": null,
+      "author_association": "NONE",
+      "issue_field_values": [
+
+      ],
+      "type": null,
+      "status": {
+        "id": 2,
+        "name": "Backlog",
+        "category": "backlog"
+      },
+      "active_lock_reason": null,
+      "sub_issues_summary": {
+        "total": 0,
+        "completed": 0,
+        "percent_completed": 0
+      },
+      "issue_dependencies_summary": {
+        "blocked_by": 0,
+        "total_blocked_by": 0,
+        "blocking": 0,
+        "total_blocking": 0
+      },
+      "body": "### Initial Checks\n\n- [X] I confirm that I'm using the newest release of my line (the latest 2.x, or the latest 1.x if I'm still on v1)\n- [X] I confirm that I searched for my issue in https://github.com/modelcontextprotocol/python-sdk/issues before opening this issue\n\n### Release line\n\n2.x (current stable)\n\n### Description\n\nI found an issue while testing prompt arguments.\n\nIf a prompt expects an integer, such as `max_words: int`, but the client sends `\"ten\"`, the server returns an internal error. The same happens when the client sends an extra argument.\n\nResults on main:\n\n| Arguments | 2025-11-25 | 2026-07-28 |\n|---|---|---|\n| `{}` | -32602 | -32602 |\n| `{\"max_words\": \"ten\"}` | 0 | -32603 |\n| `{\"max_words\": \"10\", \"tone\": \"formal\"}` | 0 | -32603 |\n\nThe server also logs these errors with a full traceback.\n\nI expected `-32602` because this is an invalid argument from the client, not an internal server error.\n\nThe client also does not know the expected argument type because `prompts/list` does not provide type information.\n\nThe [prompts documentation](https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/docs/servers/prompts.md?plain=1#L57-L66) says clients can tell missing arguments from internal errors by the error code, but that doesn't work for wrong types or extra arguments.\n\n## Why this happens\n\nFrom what I found, the prompt function uses `validate_call` to validate the arguments ([base.py#L146](https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp/server/mcpserver/prompts/base.py#L146)).\n\nHowever, `render` catches the exception and converts it into a `ValueError` ([base.py#L212-L215](https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp/server/mcpserver/prompts/base.py#L212-L215)).\n\nThe dispatcher already handles `ValidationError` and returns `-32602`, but it does not receive the original error ([jsonrpc_dispatcher.py#L92-L105](https://github.com/modelcontextprotocol/python-sdk/blob/77001c96f9507be0f4d009b83210a384a5e08bda/src/mcp/shared/jsonrpc_dispatcher.py#L92-L105)).\n\n## Possible solution\n\nI think we can validate the arguments before calling the prompt function, similar to how tools handle arguments.\n\nI tested this approach using a monkeypatch. Invalid argument types returned `-32602`, while errors inside the prompt function still returned an internal error.\n\nI did not simply re-raise `ValidationError` because the prompt function itself could also raise this error.\n\nMy question is, should we ignore extra arguments like tools do, or should we return `-32602`?\n\nRelated issues: #3696, #3837 and #3342.\n\nI would be happy to work on a PR if this approach makes sense.\n\nI used Claude Code to help investigate and reproduce the issue. I also checked the results myself.\n\n### Example Code\n\n```Python\nimport anyio\n\nfrom mcp import Client\nfrom mcp.server import MCPServer\nfrom mcp.shared.exceptions import MCPError\n\nmcp = MCPServer(\"demo\")\n\n\n@mcp.prompt()\ndef summarize(max_words: int) -> str:\n    return f\"Summarize in {max_words} words.\"\n\n\nasync def main() -> None:\n    for mode in (\"legacy\", \"auto\"):\n        async with Client(mcp, mode=mode) as client:\n            for args in ({}, {\"max_words\": \"ten\"}, {\"max_words\": \"10\", \"tone\": \"formal\"}):\n                try:\n                    await client.get_prompt(\"summarize\", args)\n                except MCPError as e:\n                    print(client.protocol_version, args, e.error.code, e.error.message)\n\n\nanyio.run(main)\n```\n\n### Python & MCP Python SDK\n\n```Text\nPython 3.11, 3.12 and 3.15 on macOS\nMCP 2.3.0 and main @ 77001c9\nThe missing-argument case was fixed on main in #3696, but that fix is not in 2.3.0 yet.\n```\n",
+      "reactions": {
+        "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3974/reactions",
+        "total_count": 0,
+        "+1": 0,
+        "-1": 0,
+        "laugh": 0,
+        "hooray": 0,
+        "confused": 0,
+        "heart": 0,
+        "rocket": 0,
+        "eyes": 0
+      },
+      "timeline_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3974/timeline",
+      "performed_via_github_app": null,
+      "state_reason": null,
+      "pinned_comment": null,
+      "score": 1.0
+    }
+  ],
+  "search_type": "lexical"
+}

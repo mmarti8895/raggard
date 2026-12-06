@@ -1,0 +1,24 @@
+{
+  "baseline_sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076",
+  "source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+  "unchanged_security_components": {
+    "_Transport": true,
+    "_Registry": true,
+    "_protect_process": true,
+    "_verify_identity": true,
+    "_validate_tokens": true,
+    "_model": true,
+    "_usage": true,
+    "_stream": true,
+    "_discovery": true,
+    "_absolute_deadline": true,
+    "_network_signal": true,
+    "_Attempt.url": true,
+    "_Attempt.reply": true,
+    "_Attempt.close": true
+  },
+  "supervisor_conditions_unchanged": true,
+  "parser_change": "Original combined duplicate/unknown predicate and scalar any predicate split only for fixed-category selection; bounds and accepted fields unchanged.",
+  "billing_cli_conditions_unchanged": true,
+  "billing_cli_receipt_change": "Existing early refusal additionally reports callback_diagnostics status not_started."
+}

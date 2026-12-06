@@ -1,0 +1,87 @@
+{
+  "id": "RG-DOC-README-01",
+  "status": "done",
+  "recorded_at_utc": "2026-12-05T06:27:30.516537+00:00",
+  "owner": "lead",
+  "request": "Explain the project in README.md in layman terms",
+  "requirement_refs": [
+    "FR-01",
+    "FR-05",
+    "FR-08",
+    "FR-09",
+    "FR-10",
+    "FR-11",
+    "SCN-01",
+    "SCN-02",
+    "SCN-04",
+    "SCN-06",
+    "SCN-07",
+    "WF-01",
+    "WF-02",
+    "WF-03"
+  ],
+  "dependencies": [
+    "Existing approved architecture and both PRDs",
+    "Current repository task status"
+  ],
+  "scope": [
+    "README.md plain-language overview",
+    "This documentation verification record and append-only decision log"
+  ],
+  "non_goals": [
+    "Product implementation",
+    "Changes to approved requirements or acceptance status",
+    "Dependency or configuration changes",
+    "Push, merge, deployment or publication"
+  ],
+  "acceptance_criteria": [
+    "Explain the purpose, planned capabilities, practical use and safeguards in plain language",
+    "Cover the core engine and companion integration, context-node and workflow design",
+    "Clearly distinguish planned features from available evaluation work",
+    "Use working local links and make no invented installation or production-readiness claim"
+  ],
+  "source_hashes": {
+    "PRD.md": "2b6f7f9b300643e52a368ee33fc64334166438153c509376bcaafadbcc1c6155",
+    "docs/requirements/resource-integration/PRD.md": "6ef1e351f5501365d90cf6ff4666afbc5b0a858f52b69cc1d8623ce79ef2277a",
+    "ARCHITECTURE.md": "d0c7b51be43e989629f1665609be1b7efeb52cde0fc4a57f7d1d4aba7dd6e1eb",
+    "tasks/STATUS.md": "8db0e89202354b31354535f7cb9d28036e1527af95680767335c875648c26989"
+  },
+  "head_at_verification": "ba03e1d60a6a6d7aeb10a2bb4cd25d176bba50e8",
+  "readme_sha256": "69d03d8a0e57cb519283e27a81d8ab7c2c4772faa28bab8534c5ac87b7f51092",
+  "verification": [
+    {
+      "command": "python3 -I -B scripts/verify_planning.py",
+      "exit_code": 0,
+      "observed_result": "PASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM",
+      "scope": "Planning consistency only; no product tests or empirical gates executed"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "observed_result": "No whitespace errors"
+    },
+    {
+      "method": "Python pathlib existence check for every local Markdown link in README.md",
+      "local_links_checked": 13,
+      "missing": []
+    }
+  ],
+  "verification_source_tool_chunk": "b76c4c",
+  "independent_review": {
+    "reviewer": "/root/readme_plain_language_review",
+    "result": "PASS",
+    "required_corrections": [],
+    "readme_sha256": "69d03d8a0e57cb519283e27a81d8ab7c2c4772faa28bab8534c5ac87b7f51092",
+    "observed_checks": [
+      "Both PRDs and architecture represented in accessible language",
+      "Planned features distinguished from verified evaluation work",
+      "No unsupported connector, installation, privacy or cost claims",
+      "All 13 local links resolve to nine existing files",
+      "git diff --check passed; approved source documents unchanged"
+    ],
+    "files_modified_by_reviewer": 0,
+    "product_tests_rerun": false
+  },
+  "product_requirements_promoted": 0,
+  "completed_at_utc": "2026-12-05T06:28:35.344054+00:00"
+}

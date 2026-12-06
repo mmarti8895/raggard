@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en" dir="ltr">
+  <head>
+<base href="https://launchpad.net/ubuntu/+source/postgresql-16/16.15-0ubuntu0.24.04.1/+index" />
+
+    <meta charset="UTF-8" />
+    <title>16.15-0ubuntu0.24.04.1 : postgresql-16 package : Ubuntu</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/@@/apple-touch-icon.png?v=2022" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/@@/favicon-32x32.png?v=2022" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/@@/favicon-16x16.png?v=2022" />
+    <link rel="manifest" href="/@@/site.webmanifest?v=2022" />
+    <link rel="mask-icon" href="/@@/safari-pinned-tab.svg?v=2022" color="#e9531f" />
+    <link rel="shortcut icon" href="/@@/favicon.ico?v=2022" />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="msapplication-config" content="/@@/browserconfig.xml?v=2022" />
+    <meta name="theme-color" content="#ffffff" />
+    
+    
+    
+
+    
+  
+  <link type="text/css" rel="stylesheet" media="screen, print" href="/+icing/revf0ec40ff678377d166ab3b4f3cbe1631738a6d91/combo.css" />
+
+
+    
+
+    
+      
+      
+    
+
+    
+    
+      <meta property="og:title" content="16.15-0ubuntu0.24.04.1 : postgresql-16 package : Ubuntu" />
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content="/@@/launchpad-og-image.png" />
+      <meta property="og:url" content="https://launchpad.net/ubuntu/+source/postgresql-16/16.15-0ubuntu0.24.04.1/+index" />
+      <meta property="og:site_name" content="Launchpad" />
+    
+
+    
+
+    
+  
+
+  
+  
+  <script type="text/javascript">
+    var LP = {
+        cache: {},
+        links: {}
+    };
+  </script>
+
+  
+
+  <script type="text/javascript">var cookie_scope = '; Path=/; Secure; Domain=.launchpad.net';</script>
+
+   <script type="text/javascript" src="/+combo/revf0ec40ff678377d166ab3b4f3cbe1631738a6d91/?yui/yui/yui-min.js&amp;lp/meta.js&amp;yui/loader/loader-min.js"></script>
+   <script type="text/javascript">
+        var raw = null;
+        if (LP.devmode) {
+           raw = 'raw';
+        }
+        YUI.GlobalConfig = {
+            combine: true,
+            comboBase: '/+combo/revf0ec40ff678377d166ab3b4f3cbe1631738a6d91/?',
+            root: 'yui/',
+            filter: raw,
+            debug: false,
+            fetchCSS: false,
+            maxURLLength: 2000,
+            groups: {
+                lp: {
+                    combine: true,
+                    base: '/+combo/revf0ec40ff678377d166ab3b4f3cbe1631738a6d91/?lp/',
+                    comboBase: '/+combo/revf0ec40ff678377d166ab3b4f3cbe1631738a6d91/?',
+                    root: 'lp/',
+                    // comes from including lp/meta.js
+                    modules: LP_MODULES,
+                    fetchCSS: false
+                }
+            }
+        }</script>
+
+  <script type="text/javascript">
+      // we need this to create a single YUI instance all events and code
+      // talks across. All instances of YUI().use should be based off of
+      // LPJS instead.
+      var LPJS = new YUI();
+  </script>
+
+
+
+    <script id="base-layout-load-scripts" type="text/javascript">
+        //<![CDATA[
+        LPJS.use('base', 'node', 'console', 'event',
+            'oop', 'lp', 'lp.app.foldables','lp.app.sorttable',
+            'lp.app.inlinehelp', 'lp.app.links',
+            'lp.bugs.bugtask_index', 'lp.bugs.subscribers',
+            'lp.app.ellipsis', 'lp.code.branchmergeproposal.diff',
+            'lp.views.global',
+             function(Y) {
+
+            Y.on("domready", function () {
+                var global_view = new Y.lp.views.Global();
+                global_view.render();
+
+                Y.lp.app.sorttable.SortTable.init();
+                Y.lp.app.inlinehelp.init_help();
+                Y.lp.activate_collapsibles();
+                Y.lp.app.foldables.activate();
+                Y.lp.app.links.check_valid_lp_links();
+            });
+
+            Y.on('lp:context:web_link:changed', function(e) {
+                  window.location = e.new_value;
+            });
+        });
+        //]]>
+    </script>
+    <script id="base-helper-functions" type="text/javascript">
+         //<![CDATA[
+        // This code is pulled from lp.js that needs to be available on every
+        // request. Pulling here to get it outside the scope of the YUI block.
+        function setFocusByName(name) {
+            // Focus the first element matching the given name which can be focused.
+            var nodes = document.getElementsByName(name);
+            var i, node;
+            for (i = 0; i < nodes.length; i++) {
+                node = nodes[i];
+                if (node.focus) {
+                    try {
+                        // Trying to focus a hidden element throws an error in IE8.
+                        if (node.offsetHeight !== 0) {
+                            node.focus();
+                        }
+                    } catch (e) {
+                        LPJS.use('console', function(Y) {
+                            Y.log('In setFocusByName(<' +
+                                node.tagName + ' type=' + node.type + '>): ' + e);
+                        });
+                    }
+                    break;
+                }
+            }
+        }
+
+        function selectWidget(widget_name, event) {
+          if (event && (event.keyCode === 9 || event.keyCode === 13)) {
+              // Avoid firing if user is tabbing through or simply pressing
+              // enter to submit the form.
+              return;
+          }
+          document.getElementById(widget_name).checked = true;
+        }
+        //]]>
+    </script>
+
+    
+      
+    
+  </head>
+
+  <body id="document" itemscope="" itemtype="http://schema.org/WebPage" class="tab-overview
+      main_only
+      public
+      yui3-skin-sam">
+          
+          
+          
+    <div class="yui-d0">
+      <div id="locationbar" class="login-logout">
+        
+
+<div id="logincontrol"><a href="https://launchpad.net/ubuntu/+source/postgresql-16/16.15-0ubuntu0.24.04.1/+login">Log in / Register</a></div>
+
+
+
+      </div><!--id="locationbar"-->
+
+      <div id="watermark" class="watermark-apps-portlet">
+        <div>
+          <a href="https://launchpad.net/ubuntu"><img alt="" width="64" height="64" src="https://launchpadlibrarian.net/606381979/CoF%2064px.png" /></a>
+        </div>
+        <div class="wide">
+          <h2 id="watermark-heading"><a href="https://launchpad.net/ubuntu">Ubuntu</a><br /><a href="https://launchpad.net/ubuntu/+source/postgresql-16">postgresql-16 package</a></h2>
+        </div>
+        
+  <!-- Application Menu -->
+  <ul class="facetmenu">
+    
+      <li class="overview active"><a href="https://launchpad.net/ubuntu/+source/postgresql-16">Overview</a></li>
+      
+      
+    
+    
+      
+      <li class="branches"><a href="https://code.launchpad.net/ubuntu/+source/postgresql-16">Code</a></li>
+      
+    
+    
+      
+      <li class="bugs"><a href="https://bugs.launchpad.net/ubuntu/+source/postgresql-16">Bugs</a></li>
+      
+    
+    
+      
+      
+      <li class="specifications disabled-tab"><span>Blueprints</span></li>
+    
+    
+      
+      <li class="translations"><a href="https://translations.launchpad.net/ubuntu/+source/postgresql-16">Translations</a></li>
+      
+    
+    
+      
+      <li class="answers"><a href="https://answers.launchpad.net/ubuntu/+source/postgresql-16">Answers</a></li>
+      
+    
+  </ul>
+
+      </div>
+
+      
+        <div id="maincontent" class="yui-main">
+          <div class="yui-b" dir="ltr">
+            <div class="context-publication">
+              <h1>postgresql-16 16.15-0ubuntu0.24.04.1 source package in Ubuntu</h1>
+              
+
+              <div id="registration" class="registering">
+                
+              </div>
+            </div>
+
+            
+            <div id="request-notifications">
+              
+            </div>
+
+            
+              <div>
+
+  <div id="source-changelog" class="top-portlet">
+    <h2>Changelog</h2>
+    
+
+  <pre class="changelog" id="postgresql-16_16.15-0ubuntu0.24.04.1">postgresql-16 (16.15-0ubuntu0.24.04.1) noble-security; urgency=medium
+
+  * New upstream version (LP: <a href="/bugs/2153489" class="bug-link">#2153489</a>)
+
+    + A dump/restore is not required for those running 16.X.
+
+    + However, the first three security entries below describe configuration
+      adjustments and data cleanups that you may need to make after updating.
+
+    + Also, if you use contrib/btree_gist or contrib/ltree, you may need to
+      reindex indexes made with those extensions; see the relevant entries
+      below.
+
+    + Also, if you are upgrading from a version earlier than 16.10, see those
+      release notes as well please.
+
+    + Restrict logical decoding output plugins to the set specified by a new
+      server parameter output_plugin_libraries
+
+      Previously, a replication user could select any loadable library for
+      logical decoding, allowing exploits of various sorts. To allow locking
+      this down without breaking setups that worked before, introduce a
+      whitelist of allowed output plugins.
+
+      By default, only the output plugins shipped as part of PostgreSQL
+      (pgoutput and test_decoding) are included in output_plugin_libraries.
+      Installations that rely on other output plugins must add them after
+      updating the server. (CVE-2026-6471)
+
+    + Fix contrib/pgcrypto&#x27;s PGP encryption to detect unsupported ciphers
+
+      Previously, if OpenSSL rejected the requested cipher (for example,
+      because it is running in FIPS mode, or the legacy provider hasn&#x27;t been
+      loaded), pgcrypto failed to notice the failure and simply XOR&#x27;d the
+      non-encrypted block with the plaintext, rendering the “encryption”
+      trivially breakable. This will typically occur with deprecated or
+      non-FIPS cipher algorithms (cipher-algo=blowfish/bf, twofish, cast5, or
+      3des).
+
+      By default, pgcrypto will now fail to decrypt any messages that were
+      affected in this way. To allow retrieval of such data, a new option
+      ignore-cipher-failure has been added to pgp_pub_decrypt() and
+      pgp_sym_decrypt(). Setting ignore-cipher-failure=1 will restore their
+      previous behavior, allowing the faulty encryption wrapper to be stripped
+      off:
+
+      Once the affected messages are identified and stripped of their
+      wrappers, they can then be re-encrypted with a modern algorithm. It is
+      important however that the behavior of OpenSSL be the same as it was
+      when the faulty messages were created: if the set of unsupported
+      algorithms is not the same, this approach will not work. See the
+      documentation for ignore-cipher-failure. (CVE-2026-14663)
+
+    + Fix psql to skip in-line data following a scripted COPY ... FROM STDIN
+      command, even if the COPY fails before sending PGRES_COPY_IN
+
+      Previously, if a COPY command failed at startup (for instance, because
+      the target table doesn&#x27;t exist) psql would not realize that and would
+      proceed to read the following in-line data as SQL commands. In the best
+      case that&#x27;s wrong and in the worst case it&#x27;s a SQL-injection hazard.
+      Teach psql to recognize syntactically-valid COPY ... FROM STDIN commands
+      and to skip data on its own authority if the server doesn&#x27;t respond with
+      PGRES_COPY_IN.
+
+      While this fix is unlikely to affect any production SQL scripts, test
+      scripts might intentionally exercise failing COPY ... FROM STDIN
+      commands. Those will need to gain a \. data terminator line after each
+      such command. (CVE-2026-6464)
+
+    + Cross-check the output row type of a portal running EXECUTE or FETCH
+
+      EXECUTE and FETCH use two portals: an outer one for the statement
+      itself, and an inner one running the query being executed on its behalf.
+      It was previously possible to make the declared row types of the two
+      portals diverge, leading to server memory disclosure and arbitrary code
+      execution. (CVE-2026-16239)
+
+    + Fix buffer overrun with long time zone abbreviation in to_char()
+
+      This can easily crash the server, and exploits leading to arbitrary code
+      execution have been reported. (CVE-2026-14669)
+
+    + Fix buffer overrun in regexp match/split functions
+
+      If passed invalidly-encoded data, these functions could write past the
+      end of their conversion buffer. (CVE-2026-14664)
+
+    + Harden the ascii() function against invalid input
+
+      By supplying invalidly-encoded input, this function could be coaxed to
+      read and return a few bytes of data that it shouldn&#x27;t. In assert-enabled
+      builds, its assertions could be triggered too. (CVE-2026-18024)
+
+    + Fix multirange type handling in pg_restore_attribute_stats()
+
+      pg_restore_attribute_stats() treated multirange types just like their
+      underlying range type. This works correctly for the bounds histogram,
+      but it was wrong for all the other statistics kinds. (CVE-2026-16238)
+
+    + Make scalarineqsel() check that a constant it expects to be of type tid
+      actually is
+
+      This expectation will hold for all the built-in operators that use this
+      estimator, but a maliciously-constructed operator could violate it,
+      leading to a crash or server memory disclosure. (CVE-2026-14668)
+
+    + Harden tsvector and tsquery code against overly long values (both
+      individual lexemes and total vector/query length)
+
+      The documented limits were not enforced in all code paths.
+      (CVE-2026-14662)
+
+    + Fix various places that mistakenly assumed they would not have to deal
+      with more than FUNC_MAX_ARGS function arguments
+
+      Notably, the server&#x27;s actual limit on the number of arguments to an
+      aggregate function is FUNC_MAX_ARGS - 1, but the parser failed to
+      enforce that, creating hazards downstream. (CVE-2026-14679)
+
+    + Reject calls from SQL to functions that take or return type internal
+
+      The existing defenses against doing this have been shown to be
+      insufficient, so add more explicit checks. (CVE-2026-14680)
+
+    + Preserve the ownership of extended statistics objects when they are
+      rebuilt by ALTER TABLE
+
+      Previously, the role running ALTER TABLE gained ownership of such
+      objects, but that seems inappropriate. (CVE-2026-6469)
+
+    + When deparsing an EXTRACT() function call, quote the field name if
+      needed
+
+      The parser accepts any string literal as a field name in EXTRACT(),
+      deferring validation to execution. If the call is stored and deparsed
+      (for example during pg_dump), the string body was regurgitated verbatim,
+      allowing SQL injection. (CVE-2026-15741)
+
+    + Check for USAGE privilege on data types in places that formerly failed
+      to check that
+
+      CREATE TYPE AS RANGE did not check, nor did ALTER TABLE OF, nor did
+      commands that create stored expressions. These omissions allowed roles
+      without USAGE privilege to nonetheless create objects depending on the
+      type, possibly blocking the type&#x27;s owner from changing the type later.
+      (CVE-2026-6470)
+
+    + Invalidate role-dependent cached plans after role changes
+
+      Role membership, role attribute, and database ownership changes may
+      impact the expected behavior of row-level security policies, but
+      previously we&#x27;d continue to use cached plans that were made according to
+      the old state of affairs. (CVE-2026-14666)
+
+    + Reject GSSEncRequest after direct SSL connection
+
+      After establishing a TLS-encrypted connection, the server would still
+      accept a request for GSSAPI encryption. If that succeeded, the
+      connection would proceed using TLS encryption, but it would look like a
+      GSS connection to the pg_hba rules. Thus, a pg_hba policy intending to
+      disallow TLS would not be enforced correctly. (CVE-2026-14681)
+
+    + Make mock SCRAM authentication secrets more plausible
+
+      If a SCRAM login is attempted against a role that doesn&#x27;t exist or
+      doesn&#x27;t have a SCRAM secret, we generate a mock secret and carry out the
+      authentication handshake anyway, to avoid revealing these facts to an
+      attacker. But the mock secret was made with a fixed iteration count,
+      which in itself can be an observable response discrepancy. Use the
+      configuration setting scram_iterations instead, to make the mock secret
+      look more like the installation&#x27;s real secrets. (CVE-2026-14672)
+
+    + Fix out-of-bounds writes in ecpg applications caused by invalid bytea
+      data received from the server
+
+      ecpg assumed without checking that any bytea value must begin with \x. A
+      broken or malicious server might send a string shorter than 2 bytes,
+      resulting in memory clobber in the application. (CVE-2026-16241)
+
+    + Do not do backquote expansion on the argument of psql&#x27;s \unrestrict
+      command
+
+      This oversight in the fix for CVE-2025-8714 allows a malicious server to
+      inject shell commands into plain-text dump output that will be run at
+      restore time on the machine running psql, the exact scenario that
+      CVE-2025-8714 intended to prevent. (CVE-2026-18408)
+
+    + Remove pg_dump&#x27;s assumption that pg_proc.protrftypes cannot have more
+      than FUNC_MAX_ARGS entries
+
+      Since there could be entries for both input and output arguments, it&#x27;s
+      feasible for this array&#x27;s length to exceed FUNC_MAX_ARGS (which
+      constrains only input arguments). Even if that were not so, pg_dump
+      cannot assume that the server was built with the same value of
+      FUNC_MAX_ARGS that it has. An overrun would lead to a memory clobber
+      inside pg_dump. (CVE-2026-19385)
+
+    + Harden PL/Perl against “tied” Perl arrays and hashes
+
+      A tied object that doesn&#x27;t behave like a regular one could lead to
+      memory overwrite, or to constructing a corrupt result array (which would
+      likely cause problems later). (CVE-2026-14670)
+
+    + Fix integer overflows in memory-allocation calculations in PL/Perl and
+      PL/Tcl
+
+      This is the same type of problem as CVE-2026-6473, just in a different
+      part of the code, and is fixed in the same way. (CVE-2026-14677)
+
+    + Ensure that contrib/amcheck functions restrict search_path before
+      executing index expressions
+
+      Because amcheck will run such index expressions as the owner of their
+      tables, a caller could potentially hijack search_path-dependent
+      functions to run arbitrary code as the table owner. By default this is
+      not a vulnerability because only superusers are allowed to call amcheck
+      functions; but if that privilege was granted out, it created a larger
+      hazard than the documentation suggests. (CVE-2026-14673)
+
+    + Fix integer overflows in contrib/fuzzystrmatch&#x27;s levenshtein() and
+      levenshtein_less_equal() functions
+
+      Passing large cost values to these functions could cause integer
+      overflows, thereby producing nonsensical results, and even causing
+      out-of-bounds writes in some cases. (CVE-2026-15742)
+
+    + Fix buffer overrun in contrib/pg_stat_statements
+
+      Query normalization didn&#x27;t accurately account for the amount of space
+      the normalized string would require. (CVE-2026-14676)
+
+    + Fix datatype error in contrib/pg_trgm&#x27;s GiST picksplit function
+
+      This mistake resulted in reading past the end of the buffer, typically
+      causing bad split decisions; but a crash could ensue if you&#x27;re very
+      unlucky. (CVE-2026-14678)
+
+    + Remove the plan cache in contrib/refint
+
+      This caching behavior has several serious bugs, notably that
+      check_foreign_key() embeds the new key values in its cascade-UPDATE
+      queries, so a cached plan reuses the originally-needed values rather
+      than the key values that should be used. The simplest solution is to
+      remove it. (CVE-2026-14671)
+
+    + Details about these and many further changes can be found at:
+      https://www.postgresql.org/docs/16/release-16-15.html.
+
+  * d/postgresql-16.NEWS: update NEWS file.
+
+  * d/p/extension_destdir: refresh patch.
+
+ -- Guilherme Puida Moreira &lt;email address hidden&gt;  Thu, 13 Aug 2026 16:12:43 -0300</pre>
+
+
+
+  </div>
+
+  <div class="yui-g">
+
+   <div class="yui-u first">
+    <div id="upload-details" class="portlet">
+      <h2>Upload details</h2>
+      <div class="two-column-list">
+        <dl>
+          <dt>Uploaded by:</dt>
+            <dd>
+             <a href="/~puida" class="sprite person">Guilherme Puida Moreira</a>
+             <time title="2026-08-19 11:24:31 UTC" datetime="2026-08-19T11:24:31.218231+00:00">on 2026-08-19</time>
+            </dd>
+        </dl>
+        <dl>
+          <dt>Sponsored by:</dt>
+            <dd>
+              <a href="/~mdeslaur" class="sprite person">Marc Deslauriers</a>
+            </dd>
+        </dl>
+        <dl>
+          <dt>Uploaded to:</dt>
+            <dd>
+              <a href="/ubuntu/noble">Noble</a>
+            </dd>
+        </dl>
+
+        <dl>
+          <dt>Original maintainer:</dt>
+            <dd><a href="/~ubuntu-devel-discuss-lists" class="sprite team">Ubuntu Developers</a></dd>
+        </dl>
+        <dl>
+          <dt>Architectures:</dt>
+            <dd>any all</dd>
+        </dl>
+        <dl>
+          <dt>Section:</dt>
+            <dd>database</dd>
+        </dl>
+        <dl>
+          <dt>Urgency:</dt>
+            <dd>Medium Urgency</dd>
+        </dl>
+      </div>
+    </div> <!-- upload-details-->
+   </div> <!-- yui-u -->
+
+   <div class="yui-u">
+    <div id="source-publishing" class="portlet">
+      <h2>
+        <span class="see-all">
+          <a href="+publishinghistory">See full publishing history</a>
+        </span>
+        Publishing
+      </h2>
+      <table class="listing">
+       <thead>
+        <tr>
+         <th>Series</th>
+         <th>Pocket</th>
+         <th>Published</th>
+         <th>Component</th>
+         <th>Section</th>
+        </tr>
+       </thead>
+       <tbody>
+         <tr>
+          <td>
+            <a href="/ubuntu/noble">Noble</a>
+          </td>
+          <td>updates</td>
+          <td><time title="2026-08-20 18:55:14 UTC" datetime="2026-08-20T18:55:14.184025+00:00">on 2026-08-20</time></td>
+          <td>main</td>
+          <td>misc</td>
+         </tr>
+         <tr>
+          <td>
+            <a href="/ubuntu/noble">Noble</a>
+          </td>
+          <td>security</td>
+          <td><time title="2026-08-20 11:35:48 UTC" datetime="2026-08-20T11:35:48.423044+00:00">on 2026-08-20</time></td>
+          <td>main</td>
+          <td>misc</td>
+         </tr>
+       </tbody>
+      </table>
+    </div> <!-- source-publishing -->
+   </div> <!-- yui-u -->
+
+   <div class="yui-u">
+    <div id="source-builds" class="portlet">
+      <h2>Builds</h2>
+      
+        <p><a href="/ubuntu/noble">Noble</a>:
+          
+            <img width="14" height="14" alt="[FULLYBUILT]" title="Successfully built" src="/@@/build-success" />
+            <a href="/~ubuntu-security-proposed/+archive/ubuntu/ppa/+build/33517303">amd64</a>
+            
+              
+            
+          
+          
+            <img width="14" height="14" alt="[FULLYBUILT]" title="Successfully built" src="/@@/build-success" />
+            <a href="/~ubuntu-security-proposed/+archive/ubuntu/ppa/+build/33517304">arm64</a>
+            
+              
+            
+          
+          
+            <img width="14" height="14" alt="[FULLYBUILT]" title="Successfully built" src="/@@/build-success" />
+            <a href="/~ubuntu-security-proposed/+archive/ubuntu/ppa/+build/33517305">armhf</a>
+            
+              
+            
+          
+          
+            <img width="14" height="14" alt="[FULLYBUILT]" title="Successfully built" src="/@@/build-success" />
+            <a href="/~ubuntu-security-proposed/+archive/ubuntu/ppa/+build/33517306">i386</a>
+            
+              
+            
+          
+          
+            <img width="14" height="14" alt="[FULLYBUILT]" title="Successfully built" src="/@@/build-success" />
+            <a href="/~ubuntu-security-proposed/+archive/ubuntu/ppa/+build/33517307">ppc64el</a>
+            
+              
+            
+          
+          
+            <img width="14" height="14" alt="[FULLYBUILT]" title="Successfully built" src="/@@/build-success" />
+            <a href="/~ubuntu-security-proposed/+archive/ubuntu/ppa/+build/33517308">riscv64</a>
+            
+              
+            
+          
+          
+            <img width="14" height="14" alt="[FULLYBUILT]" title="Successfully built" src="/@@/build-success" />
+            <a href="/~ubuntu-security-proposed/+archive/ubuntu/ppa/+build/33517309">s390x</a>
+            
+              
+            
+          
+        </p>
+      
+    </div> <!-- source-builds -->
+   </div> <!-- yui-u -->
+
+  </div> <!-- yui-g -->
+
+  <div id="source-files" class="portlet">
+   <h2>Downloads</h2>
+   
+  <table class="wide listing">
+  <thead>
+    <tr>
+    <th>File</th>
+    <th>Size</th>
+    <th>SHA-256 Checksum</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      
+        <td>
+          <a class="sprite download" href="https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/postgresql-16/16.15-0ubuntu0.24.04.1/postgresql-16_16.15.orig.tar.gz">postgresql-16_16.15.orig.tar.gz</a>
+        </td>
+        <td>31.6 MiB</td>
+        <td>4f200ca23dfb120ff9838f13ce06014aad1d3c432d16ee9f93ab2000c0eeef7b</td>
+      
+      
+    </tr>
+    <tr>
+      
+        <td>
+          <a class="sprite download" href="https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/postgresql-16/16.15-0ubuntu0.24.04.1/postgresql-16_16.15-0ubuntu0.24.04.1.debian.tar.xz">postgresql-16_16.15-0ubuntu0.24.04.1.debian.tar.xz</a>
+        </td>
+        <td>42.7 KiB</td>
+        <td>8a7e856540a2722259d1c43948e8d810fba8ce9bfe161fb686b537adce9be652</td>
+      
+      
+    </tr>
+    <tr>
+      
+        <td>
+          <a class="sprite download" href="https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/postgresql-16/16.15-0ubuntu0.24.04.1/postgresql-16_16.15-0ubuntu0.24.04.1.dsc">postgresql-16_16.15-0ubuntu0.24.04.1.dsc</a>
+        </td>
+        <td>4.2 KiB</td>
+        <td>b0efc56f3d6530672eef604e4b0fc4637892b563d319e571d70de5e49d254ffd</td>
+      
+      
+    </tr>
+  </tbody>
+  </table>
+  
+
+
+
+   
+
+  <div id="diff-for-16.15-0ubuntu0.24.04.1">
+
+    <h3>Available diffs</h3>
+
+    <ul>
+       <li><a href="http://launchpadlibrarian.net/873926044/postgresql-16_16.14-0ubuntu0.24.04.1_16.15-0ubuntu0.24.04.1.diff.gz">diff from 16.14-0ubuntu0.24.04.1 to 16.15-0ubuntu0.24.04.1</a> (1.6 MiB)</li>
+    </ul>
+
+  </div>
+
+
+
+
+   <p>
+     <a href="http://launchpadlibrarian.net/873918356/postgresql-16_16.15-0ubuntu0.24.04.1_source.changes">
+       View changes file
+     </a>
+   </p>
+   
+  </div> <!-- source-files -->
+
+  <div id="source-binaries" class="portlet">
+   <h2>Binary packages built by this source</h2>
+   <div class="two-column-list">
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libecpg-compat3">libecpg-compat3</a>:
+        older version of run-time library for ECPG programs
+      </dt>
+        <dd><p>&nbsp;The libecpg_compat shared library is used by programs built with ecpg.<br />
+&nbsp;(Embedded PostgreSQL for C).<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libecpg-compat3-dbgsym">libecpg-compat3-dbgsym</a>:
+        debug symbols for libecpg-compat3
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libecpg-dev">libecpg-dev</a>:
+        development files for ECPG (Embedded PostgreSQL for C)
+      </dt>
+        <dd><p>&nbsp;This package contains the necessary files to build ECPG (Embedded<br />
+&nbsp;PostgreSQL for C) programs.  It includes the development libraries<br />
+&nbsp;and the preprocessor program ecpg.<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.<br />
+&nbsp;.<br />
+&nbsp;Install this package if you want to write C programs with SQL statements<br />
+&nbsp;embedded in them (rather than run by an external process).</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libecpg-dev-dbgsym">libecpg-dev-dbgsym</a>:
+        debug symbols for libecpg-dev
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libecpg6">libecpg6</a>:
+        run-time library for ECPG programs
+      </dt>
+        <dd><p>&nbsp;The libecpg shared library is used by programs built with ECPG<br />
+&nbsp;(Embedded PostgreSQL for C).<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libecpg6-dbgsym">libecpg6-dbgsym</a>:
+        debug symbols for libecpg6
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libpgtypes3">libpgtypes3</a>:
+        shared library libpgtypes for PostgreSQL 16
+      </dt>
+        <dd><p>&nbsp;The libpgtypes shared library is used by programs built with ecpg.<br />
+&nbsp;(Embedded PostgreSQL for C).<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libpgtypes3-dbgsym">libpgtypes3-dbgsym</a>:
+        debug symbols for libpgtypes3
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libpq-dev">libpq-dev</a>:
+        header files for libpq5 (PostgreSQL library)
+      </dt>
+        <dd><p>&nbsp;Header files and static library for compiling C programs to link<br />
+&nbsp;with the libpq library in order to communicate with a PostgreSQL<br />
+&nbsp;database backend.<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libpq5">libpq5</a>:
+        PostgreSQL C client library
+      </dt>
+        <dd><p>&nbsp;libpq is a C library that enables user programs to communicate with<br />
+&nbsp;the PostgreSQL database server.  The server can be on another machine<br />
+&nbsp;and accessed through TCP/IP.  This version of libpq is compatible<br />
+&nbsp;with servers from PostgreSQL 8.2 or later.<br />
+&nbsp;.<br />
+&nbsp;This package contains the run-time library, needed by packages using<br />
+&nbsp;libpq.<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/libpq5-dbgsym">libpq5-dbgsym</a>:
+        debug symbols for libpq5
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-16">postgresql-16</a>:
+        The World's Most Advanced Open Source Relational Database
+      </dt>
+        <dd><p>&nbsp;PostgreSQL, also known as Postgres, is a free and open-source relational<br />
+&nbsp;database management system (RDBMS) emphasizing extensibility and SQL<br />
+&nbsp;compliance. It features transactions with Atomicity, Consistency, Isolation,<br />
+&nbsp;Durability (ACID) properties, automatically updatable views, materialized<br />
+&nbsp;views, triggers, foreign keys, and stored procedures. It is designed to handle<br />
+&nbsp;a range of workloads, from single machines to data warehouses or Web services<br />
+&nbsp;with many concurrent users.<br />
+&nbsp;.<br />
+&nbsp;This package provides the database server for PostgreSQL 16.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-16-dbgsym">postgresql-16-dbgsym</a>:
+        debug symbols for postgresql-16
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-client-16">postgresql-client-16</a>:
+        front-end programs for PostgreSQL 16
+      </dt>
+        <dd><p>&nbsp;This package contains client and administrative programs for<br />
+&nbsp;PostgreSQL: these are the interactive terminal client psql and<br />
+&nbsp;programs for creating and removing users and databases.<br />
+&nbsp;.<br />
+&nbsp;This is the client package for PostgreSQL 16. If you install<br />
+&nbsp;PostgreSQL 16 on a standalone machine, you need the server package<br />
+&nbsp;postgresql-16, too. On a network, you can install this package on<br />
+&nbsp;many client machines, while the server package may be installed on<br />
+&nbsp;only one machine.<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-client-16-dbgsym">postgresql-client-16-dbgsym</a>:
+        debug symbols for postgresql-client-16
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-doc-16">postgresql-doc-16</a>:
+        documentation for the PostgreSQL database management system
+      </dt>
+        <dd><p>&nbsp;This package contains all README files, user manual, and examples for<br />
+&nbsp;PostgreSQL 16. The manual is in HTML format.<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-plperl-16">postgresql-plperl-16</a>:
+        PL/Perl procedural language for PostgreSQL 16
+      </dt>
+        <dd><p>&nbsp;PL/Perl enables an SQL developer to write procedural language functions<br />
+&nbsp;for PostgreSQL 16 in Perl.  You need this package if you have any<br />
+&nbsp;PostgreSQL 16 functions that use the languages plperl or plperlu.<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-plperl-16-dbgsym">postgresql-plperl-16-dbgsym</a>:
+        debug symbols for postgresql-plperl-16
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-plpython3-16">postgresql-plpython3-16</a>:
+        PL/Python 3 procedural language for PostgreSQL 16
+      </dt>
+        <dd><p>&nbsp;PL/Python 3 enables an SQL developer to write procedural language functions<br />
+&nbsp;for PostgreSQL 16 in Python 3.  You need this package if you have any<br />
+&nbsp;PostgreSQL 16 functions that use the languages plpython3 or plpython3u.<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-plpython3-16-dbgsym">postgresql-plpython3-16-dbgsym</a>:
+        debug symbols for postgresql-plpython3-16
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-pltcl-16">postgresql-pltcl-16</a>:
+        PL/Tcl procedural language for PostgreSQL 16
+      </dt>
+        <dd><p>&nbsp;PL/Tcl enables an SQL developer to write procedural language functions<br />
+&nbsp;for PostgreSQL 16 in Tcl.  You need this package if you have any<br />
+&nbsp;PostgreSQL 16 functions that use the languages pltcl or pltclu.<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-pltcl-16-dbgsym">postgresql-pltcl-16-dbgsym</a>:
+        debug symbols for postgresql-pltcl-16
+      </dt>
+        <dd></dd>
+     </dl>
+     <dl>
+      <dt>
+        <a class="sprite package-binary" href="/ubuntu/noble/+package/postgresql-server-dev-16">postgresql-server-dev-16</a>:
+        development files for PostgreSQL 16 server-side programming
+      </dt>
+        <dd><p>&nbsp;Header files for compiling SSI code to link into PostgreSQL&#x27;s backend; for<br />
+&nbsp;example, for C functions to be called from SQL.<br />
+&nbsp;.<br />
+&nbsp;This package also contains the Makefiles necessary for building add-on<br />
+&nbsp;modules of PostgreSQL, which would otherwise have to be built in the<br />
+&nbsp;PostgreSQL source-code tree.<br />
+&nbsp;.<br />
+&nbsp;PostgreSQL is an object-relational SQL database management system.</p></dd>
+     </dl>
+   </div>
+  </div> <!-- source-binaries -->
+
+</div>
+            
+            
+          </div><!-- yui-b -->
+        </div><!-- yui-main -->
+
+        
+          <!-- yui-b side -->
+        
+      <!-- yui-t4 -->
+
+      
+  <div id="footer" class="footer">
+  <a class="crawler" href="/?crawler-bait=true" hidden inert>Home</a>
+    <div class="lp-arcana">
+        <div class="lp-branding">
+          <a href="https://launchpad.net/"><img src="/@@/launchpad-footer-logo.svg" alt="Launchpad" width="65" height="18" /></a>
+          &nbsp;&bull;&nbsp;
+          <a href="https://launchpad.net/+tour">Take the tour</a>
+          &nbsp;&bull;&nbsp;
+          <a href="https://documentation.ubuntu.com/launchpad/">Read the guide</a>
+          &nbsp;
+          <form id="globalsearch" method="get" accept-charset="UTF-8" action="https://launchpad.net/+search">
+            <input type="search" id="search-text" name="field.text" />
+            <input type="image" src="/@@/search" style="vertical-align:5%" alt="Search Launchpad" />
+          </form>
+        </div>
+        
+  
+
+    </div>
+
+    <div class="colophon">
+      &copy; 2004
+      <a href="http://canonical.com/">Canonical&nbsp;Ltd.</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://ubuntu.com/legal/launchpad-terms-of-service">Terms of use</a>
+      &nbsp;&bull;&nbsp;
+      <a href="https://www.ubuntu.com/legal/dataprivacy">Data privacy</a>
+      &nbsp;&bull;&nbsp;
+      <a href="/feedback">Contact Launchpad Support</a>
+      
+      &nbsp;&bull;&nbsp;
+      <a href="http://blog.launchpad.net/">Blog</a>
+      
+	&nbsp;&bull;&nbsp;
+	<a href="https://canonical.com/careers">Careers</a>
+      
+      &nbsp;&bull;&nbsp;
+      <a href="https://status.canonical.com/">System status</a>
+      <span id="lp-version">
+      &nbsp;&bull;&nbsp;
+        f0ec40f
+        
+        
+        (<a href="https://documentation.ubuntu.com/launchpad/developer/how-to/get-source-code/">Get the code!</a>)
+      </span>
+    </div>
+  </div>
+
+    </div><!-- yui-d0-->
+
+    
+  
+  
+  <script id="json-cache-script">LP.cache = {"related_features": {}};</script>
+
+    
+  
+
+    
+  </body>
+
+
+  <!--
+    Facet name: overview
+    Page type: main_only
+    Has global search: True
+    Has application tabs: True
+    Has side portlets: False
+
+    At least 49 queries/external actions issued in 0.48 seconds
+
+    Features: {'profiling.enabled': None, 'hard_timeout': '5000', 'js.yui_version': None, 'app.mainsite_only.canonical_url': None, 'app.maintenance_message': None, 'baselayout.careers_link.disabled': None, 'visible_render_time': None}
+
+    rf0ec40f
+
+    -->
+
+</html>
+

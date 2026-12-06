@@ -1,0 +1,6 @@
+{
+  "observed_at_utc": "2026-12-05T02:36:19.489330+00:00",
+  "reason": "git diff --check flagged CRLF in newly appended rows as trailing whitespace",
+  "historical_prefix_preserved": true,
+  "change": "New rows only: normalize CRLF to LF. Event contents, order and original historical prefix unchanged."
+}

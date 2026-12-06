@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "-O",
+    "/tmp/raggard-resume-05/native/evaluation/dependencies/native_notices/test_inventory.py",
+    "EvidenceControls.test_dpkg_diversions_are_evidence_not_package_names"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "NATIVE_COLLECTOR": "/tmp/raggard-resume-05/native/docs/phase0/execution/resume-05/native/pre-fix/diversion-inventory.py"
+  },
+  "exit_code": 1,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "4e03597c0c6fd3c9dcecf5088f88cde155d049b01627a0fd073795ebc96cb121"
+}

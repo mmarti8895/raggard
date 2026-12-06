@@ -1,0 +1,24 @@
+{
+  "observed_at_utc": "2026-12-05T03:14:24.423457+00:00",
+  "scope": "Public discovery and public verification keys only; zero OAuth grants or model calls",
+  "results": [
+    {
+      "url": "https://auth.openai.com/.well-known/openid-configuration",
+      "status": 200,
+      "final_url": "https://auth.openai.com/.well-known/openid-configuration",
+      "bytes": 1471,
+      "sha256": "bc865039c089c73158b6f9eb6ccb7c8f7b8dc3c143b8a61121fc27def34a5973"
+    },
+    {
+      "url": "https://auth.openai.com/.well-known/jwks.json",
+      "status": 200,
+      "final_url": "https://auth.openai.com/.well-known/jwks.json",
+      "bytes": 4080,
+      "sha256": "a462267c0d8009ca43a009370c88d31c585eb956f8282b1d6a534af939a0b321",
+      "public_key_count": 4,
+      "key_types": [
+        "RSA"
+      ]
+    }
+  ]
+}

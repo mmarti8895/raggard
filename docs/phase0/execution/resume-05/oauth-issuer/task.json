@@ -1,0 +1,77 @@
+{
+  "id": "RG-P0-OAUTH-ISSUER-05",
+  "requirement_refs": [
+    "FR-10",
+    "CORE-015",
+    "CORE-016",
+    "CORE-017"
+  ],
+  "dependencies": [
+    "Reviewed diagnostics evaluator fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+    "Approved scoped issuer contract ac2fd72eee4b890093a1c1a315103ca558baf06c1ee864503cbe02282ceab5b0"
+  ],
+  "scope": "Recognize optional callback iss and require exact decoded equality to the pinned issuer.",
+  "non_goals": [
+    "General unknown-parameter tolerance",
+    "Requiring issuer on previously accepted callbacks",
+    "Changes to other guards, limits, endpoints, dependencies or billing",
+    "Real login, provider calls, model calls or credential access"
+  ],
+  "status": "implemented_offline_verified_pending_independent_review",
+  "acceptance_criteria": [
+    "Absent or exact issuer succeeds through actual listener and CLI",
+    "Returning registrations and matched denials remain compatible",
+    "Wrong, empty, duplicate, malformed and lookalike issuer responses do not exchange",
+    "Wrong state, replay and expiry remain rejected",
+    "Unknown parameters remain rejected",
+    "No callback data enters diagnostics",
+    "Historical design hashes remain intact with a separate scoped-contract reference",
+    "Existing OAuth and memory regressions pass"
+  ],
+  "verification_commands": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python -I -m unittest discover -s evaluation/oauth/tests -v",
+    "/tmp/raggard-resume-02/candidate-venv/bin/python -I -m unittest discover -s evaluation/oauth -p test_memory_guard.py -v",
+    "git diff --check"
+  ],
+  "results": {
+    "oauth_tests_passed": 54,
+    "oauth_test_seconds": 18.543,
+    "memory_tests_passed": 7,
+    "memory_test_seconds": 1.624,
+    "red_behavior_tests": 5,
+    "red_assertion_failures": 20,
+    "red_synthetic_cli_tests": 1,
+    "red_synthetic_cli_failures": 1,
+    "synthetic_cli_exact": "authorized_catalog, confirmed cleanup, zero inference writes",
+    "synthetic_cli_absent": "authorized_catalog, confirmed cleanup, zero inference writes",
+    "external_provider_or_model_calls": 0,
+    "real_credentials_accessed": false
+  },
+  "principles_applied": {
+    "Model the Domain": "Retain the existing pending attempt and typed rejection category; add no session or credential framework.",
+    "Test Behavior, Not Implementation": "Verify real listener replies, network dispatch boundaries, persisted receipts and actual subprocess CLI behavior."
+  },
+  "source_reference": "https://www.rfc-editor.org/rfc/rfc9207#section-2.4",
+  "files_sha256": {
+    "evaluation/oauth/oauth_eval.py": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada",
+    "evaluation/oauth/tests/test_oauth_eval.py": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5",
+    "evaluation/oauth/README.md": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+  },
+  "evidence_sha256": {
+    "plan.md": "e8be5394a52f71f2ddce8065877bd34f8a1649b6b5bac48503bc3f8a62890eea",
+    "red-tests.log": "1b2ac474ff9934bb954f22555f487c150622188b30acdfdb90cfb824a003abcf",
+    "red-synthetic-cli.log": "5e460b48b7dfae721638637dd5aded2bab4a4122431d14315df0ea1c3d7949db",
+    "green-oauth-tests.log": "ed496921888a97be428db765e055ad2f4164344b7d3951e034b7a3fa1380b5e7",
+    "green-memory-tests.log": "949c57223c5155d5037c2505351f834e55e1a62a200ee4c30142d592c1aee218",
+    "synthetic-cli-exact-receipt.json": "303e831e04cdd634b77d900f6baf2e66d8d01432cb73cd50de69864f1878b92a",
+    "synthetic-cli-absent-receipt.json": "c7e981bf24783ef0b18b35affdb062075d839bedd67dd834ceb40c894df0f2c6",
+    "scope-verification.json": "1bfc142999398c4a0d0a19bb891361a9ca7e10e9e50bf4689e8286d3feaea54f",
+    "implementation.patch": "3e0fa7d413c3c78383f5bb2670e7d72dc02392e2f26cc7a551fa0fa092eaf6fc"
+  },
+  "unchanged_memory_guard_sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2",
+  "remaining": [
+    "Fresh independent security review",
+    "Lead integration",
+    "Fresh live authorization-only retry after review; no expired attempt reuse"
+  ]
+}

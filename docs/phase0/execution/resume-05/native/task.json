@@ -1,0 +1,65 @@
+{
+  "id": "RG-P0-DEPS-NATIVE-05",
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-GATE-ARCH",
+    "RG-P0-DEPS-ARTIFACTS-02",
+    "RG-P0-DEPS-LICENSES-03"
+  ],
+  "status": "bounded_evidence_ready_for_independent_review",
+  "scope": [
+    "Offline native ELF, direct loader candidates, host ownership and notice evidence for retained evaluation artifacts."
+  ],
+  "non_goals": [
+    "Dependency adoption, legal approval, complete SBOM, advisory scan, static-native closure, actual runtime linkage, service startup, package installation, model calls."
+  ],
+  "acceptance_criteria": [
+    "Exact retained manifest and artifact bytes bound to inspection records.",
+    "Safe bounded archive inspection without executing or importing candidate code.",
+    "Direct ELF edges and ambiguous/missing candidates stay distinct from runtime linkage.",
+    "Notice texts, composite expressions and embedded DSPy identities preserved with unresolved approval.",
+    "Meaningful negative controls and raw command evidence independently reproducible."
+  ],
+  "verification_commands": [
+    [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/native_notices/test_inventory.py"
+    ],
+    [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/native_notices/inventory.py",
+      "--archives",
+      "/tmp/raggard-resume-02/native-archives",
+      "--native-root",
+      "/tmp/raggard-resume-02/native-root",
+      "--native-manifest",
+      "docs/phase0/execution/resume-02/native-artifacts.json",
+      "--wheel-inventory",
+      "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json",
+      "--wheels",
+      "/tmp/raggard-resume-02/artifacts/wheels",
+      "--evidence-dir",
+      "docs/phase0/execution/resume-05/native/run-03"
+    ]
+  ],
+  "completion_evidence": [
+    "verification-evidence.json",
+    "run-03/inventory.json",
+    "self-check.json"
+  ],
+  "remaining_work": [
+    "Independent review and lead integration.",
+    "Static/vendored source correspondence, broader native/runtime/model/image scans and product license/distribution acceptance."
+  ]
+}

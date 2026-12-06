@@ -1,0 +1,52 @@
+{
+  "observed_at_utc": "2026-12-05T04:54:55.578574+00:00",
+  "checks": [
+    {
+      "path": "evaluation/dependencies/cache_containment/qualify.py",
+      "syntax": "passed",
+      "trailing_whitespace_lines": []
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/test_qualification.py",
+      "syntax": "passed",
+      "trailing_whitespace_lines": []
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/worker.py",
+      "syntax": "passed",
+      "trailing_whitespace_lines": []
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/qualify.py",
+      "matches_actual_run_source": true,
+      "sha256": "a2a1489fe6bb9080ac2fa9b7318d1c9611729f49a8815e3a8aed8a2f0935f338"
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/worker.py",
+      "matches_actual_run_source": true,
+      "sha256": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "matches_actual_run_source": true,
+      "sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stdout.log",
+      "matches_recorded_output": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stderr.log",
+      "matches_recorded_output": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stdout.log",
+      "matches_recorded_output": true
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stderr.log",
+      "matches_recorded_output": true
+    }
+  ],
+  "independent_review": "not yet run; lead owns fresh review"
+}

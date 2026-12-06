@@ -1,0 +1,239 @@
+{
+  "source_inventory": "docs/phase0/execution/resume-05/native/run-03/inventory.json",
+  "source_inventory_sha256": "a6c424ac86994f37b6cd9d3adbe50009b0d881f7d711d34fcf0bc59b47963205",
+  "retained_deb_control_fields": [
+    {
+      "bytes": 151262,
+      "control_fields": "Package: libpq5\nVersion: 16.15-0ubuntu0.24.04.1\nArchitecture: amd64\nSource: postgresql-16\nDepends: libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libldap2 (>= 2.6.2), libssl3t64 (>= 3.0.0)\n",
+      "filename": "libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "identity": "deb:libpq5@16.15-0ubuntu0.24.04.1",
+      "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1"
+    },
+    {
+      "bytes": 15610426,
+      "control_fields": "Package: postgresql-16\nVersion: 16.15-0ubuntu0.24.04.1\nArchitecture: amd64\nDepends: locales | locales-all, postgresql-client-16, postgresql-common (>= 252~), ssl-cert, tzdata, debconf (>= 0.5) | debconf-2.0, libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgssapi-krb5-2 (>= 1.14+dfsg), libicu74 (>= 74.1-1~), libldap2 (>= 2.6.2), libllvm17t64, liblz4-1 (>= 0.0~r130), libpam0g (>= 0.99.7.1), libpq5 (>= 16~~), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), libstdc++6 (>= 5.2), libsystemd0, libuuid1 (>= 2.16), libxml2 (>= 2.7.4), libxslt1.1 (>= 1.1.25), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)\n",
+      "filename": "postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "identity": "deb:postgresql-16@16.15-0ubuntu0.24.04.1",
+      "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666"
+    },
+    {
+      "bytes": 1301302,
+      "control_fields": "Package: postgresql-client-16\nVersion: 16.15-0ubuntu0.24.04.1\nArchitecture: amd64\nSource: postgresql-16\nDepends: libpq5 (>= 16.15), postgresql-client-common (>= 182~), sensible-utils, libc6 (>= 2.38), liblz4-1 (>= 0.0~r127), libreadline8t64 (>= 6.0), libssl3t64 (>= 3.0.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)\n",
+      "filename": "postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "identity": "deb:postgresql-client-16@16.15-0ubuntu0.24.04.1",
+      "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac"
+    }
+  ],
+  "host_copyright_anchors": [
+    {
+      "artifact": "host:libc6:i386",
+      "member": "/usr/share/doc/libc6/copyright",
+      "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265",
+      "bytes": 26462,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libssl3t64:i386",
+      "member": "/usr/share/doc/libssl3t64/copyright",
+      "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+      "bytes": 2543,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libgcc-s1:i386",
+      "member": "/usr/share/doc/libgcc-s1/copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+      "bytes": 69004,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libgssapi-krb5-2:i386",
+      "member": "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+      "bytes": 63047,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libicu74:i386",
+      "member": "/usr/share/doc/libicu74/copyright",
+      "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68",
+      "bytes": 2214,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libldap2:i386",
+      "member": "/usr/share/doc/libldap2/copyright",
+      "sha256": "b4081907f0d9a4110736fa6540dc8ca9d7d60a20878b5d78f84916cc04907bdc",
+      "bytes": 62837,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:liblz4-1:i386",
+      "member": "/usr/share/doc/liblz4-1/copyright",
+      "sha256": "d3be0f43fe14da244f97c451bbae789c0acf868612598a69f5f22a289abeca40",
+      "bytes": 3275,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libselinux1:i386",
+      "member": "/usr/share/doc/libselinux1/copyright",
+      "sha256": "864f1bb189f609075d580b8c4aada16d85a44546884f1687989e1cacc8c56751",
+      "bytes": 1957,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libstdc++6:i386",
+      "member": "/usr/share/doc/libstdc++6/copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+      "bytes": 69004,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libsystemd0:i386",
+      "member": "/usr/share/doc/libsystemd0/copyright",
+      "sha256": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3",
+      "bytes": 12776,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libxml2:i386",
+      "member": "/usr/share/doc/libxml2/copyright",
+      "sha256": "ee746b96cfa5be73c3ea3e4cfb1285e9b315d4c9267f99b2ee9c5d911d9fe3f4",
+      "bytes": 3067,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:zlib1g:i386",
+      "member": "/usr/share/doc/zlib1g/copyright",
+      "sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6",
+      "bytes": 2927,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libzstd1:i386",
+      "member": "/usr/share/doc/libzstd1/copyright",
+      "sha256": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49",
+      "bytes": 5389,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libc6:amd64",
+      "member": "/usr/share/doc/libc6/copyright",
+      "sha256": "d3c95b56fa33e28b57860580f0baf4e4f4de2a268a2b80f1d031a5191bade265",
+      "bytes": 26462,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libssl3t64:amd64",
+      "member": "/usr/share/doc/libssl3t64/copyright",
+      "sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+      "bytes": 2543,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libgcc-s1:amd64",
+      "member": "/usr/share/doc/libgcc-s1/copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+      "bytes": 69004,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libgssapi-krb5-2:amd64",
+      "member": "/usr/share/doc/libgssapi-krb5-2/copyright",
+      "sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+      "bytes": 63047,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libicu74:amd64",
+      "member": "/usr/share/doc/libicu74/copyright",
+      "sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68",
+      "bytes": 2214,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libldap2:amd64",
+      "member": "/usr/share/doc/libldap2/copyright",
+      "sha256": "b4081907f0d9a4110736fa6540dc8ca9d7d60a20878b5d78f84916cc04907bdc",
+      "bytes": 62837,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:liblz4-1:amd64",
+      "member": "/usr/share/doc/liblz4-1/copyright",
+      "sha256": "d3be0f43fe14da244f97c451bbae789c0acf868612598a69f5f22a289abeca40",
+      "bytes": 3275,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libpam0g:amd64",
+      "member": "/usr/share/doc/libpam0g/copyright",
+      "sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+      "bytes": 9477,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libreadline8t64:amd64",
+      "member": "/usr/share/doc/libreadline8t64/copyright",
+      "sha256": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866",
+      "bytes": 4314,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libselinux1:amd64",
+      "member": "/usr/share/doc/libselinux1/copyright",
+      "sha256": "864f1bb189f609075d580b8c4aada16d85a44546884f1687989e1cacc8c56751",
+      "bytes": 1957,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libstdc++6:amd64",
+      "member": "/usr/share/doc/libstdc++6/copyright",
+      "sha256": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79",
+      "bytes": 69004,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libsystemd0:amd64",
+      "member": "/usr/share/doc/libsystemd0/copyright",
+      "sha256": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3",
+      "bytes": 12776,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libuuid1:amd64",
+      "member": "/usr/share/doc/libuuid1/copyright",
+      "sha256": "3492fb92cb56cf517d9a899828b4f989038421a38736e49e5525ffbd33196eab",
+      "bytes": 23160,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libxml2:amd64",
+      "member": "/usr/share/doc/libxml2/copyright",
+      "sha256": "ee746b96cfa5be73c3ea3e4cfb1285e9b315d4c9267f99b2ee9c5d911d9fe3f4",
+      "bytes": 3067,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libxslt1.1:amd64",
+      "member": "/usr/share/doc/libxslt1.1/copyright",
+      "sha256": "4b82c8dd6e55001a5921bea1d6db20be5c51e5976d892e870324026c23f37b6f",
+      "bytes": 3282,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:zlib1g:amd64",
+      "member": "/usr/share/doc/zlib1g/copyright",
+      "sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6",
+      "bytes": 2927,
+      "license_approval": "unreviewed"
+    },
+    {
+      "artifact": "host:libzstd1:amd64",
+      "member": "/usr/share/doc/libzstd1/copyright",
+      "sha256": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49",
+      "bytes": 5389,
+      "license_approval": "unreviewed"
+    }
+  ]
+}

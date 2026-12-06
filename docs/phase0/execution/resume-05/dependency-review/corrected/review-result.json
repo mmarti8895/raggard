@@ -1,0 +1,18 @@
+{
+  "review_id": "RG-P0-DEPS-REVIEW-05-CORRECTED",
+  "status": "DONE",
+  "scope": "corrected frozen PG evaluator and tests only",
+  "final_source_sha256": "7663601fa90a4b895d00704f7e9b09f34c085a1d5c3db1995ba483b84f47999a",
+  "live_verified_source_sha256": "7c752814b1eec246b577994e301c7bd9477c759ce8094bacb93937703d01280f",
+  "observed_verifier_defects": 3,
+  "closed_verifier_defects": 3,
+  "unresolved_findings": [],
+  "tests_19_exit_code": 0,
+  "live_cases": 13,
+  "interruption_evaluator_exit_code": 143,
+  "owned_servers_cleaned": true,
+  "dependency_acceptance": "withheld",
+  "fresh_changed_source_adversarial_child": false,
+  "external_review": "disabled",
+  "gate_edits": "none; report-only"
+}

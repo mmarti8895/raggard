@@ -1,0 +1,51 @@
+test_archive_traversal_member_rejected (__main__.ArtifactCliTests.test_archive_traversal_member_rejected) ... FAIL
+test_corrupt_bytes_rejected_even_with_optimization (__main__.ArtifactCliTests.test_corrupt_bytes_rejected_even_with_optimization) ... FAIL
+test_mismatched_package_name_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_package_name_rejected_even_with_optimization) ... FAIL
+test_mismatched_version_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_version_rejected_even_with_optimization) ... FAIL
+test_missing_license_evidence_stays_unresolved (__main__.ArtifactCliTests.test_missing_license_evidence_stays_unresolved) ... FAIL
+test_valid_artifact_positive_control_without_import (__main__.ArtifactCliTests.test_valid_artifact_positive_control_without_import) ... ok
+
+======================================================================
+FAIL: test_archive_traversal_member_rejected (__main__.ArtifactCliTests.test_archive_traversal_member_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 70, in test_archive_traversal_member_rejected
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_corrupt_bytes_rejected_even_with_optimization (__main__.ArtifactCliTests.test_corrupt_bytes_rejected_even_with_optimization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 48, in test_corrupt_bytes_rejected_even_with_optimization
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_mismatched_package_name_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_package_name_rejected_even_with_optimization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 53, in test_mismatched_package_name_rejected_even_with_optimization
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_mismatched_version_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_version_rejected_even_with_optimization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 58, in test_mismatched_version_rejected_even_with_optimization
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_missing_license_evidence_stays_unresolved (__main__.ArtifactCliTests.test_missing_license_evidence_stays_unresolved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py", line 63, in test_missing_license_evidence_stays_unresolved
+    self.assertEqual(result.returncode, 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.302s
+
+FAILED (failures=5)

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/cache/summarize_trace.py", line 31, in <module>
+    raise RuntimeError("Disabled-cache scenario accessed cache storage: " + run["scenario"])
+RuntimeError: Disabled-cache scenario accessed cache storage: disabled-sync

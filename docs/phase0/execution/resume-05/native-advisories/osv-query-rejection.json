@@ -1,0 +1,7 @@
+{
+  "status": "automatic_approval_rejected",
+  "action": "POST exact source package/version inventory to https://api.osv.dev/v1/querybatch",
+  "reason": "The command sends the host exact package inventory and versions to api.osv.dev, an untrusted external destination; primary Ubuntu advisory research did not authorize exporting that metadata to a third-party endpoint.",
+  "effect": "Escalated retry was not executed. The preceding sandbox attempt failed DNS before connecting. No API inventory upload occurred.",
+  "alternative": "Fetch static public Canonical Noble OVAL files without package parameters and match locally."
+}

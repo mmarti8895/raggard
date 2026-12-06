@@ -1,0 +1,959 @@
+{
+  "argv": [
+    "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+    "--native-root",
+    "/tmp/raggard-resume-02/native-root",
+    "--native-manifest",
+    "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-02/native-artifacts.json",
+    "--evidence-dir",
+    "/tmp/raggard-resume-05/pg-lab/review-gstack-02"
+  ],
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "command_output_bytes_per_stream": 65536,
+    "cpu_seconds": 60,
+    "file_bytes": 268435456,
+    "live_cases_seconds": 45,
+    "lock_timeout_ms": 2000,
+    "max_connections": 8,
+    "nproc": 2830,
+    "open_files": 256,
+    "stalled_child_seconds": 3,
+    "statement_timeout_ms": 5000,
+    "user_threads_observed": 2766
+  },
+  "cases": [
+    {
+      "bound": 1,
+      "catalogs": [
+        {
+          "iteration": 0,
+          "server_statements": []
+        },
+        {
+          "iteration": 10,
+          "server_statements": [
+            [
+              "_pg3_0",
+              "SELECT $1::int"
+            ]
+          ]
+        },
+        {
+          "iteration": 20,
+          "server_statements": [
+            [
+              "_pg3_0",
+              "SELECT $1::int"
+            ]
+          ]
+        }
+      ],
+      "errors": 0,
+      "expected": "pass",
+      "id": "prepared-valid-0",
+      "samples": [
+        {
+          "iteration": 0,
+          "server_count": 0
+        },
+        {
+          "iteration": 10,
+          "server_count": 1
+        },
+        {
+          "iteration": 20,
+          "server_count": 1
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "bound": 0,
+      "catalogs": [
+        {
+          "iteration": 0,
+          "server_statements": []
+        },
+        {
+          "iteration": 10,
+          "server_statements": [
+            [
+              "_pg3_0",
+              ";"
+            ],
+            [
+              "_pg3_1",
+              ";"
+            ],
+            [
+              "_pg3_2",
+              ";"
+            ],
+            [
+              "_pg3_3",
+              ";"
+            ],
+            [
+              "_pg3_4",
+              ";"
+            ],
+            [
+              "_pg3_5",
+              ";"
+            ],
+            [
+              "_pg3_6",
+              ";"
+            ],
+            [
+              "_pg3_7",
+              ";"
+            ],
+            [
+              "_pg3_8",
+              ";"
+            ],
+            [
+              "_pg3_9",
+              ";"
+            ]
+          ]
+        },
+        {
+          "iteration": 20,
+          "server_statements": [
+            [
+              "_pg3_0",
+              ";"
+            ],
+            [
+              "_pg3_1",
+              ";"
+            ],
+            [
+              "_pg3_10",
+              ";"
+            ],
+            [
+              "_pg3_11",
+              ";"
+            ],
+            [
+              "_pg3_12",
+              ";"
+            ],
+            [
+              "_pg3_13",
+              ";"
+            ],
+            [
+              "_pg3_14",
+              ";"
+            ],
+            [
+              "_pg3_15",
+              ";"
+            ],
+            [
+              "_pg3_16",
+              ";"
+            ],
+            [
+              "_pg3_17",
+              ";"
+            ],
+            [
+              "_pg3_18",
+              ";"
+            ],
+            [
+              "_pg3_19",
+              ";"
+            ],
+            [
+              "_pg3_2",
+              ";"
+            ],
+            [
+              "_pg3_3",
+              ";"
+            ],
+            [
+              "_pg3_4",
+              ";"
+            ],
+            [
+              "_pg3_5",
+              ";"
+            ],
+            [
+              "_pg3_6",
+              ";"
+            ],
+            [
+              "_pg3_7",
+              ";"
+            ],
+            [
+              "_pg3_8",
+              ";"
+            ],
+            [
+              "_pg3_9",
+              ";"
+            ]
+          ]
+        }
+      ],
+      "errors": 0,
+      "expected": "behavior_failure",
+      "id": "prepared-empty-0",
+      "samples": [
+        {
+          "iteration": 0,
+          "server_count": 0
+        },
+        {
+          "iteration": 10,
+          "server_count": 10
+        },
+        {
+          "iteration": 20,
+          "server_count": 20
+        }
+      ],
+      "status": "behavior_failure"
+    },
+    {
+      "bound": 0,
+      "catalogs": [
+        {
+          "iteration": 0,
+          "server_statements": []
+        },
+        {
+          "iteration": 10,
+          "server_statements": []
+        },
+        {
+          "iteration": 20,
+          "server_statements": []
+        }
+      ],
+      "errors": 0,
+      "expected": "pass",
+      "id": "prepared-empty-None",
+      "samples": [
+        {
+          "iteration": 0,
+          "server_count": 0
+        },
+        {
+          "iteration": 10,
+          "server_count": 0
+        },
+        {
+          "iteration": 20,
+          "server_count": 0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "bound": 0,
+      "catalogs": [
+        {
+          "iteration": 0,
+          "server_statements": []
+        },
+        {
+          "iteration": 10,
+          "server_statements": [
+            [
+              "_pg3_0",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_1",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_2",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_3",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_4",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_5",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_6",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_7",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_8",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_9",
+              "SELECT 1 / 0"
+            ]
+          ]
+        },
+        {
+          "iteration": 20,
+          "server_statements": [
+            [
+              "_pg3_0",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_1",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_10",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_11",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_12",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_13",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_14",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_15",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_16",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_17",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_18",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_19",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_2",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_3",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_4",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_5",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_6",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_7",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_8",
+              "SELECT 1 / 0"
+            ],
+            [
+              "_pg3_9",
+              "SELECT 1 / 0"
+            ]
+          ]
+        }
+      ],
+      "errors": 20,
+      "expected": "behavior_failure",
+      "id": "prepared-error-0",
+      "samples": [
+        {
+          "iteration": 0,
+          "server_count": 0
+        },
+        {
+          "iteration": 10,
+          "server_count": 10
+        },
+        {
+          "iteration": 20,
+          "server_count": 20
+        }
+      ],
+      "status": "behavior_failure"
+    },
+    {
+      "bound": 0,
+      "catalogs": [
+        {
+          "iteration": 0,
+          "server_statements": []
+        },
+        {
+          "iteration": 10,
+          "server_statements": []
+        },
+        {
+          "iteration": 20,
+          "server_statements": []
+        }
+      ],
+      "errors": 20,
+      "expected": "pass",
+      "id": "prepared-error-None",
+      "samples": [
+        {
+          "iteration": 0,
+          "server_count": 0
+        },
+        {
+          "iteration": 10,
+          "server_count": 0
+        },
+        {
+          "iteration": 20,
+          "server_count": 0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "backend_pid": 3063755,
+      "expected": "pass",
+      "id": "pool-cancel-waiting",
+      "observation": {
+        "events": [
+          "blocked",
+          "cancelled",
+          "reused",
+          "closed"
+        ],
+        "pending_tasks": [],
+        "reused_value": 42
+      },
+      "reused_pid": 3063755,
+      "stats": {
+        "connections_ms": 4,
+        "connections_num": 1,
+        "pool_available": 0,
+        "pool_max": 1,
+        "pool_min": 1,
+        "pool_size": 1,
+        "requests_errors": 1,
+        "requests_num": 3,
+        "requests_queued": 1,
+        "requests_wait_ms": 10,
+        "requests_waiting": 0,
+        "usage_ms": 11
+      },
+      "status": "pass"
+    },
+    {
+      "backend_pid": 3063756,
+      "expected": "pass",
+      "id": "pool-cancel-query",
+      "observation": {
+        "events": [
+          "blocked",
+          "cancelled",
+          "reused",
+          "closed"
+        ],
+        "pending_tasks": [],
+        "reused_value": 42
+      },
+      "reused_pid": 3063756,
+      "stats": {
+        "connections_ms": 4,
+        "connections_num": 1,
+        "pool_available": 0,
+        "pool_max": 1,
+        "pool_min": 1,
+        "pool_size": 1,
+        "requests_num": 2,
+        "requests_waiting": 0,
+        "usage_ms": 8
+      },
+      "status": "pass"
+    },
+    {
+      "expected": "behavior_failure",
+      "id": "marker-reset-False-normal",
+      "samples": [
+        {
+          "backend_pid": 3063759,
+          "marker": "synthetic-tenant-a",
+          "phase": "set"
+        },
+        {
+          "backend_pid": 3063759,
+          "marker": "synthetic-tenant-a",
+          "phase": "reused"
+        }
+      ],
+      "status": "behavior_failure"
+    },
+    {
+      "expected": "pass",
+      "id": "marker-reset-True-normal",
+      "samples": [
+        {
+          "backend_pid": 3063760,
+          "marker": "synthetic-tenant-a",
+          "phase": "set"
+        },
+        {
+          "backend_pid": 3063760,
+          "marker": "",
+          "phase": "reused"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "expected": "pass",
+      "id": "marker-reset-True-error",
+      "samples": [
+        {
+          "backend_pid": 3063761,
+          "marker": "synthetic-tenant-a",
+          "phase": "set"
+        },
+        {
+          "backend_pid": 3063761,
+          "marker": "",
+          "phase": "reused"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "expected": "pass",
+      "id": "marker-reset-True-cancel",
+      "samples": [
+        {
+          "backend_pid": 3063762,
+          "marker": "synthetic-tenant-a",
+          "phase": "set"
+        },
+        {
+          "backend_pid": 3063762,
+          "marker": "",
+          "phase": "reused"
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "events": [
+        {
+          "event": "accepted_startup",
+          "first_eight_bytes": "0000002b00030000"
+        },
+        {
+          "event": "main_error"
+        },
+        {
+          "event": "cancellation_snapshot",
+          "workers": [
+            {
+              "cancelling": 1,
+              "done": false,
+              "name": "rgpg05-stalled-worker-0"
+            }
+          ]
+        }
+      ],
+      "expected": "behavior_failure",
+      "id": "stalled-unclosed",
+      "process": {
+        "argv": [
+          "prlimit",
+          "--as=1073741824",
+          "--cpu=60",
+          "--nofile=256",
+          "--nproc=2830",
+          "--fsize=268435456",
+          "--",
+          "/tmp/raggard-resume-02/candidate-venv/bin/python",
+          "-I",
+          "-B",
+          "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+          "--stalled-child",
+          "/tmp/raggard-resume-05/pg-lab/review-gstack-02/stalled-unclosed"
+        ],
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+          "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+        },
+        "exit_code": -15,
+        "output_limited": false,
+        "seconds": 3.018,
+        "stderr": "stalled-unclosed.stderr",
+        "stderr_sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17",
+        "stdout": "stalled-unclosed.stdout",
+        "stdout_sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698",
+        "timed_out": true
+      },
+      "status": "behavior_failure"
+    },
+    {
+      "events": [
+        {
+          "event": "accepted_startup",
+          "first_eight_bytes": "0000002b00030000"
+        },
+        {
+          "event": "main_error"
+        },
+        {
+          "event": "cancellation_snapshot",
+          "workers": [
+            {
+              "cancelling": 0,
+              "done": false,
+              "name": "rgpg05-stalled-worker-0"
+            }
+          ]
+        },
+        {
+          "event": "explicit_close"
+        },
+        {
+          "event": "error_propagated"
+        }
+      ],
+      "expected": "pass",
+      "id": "stalled-managed",
+      "process": {
+        "argv": [
+          "prlimit",
+          "--as=1073741824",
+          "--cpu=60",
+          "--nofile=256",
+          "--nproc=2830",
+          "--fsize=268435456",
+          "--",
+          "/tmp/raggard-resume-02/candidate-venv/bin/python",
+          "-I",
+          "-B",
+          "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+          "--stalled-child",
+          "/tmp/raggard-resume-05/pg-lab/review-gstack-02/stalled-managed",
+          "--managed"
+        ],
+        "environment": {
+          "LANG": "C.UTF-8",
+          "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+          "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+        },
+        "exit_code": 0,
+        "output_limited": false,
+        "seconds": 1.023,
+        "stderr": "stalled-managed.stderr",
+        "stderr_sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7",
+        "stdout": "stalled-managed.stdout",
+        "stdout_sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242",
+        "timed_out": false
+      },
+      "status": "pass"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=2830",
+        "--fsize=268435456",
+        "--",
+        "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/initdb",
+        "-D",
+        "/tmp/raggard-resume-05/pg-lab/review-gstack-02/data",
+        "-L",
+        "/tmp/raggard-resume-02/native-root/usr/share/postgresql/16",
+        "--no-locale",
+        "--encoding=UTF8",
+        "--auth-local=trust",
+        "--auth-host=reject",
+        "--username=raggard_eval",
+        "--data-checksums",
+        "--no-clean"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+        "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "output_limited": false,
+      "seconds": 0.806,
+      "stderr": "init.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "init.stdout",
+      "stdout_sha256": "dd67f47ed7ceef00c874a87a4059046fbc115e51629b9dd4deefe2e9daec3463",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=2830",
+        "--fsize=268435456",
+        "--",
+        "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/pg_ctl",
+        "-D",
+        "/tmp/raggard-resume-05/pg-lab/review-gstack-02/data",
+        "-l",
+        "/tmp/raggard-resume-05/pg-lab/review-gstack-02/postgres.log",
+        "-o",
+        "-c listen_addresses='' -c unix_socket_directories=/tmp/raggard-resume-05/pg-lab/review-gstack-02/socket -c unix_socket_permissions=0700 -c shared_buffers=32MB -c max_connections=8 -c jit=off -c work_mem=4MB -c max_parallel_workers=0 -c statement_timeout=5000 -c lock_timeout=2000 -c idle_in_transaction_session_timeout=5000 -c timezone=UTC -p 55433",
+        "-w",
+        "-t",
+        "10",
+        "start"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+        "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "output_limited": false,
+      "seconds": 0.118,
+      "stderr": "start.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "start.stdout",
+      "stdout_sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=2830",
+        "--fsize=268435456",
+        "--",
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+        "--stalled-child",
+        "/tmp/raggard-resume-05/pg-lab/review-gstack-02/stalled-unclosed"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+        "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+      },
+      "exit_code": -15,
+      "output_limited": false,
+      "seconds": 3.018,
+      "stderr": "stalled-unclosed.stderr",
+      "stderr_sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17",
+      "stdout": "stalled-unclosed.stdout",
+      "stdout_sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698",
+      "timed_out": true
+    },
+    {
+      "argv": [
+        "prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=2830",
+        "--fsize=268435456",
+        "--",
+        "/tmp/raggard-resume-02/candidate-venv/bin/python",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+        "--stalled-child",
+        "/tmp/raggard-resume-05/pg-lab/review-gstack-02/stalled-managed",
+        "--managed"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+        "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "output_limited": false,
+      "seconds": 1.023,
+      "stderr": "stalled-managed.stderr",
+      "stderr_sha256": "381854f9a7511b1985f2e1063b8d9bf7a71d0e911974b5d9be43144998d41ef7",
+      "stdout": "stalled-managed.stdout",
+      "stdout_sha256": "5dc9c0ebcec7c4f9958bbdf3939a34805d4799caf4f6b359e87f4f8145e0c242",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/pg_ctl",
+        "-D",
+        "/tmp/raggard-resume-05/pg-lab/review-gstack-02/data",
+        "-m",
+        "fast",
+        "-w",
+        "-t",
+        "10",
+        "stop"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+        "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "output_limited": false,
+      "seconds": 0.103,
+      "stderr": "stop.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "stop.stdout",
+      "stdout_sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+      "timed_out": false
+    }
+  ],
+  "dependency_acceptance": "withheld",
+  "identity": {
+    "implementation": "python",
+    "libpq": 160015,
+    "libpq_sha256": "b4ba0da9e51354cf40a599e787f0942c98fc268cf29b51806c62770d8f2a2a71",
+    "loaded_libpq": [
+      "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "postgres_sha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "python_executable": "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "python_sources": [
+      {
+        "path": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/psycopg/_preparing.py",
+        "sha256": "6a0b8fd83c42d4a5abf0692d26a8522711cf0fedb2d2aa261e61b76344791fd2",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+        "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+      },
+      {
+        "path": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/psycopg/connection.py",
+        "sha256": "a48a08f029475493192dfa7bbb4ceff5c1d5104d0e8ec3b3f68bbd1237c2e482",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+        "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+      },
+      {
+        "path": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/psycopg/connection_async.py",
+        "sha256": "29a0a9cb0bc4a70d0d0065d72cb50f7304599ac3b741e187f9c8f2f33501d49b",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+        "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+      },
+      {
+        "path": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/psycopg_pool/pool_async.py",
+        "sha256": "cf4480a4e181fe16a5e65114ab6f8afa3b2e17a8d0b8064b1e8575924b917fbb",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+        "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37"
+      }
+    ],
+    "server": [
+      "160015",
+      null,
+      "raggard_eval"
+    ]
+  },
+  "limitations": [
+    "Synthetic session markers are not RLS or authorization.",
+    "No namespace, pgvector, checkpoint durability or performance acceptance.",
+    "Resource limits are evaluation bounds, not OS isolation proof."
+  ],
+  "native_artifacts": [
+    {
+      "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 151262,
+      "extract_exit_code": 0,
+      "package": "libpq5",
+      "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+      "stderr": "",
+      "stdout": "",
+      "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    },
+    {
+      "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 15610426,
+      "extract_exit_code": 0,
+      "package": "postgresql-16",
+      "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+      "stderr": "",
+      "stdout": "",
+      "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    },
+    {
+      "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 1301302,
+      "extract_exit_code": 0,
+      "package": "postgresql-client-16",
+      "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+      "stderr": "",
+      "stdout": "",
+      "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    }
+  ],
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "script_sha256": "5ec9270029273a76e43537fee73217d15ff9d430a805ad6ee7a98b08501422af",
+  "shutdown": {
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "started_utc": "2026-12-05T04:51:54.514907+00:00",
+  "status": "expected_observations",
+  "task_id": "RG-P0-DEPS-PG-05"
+}

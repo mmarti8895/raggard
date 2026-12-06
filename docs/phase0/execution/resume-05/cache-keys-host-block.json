@@ -1,0 +1,11 @@
+{
+  "observed_at_utc": "2026-12-05T05:33:09.024699+00:00",
+  "unit": "RG-P0-DEPS-CACHE-KEYS-05",
+  "status": "BLOCKED",
+  "stage": "Delegated read-only design request",
+  "observed_tool_result": "Native subagent errored: content flagged for possible cybersecurity risk.",
+  "effect": "No implementation or key-path experiment ran. Do not treat it as qualified.",
+  "response": "Do not retry the blocked payload work through another tool. Continue separate read-only native advisory evidence.",
+  "assessment_sha256": "60f6b9671f4167c8ee42fe78a3cae3e4ad43298efd0b2d54ac66c7461f3df4e6",
+  "scope": "This is a host subagent safety filter, not a test failure or an approval-review rejection."
+}

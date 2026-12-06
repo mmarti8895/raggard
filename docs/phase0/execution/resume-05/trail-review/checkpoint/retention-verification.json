@@ -1,0 +1,21 @@
+{
+  "retention_map_sha256": "7dcd20159aee0348d9fd12e17f71c82b5c1b996dea6def5d7edeb0216ec90619",
+  "files_checked": 70,
+  "mismatches": [],
+  "closed_finding": "TRAIL-01",
+  "receipt_mapping": {
+    "live_13_cases": {
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-live-01/evidence.json",
+      "exact_original_hash": true
+    },
+    "live_interruption": {
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/result.json",
+      "exact_original_hash": true
+    },
+    "live_interruption_evidence": {
+      "retained": "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/review-corrected-interruption-01/cluster/evidence.json",
+      "exact_original_hash": true
+    }
+  },
+  "closed": true
+}

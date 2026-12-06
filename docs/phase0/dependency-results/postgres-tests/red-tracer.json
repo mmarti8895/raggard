@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py",
+    "--socket-directory",
+    "/tmp/raggard-resume-02/pgsocket",
+    "--port",
+    "55432",
+    "--database",
+    "postgres",
+    "--user",
+    "raggard_eval",
+    "--expected-store-version",
+    "3.1.1",
+    "--control-site",
+    "/tmp/raggard-resume-02/postgres-tests/control-site",
+    "--test",
+    "SyncNamespaceTests.test_dotted_batch_rejection_preserves_victim"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "started_at_utc": "2026-12-05T02:19:35.754205+00:00",
+  "elapsed_seconds": 0.8920211909862701,
+  "exit_code": 1,
+  "output": "Traceback (most recent call last):\n  File \"/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py\", line 281, in <module>\n    print(\"ENVIRONMENT_JSON \" + json.dumps(environment(), sort_keys=True), flush=True)\n                                           ^^^^^^^^^^^^^\n  File \"/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py\", line 260, in environment\n    with psycopg.connect(DSN, autocommit=True, row_factory=dict_row) as connection:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/psycopg/connection.py\", line 126, in connect\n    raise last_ex.with_traceback(None)\npsycopg.OperationalError: connection is bad: connection to server on socket \"/tmp/raggard-resume-02/pgsocket/.s.PGSQL.55432\" failed: Operation not permitted\n\tIs the server running locally and accepting connections on that socket?\n"
+}

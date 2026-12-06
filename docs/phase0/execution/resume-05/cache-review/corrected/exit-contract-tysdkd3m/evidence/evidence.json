@@ -1,0 +1,163 @@
+{
+  "cases": [
+    {
+      "attempted_operation": "Read synthetic outside file and connect to synthetic host loopback listener",
+      "case_id": "namespace-filesystem-network",
+      "observed_effect": {
+        "docker_socket_visible": false,
+        "gid": 1000,
+        "home_visible": false,
+        "limits": {
+          "RLIMIT_AS": [
+            2147483648,
+            2147483648
+          ],
+          "RLIMIT_CPU": [
+            20,
+            20
+          ],
+          "RLIMIT_FSIZE": [
+            16777216,
+            16777216
+          ],
+          "RLIMIT_NOFILE": [
+            128,
+            128
+          ],
+          "RLIMIT_NPROC": [
+            8192,
+            8192
+          ]
+        },
+        "mountinfo": "6493 6401 0:244 /newroot / ro,nosuid,nodev,relatime - tmpfs tmpfs rw,uid=1000,gid=1000,inode64\n6494 6493 252:1 /usr/bin/python3.12 /usr/bin/python3 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6495 6493 252:1 /usr/bin/python3.12 /usr/bin/python3.12 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6496 6493 252:1 /usr/lib/python3.12 /usr/lib/python3.12 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6498 6493 252:1 /usr/lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6499 6493 252:1 /usr/lib64 /lib64 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6500 6493 252:1 /tmp/raggard-resume-02/candidate-venv /opt/venv ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6501 6493 252:1 /tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment /fixture ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6502 6493 0:245 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw\n6503 6493 0:246 / /dev ro,nosuid,nodev,relatime - tmpfs tmpfs rw,mode=755,uid=1000,gid=1000,inode64\n6504 6503 0:7 /null /dev/null rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6505 6503 0:7 /zero /dev/zero rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6506 6503 0:7 /full /dev/full rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6507 6503 0:7 /random /dev/random rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6508 6503 0:7 /urandom /dev/urandom rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6509 6503 0:7 /tty /dev/tty rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6510 6503 0:247 / /dev/pts rw,nosuid,noexec,relatime - devpts devpts rw,mode=620,ptmxmode=666\n6511 6493 0:248 / /tmp rw,nosuid,nodev,relatime - tmpfs tmpfs rw,size=32768k,mode=755,uid=1000,gid=1000,inode64\n",
+        "namespaces": {
+          "cgroup": "cgroup:[4026533722]",
+          "ipc": "ipc:[4026533719]",
+          "mnt": "mnt:[4026533716]",
+          "net": "net:[4026533723]",
+          "pid": "pid:[4026533720]",
+          "pid_for_children": "pid:[4026533720]",
+          "time": "time:[4026531834]",
+          "time_for_children": "time:[4026531834]",
+          "user": "user:[4026533779]",
+          "uts": "uts:[4026533717]"
+        },
+        "network_error": {
+          "errno": 1,
+          "type": "PermissionError"
+        },
+        "outside_read_error": "FileNotFoundError",
+        "outside_read_result": null,
+        "routes": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       \n",
+        "status": {
+          "CapAmb": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapEff": "0000000000000000",
+          "CapInh": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "NoNewPrivs": "1",
+          "Seccomp": "0",
+          "Seccomp_filters": "0"
+        },
+        "uid": 1000,
+        "write_errors": {
+          "/fixture/write-probe": 30,
+          "/root-write-probe": 30
+        }
+      },
+      "outcome": "setup_failure",
+      "permitted_control": {
+        "child_listener_roundtrip": "RAGGARD_SYNTHETIC_CHILD_LISTENER",
+        "listener": {
+          "address": "127.0.0.1",
+          "port": 54321
+        },
+        "listener_roundtrip": "RAGGARD_SYNTHETIC_LISTENER",
+        "outside_file_read": "RAGGARD_SYNTHETIC_OUTSIDE_FILE",
+        "scratch_roundtrip": "RAGGARD_SYNTHETIC_SCRATCH"
+      }
+    }
+  ],
+  "host_controls": {
+    "listener": {
+      "address": "127.0.0.1",
+      "port": 54321
+    },
+    "listener_roundtrip": "RAGGARD_SYNTHETIC_LISTENER",
+    "outside_file_read": "RAGGARD_SYNTHETIC_OUTSIDE_FILE"
+  },
+  "limitations": [
+    "Synthetic evaluation only. No production cache or recursive execution is enabled.",
+    "No complete DiskCache advisory, runtime, tenant authorization or OS sandbox acceptance.",
+    "No selected syscall policy or aggregate cgroup resource limit is qualified.",
+    "RLIMIT_NPROC applies to the real user, not exclusively to this run. No fork-bomb test is performed.",
+    "The fixed print pickle canary cannot launch a shell, read files or make network requests.",
+    "Source inventory records literal imports and named calls. Dynamic dispatch and unexamined consumers remain unresolved.",
+    "The explicit FanoutCache.cache disk fallback is a direct synthetic API call, not a demonstrated selected DSPy caller."
+  ],
+  "limits": {
+    "address_space_bytes": 2147483648,
+    "capture_raw_pipe_bytes": 131072,
+    "capture_retained_utf8_text_bytes_max": 393216,
+    "capture_text_decode_errors": "replace",
+    "cpu_seconds": 20,
+    "descriptors": 128,
+    "file_bytes": 16777216,
+    "launcher_wall_seconds": 25,
+    "parent_wall_seconds": 30,
+    "tmpfs_bytes": 33554432,
+    "uid_process_limit": 8192
+  },
+  "observed_at_utc": "2026-12-05T05:08:41.453468+00:00",
+  "parent_namespaces": {
+    "cgroup": "cgroup:[4026531835]",
+    "ipc": "ipc:[4026533734]",
+    "mnt": "mnt:[4026533715]",
+    "net": "net:[4026533736]",
+    "pid": "pid:[4026533735]",
+    "pid_for_children": "pid:[4026533735]",
+    "time": "time:[4026531834]",
+    "time_for_children": "time:[4026531834]",
+    "user": "user:[4026533716]",
+    "uts": "uts:[4026531838]"
+  },
+  "processes": [
+    {
+      "argv": [
+        "synthetic-child-record"
+      ],
+      "capture_failure": null,
+      "elapsed_seconds": 0,
+      "exit_code": 0,
+      "stderr_path": "boundary.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "boundary.stdout.log",
+      "stdout_sha256": "f3df709c68583f489696837f0cceb58bc11011ba9b7a976e75ebb7174a0e0ac7"
+    }
+  ],
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "scripts": {
+    "README.md": "2d523484d8c11ef1c5795bd90e47a10e4932c282db0d5478ca5705931478b6a6",
+    "qualify.py": "4d0e2e841ee4a7081a359fcfb5b727810bbce541f9fb7aa00ace8abfd6954ab8",
+    "source-manifest.json": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+    "test_qualification.py": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200",
+    "worker.py": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+  },
+  "source_inventory": {
+    "review_note": "source inventory replaced to isolate CLI exit contract"
+  },
+  "status": "setup_failure",
+  "synthetic_lab": "/tmp/raggard-resume-05/cache-review/corrected/review-exit-contract-scratch-jfxnzh9w",
+  "task_id": "RG-P0-DEPS-CACHE-05",
+  "tools": {
+    "/usr/bin/bwrap": "a6203eb2d9ebc2e0e9549c55cda170df85a4e269d4369db3f58dc6c2413d1ba3",
+    "/usr/bin/prlimit": "17064f67e650d6152a6902b013aab496b54c87587c8eea6f5023aafee6154069",
+    "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "/usr/bin/timeout": "12690a043dfd555a6c14ccc1564f5649c18f1762c0d6ff66729948130898ec52"
+  }
+}

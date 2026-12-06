@@ -1,0 +1,186 @@
+{
+  "task": "RG-P0-RESUME-05-TRAIL-FINAL",
+  "verdict": "pending_final_integration_notice",
+  "product_test_suites_rerun": false,
+  "main_files_modified_by_reviewer": false,
+  "transcript": {
+    "snapshot": "2026-12-05T05:53:16.670016+00:00",
+    "sha256": "bf538cbaade35f40a98fee6593b00c0a64eddaa05d6f0b8c420bbb9da78cc4df",
+    "expected_hash_match": true,
+    "retained_records": 1802,
+    "omissions": 26,
+    "metadata_counts_match": true
+  },
+  "decisions": [
+    {
+      "line": 66,
+      "phase": "resume05-recovery",
+      "evidence": "docs/phase0/execution/resume-05/external-head-change.json",
+      "exists": true,
+      "sha256": "bb238cf97585cafaaa22cb0d97a63d303817d3e08da2d405c3033aae8e49d753"
+    },
+    {
+      "line": 67,
+      "phase": "resume05-host-proof",
+      "evidence": "docs/phase0/execution/resume-05/host-invocation-proof.json",
+      "exists": true,
+      "sha256": "ff50f32811e56410dff02250fa26e864338d454206744cc5bd834d9e7fe3fd6d"
+    },
+    {
+      "line": 68,
+      "phase": "resume05-evidence-retention",
+      "evidence": "docs/phase0/execution/resume-05/review-live-evidence-retention.json",
+      "exists": true,
+      "sha256": "7dcd20159aee0348d9fd12e17f71c82b5c1b996dea6def5d7edeb0216ec90619"
+    },
+    {
+      "line": 69,
+      "phase": "resume05-secrets-new-history",
+      "evidence": "docs/phase0/execution/resume-05/secret-scan/independent/new-history/REPORT.md",
+      "exists": true,
+      "sha256": "9ffb703fc56f64706f21cd334246e84c592a72ab249c46e0041b0ca871ed124c"
+    },
+    {
+      "line": 70,
+      "phase": "resume05-native-advisories",
+      "evidence": "docs/phase0/execution/resume-05/units.json",
+      "exists": true,
+      "sha256": "1d6be9225cb66ac77711f986a8817b58390e6c5f94fffe65a5b884ac9f605619"
+    },
+    {
+      "line": 71,
+      "phase": "resume05-native-advisory-integration",
+      "evidence": "docs/phase0/execution/resume-05/native-advisory-integration.json",
+      "exists": true,
+      "sha256": "a9cd85d7f5d0682d7fd7d1406a27502849dc8ad374ec43fc0d1aada1c8192481"
+    }
+  ],
+  "checkpoint_retention": {
+    "files": 6,
+    "mismatches": []
+  },
+  "live_retention": {
+    "files": 70,
+    "sha256": "7dcd20159aee0348d9fd12e17f71c82b5c1b996dea6def5d7edeb0216ec90619",
+    "mismatches": []
+  },
+  "new_history": {
+    "report_records": 19,
+    "counts": {
+      "false_positive": 19,
+      "real_secret": 0,
+      "unresolved": 0
+    },
+    "coverage_accounting": {
+      "additional_committed_occurrences": 19,
+      "additional_scoped_scan_candidates": 0,
+      "prior_classified_occurrences": 57,
+      "total_classified_occurrences_across_passes": 76,
+      "unique_value_claim": false
+    },
+    "range": [
+      "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "8037ca71f1037986d15f3457a653ba58e91eecdd"
+    ],
+    "artifact_count": 9,
+    "artifact_mismatches": [],
+    "input_findings_match": true,
+    "input_run_match": true,
+    "retention_map_match": true,
+    "retained_scan_inputs": [
+      {
+        "name": "dependency-live",
+        "files": 64,
+        "exit_code": 0,
+        "candidates": 0,
+        "mismatches": []
+      },
+      {
+        "name": "cache-live",
+        "files": 6,
+        "exit_code": 0,
+        "candidates": 0,
+        "mismatches": []
+      }
+    ]
+  },
+  "head": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+  "external_head_record": {
+    "observed_at_utc": "2026-12-05T04:55:15.767375+00:00",
+    "initial_head": "eeee78bf2d4572e906579b5812aab1f6ad3f0593",
+    "observed_head": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+    "source": "Observed external commit during ongoing work; no lead commit operation",
+    "action": "Preserve commit and working changes; integrate reviewed files only",
+    "current_oauth_source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+    "subsequent_observations": [
+      {
+        "observed_at_utc": "2026-12-05T05:35:29.127015+00:00",
+        "head": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+        "preceding_observed_head": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "source": "Externally created commit; no lead commit operation",
+        "action": "Preserve and rescan newly committed range"
+      }
+    ]
+  },
+  "approved_artifact_changes": [],
+  "backlog_task_count": 42,
+  "gate_states": [
+    {
+      "id": "RG-P0-DEPS",
+      "status": "blocked",
+      "verification_status": "Partial observed evidence only. Integrated native, PostgreSQL and cache tools pass 24, 19 and 18 repository-path tests. Independent reviews close four verifier findings and verify the Python-only 71-component SBOM. Full security/license/runtime/model/reference qualification remains outstanding. OAuth issuer correction passes 54 OAuth plus 7 memory tests; live authorization/catalog succeeded without inference. No whole-task acceptance. Native advisory evidence is independently reproduced with eight version controls and six identical derived outputs; package-predicate candidates are not confirmed runtime vulnerabilities."
+    },
+    {
+      "id": "RG-P0-PLATFORM",
+      "status": "blocked",
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed."
+    },
+    {
+      "id": "RG-P0-RUNTIME",
+      "status": "blocked",
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed."
+    },
+    {
+      "id": "RG-GATE-IMPLEMENT",
+      "status": "blocked",
+      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed."
+    }
+  ],
+  "billing": {
+    "observed_at_utc": "2026-12-05T05:26:16.402266+00:00",
+    "source": "Owner reply to specific app billing-setting question",
+    "plan_only_settings_verified": false,
+    "owner_response": "I have not verified that setting",
+    "paid_evaluation_allowance_usd": 0,
+    "next_inference_dispatch_allowed": false,
+    "reason": "Authorization does not establish allowance-only billing. Reviewed candidate-b design requires this evidence before inference.",
+    "public_guidance": {
+      "checked_at_utc": "2026-12-05T05:43:41.862011+00:00",
+      "source": "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites",
+      "ui_path": "ChatGPT > Settings > Usage > App limits > Raggard > Manage limits",
+      "documented_control": "An app limit below 100% prevents that app from using credits; credit use is a separate opt-in.",
+      "current_owner_setting_observed": false
+    }
+  },
+  "authorization": {
+    "outcome": "authorized_catalog",
+    "cleanup": "confirmed",
+    "model_slug": "gpt-6.2-sol",
+    "request_attempts": {
+      "catalog": 1,
+      "discovery": 1,
+      "jwks": 1,
+      "responses": 0,
+      "revoke": 1,
+      "token": 1
+    },
+    "billing_verified": false,
+    "plan_only_operator_confirmed": false
+  },
+  "owned_process_receipt": {
+    "observed_at_utc": "2026-12-05T05:51:40.602272+00:00",
+    "scope": "Read-only /proc exact executable argument match for evaluator and Raggard PostgreSQL processes; no environment or raw arguments retained",
+    "matches": [],
+    "limitations": "Not a host-wide service or socket audit; existing per-run cleanup receipts remain authoritative"
+  }
+}

@@ -1,0 +1,15 @@
+Source SHA at execution: acb01a40361eaeb3c0fafd9c6e3a2a39b85c94df3304bb4e564a654cf6071585
+Interpreter: /tmp/raggard-resume-02/candidate-venv/bin/python -I -B
+Execution: stdin script; initial-parity-check.py preserves equivalent experiment source.
+Exit code: 0
+guard_ast_equality: {'_Transport': True, '_Registry': True, '_protect_process': True, '_verify_identity': True, '_validate_tokens': True, '_model': True, '_usage': True, '_stream': True, '_discovery': True, '_absolute_deadline': True, '_network_signal': True, '_main': True}
+synthetic_parser_cases: 5003
+acceptance_outcome_consumption_differences: 0
+live_network_or_socket_calls: 0
+
+Initial AD-01 CLI reproduction:
+/tmp/raggard-resume-02/candidate-venv/bin/python -I -B /tmp/raggard-resume-05/oauth/evaluation/oauth/oauth_eval.py smoke
+Exit code: 1
+stdout: {"outcome":"billing_confirmation_required","inference_requests":0}
+
+These results belong to the initial hash above, not the final repaired hash.

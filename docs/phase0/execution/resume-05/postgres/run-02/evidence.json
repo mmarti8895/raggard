@@ -1,0 +1,170 @@
+{
+  "argv": [
+    "evaluation/dependencies/postgres_controls/qualify.py",
+    "--native-root",
+    "/tmp/raggard-resume-02/native-root",
+    "--native-manifest",
+    "docs/phase0/execution/resume-02/native-artifacts.json",
+    "--evidence-dir",
+    "/tmp/raggard-resume-05/pg-lab/run-02"
+  ],
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "command_output_bytes_per_stream": 65536,
+    "cpu_seconds": 60,
+    "file_bytes": 268435456,
+    "live_cases_seconds": 45,
+    "lock_timeout_ms": 2000,
+    "max_connections": 8,
+    "nproc": 68,
+    "open_files": 256,
+    "stalled_child_seconds": 3,
+    "statement_timeout_ms": 5000,
+    "user_threads_observed": 4
+  },
+  "cases": [],
+  "commands": [
+    {
+      "argv": [
+        "prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=68",
+        "--fsize=268435456",
+        "--",
+        "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/initdb",
+        "-D",
+        "/tmp/raggard-resume-05/pg-lab/run-02/data",
+        "-L",
+        "/tmp/raggard-resume-02/native-root/usr/share/postgresql/16",
+        "--no-locale",
+        "--encoding=UTF8",
+        "--auth-local=trust",
+        "--auth-host=reject",
+        "--username=raggard_eval",
+        "--data-checksums",
+        "--no-clean"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+        "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+      },
+      "exit_code": 0,
+      "output_limited": false,
+      "seconds": 0.815,
+      "stderr": "init.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "init.stdout",
+      "stdout_sha256": "2cd2d8dbb4538a40a16adee0b5b4ef4d56eca2ebd04a5a386bce66ef9ffb222c",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=68",
+        "--fsize=268435456",
+        "--",
+        "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin/pg_ctl",
+        "-D",
+        "/tmp/raggard-resume-05/pg-lab/run-02/data",
+        "-l",
+        "/tmp/raggard-resume-05/pg-lab/run-02/postgres.log",
+        "-o",
+        "-c listen_addresses='' -c unix_socket_directories=/tmp/raggard-resume-05/pg-lab/run-02/socket -c unix_socket_permissions=0700 -c shared_buffers=32MB -c max_connections=8 -c jit=off -c work_mem=4MB -c max_parallel_workers=0 -c statement_timeout=5000 -c lock_timeout=2000 -c idle_in_transaction_session_timeout=5000 -c timezone=UTC -p 55433",
+        "-w",
+        "-t",
+        "10",
+        "start"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+        "PATH": "/tmp/raggard-resume-02/native-root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+      },
+      "exit_code": 1,
+      "output_limited": false,
+      "seconds": 0.117,
+      "stderr": "start.stderr",
+      "stderr_sha256": "68163daf2e45c333e2188acee2a6e317ff4af1121a228b1eeb9fbb67c3988a50",
+      "stdout": "start.stdout",
+      "stdout_sha256": "acf6663bfb9ac711bf408caab8ba4de54161af5877454b1e1c4b3abca6050efd",
+      "timed_out": false
+    }
+  ],
+  "dependency_acceptance": "withheld",
+  "error": {
+    "message": "Private PostgreSQL startup failed",
+    "type": "RuntimeError"
+  },
+  "identity": {
+    "implementation": "python",
+    "libpq": 160015,
+    "libpq_sha256": "b4ba0da9e51354cf40a599e787f0942c98fc268cf29b51806c62770d8f2a2a71",
+    "packages": {
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "postgres_sha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "python_executable": "/tmp/raggard-resume-02/candidate-venv/bin/python"
+  },
+  "limitations": [
+    "Synthetic session markers are not RLS or authorization.",
+    "No namespace, pgvector, checkpoint durability or performance acceptance.",
+    "Resource limits are evaluation bounds, not OS isolation proof."
+  ],
+  "native_artifacts": [
+    {
+      "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 151262,
+      "extract_exit_code": 0,
+      "package": "libpq5",
+      "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+      "stderr": "",
+      "stdout": "",
+      "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    },
+    {
+      "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 15610426,
+      "extract_exit_code": 0,
+      "package": "postgresql-16",
+      "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+      "stderr": "",
+      "stdout": "",
+      "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    },
+    {
+      "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "bytes": 1301302,
+      "extract_exit_code": 0,
+      "package": "postgresql-client-16",
+      "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+      "stderr": "",
+      "stdout": "",
+      "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    }
+  ],
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "script_sha256": "27ee1077ed7db894b6635f7a106caa1aba4474fd086223bf1691480bc61d17dd",
+  "shutdown": {
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "started_utc": "2026-12-05T04:32:17.330902+00:00",
+  "status": "setup_failure",
+  "task_id": "RG-P0-DEPS-PG-05"
+}

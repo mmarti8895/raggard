@@ -1,0 +1,3 @@
+Pre-Landing Review: 1 issues (1 critical, 0 informational)
+[CRITICAL] (confidence: 10/10, blocking: yes) frozen-source/qualify.py:169 (also: frozen-source/qualify.py:170, frozen-source/qualify.py:206) — The native preflight ignores extra FIFO loader entries and accepts an unbound native-root file.
+  Fix: Inspect all entries without following links; reject unsupported file kinds in both native and installed-package inventories. Add FIFO negative and retained-profile positive controls.

@@ -1,0 +1,27 @@
+{
+  "observed_at_utc": "2026-12-05T04:34:43.802186+00:00",
+  "skill": "pstack:poteto-mode",
+  "installed_file": {
+    "status": "PASS",
+    "path": "/home/mars/.codex/plugins/cache/pstack-codex/pstack/0.3.3/skills/poteto-mode/SKILL.md",
+    "sha256": "15cdde88a1d784bdbf9197a21a9587345b3b6a6d52f241df6729ddad5d38a6a6"
+  },
+  "plugin_enabled_configuration": {
+    "status": "PASS",
+    "configuration_path": "/home/mars/.codex/config.toml",
+    "plugin_key": "pstack@pstack-codex",
+    "enabled": true,
+    "scope": "Only the matching plugin enabled flag was reported. No unrelated configuration or credential values were exposed."
+  },
+  "current_host_exposure": {
+    "status": "PASS",
+    "evidence": "The invocation delivered a skill block with this name, path and full instructions in the current turn.",
+    "transcript_proof": "host-invocation-proof.json"
+  },
+  "instructions_loaded_by_invocation": {
+    "status": "PASS",
+    "evidence": "The current skill block was read and its pickup, autonomy, delegation and verification requirements are applied.",
+    "transcript_proof": "host-invocation-proof.json"
+  },
+  "scope": "Confirms this poteto-mode invocation only. Other Pstack skills were not independently proven exposed by this host."
+}

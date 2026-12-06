@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/cache/test_fixture_gates.py", line 82, in <module>
+    require(observed.no_unexpected_external_effects() is expected_probe,
+  File "/tmp/raggard-resume-02/cache/test_fixture_gates.py", line 15, in require
+    raise AssertionError(name)
+AssertionError: Denied-probe aggregate mismatch: behavior_phase_bind_rejected

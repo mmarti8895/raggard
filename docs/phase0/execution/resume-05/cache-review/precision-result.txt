@@ -1,0 +1,3 @@
+Pre-Landing Review: 1 issues (1 critical, 0 informational)
+[CRITICAL] (confidence: 10/10, blocking: yes) qualify.py:267 — Preliminary boundary setup_failure persists correctly but returns exit 1 instead of documented exit 2.
+  Fix: Use documented mapping in early return; add main-orchestration regression.

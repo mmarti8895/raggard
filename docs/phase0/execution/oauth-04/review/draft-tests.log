@@ -1,0 +1,535 @@
+test_admission_persistence_failure_blocks_dispatch (test_oauth_eval.SmokeBehavior.test_admission_persistence_failure_blocks_dispatch) ... FAIL
+test_authorize_only_signed_positive_and_persistence (test_oauth_eval.SmokeBehavior.test_authorize_only_signed_positive_and_persistence) ... FAIL
+test_authorize_only_without_required_preflight_cannot_report_success (test_oauth_eval.SmokeBehavior.test_authorize_only_without_required_preflight_cannot_report_success) ... FAIL
+test_billing_gate_precedes_authorization (test_oauth_eval.SmokeBehavior.test_billing_gate_precedes_authorization) ... FAIL
+test_both_grants_are_mandatory (test_oauth_eval.SmokeBehavior.test_both_grants_are_mandatory) ... FAIL
+test_callback_attack_then_positive_control (test_oauth_eval.SmokeBehavior.test_callback_attack_then_positive_control) ... FAIL
+test_callback_expiry_and_replay_have_no_second_exchange (test_oauth_eval.SmokeBehavior.test_callback_expiry_and_replay_have_no_second_exchange) ... ok
+test_cancelled_stream_cleans_up (test_oauth_eval.SmokeBehavior.test_cancelled_stream_cleans_up) ... FAIL
+test_catalog_injection_is_never_printed_or_dispatched (test_oauth_eval.SmokeBehavior.test_catalog_injection_is_never_printed_or_dispatched) ... FAIL
+test_changed_returning_client_rejected_before_valid_callback (test_oauth_eval.SmokeBehavior.test_changed_returning_client_rejected_before_valid_callback) ... FAIL
+test_cli_without_operation_does_not_authorize (test_oauth_eval.SmokeBehavior.test_cli_without_operation_does_not_authorize) ... ok
+test_consent_denial_consumes_without_exchange (test_oauth_eval.SmokeBehavior.test_consent_denial_consumes_without_exchange) ... FAIL
+test_duplicate_and_deep_json_are_rejected (test_oauth_eval.SmokeBehavior.test_duplicate_and_deep_json_are_rejected) ... FAIL
+test_environment_api_key_does_not_change_billing_or_payload (test_oauth_eval.SmokeBehavior.test_environment_api_key_does_not_change_billing_or_payload) ... FAIL
+test_fragmented_multiline_sse_succeeds (test_oauth_eval.SmokeBehavior.test_fragmented_multiline_sse_succeeds) ... FAIL
+test_hostile_discovery_never_contacts_its_destination (test_oauth_eval.SmokeBehavior.test_hostile_discovery_never_contacts_its_destination) ... FAIL
+test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) ... 
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'iss': 'https://evil.example'}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'aud': 'oaiapp_other'}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'azp': 'oaiapp_other'}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'nonce': 'wrong'}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'sub': ''}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'sub': None}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'iat': 1796441231}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'exp': 1796440631}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'exp': True}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'iat': 'wrong'}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'nbf': 1796441231}) ... FAIL
+  test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'aud': ['oaiapp_synthetic1', 'other']}) ... FAIL
+test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) ... FAIL
+test_missing_usage_is_explicit_not_successful_usage_claim (test_oauth_eval.SmokeBehavior.test_missing_usage_is_explicit_not_successful_usage_claim) ... FAIL
+test_network_total_deadline_rejects_slow_trickle (test_oauth_eval.SmokeBehavior.test_network_total_deadline_rejects_slow_trickle) ... FAIL
+test_one_smoke_has_durable_admission_exact_payload_and_usage (test_oauth_eval.SmokeBehavior.test_one_smoke_has_durable_admission_exact_payload_and_usage) ... FAIL
+test_redirects_and_errors_never_retry_or_forward_bearer (test_oauth_eval.SmokeBehavior.test_redirects_and_errors_never_retry_or_forward_bearer) ... FAIL
+test_registration_reused_and_failed_reauthorization_does_not_replace_identity (test_oauth_eval.SmokeBehavior.test_registration_reused_and_failed_reauthorization_does_not_replace_identity) ... FAIL
+test_revocation_failure_visible_and_no_secret_evidence (test_oauth_eval.SmokeBehavior.test_revocation_failure_visible_and_no_secret_evidence) ... FAIL
+test_second_dispatch_is_denied_at_transport_boundary (test_oauth_eval.SmokeBehavior.test_second_dispatch_is_denied_at_transport_boundary) ... ok
+test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) ... 
+  test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='wrong_signature') ... FAIL
+  test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='injected_header') ... FAIL
+  test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='unknown_key') ... FAIL
+  test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='duplicate_claim') ... FAIL
+  test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='duplicate_key') ... FAIL
+  test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='wrong_use') ... FAIL
+test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) ... FAIL
+test_stream_terminal_errors_duplicates_truncation_and_bad_usage (test_oauth_eval.SmokeBehavior.test_stream_terminal_errors_duplicates_truncation_and_bad_usage) ... FAIL
+test_supervisor_kills_stalled_worker_with_sanitized_status (test_oauth_eval.SmokeBehavior.test_supervisor_kills_stalled_worker_with_sanitized_status) ... ok
+test_symlink_record_not_followed_or_replaced (test_oauth_eval.SmokeBehavior.test_symlink_record_not_followed_or_replaced) ... ok
+test_symlinks_permissions_and_concurrent_registration_fail_closed (test_oauth_eval.SmokeBehavior.test_symlinks_permissions_and_concurrent_registration_fail_closed) ... ERROR
+test_token_response_types_are_strict (test_oauth_eval.SmokeBehavior.test_token_response_types_are_strict) ... FAIL
+
+======================================================================
+ERROR: test_symlinks_permissions_and_concurrent_registration_fail_closed (test_oauth_eval.SmokeBehavior.test_symlinks_permissions_and_concurrent_registration_fail_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 511, in test_symlinks_permissions_and_concurrent_registration_fail_closed
+    registry = app._Registry(self.path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-oauth-04/review/snapshot/oauth_eval.py", line 185, in __init__
+    self.fd = _secure_directory(path)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-oauth-04/review/snapshot/oauth_eval.py", line 172, in _secure_directory
+    raise _Failure("registry_failed")
+oauth_eval._Failure: registry_failed
+
+======================================================================
+FAIL: test_admission_persistence_failure_blocks_dispatch (test_oauth_eval.SmokeBehavior.test_admission_persistence_failure_blocks_dispatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 494, in test_admission_persistence_failure_blocks_dispatch
+    self.assertEqual(result["outcome"], "audit_failed")
+AssertionError: 'registry_failed' != 'audit_failed'
+- registry_failed
++ audit_failed
+
+
+======================================================================
+FAIL: test_authorize_only_signed_positive_and_persistence (test_oauth_eval.SmokeBehavior.test_authorize_only_signed_positive_and_persistence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 243, in test_authorize_only_signed_positive_and_persistence
+    self.assertEqual(result["outcome"], "authorized_catalog")
+AssertionError: 'registry_failed' != 'authorized_catalog'
+- registry_failed
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_authorize_only_without_required_preflight_cannot_report_success (test_oauth_eval.SmokeBehavior.test_authorize_only_without_required_preflight_cannot_report_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 239, in test_authorize_only_without_required_preflight_cannot_report_success
+    self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+AssertionError: 'registry_failed' != 'authorized_catalog'
+- registry_failed
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_billing_gate_precedes_authorization (test_oauth_eval.SmokeBehavior.test_billing_gate_precedes_authorization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 286, in test_billing_gate_precedes_authorization
+    self.assertEqual(self.run_flow(authorize_only=False, confirmed=True)["outcome"], "completed")
+AssertionError: 'registry_failed' != 'completed'
+- registry_failed
++ completed
+
+
+======================================================================
+FAIL: test_both_grants_are_mandatory (test_oauth_eval.SmokeBehavior.test_both_grants_are_mandatory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 376, in test_both_grants_are_mandatory
+    self.assertEqual(result["outcome"], "grants_rejected")
+AssertionError: 'registry_failed' != 'grants_rejected'
+- registry_failed
++ grants_rejected
+
+
+======================================================================
+FAIL: test_callback_attack_then_positive_control (test_oauth_eval.SmokeBehavior.test_callback_attack_then_positive_control)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 306, in test_callback_attack_then_positive_control
+    self.assertEqual(result["outcome"], "authorized_catalog")
+AssertionError: 'registry_failed' != 'authorized_catalog'
+- registry_failed
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_cancelled_stream_cleans_up (test_oauth_eval.SmokeBehavior.test_cancelled_stream_cleans_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 567, in test_cancelled_stream_cleans_up
+    self.assertEqual((result["outcome"], result["cleanup"], result["inference_requests"]), ("cancelled", "confirmed", 1))
+AssertionError: Tuples differ: ('registry_failed', 'not_needed', 0) != ('cancelled', 'confirmed', 1)
+
+First differing element 0:
+'registry_failed'
+'cancelled'
+
+- ('registry_failed', 'not_needed', 0)
++ ('cancelled', 'confirmed', 1)
+
+======================================================================
+FAIL: test_catalog_injection_is_never_printed_or_dispatched (test_oauth_eval.SmokeBehavior.test_catalog_injection_is_never_printed_or_dispatched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 546, in test_catalog_injection_is_never_printed_or_dispatched
+    self.assertEqual(result["outcome"], "catalog_rejected")
+AssertionError: 'registry_failed' != 'catalog_rejected'
+- registry_failed
++ catalog_rejected
+
+
+======================================================================
+FAIL: test_changed_returning_client_rejected_before_valid_callback (test_oauth_eval.SmokeBehavior.test_changed_returning_client_rejected_before_valid_callback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 409, in test_changed_returning_client_rejected_before_valid_callback
+    self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+AssertionError: 'registry_failed' != 'authorized_catalog'
+- registry_failed
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_consent_denial_consumes_without_exchange (test_oauth_eval.SmokeBehavior.test_consent_denial_consumes_without_exchange)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 314, in test_consent_denial_consumes_without_exchange
+    self.assertEqual(result["outcome"], "consent_denied")
+AssertionError: 'registry_failed' != 'consent_denied'
+- registry_failed
++ consent_denied
+
+
+======================================================================
+FAIL: test_duplicate_and_deep_json_are_rejected (test_oauth_eval.SmokeBehavior.test_duplicate_and_deep_json_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 448, in test_duplicate_and_deep_json_are_rejected
+    self.assertEqual(result["outcome"], "body_rejected")
+AssertionError: 'registry_failed' != 'body_rejected'
+- registry_failed
++ body_rejected
+
+
+======================================================================
+FAIL: test_environment_api_key_does_not_change_billing_or_payload (test_oauth_eval.SmokeBehavior.test_environment_api_key_does_not_change_billing_or_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 540, in test_environment_api_key_does_not_change_billing_or_payload
+    self.assertEqual(result["outcome"], "completed")
+AssertionError: 'registry_failed' != 'completed'
+- registry_failed
++ completed
+
+
+======================================================================
+FAIL: test_fragmented_multiline_sse_succeeds (test_oauth_eval.SmokeBehavior.test_fragmented_multiline_sse_succeeds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 484, in test_fragmented_multiline_sse_succeeds
+    self.assertEqual(result["outcome"], "completed")
+AssertionError: 'registry_failed' != 'completed'
+- registry_failed
++ completed
+
+
+======================================================================
+FAIL: test_hostile_discovery_never_contacts_its_destination (test_oauth_eval.SmokeBehavior.test_hostile_discovery_never_contacts_its_destination)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 422, in test_hostile_discovery_never_contacts_its_destination
+    self.assertEqual(result["outcome"], "discovery_rejected")
+AssertionError: 'registry_failed' != 'discovery_rejected'
+- registry_failed
++ discovery_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'iss': 'https://evil.example'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'aud': 'oaiapp_other'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'azp': 'oaiapp_other'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'nonce': 'wrong'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'sub': ''})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'sub': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'iat': 1796441231})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'exp': 1796440631})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'exp': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'iat': 'wrong'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'nbf': 1796441231})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog) (claims={'aud': ['oaiapp_synthetic1', 'other']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 346, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_invalid_identity_variants_never_reach_catalog (test_oauth_eval.SmokeBehavior.test_invalid_identity_variants_never_reach_catalog)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 350, in test_invalid_identity_variants_never_reach_catalog
+    self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+AssertionError: 'registry_failed' != 'authorized_catalog'
+- registry_failed
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_missing_usage_is_explicit_not_successful_usage_claim (test_oauth_eval.SmokeBehavior.test_missing_usage_is_explicit_not_successful_usage_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 477, in test_missing_usage_is_explicit_not_successful_usage_claim
+    self.assertEqual(result["outcome"], "completed_missing_usage")
+AssertionError: 'registry_failed' != 'completed_missing_usage'
+- registry_failed
++ completed_missing_usage
+
+
+======================================================================
+FAIL: test_network_total_deadline_rejects_slow_trickle (test_oauth_eval.SmokeBehavior.test_network_total_deadline_rejects_slow_trickle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 556, in test_network_total_deadline_rejects_slow_trickle
+    self.assertEqual(result["outcome"], "deadline_exceeded")
+AssertionError: 'registry_failed' != 'deadline_exceeded'
+- registry_failed
++ deadline_exceeded
+
+
+======================================================================
+FAIL: test_one_smoke_has_durable_admission_exact_payload_and_usage (test_oauth_eval.SmokeBehavior.test_one_smoke_has_durable_admission_exact_payload_and_usage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 271, in test_one_smoke_has_durable_admission_exact_payload_and_usage
+    self.assertEqual(result["outcome"], "completed")
+AssertionError: 'registry_failed' != 'completed'
+- registry_failed
++ completed
+
+
+======================================================================
+FAIL: test_redirects_and_errors_never_retry_or_forward_bearer (test_oauth_eval.SmokeBehavior.test_redirects_and_errors_never_retry_or_forward_bearer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 434, in test_redirects_and_errors_never_retry_or_forward_bearer
+    self.assertEqual(result["outcome"], "http_rejected")
+AssertionError: 'registry_failed' != 'http_rejected'
+- registry_failed
++ http_rejected
+
+
+======================================================================
+FAIL: test_registration_reused_and_failed_reauthorization_does_not_replace_identity (test_oauth_eval.SmokeBehavior.test_registration_reused_and_failed_reauthorization_does_not_replace_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 392, in test_registration_reused_and_failed_reauthorization_does_not_replace_identity
+    self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+AssertionError: 'registry_failed' != 'authorized_catalog'
+- registry_failed
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_revocation_failure_visible_and_no_secret_evidence (test_oauth_eval.SmokeBehavior.test_revocation_failure_visible_and_no_secret_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 531, in test_revocation_failure_visible_and_no_secret_evidence
+    self.assertEqual(result["outcome"], "authorized_catalog")
+AssertionError: 'registry_failed' != 'authorized_catalog'
+- registry_failed
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='wrong_signature')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 366, in test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='injected_header')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 366, in test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='unknown_key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 366, in test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='duplicate_claim')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 366, in test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='duplicate_key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 366, in test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected) (mutation='wrong_use')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 366, in test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected
+    self.assertEqual(result["outcome"], "identity_rejected")
+AssertionError: 'registry_failed' != 'identity_rejected'
+- registry_failed
++ identity_rejected
+
+
+======================================================================
+FAIL: test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected (test_oauth_eval.SmokeBehavior.test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 369, in test_signature_key_url_duplicate_claim_and_key_ambiguity_rejected
+    self.assertEqual(self.run_flow()["outcome"], "authorized_catalog")
+AssertionError: 'registry_failed' != 'authorized_catalog'
+- registry_failed
++ authorized_catalog
+
+
+======================================================================
+FAIL: test_stream_terminal_errors_duplicates_truncation_and_bad_usage (test_oauth_eval.SmokeBehavior.test_stream_terminal_errors_duplicates_truncation_and_bad_usage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 469, in test_stream_terminal_errors_duplicates_truncation_and_bad_usage
+    self.assertEqual(result["outcome"], "stream_rejected")
+AssertionError: 'registry_failed' != 'stream_rejected'
+- registry_failed
++ stream_rejected
+
+
+======================================================================
+FAIL: test_token_response_types_are_strict (test_oauth_eval.SmokeBehavior.test_token_response_types_are_strict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/review/snapshot/tests/test_oauth_eval.py", line 386, in test_token_response_types_are_strict
+    self.assertEqual(result["outcome"], "token_rejected")
+AssertionError: 'registry_failed' != 'token_rejected'
+- registry_failed
++ token_rejected
+
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.584s
+
+FAILED (failures=42, errors=1)

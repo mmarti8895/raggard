@@ -1,0 +1,333 @@
+{
+  "task": "RG-P0-DEPS",
+  "retrieved_at_utc": "2026-12-05T01:36:50.161361+00:00",
+  "method": "Bounded qualitative recent issue sample plus historical top10 contributors and release chronology; not complete census or SLA.",
+  "upstream_code_executed": false,
+  "files": [
+    {
+      "file": "diskcache-contributors.json",
+      "url": "https://api.github.com/repos/grantjenks/python-diskcache/contributors?per_page=10",
+      "sha256": "22c6c08bd2d7579ccd20895e5ced42d2ea6e8b800e229c8f402e6d0d00906628",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "diskcache-issue-392-comments.json",
+      "url": "https://api.github.com/repos/grantjenks/python-diskcache/issues/392/comments?per_page=30",
+      "sha256": "3077980c18a947486a45c6fffc9f996bca4fffc8f2d3dab2a649c5edb4d4c823",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "diskcache-issues.json",
+      "url": "https://api.github.com/search/issues?q=repo%3Agrantjenks/python-diskcache%20is%3Aissue&sort=updated&order=desc&per_page=5",
+      "sha256": "471806b34184718b485af9546365bbbbebe8ca576591b40933d58e817913ed67",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "diskcache-pypi.json",
+      "url": "https://pypi.org/pypi/diskcache/json",
+      "sha256": "efcd7df644066d800ff6c51bc5517c454250add05adaca8f0185a73b7f6b5d6a",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "diskcache-releases.json",
+      "url": "https://api.github.com/repos/grantjenks/python-diskcache/releases?per_page=3",
+      "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "diskcache-repo.json",
+      "url": "https://api.github.com/repos/grantjenks/python-diskcache",
+      "sha256": "f0059879125862c753e134535121cd24ca6cc5d97f8e337e244dc85897321f97",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "dspy-closed.json",
+      "url": "https://api.github.com/search/issues?q=repo%3Astanfordnlp/dspy%20is%3Aissue%20is%3Aclosed&sort=updated&order=desc&per_page=3",
+      "sha256": "7addd2665a809806e475c8c5bd727a56c807d41c0b66fbd10bcbd71323616f79",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "dspy-contributors.json",
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/contributors?per_page=10",
+      "sha256": "345102e3d407d20470bd3ef51281409ba81f3f4d51ec0b3a9d674804255654b8",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "dspy-issue-11009-comments.json",
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11009/comments?per_page=30",
+      "sha256": "9ea702c95e30e9199483e75a74d730726f3de6fa6ad96359f79c12c86c6ef426",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "dspy-issue-11014-comments.json",
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11014/comments?per_page=30",
+      "sha256": "0ae690411b7fdd01dd11da5538a021d6efe2244ba777c37f8feea267af5900f4",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "dspy-issue-9574-comments.json",
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574/comments?per_page=30",
+      "sha256": "fd27cc51d320def68743dc879a0662f10184ef7e1e9ad42acd586b7402a0b0b2",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "dspy-issue-9574-events.json",
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574/events?per_page=30",
+      "sha256": "e49528cb22dd32bf106d981e95b88c5c5a069cc5548c257120ff0ac26fe53b72",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "dspy-issues.json",
+      "url": "https://api.github.com/search/issues?q=repo%3Astanfordnlp/dspy%20is%3Aissue&sort=updated&order=desc&per_page=5",
+      "sha256": "349717ea21da525fc2e72084f4c2a4007881f010fa974db9a5738a4031a6e8cf",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "dspy-releases.json",
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/releases?per_page=3",
+      "sha256": "be90eaa7d02dcb02e4f077fd6973c52d2febc1e0220e2e1daf96c84cb24261b0",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "dspy-repo.json",
+      "url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "sha256": "128b1d34d0a980a2af6c4699f0565bb6e435ddbf5a5d235c9918debd104b79e7",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "fastapi-contributors.json",
+      "url": "https://api.github.com/repos/fastapi/fastapi/contributors?per_page=10",
+      "sha256": "6d7c6e3a14c7477a5cb8beef23b5a453c4b1c6b96c95b26202cd65d00b99b3c1",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "fastapi-issue-16823-comments.json",
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16823/comments?per_page=30",
+      "sha256": "b1b321909b03f9a1b19b62b54c25606a56be93c6b27c9dac7bb5e5d3410fa12c",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "fastapi-issue-16871-comments.json",
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16871/comments?per_page=30",
+      "sha256": "981aadb4e5ae19fb0ef29e39a72f608054b880cb57963b755ef85667ef9d263c",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "fastapi-issues.json",
+      "url": "https://api.github.com/search/issues?q=repo%3Afastapi/fastapi%20is%3Aissue&sort=updated&order=desc&per_page=5",
+      "sha256": "8ea589137d7764fff90695fcb87654107f5ab0a8812a74ebc0d85a558b2586a5",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "fastapi-releases.json",
+      "url": "https://api.github.com/repos/fastapi/fastapi/releases?per_page=3",
+      "sha256": "5ff5e91fab944e3673d4f05362a61e4ff288c1edfcbd99317970d7ed17984dc0",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "fastapi-repo.json",
+      "url": "https://api.github.com/repos/fastapi/fastapi",
+      "sha256": "c6d091c2e1afe1e9b14ad4ec7783e0f312ebdeec07cea55773005a87f383aa4f",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "langgraph-contributors.json",
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/contributors?per_page=10",
+      "sha256": "48419273796ab04587af6dd4521a64483da0db02618cc39c22da8f80165466e7",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "langgraph-core-releases.json",
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=15",
+      "sha256": "c2cc5c06db1ae40eceb7675b82ff6b074a340af3a0f48ddafbaa9da39f649c05",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "langgraph-issue-10015-comments.json",
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/issues/10015/comments?per_page=30",
+      "sha256": "6b7a12dead081f3d8825c72040dcec2df2d5f7b68cf9b5b676392d4d4c652fb0",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "langgraph-issue-7986-comments.json",
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/issues/7986/comments?per_page=30",
+      "sha256": "20f16b3b8edc2bf6af156f13959721baead22b822c62e86f5dfee4afbbdccf66",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "langgraph-issues.json",
+      "url": "https://api.github.com/search/issues?q=repo%3Alangchain-ai/langgraph%20is%3Aissue&sort=updated&order=desc&per_page=5",
+      "sha256": "b61343de09cf0c7256db13af75d630bb75b8255ae2ca490f3635ac74e6b953c4",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "langgraph-releases.json",
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=3",
+      "sha256": "24ad33f1624f35910d37af90d4bd285fc990c28da50ce65533a3c7b3e943f98e",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "langgraph-repo.json",
+      "url": "https://api.github.com/repos/langchain-ai/langgraph",
+      "sha256": "e59de298a00097007f09f944298a545d7619674b50dbd62252bf2f0afb5c20cd",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-closed.json",
+      "url": "https://api.github.com/search/issues?q=repo%3Amodelcontextprotocol/python-sdk%20is%3Aissue%20is%3Aclosed&sort=updated&order=desc&per_page=3",
+      "sha256": "8993d36c93fca5241fa8dcd0a3084e69c11ac99bcbf594c98965cdb3d1ce95e8",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-contributors.json",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/contributors?per_page=10",
+      "sha256": "50609752ec5abee9065672ff5150d91bdf2958e133a1cd3977077c755bc582be",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-issue-2578-comments.json",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/2578/comments?per_page=30",
+      "sha256": "98eec285514daa395d5dfe4d1c9fe52dc3693e6f995c7634ddb4ac0f7ee5db53",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-issue-3691-comments.json",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3691/comments?per_page=30",
+      "sha256": "86c900b81978591142b52dcd85805a12ff87fc9651466311205a0ab51087b88f",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-issue-3691.json",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3691",
+      "sha256": "b65ecbdc7529bad2c0c4ea2a973a693c98b6adc9e8cb936c1323284c02835dd9",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-issue-3907-comments.json",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3907/comments?per_page=30",
+      "sha256": "238590d4d58f856d8358c515a1a435c7640847c90f8dc1e2e0c59b2d09c6b4b3",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-issue-3962-comments.json",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3962/comments?per_page=30",
+      "sha256": "3d0447b91ac3cf40f41e00a238bb62f7cd588f79850bb3faea7c22f3003cba55",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-issues.json",
+      "url": "https://api.github.com/search/issues?q=repo%3Amodelcontextprotocol/python-sdk%20is%3Aissue&sort=updated&order=desc&per_page=5",
+      "sha256": "63a088e0a056de9e7f428f8828af645b355200a514b818a26175a12ade2765f7",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-releases.json",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/releases?per_page=3",
+      "sha256": "e0059c6c5c0509dc49a28d264d3d619a1f7e7e73af27f31d84721a16192cf63e",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "mcp-repo.json",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+      "sha256": "2e55d6d8307d0014645de3ab77438932e383d4e945415538e503b72fb10c2de3",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "psycopg-contributors.json",
+      "url": "https://api.github.com/repos/psycopg/psycopg/contributors?per_page=10",
+      "sha256": "3f006c76d87f282c51028cfcfe72f4e35e00af61d32f18f00f8695f9b5db3c94",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "psycopg-issue-1502-comments.json",
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1502/comments?per_page=30",
+      "sha256": "2c57feef8572786d4eeea6ab173c133c6cc422c4ee83b5f14f001eeaea935a99",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "psycopg-issue-1502-events.json",
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1502/events?per_page=30",
+      "sha256": "5482c0bb1b053c48d1ede6010ad031ca58ef2e9fed9c7ba95fe85832b49fffba",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "psycopg-issue-1530-comments.json",
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1530/comments?per_page=30",
+      "sha256": "60d69f63ad3f00279ffafd18ec853af55fdba4f6771449eea53bdcdfcbb9bd02",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "psycopg-issues.json",
+      "url": "https://api.github.com/search/issues?q=repo%3Apsycopg/psycopg%20is%3Aissue&sort=updated&order=desc&per_page=5",
+      "sha256": "6f1c53c0c2ad03b712f05cf0f240cc4fc9011f887955bc04fb4687b2c9b4d81d",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "psycopg-pool-pypi.json",
+      "url": "https://pypi.org/pypi/psycopg-pool/json",
+      "sha256": "48d34a17066ce38d0b81e511cbdda0d1d7a45e2f2d5ea1c8614451610d6026ed",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "psycopg-pypi.json",
+      "url": "https://pypi.org/pypi/psycopg/json",
+      "sha256": "ed743fa46ab46338712f27ab9f7929b50cac63d9cf8ef4e703b060a44342b14e",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "psycopg-releases.json",
+      "url": "https://api.github.com/repos/psycopg/psycopg/releases?per_page=3",
+      "sha256": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "psycopg-repo.json",
+      "url": "https://api.github.com/repos/psycopg/psycopg",
+      "sha256": "71e0612032c91d22d0a9c327604721d491874ee22b2904b3585a978a0eabb56e",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "pydantic-contributors.json",
+      "url": "https://api.github.com/repos/pydantic/pydantic/contributors?per_page=10",
+      "sha256": "146821e817600cb994919c0298c08b9748a49e1307e016017ed307c00a74d913",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "pydantic-issue-14203-comments.json",
+      "url": "https://api.github.com/repos/pydantic/pydantic/issues/14203/comments?per_page=30",
+      "sha256": "3bd78a8cc9b0174dcce0ce340023dfc8b84143510378bd925a6fc32a56f1de52",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "pydantic-issue-14431-comments.json",
+      "url": "https://api.github.com/repos/pydantic/pydantic/issues/14431/comments?per_page=30",
+      "sha256": "817a93dca633636df8cd47830e41b7cea4de1697d6935523aee938f0b3b9d3df",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "pydantic-issues.json",
+      "url": "https://api.github.com/search/issues?q=repo%3Apydantic/pydantic%20is%3Aissue&sort=updated&order=desc&per_page=5",
+      "sha256": "6e06d73411a9e2fc612c785e586f15ea9384aa08537a072014865916d3f8376c",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "pydantic-releases.json",
+      "url": "https://api.github.com/repos/pydantic/pydantic/releases?per_page=3",
+      "sha256": "5e70c79172035d0c98f9bbce599b93c43fdeec359a17be26a32a060d245f663c",
+      "retrieval_exit_code": 0
+    },
+    {
+      "file": "pydantic-repo.json",
+      "url": "https://api.github.com/repos/pydantic/pydantic",
+      "sha256": "070c33c921b82bb069a63da7cbe1399b92172a307ff8f7f4696e8c681a2a96f2",
+      "retrieval_exit_code": 0
+    }
+  ],
+  "unverified_reports": [
+    "FastAPI16871/OpenTelemetry1.46 compatibility",
+    "psycopg1530 prepared statement cleanup in3.3.9",
+    "psycopg1502 pool cancellation delivery",
+    "DiskCache392 rollback/value-file consistency"
+  ],
+  "recommendation": "Continue gated evaluation of six active projects. Higher DiskCache continuity risk remains unresolved; no upgrade or adoption approval."
+}

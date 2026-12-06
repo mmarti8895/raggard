@@ -1,0 +1,65 @@
+{
+  "reviewer": "/root/native_advisory_review",
+  "task": "RG-P0-DEPS-NATIVE-DISPOSITION-06",
+  "evidence_review": "PASS",
+  "findings": [],
+  "exact_artifact_fix_status": "UNRESOLVED",
+  "dependency_acceptance": "BLOCKED",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-"
+      ],
+      "stdin": "attempt-1.py",
+      "stdout": "attempt-1.stdout.jsonl",
+      "stderr": "attempt-1.stderr.txt",
+      "exit_code": 1,
+      "interpretation": "Reviewer anonymous-pipe guard failure after initial checks"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-"
+      ],
+      "stdin": "attempt-2.py",
+      "stdout": "attempt-2.stdout.jsonl",
+      "stderr": "",
+      "exit_code": 0,
+      "interpretation": "Remaining checks pass after guard-only correction"
+    }
+  ],
+  "entries": [
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-1.py",
+      "sha256": "a1d7e88d37d7548581ead22effcce34aff89768dffd6c36e4b46841f402e4577",
+      "bytes": 8633
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-1.stdout.jsonl",
+      "sha256": "9f0028b5139a0a449b001d01ee84423089d741bb7bd192964eebf02e0fe53bc5",
+      "bytes": 300
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-1.stderr.txt",
+      "sha256": "91cd63df347cb196f0202f5a99c0056cd9d0e869c9b43c7e1dea6fbe9955f62b",
+      "bytes": 455
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-2.py",
+      "sha256": "8d24d83b9e03db7d20d39487b092f265ebbfdf611d1146f9e83dd98411c3588d",
+      "bytes": 7525
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-2.stdout.jsonl",
+      "sha256": "930527e4c826adfa3bd7a7ae7e00e91dacc5b4746dac8abea69da1c5f42ece1d",
+      "bytes": 855
+    }
+  ],
+  "files_modified_during_review": 0,
+  "network_requests": 0,
+  "candidate_executions": 0,
+  "retention": "Exact reviewer-returned code blocks; not lead reruns"
+}

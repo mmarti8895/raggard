@@ -1,0 +1,187 @@
+{
+  "task": "RG-P0-DEPS-CACHE-05",
+  "created_at_utc": "2026-12-05T05:06:41.499896+00:00",
+  "files": [
+    {
+      "path": "evaluation/dependencies/cache_containment/README.md",
+      "bytes": 3589,
+      "sha256": "2d523484d8c11ef1c5795bd90e47a10e4932c282db0d5478ca5705931478b6a6"
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/qualify.py",
+      "bytes": 16768,
+      "sha256": "4d0e2e841ee4a7081a359fcfb5b727810bbce541f9fb7aa00ace8abfd6954ab8"
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "bytes": 30086,
+      "sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905"
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/test_qualification.py",
+      "bytes": 10969,
+      "sha256": "5631f1da7da9c2858e5d612cffd2395999d2f31ae41adcc9e59e246590c02200"
+    },
+    {
+      "path": "evaluation/dependencies/cache_containment/worker.py",
+      "bytes": 9273,
+      "sha256": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/REPORT.md",
+      "bytes": 7791,
+      "sha256": "5d085c13740fb465d511ec01af8c980c505ec7d80d8ac9d7b99035decd64a88d"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/artifact-manifest-before-review.json",
+      "bytes": 5724,
+      "sha256": "b8020d360e73eaa19c52e5babddf21005d613c5824aeaf7edc2a694139b5800b"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/boundary-verifier-red.json",
+      "bytes": 6485,
+      "sha256": "50b4b7c7a480c8e65ac771d5d3064789e0d11d48b578b8e0f39760c20a43573b"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/environment.json",
+      "bytes": 1056,
+      "sha256": "108f667b18ad68e5068f44f199bfbe600102e10586130a6028800d628fd1195f"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/execution-receipts.json",
+      "bytes": 2180,
+      "sha256": "09a13ac82793774c905f40714b4848f7b9aab8d834bee527d53a242f41b19c35"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/exit-contract-green.json",
+      "bytes": 1653,
+      "sha256": "81aaf908fd2aef31f14a591277bd346a4ca16bafe0e9d101fab1b2c9f810950c"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/exit-contract-red.json",
+      "bytes": 1414,
+      "sha256": "5e646614dccc7f647f154feb823cd33c513b5c3781d8a72e136c1df74f038ef7"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/handoff-verification.json",
+      "bytes": 1784,
+      "sha256": "b79f653cc7f95c1b197f0bd72710726bb48f6905ea04f42a789d6e167477e630"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/plan.md",
+      "bytes": 5778,
+      "sha256": "faf189830184ac367e52e1c25634afd17adee22abef5c42661c73a9f1cfc11c1"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/readonly-verifier-red.json",
+      "bytes": 1893,
+      "sha256": "af592a479f48034b74ea6909f9d5c1f8d95c69ed30298bce87208230f6b84e7d"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-handoff-verification.json",
+      "bytes": 4795,
+      "sha256": "d791076fd8a7a4414c06297e03c9099950c5f08cd33efbf00647cb47b9bffc7a"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-input-exit-contract-result.json",
+      "bytes": 495,
+      "sha256": "fda7d03f3feceb04ff21914e4e2c7ad7342f174cc82ff2fb84f7df37bff73c6f"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-input-invalid-utf8-capture.json",
+      "bytes": 299,
+      "sha256": "8e5f46353d04548287003140a9fa69a59b27f0233cce93ae0db3e91eb76eeac5"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-input-test_cli_exit_contract.py",
+      "bytes": 2953,
+      "sha256": "6e2da13b18e171ab6dcbe55e5e4b93aee50e7aab47a8e5960afa7f00e8280a72"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/review-inputs.json",
+      "bytes": 813,
+      "sha256": "015686686bf4ca4c6dabb98d2648cb3bf7cc35662367f91e0f174e302a13330b"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-01-sandbox/evidence.json",
+      "bytes": 53772,
+      "sha256": "8acb1404c82d4aa5a71982624bc9c267d5ee3ae5b2df7da7c86b86a3734cd3d9"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/boundary.stdout.log",
+      "bytes": 3706,
+      "sha256": "dedad76345036c3fa925f28c5d2d46a6a89179d0674045687055a505546ae18c"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/cache.stdout.log",
+      "bytes": 7409,
+      "sha256": "ff81ed868c61a1d9107fd72bc36434485384212ef2bc07a16ea7c5cc225b70e9"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-02-approved/evidence.json",
+      "bytes": 75357,
+      "sha256": "53b2bddff101277643df2c332972784f7015c7585716a6243d8a1eaf6f26dc6b"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/boundary.stdout.log",
+      "bytes": 3777,
+      "sha256": "a72ff02f24e97ae249d87b3993f27f0c1bc7a2a6fa9e563eef9ee30a6c90a4f0"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/cache.stdout.log",
+      "bytes": 11167,
+      "sha256": "cab50fff22677fe7c154425dc98ff6aaa29b93b5fe0052574128ea9cd26f8401"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/run-03-approved/evidence.json",
+      "bytes": 80355,
+      "sha256": "8ba95ccd6c58b9dd3ad3704b3425e030a07375ac002fd4aa6e9abd05275a838c"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/task.json",
+      "bytes": 2463,
+      "sha256": "ccb4cd2e642a67a597d78eb982b852a5c1a3d7c68e352c61b0c8202ea93f48cd"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-capture-green.json",
+      "bytes": 1157,
+      "sha256": "254b1ab473e194a65aa788bfbf37518dab1b193a0f862d035f58d91b8de66b34"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-final-green.json",
+      "bytes": 1153,
+      "sha256": "b1d2b47ebbcd29208ed30623d3879d2cf40b633214f869bba407df4ca2a5c8de"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-green.json",
+      "bytes": 1151,
+      "sha256": "441486b53bce789f1556c056989396405235a07340f5e58d828835dad55fa465"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache/verifier-red.json",
+      "bytes": 6486,
+      "sha256": "ef322460b6875e3b94cfe32771f7eb69e989e58f9205e7bccc9e30898909d4ec"
+    }
+  ],
+  "scope": "Only worker-owned paths. Historical execution source hashes and the original handoff manifest are retained. Corrected CLI is validated by the durable exit-contract regression."
+}

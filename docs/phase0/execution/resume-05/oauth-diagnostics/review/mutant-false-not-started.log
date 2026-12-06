@@ -1,0 +1,16 @@
+test_callback_diagnostics_are_not_started_before_listener (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_not_started_before_listener) ... FAIL
+
+======================================================================
+FAIL: test_callback_diagnostics_are_not_started_before_listener (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_not_started_before_listener)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/mutant-false-not-started/tests/test_oauth_eval.py", line 464, in test_callback_diagnostics_are_not_started_before_listener
+    self.assertEqual(result.get("callback_diagnostics"), {"status": "not_started"})
+AssertionError: {'status': 'available', 'rejections': {}} != {'status': 'not_started'}
+- {'rejections': {}, 'status': 'available'}
++ {'status': 'not_started'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.089s
+
+FAILED (failures=1)

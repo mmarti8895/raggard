@@ -1,0 +1,172 @@
+{
+  "integrated_at_utc": "2026-12-05T06:01:45.759579+00:00",
+  "unit": "RG-P0-DEPS-NATIVE-DISPOSITION-06",
+  "status": "evidence_review_pass_fix_applicability_unresolved",
+  "entries": [
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/CONTRACT.md",
+      "sha256": "dbfcd724d85ff361a339eb21da0a36c451ea0c56df2147744415f8fb43160d17",
+      "bytes": 1408
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/REPORT.md",
+      "sha256": "33089f15848dc77351dbc91e698bca2911514447d86b722588d47332879be0bb",
+      "bytes": 7558
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/changelog-first-entry.diff",
+      "sha256": "7f7026c4e7d5d69ac0eb1c7cb06e4cb1e68528595563a4a1bb0a9d563e37cc0f",
+      "bytes": 947
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/completion-commands.json",
+      "sha256": "1bcb34e9c7a9fc6dfb5a9894b09dfe70f7439ff5272fefce75154748678c6806",
+      "bytes": 2463
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/fetch_public.py",
+      "sha256": "ad2943346528791e444ef5988e5ca5b5ed6f2f53a118c44dd0256551d0ff548d",
+      "bytes": 2285
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/inspect_packaging.py",
+      "sha256": "ef91b090eaa37ea064a916e8a44da2f08802ce5af16ef41d367aca00064f09dd",
+      "bytes": 4135
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/inspect_retained.py",
+      "sha256": "3ec3a02d0568abf2bb4ce55a6a1135d42ad797924cfd71c76569a252abe6c16b",
+      "bytes": 5143
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/inspection-attempts.json",
+      "sha256": "b1dbbf393bcf2a4e075b97f0b03c7cbd01fe70b4d494d56ad5c0118945047ae9",
+      "bytes": 1015
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/logs/inspect_packaging.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/logs/inspect_packaging.py.stdout",
+      "sha256": "fa6b4690c836f1b6b244243a9f9c0340abf5f0beecbfe57cf60fa8f654601586",
+      "bytes": 314
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/logs/inspect_retained.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/logs/inspect_retained.py.stdout",
+      "sha256": "88aa2960585c7b8caf60c186f97f185fb0c3028034bfaa37911fab206dca9fac",
+      "bytes": 117
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/packaging-inspection.json",
+      "sha256": "f4cf49c850d8170ddfd33112fbb25603dbf89fa57dc2192c0b659ac6bfc9ff03",
+      "bytes": 99208
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/prior-OVAL-record.json",
+      "sha256": "a556b00756c123fc7f4fb7b8c8718117ac7a676c22e12a1ac3b74402e2a64e20",
+      "bytes": 5551
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/debian.tar.xz",
+      "sha256": "8a7e856540a2722259d1c43948e8d810fba8ce9bfe161fb686b537adce9be652",
+      "bytes": 43720
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/postgresql-16.dsc",
+      "sha256": "b0efc56f3d6530672eef604e4b0fc4637892b563d319e571d70de5e49d254ffd",
+      "bytes": 4336
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/retained-control",
+      "sha256": "c0aafa161e4b3d5a911deb82a02e6662679dfbbbb853d6281ce5f00964444f7d",
+      "bytes": 1617
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/retained-libpq5-changelog.Debian",
+      "sha256": "0c83325a3f24ca0caab3afe7db2b2348f96761fa120a60dc12dd39ecb31587f3",
+      "bytes": 36427
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/retained-libpq5-changelog.Debian.gz",
+      "sha256": "d139fd1569ce12cfc77691b094104636e55e68541f7e94d8b16c2609f27b55f1",
+      "bytes": 12085
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/retained-libpq5-control",
+      "sha256": "b0c4451bd41bf875007df09528b0a649074fd5d1a7b12a396f6402a07a20d38f",
+      "bytes": 896
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/retained-postgresql-16-control",
+      "sha256": "c0aafa161e4b3d5a911deb82a02e6662679dfbbbb853d6281ce5f00964444f7d",
+      "bytes": 1617
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/retained-postgresql-client-16-control",
+      "sha256": "83a68c4d7578f748c7696b736469a0e62d26659f161ad438b08066b49102b251",
+      "bytes": 1250
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/ubuntu-CVE-2026-6460.html",
+      "sha256": "d54a6ebeb2dbfa407add36f3044ceb91a38c4d939090cc49ca26388706a1620a",
+      "bytes": 104974
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/ubuntu-CVE-2026-6460.txt",
+      "sha256": "053a8c359c478e233aad6e68525a98415e0753fc98ec470aa3eb5f47a5e9709e",
+      "bytes": 12501
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/ubuntu-source.html",
+      "sha256": "78246c253bd8497a301db257be58ad64a113d85a99c916a87c4f8e610a726197",
+      "bytes": 39745
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/ubuntu-source.txt",
+      "sha256": "78cb1fb566866e266188ad4f740237c262ee3a75ef0228b673590562f87f0257",
+      "bytes": 22597
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/upstream-CVE-2026-6460.html",
+      "sha256": "e4de1f38f738e110a2844fe9dc2ed2c9efc7c04b8e2d1ecd9be6dd8b3937e358",
+      "bytes": 8859
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/raw/upstream-CVE-2026-6460.txt",
+      "sha256": "edda3b2de6816f8feb60453ad866948b03d0a4bd2d2cfea6cb8b01814f64b3e5",
+      "bytes": 1675
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/retained-inspection.json",
+      "sha256": "ae4691958fac20a1371e64358e462212785edf0f47ae09e63ebda34da4f5f56b",
+      "bytes": 7847
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/retrievals.jsonl",
+      "sha256": "25b10cd90371afd4e0457be08ecb4b51e786c9302dd7fbbb0466d6f31f3c61e7",
+      "bytes": 2624
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/source-changelog-first-entry.txt",
+      "sha256": "17a063efd3e696b5469ba4216cfd17ee3b3852e6baf2f8261c8ea9580ab6e994",
+      "bytes": 12123
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-06/MANIFEST.sha256",
+      "sha256": "7dce08da5d7f6f6270a280ee480ebac990822e8e475ff059e9daca675e0b0ea9",
+      "bytes": 2866
+    }
+  ],
+  "source_manifest_sha256": "7dce08da5d7f6f6270a280ee480ebac990822e8e475ff059e9daca675e0b0ea9",
+  "independent_reviewer": "/root/native_advisory_review",
+  "review_receipts": "native-disposition-review/",
+  "secret_scan": "secret-scan/native-disposition-run.json",
+  "claims": "No fix-to-retained-binary provenance, exploitation proof, upgrade or adoption acceptance"
+}

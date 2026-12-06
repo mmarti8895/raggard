@@ -1,0 +1,429 @@
+USN-9065-1: GNU C Library vulnerabilities | Ubuntu security notices | Ubuntu
+performance.mark("Stylesheets finished");
+{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": "https://ubuntu.com/#organization",
+          "name": "Ubuntu",
+          "url": "https://ubuntu.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://assets.ubuntu.com/v1/c55060fd-COF%20android-chrome-512x512.png",
+            "width": 512,
+            "height": 512
+          },
+          "sameAs": [
+            "https://x.com/ubuntu",
+            "https://www.linkedin.com/company/canonical/",
+            "https://www.youtube.com/user/celebrateubuntu",
+            "https://www.facebook.com/ubuntulinux/",
+            "https://www.instagram.com/ubuntu_os/",
+            "https://www.tiktok.com/@canonical_ubuntu",
+            "https://ubuntu.social/@ubuntu",
+            "https://github.com/canonical",
+            "https://launchpad.net/ubuntu",
+            "https://www.wikidata.org/wiki/Q381"
+          ],
+          "parentOrganization": {
+            "@type": "Organization",
+            "@id": "https://canonical.com/#organization",
+            "name": "Canonical",
+            "url": "https://canonical.com/"
+          }
+        }
+#rememberMe {
+              display: none;
+            }
+@font-face {
+    font-family: "Ubuntu variable";
+    font-stretch: 100%;
+    font-style: normal;
+    font-weight: 100 800;
+    src: url("/static/fonts/ubuntu-variable-latin.woff2?v=2db9bad") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Ubuntu variable";
+    font-stretch: 100%;
+    font-style: italic;
+    font-weight: 100 800;
+    src: url("/static/fonts/ubuntu-variable-latin-italic.woff2?v=e1200c4") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Ubuntu Mono variable";
+    font-style: normal;
+    font-weight: 100 800;
+    src: url("/static/fonts/ubuntu-mono-variable.woff2?v=b93e065") format("woff2");
+    font-display: swap;
+  }
+Your submission was sent successfully!
+Close
+Thank you for contacting us. A member of our team will be in touch shortly.
+Close
+You have successfully unsubscribed!
+Close
+Thank you for signing up for our newsletter!
+In these regular emails you will find the latest updates about
+        Ubuntu and upcoming events where you can meet our team.
+Close
+Your preferences have been successfully updated.
+Close notification
+Please try again or
+file a bug report.
+Close
+Canonical Ubuntu
+Menu
+Products
+Use cases
+Support
+Community
+Get Ubuntu
+Careers
+Security
+Platform Security
+ESM
+Livepatch
+Security standards
+CVEs
+Notices
+Assurances
+Ubuntu Security Notices
+USN-9065-1
+USN-9065-1: GNU C Library vulnerabilities
+Publication date
+12 November 2026
+Overview
+Several security issues were fixed in GNU C Library.
+Releases
+26.10
+26.04 LTS
+24.04 LTS
+22.04 LTS
+Open side navigation
+Close side navigation
+Packages
+Details
+Update instructions
+References
+Packages
+glibc
+- GNU C Library
+Details
+It was discovered that the GNU C Library incorrectly handled the ccs=
+option in the fopen function. An attacker could possibly use this issue
+to cause GNU C Library to crash or execute arbitrary code.
+(
+CVE-2026-18374
+)
+It was discovered that the GNU C Library incorrectly handled long domain
+names in DNS search lists. An attacker on the local network could
+possibly use this issue to cause GNU C Library to crash, resulting in a
+denial of service. (
+CVE-2026-8674
+)
+It was discovered that the GNU C Library dynamic loader had a
+time-of-check to time-of-use race condition when handling the $ORIGIN
+path expansion in setuid or setgid programs. A local attacker could
+possibly use this issue to execute arbitrary code with elevated
+privileges. (
+CVE-2026-86805
+)
+It was discovered that the GNU C Library dynamic loader...
+It was discovered that the GNU C Library incorrectly handled the ccs=
+option in the fopen function. An attacker could possibly use this issue
+to cause GNU C Library to crash or execute arbitrary code.
+(
+CVE-2026-18374
+)
+It was discovered that the GNU C Library incorrectly handled long domain
+names in DNS search lists. An attacker on the local network could
+possibly use this issue to cause GNU C Library to crash, resulting in a
+denial of service. (
+CVE-2026-8674
+)
+It was discovered that the GNU C Library dynamic loader had a
+time-of-check to time-of-use race condition when handling the $ORIGIN
+path expansion in setuid or setgid programs. A local attacker could
+possibly use this issue to execute arbitrary code with elevated
+privileges. (
+CVE-2026-86805
+)
+It was discovered that the GNU C Library dynamic loader incorrectly
+handled $ORIGIN path expansion, leading to a stack-based buffer
+overflow. A local attacker could possibly use this issue to cause GNU C
+Library to crash, resulting in a denial of service, or obtain sensitive
+information. (
+CVE-2026-95818
+)
+It was discovered that the GNU C Library nscd service incorrectly
+handled large DNS responses. An attacker could possibly use this issue
+to cause nscd to crash, resulting in a denial of service.
+(
+CVE-2026-89092
+)
+It was discovered that the GNU C Library strncasecmp function optimized
+for the Power8 architecture incorrectly handled certain inputs. An
+attacker could possibly use this issue to cause GNU C Library to crash,
+resulting in a denial of service. (
+CVE-2026-97399
+)
+It was discovered that the GNU C Library incorrectly restricted path
+traversal when processing the LANGUAGE environment variable in gettext.
+A local attacker could possibly use this issue to load message catalogs
+from arbitrary locations and execute arbitrary code.
+(
+CVE-2026-84243
+)
+Show more
+Show less
+Update instructions
+In general, a standard system update will make all the necessary
+changes.
+Learn more about how to get the fixes.
+The problem can be corrected by updating your system to the following package versions:
+Ubuntu Release
+Package Version
+26.10
+stonking
+libc6
+–
+2.44-1ubuntu2.1
+26.04
+                            
+                              
+                            
+                              LTS
+resolute
+libc6
+–
+2.43-2ubuntu2.7
+24.04
+                            
+                              
+                            
+                              
+                            
+                              LTS
+noble
+libc6
+–
+2.39-0ubuntu8.12
+22.04
+                            
+                              
+                            
+                              
+                            
+                              
+                            
+                              LTS
+jammy
+libc6
+–
+2.35-0ubuntu3.18
+Reduce your security exposure
+Ubuntu Pro provides ten-year security coverage to 25,000+ packages in Main and Universe repositories, and it is free for up to five machines.
+Get Ubuntu Pro
+References
+CVE-2026-97399
+CVE-2026-95818
+CVE-2026-89092
+CVE-2026-86805
+CVE-2026-8674
+CVE-2026-84243
+CVE-2026-18374
+CVE-2026-97399
+CVE-2026-95818
+CVE-2026-89092
+CVE-2026-86805
+CVE-2026-8674
+CVE-2026-84243
+CVE-2026-18374
+Have additional questions?
+Talk to a member of the team ›
+OpenStack
+OpenStack
+Install
+Support
+Ceph
+Ceph
+What is Ceph
+Managed
+Consulting
+Docs
+Install
+Kubernetes
+Kubernetes
+What is Kubernetes
+Managed
+Install
+Docs
+Resources
+Managed infrastructure
+Managed infrastructure
+Managed apps
+AI / ML
+AI / ML
+Consulting
+Data Science
+Inference Snaps
+Robotics
+Robotics
+ROS ESM
+What is ROS
+Community
+Docs
+IoT
+IoT
+App store
+Embedded Linux
+Management
+Ubuntu Core
+Ubuntu Core
+Features
+Success stories
+Services
+Docs
+Ubuntu Desktop
+Ubuntu Desktop
+Organizations
+Developers
+Flavors
+Ubuntu Server
+Ubuntu Server
+Hyperscale
+Docs
+Cloud
+Cloud
+What is cloud computing
+What is private cloud
+What is hybrid cloud
+What is multi-cloud
+Public cloud
+Security
+Security
+Platform Security
+ESM
+Livepatch
+Security standards
+CVEs
+Notices
+Assurances
+Landscape
+Landscape
+Features
+Managed
+Compare
+Install
+Docs
+Log in to Landscape
+Containers
+Containers
+What are containers
+Chiseled Ubuntu
+Chiseled and .NET
+Container Build Service
+Rockcraft
+Docs
+Downloads
+Downloads
+Desktop
+Server
+WSL
+Core
+Cloud
+Support
+Support
+Your subscriptions
+Account users
+Pricing
+Discourse
+Firefighting support
+Pricing
+Pricing
+Ubuntu Pro Subscription
+Desktop provisioning
+Devices
+Solutions
+AI
+Data
+Infrastructure
+Managed Infrastructure
+Open source security
+IoT and devices
+Cloud native development
+Sectors
+Automotive
+Industrial
+Public sector
+Telco
+Finance
+Contact us
+About us
+Community
+Careers
+Blog
+Resources
+Press center
+© 2026 Canonical Ltd.
+Ubuntu and Canonical are registered trademarks of Canonical Ltd.
+Legal information
+Data privacy
+Manage your tracker settings
+Report a bug on this site
+Back to top
+/* Add the page to the report a bug link */
+        var bugLink = document.querySelector('#report-a-bug');
+        bugLink.href += '&reported_from=' + location.href;
+Go to the top of the page
+const userIDCookie = document.cookie.match(new RegExp("(^| )" + "user_id" + "=([^;]+)"));
+  if (userIDCookie !== null) {
+    let idValue = userIDCookie[2];
+    if (idValue) {
+      dataLayer.push({
+        user_id: idValue,
+      });
+    }
+  }
+document.addEventListener('DOMContentLoaded', () => {
+    /** init gtm after 2 seconds - can be adjusted */
+    setTimeout(initGTM, 2000);
+  });
+  document.addEventListener('scroll', initGTMOnEvent);
+  document.addEventListener('mousemove', initGTMOnEvent);
+  document.addEventListener('touchstart', initGTMOnEvent);
+  document.addEventListener('keydown', initGTMOnEvent);
+
+  function initGTMOnEvent(event) {
+    initGTM();
+    event.currentTarget.removeEventListener(event.type, initGTMOnEvent); // remove the event listener that got triggered
+  }
+
+  function initGTM() {
+    if (window.gtmDidInit) {
+      return false;
+    }
+    window.gtmDidInit = true; // flag to ensure script does not get added to DOM more than once.
+    var containersToLoad = ['GTM-N384JMX2'];
+    containersToLoad.forEach((containerId) => {
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.async = true;
+      // nonce lets gtm.js propagate it to tags the container injects
+      script.setAttribute('nonce', 'h2fZb0Ez03_LU8UWZtvbDg');
+      script.nonce = 'h2fZb0Ez03_LU8UWZtvbDg';
+      // ensure PageViews is always tracked (on script load)
+      script.onload = () => {
+        dataLayer.push({
+          event: 'gtm.js',
+          'gtm.start': new Date().getTime(),
+          'gtm.uniqueEventId': 0
+        });
+      };
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=' + containerId;
+      document.head.appendChild(script);
+    });
+  }

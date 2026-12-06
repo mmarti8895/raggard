@@ -1,0 +1,68 @@
+{
+  "integration_entries": 66,
+  "entry_mismatches": [],
+  "review_report_hash_matches": true,
+  "review_manifest_hash_matches": true,
+  "review_counts": {
+    "manifest_entries_verified": 65,
+    "manifest_bytes": 16923531,
+    "expanded_xml_excluded_from_manifest": true,
+    "compressed_feed_sha256_verified": "05989918204ee19d8d2805c56078003f668ea172386b1716e901238089da908d",
+    "streamed_expanded_bytes": 308359039,
+    "streamed_expanded_sha256": "614dd4f13014649af93e31204468cce2c1abac964d0a0611f434fce1287dd899",
+    "inventory_anchors_verified": 2,
+    "host_identities_matching_both_inventories_and_current_dpkg": 30,
+    "retained_archive_control_identities_verified": 3,
+    "public_get_body_hashes_and_sizes_verified": 16,
+    "failed_post_record_without_response_artifact": true,
+    "literal_version_controls_passed": 8,
+    "distinct_actual_dpkg_comparisons": 60,
+    "in_memory_outputs_byte_identical": 6,
+    "expanded_findings": {
+      "below_fixed_version": 59,
+      "fixed_boundary_satisfied": 393,
+      "unresolved_no_fixed_version_predicate": 211
+    },
+    "distinct_below_boundary_cves": 30,
+    "distinct_unresolved_cves": 82,
+    "frozen_manifest_entries_unchanged_after_review": 65
+  },
+  "review_findings": [],
+  "review_exclusions": [
+    "Conditional package predicates only, not whole-definition OVAL execution",
+    "Pop-specific systemd unsupported; runtime linkage and affected feature reachability unproven",
+    "Kerberos, ICU and util-linux source matches do not establish selected binary applicability",
+    "Power8 glibc entry is not an x86 runtime finding",
+    "PostgreSQL CVE-2026-6460 patch applicability and public-source conflicts remain unresolved",
+    "No complete transitive, static, vendor, model, image, licensing or security acceptance"
+  ],
+  "scan_receipt": {
+    "observed_at_utc": "2026-12-05T05:52:25.376069+00:00",
+    "argv": [
+      "/usr/local/bin/gitleaks",
+      "dir",
+      "--redact=100",
+      "--no-banner",
+      "--report-format",
+      "json",
+      "--report-path",
+      "/tmp/raggard-resume-05/advisory-secrets.json",
+      "/tmp/raggard-resume-05/advisory-durable-stage"
+    ],
+    "exit_code": 0,
+    "finding_count": 0,
+    "scope": "65 manifest-listed durable advisory files plus manifest; no expanded XML; compressed public feed authenticated by recorded hash, not a full archive-content scan"
+  },
+  "egress_pivot_logged": [
+    {
+      "line": 72,
+      "ts": "2026-12-05T05:58:14.725974+00:00",
+      "phase": "resume05-advisory-egress",
+      "decision": "Replace rejected host-inventory upload with static public data downloads and local comparisons",
+      "why": "Automatic approval review rejected exporting exact host package/version metadata to third-party OSV; no upload occurred",
+      "evidence": "docs/phase0/execution/resume-05/native-advisories/osv-query-rejection.json",
+      "result": "Safer static Canonical GET route completed; distinct from cache native host safety-filter block"
+    }
+  ],
+  "scope": "Frozen evidence/claims check only. Did not rerun native replay or independently research vulnerability applicability."
+}

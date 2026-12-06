@@ -1,0 +1,18 @@
+test_archive_traversal_member_rejected (__main__.ArtifactCliTests.test_archive_traversal_member_rejected) ... ok
+test_corrupt_bytes_rejected_even_with_optimization (__main__.ArtifactCliTests.test_corrupt_bytes_rejected_even_with_optimization) ... ok
+test_declared_licence_spelling_is_collected (__main__.ArtifactCliTests.test_declared_licence_spelling_is_collected) ... ok
+test_declared_license_path_is_collected_without_filename_heuristics (__main__.ArtifactCliTests.test_declared_license_path_is_collected_without_filename_heuristics) ... ok
+test_internal_record_mismatch_rejected (__main__.ArtifactCliTests.test_internal_record_mismatch_rejected) ... ok
+test_mismatched_package_name_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_package_name_rejected_even_with_optimization) ... ok
+test_mismatched_version_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_version_rejected_even_with_optimization) ... ok
+test_missing_license_evidence_stays_unresolved (__main__.ArtifactCliTests.test_missing_license_evidence_stays_unresolved) ... ok
+test_missing_record_rejected (__main__.ArtifactCliTests.test_missing_record_rejected) ... ok
+test_missing_wheel_metadata_rejected (__main__.ArtifactCliTests.test_missing_wheel_metadata_rejected) ... ok
+test_unsupported_wheel_version_rejected (__main__.ArtifactCliTests.test_unsupported_wheel_version_rejected) ... ok
+test_valid_artifact_positive_control_without_import (__main__.ArtifactCliTests.test_valid_artifact_positive_control_without_import) ... ok
+test_wheel_tag_mismatch_rejected (__main__.ArtifactCliTests.test_wheel_tag_mismatch_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.666s
+
+OK

@@ -1,0 +1,60 @@
+{
+  "task_id": "RG-P0-DEPS-POSTGRES-02",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-GATE-ARCH",
+    "private PostgreSQL Unix socket and extracted libpq from lead"
+  ],
+  "scope": "Public sync/async PostgresStore namespace regression with exact 3.1.1 and 3.1.3 adapter artifacts.",
+  "non_goals": [
+    "Raggard authorization/RLS",
+    "pool/concurrency incident closure",
+    "vector search",
+    "full acceptance",
+    "benchmark",
+    "production enablement"
+  ],
+  "acceptance_criteria": [
+    "Identical behavioral assertions across red and green",
+    "Real PostgreSQL and psycopg only",
+    "No setup errors counted as valid behavioral red",
+    "Invalid mixed batches preserve all seeded data",
+    "Every case gets a fresh owned schema; synthetic schemas retained for inspection"
+  ],
+  "status": "experiment_executed_awaiting_independent_review",
+  "verification": [
+    "AST parse passed",
+    "NamespaceCases, operation, invalid_test and prefix_test AST-identical to SQLite source",
+    "red wheel digest matches retained evidence"
+  ],
+  "red_wheel_sha256": "6e353aecd8150de144fef8e51a49076f58b7d6830d4cf51392b7ad4d79832ba7",
+  "script_sha256": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9",
+  "throughput_checkpoint": {
+    "Blocking first steps": "Inspect upstream setup and obtain native libpq/private socket before behavior tests.",
+    "Independent workstreams": "Lead owns server/native packages; this worker owns only postgres-tests.",
+    "Shared mutable state": "Use UUID schema per test and serialized control/candidate runs; do not share candidate code writes.",
+    "Smallest safe decomposition": "One test owner preserves a common case matrix; lead independently reviews and integrates."
+  },
+  "workflow": [
+    "how over the affected subsystem: complete using exact installed upstream source.",
+    "architect skipped: preserve established public namespace matrix and change only backend lifecycle; parent owns architecture.",
+    "throughput checkpoint: recorded above.",
+    "delegate code-writing: this task is the delegated bounded writing lane; parent reviews.",
+    "verify on matching surface: pending private Unix socket.",
+    "commits and PR: skipped because ownership is temporary evidence only.",
+    "interrogate: skipped because no contested design or production change."
+  ],
+  "guard_event": "The command guard rejected creation of a fixture with destructive schema cleanup. No command executed; revised fixture retains uniquely named synthetic schemas and performs no schema deletion.",
+  "initial_status": "fixture_prepared_awaiting_socket",
+  "completion_evidence": [
+    "red-tracer-approved.json",
+    "red-full.json",
+    "green-full.json",
+    "evidence.json"
+  ]
+}

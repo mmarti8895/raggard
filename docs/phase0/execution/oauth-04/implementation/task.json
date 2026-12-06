@@ -1,0 +1,80 @@
+{
+  "id": "RG-P0-OAUTH-04-CLI",
+  "requirement_refs": [
+    "FR-10",
+    "CORE-015",
+    "CORE-016",
+    "CORE-017",
+    "RG-P0-DEPS",
+    "RG-P0-RUNTIME"
+  ],
+  "dependencies": [
+    "RG-P0-OAUTH-03 selected candidate B with independent review",
+    "Reviewed Linux memory guard",
+    "Existing candidate-venv PyJWT 2.15.1 and cryptography 51.0.1"
+  ],
+  "scope": "One bounded evaluation OAuth operation, authorization-only first, optional one fixed synthetic request after existing identity and explicit operator plan-only confirmation.",
+  "non_goals": [
+    "Production provider integration",
+    "Credential import or persistence",
+    "Paid API usage",
+    "Automatic refresh or retries",
+    "Arbitrary prompts/tools/models/endpoints",
+    "Provider generation-cap qualification"
+  ],
+  "status": "implemented_offline_verified_pending_independent_review",
+  "acceptance_criteria": [
+    "Strict fixed-endpoint OAuth and signed identity validation",
+    "Both required usage grants before catalog",
+    "Protected memory and owner-only nonsecret registry",
+    "Durable redacted admission before one optional inference",
+    "Exact terminal completion/output and bounded usage or explicit missing usage",
+    "Bounded cleanup and truthful uncertainty",
+    "Hard supervisor and network deadlines with credential-free IPC"
+  ],
+  "verification_commands": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python -I -m unittest discover -s /tmp/raggard-oauth-04/implementation/tests -v"
+  ],
+  "verification_results": {
+    "test_cases": 41,
+    "passed": 41,
+    "failed": 0,
+    "seconds": 10.317,
+    "live_account_or_model_calls": 0,
+    "guard_integration": "passed"
+  },
+  "completion_evidence": [
+    "evidence/red-preflight.log",
+    "evidence/red-boundaries.log",
+    "evidence/red-review-regressions.log",
+    "evidence/red-admission.log",
+    "evidence/red-cleanup-uncertainty.log",
+    "evidence/red-independent-review.log",
+    "evidence/green-independent-review.log",
+    "evidence/memory-guard-integration.log",
+    "evidence/red-supervisor-scheduling.log",
+    "evidence/green-supervisor-scheduling.log"
+  ],
+  "files_sha256": {
+    "oauth_eval.py": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076",
+    "memory_guard.py": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2",
+    "tests/test_oauth_eval.py": "61521610eecd4ea17f89ca4f5e23f5d373bbda14784b7970540763c61eff1bcf",
+    "README.md": "88eebe0682a2b44420c0504815308a357c997d274877763f74cc951c1ed98f47"
+  },
+  "remaining": [
+    "Independent final rerun/review",
+    "Manual same-host consent",
+    "Account-specific catalog and optional live stream compatibility",
+    "Operator registration-specific plan-only and disabled credits confirmation before any inference"
+  ],
+  "deferred": [
+    "max_output_tokens provider-generation-cap check remains deferred; no substitute cap claimed"
+  ],
+  "paid_evaluation_allowance_usd": 0,
+  "integration_targets": {
+    "oauth_eval.py": "evaluation/oauth/oauth_eval.py",
+    "memory_guard.py": "evaluation/oauth/memory_guard.py",
+    "tests/test_oauth_eval.py": "evaluation/oauth/tests/test_oauth_eval.py",
+    "README.md": "evaluation/oauth/README.md"
+  }
+}

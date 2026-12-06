@@ -1,0 +1,195 @@
+test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) ... 
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='request_format') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='callback_target') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='header_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='authority_or_body') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='query_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='duplicate_parameter') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='unknown_parameter') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='code_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='state_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='client_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='error_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='provider_text_shape') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='state_mismatch') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='response_conflict') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='client_binding') ... FAIL
+  test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='consent_denied') ... FAIL
+test_callback_diagnostic_counts_saturate_across_listener_waits (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_counts_saturate_across_listener_waits) ... FAIL
+test_callback_diagnostics_are_not_started_before_listener (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_not_started_before_listener) ... FAIL
+test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill) ... FAIL
+test_callback_diagnostics_count_listener_rejections_without_emitting_secrets (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_count_listener_rejections_without_emitting_secrets) ... FAIL
+test_synthetic_cli_reports_callback_diagnostics_after_real_loopback (test_oauth_eval.SmokeBehavior.test_synthetic_cli_reports_callback_diagnostics_after_real_loopback) ... FAIL
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='request_format')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'request_format'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='callback_target')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'callback_target'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='header_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'header_shape'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='authority_or_body')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'authority_or_body'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='query_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'query_shape'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='duplicate_parameter')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'duplicate_parameter'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='unknown_parameter')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'unknown_parameter'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='code_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'code_shape'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='state_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'state_shape'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='client_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'client_shape'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='error_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'error_shape'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='provider_text_shape')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'provider_text_shape'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='state_mismatch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'state_mismatch'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='response_conflict')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'response_conflict'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='client_binding')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'client_binding'
+
+======================================================================
+FAIL: test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) (category='consent_denied')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 406, in test_callback_diagnostic_classification_preserves_parser_acceptance
+    self.assertEqual(actual, category)
+AssertionError: None != 'consent_denied'
+
+======================================================================
+FAIL: test_callback_diagnostic_counts_saturate_across_listener_waits (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_counts_saturate_across_listener_waits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 460, in test_callback_diagnostic_counts_saturate_across_listener_waits
+    self.assertEqual(getattr(attempt, "rejections", None), expected)
+AssertionError: None != {'attempt_unavailable': 0, 'request_forma[369 chars]': 0}
+
+======================================================================
+FAIL: test_callback_diagnostics_are_not_started_before_listener (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_not_started_before_listener)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 464, in test_callback_diagnostics_are_not_started_before_listener
+    self.assertEqual(result.get("callback_diagnostics"), {"status": "not_started"})
+AssertionError: None != {'status': 'not_started'}
+
+======================================================================
+FAIL: test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 476, in test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill
+    self.assertEqual(receipt.get("callback_diagnostics"), {"status": "unavailable"})
+AssertionError: None != {'status': 'unavailable'}
+
+======================================================================
+FAIL: test_callback_diagnostics_count_listener_rejections_without_emitting_secrets (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_count_listener_rejections_without_emitting_secrets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 428, in test_callback_diagnostics_count_listener_rejections_without_emitting_secrets
+    self.assertEqual(result.get("callback_diagnostics"), {"status": "available", "rejections": expected})
+AssertionError: None != {'status': 'available', 'rejections': {'a[406 chars]: 0}}
+
+======================================================================
+FAIL: test_synthetic_cli_reports_callback_diagnostics_after_real_loopback (test_oauth_eval.SmokeBehavior.test_synthetic_cli_reports_callback_diagnostics_after_real_loopback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/oauth-review/feature-red-base/tests/test_oauth_eval.py", line 504, in test_synthetic_cli_reports_callback_diagnostics_after_real_loopback
+    self.assertEqual(receipt.get("callback_diagnostics"), {"status": "available", "rejections": expected})
+AssertionError: None != {'status': 'available', 'rejections': {'a[406 chars]: 0}}
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.887s
+
+FAILED (failures=21)

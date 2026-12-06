@@ -1,0 +1,125 @@
+{
+  "files": {
+    "PLAN.md": {
+      "bytes": 4434,
+      "sha256": "d32a3092df02f253227665ba6dc36967023a62e39e8cfe36348559790ad7da48"
+    },
+    "README.md": {
+      "bytes": 6912,
+      "sha256": "e56da2cee8c1420e0538c2019daa8e0d183585be1387912ed094d0076a5ee641"
+    },
+    "gate-controls.json": {
+      "bytes": 325,
+      "sha256": "524a747ead07aa660cbd63641cf1a8d301d1ff9616160d88123ccc1183b8dbaa"
+    },
+    "run-05-syscalls.log": {
+      "bytes": 11157201,
+      "sha256": "978fd96c193c576eb51caf1b4695dee28e2310d56a856b1fcbbbc065d9affe14"
+    },
+    "run-05-trace-summary.json": {
+      "bytes": 2929,
+      "sha256": "785542c0515a328be0cff618712ef7542cab9bf4af9488e77ea9a61628eacc62"
+    },
+    "run-05/default.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-05/default.stdout.json": {
+      "bytes": 5974,
+      "sha256": "310a2057c64b4c9b8d8d4448ae2293462c52d9692e6a79a4cd5a54670013390f"
+    },
+    "run-05/disabled-async.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-05/disabled-async.stdout.json": {
+      "bytes": 2549,
+      "sha256": "9d97b6d314b9ada70092c6443c450147834e9b6fca2ca14eb7af5da68e04cc37"
+    },
+    "run-05/disabled-concurrent-async.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-05/disabled-concurrent-async.stdout.json": {
+      "bytes": 2608,
+      "sha256": "9c5d3ac5309bf6dff15252bedc92b9afc8ce5e56d0662d0492dd84052ed60b65"
+    },
+    "run-05/disabled-concurrent-sync.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-05/disabled-concurrent-sync.stdout.json": {
+      "bytes": 2601,
+      "sha256": "3d98371270beb2e9e37060ce3f71bf7f60e1ce249920d04637a8c7a510bea2b5"
+    },
+    "run-05/disabled-sync.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-05/disabled-sync.stdout.json": {
+      "bytes": 2544,
+      "sha256": "f2b9b740ffd9d5517fc70960ac6116cc60a120bf6e157ea0c88260c5365c50fc"
+    },
+    "run-05/evidence.json": {
+      "bytes": 9865,
+      "sha256": "ebeee0ef30b93b70193bba0cfa50429aaa67a5d4337c217a416c339568c05697"
+    },
+    "run-05/late-disable.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-05/late-disable.stdout.json": {
+      "bytes": 6174,
+      "sha256": "5f8394884b67d2dc41c1081b83a2be9c019dca15d341d4418d5a9f89c61693e9"
+    },
+    "run-05/serializer.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run-05/serializer.stdout.json": {
+      "bytes": 2414,
+      "sha256": "d95f0efe183e1397c1633d4c791069bb4069cc02ebf05d6b18aeb6b2cce33b21"
+    },
+    "runner.py": {
+      "bytes": 4967,
+      "sha256": "8e7c2b5d19f2b3e9b28ac4ebdb7fa736400900fcda07878de808cfcf62938de0"
+    },
+    "source-manifest.json": {
+      "bytes": 30086,
+      "sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905"
+    },
+    "summarize_trace.py": {
+      "bytes": 1972,
+      "sha256": "c02d3ef6010ac42824a8b3924aaf1b05fdee25d862072c794647e065f4426094"
+    },
+    "test_dspy_cache.py": {
+      "bytes": 14144,
+      "sha256": "b68a46db376e4db944a3712cdca2059a0648686cae12de38d424e54f0dab70c7"
+    },
+    "test_fixture_gates.py": {
+      "bytes": 2501,
+      "sha256": "27a008c95c2ec5f91634dd2f83c450c74f6c6eaa9dd4ec2a331aabed41e79dca"
+    },
+    "thread-control-approved.json": {
+      "bytes": 374,
+      "sha256": "c729769de9410e53e5b884961b2cc6efc0971620f42ed1b33f373bb0647dac5e"
+    },
+    "thread-control-sandbox.json": {
+      "bytes": 370,
+      "sha256": "de48aa15516d647eb92875354000d32bdd4d65fea027efdf149d345b53290d0d"
+    },
+    "verification.json": {
+      "bytes": 2123,
+      "sha256": "5182ffce59be3e1fca67facbf57706f9a8db2d95a11c279d02e5f7dc1c9494c3"
+    }
+  },
+  "final_evidence": "run-05/evidence.json",
+  "historical_non_final": [
+    "controls-01",
+    "diagnostic-02",
+    "run-03",
+    "run-04",
+    "run-04-syscalls.log"
+  ],
+  "task": "RG-P0-DEPS-CACHE-02"
+}

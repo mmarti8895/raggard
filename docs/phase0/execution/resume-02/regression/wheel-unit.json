@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-12-05T02:30:06.177688+00:00",
+  "argv": [
+    "/usr/bin/python3",
+    "-I",
+    "-B",
+    "-O",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/test_inspect_python_artifacts.py"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_archive_traversal_member_rejected (__main__.ArtifactCliTests.test_archive_traversal_member_rejected) ... ok\ntest_corrupt_bytes_rejected_even_with_optimization (__main__.ArtifactCliTests.test_corrupt_bytes_rejected_even_with_optimization) ... ok\ntest_declared_licence_spelling_is_collected (__main__.ArtifactCliTests.test_declared_licence_spelling_is_collected) ... ok\ntest_declared_license_path_is_collected_without_filename_heuristics (__main__.ArtifactCliTests.test_declared_license_path_is_collected_without_filename_heuristics) ... ok\ntest_internal_record_mismatch_rejected (__main__.ArtifactCliTests.test_internal_record_mismatch_rejected) ... ok\ntest_mismatched_package_name_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_package_name_rejected_even_with_optimization) ... ok\ntest_mismatched_version_rejected_even_with_optimization (__main__.ArtifactCliTests.test_mismatched_version_rejected_even_with_optimization) ... ok\ntest_missing_license_evidence_stays_unresolved (__main__.ArtifactCliTests.test_missing_license_evidence_stays_unresolved) ... ok\ntest_missing_record_rejected (__main__.ArtifactCliTests.test_missing_record_rejected) ... ok\ntest_missing_wheel_metadata_rejected (__main__.ArtifactCliTests.test_missing_wheel_metadata_rejected) ... ok\ntest_unsupported_wheel_version_rejected (__main__.ArtifactCliTests.test_unsupported_wheel_version_rejected) ... ok\ntest_valid_artifact_positive_control_without_import (__main__.ArtifactCliTests.test_valid_artifact_positive_control_without_import) ... ok\ntest_wheel_tag_mismatch_rejected (__main__.ArtifactCliTests.test_wheel_tag_mismatch_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 3.074s\n\nOK\n"
+}

@@ -1,0 +1,23 @@
+{
+  "recorded_at_utc": "2026-12-05T05:40:00.725389+00:00",
+  "argv": [
+    "env",
+    "-i",
+    "PATH=/usr/local/bin:/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "python3",
+    "-I",
+    "-B",
+    "/tmp/raggard-resume-05/secret-triage/new-history/verify_new_history.py"
+  ],
+  "exit_code": 1,
+  "source_sha256": "3da1fd22fc799c04a1ae690af104cbf9d65a2bc31d62d4a8601e3dfbdeeaa1dd",
+  "all19_committed_findings_verified": true,
+  "all70_retained_evidence_bindings_verified": true,
+  "failed_assertion": "all_new_candidate_blobs_match_current_files",
+  "observed_file": "docs/phase0/execution/resume-05/external-head-change.json",
+  "changed_top_level_keys": [
+    "subsequent_observations"
+  ],
+  "follow_up": "Record whole-file drift and separately verify candidate JSON fields; historical artifact verification remains based on exact committed bytes."
+}

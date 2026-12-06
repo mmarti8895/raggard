@@ -1,0 +1,235 @@
+{
+  "task": "RG-P0-DEPS-NATIVE-DISPOSITION-06",
+  "archives": [
+    {
+      "archive_path": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "archive_sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+      "archive_bytes": 15610426,
+      "ar_members": [
+        {
+          "name": "debian-binary",
+          "bytes": 4,
+          "sha256": "d526eb4e878a23ef26ae190031b4efd2d58ed66789ac049ea3dbaf74c9df7402"
+        },
+        {
+          "name": "control.tar.zst",
+          "bytes": 36672,
+          "sha256": "a2bc37e597a3ba3efb0e1d5ec048f499deabd95d8c2000b9446f2b4c594fc1a1",
+          "tar_members": 8,
+          "tar_declared_bytes": 135578
+        },
+        {
+          "name": "data.tar.zst",
+          "bytes": 15573561,
+          "sha256": "503471a28c8fb8aacdaa0219d868c7cd91d62b16bec6950588360c16acdc01c6",
+          "tar_members": 1477,
+          "tar_declared_bytes": 41707325
+        }
+      ],
+      "selected_metadata": [
+        {
+          "member": "./control",
+          "type": "0",
+          "bytes": 1617,
+          "path": "raw/retained-postgresql-16-control",
+          "sha256": "c0aafa161e4b3d5a911deb82a02e6662679dfbbbb853d6281ce5f00964444f7d"
+        },
+        {
+          "member": "./usr/share/doc/postgresql-16/changelog.Debian.gz",
+          "type": "2",
+          "bytes": 0,
+          "link_target": "../postgresql-client-16/changelog.Debian.gz",
+          "action": "record_only_not_followed"
+        }
+      ]
+    },
+    {
+      "archive_path": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "archive_sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+      "archive_bytes": 1301302,
+      "ar_members": [
+        {
+          "name": "debian-binary",
+          "bytes": 4,
+          "sha256": "d526eb4e878a23ef26ae190031b4efd2d58ed66789ac049ea3dbaf74c9df7402"
+        },
+        {
+          "name": "control.tar.zst",
+          "bytes": 7293,
+          "sha256": "1f8d2c3e75f49242cf9f3c3bed66583e585216c7862a2221539f5764ef675860",
+          "tar_members": 5,
+          "tar_declared_bytes": 22104
+        },
+        {
+          "name": "data.tar.zst",
+          "bytes": 1293816,
+          "sha256": "5775a94252a9b40d3cf9b22bcc9c17c09ad3a44bb325fc73a7b840100a7f047d",
+          "tar_members": 267,
+          "tar_declared_bytes": 3657818
+        }
+      ],
+      "selected_metadata": [
+        {
+          "member": "./control",
+          "type": "0",
+          "bytes": 1250,
+          "path": "raw/retained-postgresql-client-16-control",
+          "sha256": "83a68c4d7578f748c7696b736469a0e62d26659f161ad438b08066b49102b251"
+        },
+        {
+          "member": "./usr/share/doc/postgresql-client-16/changelog.Debian.gz",
+          "type": "2",
+          "bytes": 0,
+          "link_target": "../libpq5/changelog.Debian.gz",
+          "action": "record_only_not_followed"
+        }
+      ]
+    },
+    {
+      "archive_path": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "archive_sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+      "archive_bytes": 151262,
+      "ar_members": [
+        {
+          "name": "debian-binary",
+          "bytes": 4,
+          "sha256": "d526eb4e878a23ef26ae190031b4efd2d58ed66789ac049ea3dbaf74c9df7402"
+        },
+        {
+          "name": "control.tar.zst",
+          "bytes": 2178,
+          "sha256": "9d728b30468460fe60c12d48cfdb62ffe18ed162291d6774120db310d96d1433",
+          "tar_members": 6,
+          "tar_declared_bytes": 5668
+        },
+        {
+          "name": "data.tar.zst",
+          "bytes": 148891,
+          "sha256": "fb9187073ba6088486cf814b6f3cdbeefccb04e1a259a125d109141fdf553895",
+          "tar_members": 11,
+          "tar_declared_bytes": 379507
+        }
+      ],
+      "selected_metadata": [
+        {
+          "member": "./control",
+          "type": "0",
+          "bytes": 896,
+          "path": "raw/retained-libpq5-control",
+          "sha256": "b0c4451bd41bf875007df09528b0a649074fd5d1a7b12a396f6402a07a20d38f"
+        },
+        {
+          "member": "./usr/share/doc/libpq5/changelog.Debian.gz",
+          "type": "0",
+          "bytes": 12085,
+          "path": "raw/retained-libpq5-changelog.Debian.gz",
+          "sha256": "d139fd1569ce12cfc77691b094104636e55e68541f7e94d8b16c2609f27b55f1",
+          "expanded_sha256": "0c83325a3f24ca0caab3afe7db2b2348f96761fa120a60dc12dd39ecb31587f3",
+          "expanded_bytes": 36427,
+          "expanded_path": "raw/retained-libpq5-changelog.Debian"
+        }
+      ]
+    }
+  ],
+  "repository_inputs": [
+    {
+      "path": "docs/phase0/execution/resume-02/native-artifacts.json",
+      "sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9"
+    },
+    {
+      "path": "docs/phase0/execution/resume-02/native-candidate-metadata.json",
+      "sha256": "800ab2cfd1821fde6fb59cb40962c74e7f91fda6c09d68251f590bc8fb67e58e"
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json",
+      "sha256": "a6c424ac86994f37b6cd9d3adbe50009b0d881f7d711d34fcf0bc59b47963205"
+    }
+  ],
+  "decompressor_sha256": "7c5468b370f7c47eda07281e3437fafc568f95d10420051e3aa522709f9342c5",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/zstd",
+        "--decompress",
+        "--stdout"
+      ],
+      "stdin_sha256": "a2bc37e597a3ba3efb0e1d5ec048f499deabd95d8c2000b9446f2b4c594fc1a1",
+      "stdout_sha256": "137c2b9935cb911c1daa821d2f83a3ae785a08a0a1c486d374d3fbdc12cf18a1",
+      "stdout_bytes": 143360,
+      "stderr": "",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_bound": 134217728
+    },
+    {
+      "argv": [
+        "/usr/bin/zstd",
+        "--decompress",
+        "--stdout"
+      ],
+      "stdin_sha256": "503471a28c8fb8aacdaa0219d868c7cd91d62b16bec6950588360c16acdc01c6",
+      "stdout_sha256": "3cf1325046d7d8a03103a2cae561a9ee50f716edcd9894fc5ee4fc1307908b11",
+      "stdout_bytes": 42813440,
+      "stderr": "",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_bound": 134217728
+    },
+    {
+      "argv": [
+        "/usr/bin/zstd",
+        "--decompress",
+        "--stdout"
+      ],
+      "stdin_sha256": "1f8d2c3e75f49242cf9f3c3bed66583e585216c7862a2221539f5764ef675860",
+      "stdout_sha256": "61d92cb5370b0a42f74fa621b3c849479b828a1ee0e1b43cdf4b3b67e4f695b8",
+      "stdout_bytes": 30720,
+      "stderr": "",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_bound": 134217728
+    },
+    {
+      "argv": [
+        "/usr/bin/zstd",
+        "--decompress",
+        "--stdout"
+      ],
+      "stdin_sha256": "5775a94252a9b40d3cf9b22bcc9c17c09ad3a44bb325fc73a7b840100a7f047d",
+      "stdout_sha256": "a26bb9537c43d052f2baa44a6e2cc6c4305da8c9ce7af60fa839a4681835a031",
+      "stdout_bytes": 3860480,
+      "stderr": "",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_bound": 134217728
+    },
+    {
+      "argv": [
+        "/usr/bin/zstd",
+        "--decompress",
+        "--stdout"
+      ],
+      "stdin_sha256": "9d728b30468460fe60c12d48cfdb62ffe18ed162291d6774120db310d96d1433",
+      "stdout_sha256": "1516109c3dd2cf09ed7613912a73e487e9fcd60022bb79c92a85a85f2953bd83",
+      "stdout_bytes": 20480,
+      "stderr": "",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_bound": 134217728
+    },
+    {
+      "argv": [
+        "/usr/bin/zstd",
+        "--decompress",
+        "--stdout"
+      ],
+      "stdin_sha256": "fb9187073ba6088486cf814b6f3cdbeefccb04e1a259a125d109141fdf553895",
+      "stdout_sha256": "7461d5f404ed82e0e48700a5d51714134ec57a1c501046a99e173b5ed573c5e2",
+      "stdout_bytes": 389120,
+      "stderr": "",
+      "exit_code": 0,
+      "timeout_seconds": 30,
+      "output_bound": 134217728
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+--- /tmp/raggard-oauth-04/review/final/oauth_eval.py	2026-12-04 22:22:58.526261234 -0500
++++ /tmp/raggard-oauth-04/review/repaired/oauth_eval.py	2026-12-04 22:29:37.096117192 -0500
+@@ -63,8 +63,10 @@
+     "http_rejected", "body_rejected", "callback_timeout", "consent_denied", "callback_rejected",
+     "token_rejected", "identity_rejected", "grants_rejected", "catalog_rejected",
+     "billing_confirmation_required", "audit_failed", "stream_rejected", "deadline_exceeded",
+-    "cancelled", "internal_failure", "supervisor_timeout", "worker_failed", "admitted",
++    "cancelled", "internal_failure", "supervisor_timeout", "worker_failed", "admitted", "network_deadline_exceeded",
+ })
++_WATCHDOG_FD = None
++_NETWORK_OPERATIONS = ("discovery", "jwks", "token", "catalog", "responses", "revoke")
+ _SOURCE_DOC_HASHES = {
+     "selected_design": "1ab9ee8d22e47a04079f0526de95cca3d8c59f0104b13119830ac5811960c839",
+     "independent_design_review": "a61442d65b1642c0cd158bf5183d0c21d86ba432b26f4126ca2f3c225e2c8093",
+@@ -295,10 +297,45 @@
+                 setattr(self, name, None)
+ 
+ 
++@contextlib.contextmanager
++def _absolute_deadline(deadline):
++    remaining = deadline - time.monotonic()
++    if remaining <= 0:
++        raise _Failure("deadline_exceeded")
++    previous_handler = signal.getsignal(signal.SIGALRM)
++    previous_timer = signal.getitimer(signal.ITIMER_REAL)
++    started = time.monotonic()
++    def expired(*_):
++        raise _Failure("deadline_exceeded")
++    signal.signal(signal.SIGALRM, expired)
++    signal.setitimer(signal.ITIMER_REAL, remaining)
++    try:
++        yield
++    finally:
++        signal.setitimer(signal.ITIMER_REAL, 0)
++        signal.signal(signal.SIGALRM, previous_handler)
++        if previous_timer[0] > 0:
++            signal.setitimer(signal.ITIMER_REAL, max(.000001, previous_timer[0] - (time.monotonic() - started)), previous_timer[1])
++
++
++def _network_signal(endpoint, starting):
++    if _WATCHDOG_FD is not None:
++        frame = ("S" if starting else "F") + str(_NETWORK_OPERATIONS.index(endpoint)) + "\n"
++        try:
++            if os.write(_WATCHDOG_FD, frame.encode("ascii")) != 3:
++                raise _Failure("internal_failure")
++        except OSError:
++            raise _Failure("internal_failure") from None
++
++
+ class _Transport:
+     def __init__(self, deadline):
+         self.deadline = deadline
+         self.counts = {key: 0 for key in ("discovery", "jwks", "token", "catalog", "responses", "revoke")}
++        self.written = dict(self.counts)
++        self.write_uncertain = dict(self.counts)
++        self.statuses = dict(self.counts)
++        self.started = time.monotonic()
+         self.status = 0
+ 
+     def chunks(self, endpoint, *, form=None, payload=None, bearer=None, stream=False):
+@@ -309,8 +346,7 @@
+         if end <= time.monotonic():
+             raise _Failure("deadline_exceeded")
+         parsed = urlsplit(_ENDPOINTS[endpoint])
+-        conn = http.client.HTTPSConnection(parsed.hostname, 443, timeout=min(10, end - time.monotonic()),
+-                                           context=ssl.create_default_context())
++        conn = None
+         headers = {"Accept": "text/event-stream" if stream else "application/json", "Connection": "close"}
+         body = None
+         if form is not None:
+@@ -324,50 +360,60 @@
+                 raise _Failure("token_rejected")
+             headers["Authorization"] = "Bearer " + bearer
+         method = "POST" if endpoint in ("token", "responses", "revoke") else "GET"
++        _network_signal(endpoint, True)
+         try:
+-            conn.request(method, parsed.path, body=body, headers=headers)
+-            response = conn.getresponse()
+-            self.status = response.status if _integer(response.status, 100, 599) else 0
+-            if self.status != 200:
+-                raise _Failure("http_rejected")
+-            all_headers = response.getheaders()
+-            if len(all_headers) > 40 or sum(len(k) + len(v) for k, v in all_headers) > 16384:
+-                raise _Failure("body_rejected")
+-            lower = {}
+-            for key, value in all_headers:
+-                key = key.lower()
+-                if key in lower and key in ("content-length", "content-type", "transfer-encoding", "content-encoding"):
++            with _absolute_deadline(end):
++                conn = http.client.HTTPSConnection(parsed.hostname, 443, timeout=min(10, end - time.monotonic()),
++                                                   context=ssl.create_default_context())
++                self.write_uncertain[endpoint] = 1
++                conn.request(method, parsed.path, body=body, headers=headers)
++                self.written[endpoint] = 1
++                self.write_uncertain[endpoint] = 0
++                response = conn.getresponse()
++                self.status = response.status if _integer(response.status, 100, 599) else 0
++                self.statuses[endpoint] = self.status
++                if self.status != 200:
++                    raise _Failure("http_rejected")
++                all_headers = response.getheaders()
++                if len(all_headers) > 40 or sum(len(k) + len(v) for k, v in all_headers) > 16384:
+                     raise _Failure("body_rejected")
+-                lower[key] = value
+-            if lower.get("content-encoding", "identity").lower() != "identity":
+-                raise _Failure("body_rejected")
+-            if "transfer-encoding" in lower and (lower["transfer-encoding"].lower() != "chunked" or "content-length" in lower):
+-                raise _Failure("body_rejected")
+-            if "content-length" in lower and (not lower["content-length"].isdigit() or int(lower["content-length"]) > _BODY_MAX):
+-                raise _Failure("body_rejected")
+-            expected = "text/event-stream" if stream else "application/json"
+-            if endpoint != "revoke" and lower.get("content-type", "").split(";", 1)[0].strip().lower() != expected:
+-                raise _Failure("body_rejected")
+-            total = 0
+-            while True:
+-                remaining = end - time.monotonic()
+-                if remaining <= 0:
+-                    raise _Failure("deadline_exceeded")
+-                if conn.sock is not None:
+-                    conn.sock.settimeout(min(5, remaining))
+-                chunk = response.read1(4096)
+-                if time.monotonic() > end:
+-                    raise _Failure("deadline_exceeded")
+-                if not chunk:
+-                    break
+-                total += len(chunk)
+-                if total > _BODY_MAX:
++                lower = {}
++                for key, value in all_headers:
++                    key = key.lower()
++                    if key in lower and key in ("content-length", "content-type", "transfer-encoding", "content-encoding"):
++                        raise _Failure("body_rejected")
++                    lower[key] = value
++                if lower.get("content-encoding", "identity").lower() != "identity":
++                    raise _Failure("body_rejected")
++                if "transfer-encoding" in lower and (lower["transfer-encoding"].lower() != "chunked" or "content-length" in lower):
++                    raise _Failure("body_rejected")
++                if "content-length" in lower and (not lower["content-length"].isdigit() or int(lower["content-length"]) > _BODY_MAX):
++                    raise _Failure("body_rejected")
++                expected = "text/event-stream" if stream else "application/json"
++                if endpoint != "revoke" and lower.get("content-type", "").split(";", 1)[0].strip().lower() != expected:
+                     raise _Failure("body_rejected")
+-                yield chunk
++                total = 0
++                while True:
++                    remaining = end - time.monotonic()
++                    if remaining <= 0:
++                        raise _Failure("deadline_exceeded")
++                    if conn.sock is not None:
++                        conn.sock.settimeout(min(5, remaining))
++                    chunk = response.read1(4096)
++                    if time.monotonic() > end:
++                        raise _Failure("deadline_exceeded")
++                    if not chunk:
++                        break
++                    total += len(chunk)
++                    if total > _BODY_MAX:
++                        raise _Failure("body_rejected")
++                    yield chunk
+         except (OSError, http.client.HTTPException, ValueError):
+             raise _Failure("network_failed") from None
+         finally:
+-            conn.close()
++            if conn is not None:
++                conn.close()
++            _network_signal(endpoint, False)
+             body = bearer = None
+             headers.clear()
+ 
+@@ -726,7 +772,9 @@
+     if outcome not in _OUTCOMES or cleanup not in ("not_needed", "confirmed", "unconfirmed"):
+         raise _Failure("audit_failed")
+     record = {"task_id": "RG-P0-OAUTH-04", "run_id": run_id, "phase": phase, "outcome": outcome,
+-              "cleanup": cleanup, "requests": dict(transport.counts), "http_status": transport.status,
++              "cleanup": cleanup, "request_attempts": dict(transport.counts),
++              "request_writes_completed": dict(transport.written), "request_writes_uncertain": dict(transport.write_uncertain),
++              "http_status": dict(transport.statuses), "elapsed_ms": int((time.monotonic() - transport.started) * 1000),
+               "provider_generation_cap": "deferred", "paid_cost": "unknown", "billing_verified": False,
+               "plan_only_operator_confirmed": confirmed, "input_sha256": _sha(_PROMPT.encode()),
+               "profile_sha256": _sha(_json_bytes(_PROFILE)), "source_doc_hashes": _SOURCE_DOC_HASHES,
+@@ -738,7 +786,8 @@
+ def run_smoke(*, authorize_only=True, confirm_plan_only=False):
+     """Authorize, validate and catalog; optionally perform one fixed synthetic call.
+ 
+-    The live CLI must run this inside its credential-free supervisor. Boolean
++    Hard native/DNS deadlines require the live CLI's credential-free supervisor.
++    This operation runs on the main thread for scoped POSIX signal deadlines. Boolean
+     confirmation is an operator statement, never authoritative billing proof.
+     """
+     registry = attempt = tokens = None
+@@ -763,6 +812,8 @@
+             raise
+         except Exception:
+             raise _Failure("registry_failed") from None
++        if not authorize_only and registry.record["identity_digest"] is None:
++            raise _Failure("billing_confirmation_required")
+         metadata_hash = _discovery(transport)
+         jwks = transport.json("jwks")
+         attempt = _Attempt(registry)
+@@ -813,6 +864,8 @@
+     finally:
+         if attempt is not None:
+             attempt.close()
++        if transport.counts["token"]:
++            cleanup = "unconfirmed"
+         refresh = tokens.get("refresh_token") if isinstance(tokens, dict) else None
+         if client is not None and _bounded_string(refresh):
+             cleanup = "unconfirmed"
+@@ -837,13 +890,17 @@
+                 result["outcome"] = "audit_failed"
+             finally:
+                 registry.close()
+-    result["inference_requests"] = transport.counts["responses"]
++    result["inference_requests"] = transport.written["responses"]
+     return result
+ 
+ 
+ def _supervise(authorize_only, confirmed, *, limit=_SUPERVISOR_SECONDS):
++    global _WATCHDOG_FD
++    read_fd, write_fd = os.pipe2(os.O_CLOEXEC | os.O_NONBLOCK)
+     pid = os.fork()
+     if pid == 0:
++        os.close(read_fd)
++        _WATCHDOG_FD = write_fd
+         try:
+             os.environ.clear()
+             os.umask(0o077)
+@@ -855,33 +912,73 @@
+                 print("Remote revocation unconfirmed. Disconnect the app in https://chatgpt.com/settings/usage", flush=True)
+             os._exit(0 if result["outcome"] in ("authorized_catalog", "completed", "completed_missing_usage") else 1)
+         except BaseException:
+-            print('{"outcome":"worker_failed"}', flush=True)
++            print('{"outcome":"worker_failed","cleanup":"unconfirmed"}', flush=True)
+             os._exit(1)
++    os.close(write_fd)
+     deadline = time.monotonic() + limit
++    network_deadline = None
++    active = None
++    pending = b""
++    frames = 0
++
++    def stop(outcome):
++        with contextlib.suppress(ProcessLookupError):
++            os.kill(pid, signal.SIGKILL)
++        os.waitpid(pid, 0)
++        print(json.dumps({"outcome": outcome, "cleanup": "unconfirmed", "request_completion": "unknown",
++                          "active_operation": active}, separators=(",", ":")), flush=True)
++        print("Disconnect the app in https://chatgpt.com/settings/usage", flush=True)
++        return 1
++
+     try:
+         while True:
++            now = time.monotonic()
++            if now >= deadline:
++                return stop("supervisor_timeout")
++            if network_deadline is not None and now >= network_deadline:
++                return stop("network_deadline_exceeded")
+             child, status = os.waitpid(pid, os.WNOHANG)
+             if child:
+                 return os.waitstatus_to_exitcode(status)
+-            if time.monotonic() >= deadline:
+-                os.kill(pid, signal.SIGKILL)
+-                os.waitpid(pid, 0)
+-                print('{"outcome":"supervisor_timeout","cleanup":"unconfirmed"}', flush=True)
+-                print("Disconnect the app in https://chatgpt.com/settings/usage", flush=True)
+-                return 1
+-            time.sleep(0.05)
++            wait = min(.05, deadline - now)
++            if network_deadline is not None:
++                wait = min(wait, network_deadline - now)
++            if not select.select([read_fd], [], [], max(0, wait))[0]:
++                continue
++            data = os.read(read_fd, 64)
++            if not data:
++                time.sleep(.01)
++                continue
++            pending += data
++            if len(pending) > 64:
++                return stop("worker_failed")
++            while len(pending) >= 3:
++                frame, pending = pending[:3], pending[3:]
++                frames += 1
++                if frames > 12 or re.fullmatch(b"[SF][0-5]\n", frame) is None:
++                    return stop("worker_failed")
++                operation = _NETWORK_OPERATIONS[frame[1] - ord("0")]
++                if frame[0] == ord("S"):
++                    if active is not None:
++                        return stop("worker_failed")
++                    active = operation
++                    network_deadline = time.monotonic() + (_STREAM_SECONDS if operation == "responses" else _NETWORK_SECONDS)
++                else:
++                    if active != operation:
++                        return stop("worker_failed")
++                    active = network_deadline = None
+     except KeyboardInterrupt:
+-        os.kill(pid, signal.SIGTERM)
++        with contextlib.suppress(ProcessLookupError):
++            os.kill(pid, signal.SIGTERM)
+         deadline = time.monotonic() + _NETWORK_SECONDS + 1
+         while time.monotonic() < deadline:
+             child, status = os.waitpid(pid, os.WNOHANG)
+             if child:
+                 return 1
+-            time.sleep(0.05)
+-        os.kill(pid, signal.SIGKILL)
+-        os.waitpid(pid, 0)
+-        print('{"outcome":"cancelled","cleanup":"unconfirmed"}', flush=True)
+-        return 1
++            time.sleep(.05)
++        return stop("cancelled")
++    finally:
++        os.close(read_fd)
+ 
+ 
+ def _main():

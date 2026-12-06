@@ -1,0 +1,345 @@
+{
+  "integrated_at_utc": "2026-12-05T05:54:50.964707+00:00",
+  "unit": "RG-P0-DEPS-NATIVE-ADVISORIES-05",
+  "status": "bounded_evidence_reviewed_no_dependency_acceptance",
+  "source_manifest_sha256": "ef32547f1a81612efbfd1f9f63e7bddd235656414923099dbc5e7c58a0fdb0ed",
+  "entries": [
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/REPORT.md",
+      "sha256": "bfa6086519336b3b424b380db3324b3e0e6c664dbfc82e1a268fc5e43ac1cab8",
+      "bytes": 12638
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/advisory-summary.json",
+      "sha256": "4e51914352aff2931a1544e205a9b3f1c21269d954e37d5a01f89e7c15541763",
+      "bytes": 19939
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/compare_predicates.py",
+      "sha256": "02d63b9b26784bff59b2cc8f0030016215768302ce84eb837d97f12c1be50d44",
+      "bytes": 4078
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/completion-commands.json",
+      "sha256": "56923e8f3e69245d1770468ea14090e40b957c4a670f2f382b469ad9eae40265",
+      "bytes": 2079
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/decompression.json",
+      "sha256": "3eaa93a6fae76f7ebfec7b1a50c057ab2f2db4af9ad52ab620971c72496012ad",
+      "bytes": 251
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/extract_predicates.py",
+      "sha256": "01977f581c20dcbdb3de403b5cfcd6983790f8870cbd553ee5bf725f9c2c9556",
+      "bytes": 3265
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/fetch_crosschecks.py",
+      "sha256": "2c9e8a472869f8e299f71d631ce7bb6234c4951414cb2975ba936ac640a9bda9",
+      "bytes": 370
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/fetch_docs.py",
+      "sha256": "dd40804e12a613e1eb74733801938a9ed50c23882284cb12e8966fe9b7c1d82f",
+      "bytes": 514
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/fetch_public.py",
+      "sha256": "45d42def226d21574a463f99be9a2f0c423067e44db77c532dbad43a2bb54f5a",
+      "bytes": 1918
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/freeze-checks.json",
+      "sha256": "4065ea35cf31b0c2f0b8c65a0df4f74580b499840daa99b0a6326956ac87cba0",
+      "bytes": 576
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/identity-anchors.json",
+      "sha256": "92da6e49b0ee5f66d207785678cd47d1461687bc1874ad3d44ef1fdbbddb5b50",
+      "bytes": 9798
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json",
+      "sha256": "ab6538109893c6417de3ca817e9ca4ab017e1e750623fd8d12df7743a26794e4",
+      "bytes": 17571
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/local-commands.json",
+      "sha256": "662b5e32e54822c8bab01cffe09530f366a9870b0cc24ed6dcfc1b4a2e2f9961",
+      "bytes": 3174
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/compare_predicates.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/compare_predicates.py.stdout",
+      "sha256": "28738c1d150cf5810e9595946f10c6431aba9b3b08545dc0cc34d0cd299579ed",
+      "bytes": 3964
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/completion-replay.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/completion-replay.py.stdout",
+      "sha256": "07d6a6f23ed5b2c27cd57b55bb96d2aed8d34969d004a02e23078fc75dc5d4c3",
+      "bytes": 54
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/completion-summarize.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/completion-summarize.py.stdout",
+      "sha256": "47e9ea80c62a8549904ccba0d381b3d8c3f8b46b737ca76c2fe040d31844f30f",
+      "bytes": 243
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/completion-version_controls.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/completion-version_controls.py.stdout",
+      "sha256": "58d6e3a1f71a5883833a3e41908247139b0ca41b0b1690a6392dede2be1deb49",
+      "bytes": 43
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/extract_predicates.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/extract_predicates.py.stdout",
+      "sha256": "d56313be9d395c9a49b1df44b801aab9b2bb06a23c5a259774cae0b84d5ccc66",
+      "bytes": 1375
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/local-0.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/local-0.stdout",
+      "sha256": "3dd75d9b52b847f0c0d7b198e81357e68a017ea5aea596f0195cea12a927f7d8",
+      "bytes": 2022
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/local-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/local-1.stdout",
+      "sha256": "ccf59bac9c52f0827670ca8bc5244977ecfb1f611bfea4f1be50ec7907ceb476",
+      "bytes": 12082
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/local-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/logs/local-2.stdout",
+      "sha256": "d744bd56001a1d2be1c647cb069e17cf2da7cc129b782c12f3bc13235ea200e9",
+      "bytes": 188
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/observe_local.py",
+      "sha256": "e01d8aee116f0d87f8becee4b3710ce992963d37ac5a4645b16f8e136b9bcadc",
+      "bytes": 3473
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/os-release.txt",
+      "sha256": "bd70da54f4a4e3037efa8e40c61d940718739f01f64ea7ae7fce14a3ee85f428",
+      "bytes": 374
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/osv-query-rejection.json",
+      "sha256": "86b8ad3d9fcb6910f78a6d362406850883b90c89f9d3dd657e50200e7be47a9d",
+      "bytes": 630
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/osv-request.json",
+      "sha256": "a88f4682e5652a274c203937038dd8022e5559ae5043a8f541a7f728d23692b8",
+      "bytes": 2371
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/package-advisories.json",
+      "sha256": "303110e871ef4d68c5aac318cda809bc535723b0d15a9bf0834463e4a9173ad8",
+      "bytes": 371979
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/package-summary.tsv",
+      "sha256": "be965bdd1735257ef1f8cc40dd39e71c0e85f769c70ea0e5f50de3b65fee6546",
+      "bytes": 4029
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2025-5222.html",
+      "sha256": "b1ba8c718f7cd3a6c3b055e9aa6f5e602cb57729363d0c590b72579168a3a1db",
+      "bytes": 91327
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2025-5222.txt",
+      "sha256": "51ab522bf01006ca663cdb38e803601fcc71abcaf691cdfd8db0bda30781fa78",
+      "bytes": 11145
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2026-6460.html",
+      "sha256": "74f889a42bc4de2a62ecf55a68a4a83879206570f5c208b9276e95984f3ed395",
+      "bytes": 104974
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2026-6460.txt",
+      "sha256": "065cc83eb5311215cc0ab605f28a14e7162a3aeb5a9777fd3981990cb7b15a75",
+      "bytes": 12501
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2026-71199.html",
+      "sha256": "965c71bd839af66bb81424c63d03c32b9b14d8d36b1bcd808bcd5a4ead6a8617",
+      "bytes": 82923
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2026-76642.html",
+      "sha256": "885427f18c4cfb933b7a4d52e38867c0868a72bf4d19c6974146d02bba6ac477",
+      "bytes": 95639
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2026-76642.txt",
+      "sha256": "702f10211abcb65e3ad9d80e38be72bfd322d43a52cca38ca36236ba8f3b8b1b",
+      "bytes": 11747
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2026-84786.html",
+      "sha256": "32f24ad7aae5b43098ef0eac5a3cc4c116e288174c6545d02e6b3362c11638c3",
+      "bytes": 113179
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2026-84786.txt",
+      "sha256": "feb619a217e1d9216e8985f94acf8cbdb1ccca675b7394f7f2b2a0d5aec32362",
+      "bytes": 13438
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/CVE-2026-8674.html",
+      "sha256": "db2e13428f0b00c25696fdb2c851264e5af32744436cc0e62d84c333c329651b",
+      "bytes": 92105
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/USN-9065-1.html",
+      "sha256": "ec5ea3b6b43cf7fbfb579c0187086dfb1d642d72b35d7793ed19e8935d328577",
+      "bytes": 80948
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/USN-9065-1.txt",
+      "sha256": "3a44c47a0df34e7c644d2d046829d95f48edd2c794fc64452d94c414a5f48370",
+      "bytes": 10635
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/USN-9202-1.html",
+      "sha256": "888943420c188bca837397a4451e99edd2130c20040f03595b1367a4b5cb2703",
+      "bytes": 97843
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/USN-9210-1.html",
+      "sha256": "e1cc084bde3dba8c3e5b8f696a15a664862661eb559946d1be5718639c888e16",
+      "bytes": 72370
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/USN-9444-1.html",
+      "sha256": "544741d764b22c0ed6e0e09037a8489794913c8ca3d45f39f5f59b5e64dcd3d7",
+      "bytes": 73401
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/USN-9466-1.html",
+      "sha256": "98bd20769dbe2a0231e2061ffd38e5949226300d7dfc0fadea0b80e15e65063a",
+      "bytes": 84771
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/USN-9466-1.txt",
+      "sha256": "7b67b800076535092ad549a769b7e99e2c9e1f6bcf079cb80a4548cf5bb68a86",
+      "bytes": 11131
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/noble.cve.oval.xml.bz2",
+      "sha256": "05989918204ee19d8d2805c56078003f668ea172386b1716e901238089da908d",
+      "bytes": 13095455
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/oval-common-schema.xsd",
+      "sha256": "0375db7cc4368c9cc8e1a29a61e6c5aca65426756af4a13b9fa02ea411eff891",
+      "bytes": 79537
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/ubuntu-osv-docs.html",
+      "sha256": "081936387eb00f8c63fa4eb36d526612eccc30b75d8f27ae7e7f94626138be75",
+      "bytes": 161389
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/ubuntu-oval-docs.html",
+      "sha256": "0418e7565b99bdd9ca6535ad80b0bbe8fd62430f7816b2cccc9b884397b7b6f8",
+      "bytes": 42950
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/raw/ubuntu-vex-scope.html",
+      "sha256": "626cd9599f046b2efdac426eb3b50d59a4dd193fc7299145370e23203bba18b8",
+      "bytes": 78678
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/replay-result.json",
+      "sha256": "b6c51a93864a9d8306573b55e665bd19ec4f1ef00c1b0e8905f518690e26ddb0",
+      "bytes": 2193
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/replay.py",
+      "sha256": "5bfd75453aba513618ed1d114e44b8cf63afcba6db16e0b734c017edb06861d2",
+      "bytes": 2979
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/retrievals.jsonl",
+      "sha256": "c3aa3e9d80411810cd5cfede1d769a286d1987a9262e71372db9c240c0af7ecf",
+      "bytes": 8312
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/selected-predicates.json",
+      "sha256": "d1c3f6bced34eb412e1e3419426bc9d4c3ed1969c3290c496a6fa32ad6d3c8c3",
+      "bytes": 1885753
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/summarize.py",
+      "sha256": "b2a90a147e3f33692dd11a23504541d549e72725ac236b19fadfb5c605b53783",
+      "bytes": 6696
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/version-comparisons.json",
+      "sha256": "4d099a07e0a7156b307a69f19d93d5831cb5b08b3ca3f91ef75f77a869c54980",
+      "bytes": 15574
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/version-controls.json",
+      "sha256": "ee8159d305c4eef51918ef8f93b80e228a7d95b8a2aa31027f99688050a7186d",
+      "bytes": 2932
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/version_controls.py",
+      "sha256": "b2d6701dd22baddd853078d11f3743b0696011914572c96a5b5f775721929de8",
+      "bytes": 2008
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisories/MANIFEST.sha256",
+      "sha256": "ef32547f1a81612efbfd1f9f63e7bddd235656414923099dbc5e7c58a0fdb0ed",
+      "bytes": 5792
+    }
+  ],
+  "excluded": [
+    "Reproducible 308,359,039-byte raw/noble.cve.oval.xml intermediate",
+    "Python caches"
+  ],
+  "review": "native-advisory-review.json",
+  "secret_scan": "secret-scan/native-advisory-run.json",
+  "claims": "Package predicates only; no full OVAL execution, runtime vulnerability confirmation or acceptance"
+}

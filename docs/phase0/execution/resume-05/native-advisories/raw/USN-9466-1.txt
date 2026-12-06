@@ -1,0 +1,448 @@
+USN-9466-1: OpenSSL vulnerabilities | Ubuntu security notices | Ubuntu
+performance.mark("Stylesheets finished");
+{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "@id": "https://ubuntu.com/#organization",
+          "name": "Ubuntu",
+          "url": "https://ubuntu.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://assets.ubuntu.com/v1/c55060fd-COF%20android-chrome-512x512.png",
+            "width": 512,
+            "height": 512
+          },
+          "sameAs": [
+            "https://x.com/ubuntu",
+            "https://www.linkedin.com/company/canonical/",
+            "https://www.youtube.com/user/celebrateubuntu",
+            "https://www.facebook.com/ubuntulinux/",
+            "https://www.instagram.com/ubuntu_os/",
+            "https://www.tiktok.com/@canonical_ubuntu",
+            "https://ubuntu.social/@ubuntu",
+            "https://github.com/canonical",
+            "https://launchpad.net/ubuntu",
+            "https://www.wikidata.org/wiki/Q381"
+          ],
+          "parentOrganization": {
+            "@type": "Organization",
+            "@id": "https://canonical.com/#organization",
+            "name": "Canonical",
+            "url": "https://canonical.com/"
+          }
+        }
+#rememberMe {
+              display: none;
+            }
+@font-face {
+    font-family: "Ubuntu variable";
+    font-stretch: 100%;
+    font-style: normal;
+    font-weight: 100 800;
+    src: url("/static/fonts/ubuntu-variable-latin.woff2?v=2db9bad") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Ubuntu variable";
+    font-stretch: 100%;
+    font-style: italic;
+    font-weight: 100 800;
+    src: url("/static/fonts/ubuntu-variable-latin-italic.woff2?v=e1200c4") format("woff2");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Ubuntu Mono variable";
+    font-style: normal;
+    font-weight: 100 800;
+    src: url("/static/fonts/ubuntu-mono-variable.woff2?v=b93e065") format("woff2");
+    font-display: swap;
+  }
+Your submission was sent successfully!
+Close
+Thank you for contacting us. A member of our team will be in touch shortly.
+Close
+You have successfully unsubscribed!
+Close
+Thank you for signing up for our newsletter!
+In these regular emails you will find the latest updates about
+        Ubuntu and upcoming events where you can meet our team.
+Close
+Your preferences have been successfully updated.
+Close notification
+Please try again or
+file a bug report.
+Close
+Canonical Ubuntu
+Menu
+Products
+Use cases
+Support
+Community
+Get Ubuntu
+Careers
+Security
+Platform Security
+ESM
+Livepatch
+Security standards
+CVEs
+Notices
+Assurances
+Ubuntu Security Notices
+USN-9466-1
+USN-9466-1: OpenSSL vulnerabilities
+Publication date
+3 December 2026
+Overview
+Several security issues were fixed in OpenSSL.
+Releases
+26.04 LTS
+24.04 LTS
+22.04 LTS
+Open side navigation
+Close side navigation
+Packages
+Details
+Update instructions
+References
+Packages
+openssl
+- Secure Socket Layer (SSL) cryptographic library and tools
+Details
+Filipe Casal discovered that OpenSSL did not correctly handle certain
+memory operations. An attacker could possibly use this issue to cause a
+denial of service or execute arbitrary code. (
+CVE-2026-107493
+)
+Duc Anh Luu discovered that OpenSSL did not correctly handle queueing
+certain RETIRE_CONNECTION_ID frames. A remote attacker could possibly use
+this issue to cause a denial of service. This issue only affected Ubuntu
+26.04 LTS. (
+CVE-2026-107494
+)
+Yinxi Liu discovered that OpenSSL did not correctly handle encrypting
+certain CMS messages to an EC certificate of group order 1. An attacker
+could possibly use this issue to cause a denial of service.
+(
+CVE-2026-107496
+)
+Alex Gaynor discovered that OpenSSL did not correctly handle verifying
+certain CMS or PKCS#7 SignedData messages with CRL checking enabled....
+Filipe Casal discovered that OpenSSL did not correctly handle certain
+memory operations. An attacker could possibly use this issue to cause a
+denial of service or execute arbitrary code. (
+CVE-2026-107493
+)
+Duc Anh Luu discovered that OpenSSL did not correctly handle queueing
+certain RETIRE_CONNECTION_ID frames. A remote attacker could possibly use
+this issue to cause a denial of service. This issue only affected Ubuntu
+26.04 LTS. (
+CVE-2026-107494
+)
+Yinxi Liu discovered that OpenSSL did not correctly handle encrypting
+certain CMS messages to an EC certificate of group order 1. An attacker
+could possibly use this issue to cause a denial of service.
+(
+CVE-2026-107496
+)
+Alex Gaynor discovered that OpenSSL did not correctly handle verifying
+certain CMS or PKCS#7 SignedData messages with CRL checking enabled. An
+attacker could possibly use this issue to cause a denial of service.
+(
+CVE-2026-121482
+)
+Bhabani Sankar Das discovered that OpenSSL did not correctly handle
+discarding stream states for certain rejected connections. A remote
+attacker could possibly use this issue to cause a denial of service. This
+issue only affected Ubuntu 26.04 LTS. (
+CVE-2026-124709
+)
+Sanjay Rawat and Mohammed Alquraini discovered that OpenSSL did not
+correctly handle processing certain certificate and TLSA records. An
+attacker could possibly use this issue to cause a denial of service.
+(
+CVE-2026-84786
+)
+Jérémy Jean, Bhargava Shastry and Jonathan Bateman discovered that OpenSSL
+did not correctly handle certain Additional Authenticated Data updates. An
+attacker could possibly use this issue to bypass certain authentication
+steps. This issue only affected Ubuntu 26.04 LTS. (
+CVE-2026-88823
+)
+Filipe Casal discovered that OpenSSL did not correctly handle certain
+memory operations. An attacker could possibly use this issue to leak
+sensitive information or cause a denial of service. This issue only
+affected Ubuntu 26.04 LTS. (
+CVE-2026-95691
+)
+Billy Brumley discovered that OpenSSL did not correctly handle certain
+memory operations. An attacker could possibly use this issue to leak
+sensitive information or bypass certain verification steps. This issue only
+affected Ubuntu 26.04 LTS. (
+CVE-2026-95692
+)
+Show more
+Show less
+Update instructions
+In general, a standard system update will make all the necessary changes.
+Learn more about how to get the fixes.
+The problem can be corrected by updating your system to the following package versions:
+Ubuntu Release
+Package Version
+26.04
+                            
+                              LTS
+resolute
+libssl-dev
+–
+3.5.5-1ubuntu3.8
+libssl3t64
+–
+3.5.5-1ubuntu3.8
+openssl
+–
+3.5.5-1ubuntu3.8
+openssl-provider-legacy
+–
+3.5.5-1ubuntu3.8
+24.04
+                            
+                              
+                            
+                              LTS
+noble
+libssl-dev
+–
+3.0.13-0ubuntu3.18
+libssl3t64
+–
+3.0.13-0ubuntu3.18
+openssl
+–
+3.0.13-0ubuntu3.18
+22.04
+                            
+                              
+                            
+                              
+                            
+                              LTS
+jammy
+libssl-dev
+–
+3.0.2-0ubuntu1.31
+libssl3
+–
+3.0.2-0ubuntu1.31
+openssl
+–
+3.0.2-0ubuntu1.31
+Reduce your security exposure
+Ubuntu Pro provides ten-year security coverage to 25,000+ packages in Main and Universe repositories, and it is free for up to five machines.
+Get Ubuntu Pro
+References
+CVE-2026-95692
+CVE-2026-95691
+CVE-2026-88823
+CVE-2026-84786
+CVE-2026-124709
+CVE-2026-121482
+CVE-2026-107496
+CVE-2026-107494
+CVE-2026-107493
+CVE-2026-95692
+CVE-2026-95691
+CVE-2026-88823
+CVE-2026-84786
+CVE-2026-124709
+CVE-2026-121482
+CVE-2026-107496
+CVE-2026-107494
+CVE-2026-107493
+Have additional questions?
+Talk to a member of the team ›
+OpenStack
+OpenStack
+Install
+Support
+Ceph
+Ceph
+What is Ceph
+Managed
+Consulting
+Docs
+Install
+Kubernetes
+Kubernetes
+What is Kubernetes
+Managed
+Install
+Docs
+Resources
+Managed infrastructure
+Managed infrastructure
+Managed apps
+AI / ML
+AI / ML
+Consulting
+Data Science
+Inference Snaps
+Robotics
+Robotics
+ROS ESM
+What is ROS
+Community
+Docs
+IoT
+IoT
+App store
+Embedded Linux
+Management
+Ubuntu Core
+Ubuntu Core
+Features
+Success stories
+Services
+Docs
+Ubuntu Desktop
+Ubuntu Desktop
+Organizations
+Developers
+Flavors
+Ubuntu Server
+Ubuntu Server
+Hyperscale
+Docs
+Cloud
+Cloud
+What is cloud computing
+What is private cloud
+What is hybrid cloud
+What is multi-cloud
+Public cloud
+Security
+Security
+Platform Security
+ESM
+Livepatch
+Security standards
+CVEs
+Notices
+Assurances
+Landscape
+Landscape
+Features
+Managed
+Compare
+Install
+Docs
+Log in to Landscape
+Containers
+Containers
+What are containers
+Chiseled Ubuntu
+Chiseled and .NET
+Container Build Service
+Rockcraft
+Docs
+Downloads
+Downloads
+Desktop
+Server
+WSL
+Core
+Cloud
+Support
+Support
+Your subscriptions
+Account users
+Pricing
+Discourse
+Firefighting support
+Pricing
+Pricing
+Ubuntu Pro Subscription
+Desktop provisioning
+Devices
+Solutions
+AI
+Data
+Infrastructure
+Managed Infrastructure
+Open source security
+IoT and devices
+Cloud native development
+Sectors
+Automotive
+Industrial
+Public sector
+Telco
+Finance
+Contact us
+About us
+Community
+Careers
+Blog
+Resources
+Press center
+© 2026 Canonical Ltd.
+Ubuntu and Canonical are registered trademarks of Canonical Ltd.
+Legal information
+Data privacy
+Manage your tracker settings
+Report a bug on this site
+Back to top
+/* Add the page to the report a bug link */
+        var bugLink = document.querySelector('#report-a-bug');
+        bugLink.href += '&reported_from=' + location.href;
+Go to the top of the page
+const userIDCookie = document.cookie.match(new RegExp("(^| )" + "user_id" + "=([^;]+)"));
+  if (userIDCookie !== null) {
+    let idValue = userIDCookie[2];
+    if (idValue) {
+      dataLayer.push({
+        user_id: idValue,
+      });
+    }
+  }
+document.addEventListener('DOMContentLoaded', () => {
+    /** init gtm after 2 seconds - can be adjusted */
+    setTimeout(initGTM, 2000);
+  });
+  document.addEventListener('scroll', initGTMOnEvent);
+  document.addEventListener('mousemove', initGTMOnEvent);
+  document.addEventListener('touchstart', initGTMOnEvent);
+  document.addEventListener('keydown', initGTMOnEvent);
+
+  function initGTMOnEvent(event) {
+    initGTM();
+    event.currentTarget.removeEventListener(event.type, initGTMOnEvent); // remove the event listener that got triggered
+  }
+
+  function initGTM() {
+    if (window.gtmDidInit) {
+      return false;
+    }
+    window.gtmDidInit = true; // flag to ensure script does not get added to DOM more than once.
+    var containersToLoad = ['GTM-N384JMX2'];
+    containersToLoad.forEach((containerId) => {
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.async = true;
+      // nonce lets gtm.js propagate it to tags the container injects
+      script.setAttribute('nonce', 'RRBL48Izf8t-xyZUOQHrUg');
+      script.nonce = 'RRBL48Izf8t-xyZUOQHrUg';
+      // ensure PageViews is always tracked (on script load)
+      script.onload = () => {
+        dataLayer.push({
+          event: 'gtm.js',
+          'gtm.start': new Date().getTime(),
+          'gtm.uniqueEventId': 0
+        });
+      };
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=' + containerId;
+      document.head.appendChild(script);
+    });
+  }

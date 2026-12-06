@@ -1,0 +1,35 @@
+"""Bounded RG-P0-DEPS-PG-05 observations, never dependency acceptance."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class PreparedObservation:
+    iteration: int
+    server_count: int
+
+
+@dataclass(frozen=True)
+class MarkerObservation:
+    phase: str
+    backend_pid: int
+    marker: str | None
+
+
+@dataclass(frozen=True)
+class LifecycleObservation:
+    events: tuple[str, ...]
+    reused_value: int
+    pending_tasks: tuple[str, ...]
+
+
+def check_prepared_growth(samples: tuple[PreparedObservation, ...], bound: int) -> str:
+    return "behavior_failure" if any(s.server_count > bound for s in samples) else "pass"
+
+
+def check_marker_reset(samples: tuple[MarkerObservation, ...]) -> str:
+    return "pass" if samples[-1].marker in (None, "") else "behavior_failure"
+
+
+def check_pool_lifecycle(observation: LifecycleObservation) -> str:
+    return "pass" if observation.reused_value == 42 and not observation.pending_tasks else "behavior_failure"

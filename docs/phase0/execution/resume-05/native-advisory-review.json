@@ -1,0 +1,118 @@
+{
+  "task": "RG-P0-DEPS-NATIVE-ADVISORIES-05",
+  "reviewer": "/root/native_advisory_review",
+  "record_type": "Lead-retained structured findings from the independent reviewer's returned result",
+  "evidence_review": "PASS",
+  "dependency_qualification": "BLOCKED_NOT_ACCEPTED",
+  "report_sha256": "bfa6086519336b3b424b380db3324b3e0e6c664dbfc82e1a268fc5e43ac1cab8",
+  "manifest_sha256": "ef32547f1a81612efbfd1f9f63e7bddd235656414923099dbc5e7c58a0fdb0ed",
+  "findings": [],
+  "observed_checks": {
+    "manifest_entries_verified": 65,
+    "manifest_bytes": 16923531,
+    "expanded_xml_excluded_from_manifest": true,
+    "compressed_feed_sha256_verified": "05989918204ee19d8d2805c56078003f668ea172386b1716e901238089da908d",
+    "streamed_expanded_bytes": 308359039,
+    "streamed_expanded_sha256": "614dd4f13014649af93e31204468cce2c1abac964d0a0611f434fce1287dd899",
+    "inventory_anchors_verified": 2,
+    "host_identities_matching_both_inventories_and_current_dpkg": 30,
+    "retained_archive_control_identities_verified": 3,
+    "public_get_body_hashes_and_sizes_verified": 16,
+    "failed_post_record_without_response_artifact": true,
+    "literal_version_controls_passed": 8,
+    "distinct_actual_dpkg_comparisons": 60,
+    "in_memory_outputs_byte_identical": 6,
+    "expanded_findings": {
+      "below_fixed_version": 59,
+      "fixed_boundary_satisfied": 393,
+      "unresolved_no_fixed_version_predicate": 211
+    },
+    "distinct_below_boundary_cves": 30,
+    "distinct_unresolved_cves": 82,
+    "frozen_manifest_entries_unchanged_after_review": 65
+  },
+  "execution": {
+    "manifest_command": "sha256sum -c MANIFEST.sha256",
+    "manifest_exit_code": 0,
+    "read_only_probe_command": "python3 -B -",
+    "read_only_probe_exit_code": 0,
+    "probe_method": "Stream-decompress and hash the retained feed; verify inventory and retrieval anchors; execute four frozen source files with Path writes redirected into memory and an audit guard rejecting filesystem writes, network activity and subprocesses other than dpkg/dpkg-query.",
+    "author_replay_cli_executed": false,
+    "source_executions": [
+      {
+        "file": "version_controls.py",
+        "sha256": "b2d6701dd22baddd853078d11f3743b0696011914572c96a5b5f775721929de8",
+        "exit_code": 0
+      },
+      {
+        "file": "extract_predicates.py",
+        "sha256": "01977f581c20dcbdb3de403b5cfcd6983790f8870cbd553ee5bf725f9c2c9556",
+        "exit_code": 0
+      },
+      {
+        "file": "compare_predicates.py",
+        "sha256": "02d63b9b26784bff59b2cc8f0030016215768302ce84eb837d97f12c1be50d44",
+        "exit_code": 0
+      },
+      {
+        "file": "summarize.py",
+        "sha256": "b2a90a147e3f33692dd11a23504541d549e72725ac236b19fadfb5c605b53783",
+        "exit_code": 0
+      }
+    ],
+    "retained_probe": {
+      "path": "docs/phase0/execution/resume-05/native-advisory-review/readonly_probe.py",
+      "sha256": "4c2a8a26072b97d3211146877e7b1782029f3b4ab7fc6e3ef48088efed26d05c",
+      "stdout_path": "docs/phase0/execution/resume-05/native-advisory-review/readonly_probe.stdout.jsonl",
+      "stdout_sha256": "8a12c6abe58d1364a7e2099c1b01e229ea8102ef753bcf4078b116d192ff0925",
+      "scope": "Exact reviewer-returned stdin/stdout, copied from current-thread message; not rerun by lead"
+    },
+    "expanded_input_followup": {
+      "status": "PASS",
+      "receipt": "native-disposition-review/attempt-1.stdout.jsonl",
+      "bytes": 308359039,
+      "sha256": "614dd4f13014649af93e31204468cce2c1abac964d0a0611f434fce1287dd899"
+    }
+  },
+  "independent_adversarial_pass": {
+    "agent": "/root/native_advisory_review/adversarial",
+    "completed": true,
+    "actionable_findings": 0,
+    "predicate_records": 288,
+    "definitions": 287,
+    "selected_tests": 69,
+    "state_bearing_records_with_supported_debian_evr_shape": 206,
+    "records_without_state": 82,
+    "selected_negation_records": 0,
+    "matching_package_objects_in_expanded_feed": 12,
+    "matching_objects_represented_in_selected_evidence": 12
+  },
+  "test_audit": {
+    "retained": "Eight literal Debian version-order controls and frozen-output reproduction checks",
+    "value": "Controls verify installed dpkg ordering, including equality, numeric revisions, epochs and tilde semantics; reproduction detects drift from frozen derived outputs",
+    "no_claim": "These checks do not establish full OVAL truth, runtime reachability or vulnerability clearance",
+    "retirement_candidates": 0,
+    "production_loc_changed": 0,
+    "test_loc_changed": 0
+  },
+  "framework_coverage": {
+    "installed_gstack_review_instructions_loaded": true,
+    "installed_gstack_test_audit_instructions_loaded": true,
+    "native_adversarial_pass_completed": true,
+    "external_model_review": "NOT_RUN",
+    "helper_telemetry_state_and_contract_commands": "NOT_RUN_READ_ONLY_ROLE",
+    "full_gstack_runtime_contract_claimed": false
+  },
+  "files_modified": 0,
+  "network_requests": 0,
+  "candidate_executions": 0,
+  "remaining_limits": [
+    "Conditional package predicates only, not whole-definition OVAL execution",
+    "Pop-specific systemd unsupported; runtime linkage and affected feature reachability unproven",
+    "Kerberos, ICU and util-linux source matches do not establish selected binary applicability",
+    "Power8 glibc entry is not an x86 runtime finding",
+    "PostgreSQL CVE-2026-6460 patch applicability and public-source conflicts remain unresolved",
+    "No complete transitive, static, vendor, model, image, licensing or security acceptance"
+  ],
+  "attention": "Independent main review and fresh native adversarial review ran; no evidence-integration blocker found. The later disposition unit is outside this result."
+}

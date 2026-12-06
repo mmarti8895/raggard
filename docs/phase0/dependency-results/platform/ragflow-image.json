@@ -1,0 +1,48 @@
+{
+  "url": "https://hub.docker.com/v2/repositories/infiniflow/ragflow/tags/v1.0.0",
+  "data": {
+    "creator": 24226817,
+    "id": 1389044664,
+    "images": [
+      {
+        "architecture": "amd64",
+        "features": "",
+        "variant": null,
+        "digest": "sha256:206e3cdf760d7482cc881964b500ddda1541550877117ef4d737221ddddb6eea",
+        "os": "linux",
+        "os_features": "",
+        "os_version": null,
+        "size": 360578948,
+        "status": "active",
+        "last_pulled": "2026-12-05T01:01:52.063342809Z",
+        "last_pushed": "2026-11-06T12:35:45.679899288Z"
+      },
+      {
+        "architecture": "arm64",
+        "features": "",
+        "variant": null,
+        "digest": "sha256:57cd1e6e12f135e21e40a5916fcb3929ceb238699b39260d59a2495a745a1d3a",
+        "os": "linux",
+        "os_features": "",
+        "os_version": null,
+        "size": 349074563,
+        "status": "active",
+        "last_pulled": "2026-12-05T00:55:20.550056122Z",
+        "last_pushed": "2026-11-06T12:42:22.624630226Z"
+      }
+    ],
+    "last_updated": "2026-11-06T12:42:26.572714Z",
+    "last_updater": 24226817,
+    "last_updater_username": "infiniflow",
+    "name": "v1.0.0",
+    "repository": 23670641,
+    "full_size": 360578948,
+    "v2": true,
+    "tag_status": "active",
+    "tag_last_pulled": "2026-12-05T01:01:52.063342809Z",
+    "tag_last_pushed": "2026-11-06T12:42:26.572714Z",
+    "media_type": "application/vnd.oci.image.index.v1+json",
+    "content_type": "image",
+    "digest": "sha256:ed8dff41a7530ed8fb037fe7479a7c535429d42fa8d00aec28b54bcbc056934d"
+  }
+}

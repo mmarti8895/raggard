@@ -1,0 +1,67 @@
+[
+  {
+    "label": "collector-final-red",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py",
+      "ArtifactCliTests.test_valid_artifact_positive_control_without_import",
+      "ArtifactCliTests.test_corrupt_bytes_rejected_even_with_optimization",
+      "ArtifactCliTests.test_mismatched_package_name_rejected_even_with_optimization",
+      "ArtifactCliTests.test_mismatched_version_rejected_even_with_optimization",
+      "ArtifactCliTests.test_missing_license_evidence_stays_unresolved",
+      "ArtifactCliTests.test_archive_traversal_member_rejected"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "ARTIFACT_COLLECTOR": "/tmp/raggard-resume-02/artifacts/legacy_inspect_artifacts.py"
+    },
+    "exit_code": 1,
+    "log": "logs/collector-final-red.log",
+    "log_sha256": "f76e52deec10171665aa379739b18896ab08d0ed1260b212af26e2d953463686"
+  },
+  {
+    "label": "collector-final-green",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/tmp/raggard-resume-02/artifacts/test_inspect_python_artifacts.py"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "log": "logs/collector-final-green.log",
+    "log_sha256": "4de06f0b4c9c565e503a60e7ce3dde1df21223b1af7b94666ab4ee25466f48a7"
+  },
+  {
+    "label": "inventory-reproduction",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "/tmp/raggard-resume-02/artifacts/inspect_python_artifacts.py",
+      "--metadata-dir",
+      "/home/mars/Desktop/projects/raggard/docs/phase0/dependency-results/resolution/metadata",
+      "--wheel-dir",
+      "/tmp/raggard-resume-02/artifacts/wheels",
+      "--selection",
+      "/tmp/raggard-resume-02/artifacts/selected-wheels.json",
+      "--output",
+      "/tmp/raggard-resume-02/artifacts/python-artifact-inventory-reproduction.json"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin"
+    },
+    "exit_code": 2,
+    "log": "logs/inventory-reproduction.log",
+    "log_sha256": "3da8703530671be1afdb81c07e2834a763e43000c74afd061de28969c5a7c769"
+  },
+  {
+    "label": "deterministic-inventory-output",
+    "original_sha256": "844edb7de87126802779386d79108750baf674959d347b21c291a0dac2820cd5",
+    "reproduction_sha256": "844edb7de87126802779386d79108750baf674959d347b21c291a0dac2820cd5",
+    "byte_identical": true
+  }
+]

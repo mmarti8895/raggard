@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Candidate inventory references; no automated approval semantics",
+  "status": "partial_unqualified",
+  "recorded_at_utc": "2026-12-05T02:32:55.621953+00:00",
+  "candidate_lock": "docs/phase0/dependency-results/resolution/candidate.lock",
+  "inventory": "docs/phase0/dependency-results/resolution/resolved-inventory.json",
+  "report": "docs/phase0/dependency-results/REPORT.md",
+  "advisory_query": "docs/phase0/dependency-results/resolution/osv-request.json",
+  "advisory_response": "docs/phase0/dependency-results/resolution/osv-response.json",
+  "missing_closure": [
+    "container layers and services",
+    "native PostgreSQL/libpq transitive licenses/advisories (exact extracted artifacts now tested)",
+    "Deno/Pyodide/WASM assets",
+    "model/embedding artifacts and licenses under the $0 evaluation cap",
+    "complete native/vendored/product SBOM, notices and license approval",
+    "DiskCache paths outside the measured response-cache/serializer cases; OS containment",
+    "remaining PostgreSQL driver/pool/index/authorization and runtime integration paths"
+  ],
+  "installed_python_inventory": "docs/phase0/execution/resume-02/installed-python-inventory.json",
+  "wheel_artifact_inventory": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json",
+  "continuation_report": "docs/phase0/execution/resume-02/REPORT.md"
+}

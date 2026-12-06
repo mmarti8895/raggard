@@ -1,0 +1,21 @@
+{
+  "observed_at_utc": "2026-12-05T02:30:04.529772+00:00",
+  "argv": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "-O",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/test_trace_checker.py",
+    "--checker",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/dspy_cache/summarize_trace.py",
+    "--evidence-dir",
+    "/tmp/raggard-resume-02/integrated-checks/trace-cases"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "exit_code": 0,
+  "stdout": "{\"passed\": 16, \"total\": 16}\n",
+  "stderr": ""
+}

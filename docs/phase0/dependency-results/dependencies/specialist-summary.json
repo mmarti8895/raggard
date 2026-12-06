@@ -1,0 +1,77 @@
+{
+  "task": "RG-P0-DEPS",
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "checked_at_utc": "2026-12-05T01:20:21.461479+00:00",
+  "scope": "Published direct artifact identity, metadata compatibility, included licenses, DSPy source comparison, public repository advisory mapping. No install/import/runtime validation.",
+  "status": "partial_evidence",
+  "candidate_pins": {
+    "mcp": "2.3.0",
+    "dspy": "3.5.0",
+    "langgraph": "1.2.25",
+    "langgraph-checkpoint-postgres": "3.1.3",
+    "langgraph-checkpoint-sqlite": "3.1.2",
+    "fastapi": "0.165.1",
+    "pydantic": "2.14.4",
+    "psycopg": "3.3.9"
+  },
+  "candidate_status": "All exist, non-yanked universal wheels; declared Python ranges intersect at Python3.12. Resolver/runtime compatibility not established by this subtask.",
+  "rejected_candidates": {
+    "langgraph-checkpoint-postgres==3.1.1": "GHSA-6hmw-9432-67qq affected <3.1.3",
+    "langgraph-checkpoint-sqlite==3.1.1": "GHSA-6hmw-9432-67qq affected <3.1.2"
+  },
+  "advisory_sources": {
+    "fastapi-advisories.json": "16a15a9c65abf4533ce9fd3cbe41027af1c23dbc080f3644d39e074b64046007",
+    "pydantic-advisories.json": "7040d622dce21a458143c340c0896b544b2801634ed9c9215729ac03e214f02b",
+    "dspy-advisories.json": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+    "langgraph-advisories.json": "437b9496f5b19f918aafc525553c4a5503f7355d609c1e9ba5434f531d00d0d7",
+    "psycopg-advisories.json": "2ba33ca0557f1bb5b7ba88d67f9d0093c7185a36ec51fe2b7bd9372d3e001d6d",
+    "mcp-advisories.json": "bb7356b2d2b8e4a25cd25787360bef4a8e82de26e77664055fb4f9071d61f2a1"
+  },
+  "verification": {
+    "command": "python3 /tmp/raggard-execution/dependencies/inspect_artifacts.py",
+    "exit_code": 0,
+    "package_versions": 10,
+    "downloaded_artifacts": 11,
+    "hash_failures": 0,
+    "wheel_metadata_identity_failures": 0,
+    "upstream_code_executed": false,
+    "upstream_code_installed": false
+  },
+  "dspy_provenance": {
+    "source_commit": "4e9db7a83e71e4c36315a2402ae7ffd0c6493404",
+    "identical_package_files": 275,
+    "changed_files": {
+      "dspy/__metadata__.py": "Only __version__3.4.1\u21923.5.0; tagged workflow prescribes change"
+    },
+    "wheel_only_files": [],
+    "source_only_files": [
+      "dspy/_vendor/lm15/lm15-python2.code-workspace",
+      "dspy/datasets/alfworld/base_config.yml"
+    ],
+    "sdist_pyproject_difference": "Only version3.4.1\u21923.5.0; tagged workflow prescribes change",
+    "pypi_provenance_endpoint_status": 404,
+    "workflow_attestations": false,
+    "git_tag_signature": "unsigned"
+  },
+  "critical_configuration_gates": [
+    "MCP audience checking remains off by default: set validate_token_resource=True, resource_server_url, and AccessToken.resource, or equivalent verifier checks; test wrong-audience tokens.",
+    "Store namespaces are not authorization; test sibling prefixes, wildcard characters, dot labels, and case boundaries.",
+    "DSPy recursion remains gated pending independent model-dispatch accounting, interpreter containment and runtime assets license/security checks.",
+    "Pure psycopg wheel requires separately reviewed system libpq; binary/C/pool distributions require their own artifact and license closure."
+  ],
+  "open_gates": [
+    "Transitive resolver and wheel platform closure",
+    "Full transitive advisory scan and reachability mapping",
+    "Native/model/interpreter/image licenses and SBOM",
+    "Runtime tests and denied-path controls",
+    "Current maintainer concentration and issue response evidence independently rechecked",
+    "Cryptographically verified DSPy source-to-wheel provenance",
+    "Production license/distribution-mode acceptance"
+  ],
+  "tooling_recommendation": "Compose uv lock/export and pip-audit JSON/CycloneDX artifacts. A small stdlib collector may verify exact metadata/hashes and retain commands/statuses. Do not implement a resolver, advisory database, or approval engine. Avoid claiming complete task from a green scanner."
+}

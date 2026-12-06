@@ -1,0 +1,16 @@
+{
+  "observed_at_utc": "2026-12-05T05:26:16.402266+00:00",
+  "source": "Owner reply to specific app billing-setting question",
+  "plan_only_settings_verified": false,
+  "owner_response": "I have not verified that setting",
+  "paid_evaluation_allowance_usd": 0,
+  "next_inference_dispatch_allowed": false,
+  "reason": "Authorization does not establish allowance-only billing. Reviewed candidate-b design requires this evidence before inference.",
+  "public_guidance": {
+    "checked_at_utc": "2026-12-05T05:43:41.862011+00:00",
+    "source": "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites",
+    "ui_path": "ChatGPT > Settings > Usage > App limits > Raggard > Manage limits",
+    "documented_control": "An app limit below 100% prevents that app from using credits; credit use is a separate opt-in.",
+    "current_owner_setting_observed": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "at_utc": "2026-12-05T05:52:06.854073+00:00",
+  "entries": [
+    {
+      "source": "/tmp/raggard-resume-05/trail-review/REPORT.md",
+      "destination": "docs/phase0/execution/resume-05/trail-review/checkpoint/REPORT.md",
+      "sha256": "11400f67c128174e882ff57a623b1988fd72a048a7eeb32087bf29d1b753554e"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/trail-review/REPORT.before-retention.md",
+      "destination": "docs/phase0/execution/resume-05/trail-review/checkpoint/REPORT.before-retention.md",
+      "sha256": "ccd9df4aba2804dae4a8da0df470c46b25d9a363667d501c8d8d29af7f918736"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/trail-review/audit_probe.py",
+      "destination": "docs/phase0/execution/resume-05/trail-review/checkpoint/audit_probe.py",
+      "sha256": "146946b7c61c194e4fcd7f54020b483237cbcb6c4f6d74e869ae88153c36818e"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/trail-review/probe-results.json",
+      "destination": "docs/phase0/execution/resume-05/trail-review/checkpoint/probe-results.json",
+      "sha256": "890d9db94e6c42f622ca1abdaa21cbe3a68a38dc04d30e0f4988b32f4aa992c7"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/trail-review/verify_retention.py",
+      "destination": "docs/phase0/execution/resume-05/trail-review/checkpoint/verify_retention.py",
+      "sha256": "daccc8d91e726ab8746148671f915d4e78d07c70b2b3ee67c541824a0eb90723"
+    },
+    {
+      "source": "/tmp/raggard-resume-05/trail-review/retention-verification.json",
+      "destination": "docs/phase0/execution/resume-05/trail-review/checkpoint/retention-verification.json",
+      "sha256": "487c0a36bc116e871831189c68d9a82b0dc7f9cec614359500026eb7d8cf3731"
+    }
+  ],
+  "scope": "Frozen checkpoint audit and durability repair; later advisory/final handoff remains pending"
+}

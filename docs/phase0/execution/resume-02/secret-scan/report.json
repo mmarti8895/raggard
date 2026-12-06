@@ -1,0 +1,146 @@
+{
+  "changes": "Temporary triage reports only. No scanner rules, configuration or repository files changed.",
+  "counts": {
+    "false_positive": 8,
+    "real_secret": 0,
+    "unresolved": 0
+  },
+  "limitations": "This is finding triage, not a new scan or a claim that the repository contains no secrets.",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "results": [
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_actual_file": true,
+        "kind": "document SHA-256 manifest",
+        "subject": "docs/adr/0005-isolation-and-secrets.md"
+      },
+      "file": "docs/phase0/artifact-manifest.json",
+      "fingerprint": "docs/phase0/artifact-manifest.json:generic-api-key:26",
+      "index": 0,
+      "line": 26,
+      "rule": "generic-api-key"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_actual_file": true,
+        "kind": "retained advisory artifact SHA-256",
+        "subject": "docs/phase0/dependency-results/dependencies/fastapi-advisories.json"
+      },
+      "file": "docs/phase0/dependency-results/dependencies/specialist-summary.json",
+      "fingerprint": "docs/phase0/dependency-results/dependencies/specialist-summary.json:generic-api-key:28",
+      "index": 1,
+      "line": 28,
+      "rule": "generic-api-key"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "algorithm_matches_example": true,
+        "decoded_payload_matches_public_encode_example": true,
+        "description_token_count": 1,
+        "homepage": "https://github.com/jpadilla/pyjwt",
+        "kind": "public PyJWT documentation example",
+        "package": "PyJWT",
+        "same_token_present_in_exact_published_wheel_metadata": true,
+        "signed_with_key_literal_from_public_example": true,
+        "verification": "Offline standard-library HMAC-SHA256; no token use or network request",
+        "version": "2.15.1",
+        "wheel": "pyjwt-2.15.1-py3-none-any.whl"
+      },
+      "file": "docs/phase0/dependency-results/resolution/metadata/pyjwt.json",
+      "fingerprint": "docs/phase0/dependency-results/resolution/metadata/pyjwt.json:jwt:1",
+      "index": 2,
+      "line": 1,
+      "rule": "jwt"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_installed_source": true,
+        "digest_matches_wheel_member": true,
+        "kind": "DSPy source-member SHA-256",
+        "member": "dspy/_vendor/lm15/_authlock.py",
+        "wheel": "dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:21",
+      "index": 3,
+      "line": 21,
+      "rule": "generic-api-key"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_installed_source": true,
+        "digest_matches_wheel_member": true,
+        "kind": "DSPy source-member SHA-256",
+        "member": "dspy/_vendor/lm15/access.py",
+        "wheel": "dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:25",
+      "index": 4,
+      "line": 25,
+      "rule": "generic-api-key"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_installed_source": true,
+        "digest_matches_wheel_member": true,
+        "kind": "DSPy source-member SHA-256",
+        "member": "dspy/_vendor/lm15/auth.py",
+        "wheel": "dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:27",
+      "index": 5,
+      "line": 27,
+      "rule": "generic-api-key"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_installed_source": true,
+        "digest_matches_wheel_member": true,
+        "kind": "DSPy source-member SHA-256",
+        "member": "dspy/_vendor/lm15/authkit.py",
+        "wheel": "dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:28",
+      "index": 6,
+      "line": 28,
+      "rule": "generic-api-key"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_installed_source": true,
+        "digest_matches_wheel_member": true,
+        "kind": "DSPy source-member SHA-256",
+        "member": "dspy/_vendor/lm15/credentials.py",
+        "wheel": "dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:36",
+      "index": 7,
+      "line": 36,
+      "rule": "generic-api-key"
+    }
+  ],
+  "scope": "Only the eight retained redacted scanner findings",
+  "task": "RG-P0-SECRET-TRIAGE-02"
+}

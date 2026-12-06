@@ -1,0 +1,60 @@
+{
+  "compressed_sha256": "05989918204ee19d8d2805c56078003f668ea172386b1716e901238089da908d",
+  "expanded_sha256": "614dd4f13014649af93e31204468cce2c1abac964d0a0611f434fce1287dd899",
+  "expanded_bytes": 308359039,
+  "expanded_limit_bytes": 536870912,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "extract_predicates.py"
+      ],
+      "exit_code": 0,
+      "timeout_seconds": 90,
+      "script_sha256": "01977f581c20dcbdb3de403b5cfcd6983790f8870cbd553ee5bf725f9c2c9556",
+      "stdout": {
+        "path": "logs/extract_predicates.py.stdout",
+        "sha256": "d56313be9d395c9a49b1df44b801aab9b2bb06a23c5a259774cae0b84d5ccc66"
+      },
+      "stderr": {
+        "path": "logs/extract_predicates.py.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "compare_predicates.py"
+      ],
+      "exit_code": 0,
+      "timeout_seconds": 90,
+      "script_sha256": "02d63b9b26784bff59b2cc8f0030016215768302ce84eb837d97f12c1be50d44",
+      "stdout": {
+        "path": "logs/compare_predicates.py.stdout",
+        "sha256": "28738c1d150cf5810e9595946f10c6431aba9b3b08545dc0cc34d0cd299579ed"
+      },
+      "stderr": {
+        "path": "logs/compare_predicates.py.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "output_reproduction": {
+    "selected-predicates.json": {
+      "before_sha256": "d1c3f6bced34eb412e1e3419426bc9d4c3ed1969c3290c496a6fa32ad6d3c8c3",
+      "after_sha256": "d1c3f6bced34eb412e1e3419426bc9d4c3ed1969c3290c496a6fa32ad6d3c8c3",
+      "identical": true
+    },
+    "package-advisories.json": {
+      "before_sha256": "303110e871ef4d68c5aac318cda809bc535723b0d15a9bf0834463e4a9173ad8",
+      "after_sha256": "303110e871ef4d68c5aac318cda809bc535723b0d15a9bf0834463e4a9173ad8",
+      "identical": true
+    },
+    "version-comparisons.json": {
+      "before_sha256": "4d099a07e0a7156b307a69f19d93d5831cb5b08b3ca3f91ef75f77a869c54980",
+      "after_sha256": "4d099a07e0a7156b307a69f19d93d5831cb5b08b3ca3f91ef75f77a869c54980",
+      "identical": true
+    }
+  },
+  "pass": true
+}

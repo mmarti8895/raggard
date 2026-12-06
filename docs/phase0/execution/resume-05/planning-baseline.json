@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3",
+    "scripts/verify_planning.py",
+    "--self-test"
+  ],
+  "exit_code": 0,
+  "stdout": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n",
+  "stderr": "",
+  "observed_at_utc": "2026-12-05T04:18:04.350804+00:00"
+}

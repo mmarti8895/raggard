@@ -1,0 +1,68 @@
+{
+  "observed_at_utc": "2026-12-05T04:19:05.209238+00:00",
+  "prior_attempt": {
+    "session_id": 24955,
+    "outcome": "callback_timeout",
+    "evidence": "oauth-prior-outcome.json"
+  },
+  "restricted_attempt": {
+    "outcome": "registry_failed",
+    "exit_code": 1,
+    "request_attempts": 0,
+    "inference_requests": 0
+  },
+  "fresh_attempt": {
+    "session_id": 55617,
+    "mode": "authorize_only",
+    "status": "callback_timeout_after_owner_reported_rejection",
+    "callback_window_seconds": 600,
+    "scoped_execution_approved": true,
+    "authorization_url_persisted": false,
+    "inference_enabled": false,
+    "owner_report": "Authorization callback rejected",
+    "owner_report_observed_at_utc": "2026-12-05T04:23:53.938317+00:00",
+    "diagnosis": "fixed_category_diagnostics_in_progress",
+    "exit_code": 1,
+    "outcome_evidence": "oauth-rejected-attempt-outcome.json",
+    "run_id": "5b499adaae8b48aa977440b93ba7d678",
+    "inference_requests": 0
+  },
+  "diagnostic_attempt": {
+    "session_id": 69874,
+    "mode": "authorize_only",
+    "status": "exited",
+    "source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+    "observed_at_utc": "2026-12-05T04:48:58.699115+00:00",
+    "authorization_url_persisted": false,
+    "inference_enabled": false,
+    "exit_code": 1,
+    "outcome": "callback_timeout",
+    "run_id": "350edb7b39a74d98bb6af70d0af99748",
+    "receipt": "oauth-diagnostic-attempt-outcome.json",
+    "user_report": "Authorization callback rejected",
+    "observed_rejection": "unknown_parameter",
+    "next_action": "Check authoritative callback contract before any new login or parser change"
+  },
+  "issuer_retry": {
+    "observed_at_utc": "2026-12-05T05:23:21.339245+00:00",
+    "mode": "authorize_only",
+    "status": "authorized_catalog",
+    "tool_session_id": 59540,
+    "callback_window_seconds": 600,
+    "authorization_url_persisted": false,
+    "callback_values_persisted": false,
+    "credentials_requested_in_chat": false,
+    "inference_enabled": false,
+    "scope": "Fresh sign-in with reviewed exact-issuer validation, identity/grants, catalog and cleanup; no model prompt",
+    "source_sha256": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada",
+    "prerequisite_evidence": "../resume-05/oauth-issuer/integration.json",
+    "previous_attempt": "../resume-05/oauth-diagnostic-attempt-outcome.json",
+    "exit_code": 0,
+    "run_id": "1d79dcc7d0ff4eca949da8f0ac3e8345",
+    "reconciled_at_utc": "2026-12-05T05:26:16.402266+00:00",
+    "outcome_evidence": "../resume-05/oauth-authorized-outcome.json",
+    "cleanup": "confirmed",
+    "model_slug": "gpt-6.2-sol",
+    "model_calls_observed": 0
+  }
+}

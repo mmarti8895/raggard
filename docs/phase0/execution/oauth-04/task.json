@@ -1,0 +1,73 @@
+{
+  "id": "RG-P0-OAUTH-04",
+  "parent_tasks": [
+    "RG-P0-DEPS",
+    "RG-P0-RUNTIME"
+  ],
+  "requirement_refs": [
+    "FR-10",
+    "CORE-015",
+    "CORE-016",
+    "CORE-017"
+  ],
+  "status": "complete_authorization_only",
+  "owner": "lead",
+  "scope": "One official ChatGPT OAuth authorization/catalog evaluation with protected credentials and redacted evidence",
+  "non_goals": [
+    "Production integration",
+    "Paid inference",
+    "Provider output-cap acceptance",
+    "Unapproved push/merge/deploy/publish"
+  ],
+  "prerequisites_verified": [
+    "Exact source independently reviewed with native adversarial check",
+    "54 OAuth tests passed from repository paths",
+    "7 memory tests passed from repository paths",
+    "Prior public discovery and JWKS HTTP200",
+    "Independent secret triage classified 57 scanned occurrences with zero unresolved findings"
+  ],
+  "acceptance_remaining": [],
+  "paid_evaluation_allowance_usd": 0,
+  "live_mode": "authorize_only",
+  "inference_authorized_for_current_run": false,
+  "model_calls_observed": 0,
+  "provider_output_cap": "deferred_for_evaluation_product_acceptance_pending",
+  "verification_commands": [
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 /tmp/raggard-resume-02/candidate-venv/bin/python -I -B -m unittest discover -s evaluation/oauth/tests -v",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 PYTHONDONTWRITEBYTECODE=1 /tmp/raggard-resume-02/candidate-venv/bin/python -I -B evaluation/oauth/test_memory_guard.py",
+    "python3 scripts/verify_planning.py --self-test"
+  ],
+  "completion_evidence": [
+    "verification/oauth-tests.json",
+    "verification/memory-tests.json",
+    "verification/planning.json",
+    "review/report.md",
+    "review/independent-secret-triage.json",
+    "../resume-05/oauth-issuer/integration.json",
+    "../resume-05/oauth-issuer-review/REPORT.md",
+    "../resume-05/oauth-authorized-outcome.json"
+  ],
+  "source_sha256": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada",
+  "updated_at_utc": "2026-12-05T05:26:16.402266+00:00",
+  "last_observed_outcome": "authorized_catalog",
+  "last_outcome_evidence": "../resume-05/oauth-authorized-outcome.json",
+  "latest_diagnostic_evidence": "../resume-05/oauth-diagnostics/integration.json",
+  "latest_session_id": 59540,
+  "latest_outcome": "authorized_catalog; cleanup confirmed; zero model calls",
+  "latest_evidence": "../resume-05/oauth-authorized-outcome.json",
+  "issuer_correction_evidence": "../resume-05/oauth-issuer/integration.json",
+  "acceptance_verified": [
+    "Fresh browser callback accepted with exact issuer",
+    "Live signed identity and required grants validated before catalog",
+    "Account catalog returned HTTP200 and selected gpt-6.2-sol",
+    "Bounded revocation returned HTTP200 and cleanup confirmed"
+  ],
+  "follow_up_blockers": [
+    "Owner explicitly has not verified plan-only billing or disabled paid-credit overage; inference remains blocked",
+    "Model inference/usage and exact embedding/common corpus remain unqualified",
+    "Provider output cap and production acceptance remain separate"
+  ],
+  "billing_verified": false,
+  "plan_only_operator_confirmed": false,
+  "model_slug_observed": "gpt-6.2-sol"
+}

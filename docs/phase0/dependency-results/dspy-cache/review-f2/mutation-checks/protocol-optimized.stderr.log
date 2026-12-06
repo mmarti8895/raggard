@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-02/cache/test_fixture_gates.py", line 80, in <module>
+    require(observed.denied_effects[0]["denied_import_ipv6_probe"] is expected_probe,
+  File "/tmp/raggard-resume-02/cache/test_fixture_gates.py", line 15, in require
+    raise AssertionError(name)
+AssertionError: Denied-probe classification mismatch: different_protocol_rejected

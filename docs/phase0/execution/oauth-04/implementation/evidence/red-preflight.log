@@ -1,0 +1,17 @@
+test_authorize_only_without_required_preflight_cannot_report_success (test_oauth_eval.SmokeBehavior.test_authorize_only_without_required_preflight_cannot_report_success) ... FAIL
+
+======================================================================
+FAIL: test_authorize_only_without_required_preflight_cannot_report_success (test_oauth_eval.SmokeBehavior.test_authorize_only_without_required_preflight_cannot_report_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-04/implementation/tests/test_oauth_eval.py", line 32, in test_authorize_only_without_required_preflight_cannot_report_success
+    self.assertEqual(result["outcome"], "memory_preflight_failed")
+AssertionError: 'not_implemented' != 'memory_preflight_failed'
+- not_implemented
++ memory_preflight_failed
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

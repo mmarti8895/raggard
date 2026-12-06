@@ -1,0 +1,118 @@
+{
+  "scope": "CACHE-05 frozen test_qualification.py; 17 tests, 150 lines",
+  "discovery_budget": "Under eight minutes for focused one-file test audit; broader core review excluded",
+  "candidates": [],
+  "retained": [
+    {
+      "test": "test_restricted_read_and_permitted_roundtrip",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_bare_read_demonstrates_canary_execution",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_explicit_named_cache_fallback_is_reported",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_missing_or_wrong_positive_control_cannot_pass",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_wrong_error_is_setup_failure",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_restricted_canary_execution_cannot_pass",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_storage_and_tamper_controls_are_required",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_unrecognized_case_cannot_pass",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_real_controls_and_private_namespaces",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_absence_without_permitted_controls_fails",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_host_network_namespace_fails",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_unrelated_socket_setup_failure_is_not_denial",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_ambient_host_access_and_privilege_fail",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_capability_and_unbounded_memory_fail",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_writable_assets_or_root_cannot_pass",
+      "contract": "literal cache/boundary classification with positive and negative controls"
+    },
+    {
+      "test": "test_literal_stdout_and_stderr_are_retained",
+      "contract": "bounded subprocess capture"
+    },
+    {
+      "test": "test_excess_output_is_bounded_and_cannot_qualify",
+      "contract": "bounded subprocess capture"
+    }
+  ],
+  "suppressed": [],
+  "loc_delta": {
+    "production": 0,
+    "test": 0
+  },
+  "validation": [
+    {
+      "name": "unit-normal",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/cache-review/frozen-source/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.12,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "69da22b767d84d9aae117c610a05b5b2fb085e1ed5ce53809c8d7dfb1ce1affe"
+    },
+    {
+      "name": "unit-optimized",
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-resume-05/cache-review/frozen-source/test_qualification.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.458,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e76f22eaebd12b7dd71787f9ae3f8639f5e20f30a8edb1b3891570125fd8fbd7"
+    }
+  ],
+  "mutation_summary": {
+    "killed": 9,
+    "total": 10,
+    "survivor": "main preliminary exit mapping; original suite does not execute main"
+  },
+  "followups": [
+    "Add orchestration regression for setup_failure exit2 and behavior_mismatch exit1"
+  ],
+  "no_claim": "Unit classifiers use synthetic records; actual OS/cache evidence is a separate strict live replay."
+}

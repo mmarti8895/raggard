@@ -1,0 +1,13 @@
+.......F.........
+======================================================================
+FAIL: test_excess_output_is_bounded_and_cannot_qualify (__main__.CaptureTests.test_excess_output_is_bounded_and_cannot_qualify)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/mutations/weaken-capture-ceiling/test_qualification.py", line 145, in test_excess_output_is_bounded_and_cannot_qualify
+    self.assertEqual(result["capture_failure"], "output_limit")
+AssertionError: None != 'output_limit'
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.044s
+
+FAILED (failures=1)

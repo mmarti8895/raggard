@@ -1,0 +1,311 @@
+[
+  {
+    "id": "RG-P0-DEPS-NATIVE-05",
+    "owner": "deps05_licenses",
+    "worktree": "/tmp/raggard-resume-05/native",
+    "owned_paths": [
+      "evaluation/dependencies/native_notices",
+      "docs/phase0/execution/resume-05/native"
+    ],
+    "parent": "RG-P0-DEPS",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "status": "integrated_verified_partial_qualification",
+    "non_goals": [
+      "Production implementation",
+      "Dependency upgrades",
+      "Paid calls",
+      "Remote writes"
+    ],
+    "prerequisites": [
+      "Architecture approval verified",
+      "Retained exact artifact hashes checked",
+      "Design independently reviewed"
+    ],
+    "evidence_required": [
+      "Behavioral controls",
+      "Exact commands and observed output",
+      "Source/artifact hashes",
+      "Independent review"
+    ],
+    "started_at_utc": "2026-12-05T04:25:34.168623+00:00",
+    "completion_evidence": [
+      "native/integration.json",
+      "dependency-review/review.md",
+      "dependency-review/native-replay-01/inventory.json"
+    ]
+  },
+  {
+    "id": "RG-P0-DEPS-PG-05",
+    "owner": "deps05_postgres",
+    "worktree": "/tmp/raggard-resume-05/postgres",
+    "owned_paths": [
+      "evaluation/dependencies/postgres_controls",
+      "docs/phase0/execution/resume-05/postgres"
+    ],
+    "parent": "RG-P0-DEPS",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "status": "integrated_verified_partial_qualification",
+    "non_goals": [
+      "Production implementation",
+      "Dependency upgrades",
+      "Paid calls",
+      "Remote writes"
+    ],
+    "prerequisites": [
+      "Architecture approval verified",
+      "Retained exact artifact hashes checked",
+      "Design independently reviewed"
+    ],
+    "evidence_required": [
+      "Behavioral controls",
+      "Exact commands and observed output",
+      "Source/artifact hashes",
+      "Independent review"
+    ],
+    "started_at_utc": "2026-12-05T04:25:34.168645+00:00",
+    "completion_evidence": [
+      "postgres/integration.json",
+      "dependency-review/corrected/review.md",
+      "postgres/run-05/evidence.json"
+    ]
+  },
+  {
+    "id": "RG-P0-OAUTH-DIAGNOSTICS-05",
+    "parent": "RG-P0-OAUTH-04",
+    "owner": "oauth_client_impl",
+    "worktree": "/tmp/raggard-resume-05/oauth",
+    "owned_paths": [
+      "evaluation/oauth/oauth_eval.py",
+      "evaluation/oauth/tests/test_oauth_eval.py",
+      "evaluation/oauth/README.md",
+      "docs/phase0/execution/resume-05/oauth-diagnostics"
+    ],
+    "requirements": [
+      "FR-10",
+      "CORE-015",
+      "CORE-016",
+      "CORE-017"
+    ],
+    "status": "integrated_verified",
+    "prerequisites": [
+      "Actual user callback rejection",
+      "Read-only comparison with documented callback contract"
+    ],
+    "scope": "Fixed-category redacted diagnostics only; preserve validation",
+    "non_goals": [
+      "Parser relaxation",
+      "Paid calls",
+      "Live login before review",
+      "Token or raw callback capture"
+    ],
+    "evidence_required": [
+      "Failing-before tests",
+      "Regression tests",
+      "Actual synthetic CLI exercise",
+      "Independent review"
+    ],
+    "started_at_utc": "2026-12-05T04:26:44.546207+00:00",
+    "completion_evidence": [
+      "oauth-diagnostics/integration.json",
+      "oauth-diagnostics/integrated-tests.json",
+      "oauth-diagnostics/integrated-memory.json",
+      "oauth-diagnostics/review/REPORT.md"
+    ]
+  },
+  {
+    "id": "RG-P0-DEPS-CACHE-05",
+    "parent": "RG-P0-DEPS",
+    "owner": "deps05_containment",
+    "worktree": "/tmp/raggard-resume-05/cache",
+    "owned_paths": [
+      "evaluation/dependencies/cache_containment",
+      "docs/phase0/execution/resume-05/cache"
+    ],
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "status": "integrated_verified_partial_qualification",
+    "scope": "Bounded harmless cache canaries and actual namespace/filesystem/network controls",
+    "prerequisites": [
+      "Existing source hashes verified",
+      "Approved design X with reviewer grafts",
+      "Strict bubblewrap capability observed"
+    ],
+    "non_goals": [
+      "Production sandbox enablement",
+      "Cache authorization acceptance",
+      "Runtime downloads",
+      "Provider calls",
+      "Security exceptions"
+    ],
+    "evidence_required": [
+      "Permitted controls and explicit attempted denied operations",
+      "Exact source/runtime hashes",
+      "Bounded output/process cleanup",
+      "Independent review"
+    ],
+    "started_at_utc": "2026-12-05T04:42:29.155397+00:00",
+    "completion_evidence": [
+      "cache/integration.json",
+      "cache-review/corrected/REPORT.md",
+      "cache/run-03-approved/evidence.json"
+    ]
+  },
+  {
+    "id": "RG-P0-OAUTH-ISSUER-05",
+    "parent": "RG-P0-OAUTH-04",
+    "owner": "oauth_client_impl",
+    "worktree": "/tmp/raggard-resume-05/oauth",
+    "owned_paths": [
+      "evaluation/oauth/oauth_eval.py",
+      "evaluation/oauth/tests/test_oauth_eval.py",
+      "evaluation/oauth/README.md",
+      "docs/phase0/execution/resume-05/oauth-issuer"
+    ],
+    "status": "integrated_verified",
+    "requirements": [
+      "FR-10",
+      "CORE-015",
+      "CORE-016",
+      "CORE-017"
+    ],
+    "scope": "Recognize optional RFC9207 issuer with exact fixed-issuer validation",
+    "non_goals": [
+      "Unknown-parameter acceptance",
+      "Relaxed state/client/identity checks",
+      "Paid calls",
+      "Reusing expired callback",
+      "Production authentication"
+    ],
+    "prerequisites": [
+      "Measured unknown-parameter rejection",
+      "Owner identifies issuer field",
+      "Official issuer-validation contract inspected"
+    ],
+    "acceptance_contract": "oauth-issuer-contract.md",
+    "started_at_utc": "2026-12-05T05:04:46.424159+00:00",
+    "completion_evidence": [
+      "oauth-issuer/integration.json",
+      "oauth-issuer-review/REPORT.md",
+      "oauth-issuer/integrated-tests.json",
+      "oauth-issuer/integrated-memory.json",
+      "oauth-authorized-outcome.json"
+    ]
+  },
+  {
+    "id": "RG-P0-DEPS-CACHE-KEYS-05",
+    "parent": "RG-P0-DEPS",
+    "owner": "deps05_containment",
+    "status": "blocked_host_safety_filter",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "scope": "Additional serialized-key qualification proposed by read-only architecture assessment",
+    "implementation_started": false,
+    "evidence": [
+      "next-unblocked-assessment.md",
+      "cache-keys-host-block.json"
+    ]
+  },
+  {
+    "id": "RG-P0-DEPS-NATIVE-ADVISORIES-05",
+    "parent": "RG-P0-DEPS",
+    "owner": "deps05_licenses",
+    "status": "integrated_verified_partial_qualification",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "owned_paths": [
+      "/tmp/raggard-resume-05/native-advisories"
+    ],
+    "scope": "Read-only exact native/host direct-library package advisory applicability using primary Ubuntu sources",
+    "non_goals": [
+      "Candidate code execution",
+      "Payload tests",
+      "Installs or upgrades",
+      "Production acceptance",
+      "Full static/vendor/runtime/model/image coverage"
+    ],
+    "prerequisites": [
+      "Reviewed native inventory with exact archive and host library hashes"
+    ],
+    "acceptance_criteria": [
+      "Exact package/source versions and provenance mapped",
+      "Authoritative current advisory applicability distinguished from unknown coverage",
+      "Raw public evidence and bounded commands retained",
+      "Independent review before integration"
+    ],
+    "evidence_required": [
+      "Exact source URLs and retrieval time",
+      "Artifact hashes",
+      "Queries and actual responses",
+      "Applicability and coverage limits"
+    ],
+    "frozen_report_sha256": "bfa6086519336b3b424b380db3324b3e0e6c664dbfc82e1a268fc5e43ac1cab8",
+    "completion_evidence": [
+      "native-advisories/REPORT.md",
+      "native-advisory-integration.json",
+      "secret-scan/native-advisory-run.json",
+      "native-advisory-review.json"
+    ]
+  },
+  {
+    "id": "RG-P0-DEPS-NATIVE-DISPOSITION-06",
+    "parent": "RG-P0-DEPS",
+    "owner": "deps05_licenses",
+    "status": "integrated_reviewed_disposition_unresolved",
+    "requirements": [
+      "CORE-009",
+      "CORE-011",
+      "CORE-012",
+      "HUB-024"
+    ],
+    "owned_paths": [
+      "/tmp/raggard-resume-05/native-disposition-06"
+    ],
+    "scope": "Read-only authoritative patch applicability for CVE-2026-6460 and exact retained PostgreSQL server archive",
+    "prerequisites": [
+      "Frozen exact archive identity and advisory mapping"
+    ],
+    "non_goals": [
+      "Candidate execution",
+      "Installs or upgrades",
+      "Host inventory upload",
+      "Dependency acceptance"
+    ],
+    "acceptance_criteria": [
+      "Authoritative distribution disposition or independently reviewed exact source/patch-to-binary provenance; otherwise explicit unresolved gate"
+    ],
+    "evidence_required": [
+      "Primary URLs and timestamps",
+      "Exact hashes",
+      "Commands and outcomes",
+      "Independent review"
+    ],
+    "completion_evidence": [
+      "native-disposition-06/REPORT.md",
+      "native-disposition-integration.json",
+      "secret-scan/native-disposition-run.json",
+      "native-disposition-review/review.json"
+    ]
+  }
+]

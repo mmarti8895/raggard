@@ -1,0 +1,31 @@
+[
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "evaluation/dependencies/cache_containment/test_qualification.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.001s\n\nOK\n",
+    "observed_at_utc": "2026-12-05T04:51:30.878569+00:00",
+    "implementation_sha256": "a2a1489fe6bb9080ac2fa9b7318d1c9611729f49a8815e3a8aed8a2f0935f338",
+    "test_sha256": "f0c5157f549d0ff1ff7663e819a6fb7e5dd37427717dd45c7bfb60c64d18fa21"
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-O",
+      "evaluation/dependencies/cache_containment/test_qualification.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.001s\n\nOK\n",
+    "observed_at_utc": "2026-12-05T04:51:31.288194+00:00",
+    "implementation_sha256": "a2a1489fe6bb9080ac2fa9b7318d1c9611729f49a8815e3a8aed8a2f0935f338",
+    "test_sha256": "f0c5157f549d0ff1ff7663e819a6fb7e5dd37427717dd45c7bfb60c64d18fa21"
+  }
+]

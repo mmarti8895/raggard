@@ -1,0 +1,12 @@
+test_active_or_invalid_resume_device_denies (test_memory_guard.MemoryGuardTests.test_active_or_invalid_resume_device_denies) ... ok
+test_failed_dumpability_control_denies (test_memory_guard.MemoryGuardTests.test_failed_dumpability_control_denies) ... ok
+test_real_kernel_protects_current_and_future_memory (test_memory_guard.MemoryGuardTests.test_real_kernel_protects_current_and_future_memory) ... ok
+test_unavailable_resume_check_denies_without_error_details (test_memory_guard.MemoryGuardTests.test_unavailable_resume_check_denies_without_error_details) ... ok
+test_unproven_memory_lock_accounting_denies (test_memory_guard.MemoryGuardTests.test_unproven_memory_lock_accounting_denies) ... ok
+test_unsupported_platform_denies (test_memory_guard.MemoryGuardTests.test_unsupported_platform_denies) ... ok
+test_zero_memory_lock_limit_denies_before_credential_step (test_memory_guard.MemoryGuardTests.test_zero_memory_lock_limit_denies_before_credential_step) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.624s
+
+OK

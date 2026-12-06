@@ -1,0 +1,27 @@
+{
+  "initial_source_sha256": "acb01a40361eaeb3c0fafd9c6e3a2a39b85c94df3304bb4e564a654cf6071585",
+  "final_source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+  "initial_findings": [
+    {
+      "id": "OAUTH-DIAG-01",
+      "status": "resolved",
+      "severity": "CRITICAL",
+      "confidence": 10,
+      "blocking": true,
+      "path": "evaluation/oauth/oauth_eval.py:1062",
+      "summary": "Early billing refusal omitted not_started diagnostics",
+      "verification": "initial real CLI + precision-initial.log + earlyfix-red.log; final-targeted-green.log"
+    }
+  ],
+  "final_open_findings": [],
+  "original_test_methods_preserved": 41,
+  "final_test_methods": 48,
+  "gate_edits": "none: report-only reviewer; seven additive tests, no weakened/removed existing tests or changed thresholds",
+  "outside_review": {
+    "status": "disabled",
+    "reason": "Owner scope forbids external models/providers"
+  },
+  "test_audit_report": "/tmp/raggard-resume-05/oauth-review/gstack-state/projects/mmarti8895-raggard/test-audit-oauth-diagnostics-final.md",
+  "external_calls": 0,
+  "live_rejection_cause": "unknown"
+}

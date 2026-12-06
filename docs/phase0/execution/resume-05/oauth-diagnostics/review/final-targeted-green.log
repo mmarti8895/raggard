@@ -1,0 +1,12 @@
+test_callback_diagnostic_classification_preserves_parser_acceptance (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_classification_preserves_parser_acceptance) ... ok
+test_callback_diagnostic_counts_saturate_across_listener_waits (test_oauth_eval.SmokeBehavior.test_callback_diagnostic_counts_saturate_across_listener_waits) ... ok
+test_callback_diagnostics_are_not_started_before_listener (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_not_started_before_listener) ... ok
+test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_are_unavailable_on_hard_supervisor_kill) ... ok
+test_callback_diagnostics_count_listener_rejections_without_emitting_secrets (test_oauth_eval.SmokeBehavior.test_callback_diagnostics_count_listener_rejections_without_emitting_secrets) ... ok
+test_cli_billing_refusal_reports_listener_not_started (test_oauth_eval.SmokeBehavior.test_cli_billing_refusal_reports_listener_not_started) ... ok
+test_synthetic_cli_reports_callback_diagnostics_after_real_loopback (test_oauth_eval.SmokeBehavior.test_synthetic_cli_reports_callback_diagnostics_after_real_loopback) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.319s
+
+OK

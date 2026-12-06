@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-12-05T05:58:01.854013+00:00",
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "dir",
+    "--redact=100",
+    "--no-banner",
+    "--report-format",
+    "json",
+    "--report-path",
+    "docs/phase0/execution/resume-05/secret-scan/native-disposition-findings.json",
+    "/tmp/raggard-resume-05/disposition-durable-stage"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "\u001b[90m12:58AM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 70.2ms\n\u001b[90m12:58AM\u001b[0m \u001b[32mINF\u001b[0m no leaks found\n",
+  "finding_count": 0,
+  "scope": "31 manifest-listed durable disposition files plus manifest; public compressed packaging archive authenticated by descriptor hash; selected text members scanned in derived JSON, not full arbitrary archive closure",
+  "files": 32
+}

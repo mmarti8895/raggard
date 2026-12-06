@@ -1,0 +1,29 @@
+.F.FF.
+======================================================================
+FAIL: test_oversized_input_rejected (__main__.InputControls.test_oversized_input_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/native/docs/phase0/execution/resume-05/native/pre-fix/test_inventory.py", line 37, in test_oversized_input_rejected
+    with self.assertRaisesRegex(ValueError, 'oversized'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_symlink_input_rejected (__main__.InputControls.test_symlink_input_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/native/docs/phase0/execution/resume-05/native/pre-fix/test_inventory.py", line 33, in test_symlink_input_rejected
+    with self.assertRaisesRegex(ValueError, 'linked'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_traversal_member_rejected (__main__.InputControls.test_traversal_member_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/native/docs/phase0/execution/resume-05/native/pre-fix/test_inventory.py", line 44, in test_traversal_member_rejected
+    with self.assertRaisesRegex(ValueError, 'unsafe'):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+FAILED (failures=3)

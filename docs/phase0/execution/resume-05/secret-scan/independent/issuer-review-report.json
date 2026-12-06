@@ -1,0 +1,509 @@
+{
+  "all_scanned_issuer_evidence_matches_integrated_copy": true,
+  "all_scanned_review_files_match_integrated_copy": true,
+  "counts": {
+    "false_positive": 5
+  },
+  "input_findings_sha256": "98476fa88ef2a58e0fb38736b9ea969be48dd3f8cc8e506531c8d54efba96606",
+  "issuer_evidence_integrated_bindings": [
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/red-synthetic-cli.log",
+      "integrated_copy_matches": true,
+      "sha256": "5e460b48b7dfae721638637dd5aded2bab4a4122431d14315df0ea1c3d7949db"
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/green-oauth-tests.log",
+      "integrated_copy_matches": true,
+      "sha256": "ed496921888a97be428db765e055ad2f4164344b7d3951e034b7a3fa1380b5e7"
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/implementation.patch",
+      "integrated_copy_matches": true,
+      "sha256": "3e0fa7d413c3c78383f5bb2670e7d72dc02392e2f26cc7a551fa0fa092eaf6fc"
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/synthetic-cli-absent-receipt.json",
+      "integrated_copy_matches": true,
+      "sha256": "c7e981bf24783ef0b18b35affdb062075d839bedd67dd834ceb40c894df0f2c6"
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/red-tests.log",
+      "integrated_copy_matches": true,
+      "sha256": "1b2ac474ff9934bb954f22555f487c150622188b30acdfdb90cfb824a003abcf"
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/scope-verification.json",
+      "integrated_copy_matches": true,
+      "sha256": "1bfc142999398c4a0d0a19bb891361a9ca7e10e9e50bf4689e8286d3feaea54f"
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/plan.md",
+      "integrated_copy_matches": true,
+      "sha256": "e8be5394a52f71f2ddce8065877bd34f8a1649b6b5bac48503bc3f8a62890eea"
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/synthetic-cli-exact-receipt.json",
+      "integrated_copy_matches": true,
+      "sha256": "303e831e04cdd634b77d900f6baf2e66d8d01432cb73cd50de69864f1878b92a"
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/task.json",
+      "integrated_copy_matches": true,
+      "sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f"
+    },
+    {
+      "file": "docs/phase0/execution/resume-05/oauth-issuer/green-memory-tests.log",
+      "integrated_copy_matches": true,
+      "sha256": "949c57223c5155d5037c2505351f834e55e1a62a200ee4c30142d592c1aee218"
+    }
+  ],
+  "issuer_source_matches_main": true,
+  "issuer_source_sha256": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada",
+  "observed_at_utc": "2026-12-05T05:23:15.713101+00:00",
+  "results": [
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_subject": true,
+        "integrated_manifest_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/artifact-manifest.json",
+        "integrated_manifest_identical": true,
+        "integrated_subject_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/green-oauth-tests.log",
+        "integrated_subject_identical": true,
+        "kind": "artifact_digest",
+        "subject": "green-oauth-tests.log",
+        "subject_sha256": "3d51e1ff3757713752ec4704a7c11efc114480ac91ad9a4ef3aabcf17d09ed5f"
+      },
+      "file": "artifact-manifest.json",
+      "file_sha256": "f98aaff0b908c42ccede1faa51683e1ad7bc71847e985fa0a71fcfdb55208031",
+      "index": 0,
+      "line": 10,
+      "rule": "generic-api-key",
+      "scope": "issuer_review"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_subject": true,
+        "integrated_manifest_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/hashes.json",
+        "integrated_manifest_identical": true,
+        "integrated_subject_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/base/oauth_eval.py",
+        "integrated_subject_identical": true,
+        "kind": "artifact_digest",
+        "subject": "base/oauth_eval.py",
+        "subject_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+      },
+      "file": "hashes.json",
+      "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "index": 1,
+      "line": 2,
+      "rule": "generic-api-key",
+      "scope": "issuer_review"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_subject": true,
+        "integrated_manifest_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/hashes.json",
+        "integrated_manifest_identical": true,
+        "integrated_subject_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/base/tests/test_oauth_eval.py",
+        "integrated_subject_identical": true,
+        "kind": "artifact_digest",
+        "subject": "base/tests/test_oauth_eval.py",
+        "subject_sha256": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6"
+      },
+      "file": "hashes.json",
+      "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "index": 2,
+      "line": 3,
+      "rule": "generic-api-key",
+      "scope": "issuer_review"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_subject": true,
+        "integrated_manifest_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/hashes.json",
+        "integrated_manifest_identical": true,
+        "integrated_subject_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/candidate/oauth_eval.py",
+        "integrated_subject_identical": true,
+        "kind": "artifact_digest",
+        "subject": "candidate/oauth_eval.py",
+        "subject_sha256": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada"
+      },
+      "file": "hashes.json",
+      "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "index": 3,
+      "line": 7,
+      "rule": "generic-api-key",
+      "scope": "issuer_review"
+    },
+    {
+      "classification": "false_positive",
+      "evidence": {
+        "digest_matches_subject": true,
+        "integrated_manifest_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/hashes.json",
+        "integrated_manifest_identical": true,
+        "integrated_subject_file": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/oauth-issuer-review/candidate/tests/test_oauth_eval.py",
+        "integrated_subject_identical": true,
+        "kind": "artifact_digest",
+        "subject": "candidate/tests/test_oauth_eval.py",
+        "subject_sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+      },
+      "file": "hashes.json",
+      "file_sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47",
+      "index": 4,
+      "line": 8,
+      "rule": "generic-api-key",
+      "scope": "issuer_review"
+    }
+  ],
+  "scanned_review_files": [
+    {
+      "file": "mutant-skip-state-with-issuer-issuer_with_wrong_state.log",
+      "integrated_copy_matches": true,
+      "sha256": "f7930997b506277e4997b59bb6f2772f116d26cdbbb64885e44c8607a86ae03e"
+    },
+    {
+      "file": "prepare_probes.py",
+      "integrated_copy_matches": true,
+      "sha256": "40d7333bd4f3626f10871323e059dcf0d060cba5a12a3cfa25f2caa819c5ddd3"
+    },
+    {
+      "file": "feature-red-issuer.log",
+      "integrated_copy_matches": true,
+      "sha256": "9ad7983d81d351b4ab8092f14bb8a8acd1681c849dbf2fba824d24ca6d5ec294"
+    },
+    {
+      "file": "REPORT.md",
+      "integrated_copy_matches": true,
+      "sha256": "71f83c23bdd4826ec1a7ea727a5c6b28e47037acc7cf80c3a91bc7ebc65bd8c7"
+    },
+    {
+      "file": "run_probes.py",
+      "integrated_copy_matches": true,
+      "sha256": "f68c68d638f448bd71f2bc2d5b4a9f8909a47e94721b523f110b8072a3e510aa"
+    },
+    {
+      "file": "green-oauth-tests.log",
+      "integrated_copy_matches": true,
+      "sha256": "3d51e1ff3757713752ec4704a7c11efc114480ac91ad9a4ef3aabcf17d09ed5f"
+    },
+    {
+      "file": "hashes.json",
+      "integrated_copy_matches": true,
+      "sha256": "4642b34f45224636abd37940a8f564b42d4c415f3c1c1ce73440683edc556e47"
+    },
+    {
+      "file": "test-gate-inventory.json",
+      "integrated_copy_matches": true,
+      "sha256": "2593b2f2864efc435c645d940a0d3445ad1f750d55e8e497277852896bae8c16"
+    },
+    {
+      "file": "write_audit.py",
+      "integrated_copy_matches": true,
+      "sha256": "008f303466e7db78b8a78d92d1f4de5656be377dd70c666ead12f385919b4f06"
+    },
+    {
+      "file": "mutant-skip-issuer-issuer_rejections.log",
+      "integrated_copy_matches": true,
+      "sha256": "000b07ded2cbef52b16f1358069ae48920b27a72eea91a4c500f2b21032db289"
+    },
+    {
+      "file": "mutant-skip-unknown-issuer_rejections.log",
+      "integrated_copy_matches": true,
+      "sha256": "af0f7e840d00012394a1a320f086f5d44228c75de23b2339d9c4d1601d25948b"
+    },
+    {
+      "file": "review-result.json",
+      "integrated_copy_matches": true,
+      "sha256": "c3ccf837b9356445f2210f66401be74dfdcc95e32ead892eea9e2566eab48903"
+    },
+    {
+      "file": "mutant-skip-duplicate-issuer_rejections.log",
+      "integrated_copy_matches": true,
+      "sha256": "fe5aaea29d75f781a593796838ca91768fd1b4b217a4b890723f3a118a751063"
+    },
+    {
+      "file": "feature-red-synthetic_cli.log",
+      "integrated_copy_matches": true,
+      "sha256": "cf5488a391cd16ee887a1257bc439e0a299ea6843cdbe85ea2b616d79fc121e6"
+    },
+    {
+      "file": "probe-results.json",
+      "integrated_copy_matches": true,
+      "sha256": "bde2ecc5609f170208c6dfcb1c00403fdc8f308f48e6082d74ff34b08ae89ad8"
+    },
+    {
+      "file": "final-integrity.json",
+      "integrated_copy_matches": true,
+      "sha256": "f5e6c87cfe65fbb27a888d500925d49bee5ad059a1f0edb1986031dab09ac5eb"
+    },
+    {
+      "file": "mutant-normalize-slash-issuer_rejections.log",
+      "integrated_copy_matches": true,
+      "sha256": "a4d3cf535fc7549947ce35a7c3cc1539448f9e46a52d1731c425796ca70fb60c"
+    },
+    {
+      "file": "static-scope.json",
+      "integrated_copy_matches": true,
+      "sha256": "136be9710bdd30d674eac68d475f99a9bbbe0bd949d3e382b4cc5884cc3923e2"
+    },
+    {
+      "file": "green-memory-tests.log",
+      "integrated_copy_matches": true,
+      "sha256": "a395914898c9686a2e22fdf737841a3a54d5509e6ba9737ba5d738aaef52e6cd"
+    },
+    {
+      "file": "artifact-manifest.json",
+      "integrated_copy_matches": true,
+      "sha256": "f98aaff0b908c42ccede1faa51683e1ad7bc71847e985fa0a71fcfdb55208031"
+    },
+    {
+      "file": "mutant-require-issuer-issuer_absent_or_exact.log",
+      "integrated_copy_matches": true,
+      "sha256": "da3c292dcf834d67ce732ae48c620bc4cabe9883dc751ab3dbf4b2b41ec02a26"
+    },
+    {
+      "file": "feature-red/test_memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+    },
+    {
+      "file": "feature-red/README.md",
+      "integrated_copy_matches": true,
+      "sha256": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+    },
+    {
+      "file": "feature-red/memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+    },
+    {
+      "file": "feature-red/oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+    },
+    {
+      "file": "candidate/test_memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+    },
+    {
+      "file": "candidate/README.md",
+      "integrated_copy_matches": true,
+      "sha256": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+    },
+    {
+      "file": "candidate/memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+    },
+    {
+      "file": "candidate/oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada"
+    },
+    {
+      "file": "base/test_memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+    },
+    {
+      "file": "base/README.md",
+      "integrated_copy_matches": true,
+      "sha256": "b64d8f603867a1e0151694c469650f07960f97b19b419879dbde0fddf1a534cf"
+    },
+    {
+      "file": "base/memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+    },
+    {
+      "file": "base/oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+    },
+    {
+      "file": "adversarial/probe.py",
+      "integrated_copy_matches": true,
+      "sha256": "9c094bb41748f372e974774e700591c68d628b3a02e566f92f5b306151e90c43"
+    },
+    {
+      "file": "adversarial/results.json",
+      "integrated_copy_matches": true,
+      "sha256": "e10a931282deaa4a21d0b9846ede2d42f84c1311f4e6493f7831ce5f336bf627"
+    },
+    {
+      "file": "adversarial/report.md",
+      "integrated_copy_matches": true,
+      "sha256": "2c3061d53a539661b5d47e89f8868ee90ecd416976f156c36c48509bb57cf19c"
+    },
+    {
+      "file": "mutant-skip-unknown/test_memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+    },
+    {
+      "file": "mutant-skip-unknown/README.md",
+      "integrated_copy_matches": true,
+      "sha256": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+    },
+    {
+      "file": "mutant-skip-unknown/memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+    },
+    {
+      "file": "mutant-skip-unknown/oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "1af9633631b86eddf45adec8796b15cb01c6c4ed991c157ca1f1f1bf7f017ffb"
+    },
+    {
+      "file": "mutant-normalize-slash/test_memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+    },
+    {
+      "file": "mutant-normalize-slash/README.md",
+      "integrated_copy_matches": true,
+      "sha256": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+    },
+    {
+      "file": "mutant-normalize-slash/memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+    },
+    {
+      "file": "mutant-normalize-slash/oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "4a5edd9e2f70804c4f5727957ceac85790b2730178ce580013f8d3d89a82d645"
+    },
+    {
+      "file": "mutant-skip-duplicate/test_memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+    },
+    {
+      "file": "mutant-skip-duplicate/README.md",
+      "integrated_copy_matches": true,
+      "sha256": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+    },
+    {
+      "file": "mutant-skip-duplicate/memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+    },
+    {
+      "file": "mutant-skip-duplicate/oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "1048bb95ba2bf5f743c3f02624d82ca201dcf2550cf930d9e42589a24cf489ac"
+    },
+    {
+      "file": "mutant-skip-issuer/test_memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+    },
+    {
+      "file": "mutant-skip-issuer/README.md",
+      "integrated_copy_matches": true,
+      "sha256": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+    },
+    {
+      "file": "mutant-skip-issuer/memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+    },
+    {
+      "file": "mutant-skip-issuer/oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "fe927828c300d5ff456680abb1abdd14dfcd5500e1910e1ec1d1890f580ef6c5"
+    },
+    {
+      "file": "mutant-require-issuer/test_memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+    },
+    {
+      "file": "mutant-require-issuer/README.md",
+      "integrated_copy_matches": true,
+      "sha256": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+    },
+    {
+      "file": "mutant-require-issuer/memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+    },
+    {
+      "file": "mutant-require-issuer/oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "8e01198ea459b30edb994bda5948532d10ccdb431d989a4d32b20b14da8481af"
+    },
+    {
+      "file": "mutant-skip-state-with-issuer/test_memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "a12aa0de0b642645ac4d7c9455d3cace98633236d3b16e4e83bc837f0183076f"
+    },
+    {
+      "file": "mutant-skip-state-with-issuer/README.md",
+      "integrated_copy_matches": true,
+      "sha256": "721f460e504a28f151330745b21d270644aab63d898a9efa70fc476e8e5b0ef9"
+    },
+    {
+      "file": "mutant-skip-state-with-issuer/memory_guard.py",
+      "integrated_copy_matches": true,
+      "sha256": "6db69ea721fed655ab38b7ddd803006a6a9847964fc2776ab7ef02bbbd5c38a2"
+    },
+    {
+      "file": "mutant-skip-state-with-issuer/oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "4b7377343b7f4ef6c12f7632208cb64a316814fce97da7d8c8ed3845605de7ee"
+    },
+    {
+      "file": "feature-red/tests/test_oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+    },
+    {
+      "file": "candidate/tests/test_oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+    },
+    {
+      "file": "base/tests/test_oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6"
+    },
+    {
+      "file": "mutant-skip-unknown/tests/test_oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+    },
+    {
+      "file": "mutant-normalize-slash/tests/test_oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+    },
+    {
+      "file": "mutant-skip-duplicate/tests/test_oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+    },
+    {
+      "file": "mutant-skip-issuer/tests/test_oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+    },
+    {
+      "file": "mutant-require-issuer/tests/test_oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+    },
+    {
+      "file": "mutant-skip-state-with-issuer/tests/test_oauth_eval.py",
+      "integrated_copy_matches": true,
+      "sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+    }
+  ],
+  "scope": "Frozen 69-file issuer review snapshot, omitting gstack-state, pycache, symlinks and transcript paths. No broad repository/history rescan.",
+  "task": "RG-P0-SECRET-TRIAGE-05-INDEPENDENT"
+}

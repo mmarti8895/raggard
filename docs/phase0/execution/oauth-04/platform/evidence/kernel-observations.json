@@ -1,0 +1,32 @@
+{
+  "recorded_at_utc": "2026-12-05T03:17:35.305976+00:00",
+  "credentials_received": false,
+  "network_requests": 0,
+  "host_settings_changed": false,
+  "positive": {
+    "guard_evidence": {
+      "core_soft_limit": 0,
+      "core_hard_limit": 0,
+      "dumpable": 0,
+      "locked_kib": 47388,
+      "resume_device_configured": false
+    },
+    "effective_core_limits": [
+      0,
+      0
+    ],
+    "effective_dumpable": 0,
+    "current_mapping_locked_kib": 2048,
+    "future_mapping_locked_kib": 3072,
+    "future_locked_kib_delta": 1024,
+    "resume_device": "0:0",
+    "memlock_limit_bytes": [
+      2004369408,
+      2004369408
+    ]
+  },
+  "zero_memlock": {
+    "error": "Credential memory protection unavailable.",
+    "credential_step_reached": false
+  }
+}

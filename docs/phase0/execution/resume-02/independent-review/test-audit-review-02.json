@@ -1,0 +1,59 @@
+{
+  "candidates": [],
+  "retained": [
+    {
+      "test": "artifacts/test_inspect_python_artifacts.py",
+      "contract": "CLI digest, identity, missing license, unsafe archive and required wheel structure"
+    },
+    {
+      "test": "cache/test_dspy_cache.py",
+      "contract": "Public LM disabled cache and harmless serializer controls on exact upstream source"
+    },
+    {
+      "test": "postgres-tests/test_postgres_namespace.py",
+      "contract": "Real public sync/async namespace matching and rejected batch preservation"
+    },
+    {
+      "test": "licenses/test_sqlite_vec_license_evidence.py",
+      "contract": "Exact required source/license evidence cannot disappear or be replaced through an untrusted manifest"
+    }
+  ],
+  "suppressed": [],
+  "loc_delta": {
+    "production": 0,
+    "test": 0
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "P2",
+      "status": "resolved_independently_verified"
+    },
+    {
+      "id": "F2",
+      "priority": "P2",
+      "status": "resolved_independently_verified"
+    },
+    {
+      "id": "F3",
+      "priority": "P2",
+      "status": "resolved_independently_verified"
+    }
+  ],
+  "status": "DONE_WITH_CONCERNS",
+  "remaining_actionable_findings": 0,
+  "integration": {
+    "mappings_verified": 404,
+    "identity_or_gzip_bytes_match": true,
+    "prds_security_dependencies_unchanged": true,
+    "planning_self_test_exit": 0,
+    "planning_negative_cases": 8,
+    "diff_check_exit": 0,
+    "license_staging_doc_correction": "verified",
+    "lead_owned_pending": [
+      "copy frozen independent evidence",
+      "final manifest",
+      "separate secret-scan triage"
+    ]
+  }
+}

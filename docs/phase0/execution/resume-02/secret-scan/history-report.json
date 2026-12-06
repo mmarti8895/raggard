@@ -1,0 +1,69 @@
+{
+  "counts": {
+    "false_positive": 3,
+    "real_secret": 0,
+    "unresolved": 0
+  },
+  "limitations": "Classifies only the reported findings. Does not establish absence of secrets in unscanned remote-only history.",
+  "results": [
+    {
+      "classification": "false_positive",
+      "commit": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6",
+      "evidence": {
+        "committed_blob_identical_to_verified_worktree_file": true,
+        "digest_matches_committed_subject": true,
+        "kind": "SHA-256 manifest entry",
+        "subject_at_same_commit": "docs/adr/0005-isolation-and-secrets.md"
+      },
+      "file": "docs/phase0/artifact-manifest.json",
+      "fingerprint": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6:docs/phase0/artifact-manifest.json:generic-api-key:26",
+      "line": 26,
+      "rule": "generic-api-key"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6",
+      "evidence": {
+        "committed_blob_identical_to_verified_worktree_file": true,
+        "digest_matches_committed_subject": true,
+        "kind": "SHA-256 manifest entry",
+        "subject_at_same_commit": "docs/phase0/dependency-results/dependencies/fastapi-advisories.json"
+      },
+      "file": "docs/phase0/dependency-results/dependencies/specialist-summary.json",
+      "fingerprint": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6:docs/phase0/dependency-results/dependencies/specialist-summary.json:generic-api-key:28",
+      "line": 28,
+      "rule": "generic-api-key"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6",
+      "evidence": {
+        "algorithm_matches_example": true,
+        "committed_blob_identical_to_verified_worktree_file": true,
+        "kind": "Public PyJWT example retained in committed metadata",
+        "offline_hmac_matches_documented_key_literal": true,
+        "payload_matches_documented_example": true
+      },
+      "file": "docs/phase0/dependency-results/resolution/metadata/pyjwt.json",
+      "fingerprint": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6:docs/phase0/dependency-results/resolution/metadata/pyjwt.json:jwt:1",
+      "line": 1,
+      "rule": "jwt"
+    }
+  ],
+  "retained_scan_reports_two_commits": true,
+  "scan_command": [
+    "/usr/local/bin/gitleaks",
+    "git",
+    "--redact=100",
+    "--no-banner",
+    "--log-opts=--all",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/tmp/raggard-resume-02/gitleaks-git.json",
+    "."
+  ],
+  "scan_exit_code": 1,
+  "scope": "Three findings from all local Git refs; no remote fetch",
+  "task": "RG-P0-SECRET-TRIAGE-02"
+}

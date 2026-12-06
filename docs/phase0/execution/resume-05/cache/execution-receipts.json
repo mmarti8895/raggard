@@ -1,0 +1,74 @@
+[
+  {
+    "argv": [
+      "env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "timeout",
+      "--kill-after=2s",
+      "75s",
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "evaluation/dependencies/cache_containment/qualify.py",
+      "--python",
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "--evidence-dir",
+      "docs/phase0/execution/resume-05/cache/run-01-sandbox"
+    ],
+    "cwd": "/tmp/raggard-resume-05/cache",
+    "exit_code": 2,
+    "tool_completion_chunk_id": "4e3406",
+    "execution_context": "normal tool sandbox; synthetic parent listener denied before child launch",
+    "evidence_sha256": "8acb1404c82d4aa5a71982624bc9c267d5ee3ae5b2df7da7c86b86a3734cd3d9"
+  },
+  {
+    "argv": [
+      "env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "timeout",
+      "--kill-after=2s",
+      "75s",
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "evaluation/dependencies/cache_containment/qualify.py",
+      "--python",
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "--evidence-dir",
+      "docs/phase0/execution/resume-05/cache/run-02-approved"
+    ],
+    "cwd": "/tmp/raggard-resume-05/cache",
+    "exit_code": 0,
+    "tool_completion_chunk_id": "33ddb7",
+    "execution_context": "scoped approved execution; initial measured profile",
+    "evidence_sha256": "53b2bddff101277643df2c332972784f7015c7585716a6243d8a1eaf6f26dc6b"
+  },
+  {
+    "argv": [
+      "env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "timeout",
+      "--kill-after=2s",
+      "75s",
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "evaluation/dependencies/cache_containment/qualify.py",
+      "--python",
+      "/tmp/raggard-resume-02/candidate-venv/bin/python",
+      "--evidence-dir",
+      "docs/phase0/execution/resume-05/cache/run-03-approved"
+    ],
+    "cwd": "/tmp/raggard-resume-05/cache",
+    "exit_code": 0,
+    "tool_completion_chunk_id": "699724",
+    "execution_context": "scoped approved execution; final read-only root and cache-child boundary profile",
+    "evidence_sha256": "8ba95ccd6c58b9dd3ad3704b3425e030a07375ac002fd4aa6e9abd05275a838c"
+  }
+]

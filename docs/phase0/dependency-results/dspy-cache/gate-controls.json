@@ -1,0 +1,1 @@
+{"checks": ["valid_exact_sources_accepted", "wrong_source_rejected", "wrong_version_rejected", "behavior_phase_bind_rejected", "different_address_rejected", "different_callsite_rejected", "process_creation_rejected", "source_gate_never_imported_dspy"], "scope": "fixture gate controls, not OS isolation", "status": "passed"}

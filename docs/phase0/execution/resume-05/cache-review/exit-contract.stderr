@@ -1,0 +1,13 @@
+F
+======================================================================
+FAIL: test_boundary_setup_failure_exits_two (__main__.ExitContractTests.test_boundary_setup_failure_exits_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-resume-05/cache-review/test_cli_exit_contract.py", line 52, in test_boundary_setup_failure_exits_two
+    self.assertEqual(result, 2, 'setup_failure must use the documented CLI exit code 2')
+AssertionError: 1 != 2 : setup_failure must use the documented CLI exit code 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.021s
+
+FAILED (failures=1)

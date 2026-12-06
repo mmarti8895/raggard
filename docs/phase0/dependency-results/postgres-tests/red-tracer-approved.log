@@ -1,0 +1,28 @@
+ENVIRONMENT_JSON {"async_store_source": "/tmp/raggard-resume-02/postgres-tests/control-site/langgraph/store/postgres/aio.py", "libpq_version": 160015, "packages": {"langgraph-checkpoint": "4.3.2", "langgraph-checkpoint-postgres": "3.1.1", "psycopg": "3.3.9", "psycopg-pool": "3.3.3"}, "psycopg_implementation": "python", "script_sha256": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9", "server": {"database": "postgres", "network_address": null, "role": "raggard_eval", "version": "PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit"}, "store_source": "/tmp/raggard-resume-02/postgres-tests/control-site/langgraph/store/postgres/base.py"}
+test_dotted_batch_rejection_preserves_victim (__main__.SyncNamespaceTests.test_dotted_batch_rejection_preserves_victim) ... FAIL
+
+======================================================================
+FAIL: test_dotted_batch_rejection_preserves_victim (__main__.SyncNamespaceTests.test_dotted_batch_rejection_preserves_victim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/raggard-resume-02/postgres-tests/test_postgres_namespace.py", line 146, in test_dotted_batch_rejection_preserves_victim
+    with self.assertRaises(InvalidNamespaceError):
+AssertionError: InvalidNamespaceError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+FAILED (failures=1)
+RESULT_JSON {"errors": [], "failures": ["__main__.SyncNamespaceTests.test_dotted_batch_rejection_preserves_victim"], "retained_schema_count": 1, "retained_schema_prefix": "rgpg_af639ed96f3a_", "schemas_match_cases": true, "skipped": [], "successful": false, "tests_run": 1}

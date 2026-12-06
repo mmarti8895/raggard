@@ -1,0 +1,14 @@
+{
+  "observed_at_utc": "2026-12-05T02:10:30.735041+00:00",
+  "argv": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "-c",
+    "import psycopg; print(psycopg.__version__)"
+  ],
+  "environment": "sanitized PATH LANG TMPDIR; no credentials",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/psycopg/__init__.py\", line 9, in <module>\n    from . import pq  # noqa: F401 import early to stabilize side effects\n    ^^^^^^^^^^^^^^^^\n  File \"/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/psycopg/pq/__init__.py\", line 114, in <module>\n    import_from_libpq()\n  File \"/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/psycopg/pq/__init__.py\", line 108, in import_from_libpq\n    raise ImportError(f\"\"\"\\\nImportError: no pq wrapper available.\nAttempts made:\n- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'\n- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'\n- couldn't import psycopg 'python' implementation: libpq library not found\n"
+}

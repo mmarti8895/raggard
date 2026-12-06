@@ -1,0 +1,25 @@
+--- source-first-entry
+
++++ retained-first-entry
+
+@@ -65,5 +65,5 @@
+
+       While this fix is unlikely to affect any production SQL scripts, test
+       scripts might intentionally exercise failing COPY ... FROM STDIN
+-      commands. Those will need to gain a \. data terminator line after each
++      commands. Those will need to gain a . data terminator line after each
+       such command. (CVE-2026-6464)
+ 
+@@ -174,9 +174,9 @@
+
+       data received from the server
+ 
+-      ecpg assumed without checking that any bytea value must begin with \x. A
++      ecpg assumed without checking that any bytea value must begin with x. A
+       broken or malicious server might send a string shorter than 2 bytes,
+       resulting in memory clobber in the application. (CVE-2026-16241)
+ 
+-    + Do not do backquote expansion on the argument of psql's \unrestrict
++    + Do not do backquote expansion on the argument of psql's unrestrict
+       command
+ 

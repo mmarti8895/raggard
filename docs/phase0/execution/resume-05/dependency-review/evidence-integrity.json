@@ -1,0 +1,110 @@
+{
+  "native": {
+    "hash_records_checked": 2901,
+    "mismatches": [],
+    "replay_status": "observed_with_unresolved_findings",
+    "counts": {
+      "artifacts": 74,
+      "native_members": 134,
+      "notices": 119,
+      "unresolved": 13,
+      "commands": 231
+    }
+  },
+  "postgres": {
+    "hash_records_checked": 61,
+    "mismatches": [],
+    "replay_status": "expected_observations",
+    "shutdown": {
+      "pidfile_absent": true,
+      "postgres_socket_absent": true
+    },
+    "cases": [
+      {
+        "id": "prepared-valid-0",
+        "status": "pass",
+        "expected": "pass"
+      },
+      {
+        "id": "prepared-empty-0",
+        "status": "behavior_failure",
+        "expected": "behavior_failure"
+      },
+      {
+        "id": "prepared-empty-None",
+        "status": "pass",
+        "expected": "pass"
+      },
+      {
+        "id": "prepared-error-0",
+        "status": "behavior_failure",
+        "expected": "behavior_failure"
+      },
+      {
+        "id": "prepared-error-None",
+        "status": "pass",
+        "expected": "pass"
+      },
+      {
+        "id": "pool-cancel-waiting",
+        "status": "pass",
+        "expected": "pass"
+      },
+      {
+        "id": "pool-cancel-query",
+        "status": "pass",
+        "expected": "pass"
+      },
+      {
+        "id": "marker-reset-False-normal",
+        "status": "behavior_failure",
+        "expected": "behavior_failure"
+      },
+      {
+        "id": "marker-reset-True-normal",
+        "status": "pass",
+        "expected": "pass"
+      },
+      {
+        "id": "marker-reset-True-error",
+        "status": "pass",
+        "expected": "pass"
+      },
+      {
+        "id": "marker-reset-True-cancel",
+        "status": "pass",
+        "expected": "pass"
+      },
+      {
+        "id": "stalled-unclosed",
+        "status": "behavior_failure",
+        "expected": "behavior_failure"
+      },
+      {
+        "id": "stalled-managed",
+        "status": "pass",
+        "expected": "pass"
+      }
+    ]
+  },
+  "native_comment_bridge": {
+    "reviewer": "native no-edit comment review",
+    "deletions": 2,
+    "must_kill": 0,
+    "files": [
+      {
+        "file": "inventory.py",
+        "before_sha256": "7fa91f7f86226527c8bfffcbfb896622ad1e30d1fbbfb656680d2b9fd290ba86",
+        "after_sha256": "75d7a6405b0d3b6b0bb08a222a9fbefce5074afc3c9ba8b0243361d83fa4e5ad",
+        "executable_ast_unchanged": true
+      },
+      {
+        "file": "test_inventory.py",
+        "before_sha256": "8078a1a75fe50d720fc9c4c0861bfaca3b666cbe523a8af29585cef321d1d704",
+        "after_sha256": "a714129d85c8dc83611b7f0c9947f4b0292e5c7b3ba3a22adf71efaae67e5f86",
+        "executable_ast_unchanged": true
+      }
+    ],
+    "scope": "Removed one narration comment and one test-module narration docstring. No executable statements changed. Historical source and run evidence remain preserved."
+  }
+}

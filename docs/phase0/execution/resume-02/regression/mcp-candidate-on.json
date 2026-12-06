@@ -1,0 +1,21 @@
+{
+  "observed_at_utc": "2026-12-05T02:31:27.687188+00:00",
+  "argv": [
+    "/tmp/raggard-resume-02/candidate-venv/bin/python",
+    "-I",
+    "-B",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/test_mcp_audience.py",
+    "--validate-resource",
+    "on"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "TMPDIR": "/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "stdout": "{\"case\": \"positive-before\", \"http_status\": 200, \"dispatch_delta\": 1, \"validate_token_resource\": true}\n{\"case\": \"wrong-resource\", \"http_status\": 401, \"dispatch_delta\": 0, \"validate_token_resource\": true}\n{\"case\": \"missing-resource\", \"http_status\": 401, \"dispatch_delta\": 0, \"validate_token_resource\": true}\n{\"case\": \"wrong-resource-path\", \"http_status\": 401, \"dispatch_delta\": 0, \"validate_token_resource\": true}\n{\"case\": \"unknown-token\", \"http_status\": 401, \"dispatch_delta\": 0, \"validate_token_resource\": true}\n{\"case\": \"missing-header\", \"http_status\": 401, \"dispatch_delta\": 0, \"validate_token_resource\": true}\n{\"case\": \"expired-token\", \"http_status\": 401, \"dispatch_delta\": 0, \"validate_token_resource\": true}\n{\"case\": \"missing-scope\", \"http_status\": 403, \"dispatch_delta\": 0, \"validate_token_resource\": true}\n{\"case\": \"positive-after\", \"http_status\": 200, \"dispatch_delta\": 1, \"validate_token_resource\": true}\n",
+  "stderr": "test_http_authentication_blocks_before_tool_dispatch (__main__.AudienceConfigurationTests.test_http_authentication_blocks_before_tool_dispatch) ... StreamableHTTP session manager started\nTerminating session: None\nHTTP Request: POST http://127.0.0.1:8000/mcp \"HTTP/1.1 200 OK\"\nBearer token resource 'https://other.example.invalid/mcp' is not resource_server_url https://resource.example.invalid/mcp\nHTTP Request: POST http://127.0.0.1:8000/mcp \"HTTP/1.1 401 Unauthorized\"\nBearer token resource None is not resource_server_url https://resource.example.invalid/mcp\nHTTP Request: POST http://127.0.0.1:8000/mcp \"HTTP/1.1 401 Unauthorized\"\nBearer token resource 'https://resource.example.invalid/other' is not resource_server_url https://resource.example.invalid/mcp\nHTTP Request: POST http://127.0.0.1:8000/mcp \"HTTP/1.1 401 Unauthorized\"\nHTTP Request: POST http://127.0.0.1:8000/mcp \"HTTP/1.1 401 Unauthorized\"\nHTTP Request: POST http://127.0.0.1:8000/mcp \"HTTP/1.1 401 Unauthorized\"\nHTTP Request: POST http://127.0.0.1:8000/mcp \"HTTP/1.1 401 Unauthorized\"\nHTTP Request: POST http://127.0.0.1:8000/mcp \"HTTP/1.1 403 Forbidden\"\nTerminating session: None\nHTTP Request: POST http://127.0.0.1:8000/mcp \"HTTP/1.1 200 OK\"\nStreamableHTTP session manager shutting down\nok\n\n----------------------------------------------------------------------\nRan 1 test in 0.057s\n\nOK\n",
+  "execution_context": "Approved context after retained sandbox async/thread failures; unchanged exact 71-package evaluation lock"
+}

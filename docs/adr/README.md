@@ -1,0 +1,15 @@
+# Architecture decision records
+
+All records are proposed. The user has requested an architecture approval gate. No record is silently accepted by creating it.
+
+| Record | Decision |
+|---|---|
+| [0001](0001-scope-and-naming.md) | Raggard naming and combined requirement scope |
+| [0002](0002-module-boundaries.md) | Deep modular monolith and design comparison |
+| [0003](0003-authority-and-context.md) | Current authority, immutable context and derived-data lineage |
+| [0004](0004-budget-and-approval-clocks.md) | Atomic budgets and explicit approval clock decision |
+| [0005](0005-isolation-and-secrets.md) | Connector/recursive isolation and secret boundaries |
+| [0006](0006-persistence-and-recovery.md) | Canonical identities, durable publication and recovery |
+| [0007](0007-adoption-and-runtime.md) | Conditional platform/dependency/runtime adoption |
+
+An accepted record must contain approver, timestamp, exact artifact digest and scope. A replacement record supersedes a prior decision with linked rationale. Security controls cannot be weakened through task convenience or upstream defaults.

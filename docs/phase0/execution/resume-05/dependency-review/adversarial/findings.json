@@ -1,0 +1,45 @@
+[
+  {
+    "severity": "CRITICAL",
+    "confidence": 10,
+    "blocking": true,
+    "path": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+    "line": 401,
+    "category": "red-team",
+    "summary": "The standalone exact-profile verifier accepts a caller-edited manifest that labels one plain-text file as all three required native archives, then reaches initdb dispatch. native_artifacts is therefore self-attested provenance rather than a binding to the retained reviewed artifacts.",
+    "quote": "            if item[\"version\"] != \"16.15-0ubuntu0.24.04.1\" or path.stat().st_size != item[\"bytes\"] or digest(path) != item[\"sha256\"]:",
+    "secondaryPaths": [
+      {
+        "path": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+        "line": 394
+      },
+      {
+        "path": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+        "line": 403
+      },
+      {
+        "path": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+        "line": 411
+      },
+      {
+        "path": "/tmp/raggard-resume-05/postgres/evaluation/dependencies/postgres_controls/qualify.py",
+        "line": 421
+      }
+    ],
+    "trigger": "Supply --native-manifest with the required package-name set and version, but point all three records to one 42-byte plain-text file with correct self-supplied size/SHA-256. Keep the real retained native root and installed driver environment.",
+    "executionTrace": [
+      "qualify reads unpinned JSON at line394.",
+      "Name-set check at395-397 and self-supplied size/hash comparison at401 accept the synthetic records.",
+      "Line403 stores the nonarchive claims under native_artifacts.",
+      "The real installed driver/library identity and four source-member comparisons pass independently.",
+      "The no-server probe reaches initdb process dispatch at436; its in-memory sentinel stops there before native execution."
+    ],
+    "callerGuardChecked": true,
+    "fix": "Pin the reviewed manifest/wheel identity inputs and bind execution binaries/library/source bytes to those verified artifacts before any candidate native execution; add an invalid-manifest negative control. Alternatively enforce a separately pinned validation receipt as an explicit mandatory prerequisite, rather than inferring it from an earlier run.",
+    "specialist": "red-team/adversarial (one consolidated fresh native reader)",
+    "test_stub": "Run the preflight with the synthetic nonarchive manifest and assert it rejects before the first native subprocess; use the retained manifest as positive control.",
+    "limits": "This does not invalidate the retained real-artifact run: separate native-collector evidence binds current files. The proof establishes a standalone verifier input/gate defect, not a dependency or production defect.",
+    "probe": "/tmp/raggard-resume-05/deps-review/adversarial/identity_probe.py",
+    "evidence": "/tmp/raggard-resume-05/deps-review/adversarial/identity-probe-result.json"
+  }
+]
