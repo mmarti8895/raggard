@@ -46,3 +46,11 @@ The [current application report](../phase0/execution/openspec-apply-01/REPORT.md
 The [reviewed owner intake](../phase0/execution/openspec-apply-01/owner-intake.md) maps budget controls to FR-10, CORE-015, CORE-016 and RIH-01, and encryption to GOV-01, RIH-02, CORE-017 and CORE-024. Contract/approval work remains pending. No PRD, RTM product acceptance, security control or architecture gate changed.
 
 The [authorized PostgreSQL local installation](../phase0/execution/postgres-local-01/REPORT.md) adds partial evidence for CORE-009, CORE-011, CORE-012 and HUB-024. Exact PGDG 16.16 packages authenticate through signed metadata and pass separate SQL, peer-denial, restart and cleanup smoke checks. No older-artifact finding, production requirement, complete dependency coverage or acceptance gate is closed. ADR 0008 proposes subsequent qualification-baseline work.
+
+## Dated maintenance update
+
+CORE-009/011/012 and HUB-024 receive [maintenance-02](../phase0/execution/maintenance-02/REPORT.md): all71 selected Python pins,62 upstream groups,81 sampled issues, separate6native/2vendored identities and qualitative migration analysis. Independent review reproduced activity/response calculations and verified457 source hashes plus71 PyPI and4native compressed/raw responses. Task4.1 is complete as an evidence update (OpenSpec4/17); per-record adoption gaps, replacement rehearsals, native closure and all phase gates remain unresolved. No product requirement status changes.
+
+The [sqlite-vec notice proposal](../phase0/execution/sqlite-notice-04/REPORT.md) adds exact-wheel/source verification and12 passing verifier cases for CORE-009/011/012 and HUB-024. Independent review confirms the proposed two-text supplement; task2.3 remains pending because scope/provenance/native obligations, recipient delivery and owner distribution intent are unresolved. Missing embedded notices are not suppressed.
+
+[Compatibility reconciliation](../phase0/execution/compatibility-04/REPORT.md) adds fresh integrity checks of51 inputs,three fixture bindings and six historical logs for the same dependency requirements. MCP audience configuration and checkpoint namespace results remain historical bounded evidence; generated/vendor provenance, ingress, optional connectors and remaining runtime cases stay open. Task3.4 is not complete.

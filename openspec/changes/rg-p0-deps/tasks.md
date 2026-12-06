@@ -27,7 +27,7 @@ Task 1.1 precedes all other work. Sections 2 through 5 can proceed independently
 
 ## 4. Complete dependency governance
 
-- [ ] 4.1 Update the selected candidates' maintenance and issue-response evidence using dated primary sources. Record abandonment and migration risks separately from popularity or commit counts.
+- [x] 4.1 Update the selected candidates' maintenance and issue-response evidence using dated primary sources. Record abandonment and migration risks separately from popularity or commit counts.
 - [ ] 4.2 Verify outstanding replacement and portability contracts for the selected dependencies using bounded synthetic fixtures. Document failures and migration costs before the acceptance review.
 
 ## 5. Resolve evaluation inputs and owner prerequisites

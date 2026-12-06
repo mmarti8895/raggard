@@ -1,0 +1,14 @@
+[
+  {
+    "upstream": "pyca/cryptography",
+    "kind": "security-discovered",
+    "url": "https://api.github.com/repos/pyca/cryptography/git/blobs/a61a104583752bf72d19f3679eba2ee424b62fb4",
+    "file": "sources/pyca__cryptography-security-discovered.txt",
+    "sha256": "48f61910edbd6441fb5a914d7ad756f9985dd538e732b43c892bdd41058e9136",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:36:53.029775+00:00",
+    "method": "GitHub connector returns decoded plaintext blob; retained content",
+    "git_blob_sha1_matches": true,
+    "retention_correction": "Removed file-writer-added newline; exact Git blob SHA1 now matches"
+  }
+]

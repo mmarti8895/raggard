@@ -83,3 +83,15 @@ The local PostgreSQL 16.16 direct-binary installation now passes its [final smok
 ## Active independent maintenance work
 
 The lead resumes OpenSpec task4.1 under [RG-OPSX-DEPS-MAINT-02](../docs/phase0/execution/maintenance-02/task.json). Native research specialists are read-only; lead owns repository integration. The checklist permits this independent research while2.2 remains pending. No new approval or acceptance is inferred.
+
+## Current maintenance update and notice work
+
+Task4.1 passed independent substantive review in [maintenance-02](../docs/phase0/execution/maintenance-02/REPORT.md). OpenSpec now reports **4/17 complete** (1.1,2.1,4.1,5.3). All71 Python pins have dated release/upstream observations;40/62 upstream groups have located policy text. Six inactivity indicators require replacement review or an evidenced exemption; none was granted. Migration costs are estimates and task4.2 rehearsals remain unexecuted. Native/vendor gaps and dependency adoption remain blocked.
+
+The lead continues independent task2.3 in [sqlite-notice-04](../docs/phase0/execution/sqlite-notice-04/task.json). A single exact wheel was restored under a new temporary verification directory; this does not restore the historical74-payload environment. Its source/release byte verification and12 verifier cases pass. Missing embedded notices and owner distribution decisions remain unresolved. No package is installed or executed.
+
+The [sqlite-vec notice proposal](../docs/phase0/execution/sqlite-notice-04/REPORT.md) now passes independent technical and final proposal review. Task2.3 remains blocked: embedded notices are absent; generated/native licensing scope, recipient delivery and the owner distribution decision remain unresolved. Both exact source license texts are preserved without an inferred OR/AND election. The owner has been asked for distribution intent; no publication or dependency adoption is authorized.
+
+The [compatibility reconciliation](../docs/phase0/execution/compatibility-04/REPORT.md) preserves historical MCP/DSPy/LangGraph evidence and separates optional Singer/Graphiti paths. Three fixture hashes and six historical log hashes match; both selected store matrices already include24 passing NUL-label cases. Task3.4 remains pending for missing real-adapter cases and exact execution inputs. No historical behavior was rerun or relabeled new.
+
+Final independent review passed the partial compatibility reconciliation with no material findings. [The handoff](../docs/phase0/execution/maintenance-02/handoff.json) records4/17 progress, completed4.1, pending2.3/3.4 and concrete next actions. Strict OpenSpec and planning validation pass. This pause at the distribution decision does not claim all independent engineering is exhausted.

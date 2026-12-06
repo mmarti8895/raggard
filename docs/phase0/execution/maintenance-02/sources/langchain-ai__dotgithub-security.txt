@@ -1,0 +1,1 @@
+Please use [LangChain VDP](https://app.intigriti.com/researcher/programs/langchain/langchain-vdp) and [LangChain Open Source VDP](https://app.intigriti.com/researcher/programs/langchain/langchain-open-source-vdp) to report security vulnerabilities.

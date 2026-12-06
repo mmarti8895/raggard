@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "RG-P0-DEPS-COMPAT-04",
+  "openspec_task": "3.4",
+  "recorded_at_utc": "2026-12-06T04:42:50.135503+00:00",
+  "scope": "Offline reconciliation of retained receipts only; no candidate execution or current upstream refresh",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "status": "partial_reconciliation_complete_missing_cases_unexecuted",
+  "task3_4_complete": false,
+  "dependency_acceptance": false,
+  "topics": [
+    {
+      "topic": "MCP audience",
+      "status": "PARTIAL: historical SDK configuration evidence passes; production verification unqualified",
+      "selected": true,
+      "pins": {
+        "mcp": "2.3.0",
+        "mcp-types": "2.3.0"
+      },
+      "historical_result": {
+        "receipt": "docs/phase0/dependency-results/mcp-tests/evidence.json",
+        "red_exit": 1,
+        "green_exit": 0,
+        "subcases": 9,
+        "expected_red_failures": 3,
+        "fixture_sources_match": true
+      },
+      "reconciliation": "SDK2.3.0 is newer than the captured2.2.0 patch boundary, but protection also requires expected resource URL, populated AccessToken.resource and validate_token_resource=True. Retained synthetic wrong/missing/wrong-path tokens fail before dispatch only with that configuration; positive controls pass.",
+      "not_proven": [
+        "JWT signature and wrong-issuer verification",
+        "Raggard principal/resource ACL and cross-tenant isolation",
+        "full protocol/session lifecycle, streaming and revocation",
+        "audit durability and production ingress"
+      ],
+      "missing_case_prerequisites": [
+        "Restore exact mcp.lock artifact environment before any candidate rerun",
+        "Define the actual selected ingress/verifier configuration and bounded synthetic signing/issuer/tenant fixtures",
+        "Preserve no-network/provider fixture boundary; actual OAuth success does not substitute for MCP verifier qualification"
+      ],
+      "next_action": "Retain unchanged nine-subcase evidence. Design only missing verifier/authorization cases under Phase0 scope; no reason to rerun unchanged audience configuration."
+    },
+    {
+      "topic": "DSPy provenance",
+      "status": "PARTIAL: source/version discrepancy explained; full vendored/runtime provenance and containment remain open",
+      "selected": true,
+      "pins": {
+        "dspy": "3.5.0"
+      },
+      "historical_result": {
+        "receipt": "docs/phase0/dependency-results/dependencies/dspy-provenance-comparison.json",
+        "same_files": 275,
+        "changed": [
+          "dspy/__metadata__.py"
+        ],
+        "source_only": [
+          "dspy/_vendor/lm15/lm15-python2.code-workspace",
+          "dspy/datasets/alfworld/base_config.yml"
+        ],
+        "source_commit": "4e9db7a83e71e4c36315a2402ae7ffd0c6493404",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd",
+        "source_archive_sha256": "b8599384fb728cf1e23b00d699d3bec9de20dd29523d1174e2a0df199c23e5bb"
+      },
+      "reconciliation": "Tag source declares3.4.1; published3.5.0 wheel and sdist metadata are consistent with retained workflow version substitution. This explains the discrepancy without claiming a reproducible build or publisher attestation. Tag object is unsigned. Two retained vendor declarations cover lm15 code and LiteLLM-derived model metadata, not a complete nested inventory.",
+      "not_proven": [
+        "Nested vendor source/patch-to-wheel correspondence",
+        "Deno/Pyodide/JS/WASM/stdlib/bundle asset closure",
+        "Credential isolation, OS containment, broker mediation, root budgets and cancellation",
+        "Full source/build reproducibility or signed publisher attestation"
+      ],
+      "missing_case_prerequisites": [
+        "Restore exact DSPy wheel/source bytes before fresh provenance comparison",
+        "Freeze exact runtime and nested assets with license/advisory review before recursive execution",
+        "Use permitted containment scope; do not repeat serialized-key work rejected by host filter",
+        "Keep caching and recursion disabled while their gates are unresolved"
+      ],
+      "next_action": "Complete static vendor source/patch and metadata snapshot correspondence, independently reviewed, before any runtime test."
+    },
+    {
+      "topic": "Singer/jsonschema",
+      "status": "BLOCKED for shared DSPy environment; not selected in current71-pin inventory",
+      "selected": false,
+      "historical_result": {
+        "captured_singer": "6.9.0",
+        "singer_constraint": "jsonschema>=2.6.0,==2.*",
+        "dspy_constraint": "jsonschema>=4.0.0",
+        "current_selected_jsonschema": "4.26.0",
+        "source": "docs/phase0/dependency-evidence.json#/repositories/singer-io~1singer-python/files/setup.py"
+      },
+      "reconciliation": "Captured allowed version sets are disjoint. Existing consolidated report separately records a wheel-only resolver failure because no usable Singer wheel was available. This task located its input file and historical report, but no standalone retained resolver output in the inspected evidence directories; do not promote that report to a newly reproduced solver proof.",
+      "not_proven": [
+        "Supported Python3.12 Singer execution",
+        "Actual selected tap/component license, replay/delete/ACL behavior",
+        "A separately locked connector worker or compatible replacement implementation"
+      ],
+      "missing_case_prerequisites": [
+        "Choose and review a concrete connector strategy: separately isolated exact Singer/tap environment, or a distinct compatible implementation",
+        "Lock and qualify actual tap/build dependencies and bridge contracts",
+        "No forced jsonschema override in the core and no implicit source-build execution"
+      ],
+      "next_action": "Keep the incompatible import excluded. A bounded connector alternatives/contract decision can be prepared without model calls; implementation needs exact selected artifacts."
+    },
+    {
+      "topic": "LangGraph checkpoint composition",
+      "status": "PARTIAL: selected adapter namespace regressions pass historically; full state/index/recovery qualification open",
+      "selected": true,
+      "pins": {
+        "langgraph": "1.2.25",
+        "langgraph-checkpoint": "4.3.2",
+        "langgraph-checkpoint-postgres": "3.1.3",
+        "langgraph-checkpoint-sqlite": "3.1.2",
+        "langgraph-prebuilt": "1.1.3",
+        "langgraph-sdk": "0.4.14"
+      },
+      "historical_result": {
+        "sqlite": {
+          "receipt": "docs/phase0/dependency-results/store-tests/evidence.json",
+          "red": "128 tests,62 failures on3.1.1",
+          "green": "128 tests,0 failures on3.1.2",
+          "nul_named_green_cases": 24
+        },
+        "postgres": {
+          "receipt": "docs/phase0/dependency-results/postgres-tests/evidence.json",
+          "red": "128 tests,62 failures on3.1.1",
+          "green": "128 tests,0 failures on3.1.3",
+          "nul_named_green_cases": 24,
+          "server": "16.15 Ubuntu",
+          "libpq": 160015
+        }
+      },
+      "reconciliation": "The retained exact advisory fixes are SQLite3.1.2 and Postgres3.1.3, both composed with shared checkpoint4.3.2. Later SQLite3.1.3 notes mention shared NUL rejection; they do not prove this selected composition lacks it. Both historical selected-adapter green logs already pass24 named NUL cases. Do not equate stores with checkpoint savers or separate langgraph-api fixes.",
+      "not_proven": [
+        "Checkpoint saver interrupt/replay, crash recovery and consumed-budget preservation",
+        "Raggard authorization/RLS and current revocation",
+        "Vector/flat index setup, embeddings, TTL and workload compatibility",
+        "PostgreSQL16.16 qualification or historical16.15 advisory clearance"
+      ],
+      "missing_case_prerequisites": [
+        "Restore exact candidate artifacts for new adapter tests",
+        "Review new16.16 manifest/contract change before using old pinned qualifier against installed16.16",
+        "Freeze exact index/embedding assets if testing those paths",
+        "Use bounded real-backend fixtures with explicit fail/positive controls, not metadata-only approval"
+      ],
+      "next_action": "Preserve unchanged namespace passes. Define missing checkpoint/recovery/index cases as separate bounded units; keep old/new native identities distinct."
+    },
+    {
+      "topic": "Graphiti isolation",
+      "status": "BLOCKED before selected graph ingress; optional and absent from current71-pin inventory",
+      "selected": false,
+      "historical_result": {
+        "research_version": "0.32.1",
+        "source": "docs/phase0/dependency-evidence.json#/repositories/getzep~1graphiti/files/SECURITY.md",
+        "evidence_kind": "retained source excerpt and independent security review, not full current policy or runtime proof"
+      },
+      "reconciliation": "Captured reference MCP/REST servers explicitly lack authentication, authorization and caller isolation; supplied group_id is not a grant. Captured0.28.2 injection fix and0.32.x group checks do not make those reference servers safe multi-tenant ingress. Architecture keeps Graphiti optional; P0 scoped memory does not require a graph service.",
+      "not_proven": [
+        "Exact selected backend/image/model artifact set",
+        "Authenticated group binding and cross-group UUID/episode/predecessor/default-group behavior",
+        "Hostile label/fulltext arguments and cross-scope persistence effects",
+        "Least-privilege graph credentials and deployment isolation"
+      ],
+      "missing_case_prerequisites": [
+        "Select a graph path only if justified by approved evaluation scope; no bare reference-server deployment",
+        "Qualify exact graph backend, library, model/runtime assets and no-cost fixture policy",
+        "Define broker-derived authorization and inspect real persistence effects under synthetic positive/denied cases"
+      ],
+      "next_action": "Retain optional-disabled status; do not invent a required graph deployment solely to close task3.4."
+    }
+  ],
+  "environment_presence_observations": [
+    {
+      "path": "/tmp/raggard-execution",
+      "exists": false
+    },
+    {
+      "path": "/tmp/raggard-store-fixed",
+      "exists": false
+    },
+    {
+      "path": "/tmp/raggard-store-control",
+      "exists": false
+    },
+    {
+      "path": "/tmp/raggard-mcp",
+      "exists": false
+    },
+    {
+      "path": "docs/phase0/dependency-results/artifacts",
+      "exists": false
+    },
+    {
+      "path": ".local/postgresql-16.16",
+      "exists": true
+    }
+  ],
+  "source_hashes_file": "input-hashes.json",
+  "new_execution_counts": {
+    "candidate_runs": 0,
+    "model_calls": 0,
+    "network_requests": 0,
+    "installs": 0
+  },
+  "owner_or_architecture_gates": [
+    {
+      "gate": "Production adoption and implementation",
+      "source": "docs/phase0/execution/architecture-approval.json",
+      "effect": "Architecture direction is approved; empirical acceptance and RG-GATE-IMPLEMENT remain mandatory. No blanket new architecture approval is needed for independent Phase0 evidence work."
+    },
+    {
+      "gate": "PostgreSQL full-suite baseline transition",
+      "source": "docs/adr/0008-postgresql-local-evaluation.md",
+      "effect": "Local install authorized; full16.16 qualifier manifest/contract change still needs review. Historical16.15 finding stays open."
+    },
+    {
+      "gate": "Billing/model configuration",
+      "source": "docs/phase0/execution/resume-05/billing-status.json",
+      "effect": "Before new sign-in or inference, actual billing confirmation and exact permitted configuration are required. Offline reconciliation and synthetic no-model fixtures do not require paid spend."
+    },
+    {
+      "gate": "DiskCache host rejection and containment",
+      "source": "docs/phase0/execution/resume-05/cache-keys-host-block.json",
+      "effect": "Rejected serialized-key work must not be retried through other tools; no new payload/candidate experiment is proposed here."
+    }
+  ],
+  "independent_parent_review": "pending"
+}

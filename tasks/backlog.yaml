@@ -315,7 +315,7 @@
         "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 TMPDIR=/tmp timeout 45 /tmp/raggard-mcp/bin/python -I -B evaluation/dependencies/test_mcp_audience.py --validate-resource on",
         "python3 scripts/verify_planning.py --self-test"
       ],
-      "verification_status": "Partial observed evidence only. Integrated native, PostgreSQL and cache tools pass 24, 19 and 18 repository-path tests. Independent reviews close four verifier findings and verify the Python-only 71-component SBOM. Full security/license/runtime/model/reference qualification remains outstanding. OAuth issuer correction passes 54 OAuth plus 7 memory tests; live authorization/catalog succeeded without inference. No whole-task acceptance. Native advisory evidence is independently reproduced with eight version controls and six identical derived outputs; package-predicate candidates are not confirmed runtime vulnerabilities. The exact PostgreSQL CVE-2026-6460 source/packaging inquiry passed evidence review but did not establish fix-to-retained-binary provenance; adoption remains blocked. OpenSpec apply completes 3/17 bounded tasks (1.1, 2.1, 5.3) after independent review; task 2.2 remains blocked after current primary-source check. Owner-authorized local PGDG 16.16 installation passes separate signed-artifact and 12-step smoke checks, including cleanup; old16.15 finding and full dependency acceptance remain open.",
+      "verification_status": "Partial observed evidence only. Integrated native, PostgreSQL and cache tools pass 24, 19 and 18 repository-path tests. Independent reviews close four verifier findings and verify the Python-only 71-component SBOM. Full security/license/runtime/model/reference qualification remains outstanding. OAuth issuer correction passes 54 OAuth plus 7 memory tests; live authorization/catalog succeeded without inference. No whole-task acceptance. Native advisory evidence is independently reproduced with eight version controls and six identical derived outputs; package-predicate candidates are not confirmed runtime vulnerabilities. The exact PostgreSQL CVE-2026-6460 source/packaging inquiry passed evidence review but did not establish fix-to-retained-binary provenance; adoption remains blocked. OpenSpec apply completes 4/17 bounded tasks (1.1, 2.1, 4.1, 5.3) after independent review; task 2.2 remains blocked after current primary-source check. Owner-authorized local PGDG 16.16 installation passes separate signed-artifact and 12-step smoke checks, including cleanup; old16.15 finding and full dependency acceptance remain open.",
       "specialization": "dependency_evaluator",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -364,7 +364,10 @@
         "docs/phase0/execution/resume-05/native-disposition-integration.json",
         "docs/phase0/execution/resume-05/handoff-state.json",
         "docs/phase0/execution/openspec-apply-01/REPORT.md",
-        "docs/phase0/execution/postgres-local-01/REPORT.md"
+        "docs/phase0/execution/postgres-local-01/REPORT.md",
+        "docs/phase0/execution/maintenance-02/REPORT.md",
+        "docs/phase0/execution/sqlite-notice-04/REPORT.md",
+        "docs/phase0/execution/compatibility-04/REPORT.md"
       ],
       "remaining_work": [
         "Review proposed ADR 0008 and exact 16.16 manifest/contract changes before adapting the pinned qualification suite; preserve historical 16.15 inputs and findings.",

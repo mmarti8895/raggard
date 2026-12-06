@@ -1,0 +1,41 @@
+{
+  "requests": [
+    {
+      "url": "https://www.postgresql.org/support/versioning/",
+      "file": "native-vendor/postgresql-versioning.html.gz",
+      "response_sha256": "186f2bffd41aea29869bff3de8e9f4006a475912e109bc725dae18c446484608",
+      "compressed_sha256": "f359a02ad5a16208b453bd345c27137bf49a0a4edc855af922b01a2c0547ea5a",
+      "retained_at_utc": "2026-12-06T04:28:15.683763+00:00",
+      "method": "Bounded curl GET of official policy HTML; file retention timestamp, not server time",
+      "outcome": "success"
+    },
+    {
+      "url": "https://www.postgresql.org/support/security/",
+      "file": "native-vendor/postgresql-security.html.gz",
+      "response_sha256": "7be1d9e815c93d61174a4fa7ce36bb039610d8f39b5d5f8825b37964875e4024",
+      "compressed_sha256": "f48f3af8e3e3d4721b61fa4d46f7baf733c71bef1d7fc92f3946e7e1214c6131",
+      "retained_at_utc": "2026-12-06T04:28:16.439674+00:00",
+      "method": "Bounded curl GET of official policy HTML; file retention timestamp, not server time",
+      "outcome": "success"
+    },
+    {
+      "url": "https://www.postgresql.org/docs/release/16.16/",
+      "file": "native-vendor/postgresql-16.16.html.gz",
+      "response_sha256": "81e8bc5884102dd252d4c104d4639457ab75861f055e5edc07864d0fbad73755",
+      "compressed_sha256": "7dc7d636c1603872fd70bf6a231791ac0413a2ffce9bef94c639f354bfda047c",
+      "retained_at_utc": "2026-12-06T04:28:16.701677+00:00",
+      "method": "Bounded curl GET of official policy HTML; file retention timestamp, not server time",
+      "outcome": "success"
+    },
+    {
+      "url": "https://ubuntu.com/about/release-cycle",
+      "file": "native-vendor/ubuntu-lifecycle.html.gz",
+      "response_sha256": "f58f2b2acebaca14ad74a58f39a59689c12d3a05001d214fd0a444131543e108",
+      "compressed_sha256": "c639567f4afbd20599aec60c65517c3963a65e5107717d36dbf6400db7cb1230",
+      "retained_at_utc": "2026-12-06T04:28:17.397686+00:00",
+      "method": "Bounded curl GET of official policy HTML; file retention timestamp, not server time",
+      "outcome": "success"
+    }
+  ],
+  "earlier_attempt": "Web tool Ubuntu lifecycle open failed internally; subsequent bounded curl succeeded for all four official pages"
+}

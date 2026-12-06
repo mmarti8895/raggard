@@ -1,0 +1,181 @@
+{
+  "task_id": "RG-P0-DEPS-SQLITE-NOTICE-04",
+  "openspec_task": "2.3",
+  "scope": "Independent offline technical license/notice assessment; no legal/distribution approval or task completion",
+  "wheel": {
+    "filename": "sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+    "sha256": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786",
+    "bytes": 163388,
+    "members": [
+      "sqlite_vec/__init__.py",
+      "sqlite_vec/vec0.so",
+      "sqlite_vec-0.1.9.dist-info/METADATA",
+      "sqlite_vec-0.1.9.dist-info/WHEEL",
+      "sqlite_vec-0.1.9.dist-info/top_level.txt",
+      "sqlite_vec-0.1.9.dist-info/RECORD"
+    ],
+    "embedded_notice_files": [],
+    "metadata_license": "MIT License, Apache License, Version 2.0",
+    "metadata_license_expression": null,
+    "metadata_license_file": null
+  },
+  "source": {
+    "commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+    "tree": "4158801ed18d6b5f36b82661d391b1ce92208ccb",
+    "verified_files": [
+      {
+        "path": "docs/phase0/dependency-results/sqlite-vec-license/source/LICENSE-MIT",
+        "sha256": "6ce72bbe12d975bd5286e5ab0a064c069693300c47bccbc57bec18485f1621ea",
+        "git_blob_sha1": "9c106bc48c760f7ed9f5b8255dea7adeef029cbe",
+        "status": "PASS"
+      },
+      {
+        "path": "docs/phase0/dependency-results/sqlite-vec-license/source/LICENSE-APACHE",
+        "sha256": "a38070a94d4afd9cd710e3ce67bd1de78097cfe1784c1f0109ac95d3c196bfdc",
+        "git_blob_sha1": "abbef71fa08fc8040d469ea4e6e99f0ff8edd6cb",
+        "status": "PASS"
+      },
+      {
+        "path": "docs/phase0/dependency-results/sqlite-vec-license/source/release.yaml",
+        "sha256": "320a01023f7a0547ed8baa7a6bb1ae3e5e537f24e788045dd11ed40ad0354121",
+        "git_blob_sha1": "277ae9e6dda7369fd5794bfc9c0ed87a2fe0ff61",
+        "status": "PASS"
+      },
+      {
+        "path": "docs/phase0/dependency-results/sqlite-vec-license/source/extra_init.py",
+        "sha256": "12038b99f015816f51364c6febc14749cab33553ab0d15583c657e08356f911e",
+        "git_blob_sha1": "267bc41624d28094605ca484f1cc8c1ecc645d1e",
+        "status": "PASS"
+      },
+      {
+        "path": "docs/phase0/dependency-results/sqlite-vec-license/source/README.md",
+        "sha256": "9116ef6e0b78eb0caf5c6bb6419ccf4f8c6523967eef2045928c33dc66053d64",
+        "git_blob_sha1": "f367dcf6ac8a3da75bca39403337af255688c8b9",
+        "status": "PASS"
+      }
+    ],
+    "readme_license_choice_statement_found": false,
+    "notice_or_copying_paths_in_nontruncated_retained_tree": [],
+    "license_choice": "unresolved; comma-separated declaration and two files do not establish OR versus AND or exact generated-component scope"
+  },
+  "correspondence": {
+    "wheel_release_manifest_match": true,
+    "native_archive_payload_byte_equal": true,
+    "native_sha256": "5923730861b86c707cca5602b5f91092f9e52a46706dbc6e269fd4bb9c4498e8",
+    "helper_exact_suffix": true,
+    "generated_prefix_bytes": 501,
+    "generated_prefix_sha256": "122a300eab14fae3606dd3376bd269d67e554ab06d7e89cf215067216f8a3d0c",
+    "generated_prefix_source_independently_reproduced": false,
+    "build_tool_version": "TODO",
+    "signed_publisher_attestation_verified": false,
+    "reproducible_native_build": false
+  },
+  "native_inventory": {
+    "artifact": "pkg:pypi/sqlite-vec@0.1.9",
+    "bytes": 159816,
+    "extracted_member_verified": null,
+    "format": "ELF",
+    "member": "sqlite_vec/vec0.so",
+    "needed": [
+      "libc.so.6"
+    ],
+    "readelf_command_index": 139,
+    "resolution_candidates": [
+      {
+        "candidates": [
+          {
+            "cache_flags": "libc6,x86-64",
+            "path": "/lib/x86_64-linux-gnu/libc.so.6",
+            "source": "ldconfig"
+          },
+          {
+            "cache_flags": "libc6",
+            "path": "/lib/i386-linux-gnu/libc.so.6",
+            "source": "ldconfig"
+          },
+          {
+            "cache_flags": "libc6",
+            "path": "/lib32/libc.so.6",
+            "source": "ldconfig"
+          }
+        ],
+        "needed": "libc.so.6",
+        "runtime_linkage": "not_observed",
+        "status": "ambiguous"
+      }
+    ],
+    "search_paths": [],
+    "sha256": "5923730861b86c707cca5602b5f91092f9e52a46706dbc6e269fd4bb9c4498e8",
+    "static_and_vendored_closure": "unresolved"
+  },
+  "recommendation": {
+    "state": "proposed_notice_bundle_pending_owner_decision_and_closure",
+    "do_not_repack_original_wheel": true,
+    "preserve_both_license_texts": true,
+    "license_expression_not_assigned": true,
+    "proposed_delivery": "Ship reviewed complete texts and a component attribution/provenance index with every distributable that includes this wheel or installed content. Validate the final installed/container/archive path and recipient accessibility; a repository-only evidence directory or URL is insufficient as the sole proposed delivery.",
+    "bundle_entries": [
+      "licenses/sqlite-vec-0.1.9/LICENSE-MIT",
+      "licenses/sqlite-vec-0.1.9/LICENSE-APACHE",
+      "THIRD_PARTY_NOTICES.sqlite-vec.txt",
+      "component-provenance.json"
+    ],
+    "owner_decisions": [
+      "Product distribution mode and product license compatibility",
+      "License expression/election and scope, including generated Python prefix",
+      "Whether proposed supplemental notice packaging resolves the exact wheel notice deficiency",
+      "Acceptance of independently completed native/static/vendored obligation closure and any exact-platform distribution requirements"
+    ]
+  },
+  "license_text_conditions_for_review": [
+    {
+      "source": "source/LICENSE-MIT",
+      "clause": "copyright/permission condition",
+      "condition": "Retain the Alex Garcia copyright and full permission notice in all copies or substantial portions; proposed bundle retains the entire exact text including warranty/liability disclaimer."
+    },
+    {
+      "source": "source/LICENSE-APACHE",
+      "clause": "4(a)",
+      "condition": "If distributed on Apache terms, supply recipients a copy of this license."
+    },
+    {
+      "source": "source/LICENSE-APACHE",
+      "clause": "4(b)",
+      "condition": "If files are modified, mark the changed files prominently. No modification to this exact wheel is proposed."
+    },
+    {
+      "source": "source/LICENSE-APACHE",
+      "clause": "4(c)",
+      "condition": "For distributed source-form derivative works, retain applicable copyright, patent, trademark and attribution notices."
+    },
+    {
+      "source": "source/LICENSE-APACHE",
+      "clause": "4(d)",
+      "condition": "If the Work includes a NOTICE file, preserve its applicable attribution notices through an allowed readable delivery location. None is observed in this retained source tree or exact wheel; this does not close generated/vendor/native NOTICE scope."
+    },
+    {
+      "source": "source/LICENSE-APACHE",
+      "clause": "3, 6, 7-9",
+      "condition": "Preserve the complete text including patent-license/termination conditions, limited trademark permission, warranty/liability terms and optional warranty responsibilities. Attribution must not imply endorsement or alter license terms."
+    }
+  ],
+  "outstanding_evidence": [
+    "Exact generated-prefix source/license scope and sqlite-dist generation provenance",
+    "Static/vendored native component and notice closure; readelf dynamic NEEDED is not a source inventory",
+    "Chosen target distribution and shipped host/runtime dependency obligations; ldconfig candidates are not observed linkage",
+    "Review final delivery bundle/installed locations and preserve unchanged artifact inventory missing-notice finding until explicit disposition"
+  ],
+  "approval": {
+    "architecture_approval_excludes_distribution_license_decisions": true,
+    "distribution_approved": false,
+    "legal_approved": false,
+    "task_2_3_complete": false,
+    "native_2_4_complete": false
+  },
+  "activity": {
+    "network_requests": 0,
+    "candidate_code_executed": false,
+    "repository_modified": false,
+    "output_only": "/tmp/raggard-sqlite-notice-04/analysis"
+  }
+}

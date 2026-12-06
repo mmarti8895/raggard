@@ -1,0 +1,134 @@
+[
+  {
+    "id": "cmpnd-ai__lm15-python-repo",
+    "url": "https://api.github.com/repos/cmpnd-ai/lm15-python",
+    "kind": "vendor-repo",
+    "upstream": "cmpnd-ai/lm15-python",
+    "file": "sources/cmpnd-ai__lm15-python-repo.json",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:28.890Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "4dee93a27ec56d97e16d480ebd7a53adcfd55e5b5af0f3a9061b9c06d2c3d01e"
+  },
+  {
+    "id": "cmpnd-ai__lm15-python-releases",
+    "url": "https://api.github.com/repos/cmpnd-ai/lm15-python/releases?per_page=3",
+    "kind": "vendor-releases",
+    "upstream": "cmpnd-ai/lm15-python",
+    "file": "sources/cmpnd-ai__lm15-python-releases.json",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:28.769Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  {
+    "id": "cmpnd-ai__lm15-python-security",
+    "url": "https://api.github.com/repos/cmpnd-ai/lm15-python/contents/SECURITY.md",
+    "kind": "vendor-security",
+    "upstream": "cmpnd-ai/lm15-python",
+    "file": "sources/cmpnd-ai__lm15-python-security.txt",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:28.676Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "8503cffc20ace35bfce253fe843076635fd6ec436c3468fe79f59a85b15e51eb"
+  },
+  {
+    "id": "cmpnd-ai__lm15-python-commits",
+    "url": "https://api.github.com/repos/cmpnd-ai/lm15-python/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+    "kind": "vendor-commits",
+    "upstream": "cmpnd-ai/lm15-python",
+    "file": "sources/cmpnd-ai__lm15-python-commits.json",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:29.112Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "40c46741170aff41ed4da8a6c01079290155251b2de42abdb948316e07cb88cf"
+  },
+  {
+    "id": "lm15-dev__lm15-python-repo",
+    "url": "https://api.github.com/repos/lm15-dev/lm15-python",
+    "kind": "vendor-repo",
+    "upstream": "lm15-dev/lm15-python",
+    "file": "sources/lm15-dev__lm15-python-repo.json",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:28.837Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "c1ddae15e62e1a0a25a0fdfeeac3f2c1e351cd4e6e36a793cd2c29acf5c919b2"
+  },
+  {
+    "id": "lm15-dev__lm15-python-releases",
+    "url": "https://api.github.com/repos/lm15-dev/lm15-python/releases?per_page=3",
+    "kind": "vendor-releases",
+    "upstream": "lm15-dev/lm15-python",
+    "file": "sources/lm15-dev__lm15-python-releases.json",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:28.729Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "23960acfa138db96d606c8a338acaa4ddb47c9d8b43365e615ab23cbef4e3a68"
+  },
+  {
+    "id": "lm15-dev__lm15-python-security",
+    "url": "https://api.github.com/repos/lm15-dev/lm15-python/contents/SECURITY.md",
+    "kind": "vendor-security",
+    "upstream": "lm15-dev/lm15-python",
+    "file": "sources/lm15-dev__lm15-python-security.txt",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:28.695Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "8503cffc20ace35bfce253fe843076635fd6ec436c3468fe79f59a85b15e51eb"
+  },
+  {
+    "id": "lm15-dev__lm15-python-commits",
+    "url": "https://api.github.com/repos/lm15-dev/lm15-python/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+    "kind": "vendor-commits",
+    "upstream": "lm15-dev/lm15-python",
+    "file": "sources/lm15-dev__lm15-python-commits.json",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:29.119Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "46559a25b80dbfd0de41ad0545e5eeff6f494ac5886d42f0db2ff33dd499693e"
+  },
+  {
+    "id": "BerriAI__litellm-repo",
+    "url": "https://api.github.com/repos/BerriAI/litellm",
+    "kind": "vendor-repo",
+    "upstream": "BerriAI/litellm",
+    "file": "sources/BerriAI__litellm-repo.json",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:28.865Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "2f31beace2a63031f343cacf32d94bd22b8295c8bcefcc1a7d3c8aa2c49612e7"
+  },
+  {
+    "id": "BerriAI__litellm-releases",
+    "url": "https://api.github.com/repos/BerriAI/litellm/releases?per_page=3",
+    "kind": "vendor-releases",
+    "upstream": "BerriAI/litellm",
+    "file": "sources/BerriAI__litellm-releases.json",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:28.848Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "af0047aa9eabb672abfe5f5f13305669d50c0a944f7e3fec68f33c5b37b019ef"
+  },
+  {
+    "id": "BerriAI__litellm-security",
+    "url": "https://api.github.com/repos/BerriAI/litellm/contents/SECURITY.md",
+    "kind": "vendor-security",
+    "upstream": "BerriAI/litellm",
+    "file": "sources/BerriAI__litellm-security.json",
+    "error": true,
+    "retrieved_at_utc": "2026-12-06T04:29:28.654Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "ca4828f0aadbc42c0beae349c718cc5db0cacc81b79fc20ef619b13a479b13d9"
+  },
+  {
+    "id": "BerriAI__litellm-commits",
+    "url": "https://api.github.com/repos/BerriAI/litellm/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+    "kind": "vendor-commits",
+    "upstream": "BerriAI/litellm",
+    "file": "sources/BerriAI__litellm-commits.json",
+    "error": false,
+    "retrieved_at_utc": "2026-12-06T04:29:29.103Z",
+    "method": "GitHub connector GET; exact content retained",
+    "sha256": "bf22c04087d68e28347994601832d479657b496076b1fa6d268598fed411c588"
+  }
+]

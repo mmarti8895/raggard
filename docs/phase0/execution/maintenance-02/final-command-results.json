@@ -1,0 +1,35 @@
+{
+  "scope": "Final canonical validation after maintenance/notice/compatibility persistence",
+  "checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "d35fe8",
+        "wall_time_seconds": 0.277832847,
+        "exit_code": 0,
+        "original_token_count": 138,
+        "output": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "47d555",
+        "wall_time_seconds": 0.255190401,
+        "exit_code": 0,
+        "original_token_count": 8,
+        "output": "Change 'rg-p0-deps' is valid\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "d122e9",
+        "wall_time_seconds": 0.000015539,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ]
+}

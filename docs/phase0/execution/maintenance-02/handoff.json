@@ -1,0 +1,55 @@
+{
+  "recorded_at_utc": "2026-12-06T04:44:34.861317+00:00",
+  "change": "rg-p0-deps",
+  "schema": "spec-driven",
+  "progress": {
+    "complete": 4,
+    "total": 17,
+    "completed_ids": [
+      "1.1",
+      "2.1",
+      "4.1",
+      "5.3"
+    ]
+  },
+  "completed_this_run": [
+    "4.1 bounded dated maintenance update"
+  ],
+  "partial_work": [
+    "2.3 exact-wheel notice proposal;12verifier tests pass; distribution/scope pending",
+    "3.4 retained compatibility reconciliation; real missing cases unexecuted"
+  ],
+  "pause": "Owner distribution-intent decision requested against architecture-approval conditions; license evidence gaps independently remain",
+  "all_independent_work_exhausted": false,
+  "next_actions": [
+    "Resolve distribution intent for2.3; preserve proposal and missing-license result; owner intent cannot substitute missing licensing scope",
+    "Resolve exact generated/native license correspondence and actual notice-delivery design before2.3closure",
+    "Restore only required hash-pinned inputs and define missing3.4/4.2real-adapter cases; do not rerun unchanged historical behavior",
+    "Review proposedADR0008/manifest contract before adapting pinned16.15qualification to local16.16",
+    "Continue remaining2.4/2.5native/runtime evidence within approved boundaries"
+  ],
+  "invariants": [
+    "$0paid evaluation",
+    "No new login or inference before actual billing confirmation",
+    "No retry of host-rejected DiskCacheserialized-key experiment via another tool",
+    "No push,merge,deploy,publish",
+    "RG-P0-DEPS/PLATFORM/RUNTIMEremainblocked;RG-GATE-IMPLEMENTclosed"
+  ],
+  "temporary_input": "One exactsqlite-vecwheel under/tmp/raggard-sqlite-notice-04/verification/artifacts/wheels;not installed or executed",
+  "independent_reviews": [
+    "independent-review.md",
+    "../sqlite-notice-04/independent-analysis/REPORT.md",
+    "../compatibility-04/independent-review.md"
+  ],
+  "evidence": [
+    "REPORT.md",
+    "../sqlite-notice-04/REPORT.md",
+    "../compatibility-04/REPORT.md"
+  ],
+  "final_checks": {
+    "openspec": "valid",
+    "apply_progress": "4/17",
+    "planning": "170requirements/42tasks;8negative mutations rejected",
+    "diff_check": "pass"
+  }
+}

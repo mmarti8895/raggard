@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": [
+    "37 source files hashed; JSON files parse",
+    "Eight selected issue comment counts exactly match returned comment lists",
+    "Activity sample derived by GitHub author type with Bot excluded",
+    "90/180 counts explicitly lower bounds, incomplete census",
+    "No source code or dependency executed"
+  ],
+  "source_fetch_errors": [
+    "LangGraph root SECURITY.md404",
+    "LangGraph .github/SECURITY.md404"
+  ],
+  "inspection_corrections": [
+    "DSPy/MCP SECURITY returned Markdown, not JSON; initial parser errors corrected using already fetched data"
+  ],
+  "raw_files_written_only_under": "/tmp/raggard-maintenance-02/frameworks"
+}

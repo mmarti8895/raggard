@@ -22,8 +22,8 @@ No PR, no babysit, no `architect` unless the investigation precedes a code chang
 
 Throughput checkpoint: public-source research is partitioned between native read-only specialists; lead owns all repository evidence, source receipts and final integration. No runtime or provider calls.
 
-- [ ] Reconcile selected-candidate coverage with lock, matrix and prior dossier.
-- [ ] Obtain dated primary maintenance/release/issue-response records; preserve author associations and release-vs-main distinctions.
-- [ ] Record abandonment, concentration and migration risks separately from popularity.
-- [ ] Independent review and evidence/link/planning checks before task4.1 checkbox.
-- [ ] Continue next unblocked checklist task or persist a concrete blocker.
+- [x] Reconcile selected-candidate coverage with lock, matrix and prior dossier.
+- [x] Obtain dated primary maintenance/release/issue-response records; preserve author associations and release-vs-main distinctions.
+- [x] Record abandonment, concentration and migration risks separately from popularity.
+- [x] Independent review and evidence/link/planning checks before task4.1 checkbox.
+- [x] Continue next unblocked checklist task or persist a concrete blocker.

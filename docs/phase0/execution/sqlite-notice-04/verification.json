@@ -1,0 +1,42 @@
+{
+  "observed_at_utc": "2026-12-06T04:40:03.318907+00:00",
+  "working_directory": "/tmp/raggard-sqlite-notice-04/verification/sqlite-vec-license",
+  "wheel_path": "/tmp/raggard-sqlite-notice-04/verification/artifacts/wheels/sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+  "wheel_bytes": 163388,
+  "wheel_sha256": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786",
+  "commands": [
+    {
+      "command": "sh /tmp/raggard-sqlite-notice-04/verification/fetch-wheel.sh",
+      "sandbox": "default",
+      "exit_code": 6,
+      "result": "DNS resolution failed for files.pythonhosted.org"
+    },
+    {
+      "command": "sh /tmp/raggard-sqlite-notice-04/verification/fetch-wheel.sh",
+      "sandbox": "approved escalation",
+      "exit_code": 0,
+      "result": "163388bytes fetched from recorded official URL"
+    },
+    {
+      "command": "python3 -I -B -O verify_sqlite_vec_license_evidence.py",
+      "exit_code": 0,
+      "result": "source/release/wheel bytes match; embedded notices unchanged; distribution not granted"
+    },
+    {
+      "command": "python3 -B test_sqlite_vec_license_evidence.py",
+      "exit_code": 0,
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "result": "OK"
+    }
+  ],
+  "candidate_execution": false,
+  "original_frozen_evidence_modified": false,
+  "frozen_source_files_rehashed_unchanged": 41,
+  "proposed_license_texts_byte_identical": 2,
+  "independent_technical_review": {
+    "artifact": "independent-analysis/REPORT.md",
+    "result": "Exact identity/source relationships verified; embedded-notice failure unchanged; distribution/scope/native closure blocked"
+  }
+}
