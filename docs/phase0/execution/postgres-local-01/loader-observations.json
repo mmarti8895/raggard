@@ -1,0 +1,290 @@
+[
+  {
+    "binary": "postgres",
+    "argv": [
+      "ldd",
+      "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/postgres"
+    ],
+    "exit_code": 0,
+    "stdout": "\tlinux-vdso.so.1 (0x00007640b123e000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007640b1160000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x00007640b113e000)\n\tlibxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x00007640b041e000)\n\tlibpam.so.0 => /lib/x86_64-linux-gnu/libpam.so.0 (0x00007640b112d000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007640b1083000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007640afe00000)\n\tlibgssapi_krb5.so.2 => /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007640b03ca000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007640b1065000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007640afd17000)\n\tlibldap.so.2 => /lib/x86_64-linux-gnu/libldap.so.2 (0x00007640b036c000)\n\tlibicui18n.so.74 => /lib/x86_64-linux-gnu/libicui18n.so.74 (0x00007640af800000)\n\tlibicuuc.so.74 => /lib/x86_64-linux-gnu/libicuuc.so.74 (0x00007640af400000)\n\tlibsystemd.so.0 => /lib/x86_64-linux-gnu/libsystemd.so.0 (0x00007640afc37000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007640af000000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007640b033a000)\n\tlibaudit.so.1 => /lib/x86_64-linux-gnu/libaudit.so.1 (0x00007640afc09000)\n\tlibkrb5.so.3 => /lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007640af737000)\n\tlibk5crypto.so.3 => /lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007640afbdd000)\n\tlibcom_err.so.2 => /lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007640b105b000)\n\tlibkrb5support.so.0 => /lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007640b104e000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007640b1240000)\n\tliblber.so.2 => /lib/x86_64-linux-gnu/liblber.so.2 (0x00007640b032a000)\n\tlibsasl2.so.2 => /lib/x86_64-linux-gnu/libsasl2.so.2 (0x00007640afbc3000)\n\tlibgnutls.so.30 => /lib/x86_64-linux-gnu/libgnutls.so.30 (0x00007640aee05000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007640aea00000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007640afb95000)\n\tlibicudata.so.74 => /lib/x86_64-linux-gnu/libicudata.so.74 (0x00007640acc00000)\n\tlibcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007640b031d000)\n\tlibgcrypt.so.20 => /lib/x86_64-linux-gnu/libgcrypt.so.20 (0x00007640af2b7000)\n\tlibcap-ng.so.0 => /lib/x86_64-linux-gnu/libcap-ng.so.0 (0x00007640b0315000)\n\tlibkeyutils.so.1 => /lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007640afb8e000)\n\tlibresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x00007640afb7c000)\n\tlibp11-kit.so.0 => /lib/x86_64-linux-gnu/libp11-kit.so.0 (0x00007640aca5c000)\n\tlibidn2.so.0 => /lib/x86_64-linux-gnu/libidn2.so.0 (0x00007640afb5a000)\n\tlibunistring.so.5 => /lib/x86_64-linux-gnu/libunistring.so.5 (0x00007640ac8af000)\n\tlibtasn1.so.6 => /lib/x86_64-linux-gnu/libtasn1.so.6 (0x00007640af721000)\n\tlibnettle.so.8 => /lib/x86_64-linux-gnu/libnettle.so.8 (0x00007640af6cc000)\n\tlibhogweed.so.6 => /lib/x86_64-linux-gnu/libhogweed.so.6 (0x00007640af684000)\n\tlibgmp.so.10 => /lib/x86_64-linux-gnu/libgmp.so.10 (0x00007640af233000)\n\tlibgpg-error.so.0 => /lib/x86_64-linux-gnu/libgpg-error.so.0 (0x00007640af65f000)\n\tlibffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007640afb4e000)\n",
+    "stderr": "",
+    "libraries": [
+      {
+        "path": "/lib/x86_64-linux-gnu/libzstd.so.1",
+        "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/liblz4.so.1",
+        "sha256": "40bffd0a098387368b16b992abd5f7cf43c0fa2f05cabe5a6d483719554adfda"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libxml2.so.2",
+        "sha256": "209e941be9eb2eb9ab36caaa0b81d1c6b36c8f5d7268c24f19e81039137e6485"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libpam.so.0",
+        "sha256": "9e1c85dcceeedd56568874afa04c52bbd051fb8bac52c3e1f5feeb1eed14238a"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libssl.so.3",
+        "sha256": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libgssapi_krb5.so.2",
+        "sha256": "163f5973df18e1cf4ddfa599ff608b5360b4e0d7306d200fdca4830ca5c48e11"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libz.so.1",
+        "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libm.so.6",
+        "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libldap.so.2",
+        "sha256": "a9829b999c95452eb0a34cc7b5349427b76dbf3e5d5c8672a5ca69e454c1b151"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libicui18n.so.74",
+        "sha256": "87074a0be82f1b6f72495cbd405bd10c8a8cc68030b43ec647f238ebabc5a08f"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libicuuc.so.74",
+        "sha256": "ddc5bb9c75554ca3ab7c5dab7f837f276d7914ebc33683ef0a541eb3d9620b4d"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libsystemd.so.0",
+        "sha256": "11f22e618f91ae5a8639925af928434518a1323fe811643c844abc12d9933c73"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libc.so.6",
+        "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/liblzma.so.5",
+        "sha256": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libaudit.so.1",
+        "sha256": "36b5b7a7f0cb3ef3bddd3501f5c3fce38f200b20804993c0a249171ba7881d17"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libkrb5.so.3",
+        "sha256": "b27d3949dd531b72b82b05d5979a85b3ca0442ff18cdde181d4c627b61052678"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libk5crypto.so.3",
+        "sha256": "e37a0aebc1202bcee4eb43b4e70e67447b042e1024632f2a2a279c1bc9c7720a"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libcom_err.so.2",
+        "sha256": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libkrb5support.so.0",
+        "sha256": "04470eb23521c3ed946dcf3e614358ac0ab64b57686a72713158668118624519"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/liblber.so.2",
+        "sha256": "ddf14275b1fb70ba06510094071adcc1462e675f15ae6cdcadbf40c1dabe5a03"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libsasl2.so.2",
+        "sha256": "d3563d9017796d7304a815c959cfc5f4bb2cd3b9c2779188af4261f6870ce14e"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libgnutls.so.30",
+        "sha256": "ddbae2995750875c07bc218d12a062d73f8250678f54dedda7e9be5068781c98"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libicudata.so.74",
+        "sha256": "bcc988c2d953e23b782e6d4d3945e8fea71810b3dfbf9902ac2671360aad80ed"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libcap.so.2",
+        "sha256": "6ac6abc86ac891c6e13486470e26f1d939f47fda9e6b5d5508a7f5ec881adc84"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libgcrypt.so.20",
+        "sha256": "6ad6d7007ee1ad8319eb18ba9a512cf09dda49396a303774c68b47477020bad4"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libcap-ng.so.0",
+        "sha256": "25349c22956c7af94f46e728d7e4c1eba57d0e4a0517f72781fb495d541eeef3"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libkeyutils.so.1",
+        "sha256": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libresolv.so.2",
+        "sha256": "4dcb01645dbeea5d17f28fd96a730430a808d828b3b7d6a097cfbc311501f69f"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libp11-kit.so.0",
+        "sha256": "a59efd4792d3343dedea1d26a28f5597abfe3369082deb504c4802a31b014897"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libidn2.so.0",
+        "sha256": "6e632fd9a3125db60bbc623719bbc17b0470330321c5b1c57f1ff7190e5551ad"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libunistring.so.5",
+        "sha256": "7bcf825cd449892db5105ad2aed91dcf94a27b796426600c765720c584c54dd1"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libtasn1.so.6",
+        "sha256": "59994414d0cdec4f678ef91eaaafc44b26b00bca507e4cc7978caaf79f584173"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libnettle.so.8",
+        "sha256": "a245ed916229583d6fe0b07657b3ed945bc148c28cc08b5266295f620d2b91cc"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libhogweed.so.6",
+        "sha256": "c3c606139d4f7776efa4dbd4a6b62e30c916b07a0cafd8c3ef173d6f093607e3"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libgmp.so.10",
+        "sha256": "0ccdfb6d6f5c039465f6d002cf7e4c072d48ac6a2cffc8dd6c748dec31592804"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libgpg-error.so.0",
+        "sha256": "6cb18a007bfcb623029f4528a36b46578fea7dc34c2b505b8e6e0d99e6348cd1"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libffi.so.8",
+        "sha256": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153"
+      }
+    ]
+  },
+  {
+    "binary": "psql",
+    "argv": [
+      "ldd",
+      "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/psql"
+    ],
+    "exit_code": 0,
+    "stdout": "\tlinux-vdso.so.1 (0x00007196f2409000)\n\tlibpq.so.5 => /home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5 (0x00007196f22e8000)\n\tlibreadline.so.8 => /lib/x86_64-linux-gnu/libreadline.so.8 (0x00007196f2277000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007196f218e000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007196f1e00000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007196f20e4000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007196f1800000)\n\tlibgssapi_krb5.so.2 => /lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007196f208e000)\n\tlibldap.so.2 => /lib/x86_64-linux-gnu/libldap.so.2 (0x00007196f2030000)\n\tlibtinfo.so.6 => /lib/x86_64-linux-gnu/libtinfo.so.6 (0x00007196f1dcc000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007196f240b000)\n\tlibkrb5.so.3 => /lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007196f1737000)\n\tlibk5crypto.so.3 => /lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007196f1da0000)\n\tlibcom_err.so.2 => /lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007196f2028000)\n\tlibkrb5support.so.0 => /lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007196f201b000)\n\tliblber.so.2 => /lib/x86_64-linux-gnu/liblber.so.2 (0x00007196f1d90000)\n\tlibsasl2.so.2 => /lib/x86_64-linux-gnu/libsasl2.so.2 (0x00007196f1d76000)\n\tlibgnutls.so.30 => /lib/x86_64-linux-gnu/libgnutls.so.30 (0x00007196f153c000)\n\tlibkeyutils.so.1 => /lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007196f1d6f000)\n\tlibresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x00007196f1d5d000)\n\tlibp11-kit.so.0 => /lib/x86_64-linux-gnu/libp11-kit.so.0 (0x00007196f1398000)\n\tlibidn2.so.0 => /lib/x86_64-linux-gnu/libidn2.so.0 (0x00007196f1d3b000)\n\tlibunistring.so.5 => /lib/x86_64-linux-gnu/libunistring.so.5 (0x00007196f11eb000)\n\tlibtasn1.so.6 => /lib/x86_64-linux-gnu/libtasn1.so.6 (0x00007196f1d25000)\n\tlibnettle.so.8 => /lib/x86_64-linux-gnu/libnettle.so.8 (0x00007196f1196000)\n\tlibhogweed.so.6 => /lib/x86_64-linux-gnu/libhogweed.so.6 (0x00007196f114e000)\n\tlibgmp.so.10 => /lib/x86_64-linux-gnu/libgmp.so.10 (0x00007196f10ca000)\n\tlibffi.so.8 => /lib/x86_64-linux-gnu/libffi.so.8 (0x00007196f1d19000)\n",
+    "stderr": "",
+    "libraries": [
+      {
+        "path": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5",
+        "sha256": "78f20132c3ce69cabb650274805295538f7896b46d646665a08b0bd3a95a59b7"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libreadline.so.8",
+        "sha256": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libm.so.6",
+        "sha256": "5dcc4d25466e29ca390ed6fabb371c69b65dff6fa4e91c34561057a020d6994a"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libc.so.6",
+        "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libssl.so.3",
+        "sha256": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+        "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libgssapi_krb5.so.2",
+        "sha256": "163f5973df18e1cf4ddfa599ff608b5360b4e0d7306d200fdca4830ca5c48e11"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libldap.so.2",
+        "sha256": "a9829b999c95452eb0a34cc7b5349427b76dbf3e5d5c8672a5ca69e454c1b151"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libtinfo.so.6",
+        "sha256": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libkrb5.so.3",
+        "sha256": "b27d3949dd531b72b82b05d5979a85b3ca0442ff18cdde181d4c627b61052678"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libk5crypto.so.3",
+        "sha256": "e37a0aebc1202bcee4eb43b4e70e67447b042e1024632f2a2a279c1bc9c7720a"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libcom_err.so.2",
+        "sha256": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libkrb5support.so.0",
+        "sha256": "04470eb23521c3ed946dcf3e614358ac0ab64b57686a72713158668118624519"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/liblber.so.2",
+        "sha256": "ddf14275b1fb70ba06510094071adcc1462e675f15ae6cdcadbf40c1dabe5a03"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libsasl2.so.2",
+        "sha256": "d3563d9017796d7304a815c959cfc5f4bb2cd3b9c2779188af4261f6870ce14e"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libgnutls.so.30",
+        "sha256": "ddbae2995750875c07bc218d12a062d73f8250678f54dedda7e9be5068781c98"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libkeyutils.so.1",
+        "sha256": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libresolv.so.2",
+        "sha256": "4dcb01645dbeea5d17f28fd96a730430a808d828b3b7d6a097cfbc311501f69f"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libp11-kit.so.0",
+        "sha256": "a59efd4792d3343dedea1d26a28f5597abfe3369082deb504c4802a31b014897"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libidn2.so.0",
+        "sha256": "6e632fd9a3125db60bbc623719bbc17b0470330321c5b1c57f1ff7190e5551ad"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libunistring.so.5",
+        "sha256": "7bcf825cd449892db5105ad2aed91dcf94a27b796426600c765720c584c54dd1"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libtasn1.so.6",
+        "sha256": "59994414d0cdec4f678ef91eaaafc44b26b00bca507e4cc7978caaf79f584173"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libnettle.so.8",
+        "sha256": "a245ed916229583d6fe0b07657b3ed945bc148c28cc08b5266295f620d2b91cc"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libhogweed.so.6",
+        "sha256": "c3c606139d4f7776efa4dbd4a6b62e30c916b07a0cafd8c3ef173d6f093607e3"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libgmp.so.10",
+        "sha256": "0ccdfb6d6f5c039465f6d002cf7e4c072d48ac6a2cffc8dd6c748dec31592804"
+      },
+      {
+        "path": "/lib/x86_64-linux-gnu/libffi.so.8",
+        "sha256": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153"
+      }
+    ]
+  }
+]

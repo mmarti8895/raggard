@@ -1,0 +1,5 @@
+2026-12-05 22:59:22.478 EST [21] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-05 22:59:22.479 EST [21] LOG:  could not bind Unix address "/tmp/raggard-pg-local-01/smoke-01/socket/.s.PGSQL.55436": Operation not permitted
+2026-12-05 22:59:22.479 EST [21] WARNING:  could not create Unix-domain socket in directory "/tmp/raggard-pg-local-01/smoke-01/socket"
+2026-12-05 22:59:22.479 EST [21] FATAL:  could not create any Unix-domain sockets
+2026-12-05 22:59:22.479 EST [21] LOG:  database system is shut down

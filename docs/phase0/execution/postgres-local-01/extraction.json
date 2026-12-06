@@ -1,0 +1,40 @@
+{
+  "receipts": [
+    {
+      "argv": [
+        "dpkg-deb",
+        "--extract",
+        "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+        ".local/postgresql-16.16/root"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "dpkg-deb",
+        "--extract",
+        "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+        ".local/postgresql-16.16/root"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "dpkg-deb",
+        "--extract",
+        "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+        ".local/postgresql-16.16/root"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "prefix": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16",
+  "maintainer_scripts_executed": false,
+  "system_packages_modified": false
+}

@@ -1,0 +1,32 @@
+{
+  "reviewer": "/root/openspec_recovery_review",
+  "task": "2.1",
+  "result": "PASS",
+  "findings": [],
+  "checks": {
+    "output_hashes": 5,
+    "source_hashes": 21,
+    "resolved_json_pointers": 181,
+    "selected_artifacts": 74,
+    "wheel_identity_version_hash_tuples": 71,
+    "sbom_components": 71,
+    "sbom_edges": 132,
+    "elf_members": 134,
+    "host_paths": 43,
+    "host_rows": 30,
+    "notices": 119,
+    "unresolved_records": 13,
+    "resolution_observations": 218,
+    "vendored_declarations": 2,
+    "advisory_rows": 33,
+    "advisory_source_groups": 17,
+    "bounded_gaps": 11,
+    "unknown_families": 5,
+    "absent_payloads": 74,
+    "absent_environments": 4
+  },
+  "scope": "Read-only source/coverage/hash verification, no generator replay or candidate execution. Unknowns and qualification gates preserved.",
+  "matrix_sha256": "a27f247d4b1e97175cebf7594a7689b252039e38e0011a6bdbda3074ad0c97b2",
+  "manifest_sha256": "56a8016b1b5f7f3a59bfd720ca19ece4fbcdf247290d03d6c8d05850fa58baaf",
+  "lead_integration": "All six frozen files copied without changes; five manifest entries verified. Input task hash records pre-completion snapshot; checklist completion below is intentional."
+}

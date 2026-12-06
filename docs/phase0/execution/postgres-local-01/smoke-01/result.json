@@ -1,0 +1,66 @@
+{
+  "status": "FAIL",
+  "cleanup": true,
+  "steps": [
+    {
+      "name": "version",
+      "argv": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/postgres",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "postgres (PostgreSQL) 16.16 (Ubuntu 16.16-1.pgdg24.04+1)\n",
+      "stderr": ""
+    },
+    {
+      "name": "init",
+      "argv": [
+        "prlimit",
+        "--as=2147483648",
+        "--nofile=256",
+        "--fsize=268435456",
+        "--cpu=60",
+        "--",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/initdb",
+        "-D",
+        "/tmp/raggard-pg-local-01/smoke-01/data",
+        "-L",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/share/postgresql/16",
+        "--locale=C.UTF-8",
+        "--encoding=UTF8",
+        "--auth-local=peer",
+        "--auth-host=reject",
+        "--no-instructions"
+      ],
+      "exit_code": 0,
+      "stdout": "The files belonging to this database system will be owned by user \"mars\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C.UTF-8\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\ncreating directory /tmp/raggard-pg-local-01/smoke-01/data ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... America/New_York\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... ok\nsyncing data to disk ... ok\n",
+      "stderr": ""
+    },
+    {
+      "name": "start",
+      "argv": [
+        "prlimit",
+        "--as=2147483648",
+        "--nofile=256",
+        "--fsize=268435456",
+        "--cpu=60",
+        "--",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/pg_ctl",
+        "-D",
+        "/tmp/raggard-pg-local-01/smoke-01/data",
+        "-l",
+        "/tmp/raggard-pg-local-01/smoke-01/postgres.log",
+        "-o",
+        "-c listen_addresses='' -c unix_socket_directories=/tmp/raggard-pg-local-01/smoke-01/socket -c unix_socket_permissions=0700 -c shared_buffers=32MB -c max_connections=8 -c jit=off -c work_mem=4MB -c max_parallel_workers=0 -c statement_timeout=5000 -c lock_timeout=2000 -c idle_in_transaction_session_timeout=5000 -c timezone=UTC -p 55436",
+        "-w",
+        "-t",
+        "10",
+        "start"
+      ],
+      "exit_code": 1,
+      "stdout": "waiting for server to start.... stopped waiting\n",
+      "stderr": "pg_ctl: could not start server\nExamine the log output.\n"
+    }
+  ],
+  "scope": "Local installation smoke only; no production or prior-version qualification"
+}

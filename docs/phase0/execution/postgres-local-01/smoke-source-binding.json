@@ -1,0 +1,7 @@
+{
+  "final_source_sha256": "0a6efc28fe7e72776e306589368187b003bd924b86e30badb509e8c6e6ed9252",
+  "final_run": "smoke-03/result.json",
+  "final_run_sha256": "b24638e961ffa6c784329e15141fd50a83852145ef7002a23dde6c6752283a0d",
+  "review_correction": "Scalar/config/version observations changed from substring to exact equality; peer-denial diagnostic remains a stderr substring with exit2 requirement.",
+  "prior_runs": "smoke01/02 used the earlier weaker oracle; retained as historical attempts, not final-source runs."
+}

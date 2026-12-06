@@ -1,0 +1,24 @@
+{
+  "task": "2.2",
+  "status": "BLOCKED",
+  "checked_at_utc": "2026-12-06T03:07:01.160281+00:00",
+  "method": "Read-only web opens of primary public advisory pages",
+  "sources": [
+    {
+      "url": "https://ubuntu.com/security/CVE-2026-6460",
+      "observed": "Noble postgresql-16 status is Needs evaluation",
+      "page_last_updated": "2026-11-18"
+    },
+    {
+      "url": "https://www.postgresql.org/support/security/CVE-2026-6460/",
+      "observed": "Core server issue; upstream 16 branch fixed in 16.16 on 2026-11-12"
+    }
+  ],
+  "retained_candidate_version": "16.15-0ubuntu0.24.04.1",
+  "candidate_hash": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+  "candidate_bytes_currently_available": false,
+  "conclusion": "No authoritative exact-artifact fix disposition or reviewed patch-to-binary chain established. Version comparison alone is not distribution patch proof.",
+  "previous_evidence": "docs/phase0/execution/resume-05/native-disposition-06/REPORT.md",
+  "task_completed": false,
+  "upgrade_or_risk_acceptance": false
+}

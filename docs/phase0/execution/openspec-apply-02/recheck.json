@@ -1,0 +1,70 @@
+{
+  "id": "RG-OPSX-DEPS-RECHECK-02",
+  "change": "rg-p0-deps",
+  "task": "2.2",
+  "observed_at_utc": "2026-12-06T03:21:11.676077+00:00",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "scope": "Bounded primary-source metadata recheck after renewed apply request",
+  "non_goals": [
+    "Upgrade or select another baseline",
+    "Restore or execute candidate artifacts",
+    "Inference or new sign-in",
+    "Change acceptance gates"
+  ],
+  "acceptance": "Authoritative exact-version disposition or reviewed fix-to-binary provenance; neither established",
+  "result": "BLOCKED",
+  "progress": {
+    "total": 17,
+    "complete": 3,
+    "remaining": 14
+  },
+  "completed_this_run": [],
+  "baseline": {
+    "handoff_entries": 26,
+    "hash_matches": 26,
+    "differences": []
+  },
+  "observations": [
+    {
+      "url": "https://ubuntu.com/security/CVE-2026-6460",
+      "method": "web open",
+      "page_last_updated": "2026-11-18",
+      "result": "Ubuntu Noble postgresql-16 remains Needs evaluation"
+    },
+    {
+      "url": "https://www.postgresql.org/support/security/CVE-2026-6460/",
+      "method": "web open",
+      "result": "Core server issue; upstream 16 fixed in 16.16, published 2026-11-12; no exact Ubuntu artifact provenance"
+    }
+  ],
+  "candidate_version": "16.15-0ubuntu0.24.04.1",
+  "candidate_sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+  "candidate_bytes_rechecked": false,
+  "previous_missing_inputs": "74 payloads and four environment paths absent at apply-01; this run does not recheck them",
+  "decision": "Leave task 2.2 pending and pause per apply instruction. No repeated unchanged metadata polling; resume this inquiry on new authoritative evidence or a separately reviewed baseline decision.",
+  "commands": [
+    {
+      "command": "OPENSPEC_TELEMETRY=0 openspec status --change rg-p0-deps --json",
+      "exit_code": 0,
+      "result": "spec-driven artifacts ready; not qualification acceptance"
+    },
+    {
+      "command": "OPENSPEC_TELEMETRY=0 openspec instructions apply --change rg-p0-deps --json",
+      "exit_code": 0,
+      "result": "3/17; ready; pause on blockers"
+    }
+  ],
+  "candidate_tests_executed": false,
+  "paid_calls": 0,
+  "production_acceptance": false,
+  "review_correction": {
+    "finding": "Manually transcribed candidate hash had 62 characters",
+    "resolution": "Copied exact candidate_hash from preserved apply-01 record; verified 64 lowercase hex characters and source equality",
+    "original_length": 62
+  }
+}

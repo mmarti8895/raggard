@@ -1,0 +1,37 @@
+{
+  "id": "RG-OPSX-DEPS-MAINT-02",
+  "openspec_task": "4.1",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "started_at_utc": "2026-12-06T04:13:22.644607+00:00",
+  "status": "coverage_and_research",
+  "prerequisites": [
+    "Task1.1 reviewed recovery",
+    "Task2.1 reviewed coverage matrix",
+    "Current OpenSpec context read; section4 independent of unresolved2.2"
+  ],
+  "scope": "Update selected-candidate maintenance and issue-response evidence, including explicit coverage limits and migration/abandonment judgments",
+  "non_goals": [
+    "Install or upgrade packages",
+    "Execute candidate code or providers",
+    "Contact maintainers",
+    "Clear security findings or acceptance gates"
+  ],
+  "acceptance": [
+    "Coverage reconciles with selected candidates; no silently omitted selected upstream",
+    "Dated primary sources substantiate releases and sampled issue handling",
+    "Unverified delivery and response gaps remain explicit",
+    "Independent review; actual evidence and canonical persistence"
+  ],
+  "baseline_inputs": {
+    "docs/phase0/dependency-results/resolution/candidate.in": "7a44c4e04847a4cc8f3519f568da12460780feb563a0bc2309318f191e511751",
+    "docs/phase0/dependency-results/resolution/candidate.lock": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+    "docs/phase0/dependency-results/dependencies/maintenance-evidence.json": "72d4d0a8141b479e8d9819aaf498784b3d2aa9b63fdf0eb37cdf967cc8b18c32",
+    "docs/phase0/dependency-results/dependencies/maintenance-review.md": "9757960ed5e7d7f51df8b4b90a90d32a454f1b1b989f0e92468eb2c0f97c7bd2",
+    "docs/phase0/execution/openspec-apply-01/asset-matrix/coverage-matrix.json": "a27f247d4b1e97175cebf7594a7689b252039e38e0011a6bdbda3074ad0c97b2"
+  }
+}

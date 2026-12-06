@@ -1,0 +1,28 @@
+{
+  "reviewer": "/root/postgres_local_review",
+  "result": "PASS",
+  "findings": [],
+  "scope": "Bounded local installation and final evidence trail; installed gstack review guidance, not full runtime workflow",
+  "verified": {
+    "signed_indexes": 2,
+    "package_hashes": 3,
+    "regular_files": 1942,
+    "symlinks": 2,
+    "notice_hashes": 3,
+    "final_smoke_steps": 12,
+    "links": 14,
+    "sanitized_transcript_records": 204,
+    "owned_processes_and_socket_stopped": true
+  },
+  "reviewed_hashes": {
+    "REPORT.md": "f6ffae6d05560c64bfb9108540591302781977742b4b484d79252f8bf8dfd76b",
+    "smoke.py": "0a6efc28fe7e72776e306589368187b003bd924b86e30badb509e8c6e6ed9252",
+    "smoke-03/result.json": "b24638e961ffa6c784329e15141fd50a83852145ef7002a23dde6c6752283a0d"
+  },
+  "adr_sha256": "24d2b31c214f75b22ac33671ccae04f0a1ed754087b344d0d0cb61664b6fb05e",
+  "limits": [
+    "Optional dependencies and production containment unqualified",
+    "Older-artifact disposition unresolved",
+    "ADR0008 proposed and OpenSpec3/17 unchanged"
+  ]
+}

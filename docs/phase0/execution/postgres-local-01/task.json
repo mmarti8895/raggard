@@ -1,0 +1,62 @@
+{
+  "id": "RG-P0-PG-LOCAL-01",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "owner_authorization": "feel free to install postgresql locally",
+  "authorization_scope": "Local evaluation installation, including selecting a patched candidate; no production adoption or old-artifact clearance",
+  "prerequisites": [
+    "Read OpenSpec context and host/package inventory",
+    "Exact package signature/hash verification before execution",
+    "Independent supply-chain/runtime plan review"
+  ],
+  "status": "complete_local_installation_only",
+  "candidate": "postgresql-16, postgresql-client-16, libpq5 16.16-1.pgdg24.04+1 amd64",
+  "host": "Pop!_OS24.04 noble amd64; unprivileged uid1000",
+  "non_goals": [
+    "System package replacement or service registration",
+    "Paid calls/authentication",
+    "Security waiver",
+    "Push/merge/deploy/publish"
+  ],
+  "tests_planned": [
+    "Version identity",
+    "Private Unix socket, TCP disabled",
+    "Simple SQL round trip",
+    "Denied unauthenticated TCP path/config proof",
+    "Restart persistence",
+    "Owned shutdown and PID/socket cleanup"
+  ],
+  "observed_at_utc": "2026-12-06T03:55:56.445107+00:00",
+  "attempts": [
+    {
+      "command": "curl official PGDG InRelease under default sandbox",
+      "exit_code": 6,
+      "result": "DNS unavailable"
+    },
+    {
+      "command": "Same bounded metadata download with approved network escalation",
+      "exit_code": 0,
+      "result": "Retrieved; signature not yet verified"
+    }
+  ],
+  "install_prefix": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16",
+  "openspec_progress": {
+    "complete": 3,
+    "total": 17
+  },
+  "smoke": {
+    "preinstall": "Expected fail because candidate absent",
+    "sandbox_attempt": "FAIL at Unix socket bind; cleanup true",
+    "approved_attempt": "PASS;12 steps including final stop;cleanup true",
+    "final_attempt": "PASS; strict exact-output oracle;12 steps including final stop;cleanup true"
+  },
+  "production_acceptance": false,
+  "acceptance_scope": "Local installation complete after final review; no OpenSpec task2.2 or production acceptance",
+  "independent_review": "independent-review.json",
+  "completed_at_utc": "2026-12-06T04:05:21.268415+00:00",
+  "remaining": "Proposed qualification-baseline manifest/contract change and affected regressions; old16.15 finding and overall RG-P0-DEPS acceptance remain blocked"
+}

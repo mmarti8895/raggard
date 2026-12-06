@@ -1,0 +1,53 @@
+{
+  "checks": [
+    "21 source file hashes recorded and unchanged during mapping",
+    "71 wheel identities and hashes agree across wheel inventory, selection, native inventory, SBOM bindings and task 1.1 recovery",
+    "3 native archive hashes agree across original ledger, native inventory and recovery",
+    "71 normalized SBOM name/version pairs match bindings",
+    "74 selected filenames exactly cover native inventory artifacts",
+    "74 selected payload paths and four environment paths remain absent",
+    "All follow-up task IDs exist in OpenSpec checklist",
+    "Evidence paths reference hashed inputs"
+  ],
+  "command": "python3 -I -B /tmp/raggard-openspec-apply-01/asset-matrix/build_matrix.py",
+  "counts": {
+    "bounded_gap_records": 11,
+    "direct_candidate_counts": {
+      "0": 1,
+      "1": 36,
+      "multiple": 181
+    },
+    "direct_dependency_observations": 218,
+    "host_binary_architecture_rows": 30,
+    "host_library_paths": 43,
+    "missing_environment_paths": 4,
+    "missing_selected_payload_paths": 74,
+    "native_advisory_package_rows": 33,
+    "native_advisory_source_groups": 17,
+    "native_elf_members": 134,
+    "native_unresolved_records": 13,
+    "native_wheel_packages": 14,
+    "notice_records": 119,
+    "sbom_dependency_edges": 132,
+    "sbom_python_components": 71,
+    "selected_artifacts": 74,
+    "selected_native_archives": 3,
+    "selected_wheels": 71,
+    "unknown_or_unselected_asset_families": 5,
+    "vendored_declaration_records": 2,
+    "wheel_elf_members": 16,
+    "wheel_notice_records": 86
+  },
+  "inspection_note": "An exploratory JSON summary assumed artifact-bindings.json was an object and exited 1 with AttributeError. It is a list; explicit shape handling corrected the read. The first matrix generation exited 1 when sort_keys compared mixed integer/string count keys. String keys corrected serialization. Neither failure changed source evidence or executed candidate code.",
+  "not_run": [
+    "candidate or product tests",
+    "schema-validation replay of historical SBOM",
+    "network requests",
+    "package installs",
+    "payload experiments",
+    "provider calls",
+    "legal acceptance",
+    "vulnerability clearance"
+  ],
+  "status": "PASS"
+}
