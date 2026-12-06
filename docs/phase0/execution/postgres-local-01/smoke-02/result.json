@@ -1,0 +1,253 @@
+{
+  "status": "PASS",
+  "cleanup": true,
+  "steps": [
+    {
+      "name": "version",
+      "argv": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/postgres",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "postgres (PostgreSQL) 16.16 (Ubuntu 16.16-1.pgdg24.04+1)\n",
+      "stderr": ""
+    },
+    {
+      "name": "init",
+      "argv": [
+        "prlimit",
+        "--as=2147483648",
+        "--nofile=256",
+        "--fsize=268435456",
+        "--cpu=60",
+        "--",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/initdb",
+        "-D",
+        "/tmp/raggard-pg-local-01/smoke-02/data",
+        "-L",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/share/postgresql/16",
+        "--locale=C.UTF-8",
+        "--encoding=UTF8",
+        "--auth-local=peer",
+        "--auth-host=reject",
+        "--no-instructions"
+      ],
+      "exit_code": 0,
+      "stdout": "The files belonging to this database system will be owned by user \"mars\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C.UTF-8\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\ncreating directory /tmp/raggard-pg-local-01/smoke-02/data ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... America/New_York\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... ok\nsyncing data to disk ... ok\n",
+      "stderr": ""
+    },
+    {
+      "name": "start",
+      "argv": [
+        "prlimit",
+        "--as=2147483648",
+        "--nofile=256",
+        "--fsize=268435456",
+        "--cpu=60",
+        "--",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/pg_ctl",
+        "-D",
+        "/tmp/raggard-pg-local-01/smoke-02/data",
+        "-l",
+        "/tmp/raggard-pg-local-01/smoke-02/postgres.log",
+        "-o",
+        "-c listen_addresses='' -c unix_socket_directories=/tmp/raggard-pg-local-01/smoke-02/socket -c unix_socket_permissions=0700 -c shared_buffers=32MB -c max_connections=8 -c jit=off -c work_mem=4MB -c max_parallel_workers=0 -c statement_timeout=5000 -c lock_timeout=2000 -c idle_in_transaction_session_timeout=5000 -c timezone=UTC -p 55436",
+        "-w",
+        "-t",
+        "10",
+        "start"
+      ],
+      "exit_code": 0,
+      "stdout": "waiting for server to start.... done\nserver started\n",
+      "stderr": "",
+      "owned_pid": 441237
+    },
+    {
+      "name": "roundtrip",
+      "argv": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/psql",
+        "-X",
+        "--no-password",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp/raggard-pg-local-01/smoke-02/socket",
+        "-p",
+        "55436",
+        "-U",
+        "mars",
+        "-d",
+        "postgres",
+        "-Atc",
+        "SELECT 40 + 2;"
+      ],
+      "exit_code": 0,
+      "stdout": "42\n",
+      "stderr": ""
+    },
+    {
+      "name": "configuration",
+      "argv": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/psql",
+        "-X",
+        "--no-password",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp/raggard-pg-local-01/smoke-02/socket",
+        "-p",
+        "55436",
+        "-U",
+        "mars",
+        "-d",
+        "postgres",
+        "-Atc",
+        "SELECT current_setting('server_version_num') || '|' || current_setting('listen_addresses') || '|' || current_setting('jit') || '|' || current_user;"
+      ],
+      "exit_code": 0,
+      "stdout": "160016||off|mars\n",
+      "stderr": ""
+    },
+    {
+      "name": "synthetic_role",
+      "argv": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/psql",
+        "-X",
+        "--no-password",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp/raggard-pg-local-01/smoke-02/socket",
+        "-p",
+        "55436",
+        "-U",
+        "mars",
+        "-d",
+        "postgres",
+        "-Atc",
+        "CREATE ROLE raggard_probe_denied LOGIN;"
+      ],
+      "exit_code": 0,
+      "stdout": "CREATE ROLE\n",
+      "stderr": ""
+    },
+    {
+      "name": "peer_denial",
+      "argv": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/psql",
+        "-X",
+        "--no-password",
+        "-h",
+        "/tmp/raggard-pg-local-01/smoke-02/socket",
+        "-p",
+        "55436",
+        "-U",
+        "raggard_probe_denied",
+        "-d",
+        "postgres",
+        "-Atc",
+        "SELECT 1;"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "psql: error: connection to server on socket \"/tmp/raggard-pg-local-01/smoke-02/socket/.s.PGSQL.55436\" failed: FATAL:  Peer authentication failed for user \"raggard_probe_denied\"\n"
+    },
+    {
+      "name": "write",
+      "argv": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/psql",
+        "-X",
+        "--no-password",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp/raggard-pg-local-01/smoke-02/socket",
+        "-p",
+        "55436",
+        "-U",
+        "mars",
+        "-d",
+        "postgres",
+        "-Atc",
+        "CREATE TABLE raggard_probe (value integer NOT NULL); INSERT INTO raggard_probe VALUES (42);"
+      ],
+      "exit_code": 0,
+      "stdout": "CREATE TABLE\nINSERT 0 1\n",
+      "stderr": ""
+    },
+    {
+      "name": "stop_for_restart",
+      "argv": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/pg_ctl",
+        "-D",
+        "/tmp/raggard-pg-local-01/smoke-02/data",
+        "-m",
+        "fast",
+        "-w",
+        "-t",
+        "10",
+        "stop"
+      ],
+      "exit_code": 0,
+      "stdout": "waiting for server to shut down.... done\nserver stopped\n",
+      "stderr": ""
+    },
+    {
+      "name": "restart",
+      "argv": [
+        "prlimit",
+        "--as=2147483648",
+        "--nofile=256",
+        "--fsize=268435456",
+        "--cpu=60",
+        "--",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/pg_ctl",
+        "-D",
+        "/tmp/raggard-pg-local-01/smoke-02/data",
+        "-l",
+        "/tmp/raggard-pg-local-01/smoke-02/postgres.log",
+        "-o",
+        "-c listen_addresses='' -c unix_socket_directories=/tmp/raggard-pg-local-01/smoke-02/socket -c unix_socket_permissions=0700 -c shared_buffers=32MB -c max_connections=8 -c jit=off -c work_mem=4MB -c max_parallel_workers=0 -c statement_timeout=5000 -c lock_timeout=2000 -c idle_in_transaction_session_timeout=5000 -c timezone=UTC -p 55436",
+        "-w",
+        "-t",
+        "10",
+        "start"
+      ],
+      "exit_code": 0,
+      "stdout": "waiting for server to start.... done\nserver started\n",
+      "stderr": "",
+      "owned_pid": 441277
+    },
+    {
+      "name": "persistence",
+      "argv": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/psql",
+        "-X",
+        "--no-password",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-h",
+        "/tmp/raggard-pg-local-01/smoke-02/socket",
+        "-p",
+        "55436",
+        "-U",
+        "mars",
+        "-d",
+        "postgres",
+        "-Atc",
+        "SELECT value FROM raggard_probe;"
+      ],
+      "exit_code": 0,
+      "stdout": "42\n",
+      "stderr": ""
+    },
+    {
+      "name": "final_stop",
+      "exit_code": 0,
+      "stdout": "waiting for server to shut down.... done\nserver stopped\n",
+      "stderr": "",
+      "owned_pid": 441277
+    }
+  ],
+  "scope": "Local installation smoke only; no production or prior-version qualification"
+}

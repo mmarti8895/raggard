@@ -1,0 +1,18 @@
+{
+  "gpg_exit_code": 0,
+  "gpg_stdout": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8 0\n[GNUPG:] SIG_ID gjYm1Nz0gAfOWnr+UH8iIUQpPRs 2026-12-05 1796477299\n[GNUPG:] GOODSIG 7FCC7D46ACCC4CF8 PostgreSQL Debian Repository\n[GNUPG:] VALIDSIG B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8 2026-12-05 1796477299 0 4 0 1 10 01 B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8\n",
+  "gpg_stderr": "gpgv: Signature made Sat Dec  5 08:28:19 2026 EST\ngpgv:                using RSA key B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8\ngpgv: Good signature from \"PostgreSQL Debian Repository\"\n",
+  "index_checks": [
+    {
+      "component": "main",
+      "size": 1632023,
+      "sha256": "12f8ee58b208bbb23028ae2fa27ab3cfdd6d943bdd9efa3dc155f6c01db780e8"
+    },
+    {
+      "component": "16",
+      "size": 7964,
+      "sha256": "254fdca52bd27765ccd9b2b60ecfc86fc7dd7519d984066329b7753a047cbd3f"
+    }
+  ],
+  "inrelease_sha256": "05bc96df8a2a6b0e4d990f07c30b4afda714e745382565a835c182cdb866a92f"
+}

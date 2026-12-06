@@ -1,0 +1,280 @@
+{
+  "id": "RG-DOC-OPENSPEC-PREPARE-01",
+  "change": "rg-p0-deps",
+  "schema": "spec-driven",
+  "status": "done_preparation_only",
+  "recorded_at_utc": "2026-12-06T02:24:35.581712+00:00",
+  "scope": "Prepare the user-selected existing RG-P0-DEPS change; no qualification execution",
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "Existing approved architecture and canonical RG-P0-DEPS state",
+    "User selection of RG-P0-DEPS"
+  ],
+  "non_goals": [
+    "Product implementation",
+    "Dependency upgrades",
+    "Changing approved requirements or gates",
+    "Paid model calls",
+    "Remote writes"
+  ],
+  "acceptance_criteria": [
+    "All four schema artifacts exist and validate",
+    "Canonical requirements, historical evidence and blockers remain explicit",
+    "No qualification task is credited as completed by preparation",
+    "Independent review passes"
+  ],
+  "verification": [
+    {
+      "argv": [
+        "openspec",
+        "validate",
+        "rg-p0-deps",
+        "--strict"
+      ],
+      "environment_override": {
+        "OPENSPEC_TELEMETRY": "0"
+      },
+      "exit_code": 0,
+      "stdout": "Change 'rg-p0-deps' is valid\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "openspec",
+        "status",
+        "--change",
+        "rg-p0-deps",
+        "--json"
+      ],
+      "environment_override": {
+        "OPENSPEC_TELEMETRY": "0"
+      },
+      "exit_code": 0,
+      "stdout": "{\n  \"changeName\": \"rg-p0-deps\",\n  \"schemaName\": \"spec-driven\",\n  \"isComplete\": true,\n  \"applyRequires\": [\n    \"tasks\"\n  ],\n  \"artifacts\": [\n    {\n      \"id\": \"proposal\",\n      \"outputPath\": \"proposal.md\",\n      \"status\": \"done\"\n    },\n    {\n      \"id\": \"design\",\n      \"outputPath\": \"design.md\",\n      \"status\": \"done\"\n    },\n    {\n      \"id\": \"specs\",\n      \"outputPath\": \"specs/**/*.md\",\n      \"status\": \"done\"\n    },\n    {\n      \"id\": \"tasks\",\n      \"outputPath\": \"tasks.md\",\n      \"status\": \"done\"\n    }\n  ]\n}\n",
+      "stderr": "- Loading change status...\n"
+    },
+    {
+      "argv": [
+        "openspec",
+        "instructions",
+        "apply",
+        "--change",
+        "rg-p0-deps",
+        "--json"
+      ],
+      "environment_override": {
+        "OPENSPEC_TELEMETRY": "0"
+      },
+      "exit_code": 0,
+      "stdout": "{\n  \"changeName\": \"rg-p0-deps\",\n  \"changeDir\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps\",\n  \"schemaName\": \"spec-driven\",\n  \"contextFiles\": {\n    \"proposal\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/proposal.md\",\n    \"specs\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/specs/**/*.md\",\n    \"design\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/design.md\",\n    \"tasks\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/tasks.md\"\n  },\n  \"progress\": {\n    \"total\": 17,\n    \"complete\": 0,\n    \"remaining\": 17\n  },\n  \"tasks\": [\n    {\n      \"id\": \"1\",\n      \"description\": \"1.1 Reconcile the current Git state, architecture approval, canonical RG-P0-DEPS record and resume-05 source/evidence hashes. Record preserved historical results, later intentional edits and missing temporary inputs without rerunning unchanged experiments.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"2\",\n      \"description\": \"2.1 Produce the remaining asset coverage matrix from existing inventories. Identify exact native, vendored, runtime, model and image artifacts, missing inputs and bounded follow-up ownership. Preserve the reviewed 71-component Python SBOM as partial coverage.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"3\",\n      \"description\": \"2.2 Resolve the retained PostgreSQL server's CVE-2026-6460 disposition using authoritative exact-version evidence or reviewed fix-to-binary provenance. Leave this item pending if that evidence remains unavailable. Do not upgrade or choose a replacement implicitly.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"4\",\n      \"description\": \"2.3 Resolve sqlite-vec wheel notice and distribution obligations for the exact retained artifact with independent license review. Retain source correspondence separately from artifact acceptance.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"5\",\n      \"description\": \"2.4 Resolve the selected native-library notice and advisory gaps from the matrix, including unsupported derivative builds and missing optional LLVM identity where applicable. Keep binary applicability, source conflicts and unmeasured runtime linkage explicit.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"6\",\n      \"description\": \"2.5 For candidate runtime, model and image assets identified in 2.1, complete their exact license, notice, SBOM and advisory evidence before 5.1 freezes the selection. Record additional bounded tasks for any uncovered asset before claiming closure.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"7\",\n      \"description\": \"3.1 Review the remaining DiskCache caller-reachability and containment gaps against the recorded host rejection. Define an executable, permitted qualification scope without retrying blocked work through another tool. Retain disabled caching and recursion while unresolved.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"8\",\n      \"description\": \"3.2 After the required execution environment is available, verify the accepted worker isolation and resource controls with permitted and denied behavioral cases, independent review and cleanup evidence. Leave this item pending if a required control cannot be satisfied.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"9\",\n      \"description\": \"3.3 Define and execute the remaining exact PostgreSQL driver, pool and index contract cases with verified inputs. Reuse valid namespace, reset, cancellation and preparation receipts. Record new behavior tests, findings, resolutions and relevant regressions.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"10\",\n      \"description\": \"3.4 Reconcile MCP audience verification, DSPy provenance, Singer/jsonschema compatibility, LangGraph checkpoint versions and Graphiti isolation against prior evidence. Retain passing checks, isolate unresolved selected paths, and verify only the missing or changed cases before acceptance.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"11\",\n      \"description\": \"4.1 Update the selected candidates' maintenance and issue-response evidence using dated primary sources. Record abandonment and migration risks separately from popularity or commit counts.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"12\",\n      \"description\": \"4.2 Verify outstanding replacement and portability contracts for the selected dependencies using bounded synthetic fixtures. Document failures and migration costs before the acceptance review.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"13\",\n      \"description\": \"5.1 Freeze permitted model, embedding, runtime and common-corpus identities only after their artifact and policy checks. Obtain actual Raggard billing confirmation before any new sign-in or model prompt. Keep paid evaluation at $0 and reconcile the stopped, revoked OAuth attempt before defining the next test.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"14\",\n      \"description\": \"5.2 Record a qualifying reference host and approved connection method, or an explicitly approved protocol revision. Keep all current-host measurements labeled local development evidence.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"15\",\n      \"description\": \"5.3 Record the admin budget UI and stored/transmitted-data encryption intake against existing requirements. Identify the reviewed contract or approval work needed before production without editing approved requirements silently.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"16\",\n      \"description\": \"6.1 Obtain independent review of complete selected-artifact coverage, security dispositions, licenses, compatibility and replacement evidence. Resolve findings and run the affected regression checks. Keep this item pending while any required acceptance evidence remains missing.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"17\",\n      \"description\": \"6.2 Update the canonical backlog, STATUS, traceability and decision trail with exact results and review evidence. Reconcile this checklist, validate OpenSpec and planning consistency, and report whether RG-P0-DEPS acceptance actually passes. Do not start downstream tasks or open RG-GATE-IMPLEMENT on artifact completeness alone.\",\n      \"done\": false\n    }\n  ],\n  \"state\": \"ready\",\n  \"instruction\": \"Read context files, work through pending tasks, mark complete as you go.\\nPause if you hit blockers or need clarification.\"\n}\n",
+      "stderr": "- Generating apply instructions...\n"
+    }
+  ],
+  "context_files_read": [
+    {
+      "path": "openspec/changes/rg-p0-deps/proposal.md",
+      "sha256": "d6d56a5a89e06a707c14882f739f06ef21cf58b408f17293ae1fada11cc1ff92"
+    },
+    {
+      "path": "openspec/changes/rg-p0-deps/specs/dependency-qualification/spec.md",
+      "sha256": "d742dac6f8fbb96f4be06485418f059f5d81b6d8af3009d67757842a9682b346"
+    },
+    {
+      "path": "openspec/changes/rg-p0-deps/design.md",
+      "sha256": "280e2892a927544441eb985b3052900bdcac23d84d0735fe16779dd38674d09d"
+    },
+    {
+      "path": "openspec/changes/rg-p0-deps/tasks.md",
+      "sha256": "add17f29683993b3dd492da3ec494078d1c22c02167d8323c9cd3045acc74d30"
+    }
+  ],
+  "local_links": [
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../tasks/backlog.yaml",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../tasks/STATUS.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../AGENTS.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../PRD.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../docs/requirements/resource-integration/PRD.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../ARCHITECTURE.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../DEVELOPMENT_PLAN.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../DEFINITION_OF_DONE.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../SECURITY.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../docs/adr/README.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../docs/contracts/README.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../docs/traceability/RTM.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../tasks/dependencies.yaml",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../docs/phase0/execution/resume-05/REPORT.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../docs/phase0/execution/resume-05/handoff-state.json",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../evaluation/dependencies/RESUME-05.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../docs/phase0/execution/resume-05/native-disposition-06/REPORT.md",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../docs/phase0/execution/resume-05/cache-keys-host-block.json",
+      "exists": true
+    },
+    {
+      "from": "openspec/changes/rg-p0-deps/design.md",
+      "target": "../../../docs/phase0/execution/resume-05/billing-status.json",
+      "exists": true
+    }
+  ],
+  "apply_progress": {
+    "total": 17,
+    "complete": 0,
+    "remaining": 17
+  },
+  "cli_state": "ready",
+  "canonical_task_status": "blocked",
+  "qualification_tasks_completed_this_session": 0,
+  "product_acceptance_promotions": 0,
+  "independent_review": {
+    "reviewer": "/root/openspec_init_review",
+    "result": "PASS",
+    "finding": "Task 5.1 initially omitted the saved billing prerequisite before a new sign-in",
+    "resolution": "Tasks, design and specification now require actual billing confirmation before any new sign-in or model prompt",
+    "unresolved_findings": 0,
+    "corrected_hashes": {
+      "tasks.md": "add17f29683993b3dd492da3ec494078d1c22c02167d8323c9cd3045acc74d30",
+      "design.md": "280e2892a927544441eb985b3052900bdcac23d84d0735fe16779dd38674d09d",
+      "specs/dependency-qualification/spec.md": "d742dac6f8fbb96f4be06485418f059f5d81b6d8af3009d67757842a9682b346"
+    }
+  },
+  "completed_at_utc": "2026-12-06T02:26:14.370923+00:00",
+  "initial_verification": [
+    {
+      "argv": [
+        "openspec",
+        "validate",
+        "rg-p0-deps",
+        "--strict"
+      ],
+      "environment_override": {
+        "OPENSPEC_TELEMETRY": "0"
+      },
+      "exit_code": 0,
+      "stdout": "Change 'rg-p0-deps' is valid\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "openspec",
+        "status",
+        "--change",
+        "rg-p0-deps",
+        "--json"
+      ],
+      "environment_override": {
+        "OPENSPEC_TELEMETRY": "0"
+      },
+      "exit_code": 0,
+      "stdout": "{\n  \"changeName\": \"rg-p0-deps\",\n  \"schemaName\": \"spec-driven\",\n  \"isComplete\": true,\n  \"applyRequires\": [\n    \"tasks\"\n  ],\n  \"artifacts\": [\n    {\n      \"id\": \"proposal\",\n      \"outputPath\": \"proposal.md\",\n      \"status\": \"done\"\n    },\n    {\n      \"id\": \"design\",\n      \"outputPath\": \"design.md\",\n      \"status\": \"done\"\n    },\n    {\n      \"id\": \"specs\",\n      \"outputPath\": \"specs/**/*.md\",\n      \"status\": \"done\"\n    },\n    {\n      \"id\": \"tasks\",\n      \"outputPath\": \"tasks.md\",\n      \"status\": \"done\"\n    }\n  ]\n}\n",
+      "stderr": "- Loading change status...\n"
+    },
+    {
+      "argv": [
+        "openspec",
+        "instructions",
+        "apply",
+        "--change",
+        "rg-p0-deps",
+        "--json"
+      ],
+      "environment_override": {
+        "OPENSPEC_TELEMETRY": "0"
+      },
+      "exit_code": 0,
+      "stdout": "{\n  \"changeName\": \"rg-p0-deps\",\n  \"changeDir\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps\",\n  \"schemaName\": \"spec-driven\",\n  \"contextFiles\": {\n    \"proposal\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/proposal.md\",\n    \"specs\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/specs/**/*.md\",\n    \"design\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/design.md\",\n    \"tasks\": \"/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/tasks.md\"\n  },\n  \"progress\": {\n    \"total\": 17,\n    \"complete\": 0,\n    \"remaining\": 17\n  },\n  \"tasks\": [\n    {\n      \"id\": \"1\",\n      \"description\": \"1.1 Reconcile the current Git state, architecture approval, canonical RG-P0-DEPS record and resume-05 source/evidence hashes. Record preserved historical results, later intentional edits and missing temporary inputs without rerunning unchanged experiments.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"2\",\n      \"description\": \"2.1 Produce the remaining asset coverage matrix from existing inventories. Identify exact native, vendored, runtime, model and image artifacts, missing inputs and bounded follow-up ownership. Preserve the reviewed 71-component Python SBOM as partial coverage.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"3\",\n      \"description\": \"2.2 Resolve the retained PostgreSQL server's CVE-2026-6460 disposition using authoritative exact-version evidence or reviewed fix-to-binary provenance. Leave this item pending if that evidence remains unavailable. Do not upgrade or choose a replacement implicitly.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"4\",\n      \"description\": \"2.3 Resolve sqlite-vec wheel notice and distribution obligations for the exact retained artifact with independent license review. Retain source correspondence separately from artifact acceptance.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"5\",\n      \"description\": \"2.4 Resolve the selected native-library notice and advisory gaps from the matrix, including unsupported derivative builds and missing optional LLVM identity where applicable. Keep binary applicability, source conflicts and unmeasured runtime linkage explicit.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"6\",\n      \"description\": \"2.5 For candidate runtime, model and image assets identified in 2.1, complete their exact license, notice, SBOM and advisory evidence before 5.1 freezes the selection. Record additional bounded tasks for any uncovered asset before claiming closure.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"7\",\n      \"description\": \"3.1 Review the remaining DiskCache caller-reachability and containment gaps against the recorded host rejection. Define an executable, permitted qualification scope without retrying blocked work through another tool. Retain disabled caching and recursion while unresolved.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"8\",\n      \"description\": \"3.2 After the required execution environment is available, verify the accepted worker isolation and resource controls with permitted and denied behavioral cases, independent review and cleanup evidence. Leave this item pending if a required control cannot be satisfied.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"9\",\n      \"description\": \"3.3 Define and execute the remaining exact PostgreSQL driver, pool and index contract cases with verified inputs. Reuse valid namespace, reset, cancellation and preparation receipts. Record new behavior tests, findings, resolutions and relevant regressions.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"10\",\n      \"description\": \"3.4 Reconcile MCP audience verification, DSPy provenance, Singer/jsonschema compatibility, LangGraph checkpoint versions and Graphiti isolation against prior evidence. Retain passing checks, isolate unresolved selected paths, and verify only the missing or changed cases before acceptance.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"11\",\n      \"description\": \"4.1 Update the selected candidates' maintenance and issue-response evidence using dated primary sources. Record abandonment and migration risks separately from popularity or commit counts.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"12\",\n      \"description\": \"4.2 Verify outstanding replacement and portability contracts for the selected dependencies using bounded synthetic fixtures. Document failures and migration costs before the acceptance review.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"13\",\n      \"description\": \"5.1 Freeze permitted model, embedding, runtime and common-corpus identities only after their artifact and policy checks. Obtain actual billing confirmation before the proposed OAuth prompt. Keep paid evaluation at $0 and do not repeat the stopped, revoked login without a justified next test.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"14\",\n      \"description\": \"5.2 Record a qualifying reference host and approved connection method, or an explicitly approved protocol revision. Keep all current-host measurements labeled local development evidence.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"15\",\n      \"description\": \"5.3 Record the admin budget UI and stored/transmitted-data encryption intake against existing requirements. Identify the reviewed contract or approval work needed before production without editing approved requirements silently.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"16\",\n      \"description\": \"6.1 Obtain independent review of complete selected-artifact coverage, security dispositions, licenses, compatibility and replacement evidence. Resolve findings and run the affected regression checks. Keep this item pending while any required acceptance evidence remains missing.\",\n      \"done\": false\n    },\n    {\n      \"id\": \"17\",\n      \"description\": \"6.2 Update the canonical backlog, STATUS, traceability and decision trail with exact results and review evidence. Reconcile this checklist, validate OpenSpec and planning consistency, and report whether RG-P0-DEPS acceptance actually passes. Do not start downstream tasks or open RG-GATE-IMPLEMENT on artifact completeness alone.\",\n      \"done\": false\n    }\n  ],\n  \"state\": \"ready\",\n  \"instruction\": \"Read context files, work through pending tasks, mark complete as you go.\\nPause if you hit blockers or need clarification.\"\n}\n",
+      "stderr": "- Generating apply instructions...\n"
+    }
+  ],
+  "all_change_file_hashes": {
+    "openspec/changes/rg-p0-deps/.openspec.yaml": "e6fa2dcd000729a78245914df8023b8e237a26043c0d06b4d82e7e1a92cabe4b",
+    "openspec/changes/rg-p0-deps/README.md": "6a0d4b4eb3989de7ea4d80dce189233dec810d6c358b5ad9a8ec6baa3f8306d4",
+    "openspec/changes/rg-p0-deps/design.md": "280e2892a927544441eb985b3052900bdcac23d84d0735fe16779dd38674d09d",
+    "openspec/changes/rg-p0-deps/proposal.md": "d6d56a5a89e06a707c14882f739f06ef21cf58b408f17293ae1fada11cc1ff92",
+    "openspec/changes/rg-p0-deps/specs/dependency-qualification/spec.md": "d742dac6f8fbb96f4be06485418f059f5d81b6d8af3009d67757842a9682b346",
+    "openspec/changes/rg-p0-deps/tasks.md": "add17f29683993b3dd492da3ec494078d1c22c02167d8323c9cd3045acc74d30"
+  },
+  "persistence_attempts": [
+    {
+      "result": "failed before writes",
+      "reason": "Lead metadata helper mixed relative and absolute paths in Path.relative_to"
+    },
+    {
+      "result": "corrected",
+      "resolution": "Use an absolute change root when recording artifact hashes"
+    }
+  ]
+}

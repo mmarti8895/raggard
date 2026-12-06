@@ -1,0 +1,42 @@
+[
+  {
+    "package": "postgresql-16",
+    "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa",
+    "size": 16488268,
+    "fields": "Package: postgresql-16\nVersion: 16.16-1.pgdg24.04+1\nArchitecture: amd64\n",
+    "members": 1744,
+    "links": [
+      {
+        "path": "./usr/share/doc/postgresql-16/README.Debian.gz",
+        "target": "../postgresql-common/README.Debian.gz"
+      }
+    ],
+    "special_or_escaping_members": 0,
+    "setid_members": 0
+  },
+  {
+    "package": "postgresql-client-16",
+    "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805",
+    "size": 1934304,
+    "fields": "Package: postgresql-client-16\nVersion: 16.16-1.pgdg24.04+1\nArchitecture: amd64\n",
+    "members": 434,
+    "links": [],
+    "special_or_escaping_members": 0,
+    "setid_members": 0
+  },
+  {
+    "package": "libpq5",
+    "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460",
+    "size": 232060,
+    "fields": "Package: libpq5\nVersion: 16.16-1.pgdg24.04+1\nArchitecture: amd64\n",
+    "members": 67,
+    "links": [
+      {
+        "path": "./usr/lib/x86_64-linux-gnu/libpq.so.5",
+        "target": "libpq.so.5.16"
+      }
+    ],
+    "special_or_escaping_members": 0,
+    "setid_members": 0
+  }
+]

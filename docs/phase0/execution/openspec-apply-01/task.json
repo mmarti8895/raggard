@@ -1,0 +1,61 @@
+{
+  "id": "RG-OPSX-DEPS-APPLY-01",
+  "change": "rg-p0-deps",
+  "status": "paused_task_2_2_blocked",
+  "started_at_utc": "2026-12-06T03:02:38.979147+00:00",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "ownership": "Lead owns repository evidence, checkbox and canonical state updates; native reviewers are read-only",
+  "scope": "Baseline reconciliation, asset coverage mapping, owner budget/encryption intake, and primary-source PostgreSQL disposition check",
+  "non_goals": [
+    "Rerun unchanged experiments",
+    "Restore missing environments without checking exact prerequisites",
+    "Paid calls or new sign-in",
+    "Upgrade or production acceptance",
+    "Push, merge, deploy or publish"
+  ],
+  "acceptance": [
+    "Record source and approval checks, explained historical snapshot differences and unavailable temporary inputs",
+    "Record asset coverage gaps without claiming dependency acceptance",
+    "Independent review and canonical persistence before marking tasks complete"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-B",
+        "docs/phase0/execution/openspec-apply-01/reconcile.py"
+      ],
+      "exit_code": 0,
+      "result_file": "recovery.json",
+      "scope": "Observation collection, not automatic acceptance"
+    }
+  ],
+  "collector_sha256": "5837fc39eddf24a92e725084f581e277631dda4831481c2d531c013e7ac2b5c9",
+  "recovery_sha256": "742e0d9bc5e9cb5b79c7898e148827ac2dddcd43ac7e91e886334a49a07b62e4",
+  "new_observation": "All 74 referenced temporary archives/wheels and four evaluation paths are missing. Durable original evidence is preserved.",
+  "phase_complete": false,
+  "completed_tasks": [
+    "1.1",
+    "2.1",
+    "5.3"
+  ],
+  "independent_review": "recovery-review.json",
+  "independent_reviews": [
+    "recovery-review.json",
+    "asset-matrix-review.json",
+    "owner-intake-review.json"
+  ],
+  "progress": {
+    "complete": 3,
+    "total": 17,
+    "remaining": 14
+  },
+  "resume_task": "2.2",
+  "remaining_work": "See OpenSpec checklist; no claim all independent tasks finished"
+}

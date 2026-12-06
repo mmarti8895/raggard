@@ -38,3 +38,11 @@ The serialized-key extension remains unexecuted after a native host safety-filte
 The separate [PostgreSQL disposition evidence](../phase0/execution/resume-05/native-disposition-06/REPORT.md) rehashes three retained archives and anchors exact source packaging to its descriptor. Independent review checks five public responses, six archive records and 14 listed patches. Ubuntu disposition and fix-to-retained-binary provenance remain unresolved. No dependency adoption, benchmark acceptance, security waiver or product requirement completion is credited.
 
 The [final native trail audit](../phase0/execution/resume-05/trail-review/final/REPORT.md) found no unresolved evidence or semantic-status flags. It grants no dependency, phase or production acceptance. Post-audit link and hash finalization is retained in [final verification](../phase0/execution/resume-05/final-verification.json).
+
+## RG-P0-DEPS OpenSpec application
+
+The [current application report](../phase0/execution/openspec-apply-01/REPORT.md) adds reviewed baseline reconciliation and asset coverage mapping for CORE-009, CORE-011, CORE-012 and HUB-024. Tasks 1.1, 2.1 and 5.3 are complete (3/17). The mapping preserves partial SBOM scope and explicit gaps. Task 2.2 remains blocked; all 74 disposable payloads and four evaluation paths are absent. No historical test result is relabeled as a new run.
+
+The [reviewed owner intake](../phase0/execution/openspec-apply-01/owner-intake.md) maps budget controls to FR-10, CORE-015, CORE-016 and RIH-01, and encryption to GOV-01, RIH-02, CORE-017 and CORE-024. Contract/approval work remains pending. No PRD, RTM product acceptance, security control or architecture gate changed.
+
+The [authorized PostgreSQL local installation](../phase0/execution/postgres-local-01/REPORT.md) adds partial evidence for CORE-009, CORE-011, CORE-012 and HUB-024. Exact PGDG 16.16 packages authenticate through signed metadata and pass separate SQL, peer-denial, restart and cleanup smoke checks. No older-artifact finding, production requirement, complete dependency coverage or acceptance gate is closed. ADR 0008 proposes subsequent qualification-baseline work.

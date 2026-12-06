@@ -1,0 +1,396 @@
+{
+  "status": "PASS",
+  "count": 78,
+  "checks": [
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "recovery-review.json",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "asset-matrix-review.json",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "asset-matrix/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "owner-intake.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "postgres-disposition-check.json",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "task.json",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "../../../../tasks/STATUS.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "../../../../openspec/changes/rg-p0-deps/tasks.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "../../decisions.tsv",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "target": "final-checks.json",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/owner-intake.md",
+      "target": "../resume-02/owner-decisions.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/owner-intake.md",
+      "target": "../resume-05/billing-status.json",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/owner-intake.md",
+      "target": "../../../../docs/contracts/domain.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/owner-intake.md",
+      "target": "../../../../docs/adr/0004-budget-and-approval-clocks.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/owner-intake.md",
+      "target": "../../../../SECURITY.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/owner-intake.md",
+      "target": "../../../../docs/contracts/database.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/owner-intake.md",
+      "target": "../../../../docs/adr/0005-isolation-and-secrets.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/owner-intake.md",
+      "target": "../../../../docs/contracts/interfaces.md",
+      "exists": true
+    },
+    {
+      "file": "docs/phase0/execution/openspec-apply-01/owner-intake.md",
+      "target": "../../../../docs/contracts/connectors.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/architecture-approval.json",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/oauth-authorized-outcome.json",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/oauth-04/task.json",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-02/owner-decisions.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-02/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../evaluation/dependencies/RESUME-02.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/traceability/execution-evidence.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/decisions.tsv",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-02/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-02/owner-decisions.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-02/integration-map.json",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/oauth-04/task.json",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/plan.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/units.json",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/dependency-review/review.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/oauth-diagnosis.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/native-advisories/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/cache-keys-host-block.json",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/native-disposition-06/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/trail-review/final/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/resume-05/handoff-state.json",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../openspec/changes/rg-p0-deps/proposal.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../openspec/changes/rg-p0-deps/design.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../openspec/changes/rg-p0-deps/specs/dependency-qualification/spec.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../openspec/changes/rg-p0-deps/tasks.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/openspec-rg-p0-deps-01.json",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/openspec-apply-01/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "tasks/STATUS.md",
+      "target": "../docs/phase0/execution/openspec-apply-01/task.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/dependency-results/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/dependency-results/store-tests/evidence.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/dependency-results/mcp-tests/evidence.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/dependency-results/resolution/resolved-inventory.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../../tasks/STATUS.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-02/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/dependency-results/postgres-tests/evidence.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/dependency-results/dspy-cache/run-05/evidence.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-02/owner-decisions.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/oauth-03/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/oauth-04/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/units.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/native/integration.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/dependency-review/review.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/oauth-diagnostics/integration.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/oauth-diagnostic-attempt-outcome.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/oauth-issuer-contract.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/postgres/integration.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/cache/integration.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/oauth-issuer/integration.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/oauth-authorized-outcome.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/billing-status.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/native-advisories/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/native-advisory-review.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/native-advisory-integration.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/native-disposition-06/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/trail-review/final/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/resume-05/final-verification.json",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/openspec-apply-01/REPORT.md",
+      "exists": true
+    },
+    {
+      "file": "docs/traceability/execution-evidence.md",
+      "target": "../phase0/execution/openspec-apply-01/owner-intake.md",
+      "exists": true
+    }
+  ]
+}

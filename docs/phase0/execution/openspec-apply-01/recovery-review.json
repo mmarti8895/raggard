@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root/openspec_recovery_review",
+  "task": "1.1",
+  "result": "PASS",
+  "findings": [],
+  "independent_checks": {
+    "snapshot_matches": 2729,
+    "snapshot_entries": 2731,
+    "integration_hashes": 336,
+    "architecture_hashes": 15,
+    "missing_inputs": 74,
+    "missing_environment_paths": 4
+  },
+  "explained_differences": {
+    "baseline_commit": "ba03e1d",
+    "scope": "Both expected mutable-file hashes match this commit. Manifest HEAD 8037ca7 was observation metadata.",
+    "decisions.tsv": "README decision committed in 5e4d48d and working-tree OpenSpec preparation decision appended",
+    "tasks/STATUS.md": "OpenSpec preparation and active-application sections appended"
+  },
+  "framework": "Installed gstack review guidance within read-only scope; no full external runtime review claim",
+  "qualification_acceptance": false,
+  "candidate_tests_executed": false
+}

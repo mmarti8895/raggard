@@ -1,0 +1,4245 @@
+{
+  "counts": {
+    "bounded_gap_records": 11,
+    "direct_candidate_counts": {
+      "0": 1,
+      "1": 36,
+      "multiple": 181
+    },
+    "direct_dependency_observations": 218,
+    "host_binary_architecture_rows": 30,
+    "host_library_paths": 43,
+    "missing_environment_paths": 4,
+    "missing_selected_payload_paths": 74,
+    "native_advisory_package_rows": 33,
+    "native_advisory_source_groups": 17,
+    "native_elf_members": 134,
+    "native_unresolved_records": 13,
+    "native_wheel_packages": 14,
+    "notice_records": 119,
+    "sbom_dependency_edges": 132,
+    "sbom_python_components": 71,
+    "selected_artifacts": 74,
+    "selected_native_archives": 3,
+    "selected_wheels": 71,
+    "unknown_or_unselected_asset_families": 5,
+    "vendored_declaration_records": 2,
+    "wheel_elf_members": 16,
+    "wheel_notice_records": 86
+  },
+  "gaps": [
+    {
+      "affected_assets": "All 74 selected payloads and four disposable environment paths",
+      "bounded_acceptance": "Exact input hashes and environment qualification recorded separately. No substitute versions or rerun of unchanged evidence.",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/openspec-apply-01/recovery.json"
+        }
+      ],
+      "id": "G-RESTORE",
+      "openspec_task_ids": [
+        "2.2",
+        "2.3",
+        "2.4",
+        "3.2",
+        "3.3",
+        "3.4"
+      ],
+      "proposed_owner_role": "Evaluation evidence custodian",
+      "required_next_evidence": "Recover the exact already-selected bytes and verify recorded hashes before dependent experiments. Reconstruct an environment only under its existing permitted task and guards.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "Selected postgresql-16 server archive only",
+      "bounded_acceptance": "Bind the conclusion to d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666. Shared source does not establish libpq/client applicability. Remain unresolved absent evidence.",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/resume-05/native-disposition-06/REPORT.md"
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/native-advisories/advisory-summary.json"
+        }
+      ],
+      "id": "G-PG",
+      "openspec_task_ids": [
+        "2.2"
+      ],
+      "proposed_owner_role": "PostgreSQL security evidence owner",
+      "required_next_evidence": "Authoritative exact-version CVE-2026-6460 disposition or independently reviewed relevant fix plus source/build-to-binary provenance.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "Selected sqlite-vec 0.1.9 wheel",
+      "bounded_acceptance": "Document an independently reviewed obligation disposition. Source correspondence alone cannot repair missing embedded wheel notices or grant acceptance.",
+      "evidence": [
+        {
+          "path": "docs/phase0/dependency-results/sqlite-vec-license/REPORT.md"
+        },
+        {
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        }
+      ],
+      "id": "G-SQLITE",
+      "openspec_task_ids": [
+        "2.3"
+      ],
+      "proposed_owner_role": "Independent license reviewer",
+      "required_next_evidence": "Artifact-specific notice and distribution obligation review using the recovered exact upstream source correspondence.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "Three selected native archives and the historical direct host-library scope",
+      "bounded_acceptance": "Address each selected binary and required notice with exact evidence. Preserve source discrepancies and unsupported systemd Pop build until resolved.",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/native-advisories/advisory-summary.json"
+        }
+      ],
+      "id": "G-NATIVE",
+      "openspec_task_ids": [
+        "2.4"
+      ],
+      "proposed_owner_role": "Native dependency evidence owner with independent license/security review",
+      "required_next_evidence": "Exact artifact notice obligations and advisory dispositions, including source conflicts, derivative-build provenance, binary applicability and reachability limits.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "43 historical candidates across 30 binary/architecture rows; seven uninspected /lib32 candidates",
+      "bounded_acceptance": "Separate required runtime assets from unused candidates without inferring loader precedence or current-host identity from historical records.",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "id": "G-HOST",
+      "openspec_task_ids": [
+        "2.4",
+        "3.2"
+      ],
+      "proposed_owner_role": "Runtime linkage evidence owner",
+      "required_next_evidence": "Approved target execution context, required architecture and actual runtime linkage, recursive host dependencies and bounded permitted-path inventory.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "usr/lib/postgresql/16/lib/llvmjit.so requiring libLLVM-17.so.1",
+      "bounded_acceptance": "Record a supported applicability decision or exact identity. A missing loader candidate supplies no installed LLVM version.",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/native-advisories/advisory-summary.json"
+        }
+      ],
+      "id": "G-LLVM",
+      "openspec_task_ids": [
+        "2.4"
+      ],
+      "proposed_owner_role": "PostgreSQL native evidence owner",
+      "required_next_evidence": "Whether the selected execution path uses this optional module. If required, exact permitted LLVM artifact/version/hash and notice/advisory evidence.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "Static/vendored contents of all 74 archives, including 14 native-wheel packages and two DSPy declarations",
+      "bounded_acceptance": "Retain unknown nested components explicitly. Two provenance files are declarations, not a complete vendored component inventory or reproducible build proof.",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        },
+        {
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        }
+      ],
+      "id": "G-VENDOR",
+      "openspec_task_ids": [
+        "2.4",
+        "3.4"
+      ],
+      "proposed_owner_role": "Vendored-source evidence owner",
+      "required_next_evidence": "Artifact-linked component identities, source/build correspondence, notices and advisory coverage. Reconcile DSPy declared lm15 and model-metadata provenance against prior compatibility evidence.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "71 selected wheel identities",
+      "bounded_acceptance": "Preserve exact artifact bindings and historical RECORD verification without equating them to publisher, license or security acceptance.",
+      "evidence": [
+        {
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/sbom/README.md"
+        },
+        {
+          "path": "eval/manifests/dependencies.json"
+        }
+      ],
+      "id": "G-WHEEL",
+      "openspec_task_ids": [
+        "3.4",
+        "4.1",
+        "4.2",
+        "6.1"
+      ],
+      "proposed_owner_role": "Python dependency governance owner",
+      "required_next_evidence": "Independent selected-artifact obligation review and remaining advisory, compatibility, maintenance and replacement evidence using existing task scopes.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "Deno, Pyodide and WASM candidate assets; target Python/OS execution baseline",
+      "bounded_acceptance": "Leave absent identities null. Historical collector interpreter identity does not select the product runtime. No runtime execution is authorized by this matrix.",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        },
+        {
+          "path": "eval/manifests/dependencies.json"
+        },
+        {
+          "path": "ARCHITECTURE.md"
+        }
+      ],
+      "id": "G-RUNTIME",
+      "openspec_task_ids": [
+        "2.5",
+        "3.2",
+        "5.1"
+      ],
+      "proposed_owner_role": "Runtime candidate evidence owner",
+      "required_next_evidence": "Explicit candidate scope, versions, platform builds, URLs/digests, full nested assets and licenses/notices/SBOM/advisories before selection freeze.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "Permitted model, tokenizer, embedding and model-associated files or hosted model revision",
+      "bounded_acceptance": "Catalog string gpt-6.2-sol is an observation only. No model/embedding is frozen, paid evaluation stays at $0, and stopped/revoked OAuth remains reconciled separately.",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/resume-05/handoff-state.json"
+        },
+        {
+          "path": "eval/manifests/dependencies.json"
+        }
+      ],
+      "id": "G-MODEL",
+      "openspec_task_ids": [
+        "2.5",
+        "5.1"
+      ],
+      "proposed_owner_role": "Evaluation input owner",
+      "required_next_evidence": "Exact artifact or hosted revision identity, permitted use and data policy, license/notice/advisory evidence, embedding configuration and common-corpus identity. Actual billing confirmation before sign-in or prompts.",
+      "status": "open"
+    },
+    {
+      "affected_assets": "Container images, layers and service artifacts",
+      "bounded_acceptance": "No selected image digest is established by cited inventory. Create additional bounded work for uncovered assets before task 6.1 acceptance.",
+      "evidence": [
+        {
+          "path": "eval/manifests/dependencies.json"
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/sbom/README.md"
+        }
+      ],
+      "id": "G-IMAGE",
+      "openspec_task_ids": [
+        "2.5",
+        "5.1"
+      ],
+      "proposed_owner_role": "Deployment candidate evidence owner",
+      "required_next_evidence": "Explicit image/service candidate list, immutable digest and platform, base/layer manifests, package SBOM, notices and advisory review.",
+      "status": "open"
+    }
+  ],
+  "historical_host_package_rows": [
+    {
+      "binary": "libc6:amd64",
+      "binary_version": "2.39-0ubuntu8.9",
+      "evidence": [
+        {
+          "json_pointer": "/packages/0",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da"
+        },
+        {
+          "path": "/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf"
+        },
+        {
+          "path": "/lib/x86_64-linux-gnu/libdl.so.2",
+          "sha256": "c2994527172cc23b7fb0f7d611b71e00a37da27af12c2e5e9e0dc1a742886c96"
+        },
+        {
+          "path": "/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0"
+        },
+        {
+          "path": "/lib/x86_64-linux-gnu/libpthread.so.0",
+          "sha256": "90491a21ce44efcf3bd4b65ec82501c091d7ebe7f8d9b341dd01d721001d9ecd"
+        },
+        {
+          "path": "/lib/x86_64-linux-gnu/librt.so.1",
+          "sha256": "6d072187d88e092e81561a44c03a4a41397319022c6d43519757cc051c576d82"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "glibc",
+      "source_version": "2.39-0ubuntu8.9"
+    },
+    {
+      "binary": "libc6:i386",
+      "binary_version": "2.39-0ubuntu8.9",
+      "evidence": [
+        {
+          "json_pointer": "/packages/1",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libc.so.6",
+          "sha256": "e936bd40e5479b27721efeade1b502623436a8be2bd8bd0f0ccf8c4f7229a0d0"
+        },
+        {
+          "path": "/lib/i386-linux-gnu/libdl.so.2",
+          "sha256": "6072e38e256c8ddac1d6836aaf53a85432d43fea76425745328b802e8c28ed27"
+        },
+        {
+          "path": "/lib/i386-linux-gnu/libm.so.6",
+          "sha256": "6ff63f39b4c1fc4a04b91cc86da32aceec1d758e3b440b753b937f95ce1690b6"
+        },
+        {
+          "path": "/lib/i386-linux-gnu/libpthread.so.0",
+          "sha256": "3e5eee0fbe2702af6762cde1e3959647a626a4ba5d2e06ee5846904702be3ac8"
+        },
+        {
+          "path": "/lib/i386-linux-gnu/librt.so.1",
+          "sha256": "f0930c0698c825195bd1e9a743a33d8a4579ee5bd7e3ba740003bdfb0bd015cd"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "glibc",
+      "source_version": "2.39-0ubuntu8.9"
+    },
+    {
+      "binary": "libgcc-s1:amd64",
+      "binary_version": "14.2.0-4ubuntu2~24.04.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/2",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "gcc-14",
+      "source_version": "14.2.0-4ubuntu2~24.04.1"
+    },
+    {
+      "binary": "libgcc-s1:i386",
+      "binary_version": "14.2.0-4ubuntu2~24.04.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/3",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libgcc_s.so.1",
+          "sha256": "9ada4f163dcfd839c26b78806d2b25a6b6322706af217228e423ff475e387777"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "gcc-14",
+      "source_version": "14.2.0-4ubuntu2~24.04.1"
+    },
+    {
+      "binary": "libgssapi-krb5-2:amd64",
+      "binary_version": "1.20.1-6ubuntu2.10",
+      "evidence": [
+        {
+          "json_pointer": "/packages/4",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libgssapi_krb5.so.2",
+          "sha256": "c7aa00cf51646f7c32f196d329a562bc873ff32906c9caf6554ca489dd657507"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "krb5",
+      "source_version": "1.20.1-6ubuntu2.10"
+    },
+    {
+      "binary": "libgssapi-krb5-2:i386",
+      "binary_version": "1.20.1-6ubuntu2.10",
+      "evidence": [
+        {
+          "json_pointer": "/packages/5",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libgssapi_krb5.so.2",
+          "sha256": "d24181627f110d58edde34d310efacf61096839aa30e3dc3e803e771ae92d16c"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "krb5",
+      "source_version": "1.20.1-6ubuntu2.10"
+    },
+    {
+      "binary": "libicu74:amd64",
+      "binary_version": "74.2-1ubuntu3.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/6",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libicui18n.so.74",
+          "sha256": "3550b194eb2cf2e6f798f033eb9ca279d498c21296b4a18790ce158d2023e47b"
+        },
+        {
+          "path": "/lib/x86_64-linux-gnu/libicuuc.so.74",
+          "sha256": "7560aadde38e5f4237a47a1ddd5891f9b36768a77a60faae30beee003ac01901"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "icu",
+      "source_version": "74.2-1ubuntu3.1"
+    },
+    {
+      "binary": "libicu74:i386",
+      "binary_version": "74.2-1ubuntu3.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/7",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libicui18n.so.74",
+          "sha256": "00ea3271746f558acd86bcffb5d8f532ef5147ceda8817928a52b49cc053affa"
+        },
+        {
+          "path": "/lib/i386-linux-gnu/libicuuc.so.74",
+          "sha256": "56d6d1dd52f9e87014482945728b386fd196c1dcbe46a97e4910dcd068bec575"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "icu",
+      "source_version": "74.2-1ubuntu3.1"
+    },
+    {
+      "binary": "libldap2:amd64",
+      "binary_version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/8",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libldap.so.2",
+          "sha256": "a9829b999c95452eb0a34cc7b5349427b76dbf3e5d5c8672a5ca69e454c1b151"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "openldap",
+      "source_version": "2.6.10+dfsg-0ubuntu0.24.04.1"
+    },
+    {
+      "binary": "libldap2:i386",
+      "binary_version": "2.6.10+dfsg-0ubuntu0.24.04.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/9",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libldap.so.2",
+          "sha256": "3e37d37cf2b544c843b8a454c9eb280f9fa04908bafdeef9cacc8725921dcb8f"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "openldap",
+      "source_version": "2.6.10+dfsg-0ubuntu0.24.04.1"
+    },
+    {
+      "binary": "liblz4-1:amd64",
+      "binary_version": "1.9.4-1build1.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/10",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/liblz4.so.1",
+          "sha256": "40bffd0a098387368b16b992abd5f7cf43c0fa2f05cabe5a6d483719554adfda"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "lz4",
+      "source_version": "1.9.4-1build1.1"
+    },
+    {
+      "binary": "liblz4-1:i386",
+      "binary_version": "1.9.4-1build1.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/11",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/liblz4.so.1",
+          "sha256": "9f8dbb66b03aeed67c4c5c39dbeac321186e47a2dd595ae4191790ab8d47e78b"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "lz4",
+      "source_version": "1.9.4-1build1.1"
+    },
+    {
+      "binary": "libpam0g:amd64",
+      "binary_version": "1.5.3-5ubuntu5.7",
+      "evidence": [
+        {
+          "json_pointer": "/packages/12",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libpam.so.0",
+          "sha256": "9e1c85dcceeedd56568874afa04c52bbd051fb8bac52c3e1f5feeb1eed14238a"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "pam",
+      "source_version": "1.5.3-5ubuntu5.7"
+    },
+    {
+      "binary": "libreadline8t64:amd64",
+      "binary_version": "8.2-4build1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/13",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libreadline.so.8",
+          "sha256": "0a079f958147699f7bb5bf228406a5d878dc2387fe9cdc5cce6f3e35e20380fc"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "readline",
+      "source_version": "8.2-4build1"
+    },
+    {
+      "binary": "libselinux1:amd64",
+      "binary_version": "3.5-2ubuntu2.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/14",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libselinux.so.1",
+          "sha256": "0ec0843463f90e227b0e138e1f379774f50b5514bd7f5dbd4c8a87aca0aa6670"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "libselinux",
+      "source_version": "3.5-2ubuntu2.1"
+    },
+    {
+      "binary": "libselinux1:i386",
+      "binary_version": "3.5-2ubuntu2.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/15",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libselinux.so.1",
+          "sha256": "1893b72a1de255b87f628955c172b4657fd51962978739374f75d4dbabeb963c"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "libselinux",
+      "source_version": "3.5-2ubuntu2.1"
+    },
+    {
+      "binary": "libssl3t64:amd64",
+      "binary_version": "3.0.13-0ubuntu3.17",
+      "evidence": [
+        {
+          "json_pointer": "/packages/16",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+          "sha256": "752eeb4617a42b19d1e72eb4e69e1b504d2aba2da9e8b4236a10e7e1adb0dc8b"
+        },
+        {
+          "path": "/lib/x86_64-linux-gnu/libssl.so.3",
+          "sha256": "094ff1976957cb7caac9adceb4f68a5b9e2c7bf50be70e68a71792f8855b09ab"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "openssl",
+      "source_version": "3.0.13-0ubuntu3.17"
+    },
+    {
+      "binary": "libssl3t64:i386",
+      "binary_version": "3.0.13-0ubuntu3.17",
+      "evidence": [
+        {
+          "json_pointer": "/packages/17",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libcrypto.so.3",
+          "sha256": "e4ad2faa216636e2be06ca956c03cfae0a111554c56db892d5b3efe0fa204ac4"
+        },
+        {
+          "path": "/lib/i386-linux-gnu/libssl.so.3",
+          "sha256": "cd636a3616748b3fb89ddf8834d85c10c360a4482117b8e8d5d2451b81864a62"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "openssl",
+      "source_version": "3.0.13-0ubuntu3.17"
+    },
+    {
+      "binary": "libstdc++6:amd64",
+      "binary_version": "14.2.0-4ubuntu2~24.04.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/18",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+          "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "gcc-14",
+      "source_version": "14.2.0-4ubuntu2~24.04.1"
+    },
+    {
+      "binary": "libstdc++6:i386",
+      "binary_version": "14.2.0-4ubuntu2~24.04.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/19",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libstdc++.so.6",
+          "sha256": "f1de9bbfb3c06941568fa4180b8ca89016f025d3b01de77743a7db7a7f6ea46b"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "gcc-14",
+      "source_version": "14.2.0-4ubuntu2~24.04.1"
+    },
+    {
+      "binary": "libsystemd0:amd64",
+      "binary_version": "255.4-1ubuntu8.15pop0~1778766128~24.04~85b5073",
+      "evidence": [
+        {
+          "json_pointer": "/packages/20",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libsystemd.so.0",
+          "sha256": "20b3c7a971e9c8721ea5aaa7bc85e25e46628780a2022576ca685233781cabf6"
+        }
+      ],
+      "mapping": "unsupported_pop_derivative",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "systemd",
+      "source_version": "255.4-1ubuntu8.15pop0~1778766128~24.04~85b5073"
+    },
+    {
+      "binary": "libsystemd0:i386",
+      "binary_version": "255.4-1ubuntu8.15pop0~1778766128~24.04~85b5073",
+      "evidence": [
+        {
+          "json_pointer": "/packages/21",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libsystemd.so.0",
+          "sha256": "58e340b7c32a53dc891ae84729079c3b5b72aa37dfa86c0085f71ca647356722"
+        }
+      ],
+      "mapping": "unsupported_pop_derivative",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "systemd",
+      "source_version": "255.4-1ubuntu8.15pop0~1778766128~24.04~85b5073"
+    },
+    {
+      "binary": "libuuid1:amd64",
+      "binary_version": "2.39.3-9ubuntu6.6",
+      "evidence": [
+        {
+          "json_pointer": "/packages/22",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libuuid.so.1",
+          "sha256": "78d7f4d6f27b7dffc1c84dfe2f83e84aefa6f6ceeffc6ac4bc41f9fbc61cb84e"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "util-linux",
+      "source_version": "2.39.3-9ubuntu6.6"
+    },
+    {
+      "binary": "libxml2:amd64",
+      "binary_version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "evidence": [
+        {
+          "json_pointer": "/packages/23",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libxml2.so.2",
+          "sha256": "209e941be9eb2eb9ab36caaa0b81d1c6b36c8f5d7268c24f19e81039137e6485"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "libxml2",
+      "source_version": "2.9.14+dfsg-1.3ubuntu3.10"
+    },
+    {
+      "binary": "libxml2:i386",
+      "binary_version": "2.9.14+dfsg-1.3ubuntu3.10",
+      "evidence": [
+        {
+          "json_pointer": "/packages/24",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libxml2.so.2",
+          "sha256": "1c7ebc293e956fede4aa2522b777eed022b92db72bbca256e9ee92ee90931735"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "libxml2",
+      "source_version": "2.9.14+dfsg-1.3ubuntu3.10"
+    },
+    {
+      "binary": "libxslt1.1:amd64",
+      "binary_version": "1.1.39-0exp1ubuntu0.24.04.3",
+      "evidence": [
+        {
+          "json_pointer": "/packages/25",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libxslt.so.1",
+          "sha256": "a4215f8406b17cad8aade7c5cccb65b62328e49879f4b1c735a69ae4a133a0fe"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "libxslt",
+      "source_version": "1.1.39-0exp1ubuntu0.24.04.3"
+    },
+    {
+      "binary": "libzstd1:amd64",
+      "binary_version": "1.5.5+dfsg2-2build1.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/26",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libzstd.so.1",
+          "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "libzstd",
+      "source_version": "1.5.5+dfsg2-2build1.1"
+    },
+    {
+      "binary": "libzstd1:i386",
+      "binary_version": "1.5.5+dfsg2-2build1.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/27",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libzstd.so.1",
+          "sha256": "b700f5100c7e6b1e3cda2c926beedd09ae7faf29ac6d73149e06e459d24fbc78"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "libzstd",
+      "source_version": "1.5.5+dfsg2-2build1.1"
+    },
+    {
+      "binary": "zlib1g:amd64",
+      "binary_version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "evidence": [
+        {
+          "json_pointer": "/packages/28",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/x86_64-linux-gnu/libz.so.1",
+          "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "zlib",
+      "source_version": "1:1.3.dfsg-3.1ubuntu2.3"
+    },
+    {
+      "binary": "zlib1g:i386",
+      "binary_version": "1:1.3.dfsg-3.1ubuntu2.3",
+      "evidence": [
+        {
+          "json_pointer": "/packages/29",
+          "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json"
+        }
+      ],
+      "gap_ids": [
+        "G-HOST",
+        "G-NATIVE"
+      ],
+      "identity_scope": "historical_direct_loader_cache_candidates_only",
+      "library_evidence": [
+        {
+          "path": "/lib/i386-linux-gnu/libz.so.1",
+          "sha256": "b101f0a318297caa5d7edcb4a8d3dcf772ecef06309796e023c404d6744633bd"
+        }
+      ],
+      "mapping": "ubuntu_source_version_identity",
+      "qualification": "not_granted",
+      "runtime_linkage": "not_observed",
+      "scope": "host_candidate",
+      "source": "zlib",
+      "source_version": "1:1.3.dfsg-3.1ubuntu2.3"
+    }
+  ],
+  "historical_host_path_inventory": {
+    "json_pointer": "/host_libraries",
+    "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+  },
+  "historical_native_unresolved": [
+    {
+      "artifact": "pkg:pypi/sqlite-vec@0.1.9",
+      "declared_missing": [],
+      "id": "missing-wheel-notice"
+    },
+    {
+      "artifact": "deb:postgresql-16@16.15-0ubuntu0.24.04.1",
+      "id": "missing-loader-candidate",
+      "member": "usr/lib/postgresql/16/lib/llvmjit.so",
+      "needed": "libLLVM-17.so.1"
+    },
+    {
+      "id": "host-candidate-outside-roots",
+      "path": "/lib32/libc.so.6"
+    },
+    {
+      "id": "host-candidate-outside-roots",
+      "path": "/lib32/libdl.so.2"
+    },
+    {
+      "id": "host-candidate-outside-roots",
+      "path": "/lib32/libgcc_s.so.1"
+    },
+    {
+      "id": "host-candidate-outside-roots",
+      "path": "/lib32/libm.so.6"
+    },
+    {
+      "id": "host-candidate-outside-roots",
+      "path": "/lib32/libpthread.so.0"
+    },
+    {
+      "id": "host-candidate-outside-roots",
+      "path": "/lib32/librt.so.1"
+    },
+    {
+      "id": "host-candidate-outside-roots",
+      "path": "/lib32/libstdc++.so.6"
+    },
+    {
+      "detail": "ELF DT_NEEDED does not enumerate static libraries or prove source/build correspondence.",
+      "id": "static-vendored-source-correspondence"
+    },
+    {
+      "detail": "Only direct loader-cache candidates were inventoried; host transitive linkage and actual runtime linkage are unqualified.",
+      "id": "host-transitive-closure"
+    },
+    {
+      "detail": "Text and declarations are evidence, not obligation review or product distribution approval.",
+      "id": "license-distribution-acceptance"
+    },
+    {
+      "detail": "No advisory scan, complete SBOM, model, container, Deno/Pyodide/WASM or production qualification.",
+      "id": "outside-scope"
+    }
+  ],
+  "input_manifest": "input-hashes.json",
+  "limits": [
+    "Historical notices and advisory predicates are not legal or vulnerability clearance.",
+    "Host identities and hashes are historical; this task performs no live host inventory or candidate execution.",
+    "Direct loader-cache candidates do not prove runtime linkage, architecture applicability or recursive dependency closure.",
+    "Unknown versions, licenses and digests remain null. Unselected assets are not qualified.",
+    "Follow-up owner roles are bounded proposals for lead assignment, not evidence that work is assigned or accepted."
+  ],
+  "missing_environment_paths": [
+    {
+      "exists_at_task_1_1": false,
+      "exists_at_task_2_1": false,
+      "path": "/tmp/raggard-resume-02/candidate-venv/bin/python"
+    },
+    {
+      "exists_at_task_1_1": false,
+      "exists_at_task_2_1": false,
+      "path": "/tmp/raggard-resume-02/native-root"
+    },
+    {
+      "exists_at_task_1_1": false,
+      "exists_at_task_2_1": false,
+      "path": "/tmp/raggard-execution/lead/store-fixed-venv/bin/python"
+    },
+    {
+      "exists_at_task_1_1": false,
+      "exists_at_task_2_1": false,
+      "path": "/tmp/raggard-execution/lead/mcp-venv/bin/python"
+    }
+  ],
+  "native_member_hashes_and_resolution_candidates": {
+    "json_pointer": "/native_members",
+    "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+  },
+  "openspec_task": "rg-p0-deps:2.1",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "sbom": {
+    "bindings": {
+      "path": "docs/phase0/execution/resume-05/sbom/artifact-bindings.json"
+    },
+    "components": 71,
+    "evidence": {
+      "path": "docs/phase0/execution/resume-05/sbom/python-evaluation.cdx.json"
+    },
+    "scope": "Python distributions only; original export unmodified; hashes and licenses absent in exported components; adjacent bindings carry exact wheel hashes"
+  },
+  "schema_version": 1,
+  "scope": "Offline inventory and gap mapping only. All historical source evidence remains unchanged. No dependency acceptance.",
+  "selected_artifacts": [
+    {
+      "asset_id": "pkg:pypi/aiosqlite@0.22.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/0/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/3",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "aiosqlite-0.22.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "aiosqlite",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "aiosqlite-0.22.1.dist-info/licenses/LICENSE",
+          "sha256": "ab0c171dc3ef8bf325a84bb77d855421f2611335ddf6e08816b2922c4edc0f76"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "21c002eb13823fad740196c5a2e9d8e62f6243bd9e7e4a1f87fb5e44ecb4fceb",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/aiosqlite-0.22.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.22.1"
+    },
+    {
+      "asset_id": "pkg:pypi/annotated-doc@0.0.7",
+      "evidence": [
+        {
+          "json_pointer": "/packages/1/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/4",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "annotated-doc",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "annotated_doc-0.0.7.dist-info/licenses/LICENSE",
+          "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/annotated_doc-0.0.7-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.0.7"
+    },
+    {
+      "asset_id": "pkg:pypi/annotated-types@0.8.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/2/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/5",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "annotated-types",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "annotated_types-0.8.0.dist-info/licenses/LICENSE",
+          "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/annotated_types-0.8.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.8.0"
+    },
+    {
+      "asset_id": "pkg:pypi/anyio@4.16.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/3/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/6",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "anyio",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "anyio-4.16.0.dist-info/licenses/LICENSE",
+          "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/anyio-4.16.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "4.16.0"
+    },
+    {
+      "asset_id": "pkg:pypi/attrs@26.1.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/4/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/7",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "attrs",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "attrs-26.1.0.dist-info/licenses/LICENSE",
+          "sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/attrs-26.1.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "26.1.0"
+    },
+    {
+      "asset_id": "pkg:pypi/cachetools@8.0.5",
+      "evidence": [
+        {
+          "json_pointer": "/packages/5/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/8",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "cachetools-8.0.5-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "cachetools",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "cachetools-8.0.5.dist-info/licenses/LICENSE",
+          "sha256": "28c000b52b0ee27138a68ef778227e4057046e86b65f62f1cacb99b0cc49e0d2"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/cachetools-8.0.5-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "8.0.5"
+    },
+    {
+      "asset_id": "pkg:pypi/certifi@2026.11.20",
+      "evidence": [
+        {
+          "json_pointer": "/packages/6/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/9",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "certifi-2026.11.20-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "certifi",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/certifi-2026.11.20-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2026.11.20"
+    },
+    {
+      "asset_id": "pkg:pypi/cffi@2.1.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/7/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/10",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "cffi",
+      "native_members": [
+        "_cffi_backend.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "cffi-2.1.1.dist-info/licenses/LICENSE",
+          "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "vendored_paths": [],
+      "version": "2.1.1"
+    },
+    {
+      "asset_id": "pkg:pypi/charset-normalizer@3.5.3",
+      "evidence": [
+        {
+          "json_pointer": "/packages/8/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/11",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "charset-normalizer",
+      "native_members": [
+        "charset_normalizer/cd.cpython-312-x86_64-linux-gnu.so",
+        "charset_normalizer/md.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "charset_normalizer-3.5.3.dist-info/licenses/LICENSE",
+          "sha256": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "vendored_paths": [],
+      "version": "3.5.3"
+    },
+    {
+      "asset_id": "pkg:pypi/click@8.5.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/9/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/12",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "click",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "click-8.5.1.dist-info/licenses/LICENSE.txt",
+          "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/click-8.5.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "8.5.1"
+    },
+    {
+      "asset_id": "pkg:pypi/cloudpickle@3.1.3",
+      "evidence": [
+        {
+          "json_pointer": "/packages/10/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/13",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "cloudpickle",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "cloudpickle-3.1.3.dist-info/licenses/LICENSE",
+          "sha256": "3029ea34173e9fdc233ad315dc6b100bd1ea71f529b1c1af97664a272fdc55f5"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/cloudpickle-3.1.3-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "3.1.3"
+    },
+    {
+      "asset_id": "pkg:pypi/cryptography@51.0.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/11/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/14",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "cryptography",
+      "native_members": [
+        "cryptography/hazmat/bindings/_rust.abi3.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "cryptography-51.0.1.dist-info/licenses/LICENSE",
+          "sha256": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+        },
+        {
+          "member": "cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+          "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+        },
+        {
+          "member": "cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+          "sha256": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "vendored_paths": [],
+      "version": "51.0.1"
+    },
+    {
+      "asset_id": "pkg:pypi/diskcache@5.6.3",
+      "evidence": [
+        {
+          "json_pointer": "/packages/12/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/15",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "diskcache-5.6.3-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "diskcache",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "diskcache-5.6.3.dist-info/LICENSE",
+          "sha256": "583546baa3fd93607d845126570677a401f508e228b5044fefbc3949af179672"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "5e31b2d5fbad117cc363ebaf6b689474db18a1f6438bc82358b024abd4c2ca19",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/diskcache-5.6.3-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "5.6.3"
+    },
+    {
+      "asset_id": "pkg:pypi/distro@1.9.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/13/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/16",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "distro-1.9.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "distro",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "distro-1.9.0.dist-info/LICENSE",
+          "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/distro-1.9.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.9.0"
+    },
+    {
+      "asset_id": "pkg:pypi/dspy@3.5.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/14/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/17",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "dspy-3.5.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "dspy",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "dspy-3.5.0.dist-info/licenses/LICENSE",
+          "sha256": "fc84421fcf968a696680dacf66ad53db769f699f557690127c5ccb3f6358cfdb"
+        },
+        {
+          "member": "dspy/_vendor/lm15-LICENSE",
+          "sha256": "5a9f625c1a83ce680089a086910c4bb52c60900c93f6ab16d433e28f4ae0d558"
+        },
+        {
+          "member": "dspy/clients/model_metadata/LICENSE",
+          "sha256": "b170d6bf8e8835dd357e011681db028f4d51e2fb0ea892058f56e01fb39b8273"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+      "vendored_paths": [
+        "dspy"
+      ],
+      "version": "3.5.0"
+    },
+    {
+      "asset_id": "pkg:pypi/fastapi@0.165.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/15/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/18",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "fastapi-0.165.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "fastapi",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "fastapi-0.165.1.dist-info/licenses/LICENSE",
+          "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "67064692e45839910709f7d39e1ebaafcc7af022e3b2e1d3a80eea6baceb3c8b",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/fastapi-0.165.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.165.1"
+    },
+    {
+      "asset_id": "pkg:pypi/gepa@0.1.4",
+      "evidence": [
+        {
+          "json_pointer": "/packages/16/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/19",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "gepa-0.1.4-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "gepa",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "gepa-0.1.4.dist-info/licenses/LICENSE",
+          "sha256": "10c47467a961feb40adf3294fe27dd9cba79d4d1b7cf27173b1c34586d4126c3"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "12b971039599625c156d2231f6d72a29c31a22e9c237689459b5f1a3c353f532",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/gepa-0.1.4-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.1.4"
+    },
+    {
+      "asset_id": "pkg:pypi/h11@0.16.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/17/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/20",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "h11",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "h11-0.16.0.dist-info/licenses/LICENSE.txt",
+          "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/h11-0.16.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.16.0"
+    },
+    {
+      "asset_id": "pkg:pypi/httpcore@1.0.9",
+      "evidence": [
+        {
+          "json_pointer": "/packages/18/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/21",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "httpcore-1.0.9-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "httpcore",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+          "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/httpcore-1.0.9-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.0.9"
+    },
+    {
+      "asset_id": "pkg:pypi/httpcore2@2.18.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/19/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/22",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "httpcore2-2.18.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "httpcore2",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "httpcore2-2.18.0.dist-info/licenses/LICENSE.md",
+          "sha256": "c4df125c807b0613501e943a5c92496dd11d2c16604ce396097a8dde396304d9"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "6e41b9eb2ab5ec4a295cdb5aafe829bc927870fea18c08b68a59e38401727486",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/httpcore2-2.18.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2.18.0"
+    },
+    {
+      "asset_id": "pkg:pypi/httpx@0.29.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/20/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/23",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "httpx-0.29.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "httpx",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "httpx-0.29.0.dist-info/licenses/LICENSE.md",
+          "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/httpx-0.29.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.29.0"
+    },
+    {
+      "asset_id": "pkg:pypi/httpx2@2.18.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/21/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/24",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "httpx2-2.18.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "httpx2",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "httpx2-2.18.0.dist-info/licenses/LICENSE.md",
+          "sha256": "7e7d6dbaf7fe160d39fd6e84fd02c33cab96bcbea34d36998d545bceb4a19c30"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "38208e71fc37da11d103abdcfa47811d3c18eb0f4d1bcab87c7734fc8857e9bf",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/httpx2-2.18.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2.18.0"
+    },
+    {
+      "asset_id": "pkg:pypi/idna@3.21",
+      "evidence": [
+        {
+          "json_pointer": "/packages/22/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/25",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "idna-3.21-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "idna",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "idna-3.21.dist-info/licenses/LICENSE.md",
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/idna-3.21-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "3.21"
+    },
+    {
+      "asset_id": "pkg:pypi/json-repair@0.64.10",
+      "evidence": [
+        {
+          "json_pointer": "/packages/23/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/26",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "json_repair-0.64.10-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "json-repair",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "json_repair-0.64.10.dist-info/licenses/LICENSE",
+          "sha256": "c2b8d0a3c32136b34289c5ed31edcc1e64be7f1f00990935b9ef004308a2155f"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "4e2bc466cae5f6846b539d6c582f1346a6328f0a4894a7a05942a56bde10a4ea",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/json_repair-0.64.10-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.64.10"
+    },
+    {
+      "asset_id": "pkg:pypi/jsonpatch@1.48",
+      "evidence": [
+        {
+          "json_pointer": "/packages/24/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/27",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "jsonpatch-1.48-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "jsonpatch",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "jsonpatch-1.48.dist-info/licenses/LICENSE",
+          "sha256": "4393eb6733fa1e367f41769b382f4f1be7bf0daeb1e243ed92b3f5d8bafd236f"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "389f25f006940b7bc939c33ca0f6cf8875527dc70599520652a269040ce40b63",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/jsonpatch-1.48-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.48"
+    },
+    {
+      "asset_id": "pkg:pypi/jsonpointer@3.12",
+      "evidence": [
+        {
+          "json_pointer": "/packages/25/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/28",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "jsonpointer-3.12-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "jsonpointer",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "jsonpointer-3.12.dist-info/licenses/AUTHORS",
+          "sha256": "4d58319d0f59c87bef5b07b3fe4db0f19c2d7d5545b034c6bf7b57c89bbef57f"
+        },
+        {
+          "member": "jsonpointer-3.12.dist-info/licenses/LICENSE.txt",
+          "sha256": "d8b24f15d472885f788a2d6e985850f264627b86012a17bb242c83f310d907e5"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "89f391335ee2719ae72149e1bf30a4d4c7c5d92f15a3f53faa8d20cc7c6c7f19",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/jsonpointer-3.12-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "3.12"
+    },
+    {
+      "asset_id": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/26/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/29",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "jsonschema-specifications",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING",
+          "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2025.9.1"
+    },
+    {
+      "asset_id": "pkg:pypi/jsonschema@4.26.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/27/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/30",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "jsonschema-4.26.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "jsonschema",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "jsonschema-4.26.0.dist-info/licenses/COPYING",
+          "sha256": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/jsonschema-4.26.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "4.26.0"
+    },
+    {
+      "asset_id": "pkg:pypi/langchain-core@1.9.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/28/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/31",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "langchain_core-1.9.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "langchain-core",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "langchain_core-1.9.1.dist-info/licenses/LICENSE",
+          "sha256": "4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "e23990cb49cc5c0a608e635b69c9580f6a8f99dfe3d27e2722fac3e1afe65ff5",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/langchain_core-1.9.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.9.1"
+    },
+    {
+      "asset_id": "pkg:pypi/langchain-protocol@0.0.22",
+      "evidence": [
+        {
+          "json_pointer": "/packages/29/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/32",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "langchain_protocol-0.0.22-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "langchain-protocol",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "langchain_protocol-0.0.22.dist-info/licenses/LICENSE",
+          "sha256": "893e6e30275896912c21c77f9f7c112aba85fd985d05b26a29424cf7e511d177"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "d264998a507b735320c15a7b366051cbf41e21f771bea1b03a911f2c58af02e7",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/langchain_protocol-0.0.22-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.0.22"
+    },
+    {
+      "asset_id": "pkg:pypi/langgraph-checkpoint-postgres@3.1.3",
+      "evidence": [
+        {
+          "json_pointer": "/packages/30/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/33",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "langgraph-checkpoint-postgres",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "langgraph_checkpoint_postgres-3.1.3.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "3.1.3"
+    },
+    {
+      "asset_id": "pkg:pypi/langgraph-checkpoint-sqlite@3.1.2",
+      "evidence": [
+        {
+          "json_pointer": "/packages/31/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/34",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "langgraph_checkpoint_sqlite-3.1.2-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "langgraph-checkpoint-sqlite",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "langgraph_checkpoint_sqlite-3.1.2.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "249640b84efd4872585a9ce596a63c2593e543f748341791591aeaf4c878329c",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_checkpoint_sqlite-3.1.2-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "3.1.2"
+    },
+    {
+      "asset_id": "pkg:pypi/langgraph-checkpoint@4.3.2",
+      "evidence": [
+        {
+          "json_pointer": "/packages/32/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/35",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "langgraph_checkpoint-4.3.2-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "langgraph-checkpoint",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "langgraph_checkpoint-4.3.2.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "60e02eb2c2eefc4c22fb1549f1c90b85ce9617377604596c5f34fbd6af0bd6e9",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_checkpoint-4.3.2-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "4.3.2"
+    },
+    {
+      "asset_id": "pkg:pypi/langgraph-prebuilt@1.1.3",
+      "evidence": [
+        {
+          "json_pointer": "/packages/33/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/36",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "langgraph_prebuilt-1.1.3-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "langgraph-prebuilt",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "langgraph_prebuilt-1.1.3.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "7b55eb1c2004348b73b9af9e2f81e5f3eda47dcf13d885ccb4195538426c55ce",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_prebuilt-1.1.3-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.1.3"
+    },
+    {
+      "asset_id": "pkg:pypi/langgraph-sdk@0.4.14",
+      "evidence": [
+        {
+          "json_pointer": "/packages/34/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/37",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "langgraph_sdk-0.4.14-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "langgraph-sdk",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "langgraph_sdk-0.4.14.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "d47a6755890ae537aa80613a3138680ac77f5d256a2d3953af95a96328e6964d",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_sdk-0.4.14-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.4.14"
+    },
+    {
+      "asset_id": "pkg:pypi/langgraph@1.2.25",
+      "evidence": [
+        {
+          "json_pointer": "/packages/35/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/38",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "langgraph-1.2.25-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "langgraph",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "langgraph-1.2.25.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "0a715309a4b379e5006f0bd0226f8c11cf7d8a18e09c5dbaed82d153d639965c",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph-1.2.25-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.2.25"
+    },
+    {
+      "asset_id": "pkg:pypi/langsmith@0.16.8",
+      "evidence": [
+        {
+          "json_pointer": "/packages/36/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/39",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "langsmith-0.16.8-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "langsmith",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "langsmith-0.16.8.dist-info/licenses/LICENSE",
+          "sha256": "b309deba813e5bef2c128236a105d0eb74197aaf4ede3861730bdc0e5c5edfbb"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "f19eff665883d8395938fa42dfc714b4eaa70ad5ed2a2ff4f8615fabb1d2babb",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/langsmith-0.16.8-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.16.8"
+    },
+    {
+      "asset_id": "pkg:pypi/mcp-types@2.3.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/37/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/40",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "mcp_types-2.3.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "mcp-types",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "mcp_types-2.3.0.dist-info/licenses/LICENSE",
+          "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/mcp_types-2.3.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2.3.0"
+    },
+    {
+      "asset_id": "pkg:pypi/mcp@2.3.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/38/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/41",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "mcp-2.3.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "mcp",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "mcp-2.3.0.dist-info/licenses/LICENSE",
+          "sha256": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/mcp-2.3.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2.3.0"
+    },
+    {
+      "asset_id": "pkg:pypi/opentelemetry-api@1.46.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/39/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/42",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "opentelemetry_api-1.46.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "opentelemetry-api",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "opentelemetry_api-1.46.1.dist-info/licenses/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/opentelemetry_api-1.46.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.46.1"
+    },
+    {
+      "asset_id": "pkg:pypi/orjson@3.13.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/40/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/43",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "orjson",
+      "native_members": [
+        "orjson/orjson.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "orjson-3.13.0.dist-info/licenses/LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "orjson-3.13.0.dist-info/licenses/LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "member": "orjson-3.13.0.dist-info/licenses/LICENSE-MPL-2.0",
+          "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "vendored_paths": [],
+      "version": "3.13.0"
+    },
+    {
+      "asset_id": "pkg:pypi/ormsgpack@1.13.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/41/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/44",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "ormsgpack",
+      "native_members": [
+        "ormsgpack/ormsgpack.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "ormsgpack-1.13.1.dist-info/licenses/LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "member": "ormsgpack-1.13.1.dist-info/licenses/LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "f817950f3c268af028bcd764a7d9c7c9743f358d00f34ea0962a9dbfee3b3889",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "vendored_paths": [],
+      "version": "1.13.1"
+    },
+    {
+      "asset_id": "pkg:pypi/packaging@26.4",
+      "evidence": [
+        {
+          "json_pointer": "/packages/42/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/45",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "packaging",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "packaging-26.4.dist-info/licenses/LICENSE",
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "member": "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "member": "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/packaging-26.4-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "26.4"
+    },
+    {
+      "asset_id": "pkg:pypi/psycopg-pool@3.3.3",
+      "evidence": [
+        {
+          "json_pointer": "/packages/43/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/46",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "psycopg_pool-3.3.3-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "psycopg-pool",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "psycopg_pool-3.3.3.dist-info/licenses/LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "3.3.3"
+    },
+    {
+      "asset_id": "pkg:pypi/psycopg@3.3.9",
+      "evidence": [
+        {
+          "json_pointer": "/packages/44/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/47",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "psycopg-3.3.9-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "psycopg",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "psycopg-3.3.9.dist-info/licenses/LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "3.3.9"
+    },
+    {
+      "asset_id": "pkg:pypi/pycparser@3.12",
+      "evidence": [
+        {
+          "json_pointer": "/packages/45/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/48",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "pycparser-3.12-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "pycparser",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "pycparser-3.12.dist-info/licenses/LICENSE",
+          "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/pycparser-3.12-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "3.12"
+    },
+    {
+      "asset_id": "pkg:pypi/pydantic-core@2.50.5",
+      "evidence": [
+        {
+          "json_pointer": "/packages/46/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/49",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "pydantic_core",
+      "native_members": [
+        "pydantic_core/_pydantic_core.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+          "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "vendored_paths": [],
+      "version": "2.50.5"
+    },
+    {
+      "asset_id": "pkg:pypi/pydantic@2.14.4",
+      "evidence": [
+        {
+          "json_pointer": "/packages/47/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/50",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "pydantic-2.14.4-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "pydantic",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "pydantic-2.14.4.dist-info/licenses/LICENSE",
+          "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/pydantic-2.14.4-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2.14.4"
+    },
+    {
+      "asset_id": "pkg:pypi/pyjwt@2.15.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/48/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/51",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "pyjwt-2.15.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "PyJWT",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst",
+          "sha256": "925ce43461029eedbf558ec0b7cf7fc4b045def5120ebb97937c70814071cf07"
+        },
+        {
+          "member": "pyjwt-2.15.1.dist-info/licenses/LICENSE",
+          "sha256": "797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/pyjwt-2.15.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2.15.1"
+    },
+    {
+      "asset_id": "pkg:pypi/python-multipart@0.0.34",
+      "evidence": [
+        {
+          "json_pointer": "/packages/49/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/52",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "python_multipart-0.0.34-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "python-multipart",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "python_multipart-0.0.34.dist-info/licenses/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/python_multipart-0.0.34-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.0.34"
+    },
+    {
+      "asset_id": "pkg:pypi/pyyaml@6.0.4",
+      "evidence": [
+        {
+          "json_pointer": "/packages/50/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/53",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "PyYAML",
+      "native_members": [
+        "yaml/_yaml.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "pyyaml-6.0.4.dist-info/licenses/LICENSE",
+          "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "vendored_paths": [],
+      "version": "6.0.4"
+    },
+    {
+      "asset_id": "pkg:pypi/referencing@0.37.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/51/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/54",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "referencing-0.37.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "referencing",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "referencing-0.37.0.dist-info/licenses/COPYING",
+          "sha256": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/referencing-0.37.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.37.0"
+    },
+    {
+      "asset_id": "pkg:pypi/regex@2026.12.2",
+      "evidence": [
+        {
+          "json_pointer": "/packages/52/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/55",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "regex-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "regex",
+      "native_members": [
+        "regex/_regex.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "regex-2026.12.2.dist-info/licenses/LICENSE.txt",
+          "sha256": "bff55ef4cdcc8c14ce259f8e8ab60e264418440d6335f4dc138273fbd506144d"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "0f936d294db51e03444eebf1f59b7293ee37d8293d876ed82032a4214667701c",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/regex-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "vendored_paths": [],
+      "version": "2026.12.2"
+    },
+    {
+      "asset_id": "pkg:pypi/requests-toolbelt@1.0.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/53/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/56",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "requests_toolbelt-1.0.0-py2.py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "requests-toolbelt",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "requests_toolbelt-1.0.0.dist-info/AUTHORS.rst",
+          "sha256": "57df198f62c9098aac95c9b8ec1f0b8efc024080f61d5a0ed89ef4c5da3cf031"
+        },
+        {
+          "member": "requests_toolbelt-1.0.0.dist-info/LICENSE",
+          "sha256": "1f8cf8bdacd98ed6d36d0fec0c07f7765acebd6e81205962ab5146023b3c858d"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "cccfdd665f0a24fcf4726e690f65639d272bb0637b9b92dfd91a5568ccf6bd06",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/requests_toolbelt-1.0.0-py2.py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.0.0"
+    },
+    {
+      "asset_id": "pkg:pypi/requests@2.34.2",
+      "evidence": [
+        {
+          "json_pointer": "/packages/54/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/57",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "requests",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "requests-2.34.2.dist-info/licenses/LICENSE",
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+        },
+        {
+          "member": "requests-2.34.2.dist-info/licenses/NOTICE",
+          "sha256": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/requests-2.34.2-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2.34.2"
+    },
+    {
+      "asset_id": "pkg:pypi/rpds-py@2026.9.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/55/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/58",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "rpds-py",
+      "native_members": [
+        "rpds/rpds.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "rpds_py-2026.9.1.dist-info/licenses/LICENSE",
+          "sha256": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "vendored_paths": [],
+      "version": "2026.9.1"
+    },
+    {
+      "asset_id": "pkg:pypi/sniffio@1.3.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/56/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/59",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "sniffio-1.3.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "sniffio",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "sniffio-1.3.1.dist-info/LICENSE",
+          "sha256": "652c878488d1456361e08c3f8607fd7ba59892a14103d15cce4ff93c85b5cc8b"
+        },
+        {
+          "member": "sniffio-1.3.1.dist-info/LICENSE.APACHE2",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "member": "sniffio-1.3.1.dist-info/LICENSE.MIT",
+          "sha256": "3e6dae555eb92787fc82d1d48355677f454c7f65aeb38d3f9e72bf9a3daf034b"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/sniffio-1.3.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.3.1"
+    },
+    {
+      "asset_id": "pkg:pypi/sqlite-vec@0.1.9",
+      "evidence": [
+        {
+          "json_pointer": "/packages/57/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/60",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-SQLITE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "missing",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "sqlite-vec",
+      "native_members": [
+        "sqlite_vec/vec0.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+      "vendored_paths": [],
+      "version": "0.1.9"
+    },
+    {
+      "asset_id": "pkg:pypi/sse-starlette@3.7.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/58/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/61",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "sse_starlette-3.7.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "sse-starlette",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "sse_starlette-3.7.1.dist-info/licenses/AUTHORS",
+          "sha256": "c2ff63d2ecf128bbda8ab1b2016830a5da124202fbb97168685bb9946aed3f1a"
+        },
+        {
+          "member": "sse_starlette-3.7.1.dist-info/licenses/LICENSE",
+          "sha256": "80af6bfccbebd2c14d4aab96695cab9950e177190cc80f5ef819e99996883e8e"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/sse_starlette-3.7.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "3.7.1"
+    },
+    {
+      "asset_id": "pkg:pypi/starlette@1.10.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/59/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/62",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "starlette-1.10.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "starlette",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "starlette-1.10.0.dist-info/licenses/LICENSE.md",
+          "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/starlette-1.10.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "1.10.0"
+    },
+    {
+      "asset_id": "pkg:pypi/tenacity@9.2.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/60/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/63",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "tenacity-9.2.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "tenacity",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "tenacity-9.2.1.dist-info/licenses/LICENSE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/tenacity-9.2.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "9.2.1"
+    },
+    {
+      "asset_id": "pkg:pypi/tqdm@4.70.1",
+      "evidence": [
+        {
+          "json_pointer": "/packages/61/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/64",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "tqdm-4.70.1-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "tqdm",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "tqdm-4.70.1.dist-info/licenses/LICENCE",
+          "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/tqdm-4.70.1-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "4.70.1"
+    },
+    {
+      "asset_id": "pkg:pypi/truststore@0.10.5",
+      "evidence": [
+        {
+          "json_pointer": "/packages/62/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/65",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "truststore-0.10.5-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "truststore",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "truststore-0.10.5.dist-info/licenses/LICENSE",
+          "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/truststore-0.10.5-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.10.5"
+    },
+    {
+      "asset_id": "pkg:pypi/typing-extensions@4.16.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/63/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/66",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "typing-extensions",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/typing_extensions-4.16.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "4.16.0"
+    },
+    {
+      "asset_id": "pkg:pypi/typing-inspection@0.4.5",
+      "evidence": [
+        {
+          "json_pointer": "/packages/64/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/67",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "typing-inspection",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+          "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/typing_inspection-0.4.5-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.4.5"
+    },
+    {
+      "asset_id": "pkg:pypi/urllib3@2.8.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/65/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/68",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "urllib3-2.8.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "urllib3",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "urllib3-2.8.0.dist-info/licenses/LICENSE.txt",
+          "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/urllib3-2.8.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "2.8.0"
+    },
+    {
+      "asset_id": "pkg:pypi/uuid-utils@0.20.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/66/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/69",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "uuid-utils",
+      "native_members": [
+        "uuid_utils/_uuid_utils.abi3.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "uuid_utils-0.20.0.dist-info/licenses/LICENSE.md",
+          "sha256": "0c47f52b4c484bd04c78e7c969542eea31afe644f587f3b8a8ccce86352c6046"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "ffa0842a682f65b565befbfcf792b7b029edfb3cffaeb8dc382c458f49980591",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "vendored_paths": [],
+      "version": "0.20.0"
+    },
+    {
+      "asset_id": "pkg:pypi/uvicorn@0.55.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/67/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/70",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "uvicorn-0.55.0-py3-none-any.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "uvicorn",
+      "native_members": [],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "uvicorn-0.55.0.dist-info/licenses/LICENSE.md",
+          "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/uvicorn-0.55.0-py3-none-any.whl",
+      "vendored_paths": [],
+      "version": "0.55.0"
+    },
+    {
+      "asset_id": "pkg:pypi/websockets@17.4",
+      "evidence": [
+        {
+          "json_pointer": "/packages/68/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/71",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "websockets",
+      "native_members": [
+        "websockets/speedups.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "websockets-17.4.dist-info/licenses/LICENSE",
+          "sha256": "3d6a0c050d8bec52fabad502e45fb25bd02bcadbd70dea34d447b6a0ff4e6da8"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "9ae1429ee9e52b139167ed0169757806a27ed7307e942e8c62037a9184e9843b",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "vendored_paths": [],
+      "version": "17.4"
+    },
+    {
+      "asset_id": "pkg:pypi/xxhash@4.1.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/69/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/72",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "xxhash",
+      "native_members": [
+        "xxhash/_xxhash.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "xxhash-4.1.0.dist-info/licenses/LICENSE",
+          "sha256": "b76e99529f3e47372029e11914a8f4b95d6313463ed5a1a5c9afe96c3e015114"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "vendored_paths": [],
+      "version": "4.1.0"
+    },
+    {
+      "asset_id": "pkg:pypi/zstandard@0.26.0",
+      "evidence": [
+        {
+          "json_pointer": "/packages/70/artifacts/0",
+          "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json"
+        },
+        {
+          "json_pointer": "/artifacts/73",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "gap_ids": [
+        "G-WHEEL",
+        "G-RESTORE",
+        "G-VENDOR"
+      ],
+      "historical_license_evidence_status": "present_unreviewed",
+      "historical_record_validation": "verified",
+      "kind": "selected_evaluation_wheel",
+      "license_approval": "unreviewed",
+      "name": "zstandard",
+      "native_members": [
+        "zstandard/_cffi.cpython-312-x86_64-linux-gnu.so",
+        "zstandard/backend_c.cpython-312-x86_64-linux-gnu.so"
+      ],
+      "native_vendored_closure": "unreviewed",
+      "notice_members": [
+        {
+          "member": "zstandard-0.26.0.dist-info/licenses/LICENSE",
+          "sha256": "788fe85e53724a40b299051c4abc9cf74d42b27e7968325b80891c25f79adb4b"
+        }
+      ],
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "9ee8f2c780ebbb80bc8e801f27a75d47a9472a278fc2135cca7cec4656e53b34",
+      "temporary_path": "/tmp/raggard-resume-02/artifacts/wheels/zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "vendored_paths": [],
+      "version": "0.26.0"
+    },
+    {
+      "architecture": "amd64",
+      "asset_id": "deb:libpq5@16.15-0ubuntu0.24.04.1",
+      "evidence": [
+        {
+          "json_pointer": "/records/0",
+          "path": "docs/phase0/execution/resume-02/native-artifacts.json"
+        },
+        {
+          "json_pointer": "/artifacts/0",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "gap_ids": [
+        "G-NATIVE",
+        "G-VENDOR",
+        "G-RESTORE"
+      ],
+      "kind": "selected_evaluation_native_archive",
+      "license_approval": "unreviewed",
+      "name": "libpq5",
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+      "source_package": "postgresql-16",
+      "temporary_path": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    },
+    {
+      "architecture": "amd64",
+      "asset_id": "deb:postgresql-16@16.15-0ubuntu0.24.04.1",
+      "evidence": [
+        {
+          "json_pointer": "/records/1",
+          "path": "docs/phase0/execution/resume-02/native-artifacts.json"
+        },
+        {
+          "json_pointer": "/artifacts/1",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "gap_ids": [
+        "G-NATIVE",
+        "G-VENDOR",
+        "G-RESTORE",
+        "G-PG",
+        "G-LLVM"
+      ],
+      "kind": "selected_evaluation_native_archive",
+      "license_approval": "unreviewed",
+      "name": "postgresql-16",
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+      "source_package": "postgresql-16",
+      "temporary_path": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    },
+    {
+      "architecture": "amd64",
+      "asset_id": "deb:postgresql-client-16@16.15-0ubuntu0.24.04.1",
+      "evidence": [
+        {
+          "json_pointer": "/records/2",
+          "path": "docs/phase0/execution/resume-02/native-artifacts.json"
+        },
+        {
+          "json_pointer": "/artifacts/2",
+          "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+        }
+      ],
+      "filename": "postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "gap_ids": [
+        "G-NATIVE",
+        "G-VENDOR",
+        "G-RESTORE"
+      ],
+      "kind": "selected_evaluation_native_archive",
+      "license_approval": "unreviewed",
+      "name": "postgresql-client-16",
+      "payload_present_at_task_1_1": false,
+      "payload_present_at_task_2_1": false,
+      "qualification": "not_granted",
+      "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+      "source_package": "postgresql-16",
+      "temporary_path": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "version": "16.15-0ubuntu0.24.04.1"
+    }
+  ],
+  "task_id": "RG-P0-DEPS-OPENSpec-2.1-ASSET-MATRIX",
+  "unknown_or_unselected_assets": [
+    {
+      "asset_family": "Deno/Pyodide/WASM runtime artifacts",
+      "evidence": [
+        {
+          "path": "eval/manifests/dependencies.json"
+        }
+      ],
+      "gap_ids": [
+        "G-RUNTIME"
+      ],
+      "license": null,
+      "qualification": "not_granted",
+      "selection_status": "not_frozen_in_reviewed_evidence",
+      "sha256_or_image_digest": null,
+      "version": null
+    },
+    {
+      "asset_family": "Target Python and OS runtime artifact set",
+      "evidence": [
+        {
+          "path": "ARCHITECTURE.md"
+        }
+      ],
+      "gap_ids": [
+        "G-RUNTIME"
+      ],
+      "license": null,
+      "qualification": "not_granted",
+      "selection_status": "not_frozen_in_reviewed_evidence",
+      "sha256_or_image_digest": null,
+      "version": null
+    },
+    {
+      "asset_family": "Model and associated tokenizer/configuration artifacts or hosted revision",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/resume-05/handoff-state.json"
+        }
+      ],
+      "gap_ids": [
+        "G-MODEL"
+      ],
+      "license": null,
+      "qualification": "not_granted",
+      "selection_status": "not_frozen_in_reviewed_evidence",
+      "sha256_or_image_digest": null,
+      "version": null
+    },
+    {
+      "asset_family": "Embedding artifacts and configuration",
+      "evidence": [
+        {
+          "path": "docs/phase0/execution/resume-05/handoff-state.json"
+        }
+      ],
+      "gap_ids": [
+        "G-MODEL"
+      ],
+      "license": null,
+      "qualification": "not_granted",
+      "selection_status": "not_frozen_in_reviewed_evidence",
+      "sha256_or_image_digest": null,
+      "version": null
+    },
+    {
+      "asset_family": "Container images, layers and service artifacts",
+      "evidence": [
+        {
+          "path": "eval/manifests/dependencies.json"
+        }
+      ],
+      "gap_ids": [
+        "G-IMAGE"
+      ],
+      "license": null,
+      "qualification": "not_granted",
+      "selection_status": "not_frozen_in_reviewed_evidence",
+      "sha256_or_image_digest": null,
+      "version": null
+    }
+  ],
+  "vendored_declarations": [
+    {
+      "artifact": "pkg:pypi/dspy@3.5.0",
+      "bytes": 787,
+      "correspondence_status": "wheel_declaration_only",
+      "license_approval": "unreviewed",
+      "member": "dspy/_vendor/lm15-provenance.txt",
+      "provenance_text": "source=https://github.com/cmpnd-ai/lm15-python.git\nversion=2.2.0\ncommit=60c20d15dd29e1ff94e3d75ced147a0ae73feaa3\ncontract=9d8e1cecd30387e04b129f168ab156c04adf9745\nsplit=140a29857a9f433c45a47383ce8495c0775915be\nupstream_tag=v2.2.0\nupstream_commit=b30ff1f638b2993415c3b697152245f82bbb1e25\npatches=2a56bb6d6e389a67e7f13cf18a61c30d842a6e52,3060df87e722a988457a8cde6e1a74fa976ea4cb,fe870dd158d8aacc274e4c7270765d11405501b3,1aaf895e09ab3a8731d8963fb47887091d75b2bc,bf623be4adca65e108229835aca7c1a3efb7fc29,508e267d1cc230e86fbb940f52df875465e12bf7,54a445cd4af24c2d838fa1a5ebcd26315e19abbf,12d378bf3acdcdf5ed01a2c65226c0ac8371614b,79d63701886dd424f0e46283774613b310137b89,36507e1d74bf62b4ab34057c52f7309681ad3e62,cbe1af0324f75285a617960658bdb618b8d06d4a,36285881048bdd258f901b4df697645a6b5b7f89\n",
+      "sha256": "cd9ef7e9e31c1b6dc46fc2d3dacc794b93a039fd230df7f3115e2af5eeb513d1"
+    },
+    {
+      "artifact": "pkg:pypi/dspy@3.5.0",
+      "bytes": 375,
+      "correspondence_status": "wheel_declaration_only",
+      "license_approval": "unreviewed",
+      "member": "dspy/clients/model_metadata/provenance.json",
+      "provenance_text": "{\n  \"source\": \"https://files.pythonhosted.org/packages/2a/8e/45520278f600465f8e3d155e604ba17b4a10688e7be45260f8c0f673591b/litellm-1.108.3-cp310-abi3-macosx_10_12_x86_64.whl\",\n  \"version\": \"1.108.3\",\n  \"wheel_sha256\": \"8267641fce3803bb7a56bd6ff046d4919bbd079c96c9d9c1c4c43fdf96d5244c\",\n  \"snapshot_sha256\": \"88c7b1aca7842e08f2e38b29b90b735c753c82b159ef946b1788066fd596eb49\"\n}\n",
+      "sha256": "0c96b4818caef8f10fb35feaa6dc4271455b6cb5572af6229a628987600ebfd9"
+    }
+  ],
+  "vendored_declarations_evidence": {
+    "json_pointer": "/vendored_components",
+    "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json"
+  }
+}

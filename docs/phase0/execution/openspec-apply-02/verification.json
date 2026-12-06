@@ -1,0 +1,29 @@
+{
+  "scope": "Document consistency; no candidate tests",
+  "checks": [
+    {
+      "cmd": "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+      "chunk_id": "561675",
+      "wall_time_seconds": 0.173786784,
+      "exit_code": 0,
+      "original_token_count": 8,
+      "output": "Change 'rg-p0-deps' is valid\n"
+    },
+    {
+      "cmd": "python3 -I -B scripts/verify_planning.py",
+      "chunk_id": "0690f3",
+      "wall_time_seconds": 0.010991424,
+      "exit_code": 0,
+      "original_token_count": 54,
+      "output": "PASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n"
+    },
+    {
+      "cmd": "git diff --check",
+      "chunk_id": "cef21c",
+      "wall_time_seconds": 0.000012663,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ]
+}

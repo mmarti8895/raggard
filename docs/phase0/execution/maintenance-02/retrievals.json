@@ -1,0 +1,1367 @@
+{
+  "activity_cutoff": "2026-06-09T04:19:19.681Z",
+  "requests": [
+    {
+      "id": "fastapi-repo",
+      "url": "https://api.github.com/repos/fastapi/fastapi",
+      "retrieved_at_utc": "2026-12-06T04:14:02.047Z",
+      "file": "sources/fastapi-repo.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "fastapi-releases",
+      "url": "https://api.github.com/repos/fastapi/fastapi/releases?per_page=3",
+      "retrieved_at_utc": "2026-12-06T04:14:02.056Z",
+      "file": "sources/fastapi-releases.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "pydantic-repo",
+      "url": "https://api.github.com/repos/pydantic/pydantic",
+      "retrieved_at_utc": "2026-12-06T04:14:02.021Z",
+      "file": "sources/pydantic-repo.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "pydantic-releases",
+      "url": "https://api.github.com/repos/pydantic/pydantic/releases?per_page=3",
+      "retrieved_at_utc": "2026-12-06T04:14:02.005Z",
+      "file": "sources/pydantic-releases.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "psycopg-repo",
+      "url": "https://api.github.com/repos/psycopg/psycopg",
+      "retrieved_at_utc": "2026-12-06T04:14:01.989Z",
+      "file": "sources/psycopg-repo.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "psycopg-releases",
+      "url": "https://api.github.com/repos/psycopg/psycopg/releases?per_page=3",
+      "retrieved_at_utc": "2026-12-06T04:14:01.988Z",
+      "file": "sources/psycopg-releases.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "diskcache-repo",
+      "url": "https://api.github.com/repos/grantjenks/python-diskcache",
+      "retrieved_at_utc": "2026-12-06T04:14:01.539Z",
+      "file": "sources/diskcache-repo.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "diskcache-releases",
+      "url": "https://api.github.com/repos/grantjenks/python-diskcache/releases?per_page=3",
+      "retrieved_at_utc": "2026-12-06T04:14:02.020Z",
+      "file": "sources/diskcache-releases.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "sqlite-vec-repo",
+      "url": "https://api.github.com/repos/asg017/sqlite-vec",
+      "retrieved_at_utc": "2026-12-06T04:14:01.992Z",
+      "file": "sources/sqlite-vec-repo.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "sqlite-vec-releases",
+      "url": "https://api.github.com/repos/asg017/sqlite-vec/releases?per_page=3",
+      "retrieved_at_utc": "2026-12-06T04:14:02.101Z",
+      "file": "sources/sqlite-vec-releases.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "otel-repo",
+      "url": "https://api.github.com/repos/open-telemetry/opentelemetry-python",
+      "retrieved_at_utc": "2026-12-06T04:14:02.126Z",
+      "file": "sources/otel-repo.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "otel-releases",
+      "url": "https://api.github.com/repos/open-telemetry/opentelemetry-python/releases?per_page=3",
+      "retrieved_at_utc": "2026-12-06T04:14:02.024Z",
+      "file": "sources/otel-releases.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "fastapi-issue-16871",
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16871",
+      "retrieved_at_utc": "2026-12-06T04:14:43.736Z",
+      "file": "sources/fastapi-issue-16871.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "fastapi-issue-16871-comments",
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16871/comments?per_page=100",
+      "retrieved_at_utc": "2026-12-06T04:14:43.699Z",
+      "file": "sources/fastapi-issue-16871-comments.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "fastapi-issue-16823",
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16823",
+      "retrieved_at_utc": "2026-12-06T04:14:43.786Z",
+      "file": "sources/fastapi-issue-16823.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "fastapi-issue-16823-comments",
+      "url": "https://api.github.com/repos/fastapi/fastapi/issues/16823/comments?per_page=100",
+      "retrieved_at_utc": "2026-12-06T04:14:43.829Z",
+      "file": "sources/fastapi-issue-16823-comments.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "pydantic-issue-14203",
+      "url": "https://api.github.com/repos/pydantic/pydantic/issues/14203",
+      "retrieved_at_utc": "2026-12-06T04:14:43.759Z",
+      "file": "sources/pydantic-issue-14203.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "pydantic-issue-14203-comments",
+      "url": "https://api.github.com/repos/pydantic/pydantic/issues/14203/comments?per_page=100",
+      "retrieved_at_utc": "2026-12-06T04:14:43.692Z",
+      "file": "sources/pydantic-issue-14203-comments.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "pydantic-issue-14431",
+      "url": "https://api.github.com/repos/pydantic/pydantic/issues/14431",
+      "retrieved_at_utc": "2026-12-06T04:14:43.821Z",
+      "file": "sources/pydantic-issue-14431.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "pydantic-issue-14431-comments",
+      "url": "https://api.github.com/repos/pydantic/pydantic/issues/14431/comments?per_page=100",
+      "retrieved_at_utc": "2026-12-06T04:14:43.715Z",
+      "file": "sources/pydantic-issue-14431-comments.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "psycopg-issue-1530",
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1530",
+      "retrieved_at_utc": "2026-12-06T04:14:43.749Z",
+      "file": "sources/psycopg-issue-1530.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "psycopg-issue-1530-comments",
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1530/comments?per_page=100",
+      "retrieved_at_utc": "2026-12-06T04:14:43.763Z",
+      "file": "sources/psycopg-issue-1530-comments.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "psycopg-issue-1502",
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1502",
+      "retrieved_at_utc": "2026-12-06T04:14:43.746Z",
+      "file": "sources/psycopg-issue-1502.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "psycopg-issue-1502-comments",
+      "url": "https://api.github.com/repos/psycopg/psycopg/issues/1502/comments?per_page=100",
+      "retrieved_at_utc": "2026-12-06T04:14:43.729Z",
+      "file": "sources/psycopg-issue-1502-comments.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "diskcache-issue-392",
+      "url": "https://api.github.com/repos/grantjenks/python-diskcache/issues/392",
+      "retrieved_at_utc": "2026-12-06T04:14:43.703Z",
+      "file": "sources/diskcache-issue-392.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "diskcache-issue-392-comments",
+      "url": "https://api.github.com/repos/grantjenks/python-diskcache/issues/392/comments?per_page=100",
+      "retrieved_at_utc": "2026-12-06T04:14:43.686Z",
+      "file": "sources/diskcache-issue-392-comments.json",
+      "method": "GitHub connector GET; stored structured JSON content"
+    },
+    {
+      "id": "agronholm__anyio-repo",
+      "url": "https://api.github.com/repos/agronholm/anyio",
+      "upstream": "agronholm/anyio",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.161Z",
+      "file": "sources/agronholm__anyio-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "agronholm__anyio-commits",
+      "url": "https://api.github.com/repos/agronholm/anyio/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "agronholm/anyio",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.678Z",
+      "file": "sources/agronholm__anyio-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "aminalaee__uuid-utils-repo",
+      "url": "https://api.github.com/repos/aminalaee/uuid-utils",
+      "upstream": "aminalaee/uuid-utils",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.080Z",
+      "file": "sources/aminalaee__uuid-utils-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "aminalaee__uuid-utils-commits",
+      "url": "https://api.github.com/repos/aminalaee/uuid-utils/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "aminalaee/uuid-utils",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.640Z",
+      "file": "sources/aminalaee__uuid-utils-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "annotated-types__annotated-types-repo",
+      "url": "https://api.github.com/repos/annotated-types/annotated-types",
+      "upstream": "annotated-types/annotated-types",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.196Z",
+      "file": "sources/annotated-types__annotated-types-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "annotated-types__annotated-types-commits",
+      "url": "https://api.github.com/repos/annotated-types/annotated-types/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "annotated-types/annotated-types",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.180Z",
+      "file": "sources/annotated-types__annotated-types-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "asg017__sqlite-vec-commits",
+      "url": "https://api.github.com/repos/asg017/sqlite-vec/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "asg017/sqlite-vec",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.185Z",
+      "file": "sources/asg017__sqlite-vec-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "certifi__python-certifi-repo",
+      "url": "https://api.github.com/repos/certifi/python-certifi",
+      "upstream": "certifi/python-certifi",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.199Z",
+      "file": "sources/certifi__python-certifi-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "certifi__python-certifi-commits",
+      "url": "https://api.github.com/repos/certifi/python-certifi/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "certifi/python-certifi",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.410Z",
+      "file": "sources/certifi__python-certifi-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "cloudpipe__cloudpickle-repo",
+      "url": "https://api.github.com/repos/cloudpipe/cloudpickle",
+      "upstream": "cloudpipe/cloudpickle",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.213Z",
+      "file": "sources/cloudpipe__cloudpickle-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "cloudpipe__cloudpickle-commits",
+      "url": "https://api.github.com/repos/cloudpipe/cloudpickle/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "cloudpipe/cloudpickle",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.463Z",
+      "file": "sources/cloudpipe__cloudpickle-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "crate-py__rpds-repo",
+      "url": "https://api.github.com/repos/crate-py/rpds",
+      "upstream": "crate-py/rpds",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.231Z",
+      "file": "sources/crate-py__rpds-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "crate-py__rpds-commits",
+      "url": "https://api.github.com/repos/crate-py/rpds/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "crate-py/rpds",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.703Z",
+      "file": "sources/crate-py__rpds-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "eliben__pycparser-repo",
+      "url": "https://api.github.com/repos/eliben/pycparser",
+      "upstream": "eliben/pycparser",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.180Z",
+      "file": "sources/eliben__pycparser-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "eliben__pycparser-commits",
+      "url": "https://api.github.com/repos/eliben/pycparser/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "eliben/pycparser",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.484Z",
+      "file": "sources/eliben__pycparser-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "encode__httpcore-repo",
+      "url": "https://api.github.com/repos/encode/httpcore",
+      "upstream": "encode/httpcore",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.405Z",
+      "file": "sources/encode__httpcore-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "encode__httpcore-commits",
+      "url": "https://api.github.com/repos/encode/httpcore/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "encode/httpcore",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.311Z",
+      "file": "sources/encode__httpcore-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "encode__httpx-repo",
+      "url": "https://api.github.com/repos/encode/httpx",
+      "upstream": "encode/httpx",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.405Z",
+      "file": "sources/encode__httpx-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "encode__httpx-commits",
+      "url": "https://api.github.com/repos/encode/httpx/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "encode/httpx",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.412Z",
+      "file": "sources/encode__httpx-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "fastapi__annotated-doc-repo",
+      "url": "https://api.github.com/repos/fastapi/annotated-doc",
+      "upstream": "fastapi/annotated-doc",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.466Z",
+      "file": "sources/fastapi__annotated-doc-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "fastapi__annotated-doc-commits",
+      "url": "https://api.github.com/repos/fastapi/annotated-doc/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "fastapi/annotated-doc",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.631Z",
+      "file": "sources/fastapi__annotated-doc-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "fastapi__fastapi-commits",
+      "url": "https://api.github.com/repos/fastapi/fastapi/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "fastapi/fastapi",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.692Z",
+      "file": "sources/fastapi__fastapi-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "gepa-ai__gepa-repo",
+      "url": "https://api.github.com/repos/gepa-ai/gepa",
+      "upstream": "gepa-ai/gepa",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:20.363Z",
+      "file": "sources/gepa-ai__gepa-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "gepa-ai__gepa-commits",
+      "url": "https://api.github.com/repos/gepa-ai/gepa/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "gepa-ai/gepa",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:20.604Z",
+      "file": "sources/gepa-ai__gepa-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "grantjenks__python-diskcache-commits",
+      "url": "https://api.github.com/repos/grantjenks/python-diskcache/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "grantjenks/python-diskcache",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:34.671Z",
+      "file": "sources/grantjenks__python-diskcache-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "ifduyue__python-xxhash-repo",
+      "url": "https://api.github.com/repos/ifduyue/python-xxhash",
+      "upstream": "ifduyue/python-xxhash",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.677Z",
+      "file": "sources/ifduyue__python-xxhash-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "ifduyue__python-xxhash-commits",
+      "url": "https://api.github.com/repos/ifduyue/python-xxhash/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "ifduyue/python-xxhash",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:34.777Z",
+      "file": "sources/ifduyue__python-xxhash-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "ijl__orjson-repo",
+      "url": "https://api.github.com/repos/ijl/orjson",
+      "upstream": "ijl/orjson",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.720Z",
+      "file": "sources/ijl__orjson-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "ijl__orjson-commits",
+      "url": "https://api.github.com/repos/ijl/orjson/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "ijl/orjson",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:34.668Z",
+      "file": "sources/ijl__orjson-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "indygreg__python-zstandard-repo",
+      "url": "https://api.github.com/repos/indygreg/python-zstandard",
+      "upstream": "indygreg/python-zstandard",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.707Z",
+      "file": "sources/indygreg__python-zstandard-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "indygreg__python-zstandard-commits",
+      "url": "https://api.github.com/repos/indygreg/python-zstandard/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "indygreg/python-zstandard",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:34.972Z",
+      "file": "sources/indygreg__python-zstandard-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "jawah__charset_normalizer-repo",
+      "url": "https://api.github.com/repos/jawah/charset_normalizer",
+      "upstream": "jawah/charset_normalizer",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.684Z",
+      "file": "sources/jawah__charset_normalizer-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "jawah__charset_normalizer-commits",
+      "url": "https://api.github.com/repos/jawah/charset_normalizer/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "jawah/charset_normalizer",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:35.060Z",
+      "file": "sources/jawah__charset_normalizer-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "jd__tenacity-repo",
+      "url": "https://api.github.com/repos/jd/tenacity",
+      "upstream": "jd/tenacity",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.768Z",
+      "file": "sources/jd__tenacity-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "jd__tenacity-commits",
+      "url": "https://api.github.com/repos/jd/tenacity/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "jd/tenacity",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:35.036Z",
+      "file": "sources/jd__tenacity-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "jpadilla__pyjwt-repo",
+      "url": "https://api.github.com/repos/jpadilla/pyjwt",
+      "upstream": "jpadilla/pyjwt",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.689Z",
+      "file": "sources/jpadilla__pyjwt-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "jpadilla__pyjwt-commits",
+      "url": "https://api.github.com/repos/jpadilla/pyjwt/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "jpadilla/pyjwt",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:34.947Z",
+      "file": "sources/jpadilla__pyjwt-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "kjd__idna-repo",
+      "url": "https://api.github.com/repos/kjd/idna",
+      "upstream": "kjd/idna",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.656Z",
+      "file": "sources/kjd__idna-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "kjd__idna-commits",
+      "url": "https://api.github.com/repos/kjd/idna/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "kjd/idna",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:35.103Z",
+      "file": "sources/kjd__idna-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "kludex__python-multipart-repo",
+      "url": "https://api.github.com/repos/kludex/python-multipart",
+      "upstream": "kludex/python-multipart",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.829Z",
+      "file": "sources/kludex__python-multipart-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "kludex__python-multipart-commits",
+      "url": "https://api.github.com/repos/kludex/python-multipart/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "kludex/python-multipart",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:34.964Z",
+      "file": "sources/kludex__python-multipart-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "kludex__starlette-repo",
+      "url": "https://api.github.com/repos/kludex/starlette",
+      "upstream": "kludex/starlette",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.865Z",
+      "file": "sources/kludex__starlette-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "kludex__starlette-commits",
+      "url": "https://api.github.com/repos/kludex/starlette/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "kludex/starlette",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:35.092Z",
+      "file": "sources/kludex__starlette-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "kludex__uvicorn-repo",
+      "url": "https://api.github.com/repos/kludex/uvicorn",
+      "upstream": "kludex/uvicorn",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.674Z",
+      "file": "sources/kludex__uvicorn-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "kludex__uvicorn-commits",
+      "url": "https://api.github.com/repos/kludex/uvicorn/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "kludex/uvicorn",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:35.122Z",
+      "file": "sources/kludex__uvicorn-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "langchain-ai__agent-protocol-repo",
+      "url": "https://api.github.com/repos/langchain-ai/agent-protocol",
+      "upstream": "langchain-ai/agent-protocol",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.956Z",
+      "file": "sources/langchain-ai__agent-protocol-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "langchain-ai__agent-protocol-commits",
+      "url": "https://api.github.com/repos/langchain-ai/agent-protocol/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "langchain-ai/agent-protocol",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:35.066Z",
+      "file": "sources/langchain-ai__agent-protocol-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "langchain-ai__langchain-repo",
+      "url": "https://api.github.com/repos/langchain-ai/langchain",
+      "upstream": "langchain-ai/langchain",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.780Z",
+      "file": "sources/langchain-ai__langchain-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "langchain-ai__langchain-commits",
+      "url": "https://api.github.com/repos/langchain-ai/langchain/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "langchain-ai/langchain",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:35.345Z",
+      "file": "sources/langchain-ai__langchain-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "langchain-ai__langgraph-repo",
+      "url": "https://api.github.com/repos/langchain-ai/langgraph",
+      "upstream": "langchain-ai/langgraph",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.854Z",
+      "file": "sources/langchain-ai__langgraph-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "langchain-ai__langgraph-commits",
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "langchain-ai/langgraph",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:36.343Z",
+      "file": "sources/langchain-ai__langgraph-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "langchain-ai__langsmith-python-repo",
+      "url": "https://api.github.com/repos/langchain-ai/langsmith-python",
+      "upstream": "langchain-ai/langsmith-python",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.932Z",
+      "file": "sources/langchain-ai__langsmith-python-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "langchain-ai__langsmith-python-commits",
+      "url": "https://api.github.com/repos/langchain-ai/langsmith-python/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "langchain-ai/langsmith-python",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:35.255Z",
+      "file": "sources/langchain-ai__langsmith-python-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "mangiucugna__json_repair-repo",
+      "url": "https://api.github.com/repos/mangiucugna/json_repair",
+      "upstream": "mangiucugna/json_repair",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.680Z",
+      "file": "sources/mangiucugna__json_repair-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "mangiucugna__json_repair-commits",
+      "url": "https://api.github.com/repos/mangiucugna/json_repair/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "mangiucugna/json_repair",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:35.127Z",
+      "file": "sources/mangiucugna__json_repair-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "modelcontextprotocol__python-sdk-repo",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+      "upstream": "modelcontextprotocol/python-sdk",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:34.782Z",
+      "file": "sources/modelcontextprotocol__python-sdk-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "modelcontextprotocol__python-sdk-commits",
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "modelcontextprotocol/python-sdk",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.918Z",
+      "file": "sources/modelcontextprotocol__python-sdk-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "mrabarnett__mrab-regex-repo",
+      "url": "https://api.github.com/repos/mrabarnett/mrab-regex",
+      "upstream": "mrabarnett/mrab-regex",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.521Z",
+      "file": "sources/mrabarnett__mrab-regex-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "mrabarnett__mrab-regex-commits",
+      "url": "https://api.github.com/repos/mrabarnett/mrab-regex/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "mrabarnett/mrab-regex",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.701Z",
+      "file": "sources/mrabarnett__mrab-regex-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "omnilib__aiosqlite-repo",
+      "url": "https://api.github.com/repos/omnilib/aiosqlite",
+      "upstream": "omnilib/aiosqlite",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.567Z",
+      "file": "sources/omnilib__aiosqlite-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "omnilib__aiosqlite-commits",
+      "url": "https://api.github.com/repos/omnilib/aiosqlite/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "omnilib/aiosqlite",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.551Z",
+      "file": "sources/omnilib__aiosqlite-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "open-telemetry__opentelemetry-python-commits",
+      "url": "https://api.github.com/repos/open-telemetry/opentelemetry-python/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "open-telemetry/opentelemetry-python",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.982Z",
+      "file": "sources/open-telemetry__opentelemetry-python-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "ormsgpack__ormsgpack-repo",
+      "url": "https://api.github.com/repos/ormsgpack/ormsgpack",
+      "upstream": "ormsgpack/ormsgpack",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.755Z",
+      "file": "sources/ormsgpack__ormsgpack-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "ormsgpack__ormsgpack-commits",
+      "url": "https://api.github.com/repos/ormsgpack/ormsgpack/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "ormsgpack/ormsgpack",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.905Z",
+      "file": "sources/ormsgpack__ormsgpack-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pallets__click-repo",
+      "url": "https://api.github.com/repos/pallets/click",
+      "upstream": "pallets/click",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.598Z",
+      "file": "sources/pallets__click-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pallets__click-commits",
+      "url": "https://api.github.com/repos/pallets/click/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "pallets/click",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.935Z",
+      "file": "sources/pallets__click-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "psf__requests-repo",
+      "url": "https://api.github.com/repos/psf/requests",
+      "upstream": "psf/requests",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.764Z",
+      "file": "sources/psf__requests-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "psf__requests-commits",
+      "url": "https://api.github.com/repos/psf/requests/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "psf/requests",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.693Z",
+      "file": "sources/psf__requests-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "psycopg__psycopg-commits",
+      "url": "https://api.github.com/repos/psycopg/psycopg/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "psycopg/psycopg",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.709Z",
+      "file": "sources/psycopg__psycopg-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pyca__cryptography-repo",
+      "url": "https://api.github.com/repos/pyca/cryptography",
+      "upstream": "pyca/cryptography",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.737Z",
+      "file": "sources/pyca__cryptography-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pyca__cryptography-commits",
+      "url": "https://api.github.com/repos/pyca/cryptography/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "pyca/cryptography",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.953Z",
+      "file": "sources/pyca__cryptography-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pydantic__httpx2-repo",
+      "url": "https://api.github.com/repos/pydantic/httpx2",
+      "upstream": "pydantic/httpx2",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.696Z",
+      "file": "sources/pydantic__httpx2-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pydantic__httpx2-commits",
+      "url": "https://api.github.com/repos/pydantic/httpx2/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "pydantic/httpx2",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.825Z",
+      "file": "sources/pydantic__httpx2-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pydantic__pydantic-commits",
+      "url": "https://api.github.com/repos/pydantic/pydantic/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "pydantic/pydantic",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.971Z",
+      "file": "sources/pydantic__pydantic-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pydantic__typing-inspection-repo",
+      "url": "https://api.github.com/repos/pydantic/typing-inspection",
+      "upstream": "pydantic/typing-inspection",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.690Z",
+      "file": "sources/pydantic__typing-inspection-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pydantic__typing-inspection-commits",
+      "url": "https://api.github.com/repos/pydantic/typing-inspection/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "pydantic/typing-inspection",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.740Z",
+      "file": "sources/pydantic__typing-inspection-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pypa__packaging-repo",
+      "url": "https://api.github.com/repos/pypa/packaging",
+      "upstream": "pypa/packaging",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:50.149Z",
+      "file": "sources/pypa__packaging-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "pypa__packaging-commits",
+      "url": "https://api.github.com/repos/pypa/packaging/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "pypa/packaging",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.990Z",
+      "file": "sources/pypa__packaging-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-attrs__attrs-repo",
+      "url": "https://api.github.com/repos/python-attrs/attrs",
+      "upstream": "python-attrs/attrs",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.634Z",
+      "file": "sources/python-attrs__attrs-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-attrs__attrs-commits",
+      "url": "https://api.github.com/repos/python-attrs/attrs/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python-attrs/attrs",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.930Z",
+      "file": "sources/python-attrs__attrs-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-cffi__cffi-repo",
+      "url": "https://api.github.com/repos/python-cffi/cffi",
+      "upstream": "python-cffi/cffi",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.634Z",
+      "file": "sources/python-cffi__cffi-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-cffi__cffi-commits",
+      "url": "https://api.github.com/repos/python-cffi/cffi/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python-cffi/cffi",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.792Z",
+      "file": "sources/python-cffi__cffi-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-distro__distro-repo",
+      "url": "https://api.github.com/repos/python-distro/distro",
+      "upstream": "python-distro/distro",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.656Z",
+      "file": "sources/python-distro__distro-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-distro__distro-commits",
+      "url": "https://api.github.com/repos/python-distro/distro/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python-distro/distro",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.633Z",
+      "file": "sources/python-distro__distro-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-hyper__h11-repo",
+      "url": "https://api.github.com/repos/python-hyper/h11",
+      "upstream": "python-hyper/h11",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.825Z",
+      "file": "sources/python-hyper__h11-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-hyper__h11-commits",
+      "url": "https://api.github.com/repos/python-hyper/h11/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python-hyper/h11",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:49.696Z",
+      "file": "sources/python-hyper__h11-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-jsonschema__jsonschema-repo",
+      "url": "https://api.github.com/repos/python-jsonschema/jsonschema",
+      "upstream": "python-jsonschema/jsonschema",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:19:49.737Z",
+      "file": "sources/python-jsonschema__jsonschema-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-jsonschema__jsonschema-commits",
+      "url": "https://api.github.com/repos/python-jsonschema/jsonschema/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python-jsonschema/jsonschema",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:19:50.061Z",
+      "file": "sources/python-jsonschema__jsonschema-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-jsonschema__jsonschema-specifications-repo",
+      "url": "https://api.github.com/repos/python-jsonschema/jsonschema-specifications",
+      "upstream": "python-jsonschema/jsonschema-specifications",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.763Z",
+      "file": "sources/python-jsonschema__jsonschema-specifications-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-jsonschema__jsonschema-specifications-commits",
+      "url": "https://api.github.com/repos/python-jsonschema/jsonschema-specifications/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python-jsonschema/jsonschema-specifications",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.836Z",
+      "file": "sources/python-jsonschema__jsonschema-specifications-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-jsonschema__referencing-repo",
+      "url": "https://api.github.com/repos/python-jsonschema/referencing",
+      "upstream": "python-jsonschema/referencing",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.689Z",
+      "file": "sources/python-jsonschema__referencing-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-jsonschema__referencing-commits",
+      "url": "https://api.github.com/repos/python-jsonschema/referencing/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python-jsonschema/referencing",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:06.179Z",
+      "file": "sources/python-jsonschema__referencing-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-trio__sniffio-repo",
+      "url": "https://api.github.com/repos/python-trio/sniffio",
+      "upstream": "python-trio/sniffio",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.717Z",
+      "file": "sources/python-trio__sniffio-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-trio__sniffio-commits",
+      "url": "https://api.github.com/repos/python-trio/sniffio/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python-trio/sniffio",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.725Z",
+      "file": "sources/python-trio__sniffio-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-websockets__websockets-repo",
+      "url": "https://api.github.com/repos/python-websockets/websockets",
+      "upstream": "python-websockets/websockets",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.765Z",
+      "file": "sources/python-websockets__websockets-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python-websockets__websockets-commits",
+      "url": "https://api.github.com/repos/python-websockets/websockets/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python-websockets/websockets",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.793Z",
+      "file": "sources/python-websockets__websockets-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python__typing_extensions-repo",
+      "url": "https://api.github.com/repos/python/typing_extensions",
+      "upstream": "python/typing_extensions",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.689Z",
+      "file": "sources/python__typing_extensions-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "python__typing_extensions-commits",
+      "url": "https://api.github.com/repos/python/typing_extensions/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "python/typing_extensions",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.868Z",
+      "file": "sources/python__typing_extensions-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "requests__toolbelt-repo",
+      "url": "https://api.github.com/repos/requests/toolbelt",
+      "upstream": "requests/toolbelt",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.689Z",
+      "file": "sources/requests__toolbelt-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "requests__toolbelt-commits",
+      "url": "https://api.github.com/repos/requests/toolbelt/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "requests/toolbelt",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.635Z",
+      "file": "sources/requests__toolbelt-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "sethmlarson__truststore-repo",
+      "url": "https://api.github.com/repos/sethmlarson/truststore",
+      "upstream": "sethmlarson/truststore",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.635Z",
+      "file": "sources/sethmlarson__truststore-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "sethmlarson__truststore-commits",
+      "url": "https://api.github.com/repos/sethmlarson/truststore/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "sethmlarson/truststore",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.701Z",
+      "file": "sources/sethmlarson__truststore-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "stanfordnlp__dspy-repo",
+      "url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "upstream": "stanfordnlp/dspy",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.750Z",
+      "file": "sources/stanfordnlp__dspy-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "stanfordnlp__dspy-commits",
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "stanfordnlp/dspy",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:06.116Z",
+      "file": "sources/stanfordnlp__dspy-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "stefankoegl__python-json-patch-repo",
+      "url": "https://api.github.com/repos/stefankoegl/python-json-patch",
+      "upstream": "stefankoegl/python-json-patch",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.697Z",
+      "file": "sources/stefankoegl__python-json-patch-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "stefankoegl__python-json-patch-commits",
+      "url": "https://api.github.com/repos/stefankoegl/python-json-patch/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "stefankoegl/python-json-patch",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.965Z",
+      "file": "sources/stefankoegl__python-json-patch-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "stefankoegl__python-json-pointer-repo",
+      "url": "https://api.github.com/repos/stefankoegl/python-json-pointer",
+      "upstream": "stefankoegl/python-json-pointer",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.657Z",
+      "file": "sources/stefankoegl__python-json-pointer-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "stefankoegl__python-json-pointer-commits",
+      "url": "https://api.github.com/repos/stefankoegl/python-json-pointer/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "stefankoegl/python-json-pointer",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:06.598Z",
+      "file": "sources/stefankoegl__python-json-pointer-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "sysid__sse-starlette-repo",
+      "url": "https://api.github.com/repos/sysid/sse-starlette",
+      "upstream": "sysid/sse-starlette",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.716Z",
+      "file": "sources/sysid__sse-starlette-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "sysid__sse-starlette-commits",
+      "url": "https://api.github.com/repos/sysid/sse-starlette/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "sysid/sse-starlette",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.876Z",
+      "file": "sources/sysid__sse-starlette-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "tkem__cachetools-repo",
+      "url": "https://api.github.com/repos/tkem/cachetools",
+      "upstream": "tkem/cachetools",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.704Z",
+      "file": "sources/tkem__cachetools-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "tkem__cachetools-commits",
+      "url": "https://api.github.com/repos/tkem/cachetools/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "tkem/cachetools",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.895Z",
+      "file": "sources/tkem__cachetools-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "tqdm__tqdm-repo",
+      "url": "https://api.github.com/repos/tqdm/tqdm",
+      "upstream": "tqdm/tqdm",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.717Z",
+      "file": "sources/tqdm__tqdm-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "tqdm__tqdm-commits",
+      "url": "https://api.github.com/repos/tqdm/tqdm/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "tqdm/tqdm",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.900Z",
+      "file": "sources/tqdm__tqdm-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "urllib3__urllib3-repo",
+      "url": "https://api.github.com/repos/urllib3/urllib3",
+      "upstream": "urllib3/urllib3",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:05.793Z",
+      "file": "sources/urllib3__urllib3-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "urllib3__urllib3-commits",
+      "url": "https://api.github.com/repos/urllib3/urllib3/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "urllib3/urllib3",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:06.587Z",
+      "file": "sources/urllib3__urllib3-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "yaml__pyyaml-repo",
+      "url": "https://api.github.com/repos/yaml/pyyaml",
+      "upstream": "yaml/pyyaml",
+      "kind": "repo",
+      "retrieved_at_utc": "2026-12-06T04:20:06.117Z",
+      "file": "sources/yaml__pyyaml-repo.json",
+      "method": "GitHub connector GET",
+      "error": false
+    },
+    {
+      "id": "yaml__pyyaml-commits",
+      "url": "https://api.github.com/repos/yaml/pyyaml/commits?since=2026-06-09T04%3A19%3A19.681Z&per_page=100",
+      "upstream": "yaml/pyyaml",
+      "kind": "commits",
+      "retrieved_at_utc": "2026-12-06T04:20:05.751Z",
+      "file": "sources/yaml__pyyaml-commits.json",
+      "method": "GitHub connector GET",
+      "error": false
+    }
+  ]
+}

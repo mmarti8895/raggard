@@ -315,7 +315,7 @@
         "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 TMPDIR=/tmp timeout 45 /tmp/raggard-mcp/bin/python -I -B evaluation/dependencies/test_mcp_audience.py --validate-resource on",
         "python3 scripts/verify_planning.py --self-test"
       ],
-      "verification_status": "Partial observed evidence only. Integrated native, PostgreSQL and cache tools pass 24, 19 and 18 repository-path tests. Independent reviews close four verifier findings and verify the Python-only 71-component SBOM. Full security/license/runtime/model/reference qualification remains outstanding. OAuth issuer correction passes 54 OAuth plus 7 memory tests; live authorization/catalog succeeded without inference. No whole-task acceptance. Native advisory evidence is independently reproduced with eight version controls and six identical derived outputs; package-predicate candidates are not confirmed runtime vulnerabilities. The exact PostgreSQL CVE-2026-6460 source/packaging inquiry passed evidence review but did not establish fix-to-retained-binary provenance; adoption remains blocked.",
+      "verification_status": "Partial observed evidence only. Integrated native, PostgreSQL and cache tools pass 24, 19 and 18 repository-path tests. Independent reviews close four verifier findings and verify the Python-only 71-component SBOM. Full security/license/runtime/model/reference qualification remains outstanding. OAuth issuer correction passes 54 OAuth plus 7 memory tests; live authorization/catalog succeeded without inference. No whole-task acceptance. Native advisory evidence is independently reproduced with eight version controls and six identical derived outputs; package-predicate candidates are not confirmed runtime vulnerabilities. The exact PostgreSQL CVE-2026-6460 source/packaging inquiry passed evidence review but did not establish fix-to-retained-binary provenance; adoption remains blocked. OpenSpec apply completes 3/17 bounded tasks (1.1, 2.1, 5.3) after independent review; task 2.2 remains blocked after current primary-source check. Owner-authorized local PGDG 16.16 installation passes separate signed-artifact and 12-step smoke checks, including cleanup; old16.15 finding and full dependency acceptance remain open.",
       "specialization": "dependency_evaluator",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -362,9 +362,12 @@
         "docs/phase0/execution/resume-05/billing-status.json",
         "docs/phase0/execution/resume-05/native-disposition-06/REPORT.md",
         "docs/phase0/execution/resume-05/native-disposition-integration.json",
-        "docs/phase0/execution/resume-05/handoff-state.json"
+        "docs/phase0/execution/resume-05/handoff-state.json",
+        "docs/phase0/execution/openspec-apply-01/REPORT.md",
+        "docs/phase0/execution/postgres-local-01/REPORT.md"
       ],
       "remaining_work": [
+        "Review proposed ADR 0008 and exact 16.16 manifest/contract changes before adapting the pinned qualification suite; preserve historical 16.15 inputs and findings.",
         "Resolve CVE-2026-6460 for the retained PostgreSQL server with authoritative exact-version disposition or verified fix/source/build-to-binary provenance. No replacement, upgrade or risk acceptance is implied.",
         "Complete native/vendored/container/model/runtime license, SBOM, notice and advisory closure. The 71-wheel inventory is collected evidence, not dependency approval.",
         "Resolve DiskCache advisory reachability beyond the tested response-cache paths, OS containment and runtime assets. Recursion and product caching remain disabled; no waiver.",
@@ -377,7 +380,8 @@
         "Live ChatGPT OAuth identity/grants/catalog now pass with cleanup confirmed and zero model calls. Owner has not verified allowance-only billing or disabled paid-credit overage, so inference remains blocked at the $0 spending limit. Exact embedding/runtime/common corpus and production budget acceptance remain open.",
         "This chosen development host has 14.93 GiB RAM and cannot satisfy the approved 8 vCPU / 32 GiB reference benchmark. Gaming-PC specifications/access are unknown; no benchmark protocol revision approved.",
         "DiskCache security finding, OS containment and full native/model/image/license closure remain unresolved. RG-P0-DEPS and the production implementation gate cannot pass.",
-        "The proposed serialized-key qualification was blocked by the native host safety filter before implementation; no experiment or alternative-tool retry occurred. Native advisory mapping still lacks exact PostgreSQL patch applicability and complete binary/runtime closure."
+        "The proposed serialized-key qualification was blocked by the native host safety filter before implementation; no experiment or alternative-tool retry occurred. Native advisory mapping still lacks exact PostgreSQL patch applicability and complete binary/runtime closure.",
+        "Current recovery finds all 74 selected temporary payloads and four disposable environment paths absent. Historical evidence is preserved; exact inputs must be restored and verified before dependent experiments."
       ]
     },
     {

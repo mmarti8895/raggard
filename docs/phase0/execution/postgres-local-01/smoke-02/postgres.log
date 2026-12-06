@@ -1,0 +1,25 @@
+2026-12-05 22:59:35.948 EST [441237] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-05 22:59:35.949 EST [441237] LOG:  listening on Unix socket "/tmp/raggard-pg-local-01/smoke-02/socket/.s.PGSQL.55436"
+2026-12-05 22:59:35.954 EST [441240] LOG:  database system was shut down at 2026-12-05 22:59:35 EST
+2026-12-05 22:59:35.960 EST [441237] LOG:  database system is ready to accept connections
+2026-12-05 22:59:36.079 EST [441252] LOG:  provided user name (raggard_probe_denied) and authenticated user name (mars) do not match
+2026-12-05 22:59:36.079 EST [441252] FATAL:  Peer authentication failed for user "raggard_probe_denied"
+2026-12-05 22:59:36.079 EST [441252] DETAIL:  Connection matched file "/tmp/raggard-pg-local-01/smoke-02/data/pg_hba.conf" line 113: "local   all             all                                     peer"
+2026-12-05 22:59:36.093 EST [441237] LOG:  received fast shutdown request
+2026-12-05 22:59:36.095 EST [441237] LOG:  aborting any active transactions
+2026-12-05 22:59:36.097 EST [441237] LOG:  background worker "logical replication launcher" (PID 441243) exited with exit code 1
+2026-12-05 22:59:36.097 EST [441238] LOG:  shutting down
+2026-12-05 22:59:36.098 EST [441238] LOG:  checkpoint starting: shutdown immediate
+2026-12-05 22:59:36.107 EST [441238] LOG:  checkpoint complete: wrote 30 buffers (0.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.004 s, total=0.010 s; sync files=25, longest=0.002 s, average=0.001 s; distance=96 kB, estimate=96 kB; lsn=0/152A758, redo lsn=0/152A758
+2026-12-05 22:59:36.110 EST [441237] LOG:  database system is shut down
+2026-12-05 22:59:36.232 EST [441277] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-05 22:59:36.233 EST [441277] LOG:  listening on Unix socket "/tmp/raggard-pg-local-01/smoke-02/socket/.s.PGSQL.55436"
+2026-12-05 22:59:36.238 EST [441280] LOG:  database system was shut down at 2026-12-05 22:59:36 EST
+2026-12-05 22:59:36.243 EST [441277] LOG:  database system is ready to accept connections
+2026-12-05 22:59:36.323 EST [441277] LOG:  received fast shutdown request
+2026-12-05 22:59:36.324 EST [441277] LOG:  aborting any active transactions
+2026-12-05 22:59:36.326 EST [441277] LOG:  background worker "logical replication launcher" (PID 441283) exited with exit code 1
+2026-12-05 22:59:36.326 EST [441278] LOG:  shutting down
+2026-12-05 22:59:36.327 EST [441278] LOG:  checkpoint starting: shutdown immediate
+2026-12-05 22:59:36.334 EST [441278] LOG:  checkpoint complete: wrote 6 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.008 s; sync files=5, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/152A7D0, redo lsn=0/152A7D0
+2026-12-05 22:59:36.338 EST [441277] LOG:  database system is shut down

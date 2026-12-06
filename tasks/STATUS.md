@@ -40,7 +40,7 @@ These are incomplete qualification/security gates. No production requirement is 
 4. Once RG-P0-DEPS is actually accepted, run RG-P0-PLATFORM and RG-P0-RUNTIME against identical frozen fixtures on a suitable host. Record measured results and independent review.
 5. Stop at RG-GATE-IMPLEMENT for explicit acceptance of the empirical decisions. Then incorporate the budget-UI and encryption intake through reviewed contracts/requirements before implementation.
 
-Temporary environments remain under `/tmp/raggard-execution` and `/tmp/raggard-resume-02`; they are disposable. The temporary PostgreSQL server is stopped, with data retained. No real credential, application implementation, automatic framework upgrade, remote push, merge, deployment or publication occurred.
+Historical runs used disposable environments under `/tmp/raggard-execution` and `/tmp/raggard-resume-02`. The current OpenSpec recovery found all 74 selected payload paths and four environment paths absent; earlier retention statements are historical. No real credential, application implementation, automatic framework upgrade, remote push, merge, deployment or publication occurred.
 
 ## Latest continuation RG-P0-DEPS-RESUME-05
 
@@ -59,3 +59,27 @@ Current evidence and ownership are in [the run plan](../docs/phase0/execution/re
 Native advisory evidence is now retained under [resume-05/native-advisories](../docs/phase0/execution/resume-05/native-advisories/REPORT.md). Independent review verified 65 manifest entries and six reproduced outputs. The 30 distinct below-boundary CVEs are package-predicate candidates, not confirmed runtime vulnerabilities. Binary/architecture caveats, public-source conflicts and PostgreSQL patch applicability remain unresolved. A scoped scan of the 66 retained files including the manifest found zero secret candidates.
 
 The serialized-key follow-up was blocked by the native host safety filter before any implementation or experiment. [The host rejection record](../docs/phase0/execution/resume-05/cache-keys-host-block.json) preserves that boundary. No alternate-tool retry occurred. The [exact PostgreSQL patch check](../docs/phase0/execution/resume-05/native-disposition-06/REPORT.md) also remains unresolved after independent evidence review. No fix-to-retained-binary provenance was established. This continuation stops at that security/dependency gate and the existing human/environment prerequisites; unfinished engineering remains explicit. The [final independent audit](../docs/phase0/execution/resume-05/trail-review/final/REPORT.md) has no unresolved evidence/status finding; security and owner prerequisites remain blocked. Follow [the persisted handoff state](../docs/phase0/execution/resume-05/handoff-state.json).
+
+## OpenSpec representation of RG-P0-DEPS
+
+The owner selected preparation of the `rg-p0-deps` change. Its [proposal](../openspec/changes/rg-p0-deps/proposal.md), [design](../openspec/changes/rg-p0-deps/design.md), [specification](../openspec/changes/rg-p0-deps/specs/dependency-qualification/spec.md) and [checklist](../openspec/changes/rg-p0-deps/tasks.md) passed strict OpenSpec validation and independent preparation review. At preparation, OpenSpec reported 0 of 17 qualification tasks complete. Artifact readiness does not change the canonical blocked state or grant any approval. Pstack remains the implementation methodology. The existing billing prerequisite applies before both another sign-in and a model prompt. [Preparation evidence](../docs/phase0/execution/openspec-rg-p0-deps-01.json) records exact results.
+
+## Latest OpenSpec application
+
+The lead owns `openspec/changes/rg-p0-deps/tasks.md`, `docs/phase0/execution/openspec-apply-01/` and the canonical evidence/status updates for task 1.1. Work began 2026-12-06T03:02:09.212289+00:00. Native reviewers are read-only. RG-P0-DEPS remains blocked pending qualification; no approval gate changes.
+
+The application is paused at task 2.2, with **3/17 tasks complete**. Tasks 1.1 (baseline), 2.1 (asset coverage) and 5.3 (budget/encryption intake) passed independent review. The [current report](../docs/phase0/execution/openspec-apply-01/REPORT.md) and [task state](../docs/phase0/execution/openspec-apply-01/task.json) supersede earlier active-work notes. Current HEAD is `5e4d48d796abc7f96cec3a1c38da986b523edd7f`; the lead created no commit.
+
+All 336 integrated hashes match. The missing 74 payloads and four environments must be restored with exact hash verification before dependent experiments. Ubuntu still lists the retained PostgreSQL branch as Needs evaluation for CVE-2026-6460; exact-artifact fix applicability remains unresolved. No replacement, upgrade or waiver is approved. Other checklist work remains pending; this pause does not claim all independent engineering is finished. Paid calls and new sign-in remain blocked pending billing confirmation. RG-P0-DEPS, downstream qualification and implementation gates remain blocked.
+
+The [renewed task 2.2 recheck](../docs/phase0/execution/openspec-apply-02/REPORT.md) observes unchanged primary-source disposition and preserves 3/17 progress. No further task completed. Resume this inquiry when authoritative fix evidence changes or a separate baseline decision is approved; repeated unchanged metadata polling is not useful.
+
+## Authorized local PostgreSQL evaluation
+
+The owner authorized a local PostgreSQL installation. Lead-owned [RG-P0-PG-LOCAL-01](../docs/phase0/execution/postgres-local-01/task.json) evaluates a patched official candidate in an isolated local prefix. Existing16.15 evidence and blocked disposition are preserved. No production adoption or task2.2 completion is inferred.
+
+The local PostgreSQL 16.16 direct-binary installation now passes its [final smoke run](../docs/phase0/execution/postgres-local-01/smoke-03/result.json), including peer denial, restart persistence and owned shutdown. It remains installed in ignored `.local/postgresql-16.16/`; no server remains running. The full [installation report](../docs/phase0/execution/postgres-local-01/REPORT.md) preserves package authentication and limits. OpenSpec remains 3/17; old 16.15 task 2.2 disposition, full 16.16 qualification and downstream gates are still pending. [ADR 0008](../docs/adr/0008-postgresql-local-evaluation.md) is proposed for the evaluation baseline, not production acceptance.
+
+## Active independent maintenance work
+
+The lead resumes OpenSpec task4.1 under [RG-OPSX-DEPS-MAINT-02](../docs/phase0/execution/maintenance-02/task.json). Native research specialists are read-only; lead owns repository integration. The checklist permits this independent research while2.2 remains pending. No new approval or acceptance is inferred.

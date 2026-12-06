@@ -1,0 +1,86 @@
+{
+  "advisories": {
+    "path": "docs/phase0/execution/resume-05/native-advisories/advisory-summary.json",
+    "sha256": "4e51914352aff2931a1544e205a9b3f1c21269d954e37d5a01f89e7c15541763"
+  },
+  "advisory_report": {
+    "path": "docs/phase0/execution/resume-05/native-advisories/REPORT.md",
+    "sha256": "bfa6086519336b3b424b380db3324b3e0e6c664dbfc82e1a268fc5e43ac1cab8"
+  },
+  "advisory_scope": {
+    "path": "docs/phase0/execution/resume-05/native-advisories/inventory-scope.json",
+    "sha256": "ab6538109893c6417de3ca817e9ca4ab017e1e750623fd8d12df7743a26794e4"
+  },
+  "architecture": {
+    "path": "ARCHITECTURE.md",
+    "sha256": "d0c7b51be43e989629f1665609be1b7efeb52cde0fc4a57f7d1d4aba7dd6e1eb"
+  },
+  "bindings": {
+    "path": "docs/phase0/execution/resume-05/sbom/artifact-bindings.json",
+    "sha256": "56af4850472d4d4af7a992bf262b00b440d9bf58f09d1047967e8838f0ee877f"
+  },
+  "dependencies": {
+    "path": "eval/manifests/dependencies.json",
+    "sha256": "851d409f14ce83dd4d287a1c076e600e7f7cce6408e9251716161379635e5e9f"
+  },
+  "design": {
+    "path": "openspec/changes/rg-p0-deps/design.md",
+    "sha256": "280e2892a927544441eb985b3052900bdcac23d84d0735fe16779dd38674d09d"
+  },
+  "disposition": {
+    "path": "docs/phase0/execution/resume-05/native-disposition-06/REPORT.md",
+    "sha256": "33089f15848dc77351dbc91e698bca2911514447d86b722588d47332879be0bb"
+  },
+  "handoff": {
+    "path": "docs/phase0/execution/resume-05/handoff-state.json",
+    "sha256": "05ccfb4e253945f7297f2d3ee004029b01e443a267fca99a558ab5b169cf5268"
+  },
+  "native": {
+    "path": "docs/phase0/execution/resume-05/native/run-03/inventory.json",
+    "sha256": "a6c424ac86994f37b6cd9d3adbe50009b0d881f7d711d34fcf0bc59b47963205"
+  },
+  "native_archives": {
+    "path": "docs/phase0/execution/resume-02/native-artifacts.json",
+    "sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9"
+  },
+  "native_report": {
+    "path": "docs/phase0/execution/resume-05/native/REPORT.md",
+    "sha256": "b6a0f7e015a9103fe9e6cddf145622dd30dae106883c798973507b29d13738d6"
+  },
+  "recovery": {
+    "path": "docs/phase0/execution/openspec-apply-01/recovery.json",
+    "sha256": "742e0d9bc5e9cb5b79c7898e148827ac2dddcd43ac7e91e886334a49a07b62e4"
+  },
+  "sbom": {
+    "path": "docs/phase0/execution/resume-05/sbom/python-evaluation.cdx.json",
+    "sha256": "02ff669d567cbb657401770d0110e45d0bfdf129af4dc85a37f1ea0b98b55fad"
+  },
+  "sbom_readme": {
+    "path": "docs/phase0/execution/resume-05/sbom/README.md",
+    "sha256": "935b333a796604b9503e7eb62da237dbfff7f1bff22399ce9ae441d699738742"
+  },
+  "sbom_validation": {
+    "path": "docs/phase0/execution/resume-05/sbom/validation.json",
+    "sha256": "4acd9d24b72aa7e270c8910aef951f4b72a91ac210fc0ea163056d88f0008992"
+  },
+  "selection": {
+    "path": "docs/phase0/dependency-results/wheel-artifacts/selected-wheels.json",
+    "sha256": "1c33881201578c5d2a3c5168a89effe3086a44047198ec991c9d72bf41fce1e1"
+  },
+  "spec": {
+    "path": "openspec/changes/rg-p0-deps/specs/dependency-qualification/spec.md",
+    "sha256": "d742dac6f8fbb96f4be06485418f059f5d81b6d8af3009d67757842a9682b346"
+  },
+  "sqlite_license": {
+    "path": "docs/phase0/dependency-results/sqlite-vec-license/REPORT.md",
+    "sha256": "543695eecdb2e7b4beea0cbf271fdc1d15e2f18182577e463b71407f29f88655"
+  },
+  "tasks": {
+    "path": "openspec/changes/rg-p0-deps/tasks.md",
+    "sha256": "4f57992d2dc83ef2e0ca1093fe15cf4518aae6c9b5e1cba622117b27cdcd4704"
+  },
+  "wheels": {
+    "path": "docs/phase0/dependency-results/wheel-artifacts/python-artifact-inventory.json",
+    "sha256": "8313756af302a4c40aad8bafe29a5a769f50e95b0c3c0ef087ae63872cfb7cb7"
+  }
+}
