@@ -1,0 +1,568 @@
+{
+  "task": "1.1",
+  "observed_at_utc": "2026-12-06T03:02:38.979147+00:00",
+  "head": "5e4d48d796abc7f96cec3a1c38da986b523edd7f",
+  "git_status": " M docs/phase0/decisions.tsv\n M tasks/STATUS.md\n?? docs/phase0/execution/openspec-apply-01/\n?? docs/phase0/execution/openspec-init-01.json\n?? docs/phase0/execution/openspec-rg-p0-deps-01.json\n?? openspec/\n",
+  "approval_snapshot_matches": true,
+  "architecture_checks": [
+    {
+      "path": "docs/adr/0001-scope-and-naming.md",
+      "matches": true
+    },
+    {
+      "path": "docs/adr/0002-module-boundaries.md",
+      "matches": true
+    },
+    {
+      "path": "docs/adr/0003-authority-and-context.md",
+      "matches": true
+    },
+    {
+      "path": "docs/adr/0004-budget-and-approval-clocks.md",
+      "matches": true
+    },
+    {
+      "path": "docs/adr/0005-isolation-and-secrets.md",
+      "matches": true
+    },
+    {
+      "path": "docs/adr/0006-persistence-and-recovery.md",
+      "matches": true
+    },
+    {
+      "path": "docs/adr/0007-adoption-and-runtime.md",
+      "matches": true
+    },
+    {
+      "path": "docs/adr/README.md",
+      "matches": true
+    },
+    {
+      "path": "docs/contracts/README.md",
+      "matches": true
+    },
+    {
+      "path": "docs/contracts/connectors.md",
+      "matches": true
+    },
+    {
+      "path": "docs/contracts/context-nodes.md",
+      "matches": true
+    },
+    {
+      "path": "docs/contracts/database.md",
+      "matches": true
+    },
+    {
+      "path": "docs/contracts/domain.md",
+      "matches": true
+    },
+    {
+      "path": "docs/contracts/interfaces.md",
+      "matches": true
+    },
+    {
+      "path": "docs/contracts/workflows.md",
+      "matches": true
+    }
+  ],
+  "prior_manifest_hash_matches": true,
+  "snapshot_head": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+  "snapshot_matches": 2729,
+  "snapshot_differences": [
+    {
+      "path": "docs/phase0/decisions.tsv",
+      "expected": "29f1ad4c3fc78aeb02a7804c011aef44bc6560120772fc05158f7e48a2d6de85",
+      "actual": "fdbd10c0a227e576edd72c5db4695170d89e83abc6cc2bc3c4ca68c54edd0cf4"
+    },
+    {
+      "path": "tasks/STATUS.md",
+      "expected": "8db0e89202354b31354535f7cb9d28036e1527af95680767335c875648c26989",
+      "actual": "f07e3ef50621f61ed4dd99891908838661d9f8e1a0fe0eeaa95bd53780d3aeaa"
+    }
+  ],
+  "snapshot_total": 2731,
+  "preserved_integrations": [
+    {
+      "name": "native",
+      "files": 3,
+      "mismatches": []
+    },
+    {
+      "name": "postgres",
+      "files": 142,
+      "mismatches": []
+    },
+    {
+      "name": "cache",
+      "files": 109,
+      "mismatches": []
+    },
+    {
+      "name": "oauth-issuer",
+      "files": 82,
+      "mismatches": []
+    }
+  ],
+  "temporary_inputs": [
+    {
+      "path": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "expected": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "expected": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "expected": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/aiosqlite-0.22.1-py3-none-any.whl",
+      "expected": "21c002eb13823fad740196c5a2e9d8e62f6243bd9e7e4a1f87fb5e44ecb4fceb",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/annotated_doc-0.0.7-py3-none-any.whl",
+      "expected": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/annotated_types-0.8.0-py3-none-any.whl",
+      "expected": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/anyio-4.16.0-py3-none-any.whl",
+      "expected": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/attrs-26.1.0-py3-none-any.whl",
+      "expected": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/cachetools-8.0.5-py3-none-any.whl",
+      "expected": "bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/certifi-2026.11.20-py3-none-any.whl",
+      "expected": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "expected": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "expected": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/click-8.5.1-py3-none-any.whl",
+      "expected": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/cloudpickle-3.1.3-py3-none-any.whl",
+      "expected": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "expected": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/diskcache-5.6.3-py3-none-any.whl",
+      "expected": "5e31b2d5fbad117cc363ebaf6b689474db18a1f6438bc82358b024abd4c2ca19",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/distro-1.9.0-py3-none-any.whl",
+      "expected": "7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+      "expected": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/fastapi-0.165.1-py3-none-any.whl",
+      "expected": "67064692e45839910709f7d39e1ebaafcc7af022e3b2e1d3a80eea6baceb3c8b",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/gepa-0.1.4-py3-none-any.whl",
+      "expected": "12b971039599625c156d2231f6d72a29c31a22e9c237689459b5f1a3c353f532",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/h11-0.16.0-py3-none-any.whl",
+      "expected": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/httpcore-1.0.9-py3-none-any.whl",
+      "expected": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/httpcore2-2.18.0-py3-none-any.whl",
+      "expected": "6e41b9eb2ab5ec4a295cdb5aafe829bc927870fea18c08b68a59e38401727486",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/httpx-0.29.0-py3-none-any.whl",
+      "expected": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/httpx2-2.18.0-py3-none-any.whl",
+      "expected": "38208e71fc37da11d103abdcfa47811d3c18eb0f4d1bcab87c7734fc8857e9bf",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/idna-3.21-py3-none-any.whl",
+      "expected": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/json_repair-0.64.10-py3-none-any.whl",
+      "expected": "4e2bc466cae5f6846b539d6c582f1346a6328f0a4894a7a05942a56bde10a4ea",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/jsonpatch-1.48-py3-none-any.whl",
+      "expected": "389f25f006940b7bc939c33ca0f6cf8875527dc70599520652a269040ce40b63",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/jsonpointer-3.12-py3-none-any.whl",
+      "expected": "89f391335ee2719ae72149e1bf30a4d4c7c5d92f15a3f53faa8d20cc7c6c7f19",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "expected": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/jsonschema-4.26.0-py3-none-any.whl",
+      "expected": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/langchain_core-1.9.1-py3-none-any.whl",
+      "expected": "e23990cb49cc5c0a608e635b69c9580f6a8f99dfe3d27e2722fac3e1afe65ff5",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/langchain_protocol-0.0.22-py3-none-any.whl",
+      "expected": "d264998a507b735320c15a7b366051cbf41e21f771bea1b03a911f2c58af02e7",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+      "expected": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_checkpoint_sqlite-3.1.2-py3-none-any.whl",
+      "expected": "249640b84efd4872585a9ce596a63c2593e543f748341791591aeaf4c878329c",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_checkpoint-4.3.2-py3-none-any.whl",
+      "expected": "60e02eb2c2eefc4c22fb1549f1c90b85ce9617377604596c5f34fbd6af0bd6e9",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_prebuilt-1.1.3-py3-none-any.whl",
+      "expected": "7b55eb1c2004348b73b9af9e2f81e5f3eda47dcf13d885ccb4195538426c55ce",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph_sdk-0.4.14-py3-none-any.whl",
+      "expected": "d47a6755890ae537aa80613a3138680ac77f5d256a2d3953af95a96328e6964d",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/langgraph-1.2.25-py3-none-any.whl",
+      "expected": "0a715309a4b379e5006f0bd0226f8c11cf7d8a18e09c5dbaed82d153d639965c",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/langsmith-0.16.8-py3-none-any.whl",
+      "expected": "f19eff665883d8395938fa42dfc714b4eaa70ad5ed2a2ff4f8615fabb1d2babb",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/mcp_types-2.3.0-py3-none-any.whl",
+      "expected": "968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/mcp-2.3.0-py3-none-any.whl",
+      "expected": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/opentelemetry_api-1.46.1-py3-none-any.whl",
+      "expected": "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "expected": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "expected": "f817950f3c268af028bcd764a7d9c7c9743f358d00f34ea0962a9dbfee3b3889",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/packaging-26.4-py3-none-any.whl",
+      "expected": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+      "expected": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+      "expected": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/pycparser-3.12-py3-none-any.whl",
+      "expected": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "expected": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/pydantic-2.14.4-py3-none-any.whl",
+      "expected": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/pyjwt-2.15.1-py3-none-any.whl",
+      "expected": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/python_multipart-0.0.34-py3-none-any.whl",
+      "expected": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "expected": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/referencing-0.37.0-py3-none-any.whl",
+      "expected": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/regex-2026.12.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "expected": "0f936d294db51e03444eebf1f59b7293ee37d8293d876ed82032a4214667701c",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/requests_toolbelt-1.0.0-py2.py3-none-any.whl",
+      "expected": "cccfdd665f0a24fcf4726e690f65639d272bb0637b9b92dfd91a5568ccf6bd06",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/requests-2.34.2-py3-none-any.whl",
+      "expected": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "expected": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/sniffio-1.3.1-py3-none-any.whl",
+      "expected": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+      "expected": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/sse_starlette-3.7.1-py3-none-any.whl",
+      "expected": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/starlette-1.10.0-py3-none-any.whl",
+      "expected": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/tenacity-9.2.1-py3-none-any.whl",
+      "expected": "9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/tqdm-4.70.1-py3-none-any.whl",
+      "expected": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/truststore-0.10.5-py3-none-any.whl",
+      "expected": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/typing_extensions-4.16.0-py3-none-any.whl",
+      "expected": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/typing_inspection-0.4.5-py3-none-any.whl",
+      "expected": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/urllib3-2.8.0-py3-none-any.whl",
+      "expected": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "expected": "ffa0842a682f65b565befbfcf792b7b029edfb3cffaeb8dc382c458f49980591",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/uvicorn-0.55.0-py3-none-any.whl",
+      "expected": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "expected": "9ae1429ee9e52b139167ed0169757806a27ed7307e942e8c62037a9184e9843b",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "expected": "34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac",
+      "exists": false,
+      "matches": false
+    },
+    {
+      "path": "/tmp/raggard-resume-02/artifacts/wheels/zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "expected": "9ee8f2c780ebbb80bc8e801f27a75d47a9472a278fc2135cca7cec4656e53b34",
+      "exists": false,
+      "matches": false
+    }
+  ],
+  "environment_presence_only": {
+    "/tmp/raggard-resume-02/candidate-venv/bin/python": false,
+    "/tmp/raggard-resume-02/native-root": false,
+    "/tmp/raggard-execution/lead/store-fixed-venv/bin/python": false,
+    "/tmp/raggard-execution/lead/mcp-venv/bin/python": false
+  },
+  "environment_limit": "Presence is not executable or installed-environment qualification. Revalidate the existing artifact guards before any future execution.",
+  "source_oracle": "Historical receipts retained unchanged. No candidate or product tests executed by this script.",
+  "canonical_states": {
+    "RG-GATE-ARCH": "done",
+    "RG-P0-DEPS": "blocked",
+    "RG-P0-PLATFORM": "blocked",
+    "RG-P0-RUNTIME": "blocked",
+    "RG-GATE-IMPLEMENT": "blocked"
+  }
+}

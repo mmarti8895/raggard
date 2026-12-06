@@ -1,0 +1,14 @@
+{
+  "command": [
+    "dpkg-query",
+    "-W",
+    "-f=${Package} ${Version}\n",
+    "libllvm19",
+    "postgresql-common",
+    "postgresql-client-common"
+  ],
+  "exit_code": 1,
+  "stdout": "libllvm19 1:19.1.1-1ubuntu1~24.04.2\n",
+  "stderr": "dpkg-query: no packages found matching postgresql-common\ndpkg-query: no packages found matching postgresql-client-common\n",
+  "scope": "Extracted direct-binary installation; Debian management helpers and complete optional-extension dependency closure are not installed or accepted. JIT is disabled."
+}

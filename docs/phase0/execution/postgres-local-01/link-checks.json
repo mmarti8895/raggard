@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "count": 14,
+  "checks": [
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "../../../adr/0008-postgresql-local-evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "metadata/authentication.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "metadata/selected-packages.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "metadata/archive-checks.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "extraction.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "installed-files.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "notices.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "smoke-01/result.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "smoke-02/result.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "smoke-03/result.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "smoke-source-binding.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "loader-observations.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-local-01/REPORT.md",
+      "target": "packaging-limits.json",
+      "exists": true
+    },
+    {
+      "source": "docs/adr/0008-postgresql-local-evaluation.md",
+      "target": "../phase0/execution/postgres-local-01/REPORT.md",
+      "exists": true
+    }
+  ]
+}

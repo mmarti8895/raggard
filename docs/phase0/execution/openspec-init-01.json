@@ -1,0 +1,51 @@
+{
+  "id": "RG-DOC-OPENSPEC-INIT-01",
+  "recorded_at_utc": "2026-12-06T02:20:31.939295+00:00",
+  "status": "initialized_apply_blocked_no_change",
+  "scope": "Initialize OpenSpec directories in Raggard and verify discovery without installing AI tool integrations",
+  "requirement_refs": [
+    "CORE-031",
+    "HUB-027"
+  ],
+  "dependencies": [
+    "Installed OpenSpec 1.3.0",
+    "User instruction to continue"
+  ],
+  "non_goals": [
+    "Inventing a change scope",
+    "Production implementation",
+    "Replacing Pstack instructions",
+    "Modifying approved requirements or gates"
+  ],
+  "acceptance_criteria": [
+    "Installed CLI recognizes this repository",
+    "Existing engineering instructions unchanged",
+    "Report actual changes available for apply"
+  ],
+  "verification": [
+    {
+      "command": "openspec init --tools none",
+      "exit_code": 0,
+      "result": "OpenSpec structure created; configuration skipped in non-interactive mode",
+      "warning": "PostHog telemetry flush failed with ENOTFOUND edge.openspec.dev; no escalated retry"
+    },
+    {
+      "command": "OPENSPEC_TELEMETRY=0 openspec list --json",
+      "exit_code": 0,
+      "result": {
+        "changes": []
+      }
+    }
+  ],
+  "telemetry_control_source": "/usr/local/lib/node_modules/@fission-ai/openspec/dist/telemetry/index.js",
+  "persistence": "Empty .gitkeep files retain the CLI-created directory structure in Git; no commit made",
+  "apply_status": "BLOCKED until a change scope is supplied or selected",
+  "pending_question": "Prepare existing RG-P0-DEPS qualification work or specify a different change",
+  "product_acceptance_promotions": 0,
+  "independent_review": {
+    "result": "PASS",
+    "reviewer": "/root/openspec_init_review",
+    "scope": "Initialization before creating rg-p0-deps; list was empty at that observed time"
+  },
+  "followup": "Owner selected preparation of rg-p0-deps; see openspec-rg-p0-deps-01.json for current state"
+}

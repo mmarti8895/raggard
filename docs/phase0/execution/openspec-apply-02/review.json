@@ -1,0 +1,23 @@
+{
+  "reviewer": "/root/openspec_recheck_review",
+  "result": "PASS after correction",
+  "findings_resolved": [
+    "Truncated candidate SHA-256 corrected from parsed source; 64-character format and exact equality independently verified"
+  ],
+  "unresolved_findings": [],
+  "checks": {
+    "prior_handoff_unchanged": 24,
+    "prior_handoff_entries": 26,
+    "remaining_two_files": "STATUS and decisions only; exact prior hashes reproduced by removing new appends",
+    "progress": "3/17; task2.2 remains pending",
+    "advisory_evidence": "Inherited actual web outputs support observations; exact Ubuntu fix provenance absent",
+    "verification": "All three receipts exit0; planning170/42",
+    "links": "Report and STATUS links resolve"
+  },
+  "reviewed_hashes": {
+    "REPORT.md": "5f43273d625986d82e3900997840c5693731e80f633e13889e877d2a86cd687f",
+    "recheck.json": "ae2c89bae814dfde92c6bc009ff1992cf0d2753aa748f51c5d428df7643f0870",
+    "verification.json": "40388caf8ea8ec2884c9ae9e1f69c809e1d4ce219b9e6646c79814f73b6fb002"
+  },
+  "acceptance": "Evidence accuracy only; dependency qualification blocked"
+}

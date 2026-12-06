@@ -1,0 +1,37 @@
+{
+  "scope": "Document consistency and ignore rule; live smoke recorded separately",
+  "checks": [
+    {
+      "command": "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+      "chunk_id": "5285b1",
+      "wall_time_seconds": 0.214785049,
+      "exit_code": 0,
+      "original_token_count": 8,
+      "output": "Change 'rg-p0-deps' is valid\n"
+    },
+    {
+      "command": "python3 -I -B scripts/verify_planning.py",
+      "chunk_id": "fabbfd",
+      "wall_time_seconds": 0.027622054,
+      "exit_code": 0,
+      "original_token_count": 54,
+      "output": "PASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n"
+    },
+    {
+      "command": "git diff --check",
+      "chunk_id": "5a74ab",
+      "wall_time_seconds": 0.000018755,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "command": "git check-ignore .local/postgresql-16.16/root/usr/lib/postgresql/16/bin/postgres",
+      "chunk_id": "cff25d",
+      "wall_time_seconds": 0.000019316,
+      "exit_code": 0,
+      "original_token_count": 16,
+      "output": ".local/postgresql-16.16/root/usr/lib/postgresql/16/bin/postgres\n"
+    }
+  ]
+}

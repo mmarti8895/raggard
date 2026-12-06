@@ -1,0 +1,33 @@
+{
+  "reviewer": "/root/openspec_recovery_review",
+  "result": "PASS",
+  "findings": [],
+  "scope": "Independent final evidence/trail acceptance only; no candidate execution, network, authentication or additional agents",
+  "completed_tasks": [
+    "1.1",
+    "2.1",
+    "5.3"
+  ],
+  "progress": {
+    "complete": 3,
+    "total": 17
+  },
+  "checks": {
+    "integrated_matrix_files_byte_identical": 6,
+    "matrix_manifest_entries": 5,
+    "sanitized_transcript_records": 230,
+    "final_commands_exit_zero": 4,
+    "local_links": 78,
+    "requirements": 170,
+    "canonical_tasks": 42
+  },
+  "transcript_sha256": "006de5f44fdc53c92ae005cbea455fa174229abbed0f057ffe8564d6b50b5ab5",
+  "reviewed_hashes": {
+    "REPORT.md": "0a0dbe17895d4c737572bb10e5c7215af152439308bba79a860000c936b86f29",
+    "task.json": "8bc4101879002d66eff9f0d6fa9441ffcbea9891250ae7270f9270e10538559f",
+    "final-checks.json": "c4417126a4d0419f18e3dbca4af1afc15f8aca230bf10e1977dba36b9e875c85"
+  },
+  "input_hash_change": "Only task 2.1 completion checkbox differs from frozen matrix task-source snapshot",
+  "gates": "Dependency, platform, runtime and implementation remain blocked; tasks 6.1/6.2 pending",
+  "preserved": "Architecture, requirements, contracts, RTM, dependency graph, billing record and evaluation code unchanged"
+}
