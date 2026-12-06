@@ -1,0 +1,26 @@
+{
+  "observed_at_utc": "2026-12-05T05:38:06.500871+00:00",
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "dir",
+    "--redact=100",
+    "--no-banner",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/tmp/raggard-resume-05/secret-triage/new-history/cache-live-findings.json",
+    "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/cache-review/retained-live-evidence"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "\u001b[90m12:38AM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 24ms\n\u001b[90m12:38AM\u001b[0m \u001b[32mINF\u001b[0m no leaks found\n",
+  "files_sha256": {
+    "review-02-approved/evidence.json": "d69a56198004bd1f0620dc3f27ebe8bc0bea02001cb3031ec0a8e1ed009515be",
+    "review-02-approved/cache.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-02-approved/cache.stdout.log": "af7fd82a06f35355fdf328364ce1f59b9228129fa65640371b87ab683906d611",
+    "review-02-approved/boundary.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review-02-approved/boundary.stdout.log": "fc40a67d8420bc9d72f66b395cc5cecad6b958510025a652cd82ef390f6434e9",
+    "review-01-sandbox/evidence.json": "3b985547125789e0493716d0d1098271bf4d3bf7d2b7974e5f85fc13cf2c4c00"
+  },
+  "scope": "docs/phase0/execution/resume-05/cache-review/retained-live-evidence"
+}

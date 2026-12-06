@@ -15,11 +15,13 @@
   },
   "current_host_exposure": {
     "status": "PASS",
-    "evidence": "The invocation delivered a skill block with this name, path and full instructions in the current turn."
+    "evidence": "The invocation delivered a skill block with this name, path and full instructions in the current turn.",
+    "transcript_proof": "host-invocation-proof.json"
   },
   "instructions_loaded_by_invocation": {
     "status": "PASS",
-    "evidence": "The current skill block was read and its pickup, autonomy, delegation and verification requirements are applied."
+    "evidence": "The current skill block was read and its pickup, autonomy, delegation and verification requirements are applied.",
+    "transcript_proof": "host-invocation-proof.json"
   },
   "scope": "Confirms this poteto-mode invocation only. Other Pstack skills were not independently proven exposed by this host."
 }

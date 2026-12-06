@@ -1,0 +1,22 @@
+{
+  "observed_at_utc": "2026-12-05T05:35:29.127015+00:00",
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "git",
+    "--redact=100",
+    "--no-banner",
+    "--log-opts=4e725ba1c66f5a74ae130f4824e75618d2efc582..8037ca71f1037986d15f3457a653ba58e91eecdd",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/tmp/raggard-resume-05/secret-new-history.json",
+    "."
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "\u001b[90m12:35AM\u001b[0m \u001b[32mINF\u001b[0m 1 commits scanned.\n\u001b[90m12:35AM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 2.75s\n\u001b[90m12:35AM\u001b[0m \u001b[31mWRN\u001b[0m leaks found: 19\n",
+  "finding_count": 19,
+  "scope": "New local commit range only, after last reviewed history scan",
+  "from_head": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+  "to_head": "8037ca71f1037986d15f3457a653ba58e91eecdd"
+}

@@ -1,0 +1,30 @@
+{
+  "observed_at_utc": "2026-12-05T05:19:52.743329+00:00",
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "dir",
+    "--redact=100",
+    "--no-banner",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/tmp/raggard-resume-05/secret-triage/issuer-evidence-findings.json",
+    "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "\u001b[90m12:19AM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 20.9ms\n\u001b[90m12:19AM\u001b[0m \u001b[31mWRN\u001b[0m leaks found: 3\n",
+  "scope_manifest_sha256": "f521e9ae0e6b947851c00f02fead23d14e98c56d86bbb9c9d5fc293c6f9a5f0e",
+  "source_files": {
+    "red-synthetic-cli.log": "5e460b48b7dfae721638637dd5aded2bab4a4122431d14315df0ea1c3d7949db",
+    "green-oauth-tests.log": "ed496921888a97be428db765e055ad2f4164344b7d3951e034b7a3fa1380b5e7",
+    "implementation.patch": "3e0fa7d413c3c78383f5bb2670e7d72dc02392e2f26cc7a551fa0fa092eaf6fc",
+    "synthetic-cli-absent-receipt.json": "c7e981bf24783ef0b18b35affdb062075d839bedd67dd834ceb40c894df0f2c6",
+    "red-tests.log": "1b2ac474ff9934bb954f22555f487c150622188b30acdfdb90cfb824a003abcf",
+    "scope-verification.json": "1bfc142999398c4a0d0a19bb891361a9ca7e10e9e50bf4689e8286d3feaea54f",
+    "plan.md": "e8be5394a52f71f2ddce8065877bd34f8a1649b6b5bac48503bc3f8a62890eea",
+    "synthetic-cli-exact-receipt.json": "303e831e04cdd634b77d900f6baf2e66d8d01432cb73cd50de69864f1878b92a",
+    "task.json": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+    "green-memory-tests.log": "949c57223c5155d5037c2505351f834e55e1a62a200ee4c30142d592c1aee218"
+  }
+}

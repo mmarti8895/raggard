@@ -1,0 +1,73 @@
+{
+  "aggregate_counts": {
+    "additional_issuer_evidence": 3,
+    "additional_issuer_review": 5,
+    "false_positive": 57,
+    "real_secret": 0,
+    "retained_history": 19,
+    "retained_worktree": 30,
+    "total_occurrences": 57,
+    "unresolved": 0
+  },
+  "artifact_sha256": {
+    "REPORT.md": "c060b7d13caee8eac26bb51f840ea90c54b17ea0a7f32475a3d1a3068d4a9e0b",
+    "issuer-evidence-findings.json": "2aa69977a9478f111a7cbc44ca2a8ff5b344f7d944ad0efc54645ef43bcf0bad",
+    "issuer-evidence-run.json": "54e5828839b22bcd8948879b2e1bc8378f8f72328b9b5b998169bf6de1b916a9",
+    "issuer-review-findings.json": "98476fa88ef2a58e0fb38736b9ea969be48dd3f8cc8e506531c8d54efba96606",
+    "issuer-review-report.json": "72f3d33bf86b07e4ab0b2541c2528b456d97e3133115a6c468704bb7be752727",
+    "issuer-review-run.json": "8d070a0a7dae76a3f6734cbd7b9c71b4236e5d1fa356e87244a938609eec8141",
+    "issuer-source-findings.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "issuer-source-run.json": "b8dc5b4ee9852b30751a4acddbfb478a5b01527d22f83ac478914b12a0d81635",
+    "read-manifest.json": "86f163b2ed7c25653dd5725778351f624e7a339e59c21c5e65925d282d54cb88",
+    "report.json": "1f04cf980172f7ddc2f9bfad9aab369be27feac571b9ff9a94ca0cd02794a1a7",
+    "verify.py": "0f0002248ff945b98e16f2ea90d0b27cae32e755264e9c22b33daa47f902da19",
+    "verify_issuer_review.py": "410794199e99a5ce1037e8a39b854050f006d45e709302f9d7b2069d80b89ebd"
+  },
+  "commands": [
+    {
+      "argv": [
+        "env",
+        "-i",
+        "PATH=/usr/local/bin:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/secret-triage/verify.py"
+      ],
+      "exit_code": 0,
+      "result": "30 worktree + 19 local-history + 3 issuer-evidence occurrences independently classified false_positive"
+    },
+    {
+      "argv": [
+        "env",
+        "-i",
+        "PATH=/usr/local/bin:/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-resume-05/secret-triage/verify_issuer_review.py"
+      ],
+      "exit_code": 0,
+      "result": "5 review occurrences independently classified false_positive; all integrated byte bindings passed"
+    }
+  ],
+  "extra_scan_counts": {
+    "issuer_evidence": 3,
+    "issuer_review": 5,
+    "issuer_source": 0
+  },
+  "extra_scan_reports_redacted": {
+    "issuer-evidence-findings.json": true,
+    "issuer-review-findings.json": true,
+    "issuer-source-findings.json": true
+  },
+  "gitleaks_binary_sha256": "50b742abd7daad8bbddb6301f3017efb680632d9a5b3b4d8f137b3aac250e359",
+  "gitleaks_version": "8.21.2",
+  "limitations": "Bounded classification of provided findings and named issuer directories. Not proof of universal secret absence. No remote-only history was fetched; no raw transcript or user auth registry was accessed.",
+  "network_provider_browser_or_auth_state_access": false,
+  "no_rules_suppressed_by_this_task": true,
+  "observed_at_utc": "2026-12-05T05:24:14.505902+00:00",
+  "task": "RG-P0-SECRET-TRIAGE-05-INDEPENDENT"
+}

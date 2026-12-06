@@ -1,0 +1,47 @@
+# RESUME-05 independent decision-trail audit
+
+Task: RG-P0-RESUME-05-TRAIL-REVIEW. Status: complete for the integration checkpoint; one evidence-durability finding remains open. This is a fresh native read-only risk review, not a Phase 0 acceptance decision or a repeat of the qualification suites.
+
+Scope: decisions.tsv lines 49–65 (2026-12-05T04:18:04 through 05:33:09 UTC), the completed native/PostgreSQL/cache/OAuth integration checkpoint, root REPORT, unit ownership/status, corrected independent reviews, STATUS/backlog/traceability changes, billing and redacted actual OAuth receipts. Requirements: CORE-009, CORE-011, CORE-012, HUB-024; OAuth FR-10, CORE-015, CORE-016, CORE-017; repository recovery, truthful verification and security invariants. Acceptance: resolve evidence pointers, compare source/hash bridges and counts, distinguish actual results from plans, and report material gaps. No candidate execution, full test reruns, installation, provider call, live authentication, raw transcript, auth registry, browser state, callback URL or source/main edit occurred. Reviewer output is confined to /tmp/raggard-resume-05/trail-review.
+
+## Open finding
+
+**TRAIL-01 — medium: preserve the independent corrected PostgreSQL live evidence before handoff.** Decision row 59 and root REPORT.md's PostgreSQL paragraph rely on the corrected review's real 13-case replay and SIGTERM teardown. `dependency-review/corrected/source-evidence-map.json` entries `live_13_cases`, `live_interruption`, and `live_interruption_evidence` reference only:
+
+- `/tmp/raggard-resume-05/pg-lab/review-corrected-live-01/evidence.json`, SHA-256 `211bd4fd934fd366a929d7d6329c2d932ca911069900ca53ce98dc9fef08ce44`.
+- `/tmp/raggard-resume-05/pg-lab/review-corrected-interruption-01/result.json`, SHA-256 `a7c7d4818556f08cb2b7882cdb79aef5e517469eeeb6831ec174319cc6fe6ff4`.
+- `/tmp/raggard-resume-05/pg-lab/review-corrected-interruption-01/cluster/evidence.json`, SHA-256 `8d8f42effc338574f207e9cc2be11b6cfab7232d784e0e4ba4660c53b1dff7a5`.
+
+All three exist and match their recorded hashes. No identical copy exists anywhere under `docs/phase0/execution/resume-05` at this audit snapshot. A temporary-directory cleanup would remove the primary independent real-run receipts, leaving a review summary and hashes that cannot recreate the observations. The worker's historical `postgres/run-05` is separate evidence and does not replace the independent review replay. This is a durability gap, not evidence that the executions were invented.
+
+Recommended correction: copy the exact three receipts and their referenced command/stdout/stderr/stop artifacts into repository-owned review evidence; add an explicit mapping to the original temporary paths/hashes. Preserve the executed `7c7528...` source identity and final-preflight bridge rather than relabel the live execution with final `766360...`. Do not rerun the full suite solely to repair the evidence copy.
+
+## Verified checkpoints
+
+- The supplied sanitized transcript hash is `e8451cd2e0f4be07474c80b31b8390769f317df216e8a481b12b9a12d24e2cd3`, matching `transcript-review-input.json`. It contains 1,528 retained records plus 23 omission markers. The lead's exact-current-thread/opening verification metadata was accepted; the raw opening was deliberately not reread.
+- All 17 scoped decision evidence pointers resolve. The initial 46-line decision trail at HEAD `eeee78b` is an unchanged prefix of the current log. No historical rewrite was observed.
+- All 336 destination records in native (3), PostgreSQL (142), cache (109), and issuer (82) integration maps match their SHA-256 values. All six referenced prior snapshots match. The three old diagnostic source hashes are preserved by the issuer integration baseline; their current-source differences are intentional supersession.
+- Native replay actually records 74 artifact identities (three native archives plus 71 wheels), 134 ELF members, 119 notice records, 231 bounded commands and 13 unresolved entries, with exit 2 and dependency approval not granted. The collector's historical two-line comment/docstring removal is visible and does not change executable behavior.
+- The SBOM has exactly 71 components and 132 dependency edges. The 71 Python advisory mappings retain the two aliased identifiers for the one DiskCache 5.6.3 finding. Native/vendor/runtime/model/image completeness is expressly unclaimed.
+- Native 24, PostgreSQL 19, cache 18, and issuer 54 plus memory 7 passing repository-path tests are supported by retained actual command output and sanitized transcript tool results. These are audited prior results, not tests rerun by this reviewer. Transcript anchors are native line 938, PostgreSQL 1305, cache 1178, issuer/memory 1402. The original PostgreSQL two findings, added FIFO finding, and cache exit-code finding remain preserved alongside corrected review evidence and failing-before controls.
+- PostgreSQL's final source bridge explicitly limits its last change to preflight file-kind checks; the independent live and interruption evidence retains the earlier executed source hash. Cache retains 12 historical execution/receipt artifacts with unchanged hashes; its corrected review tests exit behavior without falsely claiming another live worker run. No final-source live rerun is inferred.
+- The actual OAuth outcome receipt records `authorized_catalog`, selected `gpt-6.2-sol`, token/catalog/revoke HTTP 200, zero response attempts/writes/uncertain writes, zero callback rejections, elapsed 36,148 ms and confirmed cleanup. The result appears in sanitized tool output at line 1437 and receipt reconciliation at 1467. Synthetic issuer receipts are separately identified. Billing remains unverified and inference remains forbidden. The owner's explicit unverified-setting reply appears at sanitized line 1456.
+- Independent secrets reports contain 52 plus five occurrence records, totaling 57: 53 artifact/source digests, two public examples and two review markers. Their stated scanner scopes, no-suppression result and non-universal coverage limits are preserved. This trail audit did not redo the independent byte-by-byte secret triage.
+- Rows 64–65 distinguish a proposed serialized-key follow-up from the native safety-filter rejection. The actual error appears at sanitized line 1523. No subsequent serialized-key experiment or alternative-tool retry appears in the supplied window. The separate native advisory mapping is in progress, not accepted or complete.
+- REPORT, STATUS, backlog and traceability continue to mark RG-P0-DEPS incomplete, downstream trials dependency-blocked, RG-GATE-IMPLEMENT closed and product acceptance unchanged. Billing/reference-host conditions are separated from unfinished engineering qualification. No production feature, legal/security acceptance, inference cost or benchmark score is credited.
+
+## Resolved input gap and handoff notes
+
+The original sanitized window began 3.631 seconds after the actual host-delivered skill block. Disk readability and the host-discovery assertion alone did not prove invocation. The lead supplied `/tmp/raggard-resume-05/host-skill-invocation-excerpt.json` and repository `host-invocation-proof.json`. The excerpt is a user-role `<skill>` message at 2026-12-05T04:14:56.369Z, source line 1977, containing the correct name/path and all 15,583 instruction characters. Its delivered-message SHA-256 is `ce7aad3f4c754189892693ae161bdf885112fa16ed0c64da6a3e07e711f5677a`, matching the proof. The excerpt SHA-256 is `30be0e373b8f970f8ae8f13f392dd398a8650cabc1efe15ac796abc3d9fcd0bd`. This resolves the host-invocation gap without reading any raw transcript or flow record.
+
+Current HEAD observed during this review is `8037ca71f1037986d15f3457a653ba58e91eecdd`, newer than the documented historical `4e725ba` observation. The lead was notified and is recording that later external movement and scanning its new local-history range separately. This audit does not invalidate the timestamped 4e725ba observation or expand the earlier secret scan's historical scope. Final handoff should include the updated recovery record.
+
+The native advisory mapping, additional new-history scan, final handoff manifest and any later evidence integration are outside this checkpoint audit. They need the promised small follow-up audit. The root REPORT correctly still labels itself an active checkpoint and says the final trail review is pending; the lead should update that wording only after integrating this review and any corrections.
+
+## Reproducibility
+
+`audit_probe.py` performs read-only JSON/CSV, SHA-256, count and Git-history checks. It writes only the adjacent `probe-results.json`. Actual command: `python3 -I -B /tmp/raggard-resume-05/trail-review/audit_probe.py`; exit 0. It checked 17 decision pointers, 336 current integration hashes (zero mismatches), six prior snapshots, historical diagnostic bridges, host-delivered-message proof and counts. It found zero repository copies for each of the three primary independent PG live receipts. No full test suite was rerun.
+
+## Attention
+
+A fresh independent native review actually ran. One open flag: TRAIL-01, repository durability of the independent corrected PostgreSQL live/SIGTERM receipts supporting decision row 59. The host-invocation proof gap is resolved. Later advisory integration and final recovery/scan updates remain outside this bounded checkpoint review; no Phase 0 completion is implied.

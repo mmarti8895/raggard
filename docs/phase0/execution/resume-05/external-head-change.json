@@ -4,5 +4,14 @@
   "observed_head": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
   "source": "Observed external commit during ongoing work; no lead commit operation",
   "action": "Preserve commit and working changes; integrate reviewed files only",
-  "current_oauth_source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+  "current_oauth_source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+  "subsequent_observations": [
+    {
+      "observed_at_utc": "2026-12-05T05:35:29.127015+00:00",
+      "head": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+      "preceding_observed_head": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "source": "Externally created commit; no lead commit operation",
+      "action": "Preserve and rescan newly committed range"
+    }
+  ]
 }

@@ -315,7 +315,7 @@
         "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 TMPDIR=/tmp timeout 45 /tmp/raggard-mcp/bin/python -I -B evaluation/dependencies/test_mcp_audience.py --validate-resource on",
         "python3 scripts/verify_planning.py --self-test"
       ],
-      "verification_status": "Partial observed evidence only. Integrated native, PostgreSQL and cache tools pass 24, 19 and 18 repository-path tests. Independent reviews close four verifier findings and verify the Python-only 71-component SBOM. Full security/license/runtime/model/reference qualification remains outstanding. OAuth issuer correction is in independent review. No whole-task acceptance.",
+      "verification_status": "Partial observed evidence only. Integrated native, PostgreSQL and cache tools pass 24, 19 and 18 repository-path tests. Independent reviews close four verifier findings and verify the Python-only 71-component SBOM. Full security/license/runtime/model/reference qualification remains outstanding. OAuth issuer correction passes 54 OAuth plus 7 memory tests; live authorization/catalog succeeded without inference. No whole-task acceptance. Native advisory evidence is independently reproduced with eight version controls and six identical derived outputs; package-predicate candidates are not confirmed runtime vulnerabilities. The exact PostgreSQL CVE-2026-6460 source/packaging inquiry passed evidence review but did not establish fix-to-retained-binary provenance; adoption remains blocked.",
       "specialization": "dependency_evaluator",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -351,9 +351,21 @@
         "docs/phase0/execution/resume-05/postgres/integration.json",
         "docs/phase0/execution/resume-05/cache/integration.json",
         "docs/phase0/execution/resume-05/dependency-review/corrected/review.md",
-        "docs/phase0/execution/resume-05/cache-review/corrected/REPORT.md"
+        "docs/phase0/execution/resume-05/cache-review/corrected/REPORT.md",
+        "docs/phase0/execution/resume-05/oauth-authorized-outcome.json",
+        "docs/phase0/execution/resume-05/oauth-issuer/integration.json",
+        "docs/phase0/execution/resume-05/secret-scan/independent/REPORT.md",
+        "docs/phase0/execution/resume-05/native-advisories/REPORT.md",
+        "docs/phase0/execution/resume-05/native-advisory-review.json",
+        "docs/phase0/execution/resume-05/native-advisory-integration.json",
+        "docs/phase0/execution/resume-05/cache-keys-host-block.json",
+        "docs/phase0/execution/resume-05/billing-status.json",
+        "docs/phase0/execution/resume-05/native-disposition-06/REPORT.md",
+        "docs/phase0/execution/resume-05/native-disposition-integration.json",
+        "docs/phase0/execution/resume-05/handoff-state.json"
       ],
       "remaining_work": [
+        "Resolve CVE-2026-6460 for the retained PostgreSQL server with authoritative exact-version disposition or verified fix/source/build-to-binary provenance. No replacement, upgrade or risk acceptance is implied.",
         "Complete native/vendored/container/model/runtime license, SBOM, notice and advisory closure. The 71-wheel inventory is collected evidence, not dependency approval.",
         "Resolve DiskCache advisory reachability beyond the tested response-cache paths, OS containment and runtime assets. Recursion and product caching remain disabled; no waiver.",
         "Qualify remaining exact driver/pool/index and integration paths. PostgreSQL namespace red/green and seven DSPy response-cache/serializer scenarios now have measured evidence.",
@@ -362,9 +374,10 @@
         "Complete maintenance/replacement proof and independent acceptance; do not infer whole-task completion from passing bounded experiments."
       ],
       "blockers": [
-        "Owner selected ChatGPT Pro OAuth; latest authorization-only attempt rejected the iss extension under the old query allowlist, then expired with zero token/catalog/inference attempts. Exact issuer compatibility correction is under review before another login. Paid spending stays $0. Live grants/catalog/billing and exact model/embedding/runtime remain unqualified.",
+        "Live ChatGPT OAuth identity/grants/catalog now pass with cleanup confirmed and zero model calls. Owner has not verified allowance-only billing or disabled paid-credit overage, so inference remains blocked at the $0 spending limit. Exact embedding/runtime/common corpus and production budget acceptance remain open.",
         "This chosen development host has 14.93 GiB RAM and cannot satisfy the approved 8 vCPU / 32 GiB reference benchmark. Gaming-PC specifications/access are unknown; no benchmark protocol revision approved.",
-        "DiskCache security finding, OS containment and full native/model/image/license closure remain unresolved. RG-P0-DEPS and the production implementation gate cannot pass."
+        "DiskCache security finding, OS containment and full native/model/image/license closure remain unresolved. RG-P0-DEPS and the production implementation gate cannot pass.",
+        "The proposed serialized-key qualification was blocked by the native host safety filter before implementation; no experiment or alternative-tool retry occurred. Native advisory mapping still lacks exact PostgreSQL patch applicability and complete binary/runtime closure."
       ]
     },
     {

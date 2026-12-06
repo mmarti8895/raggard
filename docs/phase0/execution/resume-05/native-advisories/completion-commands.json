@@ -1,0 +1,59 @@
+[
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "version_controls.py"
+    ],
+    "cwd_at_execution": "/tmp/raggard-resume-05/native-advisories",
+    "started_at_utc": "2026-12-05T05:47:01.350314+00:00",
+    "finished_at_utc": "2026-12-05T05:47:01.415854+00:00",
+    "exit_code": 0,
+    "script_sha256": "b2d6701dd22baddd853078d11f3743b0696011914572c96a5b5f775721929de8",
+    "stdout": {
+      "path": "logs/completion-version_controls.py.stdout",
+      "sha256": "58d6e3a1f71a5883833a3e41908247139b0ca41b0b1690a6392dede2be1deb49"
+    },
+    "stderr": {
+      "path": "logs/completion-version_controls.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "replay.py"
+    ],
+    "cwd_at_execution": "/tmp/raggard-resume-05/native-advisories",
+    "started_at_utc": "2026-12-05T05:47:01.416600+00:00",
+    "finished_at_utc": "2026-12-05T05:47:12.714597+00:00",
+    "exit_code": 0,
+    "script_sha256": "5bfd75453aba513618ed1d114e44b8cf63afcba6db16e0b734c017edb06861d2",
+    "stdout": {
+      "path": "logs/completion-replay.py.stdout",
+      "sha256": "07d6a6f23ed5b2c27cd57b55bb96d2aed8d34969d004a02e23078fc75dc5d4c3"
+    },
+    "stderr": {
+      "path": "logs/completion-replay.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "argv": [
+      "/usr/bin/python3",
+      "summarize.py"
+    ],
+    "cwd_at_execution": "/tmp/raggard-resume-05/native-advisories",
+    "started_at_utc": "2026-12-05T05:47:12.715100+00:00",
+    "finished_at_utc": "2026-12-05T05:47:12.750037+00:00",
+    "exit_code": 0,
+    "script_sha256": "b2a90a147e3f33692dd11a23504541d549e72725ac236b19fadfb5c605b53783",
+    "stdout": {
+      "path": "logs/completion-summarize.py.stdout",
+      "sha256": "47e9ea80c62a8549904ccba0d381b3d8c3f8b46b737ca76c2fe040d31844f30f"
+    },
+    "stderr": {
+      "path": "logs/completion-summarize.py.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

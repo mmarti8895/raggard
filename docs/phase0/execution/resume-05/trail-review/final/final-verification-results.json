@@ -1,0 +1,275 @@
+{
+  "task": "RG-P0-RESUME-05-TRAIL-FINAL",
+  "main_files_modified_by_reviewer": false,
+  "product_suites_rerun": false,
+  "transcript": {
+    "sha256": "3aca3df3abda3ab150cf296b9d2d0a6b93d9f128493e24f0eee3eefd2fadb52a",
+    "matches": true,
+    "retained_records": 2040,
+    "omissions": 27,
+    "snapshot_at_utc": "2026-12-05T06:05:55.308219+00:00"
+  },
+  "decisions": [
+    {
+      "line": 66,
+      "phase": "resume05-recovery",
+      "evidence": "docs/phase0/execution/resume-05/external-head-change.json",
+      "evidence_exists": true,
+      "evidence_sha256": "bb238cf97585cafaaa22cb0d97a63d303817d3e08da2d405c3033aae8e49d753"
+    },
+    {
+      "line": 67,
+      "phase": "resume05-host-proof",
+      "evidence": "docs/phase0/execution/resume-05/host-invocation-proof.json",
+      "evidence_exists": true,
+      "evidence_sha256": "ff50f32811e56410dff02250fa26e864338d454206744cc5bd834d9e7fe3fd6d"
+    },
+    {
+      "line": 68,
+      "phase": "resume05-evidence-retention",
+      "evidence": "docs/phase0/execution/resume-05/review-live-evidence-retention.json",
+      "evidence_exists": true,
+      "evidence_sha256": "7dcd20159aee0348d9fd12e17f71c82b5c1b996dea6def5d7edeb0216ec90619"
+    },
+    {
+      "line": 69,
+      "phase": "resume05-secrets-new-history",
+      "evidence": "docs/phase0/execution/resume-05/secret-scan/independent/new-history/REPORT.md",
+      "evidence_exists": true,
+      "evidence_sha256": "9ffb703fc56f64706f21cd334246e84c592a72ab249c46e0041b0ca871ed124c"
+    },
+    {
+      "line": 70,
+      "phase": "resume05-native-advisories",
+      "evidence": "docs/phase0/execution/resume-05/units.json",
+      "evidence_exists": true,
+      "evidence_sha256": "85aafd0cba4624695db86a9605b5ded69391b582e4af65b0dbf1bcfbb46db043"
+    },
+    {
+      "line": 71,
+      "phase": "resume05-native-advisory-integration",
+      "evidence": "docs/phase0/execution/resume-05/native-advisory-integration.json",
+      "evidence_exists": true,
+      "evidence_sha256": "a9cd85d7f5d0682d7fd7d1406a27502849dc8ad374ec43fc0d1aada1c8192481"
+    },
+    {
+      "line": 72,
+      "phase": "resume05-advisory-egress",
+      "evidence": "docs/phase0/execution/resume-05/native-advisories/osv-query-rejection.json",
+      "evidence_exists": true,
+      "evidence_sha256": "86b8ad3d9fcb6910f78a6d362406850883b90c89f9d3dd657e50200e7be47a9d"
+    },
+    {
+      "line": 73,
+      "phase": "resume05-native-disposition",
+      "evidence": "docs/phase0/execution/resume-05/native-disposition-06/REPORT.md",
+      "evidence_exists": true,
+      "evidence_sha256": "33089f15848dc77351dbc91e698bca2911514447d86b722588d47332879be0bb"
+    },
+    {
+      "line": 74,
+      "phase": "resume05-final-secret-triage",
+      "evidence": "docs/phase0/execution/resume-05/secret-scan/independent/final-documents/REPORT.md",
+      "evidence_exists": true,
+      "evidence_sha256": "6a572a27abd3a9aef376b9b0d338fa3bdfcdc999aa4b03ea4f36c8fdbc22749b"
+    }
+  ],
+  "integrations": {
+    "native-advisory-integration.json": {
+      "entries": 66,
+      "mismatches": []
+    },
+    "native-disposition-integration.json": {
+      "entries": 32,
+      "mismatches": []
+    }
+  },
+  "disposition_review": {
+    "commands": [
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "-"
+        ],
+        "stdin": "attempt-1.py",
+        "stdout": "attempt-1.stdout.jsonl",
+        "stderr": "attempt-1.stderr.txt",
+        "exit_code": 1,
+        "interpretation": "Reviewer anonymous-pipe guard failure after initial checks"
+      },
+      {
+        "argv": [
+          "python3",
+          "-B",
+          "-"
+        ],
+        "stdin": "attempt-2.py",
+        "stdout": "attempt-2.stdout.jsonl",
+        "stderr": "",
+        "exit_code": 0,
+        "interpretation": "Remaining checks pass after guard-only correction"
+      }
+    ],
+    "entries": 5,
+    "mismatches": [],
+    "candidate_executions": 0,
+    "fix_status": "UNRESOLVED",
+    "dependency_acceptance": "BLOCKED"
+  },
+  "final_secret_triage": {
+    "counts": {
+      "false_positive": 1,
+      "real_secret": 0,
+      "unresolved": 0
+    },
+    "coverage_accounting": {
+      "additional_final_document_occurrences": 1,
+      "prior_complete_occurrences": 76,
+      "total_classified_occurrences_across_passes": 77,
+      "unique_value_claim": false
+    },
+    "record_count": 1,
+    "verification_exit": 0,
+    "artifact_mismatches": [],
+    "input_findings_match": true,
+    "input_run_match": true,
+    "candidate_document_matches": true,
+    "historical_source_digest_matches": true,
+    "source_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+    "candidate_kind": "artifact_digest"
+  },
+  "final_verification": {
+    "observed_at_utc": "2026-12-05T06:04:35.707683+00:00",
+    "head": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+    "checks": [
+      {
+        "argv": [
+          "python3",
+          "-I",
+          "-B",
+          "scripts/verify_planning.py",
+          "--self-test"
+        ],
+        "exit_code": 0,
+        "stdout": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "local_links_checked": 66,
+    "missing_links": [],
+    "manifest_entries": 2717,
+    "manifest_sha256": "067d9fcc8bedf5d8e8d46159cde9f36d69377164718ab41ef253eb9e8a05be04",
+    "manifest_entries_rehashed": true,
+    "phase_complete": false,
+    "product_requirements_promoted": 0,
+    "provider_calls_in_this_final_check": 0
+  },
+  "initial_handoff_snapshot": {
+    "entries": 2717,
+    "hash_matches_verification_receipt": true,
+    "known_later_mutable_differences": [
+      "docs/phase0/decisions.tsv",
+      "docs/phase0/execution/resume-05/REPORT.md",
+      "docs/phase0/execution/resume-05/transcript-review-input.json"
+    ],
+    "scope": "Timestamped pre-report snapshot; lead will refresh after retaining this audit to avoid circular hashes."
+  },
+  "handoff_state": {
+    "recorded_at_utc": "2026-12-05T06:02:23.720293+00:00",
+    "phase": "Phase 0",
+    "phase_complete": false,
+    "parent_task": "RG-P0-DEPS",
+    "parent_status": "blocked",
+    "implementation_gate": "closed",
+    "paid_evaluation_allowance_usd": 0,
+    "raggard_model_requests": 0,
+    "oauth_state": "authorized_catalog_stopped_revoked",
+    "oauth_model_catalog_result": "gpt-6.2-sol",
+    "billing_verified": false,
+    "host_discovery": "Current poteto-mode host-delivered instruction block verified; not a claim for every Pstack skill",
+    "observed_repository_test_counts": {
+      "native": 24,
+      "postgres_verifier": 19,
+      "cache_verifier": 18,
+      "oauth": 54,
+      "memory": 7
+    },
+    "stopping_conditions": [
+      "Exact PostgreSQL security fix applicability and broader dependency/security acceptance remain unresolved",
+      "Owner has not verified plan-only billing; inference is disabled",
+      "Selected host lacks approved reference memory; gaming-PC specifications/access unknown",
+      "Serialized-key delegated design blocked by native host safety filter; no experiment or retry"
+    ],
+    "unfinished_engineering": [
+      "Native/vendor/runtime/model/image notice, license and advisory closure",
+      "DiskCache reachability and accepted OS containment",
+      "Remaining PostgreSQL/index/integration/replacement qualification",
+      "Frozen permitted model, embedding and common corpus",
+      "Reviewed budget-UI/encryption contracts before production"
+    ],
+    "next_actions": [
+      "Read REPORT.md, units.json and tasks/STATUS.md; verify handoff-manifest.json",
+      "Resolve exact PostgreSQL distribution/build disposition without treating version age or missing strings as proof",
+      "Verify actual Raggard app billing controls before any new sign-in or single-prompt evaluation",
+      "Supply qualifying reference hardware or obtain explicit protocol revision",
+      "After RG-P0-DEPS acceptance run RG-P0-PLATFORM and RG-P0-RUNTIME; stop at RG-GATE-IMPLEMENT"
+    ],
+    "remote_writes": false,
+    "dependency_upgrades": false,
+    "production_requirement_promotions": 0,
+    "final_audit": "pending"
+  },
+  "head": "8037ca71f1037986d15f3457a653ba58e91eecdd",
+  "owned_process_receipt": {
+    "observed_at_utc": "2026-12-05T05:51:40.602272+00:00",
+    "scope": "Read-only /proc exact executable argument match for evaluator and Raggard PostgreSQL processes; no environment or raw arguments retained",
+    "matches": [],
+    "limitations": "Not a host-wide service or socket audit; existing per-run cleanup receipts remain authoritative"
+  },
+  "billing": {
+    "observed_at_utc": "2026-12-05T05:26:16.402266+00:00",
+    "source": "Owner reply to specific app billing-setting question",
+    "plan_only_settings_verified": false,
+    "owner_response": "I have not verified that setting",
+    "paid_evaluation_allowance_usd": 0,
+    "next_inference_dispatch_allowed": false,
+    "reason": "Authorization does not establish allowance-only billing. Reviewed candidate-b design requires this evidence before inference.",
+    "public_guidance": {
+      "checked_at_utc": "2026-12-05T05:43:41.862011+00:00",
+      "source": "https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites",
+      "ui_path": "ChatGPT > Settings > Usage > App limits > Raggard > Manage limits",
+      "documented_control": "An app limit below 100% prevents that app from using credits; credit use is a separate opt-in.",
+      "current_owner_setting_observed": false
+    }
+  },
+  "gate_states": [
+    {
+      "id": "RG-P0-DEPS",
+      "status": "blocked"
+    },
+    {
+      "id": "RG-P0-PLATFORM",
+      "status": "blocked"
+    },
+    {
+      "id": "RG-P0-RUNTIME",
+      "status": "blocked"
+    },
+    {
+      "id": "RG-GATE-IMPLEMENT",
+      "status": "blocked"
+    }
+  ],
+  "approved_artifact_changes": []
+}

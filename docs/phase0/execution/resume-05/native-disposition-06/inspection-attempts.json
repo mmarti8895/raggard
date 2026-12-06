@@ -1,0 +1,32 @@
+[
+  {
+    "argv": [
+      "python3",
+      "inspect_retained.py"
+    ],
+    "attempt": 1,
+    "exit_code": 1,
+    "error": "Python 3.12 tarfile cannot read data/control .tar.zst directly; invalid header",
+    "resolution": "Use installed /usr/bin/zstd solely to decompress the hash-verified archive member, bounded to 128 MiB and 30 seconds; no package execution."
+  },
+  {
+    "argv": [
+      "python3",
+      "inspect_retained.py"
+    ],
+    "attempt": 2,
+    "exit_code": 1,
+    "error": "Selected server changelog is a symlink to postgresql-client-16; link deliberately not followed.",
+    "resolution": "Record links and inspect each independently hash-verified retained archive."
+  },
+  {
+    "argv": [
+      "python3",
+      "inspect_packaging.py"
+    ],
+    "attempt": 1,
+    "exit_code": 1,
+    "error": "Expected direct client changelog absent; client itself links to libpq5.",
+    "resolution": "Read changelog from independently hash-verified retained libpq5 archive; preserve both link records."
+  }
+]

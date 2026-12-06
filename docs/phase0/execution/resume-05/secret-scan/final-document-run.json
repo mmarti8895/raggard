@@ -1,0 +1,279 @@
+{
+  "observed_at_utc": "2026-12-05T06:04:17.662447+00:00",
+  "argv": [
+    "/usr/local/bin/gitleaks",
+    "dir",
+    "--redact=100",
+    "--no-banner",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/secret-scan/final-document-findings.json",
+    "/tmp/raggard-resume-05/final-document-scan"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "\u001b[90m1:04AM\u001b[0m \u001b[32mINF\u001b[0m scan completed in 133ms\n\u001b[90m1:04AM\u001b[0m \u001b[31mWRN\u001b[0m leaks found: 1\n",
+  "finding_count": 1,
+  "entries": [
+    {
+      "path": "docs/phase0/decisions.tsv",
+      "sha256": "39a79658a00897db2a671982280d0c47f423c41a42d8cab19c26b1689f42775f",
+      "bytes": 21205
+    },
+    {
+      "path": "docs/phase0/execution/oauth-04/live-attempt.json",
+      "sha256": "c70f7d805812f1e8105ef4aa92456289dc9a591e1c6f6a1e5a293ac0815a3978",
+      "bytes": 970
+    },
+    {
+      "path": "docs/phase0/execution/oauth-04/task.json",
+      "sha256": "606e5d745adb23ad10f265580cebd20f6ca51151b97c09d3aa5baad258cccb9a",
+      "bytes": 3222
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/REPORT.md",
+      "sha256": "8c09efd1091b0552217b103f6a1b7744de3ed79e423882334c93b847a997d75e",
+      "bytes": 12406
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/billing-status.json",
+      "sha256": "5038f671550034ab1682c14b5d38bbd59085e4feebab235a0c4bb3bc33d53433",
+      "bytes": 895
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/cache-keys-host-block.json",
+      "sha256": "bea8f948fb79a742ac4559ead029b52ae6d93e561f1bf4cafb1303f08493f74c",
+      "bytes": 691
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/current-link-check.json",
+      "sha256": "e31e556b17815d5cefa92d05d297c9cb55f0526bc9dd8d00e6190e02b44d05ce",
+      "bytes": 290
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/external-head-change.json",
+      "sha256": "bb238cf97585cafaaa22cb0d97a63d303817d3e08da2d405c3033aae8e49d753",
+      "bytes": 829
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/handoff-state.json",
+      "sha256": "45c1756ce0e6d576544407f10ee97cef6ab277975e7bb57ce199f3d050c7e92d",
+      "bytes": 2087
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/host-discovery.json",
+      "sha256": "8b289a4b5f3365eea033586f6046e94d3f93bc08b97552a368638aedf14fb33c",
+      "bytes": 1250
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/host-invocation-proof.json",
+      "sha256": "ff50f32811e56410dff02250fa26e864338d454206744cc5bd834d9e7fe3fd6d",
+      "bytes": 1055
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisory-integration.json",
+      "sha256": "a9cd85d7f5d0682d7fd7d1406a27502849dc8ad374ec43fc0d1aada1c8192481",
+      "bytes": 14279
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisory-review.json",
+      "sha256": "38b3f92d31f97cfd7d27cb2f173480251440e9346dbbe98c2bc01cbde936572c",
+      "bytes": 5681
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisory-review/README.md",
+      "sha256": "204e68f61ed54bdec42ac2eef2469c473c55e8e19d6a9104c747f7083b34b7f0",
+      "bytes": 387
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisory-review/readonly_probe.py",
+      "sha256": "4c2a8a26072b97d3211146877e7b1782029f3b4ab7fc6e3ef48088efed26d05c",
+      "bytes": 6913
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-advisory-review/readonly_probe.stdout.jsonl",
+      "sha256": "8a12c6abe58d1364a7e2099c1b01e229ea8102ef753bcf4078b116d192ff0925",
+      "bytes": 3177
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-integration.json",
+      "sha256": "7d63fa49c5afefd52c4a2e3b7c04ec1849e515e8a5dd713d6bdc714590e94d37",
+      "bytes": 7413
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/REPORT.md",
+      "sha256": "8d9558002cb113a05a443c01c423beb28d6a86606cb6f193a05d5d45efbe4785",
+      "bytes": 1435
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-1.py",
+      "sha256": "a1d7e88d37d7548581ead22effcce34aff89768dffd6c36e4b46841f402e4577",
+      "bytes": 8633
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-1.stderr.txt",
+      "sha256": "91cd63df347cb196f0202f5a99c0056cd9d0e869c9b43c7e1dea6fbe9955f62b",
+      "bytes": 455
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-1.stdout.jsonl",
+      "sha256": "9f0028b5139a0a449b001d01ee84423089d741bb7bd192964eebf02e0fe53bc5",
+      "bytes": 300
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-2.py",
+      "sha256": "8d24d83b9e03db7d20d39487b092f265ebbfdf611d1146f9e83dd98411c3588d",
+      "bytes": 7525
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/attempt-2.stdout.jsonl",
+      "sha256": "930527e4c826adfa3bd7a7ae7e00e91dacc5b4746dac8abea69da1c5f42ece1d",
+      "bytes": 855
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/native-disposition-review/review.json",
+      "sha256": "d337709f85edb19d96442321a716309544faa864539fbee32548d953ad5fd7c6",
+      "bytes": 2053
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/next-unblocked-assessment.md",
+      "sha256": "60f6b9671f4167c8ee42fe78a3cae3e4ad43298efd0b2d54ac66c7461f3df4e6",
+      "bytes": 16810
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/oauth-authorized-outcome.json",
+      "sha256": "edf363ba43381445d8139920726152393ce8559ebe63f3b55ec2b72795f770ab",
+      "bytes": 1793
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/oauth-original-live-record.json",
+      "sha256": "8c0af8818afb49695a274096e89d2a524a750143e3b01ebbf091121b99c311f4",
+      "bytes": 550
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/oauth-resume.json",
+      "sha256": "0f45add6e5b361fd169abc46f77d75d4ff36ed802a6a16adf6164dce3412c201",
+      "bytes": 2693
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/owned-process-check.json",
+      "sha256": "aae39acee73aa6000756d051a93ea520e0f982c0216dd559aae770579b299729",
+      "bytes": 344
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/plan.md",
+      "sha256": "9ea6cb128863e6b35c89d8b5cefeb223b5422e1502a5bf042e83b33e44d32c3d",
+      "bytes": 7496
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/review-live-evidence-retention.json",
+      "sha256": "7dcd20159aee0348d9fd12e17f71c82b5c1b996dea6def5d7edeb0216ec90619",
+      "bytes": 25165
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/secret-scan/native-advisory-findings.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/secret-scan/native-advisory-run.json",
+      "sha256": "f026ce680fa895bacefe6b0e313501f21512bfb29969694c6c7d73f38c8af704",
+      "bytes": 721
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/secret-scan/native-disposition-findings.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/secret-scan/native-disposition-run.json",
+      "sha256": "23e96164f555c716838fd8daf9a4b7d44e5eaa10667f504c9b3b4f93c0a2eb07",
+      "bytes": 808
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/secret-scan/new-history-findings.json",
+      "sha256": "7329e4bd33ee58d9179a9e411b64cd3ff4e25226228df9dc6a368ad1106fd28c",
+      "bytes": 15115
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/secret-scan/new-history-run.json",
+      "sha256": "8064a681c75d12cef810b099b1e97c8c8fc6a7967f9022ddb6c7a1adaeb4c0de",
+      "bytes": 854
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/trail-review/checkpoint/REPORT.before-retention.md",
+      "sha256": "ccd9df4aba2804dae4a8da0df470c46b25d9a363667d501c8d8d29af7f918736",
+      "bytes": 9439
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/trail-review/checkpoint/REPORT.md",
+      "sha256": "11400f67c128174e882ff57a623b1988fd72a048a7eeb32087bf29d1b753554e",
+      "bytes": 10789
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/trail-review/checkpoint/audit_probe.py",
+      "sha256": "146946b7c61c194e4fcd7f54020b483237cbcb6c4f6d74e869ae88153c36818e",
+      "bytes": 5878
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/trail-review/checkpoint/probe-results.json",
+      "sha256": "890d9db94e6c42f622ca1abdaa21cbe3a68a38dc04d30e0f4988b32f4aa992c7",
+      "bytes": 10259
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/trail-review/checkpoint/retention-verification.json",
+      "sha256": "487c0a36bc116e871831189c68d9a82b0dc7f9cec614359500026eb7d8cf3731",
+      "bytes": 847
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/trail-review/checkpoint/retention.json",
+      "sha256": "f540fa8cf0379a7f39e5ff5b289fc7f432db7c055c18de263cc91ac5788d6327",
+      "bytes": 1800
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/trail-review/checkpoint/verify_retention.py",
+      "sha256": "daccc8d91e726ab8746148671f915d4e78d07c70b2b3ee67c541824a0eb90723",
+      "bytes": 1363
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/transcript-review-input.json",
+      "sha256": "11e92e4033ca2387b68699fa44b6d43fd306d8720b62afa46cee9fbf7b445ca5",
+      "bytes": 709
+    },
+    {
+      "path": "docs/phase0/execution/resume-05/units.json",
+      "sha256": "85aafd0cba4624695db86a9605b5ded69391b582e4af65b0dbf1bcfbb46db043",
+      "bytes": 9418
+    },
+    {
+      "path": "docs/traceability/execution-evidence.md",
+      "sha256": "023444bc140c6f010004803dd3238804da270051b590ad42b383aa493a48a156",
+      "bytes": 8568
+    },
+    {
+      "path": "evaluation/dependencies/RESUME-05.md",
+      "sha256": "989d986916a8fd5758de28d94248f14845dd0948e8852e7aeec0a0f49e9e3e06",
+      "bytes": 4342
+    },
+    {
+      "path": "tasks/STATUS.md",
+      "sha256": "61046186634d42748e1ce1664c0b94a3ec30f37535796d00d05967492795aa44",
+      "bytes": 11190
+    },
+    {
+      "path": "tasks/backlog.yaml",
+      "sha256": "eba700ff868283f453aa057ee0b84794bd11a35ad5137e480da01eba2c4a2960",
+      "bytes": 161447
+    }
+  ],
+  "scope": "Changed tracked documents and new untracked review/state evidence; separately scanned public advisory/disposition and retained-live-evidence trees excluded; prior independently triaged secret-scan report copies excluded",
+  "excluded_prefixes": [
+    "docs/phase0/execution/resume-05/native-advisories/",
+    "docs/phase0/execution/resume-05/native-disposition-06/",
+    "docs/phase0/execution/resume-05/dependency-review/retained-live-evidence/",
+    "docs/phase0/execution/resume-05/cache-review/retained-live-evidence/",
+    "docs/phase0/execution/resume-05/secret-scan/independent/"
+  ],
+  "files_scanned": 50
+}

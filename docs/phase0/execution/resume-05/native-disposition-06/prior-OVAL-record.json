@@ -1,0 +1,89 @@
+{
+  "source_path": "/tmp/raggard-resume-05/native-advisories/selected-predicates.json",
+  "source_sha256": "d1c3f6bced34eb412e1e3419426bc9d4c3ed1969c3290c496a6fa32ad6d3c8c3",
+  "compressed_feed_sha256": "05989918204ee19d8d2805c56078003f668ea172386b1716e901238089da908d",
+  "records": [
+    {
+      "definition_id": "oval:com.ubuntu.noble:def:202664600000000",
+      "title": "CVE-2026-6460 on Ubuntu 24.04 LTS (noble) - medium",
+      "severity": "Medium",
+      "references": [
+        {
+          "source": "CVE",
+          "ref_id": "CVE-2026-6460",
+          "ref_url": "https://www.cve.org/CVERecord?id=CVE-2026-6460"
+        }
+      ],
+      "criterion": {
+        "test_ref": "oval:com.ubuntu.noble:tst:202664600000000",
+        "comment": "postgresql-16 source package in noble, might be affected and may need fixing."
+      },
+      "predicate": {
+        "packages": [
+          "libpq5",
+          "postgresql-16",
+          "postgresql-client-16"
+        ],
+        "test": {
+          "tag": "dpkginfo_test",
+          "attrs": {
+            "id": "oval:com.ubuntu.noble:tst:202664600000000",
+            "version": "1",
+            "check": "at least one",
+            "check_existence": "at_least_one_exists",
+            "comment": "Does the 'postgresql-16' package exist?"
+          },
+          "text": "\n      ",
+          "children": [
+            {
+              "tag": "object",
+              "attrs": {
+                "object_ref": "oval:com.ubuntu.noble:obj:202409850000000"
+              },
+              "text": "",
+              "children": []
+            }
+          ]
+        },
+        "object": {
+          "tag": "dpkginfo_object",
+          "attrs": {
+            "id": "oval:com.ubuntu.noble:obj:202409850000000",
+            "version": "1",
+            "comment": "The 'postgresql-16' package binaries"
+          },
+          "text": "\n      ",
+          "children": [
+            {
+              "tag": "name",
+              "attrs": {
+                "var_ref": "oval:com.ubuntu.noble:var:202409850000000",
+                "var_check": "at least one"
+              },
+              "text": "",
+              "children": []
+            }
+          ]
+        },
+        "variable": {
+          "packages": [
+            "libecpg-compat3",
+            "libecpg6",
+            "libpgtypes3",
+            "libpq5",
+            "postgresql-16",
+            "postgresql-client-16",
+            "postgresql-doc-16",
+            "postgresql-plperl-16",
+            "postgresql-plpython3-16",
+            "postgresql-pltcl-16",
+            "postgresql-server-dev-16"
+          ],
+          "raw": "<ns0:constant_variable xmlns:ns0=\"http://oval.mitre.org/XMLSchema/oval-definitions-5\" id=\"oval:com.ubuntu.noble:var:202409850000000\" version=\"1\" datatype=\"string\" comment=\"The 'postgresql-16' package binaries\">\n      <ns0:value>libecpg-compat3</ns0:value>\n      <ns0:value>libecpg6</ns0:value>\n      <ns0:value>libpgtypes3</ns0:value>\n      <ns0:value>libpq5</ns0:value>\n      <ns0:value>postgresql-16</ns0:value>\n      <ns0:value>postgresql-client-16</ns0:value>\n      <ns0:value>postgresql-doc-16</ns0:value>\n      <ns0:value>postgresql-plperl-16</ns0:value>\n      <ns0:value>postgresql-plpython3-16</ns0:value>\n      <ns0:value>postgresql-pltcl-16</ns0:value>\n      <ns0:value>postgresql-server-dev-16</ns0:value>\n    </ns0:constant_variable>\n    "
+        },
+        "states": []
+      },
+      "definition_xml": "<ns0:definition xmlns:ns0=\"http://oval.mitre.org/XMLSchema/oval-definitions-5\" id=\"oval:com.ubuntu.noble:def:202664600000000\" class=\"vulnerability\" version=\"1\">\n      <ns0:metadata>\n        <ns0:title>CVE-2026-6460 on Ubuntu 24.04 LTS (noble) - medium</ns0:title>\n        <ns0:affected family=\"unix\">\n          <ns0:platform>Ubuntu 24.04 LTS</ns0:platform>\n        </ns0:affected>\n        <ns0:reference source=\"CVE\" ref_id=\"CVE-2026-6460\" ref_url=\"https://www.cve.org/CVERecord?id=CVE-2026-6460\" />\n        <ns0:description>Type confusion in PostgreSQL allows an object creator to execute arbitrary code as the operating system user running the database, via ALTER ... SET DATA TYPE primarily.  Other DDL attack routes exist, such as \"ALTER TABLE ... ADD COLUMN; ROLLBACK; ALTER TABLE ... ADD COLUMN\".  The system had inadequate tracking of typed values, and values were not self-identifying. Stale values could appear in data dictionary entries, PL/pgSQL variables, and many other parts of the system.  PostgreSQL Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected.</ns0:description>\n        <ns0:advisory from=\"security@ubuntu.com\">\n          <ns0:severity>Medium</ns0:severity>\n          <ns0:rights>Copyright (C) 2026 Canonical Ltd.</ns0:rights>\n          <ns0:public_date>2026-11-12T15:17:00Z</ns0:public_date>\n          <ns0:cve href=\"https://ubuntu.com/security/CVE-2026-6460\" priority=\"medium\" public=\"20261112\" cvss_score=\"8.8\" cvss_vector=\"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H\" cvss_severity=\"high\">CVE-2026-6460</ns0:cve>\n        </ns0:advisory>\n      </ns0:metadata>\n      <ns0:criteria>\n        <ns0:extend_definition applicability_check=\"true\" definition_ref=\"oval:com.ubuntu.noble:def:100\" comment=\"Ubuntu 24.04 LTS (noble) is installed\" />\n        <ns0:criterion test_ref=\"oval:com.ubuntu.noble:tst:202664600000000\" comment=\"postgresql-16 source package in noble, might be affected and may need fixing.\" />\n      </ns0:criteria>\n    </ns0:definition>\n    "
+    }
+  ]
+}

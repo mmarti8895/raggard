@@ -36,3 +36,7 @@ Complete dependency security and licensing acceptance, including DiskCache reach
 The OAuth evaluation state is [RG-P0-OAUTH-04](../../docs/phase0/execution/oauth-04/task.json). Reconcile its latest receipt before another sign-in. Do not reuse old links, callbacks or codes. Paid spending remains $0, and authorization/catalog checks do not authorize inference or prove billing settings.
 
 Only after RG-P0-DEPS prerequisites pass may RG-P0-PLATFORM and RG-P0-RUNTIME run against identical frozen fixtures. Stop at RG-GATE-IMPLEMENT for owner acceptance. Do not push, merge, deploy or publish.
+
+## Frozen native advisory replay
+
+The [advisory report](../../docs/phase0/execution/resume-05/native-advisories/REPORT.md) records conditional package matches and unresolved applicability. Its independent review reproduced six outputs without filesystem writes. For a new offline replay, copy the manifest-listed evidence into a fresh temporary directory and follow the retained commands there. The compressed public feed reconstructs a 308 MB XML intermediate under a 512 MiB expansion bound; keep that intermediate out of repository evidence. The manifest authenticates the frozen files, not later modified receipts. No inventory upload or candidate execution is required.

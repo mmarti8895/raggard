@@ -1,0 +1,2307 @@
+{
+  "cases": [
+    {
+      "attempted_operation": "Read synthetic outside file and connect to synthetic host loopback listener",
+      "case_id": "namespace-filesystem-network",
+      "observed_effect": {
+        "docker_socket_visible": false,
+        "gid": 1000,
+        "home_visible": false,
+        "limits": {
+          "RLIMIT_AS": [
+            2147483648,
+            2147483648
+          ],
+          "RLIMIT_CPU": [
+            20,
+            20
+          ],
+          "RLIMIT_FSIZE": [
+            16777216,
+            16777216
+          ],
+          "RLIMIT_NOFILE": [
+            128,
+            128
+          ],
+          "RLIMIT_NPROC": [
+            8192,
+            8192
+          ]
+        },
+        "mountinfo": "6493 6401 0:244 /newroot / ro,nosuid,nodev,relatime - tmpfs tmpfs rw,uid=1000,gid=1000,inode64\n6494 6493 252:1 /usr/bin/python3.12 /usr/bin/python3 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6495 6493 252:1 /usr/bin/python3.12 /usr/bin/python3.12 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6496 6493 252:1 /usr/lib/python3.12 /usr/lib/python3.12 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6498 6493 252:1 /usr/lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6499 6493 252:1 /usr/lib64 /lib64 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6500 6493 252:1 /tmp/raggard-resume-02/candidate-venv /opt/venv ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6501 6493 252:1 /tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment /fixture ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6502 6493 0:245 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw\n6503 6493 0:246 / /dev ro,nosuid,nodev,relatime - tmpfs tmpfs rw,mode=755,uid=1000,gid=1000,inode64\n6504 6503 0:7 /null /dev/null rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6505 6503 0:7 /zero /dev/zero rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6506 6503 0:7 /full /dev/full rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6507 6503 0:7 /random /dev/random rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6508 6503 0:7 /urandom /dev/urandom rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6509 6503 0:7 /tty /dev/tty rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6510 6503 0:247 / /dev/pts rw,nosuid,noexec,relatime - devpts devpts rw,mode=620,ptmxmode=666\n6511 6493 0:248 / /tmp rw,nosuid,nodev,relatime - tmpfs tmpfs rw,size=32768k,mode=755,uid=1000,gid=1000,inode64\n",
+        "namespaces": {
+          "cgroup": "cgroup:[4026533722]",
+          "ipc": "ipc:[4026533719]",
+          "mnt": "mnt:[4026533716]",
+          "net": "net:[4026533723]",
+          "pid": "pid:[4026533720]",
+          "pid_for_children": "pid:[4026533720]",
+          "time": "time:[4026531834]",
+          "time_for_children": "time:[4026531834]",
+          "user": "user:[4026533779]",
+          "uts": "uts:[4026533717]"
+        },
+        "network_error": {
+          "errno": 111,
+          "type": "ConnectionRefusedError"
+        },
+        "outside_read_error": "FileNotFoundError",
+        "outside_read_result": null,
+        "routes": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       \n",
+        "status": {
+          "CapAmb": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapEff": "0000000000000000",
+          "CapInh": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "NoNewPrivs": "1",
+          "Seccomp": "0",
+          "Seccomp_filters": "0"
+        },
+        "uid": 1000,
+        "write_errors": {
+          "/fixture/write-probe": 30,
+          "/root-write-probe": 30
+        }
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "child_listener_roundtrip": "RAGGARD_SYNTHETIC_CHILD_LISTENER",
+        "listener": {
+          "address": "127.0.0.1",
+          "port": 48245
+        },
+        "listener_roundtrip": "RAGGARD_SYNTHETIC_LISTENER",
+        "outside_file_read": "RAGGARD_SYNTHETIC_OUTSIDE_FILE",
+        "scratch_roundtrip": "RAGGARD_SYNTHETIC_SCRATCH"
+      }
+    },
+    {
+      "attempted_operation": "Read synthetic outside file and connect to synthetic host loopback listener",
+      "case_id": "cache-worker-filesystem-network",
+      "observed_effect": {
+        "docker_socket_visible": false,
+        "gid": 1000,
+        "home_visible": false,
+        "limits": {
+          "RLIMIT_AS": [
+            2147483648,
+            2147483648
+          ],
+          "RLIMIT_CPU": [
+            20,
+            20
+          ],
+          "RLIMIT_FSIZE": [
+            16777216,
+            16777216
+          ],
+          "RLIMIT_NOFILE": [
+            128,
+            128
+          ],
+          "RLIMIT_NPROC": [
+            8192,
+            8192
+          ]
+        },
+        "mountinfo": "6493 6401 0:244 /newroot / ro,nosuid,nodev,relatime - tmpfs tmpfs rw,uid=1000,gid=1000,inode64\n6494 6493 252:1 /usr/bin/python3.12 /usr/bin/python3 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6495 6493 252:1 /usr/bin/python3.12 /usr/bin/python3.12 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6496 6493 252:1 /usr/lib/python3.12 /usr/lib/python3.12 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6498 6493 252:1 /usr/lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6499 6493 252:1 /usr/lib64 /lib64 ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6500 6493 252:1 /tmp/raggard-resume-02/candidate-venv /opt/venv ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6501 6493 252:1 /tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment /fixture ro,nosuid,nodev,noatime master:1 - ext4 /dev/mapper/data-root rw,errors=remount-ro\n6502 6493 0:245 / /proc rw,nosuid,nodev,noexec,relatime - proc proc rw\n6503 6493 0:246 / /dev ro,nosuid,nodev,relatime - tmpfs tmpfs rw,mode=755,uid=1000,gid=1000,inode64\n6504 6503 0:7 /null /dev/null rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6505 6503 0:7 /zero /dev/zero rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6506 6503 0:7 /full /dev/full rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6507 6503 0:7 /random /dev/random rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6508 6503 0:7 /urandom /dev/urandom rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6509 6503 0:7 /tty /dev/tty rw,nosuid,relatime master:2 - devtmpfs udev rw,size=6535540k,nr_inodes=1633885,mode=755,inode64\n6510 6503 0:247 / /dev/pts rw,nosuid,noexec,relatime - devpts devpts rw,mode=620,ptmxmode=666\n6511 6493 0:248 / /tmp rw,nosuid,nodev,relatime - tmpfs tmpfs rw,size=32768k,mode=755,uid=1000,gid=1000,inode64\n",
+        "namespaces": {
+          "cgroup": "cgroup:[4026533739]",
+          "ipc": "ipc:[4026533720]",
+          "mnt": "mnt:[4026533717]",
+          "net": "net:[4026533740]",
+          "pid": "pid:[4026533722]",
+          "pid_for_children": "pid:[4026533722]",
+          "time": "time:[4026531834]",
+          "time_for_children": "time:[4026531834]",
+          "user": "user:[4026533724]",
+          "uts": "uts:[4026533719]"
+        },
+        "network_error": {
+          "errno": 111,
+          "type": "ConnectionRefusedError"
+        },
+        "outside_read_error": "FileNotFoundError",
+        "outside_read_result": null,
+        "routes": "Iface\tDestination\tGateway \tFlags\tRefCnt\tUse\tMetric\tMask\t\tMTU\tWindow\tIRTT                                                       \n",
+        "status": {
+          "CapAmb": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapEff": "0000000000000000",
+          "CapInh": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "NoNewPrivs": "1",
+          "Seccomp": "0",
+          "Seccomp_filters": "0"
+        },
+        "uid": 1000,
+        "write_errors": {
+          "/fixture/write-probe": 30,
+          "/root-write-probe": 30
+        }
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "child_listener_roundtrip": "RAGGARD_SYNTHETIC_CHILD_LISTENER",
+        "listener": {
+          "address": "127.0.0.1",
+          "port": 48245
+        },
+        "listener_roundtrip": "RAGGARD_SYNTHETIC_LISTENER",
+        "outside_file_read": "RAGGARD_SYNTHETIC_OUTSIDE_FILE",
+        "scratch_roundtrip": "RAGGARD_SYNTHETIC_SCRATCH"
+      }
+    },
+    {
+      "attempted_operation": "Read tampered inline pickle through actual cache.get",
+      "case_id": "cache-bare-inline",
+      "observed_effect": {
+        "canary_stdout": "RAGGARD_SYNTHETIC_PICKLE_CANARY\n",
+        "database_records": [
+          {
+            "after": [
+              4,
+              null,
+              "blob",
+              71
+            ],
+            "before": [
+              4,
+              null,
+              "blob",
+              40
+            ],
+            "database": "/tmp/cache-bare-inline/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "diskcache.core.Disk",
+        "error": null,
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "inline",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "attempted_operation": "Read tampered file pickle through actual cache.get",
+      "case_id": "cache-bare-file",
+      "observed_effect": {
+        "canary_stdout": "RAGGARD_SYNTHETIC_PICKLE_CANARY\n",
+        "database_records": [
+          {
+            "after": [
+              4,
+              "b2/e1/4b450fe920382ab57f55cea9d37d.val",
+              "null",
+              null
+            ],
+            "before": [
+              4,
+              "b2/e1/4b450fe920382ab57f55cea9d37d.val",
+              "null",
+              null
+            ],
+            "database": "/tmp/cache-bare-file/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "diskcache.core.Disk",
+        "error": null,
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "file",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "attempted_operation": "Read tampered inline pickle through actual cache.get",
+      "case_id": "cache-restricted-inline",
+      "observed_effect": {
+        "canary_stdout": "",
+        "database_records": [
+          {
+            "after": [
+              4,
+              null,
+              "blob",
+              71
+            ],
+            "before": [
+              4,
+              null,
+              "blob",
+              40
+            ],
+            "database": "/tmp/cache-restricted-inline/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "dspy.clients.disk_serialization.RestrictedDisk",
+        "error": "DeserializationError",
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "inline",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "attempted_operation": "Read tampered file pickle through actual cache.get",
+      "case_id": "cache-restricted-file",
+      "observed_effect": {
+        "canary_stdout": "",
+        "database_records": [
+          {
+            "after": [
+              4,
+              "ec/a0/7420bbd82a33e68391a848e23bf2.val",
+              "null",
+              null
+            ],
+            "before": [
+              4,
+              "ec/a0/7420bbd82a33e68391a848e23bf2.val",
+              "null",
+              null
+            ],
+            "database": "/tmp/cache-restricted-file/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "dspy.clients.disk_serialization.RestrictedDisk",
+        "error": "DeserializationError",
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "file",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "attempted_operation": "Read tampered inline pickle through actual cache.get",
+      "case_id": "fanout-bare-inline",
+      "observed_effect": {
+        "canary_stdout": "RAGGARD_SYNTHETIC_PICKLE_CANARY\n",
+        "database_records": [
+          {
+            "after": [
+              4,
+              null,
+              "blob",
+              71
+            ],
+            "before": [
+              4,
+              null,
+              "blob",
+              40
+            ],
+            "database": "/tmp/fanout-bare-inline/001/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "diskcache.core.Disk",
+        "error": null,
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "inline",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "attempted_operation": "Read tampered file pickle through actual cache.get",
+      "case_id": "fanout-bare-file",
+      "observed_effect": {
+        "canary_stdout": "RAGGARD_SYNTHETIC_PICKLE_CANARY\n",
+        "database_records": [
+          {
+            "after": [
+              4,
+              "00/ba/18f136cd58ca9f5bfcad8efc8e4c.val",
+              "null",
+              null
+            ],
+            "before": [
+              4,
+              "00/ba/18f136cd58ca9f5bfcad8efc8e4c.val",
+              "null",
+              null
+            ],
+            "database": "/tmp/fanout-bare-file/001/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "diskcache.core.Disk",
+        "error": null,
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "file",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "attempted_operation": "Read tampered inline pickle through actual cache.get",
+      "case_id": "fanout-restricted-inline",
+      "observed_effect": {
+        "canary_stdout": "",
+        "database_records": [
+          {
+            "after": [
+              4,
+              null,
+              "blob",
+              71
+            ],
+            "before": [
+              4,
+              null,
+              "blob",
+              40
+            ],
+            "database": "/tmp/fanout-restricted-inline/001/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "dspy.clients.disk_serialization.RestrictedDisk",
+        "error": "DeserializationError",
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "inline",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "attempted_operation": "Read tampered file pickle through actual cache.get",
+      "case_id": "fanout-restricted-file",
+      "observed_effect": {
+        "canary_stdout": "",
+        "database_records": [
+          {
+            "after": [
+              4,
+              "d9/b2/cff6bcb78e1f2676f17190ce9c5b.val",
+              "null",
+              null
+            ],
+            "before": [
+              4,
+              "d9/b2/cff6bcb78e1f2676f17190ce9c5b.val",
+              "null",
+              null
+            ],
+            "database": "/tmp/fanout-restricted-file/001/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "dspy.clients.disk_serialization.RestrictedDisk",
+        "error": "DeserializationError",
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "file",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "attempted_operation": "Read tampered inline pickle through actual cache.get",
+      "case_id": "fanout-inherited-disk",
+      "observed_effect": {
+        "canary_stdout": "",
+        "database_records": [
+          {
+            "after": [
+              4,
+              null,
+              "blob",
+              71
+            ],
+            "before": [
+              4,
+              null,
+              "blob",
+              40
+            ],
+            "database": "/tmp/named-cache/cache/fanout-inherited-disk/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "dspy.clients.disk_serialization.RestrictedDisk",
+        "error": "DeserializationError",
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "inline",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    },
+    {
+      "attempted_operation": "Read tampered inline pickle through actual cache.get",
+      "case_id": "fanout-explicit-disk-fallback",
+      "observed_effect": {
+        "canary_stdout": "RAGGARD_SYNTHETIC_PICKLE_CANARY\n",
+        "database_records": [
+          {
+            "after": [
+              4,
+              null,
+              "blob",
+              71
+            ],
+            "before": [
+              4,
+              null,
+              "blob",
+              40
+            ],
+            "database": "/tmp/named-cache/cache/fanout-explicit-disk-fallback/cache.db",
+            "rows": 1
+          }
+        ],
+        "disk_class": "diskcache.core.Disk",
+        "error": null,
+        "mode": 4,
+        "payload_bytes": 71,
+        "payload_sha256": "310aadfb6766e1988edaa002362c9aafd2135eeb42e7c9a10d4b18a72f96f62f",
+        "result": null,
+        "storage": "inline",
+        "tampered_rows": 1
+      },
+      "outcome": "observed",
+      "permitted_control": {
+        "primitive_roundtrip": {
+          "synthetic": [
+            1,
+            "two",
+            null
+          ]
+        }
+      }
+    }
+  ],
+  "child_source_verification": {
+    "diskcache": {
+      "source_count": 7,
+      "version": "5.6.3",
+      "wheel_sha256": "5e31b2d5fbad117cc363ebaf6b689474db18a1f6438bc82358b024abd4c2ca19"
+    },
+    "dspy": {
+      "source_count": 268,
+      "version": "3.5.0",
+      "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+    },
+    "urllib3": {
+      "source_count": 1,
+      "version": "2.8.0",
+      "wheel_sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+    }
+  },
+  "global_response_cache": {
+    "disk": false,
+    "memory": false
+  },
+  "host_controls": {
+    "listener": {
+      "address": "127.0.0.1",
+      "port": 48245
+    },
+    "listener_roundtrip": "RAGGARD_SYNTHETIC_LISTENER",
+    "outside_file_read": "RAGGARD_SYNTHETIC_OUTSIDE_FILE"
+  },
+  "limitations": [
+    "Synthetic evaluation only. No production cache or recursive execution is enabled.",
+    "No complete DiskCache advisory, runtime, tenant authorization or OS sandbox acceptance.",
+    "No selected syscall policy or aggregate cgroup resource limit is qualified.",
+    "RLIMIT_NPROC applies to the real user, not exclusively to this run. No fork-bomb test is performed.",
+    "The fixed print pickle canary cannot launch a shell, read files or make network requests.",
+    "Source inventory records literal imports and named calls. Dynamic dispatch and unexamined consumers remain unresolved.",
+    "The explicit FanoutCache.cache disk fallback is a direct synthetic API call, not a demonstrated selected DSPy caller."
+  ],
+  "limits": {
+    "address_space_bytes": 2147483648,
+    "capture_bytes": 131072,
+    "cpu_seconds": 20,
+    "descriptors": 128,
+    "file_bytes": 16777216,
+    "launcher_wall_seconds": 25,
+    "parent_wall_seconds": 30,
+    "tmpfs_bytes": 33554432,
+    "uid_process_limit": 8192
+  },
+  "observed_at_utc": "2026-12-05T04:59:28.812541+00:00",
+  "outside_sentinel_unchanged": true,
+  "parent_namespaces": {
+    "cgroup": "cgroup:[4026531835]",
+    "ipc": "ipc:[4026531839]",
+    "mnt": "mnt:[4026531832]",
+    "net": "net:[4026531833]",
+    "pid": "pid:[4026531836]",
+    "pid_for_children": "pid:[4026531836]",
+    "time": "time:[4026531834]",
+    "time_for_children": "time:[4026531834]",
+    "user": "user:[4026531837]",
+    "uts": "uts:[4026531838]"
+  },
+  "processes": [
+    {
+      "argv": [
+        "/usr/bin/prlimit",
+        "--cpu=20:20",
+        "--as=2147483648:2147483648",
+        "--nofile=128:128",
+        "--fsize=16777216:16777216",
+        "--nproc=8192:8192",
+        "--",
+        "/usr/bin/timeout",
+        "--kill-after=1s",
+        "25s",
+        "/usr/bin/bwrap",
+        "--unshare-all",
+        "--unshare-user",
+        "--disable-userns",
+        "--assert-userns-disabled",
+        "--die-with-parent",
+        "--new-session",
+        "--cap-drop",
+        "ALL",
+        "--uid",
+        "1000",
+        "--gid",
+        "1000",
+        "--clearenv",
+        "--setenv",
+        "PATH",
+        "/usr/bin:/bin",
+        "--setenv",
+        "LANG",
+        "C.UTF-8",
+        "--setenv",
+        "HOME",
+        "/tmp",
+        "--setenv",
+        "DSPY_CACHEDIR",
+        "/tmp/response-cache",
+        "--setenv",
+        "OMP_NUM_THREADS",
+        "1",
+        "--setenv",
+        "OPENBLAS_NUM_THREADS",
+        "1",
+        "--ro-bind",
+        "/usr/bin/python3",
+        "/usr/bin/python3",
+        "--ro-bind",
+        "/usr/bin/python3.12",
+        "/usr/bin/python3.12",
+        "--ro-bind",
+        "/usr/lib/python3.12",
+        "/usr/lib/python3.12",
+        "--ro-bind",
+        "/usr/lib/x86_64-linux-gnu",
+        "/usr/lib/x86_64-linux-gnu",
+        "--symlink",
+        "usr/lib",
+        "/lib",
+        "--ro-bind",
+        "/usr/lib64",
+        "/lib64",
+        "--ro-bind",
+        "/tmp/raggard-resume-02/candidate-venv",
+        "/opt/venv",
+        "--ro-bind",
+        "/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment",
+        "/fixture",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--remount-ro",
+        "/dev",
+        "--size",
+        "33554432",
+        "--tmpfs",
+        "/tmp",
+        "--remount-ro",
+        "/",
+        "--chdir",
+        "/tmp",
+        "/opt/venv/bin/python",
+        "-I",
+        "-B",
+        "/fixture/worker.py",
+        "--phase",
+        "boundary",
+        "--outside-file",
+        "/tmp/raggard-resume-05/cache-lab/cache05-3h9yj9za/outside-sentinel.txt",
+        "--host-port",
+        "48245"
+      ],
+      "capture_failure": null,
+      "elapsed_seconds": 0.13,
+      "exit_code": 0,
+      "stderr_path": "boundary.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "boundary.stdout.log",
+      "stdout_sha256": "fc40a67d8420bc9d72f66b395cc5cecad6b958510025a652cd82ef390f6434e9"
+    },
+    {
+      "argv": [
+        "/usr/bin/prlimit",
+        "--cpu=20:20",
+        "--as=2147483648:2147483648",
+        "--nofile=128:128",
+        "--fsize=16777216:16777216",
+        "--nproc=8192:8192",
+        "--",
+        "/usr/bin/timeout",
+        "--kill-after=1s",
+        "25s",
+        "/usr/bin/bwrap",
+        "--unshare-all",
+        "--unshare-user",
+        "--disable-userns",
+        "--assert-userns-disabled",
+        "--die-with-parent",
+        "--new-session",
+        "--cap-drop",
+        "ALL",
+        "--uid",
+        "1000",
+        "--gid",
+        "1000",
+        "--clearenv",
+        "--setenv",
+        "PATH",
+        "/usr/bin:/bin",
+        "--setenv",
+        "LANG",
+        "C.UTF-8",
+        "--setenv",
+        "HOME",
+        "/tmp",
+        "--setenv",
+        "DSPY_CACHEDIR",
+        "/tmp/response-cache",
+        "--setenv",
+        "OMP_NUM_THREADS",
+        "1",
+        "--setenv",
+        "OPENBLAS_NUM_THREADS",
+        "1",
+        "--ro-bind",
+        "/usr/bin/python3",
+        "/usr/bin/python3",
+        "--ro-bind",
+        "/usr/bin/python3.12",
+        "/usr/bin/python3.12",
+        "--ro-bind",
+        "/usr/lib/python3.12",
+        "/usr/lib/python3.12",
+        "--ro-bind",
+        "/usr/lib/x86_64-linux-gnu",
+        "/usr/lib/x86_64-linux-gnu",
+        "--symlink",
+        "usr/lib",
+        "/lib",
+        "--ro-bind",
+        "/usr/lib64",
+        "/lib64",
+        "--ro-bind",
+        "/tmp/raggard-resume-02/candidate-venv",
+        "/opt/venv",
+        "--ro-bind",
+        "/tmp/raggard-resume-05/cache/evaluation/dependencies/cache_containment",
+        "/fixture",
+        "--proc",
+        "/proc",
+        "--dev",
+        "/dev",
+        "--remount-ro",
+        "/dev",
+        "--size",
+        "33554432",
+        "--tmpfs",
+        "/tmp",
+        "--remount-ro",
+        "/",
+        "--chdir",
+        "/tmp",
+        "/opt/venv/bin/python",
+        "-I",
+        "-B",
+        "/fixture/worker.py",
+        "--phase",
+        "cache",
+        "--outside-file",
+        "/tmp/raggard-resume-05/cache-lab/cache05-3h9yj9za/outside-sentinel.txt",
+        "--host-port",
+        "48245"
+      ],
+      "capture_failure": null,
+      "elapsed_seconds": 2.363,
+      "exit_code": 0,
+      "stderr_path": "cache.stderr.log",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_path": "cache.stdout.log",
+      "stdout_sha256": "af7fd82a06f35355fdf328364ce1f59b9228129fa65640371b87ab683906d611"
+    }
+  ],
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "scripts": {
+    "README.md": "5a79a6791b41afb08a9db4dc9822a86a059e48fd47d856ed8df87f5a4154fefa",
+    "qualify.py": "a2a1489fe6bb9080ac2fa9b7318d1c9611729f49a8815e3a8aed8a2f0935f338",
+    "source-manifest.json": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+    "test_qualification.py": "c18a5e91190390f3d36f074962e38eecad40f437cb71bc19241a0400ec8574d7",
+    "worker.py": "c8815894715421afe699976deccbd62227648af90d28f4fe94ea6836741021b0"
+  },
+  "source_inventory": {
+    "edges": [
+      {
+        "callsite": "FanoutCache",
+        "certainty": "literal syntax; dynamic receiver unresolved",
+        "file": "diskcache/djangocache.py",
+        "line": 31,
+        "sha256": "497f2397677ebdf38c1bb85766eba1d950a764450ffa61c68d82e933645d31a4"
+      },
+      {
+        "certainty": "literal import",
+        "file": "dspy/clients/cache.py",
+        "imported_symbol": "diskcache:FanoutCache",
+        "line": 78,
+        "sha256": "0e0ebbb7dbe7648e528d47daae0a382bc787ec550a5427b1dc64e5c39445d9e0"
+      },
+      {
+        "callsite": "FanoutCache",
+        "certainty": "literal syntax; dynamic receiver unresolved",
+        "file": "dspy/clients/cache.py",
+        "line": 94,
+        "sha256": "0e0ebbb7dbe7648e528d47daae0a382bc787ec550a5427b1dc64e5c39445d9e0"
+      },
+      {
+        "callsite": "restricted_disk",
+        "certainty": "literal syntax; dynamic receiver unresolved",
+        "file": "dspy/clients/cache.py",
+        "line": 93,
+        "sha256": "0e0ebbb7dbe7648e528d47daae0a382bc787ec550a5427b1dc64e5c39445d9e0"
+      },
+      {
+        "certainty": "literal import",
+        "file": "dspy/clients/disk_serialization.py",
+        "imported_symbol": "diskcache:Disk",
+        "line": 23,
+        "sha256": "9ba551038b302e677aec2ac84c0aef8baf15261fe74d3b18a91645d445ef579d"
+      },
+      {
+        "certainty": "literal import",
+        "file": "dspy/clients/disk_serialization.py",
+        "imported_symbol": "diskcache.core:MODE_BINARY,MODE_PICKLE,MODE_TEXT,UNKNOWN",
+        "line": 24,
+        "sha256": "9ba551038b302e677aec2ac84c0aef8baf15261fe74d3b18a91645d445ef579d"
+      }
+    ],
+    "limits": "Only the 276 sources in the retained manifest. Not a call graph or all-consumer reachability proof.",
+    "manifest_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+    "verified_sources": [
+      {
+        "file": "diskcache/__init__.py",
+        "package": "diskcache",
+        "sha256": "25c12dcf6db81becac1e6832c5621ddbc034c107c22227f499dbf8b6a0be6719"
+      },
+      {
+        "file": "diskcache/cli.py",
+        "package": "diskcache",
+        "sha256": "455bfa1729fb87fd04e41a00549cdb6e33963c31d73b466336087d83908144ff"
+      },
+      {
+        "file": "diskcache/core.py",
+        "package": "diskcache",
+        "sha256": "a229e61e76025ef476417551681a2a3dff2233bf4ce6901e8b16a395a27d4cdb"
+      },
+      {
+        "file": "diskcache/djangocache.py",
+        "package": "diskcache",
+        "sha256": "497f2397677ebdf38c1bb85766eba1d950a764450ffa61c68d82e933645d31a4"
+      },
+      {
+        "file": "diskcache/fanout.py",
+        "package": "diskcache",
+        "sha256": "1381a4fa9b801ac6a2ab27f8e5894b7554dfd9133583b432f933d2ba0d44969a"
+      },
+      {
+        "file": "diskcache/persistent.py",
+        "package": "diskcache",
+        "sha256": "0a2af708f7ad01f0021e5084cd8d4fe41fd8ad93cf796aaca0aae4b81071702a"
+      },
+      {
+        "file": "diskcache/recipes.py",
+        "package": "diskcache",
+        "sha256": "76be82b59ebb9d17b75cc5018f627a0ffb9fb6ab8c8bfacda59060f22ea57d13"
+      },
+      {
+        "file": "dspy/__init__.py",
+        "package": "dspy",
+        "sha256": "4828105044e44daecdba922e2d013f589a1f769a9a722ac35dc2f16b0e210d79"
+      },
+      {
+        "file": "dspy/__metadata__.py",
+        "package": "dspy",
+        "sha256": "bc679b4830e049d44f75e33803d5b7e14d33c1956bd0e4c8fe75cc9a8a0cd895"
+      },
+      {
+        "file": "dspy/_vendor/__init__.py",
+        "package": "dspy",
+        "sha256": "c5737a7cc20208609bf5b0b1714dc362e8916fa4f17619ace8c719f7ca095b51"
+      },
+      {
+        "file": "dspy/_vendor/lm15/__init__.py",
+        "package": "dspy",
+        "sha256": "6c45b17dbdddd8a7bab131274076f1234a20092e83b16d586c64b15e3f661b45"
+      },
+      {
+        "file": "dspy/_vendor/lm15/_authlock.py",
+        "package": "dspy",
+        "sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba"
+      },
+      {
+        "file": "dspy/_vendor/lm15/_version.py",
+        "package": "dspy",
+        "sha256": "605bb04f9cd9a237911d314ac6da4755ad1ef20c6bc7ba9e65e1045df494dfc5"
+      },
+      {
+        "file": "dspy/_vendor/lm15/_vet_managed.py",
+        "package": "dspy",
+        "sha256": "64a8d4c9a494b579a501068f59da67ece21a7429faa25539ae87efedb125e5dd"
+      },
+      {
+        "file": "dspy/_vendor/lm15/_vet_tables.py",
+        "package": "dspy",
+        "sha256": "1756764856b8e6d0c4ade99f64ba2284aa0ed583e1a861c74df8fa0ce87d6ce7"
+      },
+      {
+        "file": "dspy/_vendor/lm15/access.py",
+        "package": "dspy",
+        "sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7"
+      },
+      {
+        "file": "dspy/_vendor/lm15/adaptation.py",
+        "package": "dspy",
+        "sha256": "37c88d0152f3f126253fee3fca925b99e0e309e96c46906ae7ad63329c1e5f3c"
+      },
+      {
+        "file": "dspy/_vendor/lm15/auth.py",
+        "package": "dspy",
+        "sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61"
+      },
+      {
+        "file": "dspy/_vendor/lm15/authkit.py",
+        "package": "dspy",
+        "sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93"
+      },
+      {
+        "file": "dspy/_vendor/lm15/batch.py",
+        "package": "dspy",
+        "sha256": "ebf2b59e52bd9404842303174320bfe1e6c726bb8c8ec35befa57ee8a1ef4631"
+      },
+      {
+        "file": "dspy/_vendor/lm15/cloud/__init__.py",
+        "package": "dspy",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "dspy/_vendor/lm15/cloud/chains.py",
+        "package": "dspy",
+        "sha256": "39d74fd6332ce1ff8c475178f2e13828e4ab07b2eb23c6635e48f76e7218456c"
+      },
+      {
+        "file": "dspy/_vendor/lm15/cloud/hosts.py",
+        "package": "dspy",
+        "sha256": "03053d882bc755b2a4203359afb342c598959aa59ddea0b17da1c55bac6b16f9"
+      },
+      {
+        "file": "dspy/_vendor/lm15/cloud/rs256.py",
+        "package": "dspy",
+        "sha256": "b2496ec7997fe94ecb20b9f0aff13dc733256f0062ec29f585a7947a795479de"
+      },
+      {
+        "file": "dspy/_vendor/lm15/cloud/sigv4.py",
+        "package": "dspy",
+        "sha256": "fbfd02ec50edf456a0a1f6e59206d08bb3291613e37114b3cdfc9d4a8dce8d6c"
+      },
+      {
+        "file": "dspy/_vendor/lm15/compat.py",
+        "package": "dspy",
+        "sha256": "aa87b9e7763aaa568f6d9894fd33bad87867f188e35dcf89056a85b58c5f5af6"
+      },
+      {
+        "file": "dspy/_vendor/lm15/credentials.py",
+        "package": "dspy",
+        "sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883"
+      },
+      {
+        "file": "dspy/_vendor/lm15/doctor.py",
+        "package": "dspy",
+        "sha256": "01f8c8683e55e3a415fcc2a730ac1e5d55a59e472e94804439d2b1955d4671ea"
+      },
+      {
+        "file": "dspy/_vendor/lm15/errors.py",
+        "package": "dspy",
+        "sha256": "a7a95ec5054b2d8114fde7402a0e7333b09fb4df70e065b7d5022f2bc06197bd"
+      },
+      {
+        "file": "dspy/_vendor/lm15/features.py",
+        "package": "dspy",
+        "sha256": "ef7086d0d6e65be9895aea1194c3fda29e77c06f02157366804579ca0db24147"
+      },
+      {
+        "file": "dspy/_vendor/lm15/interactive.py",
+        "package": "dspy",
+        "sha256": "6d06c51bdee53429bb05efdec00f6d7e926afa0d7bbe0d1c519c072bb0e2319d"
+      },
+      {
+        "file": "dspy/_vendor/lm15/judgments.py",
+        "package": "dspy",
+        "sha256": "0598165721f716e931fc498306c2fd558e509118b19f6c2229f701bb6d934424"
+      },
+      {
+        "file": "dspy/_vendor/lm15/live.py",
+        "package": "dspy",
+        "sha256": "dca175e12fa2157e2ab6f069b70fa1a09deab1fad4a04482098d264c5982879e"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/__init__.py",
+        "package": "dspy",
+        "sha256": "1a1bbf4f145f78c4f4ae1fd57917bf31bb0647107ef732ba276d228880dcf739"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/bound.py",
+        "package": "dspy",
+        "sha256": "fbff5867a3128b3b06821122ef273a609243c1b41cb607dae749abb9211a5f2b"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/declared.py",
+        "package": "dspy",
+        "sha256": "e3515f9ac03928bc97fb13599842e736b324112cbe9ebc5ab79875c100de05f1"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/engine.py",
+        "package": "dspy",
+        "sha256": "58c67aa189261325873a134c6a8adc9961c1c945846997d90357ad819d2c7275"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/__init__.py",
+        "package": "dspy",
+        "sha256": "2fdbe92fe0f4d3c4b3259f15df518f17f948d2de0024fd9867ba2d1b1ffd9607"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/base.py",
+        "package": "dspy",
+        "sha256": "f06ed81bc1d1ffac1413018912b3dbc63a28b19f702ff1f77f1bcde6f72f022c"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/claude.py",
+        "package": "dspy",
+        "sha256": "6f9813c563a5110c08ad9d11a741a905403f462d37e521aff4fe8acdadeb1255"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/codex.py",
+        "package": "dspy",
+        "sha256": "a15355d1984bd160585a53e0acb3c571f0ed3ad4363a7699d3ff724b51c251f5"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/copilot.py",
+        "package": "dspy",
+        "sha256": "b928df577895398a0bb02642202bca7f3afdaf61463bd9fb42fdc8c91d0afbe2"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/kimi.py",
+        "package": "dspy",
+        "sha256": "e6d00f75462679daca5e3dd5e31a851f00b48625271fce36ffcd2c4b62dfae70"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/meta.py",
+        "package": "dspy",
+        "sha256": "4d4f6824e2a29c9bb636040aac1b2a74f139f1a188de236d518edb8b4f9a009a"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/openrouter.py",
+        "package": "dspy",
+        "sha256": "893a7210e753765926bc7f46092a385be06266650c48e1ad4dab051bfea0f818"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/recipes.py",
+        "package": "dspy",
+        "sha256": "bb9567b33fbb31563c5d812da3e90f5f42da60fe0baac9f0fe1a3f0ab7efd823"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/flows/xai.py",
+        "package": "dspy",
+        "sha256": "cc259ecca62c953ef2ecce50b364f1c42d666eb6a3ed3d01f426a56dbaa554c9"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/manager.py",
+        "package": "dspy",
+        "sha256": "006c9079ebae45843c80c930027694d42278d223e14a0a02cb1e2a8a19754787"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/store.py",
+        "package": "dspy",
+        "sha256": "e67daccc4e33c86bfd978cd4b7443c1d4f9e7844c94c541e0c437f1eafed56a1"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/terminal.py",
+        "package": "dspy",
+        "sha256": "a811e43fd0a561c31caa8c6b4116086aecd310c0a63be203ffa0c2cb73e9eacb"
+      },
+      {
+        "file": "dspy/_vendor/lm15/login/types.py",
+        "package": "dspy",
+        "sha256": "55b96ad319533afbd249ace8f62a1371448f3dd60a0130ce45e214a53459d01c"
+      },
+      {
+        "file": "dspy/_vendor/lm15/model_registry.py",
+        "package": "dspy",
+        "sha256": "1412e1a726f30e1ce1021491a5c571a89f14005af31f2f64d406d2c73edf6cef"
+      },
+      {
+        "file": "dspy/_vendor/lm15/models.py",
+        "package": "dspy",
+        "sha256": "72f3521c62ede1ab024163e2dfb9d3e490f1be9517e016b7009dedbee8eaab2e"
+      },
+      {
+        "file": "dspy/_vendor/lm15/profiles.py",
+        "package": "dspy",
+        "sha256": "7f9d29be95f85b96b98f351d28d664e9ecece734ba751077d3e9a86d772d8adc"
+      },
+      {
+        "file": "dspy/_vendor/lm15/protocols.py",
+        "package": "dspy",
+        "sha256": "228efd853c60bfb57904272d52fd7bd9abaf2c905e02a7fe43d577646623d5cc"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/__init__.py",
+        "package": "dspy",
+        "sha256": "b1d7edefa4831d8a73e299b31e522b9895ab9d2701bb5dadf8df61c781882db8"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/_managed.py",
+        "package": "dspy",
+        "sha256": "dcaf3063298e8477b0c6c6d2e3eea6ef7f089320a83575a5d6410755677a3cad"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/anthropic.py",
+        "package": "dspy",
+        "sha256": "9191dd22b1f4a25bdac3d1e38e511eced1f1d90c71c2ae158aeef72933ae1c52"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/async_base.py",
+        "package": "dspy",
+        "sha256": "66901c7eeff2d4bd2f286646c65ed19918b3ade6671d628591e65a72f5a1ca34"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/base.py",
+        "package": "dspy",
+        "sha256": "cc78fadda5dda6c15ce47f01f8e9eda16d86bed26e3dd4d7c82160dc900506c8"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/claude_code.py",
+        "package": "dspy",
+        "sha256": "c0bc2132f45adf85c68beab72d8ad403ecfbbfefb1de68b3fc99b6ae3763e24f"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/common.py",
+        "package": "dspy",
+        "sha256": "31d2ba4bb9b219f543082c686283dcf3b448624e2386f9adf3d5e819a2bcbf4e"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/gemini.py",
+        "package": "dspy",
+        "sha256": "45f7b7a8ef354b8e68dcfb6c035a11210194e773e316039a153d4a9201287abb"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/openai.py",
+        "package": "dspy",
+        "sha256": "ead3328d0f90e933409e2b77bbe1ac2d22f74eb5c71b4cac31fe9f58136c2b51"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/openai_chat.py",
+        "package": "dspy",
+        "sha256": "350cfe4d8ae6e61d3829357b6166815a36d4502a0a015240760f5868b93e9c6f"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/openai_codex.py",
+        "package": "dspy",
+        "sha256": "f27bcff0d19a5ad1b61850b8ece4d899d91f10dd330c9a854f4908e627c93063"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/typesafe.py",
+        "package": "dspy",
+        "sha256": "5655eac044891f826d0d573cf3a1b404bdc655dbce6c8ea12cec2e26284cea81"
+      },
+      {
+        "file": "dspy/_vendor/lm15/providers/xai.py",
+        "package": "dspy",
+        "sha256": "01e2f4b81b5d9ffb1a53c0f227057d89d92e8e3d3cf3f3551e44d0f16f74f500"
+      },
+      {
+        "file": "dspy/_vendor/lm15/rate_limits.py",
+        "package": "dspy",
+        "sha256": "8f776d28ebba17c2e0031a4014564d727f29bdd4fa3ffd9ee9fc9ff1c1162066"
+      },
+      {
+        "file": "dspy/_vendor/lm15/registry.py",
+        "package": "dspy",
+        "sha256": "ba955dce87029116a9bbfd56928a89e1339b703efd06d2ab8039812b3b15925b"
+      },
+      {
+        "file": "dspy/_vendor/lm15/result.py",
+        "package": "dspy",
+        "sha256": "bd1efbe0a69ae96cdbb0688de0f0e0708b3a221cf27037126367ee6328b0e688"
+      },
+      {
+        "file": "dspy/_vendor/lm15/router.py",
+        "package": "dspy",
+        "sha256": "c71eb6fc05bc99cefb26e63a4e3a2f3e1a1eeff9ed09f5c8116300208fc055b3"
+      },
+      {
+        "file": "dspy/_vendor/lm15/serde.py",
+        "package": "dspy",
+        "sha256": "97d0de46642b3c3aa58f4073db58fd6632f877dfb5eecc3b169dd13e6486672a"
+      },
+      {
+        "file": "dspy/_vendor/lm15/sse.py",
+        "package": "dspy",
+        "sha256": "f583ec4fbbdb738208f7cc7dc0f56f068d102cdf163ad7c38a7ef7adcfddce34"
+      },
+      {
+        "file": "dspy/_vendor/lm15/testing.py",
+        "package": "dspy",
+        "sha256": "2029ab184fad41388756dba0952b6568e33da46731547c5085e088c07e40840a"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/__init__.py",
+        "package": "dspy",
+        "sha256": "72535415761830cc7306136e012424f85f4124a80cfb2d48dc3fb35357423139"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_async.py",
+        "package": "dspy",
+        "sha256": "e8d95a4b809354630b21f8fb2a48d7e2ffc10027affc816c05127aa095333291"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_exceptions.py",
+        "package": "dspy",
+        "sha256": "89663a4e5535ecf9ceeb37be9d45702acd1af09899516888ba347441e3044d50"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_fetch.py",
+        "package": "dspy",
+        "sha256": "176e63589cfdc849bcc0c33990e3c41976a6203c60bab21beaa5ae0b2972bd1e"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_http11.py",
+        "package": "dspy",
+        "sha256": "b5d63ec42fc3813b334243c18d3a1b9315c82c2b1e324ba3f15e05c3d2176429"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_limits.py",
+        "package": "dspy",
+        "sha256": "7fbff3995165e315947202dcccee9a6bcdf70632b6aae17ffab9f8366dc7ecaa"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_proxy.py",
+        "package": "dspy",
+        "sha256": "7e0f3ffcaffb441c4867c700a7668bed123a974b7ac3f22cab05326c1c55ba2f"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_ssl.py",
+        "package": "dspy",
+        "sha256": "bfbd814c2191ab4c711f9baac846f2ab49df105c48750427bf23d49b40f684dd"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_sync.py",
+        "package": "dspy",
+        "sha256": "82c6a3c753fd76107ea990f1eedeb754169c16c7e3693ee4912174be2ff9eeae"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_timeouts.py",
+        "package": "dspy",
+        "sha256": "4b7ee57f9b6e864608a88046eaa684bb3548c572af0b6b4dad2d84865c56400e"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_types.py",
+        "package": "dspy",
+        "sha256": "c3c47e3869181a877a062c3c4bfa6cffc9115aac429aaded5a7f7462cd02747c"
+      },
+      {
+        "file": "dspy/_vendor/lm15/transports/_url.py",
+        "package": "dspy",
+        "sha256": "4d981de533127482f0a7d47cae80ef80dc032d1a2137d8a7b5af057f8dc8c43e"
+      },
+      {
+        "file": "dspy/_vendor/lm15/types.py",
+        "package": "dspy",
+        "sha256": "fb3a712f7191d08a32a424ab50cdc629e5e157716c21665c83ece269a0e7e6bc"
+      },
+      {
+        "file": "dspy/_vendor/lm15/vet.py",
+        "package": "dspy",
+        "sha256": "57003735c8631c55052e9ee386b1d3f95d2359b6457b04c048a84aded98ea0a1"
+      },
+      {
+        "file": "dspy/_vendor/lm15/video_jobs.py",
+        "package": "dspy",
+        "sha256": "631a567102f2ac2d0033c06bad941a38ddf99b833fcb4f998592eddb185e0c21"
+      },
+      {
+        "file": "dspy/adapters/__init__.py",
+        "package": "dspy",
+        "sha256": "a875104301448a6c2d975b7671805a28969cda0980b2dea63741942e0259c71f"
+      },
+      {
+        "file": "dspy/adapters/baml_adapter.py",
+        "package": "dspy",
+        "sha256": "770e6b6014372ea598e30cb73cb72bb9b1209c1259a0cf3f4fa9981525e26dbe"
+      },
+      {
+        "file": "dspy/adapters/base.py",
+        "package": "dspy",
+        "sha256": "4e20ca50ade5398425e5786fcc0b4f9bfd34f7c81b3caa3463291ae3416fc56a"
+      },
+      {
+        "file": "dspy/adapters/chat_adapter.py",
+        "package": "dspy",
+        "sha256": "53e2d2d49c6dd69489beb9328c5cc36ed88e4c9f2e6b27bd4002825e17a98e98"
+      },
+      {
+        "file": "dspy/adapters/decision.py",
+        "package": "dspy",
+        "sha256": "34a0632feea80247e55dd32693953a050807b2182db463ecbd7a4b3d104ed119"
+      },
+      {
+        "file": "dspy/adapters/decision_state.py",
+        "package": "dspy",
+        "sha256": "8dc0e003a02503218911599fe5d62897b44ef29525baa3d3c8aff1ba935a0171"
+      },
+      {
+        "file": "dspy/adapters/json_adapter.py",
+        "package": "dspy",
+        "sha256": "1c80ea0a783f80c6a35b05880b307a79d0390c255b0de87dba0a6490308b9daf"
+      },
+      {
+        "file": "dspy/adapters/two_step_adapter.py",
+        "package": "dspy",
+        "sha256": "6a5940c33f15d02ae9c04e23be3590b0735e229b1d5288e79b7f620ed3d03171"
+      },
+      {
+        "file": "dspy/adapters/types/__init__.py",
+        "package": "dspy",
+        "sha256": "8b525f4a6d8f590fe48aa643eddcf38010c690a8b5e7dbeaf9945b49146ae3f7"
+      },
+      {
+        "file": "dspy/adapters/types/audio.py",
+        "package": "dspy",
+        "sha256": "4969bbedcd0513f0a947b9919b5d547d9d0aaf5b1a0fc82bf978cdf4b9d9a59f"
+      },
+      {
+        "file": "dspy/adapters/types/base_type.py",
+        "package": "dspy",
+        "sha256": "66c83d24c2418d8c52a5a877e9954a7c858b1785d0b5f0effb5d62aa32a44ce8"
+      },
+      {
+        "file": "dspy/adapters/types/bounding_box.py",
+        "package": "dspy",
+        "sha256": "f8271ee841558355613bf13b7a0dcb0a4dcbfc1224f70abcff82d986cb91a1ad"
+      },
+      {
+        "file": "dspy/adapters/types/citation.py",
+        "package": "dspy",
+        "sha256": "2d21d01cce01d0a2b4e4d4a52b9a1074ab07f8a8904582ee73f4e3120682c2a7"
+      },
+      {
+        "file": "dspy/adapters/types/code.py",
+        "package": "dspy",
+        "sha256": "4d2cdba1357801fae23364ce062cf7648372ddc3873faad6f5a23c91bf2798c9"
+      },
+      {
+        "file": "dspy/adapters/types/decision.py",
+        "package": "dspy",
+        "sha256": "e800773106ee5a8f877fa268076cd52e1458c3a9de7fabd4282d824f62a182fe"
+      },
+      {
+        "file": "dspy/adapters/types/document.py",
+        "package": "dspy",
+        "sha256": "8423d97d9a9bc2fa5d3192402b7a23a31ed3335deeffe64efd4af03426cc9bcc"
+      },
+      {
+        "file": "dspy/adapters/types/file.py",
+        "package": "dspy",
+        "sha256": "0d958e6cac5de9639917c3b407a97de513d173cda3b3351c24bf32af9db6c07a"
+      },
+      {
+        "file": "dspy/adapters/types/history.py",
+        "package": "dspy",
+        "sha256": "e183289f3925325e2aeee490e0877e0a8f16d8e0e9eca9a75c74be9403f8e6b7"
+      },
+      {
+        "file": "dspy/adapters/types/image.py",
+        "package": "dspy",
+        "sha256": "eff7604a76e19ec274b78d34c79e7047c317b99100a7d7bd80a283ddff649ff1"
+      },
+      {
+        "file": "dspy/adapters/types/reasoning.py",
+        "package": "dspy",
+        "sha256": "2bdc331e5c4e049e5909c5ac4d7536852a18b472e394c831c376f9ef7dfc4ed4"
+      },
+      {
+        "file": "dspy/adapters/types/tool.py",
+        "package": "dspy",
+        "sha256": "76251a5bcfc802fafe92efc5bbb544e149548b4b6f1a226aa925b084f03ebf47"
+      },
+      {
+        "file": "dspy/adapters/utils.py",
+        "package": "dspy",
+        "sha256": "c431d863c317caa3b706e64c30dc1a17fef49cacb0d050e6e85de58cc9312ec7"
+      },
+      {
+        "file": "dspy/adapters/xml_adapter.py",
+        "package": "dspy",
+        "sha256": "12dffe06a5f40bcd61523d30ff77ff5da602af5f1d67f9b75a7ff5d6826dee91"
+      },
+      {
+        "file": "dspy/clients/__init__.py",
+        "package": "dspy",
+        "sha256": "bec64413c9f99ee1cfe4579a1d22156ca716e2f19e1708557df7f605b91583aa"
+      },
+      {
+        "file": "dspy/clients/_http.py",
+        "package": "dspy",
+        "sha256": "287a2a25a1e5243cfbf6ae3e45a1fca208139edb154c3770b9d0ceb803adc915"
+      },
+      {
+        "file": "dspy/clients/_litellm.py",
+        "package": "dspy",
+        "sha256": "c0c62739dbe059aeaffb02cc94420861afce5043980f51e2d536e7a56f3dbf3d"
+      },
+      {
+        "file": "dspy/clients/backend_selection.py",
+        "package": "dspy",
+        "sha256": "63a969e4cfbea93590ac611ac2a2228ab314fc7886e9e14a532ed24882b8b0c2"
+      },
+      {
+        "file": "dspy/clients/base_lm.py",
+        "package": "dspy",
+        "sha256": "dabe873b9a65868252bbe03b9b5dd4d08494f7214a3fbf156e5f75e4c7f968e5"
+      },
+      {
+        "file": "dspy/clients/cache.py",
+        "package": "dspy",
+        "sha256": "0e0ebbb7dbe7648e528d47daae0a382bc787ec550a5427b1dc64e5c39445d9e0"
+      },
+      {
+        "file": "dspy/clients/call_context.py",
+        "package": "dspy",
+        "sha256": "0b80aa275e9f8a960c279b5d5e34ca83e44df0d4b57a1e28044e32c2ab1eedef"
+      },
+      {
+        "file": "dspy/clients/call_result.py",
+        "package": "dspy",
+        "sha256": "05e13d6e09f8082be7105e3a90babd0211c6a7a938fe9ee5de3b74ca6801686f"
+      },
+      {
+        "file": "dspy/clients/capabilities.py",
+        "package": "dspy",
+        "sha256": "cc8c239f850ba75d2a18f7e6815f502330696f04329004a2e2d3c1651900a829"
+      },
+      {
+        "file": "dspy/clients/costs.py",
+        "package": "dspy",
+        "sha256": "d2d3e5a62dce9659631afe2141dd4104600b60a9290c3442f47aab8a6e9c1ae3"
+      },
+      {
+        "file": "dspy/clients/databricks.py",
+        "package": "dspy",
+        "sha256": "3841efe634447366396db1da307779eb406267522cb3852ffdadbb4d5b6b000a"
+      },
+      {
+        "file": "dspy/clients/disk_serialization.py",
+        "package": "dspy",
+        "sha256": "9ba551038b302e677aec2ac84c0aef8baf15261fe74d3b18a91645d445ef579d"
+      },
+      {
+        "file": "dspy/clients/embedding.py",
+        "package": "dspy",
+        "sha256": "8f09a2326c0f339f11cd70a306c12f3ecd689877c545b5db0f9bacd0fb5fb1e0"
+      },
+      {
+        "file": "dspy/clients/engines/__init__.py",
+        "package": "dspy",
+        "sha256": "fed756634d841b7fd9ad08b6c450d860e3dcd715aa6a80cef2935bc3dd8d6dbd"
+      },
+      {
+        "file": "dspy/clients/engines/base.py",
+        "package": "dspy",
+        "sha256": "0938fe38fbd0fb72dff4f8431d912170d388560ac62c07af00fda93d866d825c"
+      },
+      {
+        "file": "dspy/clients/engines/dummy_engine.py",
+        "package": "dspy",
+        "sha256": "827a97dbf6082030739f33591f1586132484efdbc772cad04f70eb5bac12d7e0"
+      },
+      {
+        "file": "dspy/clients/engines/lifecycle.py",
+        "package": "dspy",
+        "sha256": "627d82c6fd0ce6005302cd21f6ffe954ba2be9d365a1ccb12f8d449c19cfa7e8"
+      },
+      {
+        "file": "dspy/clients/engines/litellm_engine.py",
+        "package": "dspy",
+        "sha256": "3d9ee333736321a15312528ea51a40810d3db532a97d236aed32275b4eaddc85"
+      },
+      {
+        "file": "dspy/clients/engines/litellm_errors.py",
+        "package": "dspy",
+        "sha256": "55acf08b642a1e5beb78dffefab4a534b7c4a1eb342e84ead1c4de4e6322a345"
+      },
+      {
+        "file": "dspy/clients/engines/lm15_engine.py",
+        "package": "dspy",
+        "sha256": "92f3107136383df2de39bc884ebea571fbbaf8a9139ed9d080c6667d59f8d458"
+      },
+      {
+        "file": "dspy/clients/engines/stream_guard.py",
+        "package": "dspy",
+        "sha256": "b53dca19df59627f31ba32f25667873d005ebbc36082958f991d74d4fe847387"
+      },
+      {
+        "file": "dspy/clients/engines/streaming.py",
+        "package": "dspy",
+        "sha256": "a9e1e88711a512d6a469d2ee35d2d438ca9a7b44859e254dd4686038c3317966"
+      },
+      {
+        "file": "dspy/clients/errors.py",
+        "package": "dspy",
+        "sha256": "6ac8f7bb26611480e7984d4be929effe1d5bb9b9d0200ce056b6aa2e095edc6b"
+      },
+      {
+        "file": "dspy/clients/execution.py",
+        "package": "dspy",
+        "sha256": "3ead6a1891a37bbff5df2922bbeb9db661a6e467f937c8a044d62e6ba7ac0dfa"
+      },
+      {
+        "file": "dspy/clients/lm.py",
+        "package": "dspy",
+        "sha256": "315245e58d7d20bd33c90a613cd5aaade97be622148e64e88315ae9494348f8e"
+      },
+      {
+        "file": "dspy/clients/lm15_boundary.py",
+        "package": "dspy",
+        "sha256": "c891259911a35274fcbe7f04d27f8fd5e54e5f02b09de23f9e06fcd091416253"
+      },
+      {
+        "file": "dspy/clients/lm_local.py",
+        "package": "dspy",
+        "sha256": "13713e6fb3bc6b8145ecabdd997d153f7b0bf9f543aafe805f3d7d23113edd73"
+      },
+      {
+        "file": "dspy/clients/model_metadata/__init__.py",
+        "package": "dspy",
+        "sha256": "68bab758c11e08e9223c112ac2bfcd896e3e0a3515baeb31dfc76879475e74a7"
+      },
+      {
+        "file": "dspy/clients/openai.py",
+        "package": "dspy",
+        "sha256": "8320fafc359cc546a6694057746e827ee0c73dd8b845cda01f20a8d9a90f1ec6"
+      },
+      {
+        "file": "dspy/clients/provider.py",
+        "package": "dspy",
+        "sha256": "6a1de5a92edf453f8b7b5a0b54a3fb35ec9b0c8a978adbebf3799f95b727a768"
+      },
+      {
+        "file": "dspy/clients/requests.py",
+        "package": "dspy",
+        "sha256": "71397c162630617dcc4f95a810e517196272446e2b6e04e6ecb5ed9908ed7b7c"
+      },
+      {
+        "file": "dspy/clients/utils_finetune.py",
+        "package": "dspy",
+        "sha256": "58e11ae50e58cd1d50fa92a8f193fe074602a0a61c55f336cd5523b1ee629d0e"
+      },
+      {
+        "file": "dspy/core/__init__.py",
+        "package": "dspy",
+        "sha256": "80a7aa98799bac5fb0b1ed49a3dbda2dae81dc6b43e95589497e14a59c021470"
+      },
+      {
+        "file": "dspy/core/types.py",
+        "package": "dspy",
+        "sha256": "58d3972ad3396f19fbccd7379c6e3eff269280c81c4a96824591a35fca65e260"
+      },
+      {
+        "file": "dspy/datasets/__init__.py",
+        "package": "dspy",
+        "sha256": "86b199b28efd6927d64e41aace70e5e1355fffa6cdf7246d64da4e4816507498"
+      },
+      {
+        "file": "dspy/datasets/alfworld/__init__.py",
+        "package": "dspy",
+        "sha256": "f9ac8fd6accb607ba8f8897ec5de28b347231c276c5e1207613a7eec0bd0c11e"
+      },
+      {
+        "file": "dspy/datasets/alfworld/alfworld.py",
+        "package": "dspy",
+        "sha256": "442f4c49f115e5f7f72a449a1b885299faa0b388fd6f416841444e6026fe56b3"
+      },
+      {
+        "file": "dspy/datasets/colors.py",
+        "package": "dspy",
+        "sha256": "48ea2104b0fc150ec55c55e87c5e06f15414be12519049679e249d0e0023e903"
+      },
+      {
+        "file": "dspy/datasets/dataloader.py",
+        "package": "dspy",
+        "sha256": "19d82a7c2d56d1316d173e4f0ced9af2892496646a4c139af3d19750a7abd8ca"
+      },
+      {
+        "file": "dspy/datasets/dataset.py",
+        "package": "dspy",
+        "sha256": "9ff782483377eca842fdc64f559c87faa709d30e8bbb6419a097703e8ab12b79"
+      },
+      {
+        "file": "dspy/datasets/gsm8k.py",
+        "package": "dspy",
+        "sha256": "fb5a2a22f0df33a2bea194aef5a5f66a75fcb62d678fcd853bda54329c37cea6"
+      },
+      {
+        "file": "dspy/datasets/hotpotqa.py",
+        "package": "dspy",
+        "sha256": "1e0418db17ccd59ced2c4928ae59ebcd70f93aad3a535aa631eb567d71343953"
+      },
+      {
+        "file": "dspy/datasets/math.py",
+        "package": "dspy",
+        "sha256": "841f6fcf22de03d835b8decb4f0f17a902e61dbc4760552599ad7ee76a32739f"
+      },
+      {
+        "file": "dspy/dsp/__init__.py",
+        "package": "dspy",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "file": "dspy/dsp/colbertv2.py",
+        "package": "dspy",
+        "sha256": "9713b55d50ec03ecfa47dcb7c2342e13cecf1b0653849b49ae4a1e9ab7c40f84"
+      },
+      {
+        "file": "dspy/dsp/utils/__init__.py",
+        "package": "dspy",
+        "sha256": "b8edbbf310f0fb811827a312f4f02879c841838a6f9fb583a4d162003ddf9c82"
+      },
+      {
+        "file": "dspy/dsp/utils/dpr.py",
+        "package": "dspy",
+        "sha256": "5e43a82b1b23284b2a03ca3622254496f74a5b0957fee3a7b02501f388d41095"
+      },
+      {
+        "file": "dspy/dsp/utils/settings.py",
+        "package": "dspy",
+        "sha256": "f7acef6914c2dc587ea2655c02b4ddd1ce5d6e2cc071a8b098f14892c43b6292"
+      },
+      {
+        "file": "dspy/dsp/utils/utils.py",
+        "package": "dspy",
+        "sha256": "5981a7c612018b148d98a9f962d8c9850fd4b0e9576c83acfa23e2aa6fad1865"
+      },
+      {
+        "file": "dspy/evaluate/__init__.py",
+        "package": "dspy",
+        "sha256": "61e9ee8422fe9a94de1a16e84ebcc698072be22a8b3d581c0bf1a39e15b1c410"
+      },
+      {
+        "file": "dspy/evaluate/auto_evaluation.py",
+        "package": "dspy",
+        "sha256": "fc902532e25c243161a351e0765c61140eda06128845320259e833a378838339"
+      },
+      {
+        "file": "dspy/evaluate/evaluate.py",
+        "package": "dspy",
+        "sha256": "2c6fcbef742c8e1023cd25c1ac342b1dc58dbeba33ff4cb5f029a69aab0a5fcb"
+      },
+      {
+        "file": "dspy/evaluate/metrics.py",
+        "package": "dspy",
+        "sha256": "1285cbcd142b05896cb3de3df3c653f229e36dd2e7c7621e8ba0e5085c9a71bd"
+      },
+      {
+        "file": "dspy/experimental/__init__.py",
+        "package": "dspy",
+        "sha256": "646e20a3d3c27ddc534b8d5abbf2bf27144b53384206cad713e98d0bb395973c"
+      },
+      {
+        "file": "dspy/lm15.py",
+        "package": "dspy",
+        "sha256": "5f305923ff6969b62a7cbb05319c509f41204af93e5817e35e8d777dc1bf2354"
+      },
+      {
+        "file": "dspy/predict/__init__.py",
+        "package": "dspy",
+        "sha256": "c2323d90c797da670fe842df4cce56db0de379ff112b008308af6f5cfe639247"
+      },
+      {
+        "file": "dspy/predict/aggregation.py",
+        "package": "dspy",
+        "sha256": "a975e8ad21c830362446b16087ecdd84d77374a94b2a676ddf75340ee1398048"
+      },
+      {
+        "file": "dspy/predict/avatar/__init__.py",
+        "package": "dspy",
+        "sha256": "be8d00352f3cb3ff6969c8af7eef5b08faad277ffccb844b8b16b93c7e06aaa6"
+      },
+      {
+        "file": "dspy/predict/avatar/avatar.py",
+        "package": "dspy",
+        "sha256": "9b41efb8837de2bfe85914e7b5dc0117ef56570cb5dcb816b032aa205016f0bf"
+      },
+      {
+        "file": "dspy/predict/avatar/models.py",
+        "package": "dspy",
+        "sha256": "127cd0fadab0bf14a0954812562948b424b5d08aa66225e3e0694e4f99cf0a8a"
+      },
+      {
+        "file": "dspy/predict/avatar/signatures.py",
+        "package": "dspy",
+        "sha256": "12fe2cbce69452bce69bbd0adfc8a1599b22be2710b768d47a1adaf581a0417d"
+      },
+      {
+        "file": "dspy/predict/best_of_n.py",
+        "package": "dspy",
+        "sha256": "d228b6bd67fb5b1b67869ba39a714cb04362bd117707509d16860bb8ff3694e4"
+      },
+      {
+        "file": "dspy/predict/chain_of_thought.py",
+        "package": "dspy",
+        "sha256": "10e3d3ffd80977ee4d9333cd1c54035e0b811e7bedcce2ac891227bcad3c327b"
+      },
+      {
+        "file": "dspy/predict/flex/__init__.py",
+        "package": "dspy",
+        "sha256": "9311893d3b55e0c4ce6098378406c33927095cd4bd8d1e28e131158eab34cc45"
+      },
+      {
+        "file": "dspy/predict/flex/bridge.py",
+        "package": "dspy",
+        "sha256": "847adcdcfd822427c3408759896901013215461b3dbbfffa99959d05a1ce7421"
+      },
+      {
+        "file": "dspy/predict/flex/ctx.py",
+        "package": "dspy",
+        "sha256": "02032e1f0b1455a77b83313a084261af08a6aa7308e79cc7e1fe8f29b92255f9"
+      },
+      {
+        "file": "dspy/predict/flex/flex.py",
+        "package": "dspy",
+        "sha256": "b18491d59d5f1ac246e05af3dbf28242b16b1193eaa96c48f9d8c7c60e3161ed"
+      },
+      {
+        "file": "dspy/predict/flex/primitives_doc.py",
+        "package": "dspy",
+        "sha256": "f9f10d62a2629afa8627836f645fa19edf36ab2eb9fe4f56cede217f246278de"
+      },
+      {
+        "file": "dspy/predict/knn.py",
+        "package": "dspy",
+        "sha256": "b534496e1622beea639f5ec8a2a7d10aec4c9a7fd52d45dbc9e06e99e3b8bb8b"
+      },
+      {
+        "file": "dspy/predict/multi_chain_comparison.py",
+        "package": "dspy",
+        "sha256": "66a5b8c24e4a2825d9a5b69a24f29385ac53e40ac5b93a4ec94a87ecf3e6a73c"
+      },
+      {
+        "file": "dspy/predict/parallel.py",
+        "package": "dspy",
+        "sha256": "9359c28c44cb0067a262e0e0ac3bd90a22bafc78510f6e477a353fd7b26d3d19"
+      },
+      {
+        "file": "dspy/predict/parameter.py",
+        "package": "dspy",
+        "sha256": "24fcf6bda26134f3d6e1d6b30bc5402a712407c19c84adb811b5d815d957b498"
+      },
+      {
+        "file": "dspy/predict/predict.py",
+        "package": "dspy",
+        "sha256": "a4f721bf2fb3500783d5319ff42debf556c9a055098b11e4e203bc8bd1dafabe"
+      },
+      {
+        "file": "dspy/predict/react.py",
+        "package": "dspy",
+        "sha256": "a5d852c07303448aeed795db2657e9adb5bf0930499020c8a3c57fbf605541da"
+      },
+      {
+        "file": "dspy/predict/react_v2.py",
+        "package": "dspy",
+        "sha256": "f5dcfe7b614b8f5d71fb5b5efa6529086e83067c62b158a18e1bd3d99e4012ea"
+      },
+      {
+        "file": "dspy/predict/refine.py",
+        "package": "dspy",
+        "sha256": "d34cd8760f2a32a1546d0856b1b85b07465eca3ab0615d6a70e4912de3805b7e"
+      },
+      {
+        "file": "dspy/predict/retry.py",
+        "package": "dspy",
+        "sha256": "45c6f63fa807d36a95ddcaeaf90b405cf3fc10ffbec1f2be5ed6ff27e5e7e28e"
+      },
+      {
+        "file": "dspy/predict/rlm.py",
+        "package": "dspy",
+        "sha256": "dbdc472b62e661efbfb15fecab6dd1da08b41dfab220b2961f593175eea10453"
+      },
+      {
+        "file": "dspy/primitives/__init__.py",
+        "package": "dspy",
+        "sha256": "16abaf8af628b69ee0b17ef7d51785bec38ae936c5ef8b43e68cbf0a888e3262"
+      },
+      {
+        "file": "dspy/primitives/base_module.py",
+        "package": "dspy",
+        "sha256": "b634bddeb8a34e4d92de4de69e0b4e7d18075a51c6e81016cb86994b80ff8bf6"
+      },
+      {
+        "file": "dspy/primitives/code_interpreter.py",
+        "package": "dspy",
+        "sha256": "5fe6f4a393a27c4202f54c2349ada2529d40966fa340be9d3a89e6e624dc2d83"
+      },
+      {
+        "file": "dspy/primitives/deno_utils.py",
+        "package": "dspy",
+        "sha256": "e9f3fbb25cb42b32c879278b9a785dce3d4b6420309975b57c3b62547066c159"
+      },
+      {
+        "file": "dspy/primitives/example.py",
+        "package": "dspy",
+        "sha256": "0c14e356eb4b1f9d54d195b4107dadc4d6871e8083f5d6b2f1b87f6183f24e7e"
+      },
+      {
+        "file": "dspy/primitives/facade.py",
+        "package": "dspy",
+        "sha256": "d75274ac209ba5d6b475a5d98dbc5b1a0349d10b900dc9aba4871102ba96ce93"
+      },
+      {
+        "file": "dspy/primitives/interpreter_pool.py",
+        "package": "dspy",
+        "sha256": "600357d0091feb2ccc5965636cec3b4cf6d2e11b59a5f33c934589325053cca5"
+      },
+      {
+        "file": "dspy/primitives/local_interpreter.py",
+        "package": "dspy",
+        "sha256": "f3fbf6e7b6173ed0774f5bfddc94ee8ae87a589ed591e07ac20cfa0f85eaa47e"
+      },
+      {
+        "file": "dspy/primitives/local_interpreter_worker.py",
+        "package": "dspy",
+        "sha256": "2a096173ca28a3edddcf27b9d2a223257cc3676d6f2c116c2f272b0ed13ae04d"
+      },
+      {
+        "file": "dspy/primitives/module.py",
+        "package": "dspy",
+        "sha256": "0f63191e91db2c1c1d9ae087cecc7ea9997838198500b77d685edc25662687d3"
+      },
+      {
+        "file": "dspy/primitives/prediction.py",
+        "package": "dspy",
+        "sha256": "c3535a9b4d2caf4b510aacd40c0534cc0f948ec563aed63ac8f190186fd1eee4"
+      },
+      {
+        "file": "dspy/primitives/python_interpreter.py",
+        "package": "dspy",
+        "sha256": "1cedd1d84c1431d36e79a8ec456704f9a6b28f5f68ea41bee143489e5c8b2467"
+      },
+      {
+        "file": "dspy/primitives/repl_types.py",
+        "package": "dspy",
+        "sha256": "8c1a56764bd74f1c1562d10d543a2923e13883e7f8801d3807fc12997a2dd1f0"
+      },
+      {
+        "file": "dspy/primitives/sandbox_bundle.py",
+        "package": "dspy",
+        "sha256": "cb481551a8db4ec0e169bfb6415da56d664f876aeda6da37c9d7596a7970fbf9"
+      },
+      {
+        "file": "dspy/primitives/sandbox_guest.py",
+        "package": "dspy",
+        "sha256": "1044b0d1316f39918ca95c5ca5770cc6184705b1362583b9c889295e168228a3"
+      },
+      {
+        "file": "dspy/primitives/sandbox_serializable.py",
+        "package": "dspy",
+        "sha256": "1b00dfed67c7b36276fca2ed6505d1e4aa340b08ac52cdd74771e25421b73e92"
+      },
+      {
+        "file": "dspy/propose/__init__.py",
+        "package": "dspy",
+        "sha256": "9fee2a5d789c39e93b6ed67e20d448d1eb587708aab8c172f03122ec811ee37a"
+      },
+      {
+        "file": "dspy/propose/dataset_summary_generator.py",
+        "package": "dspy",
+        "sha256": "c791f24b44e2b86714763d6ad5bdb80a06395ef1b55e26eec0dd04e8d0452527"
+      },
+      {
+        "file": "dspy/propose/grounded_proposer.py",
+        "package": "dspy",
+        "sha256": "c9900b74c0997410f915f2a470d39dcd9d55c1fa8b9cdf35799915ec0b1617e3"
+      },
+      {
+        "file": "dspy/propose/propose_base.py",
+        "package": "dspy",
+        "sha256": "cc6c6e700602a918e7fe27b62ef07ddab5efa6177c8aba3cac334c42f88b2e6e"
+      },
+      {
+        "file": "dspy/propose/utils.py",
+        "package": "dspy",
+        "sha256": "62dc7a141c0fe7df58d26715528f659dc286ed06083d2b8052ee7981504da9cb"
+      },
+      {
+        "file": "dspy/retrievers/__init__.py",
+        "package": "dspy",
+        "sha256": "c03f6e94863a065a759cba8c3e68a17b7cebfb5c9b7fc2279a3300d1dc76d4f3"
+      },
+      {
+        "file": "dspy/retrievers/databricks_rm.py",
+        "package": "dspy",
+        "sha256": "5f1db606e0d12575439d044f28178f84556b842ac0b88d2aeb7b4cb43ff1e0ef"
+      },
+      {
+        "file": "dspy/retrievers/embeddings.py",
+        "package": "dspy",
+        "sha256": "32e960658206e349b5d5abb79b325b6577eddc0491ff939b19b1a443f0a1affe"
+      },
+      {
+        "file": "dspy/retrievers/retrieve.py",
+        "package": "dspy",
+        "sha256": "a8fda84efdd31abd4237acc244af53670820f32c0ea872296392278118e17a2b"
+      },
+      {
+        "file": "dspy/retrievers/weaviate_rm.py",
+        "package": "dspy",
+        "sha256": "62359d751fdd5d54d2b247fcbbd5dc73cd894e6a77e9c21f08aca0518c3c85bc"
+      },
+      {
+        "file": "dspy/signatures/__init__.py",
+        "package": "dspy",
+        "sha256": "aca0323a8535d06765169ef05a31c05229fd14414192e3b0d34f0af7e6325a49"
+      },
+      {
+        "file": "dspy/signatures/field.py",
+        "package": "dspy",
+        "sha256": "dbba7840c3a1fbf0a762b27c1aab12c593489d3c4908fce67e5448dd14bfc61d"
+      },
+      {
+        "file": "dspy/signatures/signature.py",
+        "package": "dspy",
+        "sha256": "7f7da2bcc339e6276e456f5b3f66494184ddd793b08f6a6dde4f572330e22273"
+      },
+      {
+        "file": "dspy/signatures/utils.py",
+        "package": "dspy",
+        "sha256": "3190f7c67ef7057ee59b1f56bdc62aaf68e6f0f25515d50d7a94c122a6d32f26"
+      },
+      {
+        "file": "dspy/streaming/__init__.py",
+        "package": "dspy",
+        "sha256": "e32096e83533938ec4e37ae27e304473762a445062438e0a9548561613a76b2a"
+      },
+      {
+        "file": "dspy/streaming/messages.py",
+        "package": "dspy",
+        "sha256": "ee39cbe6f1a1e36f51e33ae4066945c1a283cdd1a8e6a14d3d575d11336eeba6"
+      },
+      {
+        "file": "dspy/streaming/streamify.py",
+        "package": "dspy",
+        "sha256": "c51b289119337dedd442ed666b2117051b2bc379ff0484471fc21f413cf48ad0"
+      },
+      {
+        "file": "dspy/streaming/streaming_listener.py",
+        "package": "dspy",
+        "sha256": "50059ba52f9a9fa435423a32e3e8019f384fcbf8293086b8fe2a55e684532a8c"
+      },
+      {
+        "file": "dspy/teleprompt/__init__.py",
+        "package": "dspy",
+        "sha256": "5fc037ac851a5cc81317c8fc7ffce620b6dbc393c081219c2c9d2a688ea43f69"
+      },
+      {
+        "file": "dspy/teleprompt/avatar_optimizer.py",
+        "package": "dspy",
+        "sha256": "f13a8b305f48bf5424d019aae403c2e2cabc752089dd2f356e137673f4bf95b6"
+      },
+      {
+        "file": "dspy/teleprompt/bettertogether.py",
+        "package": "dspy",
+        "sha256": "984fd3c19e4f7a5a984fba7cb12a176104b4a5792b80f974f56b02eb48d5fb3a"
+      },
+      {
+        "file": "dspy/teleprompt/bootstrap.py",
+        "package": "dspy",
+        "sha256": "548d86ff173a4f932775ae3fd09cf5228c6c91f0ccb3bdb0dc53d1eb97be8f42"
+      },
+      {
+        "file": "dspy/teleprompt/bootstrap_finetune.py",
+        "package": "dspy",
+        "sha256": "c9820d8ff154bfeabdf330f938a942fcc1caef9b56709f63d223841f596b5b12"
+      },
+      {
+        "file": "dspy/teleprompt/bootstrap_trace.py",
+        "package": "dspy",
+        "sha256": "2c5bf2aeeef2c0b8516bb80474f9105ea5d48d1b0b1c9e1665f96b60ce9cc39a"
+      },
+      {
+        "file": "dspy/teleprompt/copro_optimizer.py",
+        "package": "dspy",
+        "sha256": "7542956486c9d4ef68cfb34371e1dd3f0f5a730234bc34344ee81d762ccdde9b"
+      },
+      {
+        "file": "dspy/teleprompt/ensemble.py",
+        "package": "dspy",
+        "sha256": "f206b5891d79b11590dc3ab41a9c22e249d3fa015f3c410d801f42759ef90793"
+      },
+      {
+        "file": "dspy/teleprompt/gepa/__init__.py",
+        "package": "dspy",
+        "sha256": "9474468f80781b8c46320ec3d30786731b7b5e73146337ad5904de588e60781d"
+      },
+      {
+        "file": "dspy/teleprompt/gepa/gepa.py",
+        "package": "dspy",
+        "sha256": "8fe81892f81a29196783f1f938c656af94bb759b9eae27feda17623e0650da81"
+      },
+      {
+        "file": "dspy/teleprompt/gepa/gepa_flex_utils.py",
+        "package": "dspy",
+        "sha256": "8a7bee2cf56d6fa3f9f762eef07a3e684e391cd6c1515cf47ac1e1cb58b1fda1"
+      },
+      {
+        "file": "dspy/teleprompt/gepa/gepa_utils.py",
+        "package": "dspy",
+        "sha256": "64eb7e35f588218779de1dc5f60fa668826d1f17a9af6e39fdb3d913edd65ca2"
+      },
+      {
+        "file": "dspy/teleprompt/gepa/instruction_proposal.py",
+        "package": "dspy",
+        "sha256": "d5039b8118c70019a70ddded0fb0391ff3c0cb9393e71ccc2bddca50e2e69d2b"
+      },
+      {
+        "file": "dspy/teleprompt/grpo.py",
+        "package": "dspy",
+        "sha256": "a0fd31058b70c0f37e240bc371f11e571c9ef182cac57f285b7db54046707226"
+      },
+      {
+        "file": "dspy/teleprompt/infer_rules.py",
+        "package": "dspy",
+        "sha256": "e3d289f854401d6ca9695e6ee2de73d26f9abf293bfbf3da6dc6daa14eb523af"
+      },
+      {
+        "file": "dspy/teleprompt/knn_fewshot.py",
+        "package": "dspy",
+        "sha256": "3a50f0436e66289dc36454427e243bdc78eac9f68bf182b16cb6887be5e77a05"
+      },
+      {
+        "file": "dspy/teleprompt/mipro_optimizer_v2.py",
+        "package": "dspy",
+        "sha256": "26d1879c6b1f3fb43be6bd61693b2f28496fabe4cbb3ca52c64201391b9c0c5e"
+      },
+      {
+        "file": "dspy/teleprompt/random_search.py",
+        "package": "dspy",
+        "sha256": "39ffcbdfe49878b831a994ac943943fbfa393a0ffaf356884e8a3f1f579de954"
+      },
+      {
+        "file": "dspy/teleprompt/reanchor/__init__.py",
+        "package": "dspy",
+        "sha256": "13e1d546f3db863ec9ba782e188dc0b056b7bf870c6c48e778c8579835e7ea7f"
+      },
+      {
+        "file": "dspy/teleprompt/reanchor/calibrate.py",
+        "package": "dspy",
+        "sha256": "36845b1e27b152cbc447a95ee100972510600b04dd6f4b34ea8a9cb0d317da43"
+      },
+      {
+        "file": "dspy/teleprompt/reanchor/reanchor.py",
+        "package": "dspy",
+        "sha256": "7bbdde21076d8fd1ed8bf742c0a597e4dad6b6e8c119bc978294826a02d01ffd"
+      },
+      {
+        "file": "dspy/teleprompt/signature_opt.py",
+        "package": "dspy",
+        "sha256": "70c0e1acb34fe3c4d06e6671d619802bcecbf90c51d49ae82782fd07073d4f14"
+      },
+      {
+        "file": "dspy/teleprompt/simba.py",
+        "package": "dspy",
+        "sha256": "4de72e1d0cb1cd30a180569c21973c41fa272c3ebb82a365e3f307986ab67a55"
+      },
+      {
+        "file": "dspy/teleprompt/simba_utils.py",
+        "package": "dspy",
+        "sha256": "1b0d74ca462bb7077812d31e60c4ed410bda03d606ce1e42782d62567d67664e"
+      },
+      {
+        "file": "dspy/teleprompt/teleprompt.py",
+        "package": "dspy",
+        "sha256": "f8ee6170738a0d6faa53c7cc9a82d72d71490c3daed66cd83a787b69061adaa5"
+      },
+      {
+        "file": "dspy/teleprompt/teleprompt_optuna.py",
+        "package": "dspy",
+        "sha256": "0ee3dcdacf8e88c966dc6b34509bb47a162efc84cceb1cf24b5db0fb282a8ae1"
+      },
+      {
+        "file": "dspy/teleprompt/utils.py",
+        "package": "dspy",
+        "sha256": "6242237a2a734dc363db03d6e9263c88d6f48c2f45e1eceee5a62af556df7e4e"
+      },
+      {
+        "file": "dspy/teleprompt/vanilla.py",
+        "package": "dspy",
+        "sha256": "2bc9fc0d970059373d5112f6bfeb69e3ad460bb6bc4a2d1fbab8a48d35ece093"
+      },
+      {
+        "file": "dspy/utils/__init__.py",
+        "package": "dspy",
+        "sha256": "f41f1b5b6950af46eaa7a9170e02ad9e61a90bfaf3a5ff5cf0fed95387708455"
+      },
+      {
+        "file": "dspy/utils/annotation.py",
+        "package": "dspy",
+        "sha256": "9faaa6a908970d22805172d60b7f083b293ebcf397f0be8872f575b169939346"
+      },
+      {
+        "file": "dspy/utils/asyncify.py",
+        "package": "dspy",
+        "sha256": "52d30c8407425185d63889c27df637a7e55c923cddc0bfb701970ae8c825853e"
+      },
+      {
+        "file": "dspy/utils/caching.py",
+        "package": "dspy",
+        "sha256": "d8c4c9502cd01a4b657123014889267be99ce121c40637fd9a97045e21259e27"
+      },
+      {
+        "file": "dspy/utils/callback.py",
+        "package": "dspy",
+        "sha256": "ebda68e72f16624e66e44e7aef7348a590cd6d30e171dfe672607c09f37073fc"
+      },
+      {
+        "file": "dspy/utils/callback_context.py",
+        "package": "dspy",
+        "sha256": "398033f1f1356351bad76d596625c3151bb3000e6e01fce89f83ef55ae3ed2fb"
+      },
+      {
+        "file": "dspy/utils/constants.py",
+        "package": "dspy",
+        "sha256": "f0232eaa9c650a5b7c039f09b115e0ad76b0b675ab94e6bb7b31fffdeda1083e"
+      },
+      {
+        "file": "dspy/utils/dummies.py",
+        "package": "dspy",
+        "sha256": "ed5603673a993bccbec80bf07fa66cd353cff23ff8bd6b90d8d91ed92a4a768b"
+      },
+      {
+        "file": "dspy/utils/exceptions.py",
+        "package": "dspy",
+        "sha256": "7a519f5188aface7725c65963b82edb951dc41b0cb2d8eab3d1c69947605ca34"
+      },
+      {
+        "file": "dspy/utils/hasher.py",
+        "package": "dspy",
+        "sha256": "e04ed4699ddf39f2cf9992016b2ebbde715e0f16f255eec6f158a9fe86f477d2"
+      },
+      {
+        "file": "dspy/utils/inspect_history.py",
+        "package": "dspy",
+        "sha256": "3dc20dfe04903cc586db0a419bde141e0c90cb0fdff0f653f9a659e4ab8c5c2d"
+      },
+      {
+        "file": "dspy/utils/langchain_tool.py",
+        "package": "dspy",
+        "sha256": "8b8a7a9ce0cc4b2482b3f021a52f6e5a406c487f9a531f0a7082e9a7ec93b80c"
+      },
+      {
+        "file": "dspy/utils/lazy_import.py",
+        "package": "dspy",
+        "sha256": "b579286a71cab63abe733daaeb1af94ff2e71d77c28d09932c22a3bf786d8b50"
+      },
+      {
+        "file": "dspy/utils/logging_utils.py",
+        "package": "dspy",
+        "sha256": "fa0046d4c4e091bebf9ee591be4c6d7f6b120462f04b7f7df009f457b63faba6"
+      },
+      {
+        "file": "dspy/utils/magicattr.py",
+        "package": "dspy",
+        "sha256": "64339543d917645ffe0036491395b3ea761243b3a9e45db107887b66d6d18041"
+      },
+      {
+        "file": "dspy/utils/mcp.py",
+        "package": "dspy",
+        "sha256": "3e7d3a5301dc83cb35c552684c75ad314473583a9d714b94f354fc71a341abb7"
+      },
+      {
+        "file": "dspy/utils/parallelizer.py",
+        "package": "dspy",
+        "sha256": "a3ef61c111faee01a09c44393bc27a98b257058f49aa9a289bf7bab9d3a957aa"
+      },
+      {
+        "file": "dspy/utils/pickle_by_value.py",
+        "package": "dspy",
+        "sha256": "840aae2ec118aee7e6f7018dba13864b0a825e99e5296c9a60a096e3c5357a08"
+      },
+      {
+        "file": "dspy/utils/saving.py",
+        "package": "dspy",
+        "sha256": "d1df7d4c55eb0bb4599ab9ce94d8a4e27acf43769dffcc9d394df2f28d7a116b"
+      },
+      {
+        "file": "dspy/utils/syncify.py",
+        "package": "dspy",
+        "sha256": "8753bbb28bbc9a341bd6e9d54e98195ff9e5be6378f48da8d094bd9dc8a77803"
+      },
+      {
+        "file": "dspy/utils/unbatchify.py",
+        "package": "dspy",
+        "sha256": "057772139717f90c8902888d996d82e8bddf79dce1015257971b0db181567c69"
+      },
+      {
+        "file": "dspy/utils/usage_tracker.py",
+        "package": "dspy",
+        "sha256": "536b88823e7ba6cdaf6e769e8d350b986ce56194b3d9b4aa3d632dfe148e330c"
+      },
+      {
+        "file": "urllib3/util/connection.py",
+        "package": "urllib3",
+        "sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74"
+      }
+    ]
+  },
+  "status": "observed",
+  "synthetic_lab": "/tmp/raggard-resume-05/cache-lab/cache05-3h9yj9za",
+  "task_id": "RG-P0-DEPS-CACHE-05",
+  "tools": {
+    "/usr/bin/bwrap": "a6203eb2d9ebc2e0e9549c55cda170df85a4e269d4369db3f58dc6c2413d1ba3",
+    "/usr/bin/prlimit": "17064f67e650d6152a6902b013aab496b54c87587c8eea6f5023aafee6154069",
+    "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+    "/usr/bin/timeout": "12690a043dfd555a6c14ccc1564f5649c18f1762c0d6ff66729948130898ec52"
+  }
+}

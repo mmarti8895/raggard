@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<stdin>", line 50, in <module>
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1010, in __init__
+    self.stdin = io.open(p2cwrite, 'wb', bufsize)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<stdin>", line 14, in guard
+RuntimeError: read-only review

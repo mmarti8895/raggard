@@ -1,0 +1,306 @@
+{
+  "task": "RG-P0-RESUME-05-TRAIL-REVIEW",
+  "source_changes": false,
+  "transcript": {
+    "sha256": "e8451cd2e0f4be07474c80b31b8390769f317df216e8a481b12b9a12d24e2cd3",
+    "expected_sha256": "e8451cd2e0f4be07474c80b31b8390769f317df216e8a481b12b9a12d24e2cd3",
+    "matches": true,
+    "records": 1551,
+    "omitted_markers": 23,
+    "opening_verification": "Session metadata cwd and opening Raggard AGENTS user instructions verified",
+    "opening_verification_limit": "Lead-provided exact-current-thread metadata; raw opening was deliberately not read by this reviewer."
+  },
+  "host_skill": {
+    "excerpt_sha256": "30be0e373b8f970f8ae8f13f392dd398a8650cabc1efe15ac796abc3d9fcd0bd",
+    "role": "user",
+    "timestamp": "2026-12-05T04:14:56.369Z",
+    "source_record_line": 1977,
+    "delivered_characters": 15583,
+    "delivered_sha256": "ce7aad3f4c754189892693ae161bdf885112fa16ed0c64da6a3e07e711f5677a",
+    "proof_hash_matches": true,
+    "actual_skill_tag": true,
+    "instruction_markers": {
+      "# Poteto mode": true,
+      "## Non-negotiables": true,
+      "## Subagents": true,
+      "## Playbooks": true
+    }
+  },
+  "trail": {
+    "initial_prefix_preserved": true,
+    "initial_lines": 46,
+    "reviewed_rows": [
+      {
+        "line": 49,
+        "phase": "resume-05",
+        "evidence": "docs/phase0/execution/resume-05/oauth-prior-outcome.json",
+        "exists": true,
+        "sha256": "2757eb283bd416c968c3932c18405fca9b87a9d60a10997a4a76725457b63b9b"
+      },
+      {
+        "line": 50,
+        "phase": "resume-05",
+        "evidence": "docs/phase0/execution/resume-05/advisories/artifact-map.json",
+        "exists": true,
+        "sha256": "44e637dc801421ace77729a3b4532af07039530bf501ead469b8a213d71e8e5d"
+      },
+      {
+        "line": 51,
+        "phase": "resume-05",
+        "evidence": "docs/phase0/execution/resume-05/design/synthesis.md",
+        "exists": true,
+        "sha256": "7f55820ec9b977a46b6adea34520adb85263ae76a2522b0a8b406b556613b962"
+      },
+      {
+        "line": 52,
+        "phase": "resume-05",
+        "evidence": "docs/phase0/execution/resume-05/oauth-diagnosis.md",
+        "exists": true,
+        "sha256": "d6afadf0e16ffa99161a2bc93a19ded459607c4b1e9cf02d15df43990232bde3"
+      },
+      {
+        "line": 53,
+        "phase": "resume05-sbom",
+        "evidence": "docs/phase0/execution/resume-05/sbom/validation.json",
+        "exists": true,
+        "sha256": "4acd9d24b72aa7e270c8910aef951f4b72a91ac210fc0ea163056d88f0008992"
+      },
+      {
+        "line": 54,
+        "phase": "resume05-recovery",
+        "evidence": "docs/phase0/execution/resume-05/external-head-change.json",
+        "exists": true,
+        "sha256": "bb238cf97585cafaaa22cb0d97a63d303817d3e08da2d405c3033aae8e49d753"
+      },
+      {
+        "line": 55,
+        "phase": "resume05-native",
+        "evidence": "docs/phase0/execution/resume-05/native/integration.json",
+        "exists": true,
+        "sha256": "28c8558a33037c02f99dbe33e6300347238782e8f9b1394d2feab8a19f6e80db"
+      },
+      {
+        "line": 56,
+        "phase": "resume05-review",
+        "evidence": "docs/phase0/execution/resume-05/dependency-review/review.md",
+        "exists": true,
+        "sha256": "29a413808e336094bba4b429c29dbe2cab1ba35a49824ea7743b6aaaaf7237ad"
+      },
+      {
+        "line": 57,
+        "phase": "resume05-oauth",
+        "evidence": "docs/phase0/execution/resume-05/oauth-diagnostic-attempt-outcome.json",
+        "exists": true,
+        "sha256": "863173906f2d9b3a0201044243dd8e91e06f3e23f813ed078493b11f16e89788"
+      },
+      {
+        "line": 58,
+        "phase": "resume05-cache",
+        "evidence": "docs/phase0/execution/resume-05/cache/integration.json",
+        "exists": true,
+        "sha256": "ebb2cf07007e08985eea7ba38c4fbcc0e8bd517c7a52f8716bb5615b75b44b59"
+      },
+      {
+        "line": 59,
+        "phase": "resume05-postgres",
+        "evidence": "docs/phase0/execution/resume-05/postgres/integration.json",
+        "exists": true,
+        "sha256": "dc04efe2eedd1a946b2b95e6afebbfefcbc5f73e95138d9b5a33c8881d11c0dc"
+      },
+      {
+        "line": 60,
+        "phase": "resume05-oauth-issuer",
+        "evidence": "docs/phase0/execution/resume-05/oauth-issuer/integration.json",
+        "exists": true,
+        "sha256": "50a0a1d5c2a49b48f49bb4db0383ab7828f428dbf465943687d810986f012d6e"
+      },
+      {
+        "line": 61,
+        "phase": "resume05-oauth-live",
+        "evidence": "docs/phase0/execution/resume-05/oauth-authorized-outcome.json",
+        "exists": true,
+        "sha256": "edf363ba43381445d8139920726152393ce8559ebe63f3b55ec2b72795f770ab"
+      },
+      {
+        "line": 62,
+        "phase": "resume05-billing",
+        "evidence": "docs/phase0/execution/resume-05/billing-status.json",
+        "exists": true,
+        "sha256": "f0265a931401b23df933934db0c1d3f0ec7f552c24b73d1381d8c01c3d8a3ef4"
+      },
+      {
+        "line": 63,
+        "phase": "resume05-secrets",
+        "evidence": "docs/phase0/execution/resume-05/secret-scan/independent/REPORT.md",
+        "exists": true,
+        "sha256": "c060b7d13caee8eac26bb51f840ea90c54b17ea0a7f32475a3d1a3068d4a9e0b"
+      },
+      {
+        "line": 64,
+        "phase": "resume05-continuation",
+        "evidence": "docs/phase0/execution/resume-05/next-unblocked-assessment.md",
+        "exists": true,
+        "sha256": "60f6b9671f4167c8ee42fe78a3cae3e4ad43298efd0b2d54ac66c7461f3df4e6"
+      },
+      {
+        "line": 65,
+        "phase": "resume05-host-filter",
+        "evidence": "docs/phase0/execution/resume-05/cache-keys-host-block.json",
+        "exists": true,
+        "sha256": "bea8f948fb79a742ac4559ead029b52ae6d93e561f1bf4cafb1303f08493f74c"
+      }
+    ]
+  },
+  "integration": {
+    "native": {
+      "files": 3,
+      "mismatches": [],
+      "prior_snapshots": []
+    },
+    "postgres": {
+      "files": 142,
+      "mismatches": [],
+      "prior_snapshots": [
+        {
+          "path": "docs/phase0/execution/resume-05/postgres/baseline-before-repair/REPORT.md",
+          "matches": true
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/postgres/baseline-before-repair/decisions.tsv",
+          "matches": true
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/postgres/baseline-before-repair/plan.md",
+          "matches": true
+        }
+      ]
+    },
+    "cache": {
+      "files": 109,
+      "mismatches": [],
+      "prior_snapshots": []
+    },
+    "oauth-issuer": {
+      "files": 82,
+      "mismatches": [],
+      "prior_snapshots": [
+        {
+          "path": "docs/phase0/execution/resume-05/oauth-issuer/integration-baseline/oauth_eval.py",
+          "matches": true
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/oauth-issuer/integration-baseline/tests/test_oauth_eval.py",
+          "matches": true
+        },
+        {
+          "path": "docs/phase0/execution/resume-05/oauth-issuer/integration-baseline/README.md",
+          "matches": true
+        }
+      ]
+    }
+  },
+  "superseded_oauth_diagnostics": [
+    {
+      "path": "evaluation/oauth/oauth_eval.py",
+      "old_hash_preserved_by_issuer_baseline": true
+    },
+    {
+      "path": "evaluation/oauth/tests/test_oauth_eval.py",
+      "old_hash_preserved_by_issuer_baseline": true
+    },
+    {
+      "path": "evaluation/oauth/README.md",
+      "old_hash_preserved_by_issuer_baseline": true
+    }
+  ],
+  "postgres_independent_live_evidence": {
+    "live_13_cases": {
+      "source_path": "/tmp/raggard-resume-05/pg-lab/review-corrected-live-01/evidence.json",
+      "expected_sha256": "211bd4fd934fd366a929d7d6329c2d932ca911069900ca53ce98dc9fef08ce44",
+      "temporary_bytes_match": true,
+      "repository_copies": []
+    },
+    "live_interruption": {
+      "source_path": "/tmp/raggard-resume-05/pg-lab/review-corrected-interruption-01/result.json",
+      "expected_sha256": "a7c7d4818556f08cb2b7882cdb79aef5e517469eeeb6831ec174319cc6fe6ff4",
+      "temporary_bytes_match": true,
+      "repository_copies": []
+    },
+    "live_interruption_evidence": {
+      "source_path": "/tmp/raggard-resume-05/pg-lab/review-corrected-interruption-01/cluster/evidence.json",
+      "expected_sha256": "8d8f42effc338574f207e9cc2be11b6cfab7232d784e0e4ba4660c53b1dff7a5",
+      "temporary_bytes_match": true,
+      "repository_copies": []
+    }
+  },
+  "counts": {
+    "native_archives_and_wheels": 74,
+    "native_elf_members": 134,
+    "native_notices": 119,
+    "native_unresolved": 13,
+    "native_exit": 2,
+    "sbom_components": 71,
+    "sbom_dependency_edges": 132,
+    "secret_occurrence_aggregate": {
+      "additional_issuer_evidence": 3,
+      "additional_issuer_review": 5,
+      "false_positive": 57,
+      "real_secret": 0,
+      "retained_history": 19,
+      "retained_worktree": 30,
+      "total_occurrences": 57,
+      "unresolved": 0
+    }
+  },
+  "oauth_receipt": {
+    "outcome": "authorized_catalog",
+    "model_slug": "gpt-6.2-sol",
+    "cleanup": "confirmed",
+    "http_status": {
+      "catalog": 200,
+      "discovery": 200,
+      "jwks": 200,
+      "responses": 0,
+      "revoke": 200,
+      "token": 200
+    },
+    "request_attempts": {
+      "catalog": 1,
+      "discovery": 1,
+      "jwks": 1,
+      "responses": 0,
+      "revoke": 1,
+      "token": 1
+    },
+    "request_writes_completed": {
+      "catalog": 1,
+      "discovery": 1,
+      "jwks": 1,
+      "responses": 0,
+      "revoke": 1,
+      "token": 1
+    },
+    "request_writes_uncertain": {
+      "catalog": 0,
+      "discovery": 0,
+      "jwks": 0,
+      "responses": 0,
+      "revoke": 0,
+      "token": 0
+    },
+    "billing_verified": false,
+    "plan_only_operator_confirmed": false,
+    "paid_cost": "unknown",
+    "elapsed_ms": 36148
+  },
+  "billing": {
+    "observed_at_utc": "2026-12-05T05:26:16.402266+00:00",
+    "source": "Owner reply to specific app billing-setting question",
+    "plan_only_settings_verified": false,
+    "owner_response": "I have not verified that setting",
+    "paid_evaluation_allowance_usd": 0,
+    "next_inference_dispatch_allowed": false,
+    "reason": "Authorization does not establish allowance-only billing. Reviewed candidate-b design requires this evidence before inference."
+  },
+  "head_observed": "8037ca71f1037986d15f3457a653ba58e91eecdd"
+}

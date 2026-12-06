@@ -1,0 +1,21 @@
+{
+  "observed_at_utc": "2026-12-05T05:36:09.324595+00:00",
+  "current_thread_id": "01a243e2-4bd3-72b2-aa43-1d1c554f08a0",
+  "source_record_line": 1977,
+  "source_record_timestamp": "2026-12-05T04:14:56.369Z",
+  "source_record_type": "response_item",
+  "source_message_role": "user",
+  "source_record_sha256": "49d09190a168d38159e29bd95c331be19df6c54fa6908b06dbb06dc42cff4824",
+  "invocation_record_line": 1975,
+  "skill_name": "pstack:poteto-mode",
+  "skill_path": "/home/mars/.codex/plugins/cache/pstack-codex/pstack/0.3.3/skills/poteto-mode/SKILL.md",
+  "delivered_message_characters": 15583,
+  "delivered_message_sha256": "ce7aad3f4c754189892693ae161bdf885112fa16ed0c64da6a3e07e711f5677a",
+  "delivered_instruction_markers_present": {
+    "# Poteto mode": true,
+    "## Non-negotiables": true,
+    "## Subagents": true,
+    "## Playbooks": true
+  },
+  "scope": "Actual host-delivered skill message immediately follows the current resume invocation. It predates the original sanitized audit window by3.631seconds. Not inferred from file readability."
+}

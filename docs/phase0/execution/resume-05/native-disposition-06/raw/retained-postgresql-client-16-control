@@ -1,0 +1,26 @@
+Package: postgresql-client-16
+Source: postgresql-16
+Version: 16.15-0ubuntu0.24.04.1
+Architecture: amd64
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Installed-Size: 4272
+Depends: libpq5 (>= 16.15), postgresql-client-common (>= 182~), sensible-utils, libc6 (>= 2.38), liblz4-1 (>= 0.0~r127), libreadline8t64 (>= 6.0), libssl3t64 (>= 3.0.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)
+Suggests: postgresql-16, postgresql-doc-16
+Provides: postgresql-client
+Section: database
+Priority: optional
+Multi-Arch: foreign
+Homepage: http://www.postgresql.org/
+Description: front-end programs for PostgreSQL 16
+ This package contains client and administrative programs for
+ PostgreSQL: these are the interactive terminal client psql and
+ programs for creating and removing users and databases.
+ .
+ This is the client package for PostgreSQL 16. If you install
+ PostgreSQL 16 on a standalone machine, you need the server package
+ postgresql-16, too. On a network, you can install this package on
+ many client machines, while the server package may be installed on
+ only one machine.
+ .
+ PostgreSQL is an object-relational SQL database management system.
+Original-Maintainer: Debian PostgreSQL Maintainers <team+postgresql@tracker.debian.org>

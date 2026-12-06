@@ -1,0 +1,1193 @@
+{
+  "acceptance_criteria": [
+    "Each reported occurrence bound to source bytes and proof",
+    "No candidate values emitted",
+    "Unproven occurrences remain unresolved"
+  ],
+  "category_counts": {
+    "artifact_digest": 28,
+    "public_documentation_example": 2,
+    "review_correlation_marker": 2,
+    "source_member_digest": 20
+  },
+  "changes": "Only temporary independent triage script/reports under /tmp/raggard-resume-05/secret-triage.",
+  "counts": {
+    "issuer_evidence": {
+      "false_positive": 3
+    },
+    "local_history": {
+      "false_positive": 19
+    },
+    "working_integrated": {
+      "false_positive": 30
+    }
+  },
+  "dependencies": [
+    "Retained redacted worktree and local-history scans",
+    "Exact retained DSPy/PyJWT wheels and installed source"
+  ],
+  "git_head": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+  "input_findings_sha256": {
+    "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/secret-scan/history-findings.json": "75ba89e612672410e475ddaec8dc1712ecf2c0f2e140a1b4258f70d4d2acffef",
+    "/home/mars/Desktop/projects/raggard/docs/phase0/execution/resume-05/secret-scan/working-integrated-findings.json": "be759f5a6fb80d3d441baa6b730f78e7f5299fc2e3b80fd07a138b29f1fe0306",
+    "/tmp/raggard-resume-05/secret-triage/issuer-evidence-findings.json": "2aa69977a9478f111a7cbc44ca2a8ff5b344f7d944ad0efc54645ef43bcf0bad"
+  },
+  "limitations": "Finding triage and named scoped scans only. Default scanner rules and available local history have bounded coverage; ignored files, remote-only history, user auth state and transcripts were not inspected. No universal absence or account validity claim.",
+  "non_goals": [
+    "Repository edits",
+    "Scanner suppression",
+    "Provider or network calls",
+    "Browser/auth-registry/transcript access",
+    "Universal secret absence claim"
+  ],
+  "observed_at_utc": "2026-12-05T05:21:42.693731+00:00",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024",
+    "SECURITY.md credential isolation and no suppression"
+  ],
+  "results": [
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "docs/adr/0005-isolation-and-secrets.md",
+        "subject": "docs/adr/0005-isolation-and-secrets.md",
+        "subject_commit": null,
+        "subject_sha256": "b232a2ad45738f707d7fe124ccf5752e8ef83fa8d82d6ed4fcb9fb8908199ac9"
+      },
+      "file": "docs/phase0/artifact-manifest.json",
+      "file_sha256": "8dd65d5ddfd23ef6bbf91988f85ab1272a66a62a0a651decce1809b9300a252b",
+      "fingerprint": "docs/phase0/artifact-manifest.json:generic-api-key:26",
+      "index": 0,
+      "line": 26,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "fastapi-advisories.json",
+        "subject": "docs/phase0/dependency-results/dependencies/fastapi-advisories.json",
+        "subject_commit": null,
+        "subject_sha256": "16a15a9c65abf4533ce9fd3cbe41027af1c23dbc080f3644d39e074b64046007"
+      },
+      "file": "docs/phase0/dependency-results/dependencies/specialist-summary.json",
+      "file_sha256": "8918eb9eed9e799544b9f95a56ba0a3ef04db13fb8e75887ad3c4bd5b20a14fc",
+      "fingerprint": "docs/phase0/dependency-results/dependencies/specialist-summary.json:generic-api-key:28",
+      "index": 1,
+      "line": 28,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "algorithm_matches_public_encode_example": true,
+        "identical_example_in_wheel_metadata": true,
+        "identical_full_description_in_wheel_metadata": true,
+        "kind": "public_documentation_example",
+        "network_or_token_use": false,
+        "offline_signature_matches_public_key_literal": true,
+        "payload_matches_public_encode_example": true,
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/pyjwt-2.15.1-py3-none-any.whl",
+        "wheel_identity_matches_package_metadata": true,
+        "wheel_member": "pyjwt-2.15.1.dist-info/METADATA",
+        "wheel_member_sha256": "1ea0c9f139b8c928276b3628af165955f6f764491448a6ad8f103cdcbb382da3",
+        "wheel_sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"
+      },
+      "file": "docs/phase0/dependency-results/resolution/metadata/pyjwt.json",
+      "file_sha256": "f13089db8caff0efbdec85ab5c3fa281a3cc76d5b708c74fab427c98e1f29a0d",
+      "fingerprint": "docs/phase0/dependency-results/resolution/metadata/pyjwt.json:jwt:1",
+      "index": 2,
+      "line": 1,
+      "rule": "jwt",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "oauth_eval.py",
+        "subject": "docs/phase0/execution/oauth-04/review/verified/oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076"
+      },
+      "file": "docs/phase0/execution/oauth-04/implementation/task.json",
+      "file_sha256": "960a152edac70720d1ab91bb247df701fd8c54dfc751188d2ac312500fe9a138",
+      "fingerprint": "docs/phase0/execution/oauth-04/implementation/task.json:generic-api-key:59",
+      "index": 3,
+      "line": 59,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/oauth-04/review/verified/tests/test_oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "61521610eecd4ea17f89ca4f5e23f5d373bbda14784b7970540763c61eff1bcf"
+      },
+      "file": "docs/phase0/execution/oauth-04/implementation/task.json",
+      "file_sha256": "960a152edac70720d1ab91bb247df701fd8c54dfc751188d2ac312500fe9a138",
+      "fingerprint": "docs/phase0/execution/oauth-04/implementation/task.json:generic-api-key:61",
+      "index": 4,
+      "line": 61,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/_authlock.py",
+        "installed_file_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/_authlock.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json:generic-api-key:21",
+      "index": 5,
+      "line": 21,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/access.py",
+        "installed_file_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/access.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json:generic-api-key:25",
+      "index": 6,
+      "line": 25,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/auth.py",
+        "installed_file_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/auth.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json:generic-api-key:27",
+      "index": 7,
+      "line": 27,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/authkit.py",
+        "installed_file_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/authkit.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json:generic-api-key:28",
+      "index": 8,
+      "line": 28,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/credentials.py",
+        "installed_file_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/credentials.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "docs/phase0/execution/resume-05/cache-review/frozen-source/source-manifest.json:generic-api-key:36",
+      "index": 9,
+      "line": 36,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "current_oauth_source_sha256",
+        "subject": "evaluation/oauth/oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+      },
+      "file": "docs/phase0/execution/resume-05/external-head-change.json",
+      "file_sha256": "23b33491cc335dfa12458b613c574a75951da827df3f7a76c4b8946b2c147579",
+      "fingerprint": "docs/phase0/execution/resume-05/external-head-change.json:generic-api-key:7",
+      "index": 10,
+      "line": 7,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "absent_from_evaluator_source": true,
+        "context": "Lead-supplied identifier in the final adversarial review report",
+        "evaluator_source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+        "excluded": [
+          ".git internals",
+          ".aws",
+          ".codex",
+          ".agents",
+          "__pycache__",
+          "paths containing transcript",
+          "symlink targets"
+        ],
+        "kind": "review_correlation_marker",
+        "occurrences": [
+          {
+            "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/adversarial/final-report.md",
+            "file_sha256": "fb024bda8585a64a8f008f8761fd0fadd4f175495daf6cb29902725e2198094d",
+            "line": 5
+          }
+        ],
+        "occurrences_only_in_review_report": true,
+        "protocol_review": "Evaluator creates state/nonce/PKCE with secrets.token_urlsafe; callback state comparison and validated token response supply authentication. The review marker is not an input to those paths.",
+        "review_report_not_named_by_evaluator_constants": true,
+        "searched_file_count": 3322,
+        "searched_path_list_sha256": "a12ee53b33ceaa708d955c9735b25d4fa9c24d66e4875a008095b3a78ee1fbdc",
+        "uuid_version": 4
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/adversarial/final-report.md",
+      "file_sha256": "fb024bda8585a64a8f008f8761fd0fadd4f175495daf6cb29902725e2198094d",
+      "fingerprint": "docs/phase0/execution/resume-05/oauth-diagnostics/review/adversarial/final-report.md:generic-api-key:5",
+      "index": 11,
+      "line": 5,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-final/oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/final-hashes.json",
+      "file_sha256": "bd35202fa467ac4bdb4fc84141c32d5536786e07bcf03cb5029867989f7b960b",
+      "fingerprint": "docs/phase0/execution/resume-05/oauth-diagnostics/review/final-hashes.json:generic-api-key:2",
+      "index": 12,
+      "line": 2,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-final/tests/test_oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/final-hashes.json",
+      "file_sha256": "bd35202fa467ac4bdb4fc84141c32d5536786e07bcf03cb5029867989f7b960b",
+      "fingerprint": "docs/phase0/execution/resume-05/oauth-diagnostics/review/final-hashes.json:generic-api-key:6",
+      "index": 13,
+      "line": 6,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "candidate-initial/oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-initial/oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "acb01a40361eaeb3c0fafd9c6e3a2a39b85c94df3304bb4e564a654cf6071585"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json",
+      "file_sha256": "a6f12c68cc99288e523ca1aa875ed872452bd880953a2a4ae4cbc3c50fcc1c3f",
+      "fingerprint": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json:generic-api-key:2",
+      "index": 14,
+      "line": 2,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "candidate-initial/tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-initial/tests/test_oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "05fb5f5146ee58acebbe4df03280d68bac695b5cdbbb83cecda52a668c75096f"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json",
+      "file_sha256": "a6f12c68cc99288e523ca1aa875ed872452bd880953a2a4ae4cbc3c50fcc1c3f",
+      "fingerprint": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json:generic-api-key:6",
+      "index": 15,
+      "line": 6,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "base-original/oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/base-original/oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json",
+      "file_sha256": "a6f12c68cc99288e523ca1aa875ed872452bd880953a2a4ae4cbc3c50fcc1c3f",
+      "fingerprint": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json:generic-api-key:7",
+      "index": 16,
+      "line": 7,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "base-original/tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/base-original/tests/test_oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "61521610eecd4ea17f89ca4f5e23f5d373bbda14784b7970540763c61eff1bcf"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json",
+      "file_sha256": "a6f12c68cc99288e523ca1aa875ed872452bd880953a2a4ae4cbc3c50fcc1c3f",
+      "fingerprint": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json:generic-api-key:11",
+      "index": 17,
+      "line": 11,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "evaluation/oauth/oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-final/oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/task.json",
+      "file_sha256": "bf18abfaaad951d2a7a05cccf315a4b47d88479cf23b547dc471e2c60c9a0d9a",
+      "fingerprint": "docs/phase0/execution/resume-05/oauth-diagnostics/task.json:generic-api-key:56",
+      "index": 18,
+      "line": 56,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "evaluation/oauth/tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-final/tests/test_oauth_eval.py",
+        "subject_commit": null,
+        "subject_sha256": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/task.json",
+      "file_sha256": "bf18abfaaad951d2a7a05cccf315a4b47d88479cf23b547dc471e2c60c9a0d9a",
+      "fingerprint": "docs/phase0/execution/resume-05/oauth-diagnostics/task.json:generic-api-key:57",
+      "index": 19,
+      "line": 57,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/_authlock.py",
+        "installed_file_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/_authlock.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/cache_containment/source-manifest.json:generic-api-key:21",
+      "index": 20,
+      "line": 21,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/access.py",
+        "installed_file_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/access.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/cache_containment/source-manifest.json:generic-api-key:25",
+      "index": 21,
+      "line": 25,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/auth.py",
+        "installed_file_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/auth.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/cache_containment/source-manifest.json:generic-api-key:27",
+      "index": 22,
+      "line": 27,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/authkit.py",
+        "installed_file_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/authkit.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/cache_containment/source-manifest.json:generic-api-key:28",
+      "index": 23,
+      "line": 28,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/credentials.py",
+        "installed_file_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/credentials.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/cache_containment/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/cache_containment/source-manifest.json:generic-api-key:36",
+      "index": 24,
+      "line": 36,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/_authlock.py",
+        "installed_file_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/_authlock.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:21",
+      "index": 25,
+      "line": 21,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/access.py",
+        "installed_file_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/access.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:25",
+      "index": 26,
+      "line": 25,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/auth.py",
+        "installed_file_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/auth.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:27",
+      "index": 27,
+      "line": 27,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/authkit.py",
+        "installed_file_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/authkit.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:28",
+      "index": 28,
+      "line": 28,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/credentials.py",
+        "installed_file_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/credentials.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:36",
+      "index": 29,
+      "line": 36,
+      "rule": "generic-api-key",
+      "scope": "working_integrated"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "oauth_eval.py",
+        "subject": "docs/phase0/execution/oauth-04/review/verified/oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076"
+      },
+      "file": "docs/phase0/execution/oauth-04/implementation/task.json",
+      "file_sha256": "960a152edac70720d1ab91bb247df701fd8c54dfc751188d2ac312500fe9a138",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/oauth-04/implementation/task.json:generic-api-key:59",
+      "historical_blob_matches_current_file": true,
+      "index": 0,
+      "line": 59,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/oauth-04/review/verified/tests/test_oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "61521610eecd4ea17f89ca4f5e23f5d373bbda14784b7970540763c61eff1bcf"
+      },
+      "file": "docs/phase0/execution/oauth-04/implementation/task.json",
+      "file_sha256": "960a152edac70720d1ab91bb247df701fd8c54dfc751188d2ac312500fe9a138",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/oauth-04/implementation/task.json:generic-api-key:61",
+      "historical_blob_matches_current_file": true,
+      "index": 1,
+      "line": 61,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "absent_from_evaluator_source": true,
+        "context": "Lead-supplied identifier in the final adversarial review report",
+        "evaluator_source_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1",
+        "excluded": [
+          ".git internals",
+          ".aws",
+          ".codex",
+          ".agents",
+          "__pycache__",
+          "paths containing transcript",
+          "symlink targets"
+        ],
+        "kind": "review_correlation_marker",
+        "occurrences": [
+          {
+            "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/adversarial/final-report.md",
+            "file_sha256": "fb024bda8585a64a8f008f8761fd0fadd4f175495daf6cb29902725e2198094d",
+            "line": 5
+          }
+        ],
+        "occurrences_only_in_review_report": true,
+        "protocol_review": "Evaluator creates state/nonce/PKCE with secrets.token_urlsafe; callback state comparison and validated token response supply authentication. The review marker is not an input to those paths.",
+        "review_report_not_named_by_evaluator_constants": true,
+        "searched_file_count": 2603,
+        "searched_path_list_sha256": "8b0006c5423260df0a3e77e51d8987d7b26b46598139c6382b89cce7f98f10f4",
+        "uuid_version": 4
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/adversarial/final-report.md",
+      "file_sha256": "fb024bda8585a64a8f008f8761fd0fadd4f175495daf6cb29902725e2198094d",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/resume-05/oauth-diagnostics/review/adversarial/final-report.md:generic-api-key:5",
+      "historical_blob_matches_current_file": true,
+      "index": 2,
+      "line": 5,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-final/oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/final-hashes.json",
+      "file_sha256": "bd35202fa467ac4bdb4fc84141c32d5536786e07bcf03cb5029867989f7b960b",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/resume-05/oauth-diagnostics/review/final-hashes.json:generic-api-key:2",
+      "historical_blob_matches_current_file": true,
+      "index": 3,
+      "line": 2,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-final/tests/test_oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/final-hashes.json",
+      "file_sha256": "bd35202fa467ac4bdb4fc84141c32d5536786e07bcf03cb5029867989f7b960b",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/resume-05/oauth-diagnostics/review/final-hashes.json:generic-api-key:6",
+      "historical_blob_matches_current_file": true,
+      "index": 4,
+      "line": 6,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "candidate-initial/oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-initial/oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "acb01a40361eaeb3c0fafd9c6e3a2a39b85c94df3304bb4e564a654cf6071585"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json",
+      "file_sha256": "a6f12c68cc99288e523ca1aa875ed872452bd880953a2a4ae4cbc3c50fcc1c3f",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json:generic-api-key:2",
+      "historical_blob_matches_current_file": true,
+      "index": 5,
+      "line": 2,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "candidate-initial/tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-initial/tests/test_oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "05fb5f5146ee58acebbe4df03280d68bac695b5cdbbb83cecda52a668c75096f"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json",
+      "file_sha256": "a6f12c68cc99288e523ca1aa875ed872452bd880953a2a4ae4cbc3c50fcc1c3f",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json:generic-api-key:6",
+      "historical_blob_matches_current_file": true,
+      "index": 6,
+      "line": 6,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "base-original/oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/base-original/oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "647934861e8552a0380962c7e04a07563edfd3cbb551232326fd0f8d044cf076"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json",
+      "file_sha256": "a6f12c68cc99288e523ca1aa875ed872452bd880953a2a4ae4cbc3c50fcc1c3f",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json:generic-api-key:7",
+      "historical_blob_matches_current_file": true,
+      "index": 7,
+      "line": 7,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "base-original/tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/base-original/tests/test_oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "61521610eecd4ea17f89ca4f5e23f5d373bbda14784b7970540763c61eff1bcf"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json",
+      "file_sha256": "a6f12c68cc99288e523ca1aa875ed872452bd880953a2a4ae4cbc3c50fcc1c3f",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/resume-05/oauth-diagnostics/review/initial-hashes.json:generic-api-key:11",
+      "historical_blob_matches_current_file": true,
+      "index": 8,
+      "line": 11,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "evaluation/oauth/oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-final/oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "fefdfec553fffdcc7431be29679d410de37a6a30dae2db4e93f20c7bc72c72d1"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/task.json",
+      "file_sha256": "bf18abfaaad951d2a7a05cccf315a4b47d88479cf23b547dc471e2c60c9a0d9a",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/resume-05/oauth-diagnostics/task.json:generic-api-key:56",
+      "historical_blob_matches_current_file": true,
+      "index": 9,
+      "line": 56,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "evaluation/oauth/tests/test_oauth_eval.py",
+        "subject": "docs/phase0/execution/resume-05/oauth-diagnostics/review/candidate-final/tests/test_oauth_eval.py",
+        "subject_commit": "4e725ba1c66f5a74ae130f4824e75618d2efc582",
+        "subject_sha256": "e4574595190530810e92b1caa67dc7ded6951c7117870a5f5486942e97371ea6"
+      },
+      "file": "docs/phase0/execution/resume-05/oauth-diagnostics/task.json",
+      "file_sha256": "bf18abfaaad951d2a7a05cccf315a4b47d88479cf23b547dc471e2c60c9a0d9a",
+      "fingerprint": "4e725ba1c66f5a74ae130f4824e75618d2efc582:docs/phase0/execution/resume-05/oauth-diagnostics/task.json:generic-api-key:57",
+      "historical_blob_matches_current_file": true,
+      "index": 10,
+      "line": 57,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "bc15cd393470dde02595344bcc000d873b10e292",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/_authlock.py",
+        "installed_file_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/_authlock.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "bc15cd393470dde02595344bcc000d873b10e292:evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:21",
+      "historical_blob_matches_current_file": true,
+      "index": 11,
+      "line": 21,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "bc15cd393470dde02595344bcc000d873b10e292",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/access.py",
+        "installed_file_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/access.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "bc15cd393470dde02595344bcc000d873b10e292:evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:25",
+      "historical_blob_matches_current_file": true,
+      "index": 12,
+      "line": 25,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "bc15cd393470dde02595344bcc000d873b10e292",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/auth.py",
+        "installed_file_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/auth.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "bc15cd393470dde02595344bcc000d873b10e292:evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:27",
+      "historical_blob_matches_current_file": true,
+      "index": 13,
+      "line": 27,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "bc15cd393470dde02595344bcc000d873b10e292",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/authkit.py",
+        "installed_file_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/authkit.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "bc15cd393470dde02595344bcc000d873b10e292:evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:28",
+      "historical_blob_matches_current_file": true,
+      "index": 14,
+      "line": 28,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "bc15cd393470dde02595344bcc000d873b10e292",
+      "evidence": {
+        "digest_matches_installed_file": true,
+        "digest_matches_wheel_member": true,
+        "installed_file": "/tmp/raggard-resume-02/candidate-venv/lib/python3.12/site-packages/dspy/_vendor/lm15/credentials.py",
+        "installed_file_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "kind": "source_member_digest",
+        "member": "dspy/_vendor/lm15/credentials.py",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/dspy-3.5.0-py3-none-any.whl",
+        "wheel_identity_matches_manifest": true,
+        "wheel_member_sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+        "wheel_sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd"
+      },
+      "file": "evaluation/dependencies/dspy_cache/source-manifest.json",
+      "file_sha256": "5ae1ce9ec612ff879f6acfd6a833054b98b293943be30c0fd159a44926fb2905",
+      "fingerprint": "bc15cd393470dde02595344bcc000d873b10e292:evaluation/dependencies/dspy_cache/source-manifest.json:generic-api-key:36",
+      "historical_blob_matches_current_file": true,
+      "index": 15,
+      "line": 36,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "docs/adr/0005-isolation-and-secrets.md",
+        "subject": "docs/adr/0005-isolation-and-secrets.md",
+        "subject_commit": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6",
+        "subject_sha256": "b232a2ad45738f707d7fe124ccf5752e8ef83fa8d82d6ed4fcb9fb8908199ac9"
+      },
+      "file": "docs/phase0/artifact-manifest.json",
+      "file_sha256": "8dd65d5ddfd23ef6bbf91988f85ab1272a66a62a0a651decce1809b9300a252b",
+      "fingerprint": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6:docs/phase0/artifact-manifest.json:generic-api-key:26",
+      "historical_blob_matches_current_file": true,
+      "index": 16,
+      "line": 26,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6",
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "manifest_key": "fastapi-advisories.json",
+        "subject": "docs/phase0/dependency-results/dependencies/fastapi-advisories.json",
+        "subject_commit": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6",
+        "subject_sha256": "16a15a9c65abf4533ce9fd3cbe41027af1c23dbc080f3644d39e074b64046007"
+      },
+      "file": "docs/phase0/dependency-results/dependencies/specialist-summary.json",
+      "file_sha256": "8918eb9eed9e799544b9f95a56ba0a3ef04db13fb8e75887ad3c4bd5b20a14fc",
+      "fingerprint": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6:docs/phase0/dependency-results/dependencies/specialist-summary.json:generic-api-key:28",
+      "historical_blob_matches_current_file": true,
+      "index": 17,
+      "line": 28,
+      "rule": "generic-api-key",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6",
+      "evidence": {
+        "algorithm_matches_public_encode_example": true,
+        "identical_example_in_wheel_metadata": true,
+        "identical_full_description_in_wheel_metadata": true,
+        "kind": "public_documentation_example",
+        "network_or_token_use": false,
+        "offline_signature_matches_public_key_literal": true,
+        "payload_matches_public_encode_example": true,
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/pyjwt-2.15.1-py3-none-any.whl",
+        "wheel_identity_matches_package_metadata": true,
+        "wheel_member": "pyjwt-2.15.1.dist-info/METADATA",
+        "wheel_member_sha256": "1ea0c9f139b8c928276b3628af165955f6f764491448a6ad8f103cdcbb382da3",
+        "wheel_sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"
+      },
+      "file": "docs/phase0/dependency-results/resolution/metadata/pyjwt.json",
+      "file_sha256": "f13089db8caff0efbdec85ab5c3fa281a3cc76d5b708c74fab427c98e1f29a0d",
+      "fingerprint": "2ac6ea67d8aea5e9b5326b282e7e49ad601324a6:docs/phase0/dependency-results/resolution/metadata/pyjwt.json:jwt:1",
+      "historical_blob_matches_current_file": true,
+      "index": 18,
+      "line": 1,
+      "rule": "jwt",
+      "scope": "local_history"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "subject": "/tmp/raggard-resume-05/oauth/evaluation/oauth/oauth_eval.py",
+        "subject_sha256": "191a40e1ae58a4e7596cfdc54e40ec048bf4b4ab45d77f22b6472d78945dbada"
+      },
+      "file": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/task.json",
+      "file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+      "fingerprint": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/task.json:generic-api-key:56",
+      "index": 0,
+      "line": 56,
+      "rule": "generic-api-key",
+      "scope": "issuer_evidence"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "subject": "/tmp/raggard-resume-05/oauth/evaluation/oauth/tests/test_oauth_eval.py",
+        "subject_sha256": "04d7f04316e70b8a59547ff92eb1b5f57aec746fa481788d5c251ac650d019b5"
+      },
+      "file": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/task.json",
+      "file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+      "fingerprint": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/task.json:generic-api-key:57",
+      "index": 1,
+      "line": 57,
+      "rule": "generic-api-key",
+      "scope": "issuer_evidence"
+    },
+    {
+      "classification": "false_positive",
+      "commit": null,
+      "evidence": {
+        "digest_matches_subject": true,
+        "kind": "artifact_digest",
+        "subject": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/green-oauth-tests.log",
+        "subject_sha256": "ed496921888a97be428db765e055ad2f4164344b7d3951e034b7a3fa1380b5e7"
+      },
+      "file": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/task.json",
+      "file_sha256": "962e28692afdd8bfe6080f214ee41748293608ae65a87c775e1b70e04d0d9d8f",
+      "fingerprint": "/tmp/raggard-resume-05/oauth/docs/phase0/execution/resume-05/oauth-issuer/task.json:generic-api-key:64",
+      "index": 2,
+      "line": 64,
+      "rule": "generic-api-key",
+      "scope": "issuer_evidence"
+    }
+  ],
+  "scope": "Classify 30 retained integrated-worktree, 19 retained local-history, and 3 additional issuer-evidence findings; scoped issuer source scan had zero findings.",
+  "task": "RG-P0-SECRET-TRIAGE-05-INDEPENDENT",
+  "total_counts": {
+    "false_positive": 52,
+    "real_secret": 0,
+    "unresolved": 0
+  }
+}
