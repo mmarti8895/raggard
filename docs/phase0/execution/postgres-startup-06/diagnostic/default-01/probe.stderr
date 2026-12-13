@@ -1,0 +1,45 @@
+{"elapsed": 0.007183, "event": "start", "stage": "probe"}
+{"elapsed": 0.007215, "event": "start", "stage": "module"}
+{"elapsed": 0.08063, "event": "complete", "stage": "module"}
+{"elapsed": 0.080699, "event": "start", "stage": "verify_profile"}
+{"elapsed": 0.080714, "event": "start", "stage": "candidate_manifest"}
+{"counts": {"checked_member": {"calls": 2, "inclusive_seconds": 0.00024188699899241328}, "strict_bytes": {"calls": 2, "inclusive_seconds": 0.0004308640054659918}}, "elapsed": 0.081372, "event": "complete", "stage": "candidate_manifest"}
+{"elapsed": 0.081572, "event": "start", "stage": "candidate_snapshot"}
+{"counts": {"checked_member": {"calls": 4, "inclusive_seconds": 0.0003765920046134852}, "strict_bytes": {"calls": 4, "inclusive_seconds": 0.020018352995975874}}, "elapsed": 0.1022, "event": "complete", "stage": "candidate_snapshot"}
+{"elapsed": 0.102473, "event": "start", "stage": "verify_candidate_artifacts"}
+{"elapsed": 0.102494, "event": "start", "stage": "candidate_manifest"}
+{"counts": {"checked_member": {"calls": 6, "inclusive_seconds": 0.0005591270019067451}, "strict_bytes": {"calls": 6, "inclusive_seconds": 0.02033923899580259}}, "elapsed": 0.103002, "event": "complete", "stage": "candidate_manifest"}
+{"argv": ["/usr/bin/dpkg-deb", "--fsys-tarfile", "/tmp/raggard-pg-local-01/packages/postgresql-16.deb"], "counts": {"checked_member": {"calls": 8, "inclusive_seconds": 0.0009200689964927733}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.05318223299400415}}, "elapsed": 0.1377, "event": "start", "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 8, "inclusive_seconds": 0.0009200689964927733}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.05318223299400415}}, "elapsed": 0.79961, "event": "complete", "returncode": 0, "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 279, "inclusive_seconds": 0.030592958035413176}, "strict_bytes": {"calls": 128, "inclusive_seconds": 0.11216300397063605}}, "elapsed": 0.895536, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 558, "inclusive_seconds": 0.06175716409779852}, "strict_bytes": {"calls": 256, "inclusive_seconds": 0.1416737430554349}}, "elapsed": 0.95113, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 826, "inclusive_seconds": 0.10041244314197684}, "strict_bytes": {"calls": 384, "inclusive_seconds": 0.18226182403304847}}, "elapsed": 1.023504, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 1084, "inclusive_seconds": 0.135098710154125}, "strict_bytes": {"calls": 512, "inclusive_seconds": 0.22223395307810279}}, "elapsed": 1.092193, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 1356, "inclusive_seconds": 0.17521560313616646}, "strict_bytes": {"calls": 640, "inclusive_seconds": 0.2678601140505634}}, "elapsed": 1.171985, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 1631, "inclusive_seconds": 0.21294685907196254}, "strict_bytes": {"calls": 768, "inclusive_seconds": 0.3067659070438822}}, "elapsed": 1.242836, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 1890, "inclusive_seconds": 0.2436731341149425}, "strict_bytes": {"calls": 896, "inclusive_seconds": 0.34462548304145457}}, "elapsed": 1.305947, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 2167, "inclusive_seconds": 0.2729161681054393}, "strict_bytes": {"calls": 1024, "inclusive_seconds": 0.3921829170722049}}, "elapsed": 1.380831, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 2448, "inclusive_seconds": 0.299895863092388}, "strict_bytes": {"calls": 1152, "inclusive_seconds": 0.43834988806338515}}, "elapsed": 1.454712, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 2726, "inclusive_seconds": 0.32653733507322613}, "strict_bytes": {"calls": 1280, "inclusive_seconds": 0.48635776310402434}}, "elapsed": 1.531364, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 2988, "inclusive_seconds": 0.35079996308923}, "strict_bytes": {"calls": 1408, "inclusive_seconds": 0.513370865068282}}, "elapsed": 1.578701, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 3247, "inclusive_seconds": 0.37587986314611044}, "strict_bytes": {"calls": 1536, "inclusive_seconds": 0.5418022460507927}}, "elapsed": 1.627794, "event": "progress", "stage": "strict_bytes"}
+{"argv": ["/usr/bin/dpkg-deb", "--fsys-tarfile", "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb"], "counts": {"checked_member": {"calls": 3310, "inclusive_seconds": 0.3819468841611524}, "strict_bytes": {"calls": 1567, "inclusive_seconds": 0.5512959430197952}}, "elapsed": 1.644045, "event": "start", "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 3310, "inclusive_seconds": 0.3819468841611524}, "strict_bytes": {"calls": 1567, "inclusive_seconds": 0.5512959430197952}}, "elapsed": 1.768559, "event": "complete", "returncode": 0, "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 3544, "inclusive_seconds": 0.4050550971660414}, "strict_bytes": {"calls": 1664, "inclusive_seconds": 0.5963517280324595}}, "elapsed": 1.845064, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 3831, "inclusive_seconds": 0.4329739031600184}, "strict_bytes": {"calls": 1792, "inclusive_seconds": 0.6304298379909596}}, "elapsed": 1.904589, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 4087, "inclusive_seconds": 0.45826958413090324}, "strict_bytes": {"calls": 1920, "inclusive_seconds": 0.6551454999862472}}, "elapsed": 1.949051, "event": "progress", "stage": "strict_bytes"}
+{"argv": ["/usr/bin/dpkg-deb", "--fsys-tarfile", "/tmp/raggard-pg-local-01/packages/libpq5.deb"], "counts": {"checked_member": {"calls": 4106, "inclusive_seconds": 0.46007806311536115}, "strict_bytes": {"calls": 1930, "inclusive_seconds": 0.6579654589804704}}, "elapsed": 1.953286, "event": "start", "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 4106, "inclusive_seconds": 0.46007806311536115}, "strict_bytes": {"calls": 1930, "inclusive_seconds": 0.6579654589804704}}, "elapsed": 1.970785, "event": "complete", "returncode": 0, "stage": "subprocess"}
+{"elapsed": 1.989021, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4196, "inclusive_seconds": 0.4683305360667873}, "strict_bytes": {"calls": 1952, "inclusive_seconds": 0.6651077469869051}}, "elapsed": 2.146435, "event": "complete", "stage": "tree_members"}
+{"elapsed": 2.188112, "event": "start", "stage": "candidate_snapshot"}
+{"counts": {"checked_member": {"calls": 4199, "inclusive_seconds": 0.4685521350693307}, "strict_bytes": {"calls": 1955, "inclusive_seconds": 0.6730996679907548}}, "elapsed": 2.194963, "event": "complete", "stage": "candidate_snapshot"}
+{"elapsed": 2.195002, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4200, "inclusive_seconds": 0.46910078207292827}, "strict_bytes": {"calls": 1955, "inclusive_seconds": 0.6730996679907548}}, "elapsed": 2.209914, "event": "complete", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4387, "inclusive_seconds": 0.4826954460295383}, "strict_bytes": {"calls": 2048, "inclusive_seconds": 0.6931171459727921}}, "elapsed": 2.244314, "event": "progress", "stage": "strict_bytes"}
+{"elapsed": 2.259659, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4456, "inclusive_seconds": 0.4883385780340177}, "strict_bytes": {"calls": 2082, "inclusive_seconds": 0.7027439939702163}}, "elapsed": 2.26728, "event": "complete", "stage": "tree_members"}
+{"elapsed": 2.271003, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4459, "inclusive_seconds": 0.4884974580272683}, "strict_bytes": {"calls": 2083, "inclusive_seconds": 0.7030471369726001}}, "elapsed": 2.271549, "event": "complete", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4581, "inclusive_seconds": 0.4968824119787314}, "strict_bytes": {"calls": 2086, "inclusive_seconds": 0.7058303259836975}}, "elapsed": 2.295034, "event": "complete", "stage": "verify_candidate_artifacts"}
+{"counts": {"checked_member": {"calls": 4581, "inclusive_seconds": 0.4968824119787314}, "strict_bytes": {"calls": 2086, "inclusive_seconds": 0.7058303259836975}}, "elapsed": 2.29508, "event": "complete", "native_members": 1945, "stage": "verify_profile"}

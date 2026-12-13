@@ -1,0 +1,159 @@
+--- /tmp/raggard-pg-startup-06/optimization/before/qualify.py	2026-12-13 14:15:54.167369824 -0500
++++ evaluation/dependencies/postgres_controls/qualify.py	2026-12-13 14:17:35.206481990 -0500
+@@ -271,25 +271,42 @@
+     return result
+ 
+ 
++class _ArtifactReader:
++    def __init__(self):
++        self._ancestors: set[Path] = set()
++
++    def member(self, root: Path, name: str) -> Path:
++        relative = PurePosixPath(name)
++        if relative.is_absolute() or ".." in relative.parts or not relative.parts:
++            raise ValueError("Unsafe artifact member")
++        path = root / relative
++        for ancestor in (root, *path.parents):
++            if ancestor in self._ancestors:
++                continue
++            mode = ancestor.lstat().st_mode
++            if stat.S_ISLNK(mode):
++                raise ValueError(f"Symlink ancestor is forbidden: {ancestor}")
++            if not stat.S_ISDIR(mode):
++                raise ValueError(f"Artifact ancestor must be a directory: {ancestor}")
++            self._ancestors.add(ancestor)
++        return path
++
++    def read(self, path: Path, expected: str, limit: int, mode: int | None = None) -> bytes:
++        self.member(path.parent, path.name)
++        observed = path.lstat()
++        if not stat.S_ISREG(observed.st_mode) or observed.st_mode & 0o6000:
++            raise ValueError(f"Artifact is not a safe regular file: {path}")
++        if mode is not None and stat.S_IMODE(observed.st_mode) != mode:
++            raise ValueError(f"Artifact mode mismatch: {path}")
++        return verified_bytes(path, expected, limit)
++
++
+ def checked_member(root: Path, name: str) -> Path:
+-    relative = PurePosixPath(name)
+-    if relative.is_absolute() or ".." in relative.parts or not relative.parts:
+-        raise ValueError("Unsafe artifact member")
+-    path = root / relative
+-    for ancestor in (root, *path.parents):
+-        if ancestor.is_symlink():
+-            raise ValueError(f"Symlink ancestor is forbidden: {ancestor}")
+-    return path
++    return _ArtifactReader().member(root, name)
+ 
+ 
+ def strict_bytes(path: Path, expected: str, limit: int, mode: int | None = None) -> bytes:
+-    checked_member(path.parent, path.name)
+-    observed = path.lstat()
+-    if not stat.S_ISREG(observed.st_mode) or observed.st_mode & 0o6000:
+-        raise ValueError(f"Artifact is not a safe regular file: {path}")
+-    if mode is not None and stat.S_IMODE(observed.st_mode) != mode:
+-        raise ValueError(f"Artifact mode mismatch: {path}")
+-    return verified_bytes(path, expected, limit)
++    return _ArtifactReader().read(path, expected, limit, mode)
+ 
+ 
+ def tree_members(root: Path) -> set[str]:
+@@ -352,15 +369,16 @@
+ 
+ def verify_candidate_artifacts(native_root: Path, wheels: Path, environment: Path, native_manifest: Path) -> dict:
+     """Authenticate bytes without importing packages; roots may be isolated fixture copies."""
++    reader = _ArtifactReader()
+     manifest = candidate_manifest(native_manifest)
+     repository = Path(__file__).resolve().parents[3]
+     inventory_reference = manifest["installed_base_files"]
+-    inventory = json.loads(strict_bytes(repository / inventory_reference["path"], inventory_reference["sha256"], 1024 * 1024))
++    inventory = json.loads(reader.read(repository / inventory_reference["path"], inventory_reference["sha256"], 1024 * 1024))
+     expected_inventory = {item["path"]: item for item in inventory}
+     members, directories = {}, {}
+     for record in manifest["packages"]:
+         archive = Path(record["archive_path"])
+-        raw = strict_bytes(archive, record["sha256"], 32 * 1024 * 1024)
++        raw = reader.read(archive, record["sha256"], 32 * 1024 * 1024)
+         if len(raw) != record["bytes"]:
+             raise ValueError("Native archive size mismatch")
+         decoded = subprocess.run(["/usr/bin/dpkg-deb", "--fsys-tarfile", str(archive)],
+@@ -371,7 +389,7 @@
+                 relative = PurePosixPath(member.name)
+                 if member.name in (".", "./") and member.isdir():
+                     continue
+-                path = checked_member(native_root, member.name)
++                path = reader.member(native_root, member.name)
+                 key = relative.as_posix()
+                 if member.mode & 0o6000:
+                     raise ValueError("Set-id archive member")
+@@ -388,7 +406,7 @@
+                     binding = {"path": key, "symlink": member.linkname}
+                 elif member.isfile():
+                     expected = hashlib.sha256(package.extractfile(member).read()).hexdigest()
+-                    installed = strict_bytes(path, expected, 64 * 1024 * 1024, member.mode)
++                    installed = reader.read(path, expected, 64 * 1024 * 1024, member.mode)
+                     if len(installed) != member.size:
+                         raise ValueError(f"Native file size mismatch: {key}")
+                     binding = {"path": key, "sha256": expected}
+@@ -400,7 +418,7 @@
+     if len(members) != 1944 or members != expected_inventory:
+         raise ValueError("Native archives differ from pinned base inventory")
+     alias_name = "usr/lib/x86_64-linux-gnu/libpq.so"
+-    alias = checked_member(native_root, alias_name)
++    alias = reader.member(native_root, alias_name)
+     if not alias.is_symlink() or os.readlink(alias) != "libpq.so.5" or stat.S_IMODE(alias.lstat().st_mode) != 0o777:
+         raise ValueError("Unexpected libpq linker-name alias")
+     if alias.resolve(strict=True) != native_root / manifest["libpq_relative_path"]:
+@@ -415,7 +433,7 @@
+     lock_reference = python["candidate_lock"]
+     if lock_reference["sha256"] != CANDIDATE_LOCK_SHA:
+         raise ValueError("Candidate lock identity mismatch")
+-    lock = strict_bytes(repository / lock_reference["path"], CANDIDATE_LOCK_SHA, 1024 * 1024).decode().replace("\\\n", " ")
++    lock = reader.read(repository / lock_reference["path"], CANDIDATE_LOCK_SHA, 1024 * 1024).decode().replace("\\\n", " ")
+     snapshot_reference = python["environment_snapshot"]
+     snapshot = candidate_snapshot(manifest)
+     for member in tree_members(environment):
+@@ -423,11 +441,11 @@
+         if name.endswith("._pth") or name.startswith(("sitecustomize.", "usercustomize.")):
+             raise ValueError(f"Environment startup override is forbidden: {member}")
+     site_relative = Path(python["site_packages"]).relative_to(snapshot["environment"])
+-    site = checked_member(environment, site_relative.as_posix())
++    site = reader.member(environment, site_relative.as_posix())
+     expected_site = set()
+     for record in snapshot["files"]:
+-        path = checked_member(environment, record["path"])
+-        raw = strict_bytes(path, record["sha256"], 2 * 1024 * 1024, 0o664)
++        path = reader.member(environment, record["path"])
++        raw = reader.read(path, record["sha256"], 2 * 1024 * 1024, 0o664)
+         if len(raw) != record["bytes"]:
+             raise ValueError("Installed Python file size mismatch")
+         expected_site.add(path.relative_to(site).as_posix())
+@@ -438,8 +456,8 @@
+     if actual_site_directories != expected_site_directories:
+         raise ValueError("Unbound installed Python directories")
+     config = snapshot["pyvenv_config"].encode()
+-    strict_bytes(environment / "pyvenv.cfg", hashlib.sha256(config).hexdigest(), 4096, 0o664)
+-    executable = checked_member(environment, "bin/python")
++    reader.read(environment / "pyvenv.cfg", hashlib.sha256(config).hexdigest(), 4096, 0o664)
++    executable = reader.member(environment, "bin/python")
+     if not executable.is_symlink() or os.readlink(executable) != "/usr/bin/python3":
+         raise ValueError("Unexpected environment interpreter link")
+     if executable.resolve(strict=True) != Path(snapshot["interpreter_path"]):
+@@ -452,14 +470,14 @@
+         entries = [line for line in lock.splitlines() if line.startswith(f"{record['name']}=={record['version']} ")]
+         if len(entries) != 1 or record["sha256"] not in re.findall(r"--hash=sha256:([0-9a-f]{64})", entries[0]):
+             raise ValueError("Wheel is outside the trusted lock")
+-        wheel = checked_member(wheels, record["filename"])
+-        raw = strict_bytes(wheel, record["sha256"], 2 * 1024 * 1024, 0o664)
++        wheel = reader.member(wheels, record["filename"])
++        raw = reader.read(wheel, record["sha256"], 2 * 1024 * 1024, 0o664)
+         if len(raw) != record["bytes"]:
+             raise ValueError("Wheel size mismatch")
+         matched = set()
+         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+             for member in archive.infolist():
+-                path = checked_member(site, member.filename)
++                path = reader.member(site, member.filename)
+                 if member.is_dir():
+                     continue
+                 if member.filename.endswith(".dist-info/RECORD"):

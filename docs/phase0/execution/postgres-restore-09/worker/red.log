@@ -1,0 +1,16 @@
+test_internal_parent_relative_documentation_links_are_preserved (__main__.RestorationTests.test_internal_parent_relative_documentation_links_are_preserved) ... ERROR
+
+======================================================================
+ERROR: test_internal_parent_relative_documentation_links_are_preserved (__main__.RestorationTests.test_internal_parent_relative_documentation_links_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_restore_history.py", line 50, in test_internal_parent_relative_documentation_links_are_preserved
+    restore.extract_tars([raw], self.root)
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/restore_history.py", line 13, in extract_tars
+    raise ValueError('Unsafe symlink target')
+ValueError: Unsafe symlink target
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)

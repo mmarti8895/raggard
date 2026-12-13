@@ -1,0 +1,9 @@
+{
+  "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/historical_tests.py --output /tmp/raggard-pg-history-10/live-01",
+  "exit_code": 0,
+  "stdout": {
+    "status": "passed",
+    "cases_completed": 6,
+    "output": "/tmp/raggard-pg-history-10/live-01"
+  }
+}

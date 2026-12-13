@@ -1,0 +1,24 @@
+test_activation_and_native_environment_require_verified_state (__main__.CandidateSelection.test_activation_and_native_environment_require_verified_state) ... ok
+test_bad_candidate_inputs_create_no_evidence (__main__.CandidateSelection.test_bad_candidate_inputs_create_no_evidence) ... ok
+test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter (__main__.CandidateSelection.test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter) ... ok
+test_candidate_requires_exact_environment_and_startup_flags (__main__.CandidateSelection.test_candidate_requires_exact_environment_and_startup_flags) ... ok
+test_child_and_interruption_use_the_trusted_host_entry (__main__.CandidateSelection.test_child_and_interruption_use_the_trusted_host_entry) ... ok
+test_cli_requires_known_explicit_profile (__main__.CandidateSelection.test_cli_requires_known_explicit_profile) ... ok
+test_direct_child_cannot_bypass_provenance (__main__.CandidateSelection.test_direct_child_cannot_bypass_provenance) ... ok
+test_direct_child_rejects_forged_manifest_before_dependency_import (__main__.CandidateSelection.test_direct_child_rejects_forged_manifest_before_dependency_import) ... ok
+test_interruption_checks_provenance_and_uses_shared_command_before_writing (__main__.CandidateSelection.test_interruption_checks_provenance_and_uses_shared_command_before_writing) ... ok
+test_interruption_rejects_wrong_entry_before_spawning_or_writing (__main__.CandidateSelection.test_interruption_rejects_wrong_entry_before_spawning_or_writing) ... ok
+test_loader_controls_rejected_before_artifact_verification (__main__.CandidateSelection.test_loader_controls_rejected_before_artifact_verification) ... ok
+test_preflight_cli_rejects_each_missing_startup_flag (__main__.CandidateSelection.test_preflight_cli_rejects_each_missing_startup_flag) ... ok
+test_real_preflight_cli_succeeds_without_loading_packages (__main__.CandidateSelection.test_real_preflight_cli_succeeds_without_loading_packages) ... ok
+test_registry_is_closed_and_frozen (__main__.CandidateSelection.test_registry_is_closed_and_frozen) ... ok
+test_runtime_identity_checks_both_version_and_loaded_path (__main__.CandidateSelection.test_runtime_identity_checks_both_version_and_loaded_path) ... ok
+test_unrelated_child_socket_rejected_before_activation (__main__.CandidateSelection.test_unrelated_child_socket_rejected_before_activation) ... ok
+test_verified_driver_reuses_exact_libpq_and_restores_clean_environment (__main__.CandidateSelection.test_verified_driver_reuses_exact_libpq_and_restores_clean_environment) ... ok
+test_wrong_loader_path_and_preloaded_site_hook_fail_before_import (__main__.CandidateSelection.test_wrong_loader_path_and_preloaded_site_hook_fail_before_import) ... ok
+test_copied_cli_rejects_runtime_soname_before_marker_executes (__main__.CleanLoaderFixture.test_copied_cli_rejects_runtime_soname_before_marker_executes) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 16.171s
+
+OK

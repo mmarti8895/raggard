@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "scope": "Independent read-only audit of six retained live receipts; no rerun or native loading",
+  "source_hashes_unchanged": {
+    "historical_tests.py": "864465fc9436b8de0e026f7ac0011c654c35e16d8f488e994404f882f7b4932f",
+    "test_historical_tests.py": "5419dff9f416696338ad11e3b0029fe10fec879d04482c4401cd9c3750e27405",
+    "qualify.py": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+    "test_qualify.py": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+  },
+  "summary_sha256": "9bb3cb350d26c9fe12196cc640ffa3742cad6312662d9a2ae81012738c8f12b7",
+  "cases": [
+    {
+      "case": "test_extra_native_fifo_is_rejected_and_directories_are_permitted",
+      "status": "PASS",
+      "receipt_sha256": "32ce618722352687ffdda44687478be64173381c0cece5729d862becc84c90a9",
+      "input_members": 4028,
+      "input_inventory_unchanged": true,
+      "process_socket_inventory_empty_unchanged": true,
+      "subprocess_counts": {
+        "/usr/bin/dpkg-deb": 12
+      },
+      "libraries": [],
+      "audit_violations": 0,
+      "nested_expected_failures": [],
+      "test_output": "test_extra_native_fifo_is_rejected_and_directories_are_permitted (historical_provenance_cases.ProvenanceBoundary.test_extra_native_fifo_is_rejected_and_directories_are_permitted) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.862s\n\nOK\n"
+    },
+    {
+      "case": "test_extra_python_fifo_is_rejected",
+      "status": "PASS",
+      "receipt_sha256": "7a3e55c3983e6c3614d061deb96d96a00fd42ddf59478d33dc6220efdac4b2ed",
+      "input_members": 4028,
+      "input_inventory_unchanged": true,
+      "process_socket_inventory_empty_unchanged": true,
+      "subprocess_counts": {
+        "/usr/bin/dpkg-deb": 9
+      },
+      "libraries": [],
+      "audit_violations": 0,
+      "nested_expected_failures": [],
+      "test_output": "test_extra_python_fifo_is_rejected (historical_provenance_cases.ProvenanceBoundary.test_extra_python_fifo_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.820s\n\nOK\n"
+    },
+    {
+      "case": "test_changed_native_members_fail_before_candidate_execution",
+      "status": "PASS",
+      "receipt_sha256": "33fe8750c86fe50a1cc747ff2d509f93b9573e5f7bf15586975aa72ec5a917bb",
+      "input_members": 4028,
+      "input_inventory_unchanged": true,
+      "process_socket_inventory_empty_unchanged": true,
+      "subprocess_counts": {
+        "/usr/bin/dpkg-deb": 15
+      },
+      "libraries": [],
+      "audit_violations": 0,
+      "nested_expected_failures": [
+        {
+          "path": "/tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/evidence-0/evidence.json",
+          "sha256": "392e40c367e59e434863ba48f3d4ac6e381dedebb60b242954c6f4ce7c8770cd",
+          "expected_error": {
+            "message": "Trusted artifact hash mismatch: /tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/native-root/usr/lib/postgresql/16/bin/initdb",
+            "type": "ValueError"
+          }
+        },
+        {
+          "path": "/tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/evidence-1/evidence.json",
+          "sha256": "f9244d4357b126e00f1553cf1c4c31a9d80b1f835b2439221484813cd18d38cf",
+          "expected_error": {
+            "message": "Trusted artifact hash mismatch: /tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/native-root/usr/lib/postgresql/16/bin/pg_ctl",
+            "type": "ValueError"
+          }
+        },
+        {
+          "path": "/tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/evidence-2/evidence.json",
+          "sha256": "cef929cc08517822bcb23bb253513efff08f3eaf2674b3b5e2d91b90ade5e49c",
+          "expected_error": {
+            "message": "Trusted artifact hash mismatch: /tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/native-root/usr/lib/postgresql/16/bin/postgres",
+            "type": "ValueError"
+          }
+        },
+        {
+          "path": "/tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/evidence-3/evidence.json",
+          "sha256": "b13a4b72d811e36bc4456eae80078ec732d8318624907ceb51c49a19493247d2",
+          "expected_error": {
+            "message": "Trusted artifact hash mismatch: /tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/native-root/usr/lib/x86_64-linux-gnu/libpq.so.5.16",
+            "type": "ValueError"
+          }
+        },
+        {
+          "path": "/tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/evidence-4/evidence.json",
+          "sha256": "c0bfcf35d271c51ca6909d6c924239851fb815e0fb0e633f1e96b4828dfdb7bb",
+          "expected_error": {
+            "message": "Trusted artifact hash mismatch: /tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/native-root/usr/share/postgresql/16/postgres.bki",
+            "type": "ValueError"
+          }
+        }
+      ],
+      "test_output": "test_changed_native_members_fail_before_candidate_execution (historical_provenance_cases.ProvenanceBoundary.test_changed_native_members_fail_before_candidate_execution) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.773s\n\nOK\n"
+    },
+    {
+      "case": "test_unpinned_wheel_and_extra_loader_file_are_rejected",
+      "status": "PASS",
+      "receipt_sha256": "37d8237e3955838f5e87c1ec10429a966973ec28bb09a0afd33bff996cf5f662",
+      "input_members": 4028,
+      "input_inventory_unchanged": true,
+      "process_socket_inventory_empty_unchanged": true,
+      "subprocess_counts": {
+        "/usr/bin/dpkg-deb": 12
+      },
+      "libraries": [],
+      "audit_violations": 0,
+      "nested_expected_failures": [],
+      "test_output": "test_unpinned_wheel_and_extra_loader_file_are_rejected (historical_provenance_cases.ProvenanceBoundary.test_unpinned_wheel_and_extra_loader_file_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.868s\n\nOK\n"
+    },
+    {
+      "case": "test_self_consistent_forged_manifest_cannot_reach_native_execution",
+      "status": "PASS",
+      "receipt_sha256": "5c3bc2461ce9c383ad7d02fbb950af6ddb2586480a925af2c900429ddfb6ccab",
+      "input_members": 4028,
+      "input_inventory_unchanged": true,
+      "process_socket_inventory_empty_unchanged": true,
+      "subprocess_counts": {
+        "/usr/bin/dpkg-deb": 6
+      },
+      "libraries": [],
+      "audit_violations": 0,
+      "nested_expected_failures": [
+        {
+          "path": "/tmp/raggard-resume-05/pg-lab/identity-negative-w7acoj6t/evidence/evidence.json",
+          "sha256": "7a8d515ed58d178db51d5fad4a8c96384e2ee33d85d04dc91d9f49a4fdd85d5c",
+          "expected_error": {
+            "message": "Trusted artifact hash mismatch: /tmp/raggard-resume-05/pg-lab/identity-negative-w7acoj6t/manifest.json",
+            "type": "ValueError"
+          }
+        }
+      ],
+      "test_output": "test_self_consistent_forged_manifest_cannot_reach_native_execution (historical_provenance_cases.ProvenanceBoundary.test_self_consistent_forged_manifest_cannot_reach_native_execution) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+    },
+    {
+      "case": "test_retained_profile_reaches_initdb_sentinel",
+      "status": "PASS",
+      "receipt_sha256": "9995708127552cfb5829a78f41a8671813a0977593d412844a7d64fb631536f3",
+      "input_members": 4028,
+      "input_inventory_unchanged": true,
+      "process_socket_inventory_empty_unchanged": true,
+      "subprocess_counts": {
+        "/usr/bin/dpkg-deb": 9,
+        "/sbin/ldconfig": 2,
+        "/usr/bin/gcc": 1,
+        "ld": 1,
+        "/usr/bin/objdump": 1,
+        "ps": 1
+      },
+      "libraries": [
+        "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu/libpq.so.5.16",
+        "libpq.so.5",
+        "libc.so.6",
+        "libpq.so.5"
+      ],
+      "audit_violations": 0,
+      "nested_expected_failures": [
+        {
+          "path": "/tmp/raggard-resume-05/pg-lab/identity-positive-o4yrh0ge/evidence/evidence.json",
+          "sha256": "2532761f8638f033b5e2bdf964a75901f024a48a59006f10727d73df541f97a7",
+          "expected_error": {
+            "message": "test sentinel stopped before candidate execution",
+            "type": "RuntimeError"
+          }
+        }
+      ],
+      "test_output": "test_retained_profile_reaches_initdb_sentinel (historical_provenance_cases.ProvenanceBoundary.test_retained_profile_reaches_initdb_sentinel) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.914s\n\nOK\n"
+    }
+  ],
+  "claim_assessment": "Six unchanged historical provenance cases passed is supported. No PostgreSQL server execution or broader dependency/CVE acceptance is supported or claimed. Positive library loading did occur in the lead run.",
+  "audit_correction": "Initial review helper incorrectly expected all stdout empty. Unchanged qualifier intentionally emits setup_failure summaries for hash-negative fixtures and the positive initdb sentinel. Inspected nested evidence confirms expected errors and zero recorded native commands. No source/tests or live receipts changed.",
+  "limitations": [
+    "Negative libpq maps are checked by the frozen launcher before/after each case but not serialized as raw map dumps. Passing status, empty dependency modules and absence of dlopen events corroborate the enforced unloaded check.",
+    "GCC temporary-output allocation is enforced by the frozen guard but no separate mkstemp audit record is serialized. The actual command and environment match the permitted template.",
+    "This audit verifies retained evidence and source identity, not an independent replay. Trusted host tools and their descendants remain outside Python audit coverage."
+  ]
+}

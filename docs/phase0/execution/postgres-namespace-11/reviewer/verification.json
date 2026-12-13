@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-12-13T20:12:34.827646+00:00",
+  "status": "PASS_DATA_ONLY_PREREQUISITES",
+  "metadata_records": 71,
+  "closure_wheels": 38,
+  "closure_matches": true,
+  "original_installed_wheel_members": 1566,
+  "script_transformations": [
+    {
+      "path": "bin/jsonpointer",
+      "source_sha256": "25424d6d071ed147c8dbda9ed3bad48569d3e607cbf58face3644531a28a9be1",
+      "installed_sha256": "d3170f390003e977a013993d4422e84dc033f2b9e6588c8d32e5d245d8355999",
+      "body_unchanged": true,
+      "executed": false
+    }
+  ],
+  "generated_records_consistent": 38,
+  "snapshot_members_match": 1992,
+  "snapshot_sha256": "a27f362c48b1cca3ce14130ddbe5271570e0417972f863b45567b116887987e2",
+  "baseline_unchanged": {
+    "evaluation/dependencies/postgres_controls/qualify.py": true,
+    "evaluation/dependencies/postgres_controls/test_qualify.py": true,
+    "evaluation/dependencies/postgres_controls/test_candidate.py": true,
+    "evaluation/dependencies/postgres_controls/test_interruption.py": true,
+    "docs/phase0/execution/resume-02/native-artifacts.json": true,
+    "eval/manifests/postgresql-pgdg16-alias.json": true
+  },
+  "trust": "Pinned host interpreter, stdlib and pre-existing host packaging 24.0. No selected dependency imports or native loads.",
+  "limitations": [
+    "Generated metadata consistency is not executable authority",
+    "Entrypoint bodies and bootstrap remain non-executable under proposed policy",
+    "No namespace behavior or candidate entry verified",
+    "No complete advisory/license/dependency acceptance"
+  ]
+}

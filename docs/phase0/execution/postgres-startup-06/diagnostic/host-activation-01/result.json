@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=2961",
+    "--fsize=268435456",
+    "--",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/tmp/raggard-pg-startup-06/probe-activation.py",
+    "activate"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "output_limited": false,
+  "seconds": 2.941,
+  "stdout": "probe.stdout",
+  "stderr": "probe.stderr",
+  "stdout_sha256": "6ae6668bef71f2dc885545848248cea6e3a213bb2e71c8a6b84dd86fb57cbb98",
+  "stderr_sha256": "81f586abc9248d5b33d5d666b331be094c12a2666392c9c8e1886404e686fd9a",
+  "qualifier_sha256": "04bba25c8be4a8b24b04134f72e28bc60bf0927f7971f2edf5473953418227fd",
+  "probe_sha256": "578f1095ce4b30b742f85930add1a87c11ae10aaf0a635cdfa4c480963539510",
+  "supervisor_sha256": "cdc21f713b7f591404528b668922b72d151223e1b24aaf894e444850517c1ff5",
+  "diagnostic_mode": "activate",
+  "user_threads_observed": 2897,
+  "scope": "Diagnostic only; unchanged3-second total child deadline; activation mode stops before sockets/database"
+}

@@ -1,0 +1,1 @@
+Independent read-only review found one narrative test-module banner. Lead removed it. No suppression or code-structure findings remained. CLI descriptions and the promotion concurrency contract were retained. No behavior changed.

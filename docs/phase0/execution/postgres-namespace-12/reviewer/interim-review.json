@@ -1,0 +1,28 @@
+{
+  "status": "findings_pending",
+  "reviewed_namespace_sha256": "7bc7e9b5f52339a7e2e68e6152dcff2a88ec4ab51ff22ad33cbeeb93b7605407",
+  "synthetic_suite": {
+    "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-namespace-12/implementation/test_namespace.py",
+    "exit_code": 0,
+    "tests": 15,
+    "reported_seconds": 2.372,
+    "observation": "Owned-process fixture emitted NameError for exit under -S; replace with sys.exit(0) and assert exit0."
+  },
+  "findings": [
+    {
+      "id": "NS-01",
+      "state": "correction_reproduced",
+      "issue": "Early startup without PID binding could falsely pass owned-process absence",
+      "evidence": "startup-race.json",
+      "recheck": "startup-race-recheck.json late-postmaster row confirms exact identity reconciliation stops inert process gracefully"
+    },
+    {
+      "id": "NS-02",
+      "state": "open",
+      "issue": "Command cleanup_error combined with interruption_signal is ignored by parent cleanup acceptance",
+      "evidence": "startup-race-recheck.json cleanup-error row",
+      "requested_correction": "Fold command cleanup errors and interrupted matrix process-group survival into final cleanup acceptance; keep teardown attempted and return setup_failure on unresolved cleanup."
+    }
+  ],
+  "scope": "No selected dependency imports, native library loading, PostgreSQL server execution, real namespace matrix or interruption observer run."
+}

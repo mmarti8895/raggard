@@ -1,0 +1,80 @@
+test_activation_and_native_environment_require_verified_state (__main__.CandidateSelection.test_activation_and_native_environment_require_verified_state) ... FAIL
+test_bad_candidate_inputs_create_no_evidence (__main__.CandidateSelection.test_bad_candidate_inputs_create_no_evidence) ... FAIL
+test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter (__main__.CandidateSelection.test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter) ... ok
+test_candidate_requires_exact_environment_and_startup_flags (__main__.CandidateSelection.test_candidate_requires_exact_environment_and_startup_flags) ... ok
+test_child_and_interruption_use_the_trusted_host_entry (__main__.CandidateSelection.test_child_and_interruption_use_the_trusted_host_entry) ... ok
+test_cli_requires_known_explicit_profile (__main__.CandidateSelection.test_cli_requires_known_explicit_profile) ... ok
+test_direct_child_cannot_bypass_provenance (__main__.CandidateSelection.test_direct_child_cannot_bypass_provenance) ... ok
+test_direct_child_rejects_forged_manifest_before_dependency_import (__main__.CandidateSelection.test_direct_child_rejects_forged_manifest_before_dependency_import) ... ok
+test_interruption_checks_provenance_and_uses_shared_command_before_writing (__main__.CandidateSelection.test_interruption_checks_provenance_and_uses_shared_command_before_writing) ... ok
+test_interruption_rejects_wrong_entry_before_spawning_or_writing (__main__.CandidateSelection.test_interruption_rejects_wrong_entry_before_spawning_or_writing) ... ok
+test_loader_controls_rejected_before_artifact_verification (__main__.CandidateSelection.test_loader_controls_rejected_before_artifact_verification) ... ok
+test_preflight_cli_rejects_each_missing_startup_flag (__main__.CandidateSelection.test_preflight_cli_rejects_each_missing_startup_flag) ... ok
+test_real_preflight_cli_succeeds_without_loading_packages (__main__.CandidateSelection.test_real_preflight_cli_succeeds_without_loading_packages) ... FAIL
+test_registry_is_closed_and_frozen (__main__.CandidateSelection.test_registry_is_closed_and_frozen) ... ok
+test_runtime_identity_checks_both_version_and_loaded_path (__main__.CandidateSelection.test_runtime_identity_checks_both_version_and_loaded_path) ... ok
+test_unrelated_child_socket_rejected_before_activation (__main__.CandidateSelection.test_unrelated_child_socket_rejected_before_activation) ... ok
+test_verified_driver_reuses_exact_libpq_and_restores_clean_environment (__main__.CandidateSelection.test_verified_driver_reuses_exact_libpq_and_restores_clean_environment) ... FAIL
+test_wrong_loader_path_and_preloaded_site_hook_fail_before_import (__main__.CandidateSelection.test_wrong_loader_path_and_preloaded_site_hook_fail_before_import) ... ok
+test_copied_cli_rejects_runtime_soname_before_marker_executes (__main__.CleanLoaderFixture.test_copied_cli_rejects_runtime_soname_before_marker_executes) ... FAIL
+
+======================================================================
+FAIL: test_activation_and_native_environment_require_verified_state (__main__.CandidateSelection.test_activation_and_native_environment_require_verified_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 122, in test_activation_and_native_environment_require_verified_state
+    with self.assertRaisesRegex(TypeError, "VerifiedProfile"):
+AssertionError: TypeError not raised
+
+======================================================================
+FAIL: test_bad_candidate_inputs_create_no_evidence (__main__.CandidateSelection.test_bad_candidate_inputs_create_no_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 148, in test_bad_candidate_inputs_create_no_evidence
+    pg.qualify(args)
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/qualify.py", line 777, in qualify
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+AssertionError: evidence before verification
+
+======================================================================
+FAIL: test_real_preflight_cli_succeeds_without_loading_packages (__main__.CandidateSelection.test_real_preflight_cli_succeeds_without_loading_packages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 104, in test_real_preflight_cli_succeeds_without_loading_packages
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : Preflight rejected: Candidate loader path is not the exact bound library directory
+
+
+======================================================================
+FAIL: test_verified_driver_reuses_exact_libpq_and_restores_clean_environment (__main__.CandidateSelection.test_verified_driver_reuses_exact_libpq_and_restores_clean_environment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 177, in test_verified_driver_reuses_exact_libpq_and_restores_clean_environment
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/qualify.py", line 469, in verify_profile
+    raise ValueError("Candidate loader path is not the exact bound library directory")
+ValueError: Candidate loader path is not the exact bound library directory
+
+
+======================================================================
+FAIL: test_copied_cli_rejects_runtime_soname_before_marker_executes (__main__.CleanLoaderFixture.test_copied_cli_rejects_runtime_soname_before_marker_executes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 290, in test_copied_cli_rejects_runtime_soname_before_marker_executes
+    self.assertIn("Unbound native members", rejected.stderr)
+AssertionError: 'Unbound native members' not found in 'Preflight rejected: Candidate loader path is not the exact bound library directory\n'
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.233s
+
+FAILED (failures=5)

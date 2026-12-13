@@ -1,0 +1,102 @@
+{
+  "scope": "Local development qualification, no reference benchmark or dependency acceptance",
+  "launcher_environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "launcher_prefix": [
+    "env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "timeout",
+    "--kill-after=20s",
+    "90s",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S"
+  ],
+  "runs": [
+    {
+      "directory": "candidate-profile05-live-01",
+      "execution_context": "workspace sandbox",
+      "exit_code": 2,
+      "argv": [
+        "env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "timeout",
+        "--kill-after=20s",
+        "90s",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/qualify.py",
+        "--profile",
+        "pgdg16-alias",
+        "--native-root",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root",
+        "--native-manifest",
+        "eval/manifests/postgresql-pgdg16-alias.json",
+        "--wheel-directory",
+        "/tmp/raggard-pg-profile-03/wheels",
+        "--python-environment",
+        "/tmp/raggard-pg-profile-03/venv",
+        "--evidence-dir",
+        "/tmp/raggard-resume-05/pg-lab/candidate-profile05-live-01"
+      ],
+      "status": "setup_failure",
+      "case_count": 0,
+      "matching_expected": 0,
+      "shutdown": {
+        "owned_process_absent": true,
+        "pidfile_absent": true,
+        "postgres_socket_absent": true
+      }
+    },
+    {
+      "directory": "candidate-profile05-live-02",
+      "execution_context": "normal require_escalated approval, granted",
+      "exit_code": 2,
+      "argv": [
+        "env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "timeout",
+        "--kill-after=20s",
+        "90s",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/qualify.py",
+        "--profile",
+        "pgdg16-alias",
+        "--native-root",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root",
+        "--native-manifest",
+        "eval/manifests/postgresql-pgdg16-alias.json",
+        "--wheel-directory",
+        "/tmp/raggard-pg-profile-03/wheels",
+        "--python-environment",
+        "/tmp/raggard-pg-profile-03/venv",
+        "--evidence-dir",
+        "/tmp/raggard-resume-05/pg-lab/candidate-profile05-live-02"
+      ],
+      "status": "setup_failure",
+      "case_count": 13,
+      "matching_expected": 11,
+      "shutdown": {
+        "owned_process_absent": true,
+        "pidfile_absent": true,
+        "postgres_socket_absent": true
+      }
+    }
+  ],
+  "signal_regressions": "Not run. Paused at live setup failure under current OpenSpec guardrail.",
+  "diagnosis": "Both children were terminated at3.02 seconds without events. Verification or import overhead is a hypothesis, not measured phase attribution."
+}

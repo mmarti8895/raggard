@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "review_hashes_match": true,
+  "link_checks": [
+    {
+      "source": "docs/phase0/execution/postgres-candidate-02/REPORT.md",
+      "target": "../../../../eval/manifests/postgresql-pgdg16-candidate.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-candidate-02/REPORT.md",
+      "target": "../../../../evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-candidate-02/REPORT.md",
+      "target": "independent-review.md",
+      "exists": true
+    },
+    {
+      "source": "evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md",
+      "target": "../../../docs/adr/0008-postgresql-local-evaluation.md",
+      "exists": true
+    },
+    {
+      "source": "evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md",
+      "target": "../../../docs/contracts/database.md",
+      "exists": true
+    },
+    {
+      "source": "evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md",
+      "target": "../../../eval/manifests/postgresql-pgdg16-candidate.json",
+      "exists": true
+    },
+    {
+      "source": "docs/adr/0008-postgresql-local-evaluation.md",
+      "target": "../phase0/execution/postgres-local-01/REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "docs/adr/0008-postgresql-local-evaluation.md",
+      "target": "../../eval/manifests/postgresql-pgdg16-candidate.json",
+      "exists": true
+    },
+    {
+      "source": "docs/adr/0008-postgresql-local-evaluation.md",
+      "target": "../../evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md",
+      "exists": true
+    },
+    {
+      "source": "docs/adr/0008-postgresql-local-evaluation.md",
+      "target": "../phase0/execution/postgres-candidate-02/REPORT.md",
+      "exists": true
+    },
+    {
+      "source": "evaluation/dependencies/postgres_controls/README.md",
+      "target": "PGDG16-CONTRACT.md",
+      "exists": true
+    },
+    {
+      "source": "evaluation/dependencies/postgres_controls/README.md",
+      "target": "../../../eval/manifests/postgresql-pgdg16-candidate.json",
+      "exists": true
+    }
+  ],
+  "head": "8fb3a038d7b00dc6f3b0f6d8d651eb4f4f499411",
+  "scope": "Document consistency only; no runtime qualification"
+}

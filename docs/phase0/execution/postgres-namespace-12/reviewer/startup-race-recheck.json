@@ -1,0 +1,64 @@
+{
+  "scope": "Synthetic lifecycle control-flow checks. Verification/activation and native commands replaced by inert fixtures. Scanner retains exact executable/-D/start-identity logic with host Python substituting for PostgreSQL. No selected dependency/native/server execution.",
+  "source_sha256": "49a13b44a7faac17392b0480fe533ee33a82e79da635927bfada3d5278260080",
+  "results": [
+    {
+      "mode": "late-postmaster",
+      "exit_code": 143,
+      "status": "interrupted",
+      "shutdown": {
+        "pidfile_absent": true,
+        "postgres_socket_absent": true,
+        "owned_process_absent": true,
+        "forced_kill_absent": true,
+        "command_cleanup_errors_absent": true,
+        "matrix_process_groups_absent": true
+      },
+      "cleanup_error": null,
+      "startup_reconciliation": {
+        "signals": [
+          {
+            "pid": 3,
+            "start_ticks": "68103451",
+            "executable": "/usr/bin/python3.12",
+            "data": "/tmp/raggard-resume-02/pgdg16-namespace-review-recheck-late-postmaster-1797193584481043678/data",
+            "signal": 2
+          }
+        ],
+        "remaining": [],
+        "settle_seconds": 2,
+        "quiescent": true
+      },
+      "command_cleanup_error": null,
+      "original_evidence": "/tmp/raggard-resume-02/pgdg16-namespace-review-recheck-late-postmaster-1797193584481043678/evidence.json"
+    },
+    {
+      "mode": "cleanup-error",
+      "exit_code": 2,
+      "status": "setup_failure",
+      "shutdown": {
+        "pidfile_absent": true,
+        "postgres_socket_absent": true,
+        "owned_process_absent": true,
+        "forced_kill_absent": true,
+        "command_cleanup_errors_absent": false,
+        "matrix_process_groups_absent": true
+      },
+      "cleanup_error": {
+        "type": "ValueError",
+        "message": "Owned cleanup did not pass"
+      },
+      "startup_reconciliation": {
+        "signals": [],
+        "remaining": [],
+        "settle_seconds": 2,
+        "quiescent": true
+      },
+      "command_cleanup_error": {
+        "type": "OSError",
+        "message": "synthetic supervisor cleanup failure"
+      },
+      "original_evidence": "/tmp/raggard-resume-02/pgdg16-namespace-review-recheck-cleanup-error-1797193586548382655/evidence.json"
+    }
+  ]
+}

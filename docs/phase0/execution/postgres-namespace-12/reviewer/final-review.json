@@ -1,0 +1,49 @@
+{
+  "task": "RG-P0-PG-NAMESPACE-12",
+  "verdict": "PASS for lead bounded native execution; actual namespace acceptance remains pending",
+  "scope": "Independent read-only static review and synthetic tests only; no selected dependency, PostgreSQL library or PostgreSQL server execution.",
+  "source_hashes": {
+    "namespace.py": "49a13b44a7faac17392b0480fe533ee33a82e79da635927bfada3d5278260080",
+    "test_namespace.py": "960ca70f83cbd1d9e87a865f5329cb1dc937488082c16a3be51742dd806cb8b2",
+    "test_namespace_interruption.py": "a30912f6a64ab7d5c61305e337016aa4a2e2cfada6c00045627586d77650bdeb"
+  },
+  "verification": {
+    "synthetic_tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "observer_entry_hash_matches": true,
+    "unchanged_sources": [
+      "qualify.py",
+      "test_qualify.py",
+      "historical_tests.py",
+      "test_historical_tests.py",
+      "test_postgres_namespace.py"
+    ],
+    "original_matrix_required_tests": 128,
+    "verification_before_activation": "Reviewed: clean pinned host, source and manifest hashes, original native verification, all namespace wheels and exact installed snapshot, each mode repeats verification before namespace site activation.",
+    "matrix_binding": "Reviewed: fixed unchanged matrix argv; private socket/data, owned PID/start identity and exact server/libpq version plus root dependency versions checked before matrix.",
+    "cleanup": "Reviewed: bounded command groups; persisted receipts; startup exact executable/-D/start identity reconciliation; forced kill, any cleanup_error and surviving matrix group fail final acceptance."
+  },
+  "resolved_findings": [
+    {
+      "id": "NS-01",
+      "issue": "Early interruption before pidfile binding could falsely claim owned process absence.",
+      "resolution": "Owned startup process scan and bounded reconciliation; independent inert reproduction now exits 143 with exact matching process terminated and all cleanup predicates true.",
+      "evidence": "startup-race.json and startup-race-recheck.json"
+    },
+    {
+      "id": "NS-02",
+      "issue": "Interrupted command cleanup_error could be ignored by final acceptance.",
+      "resolution": "Every command cleanup_error fails final acceptance, matrix process group absence required. Independent reproduction exits 2/setup_failure with command_cleanup_errors_absent=false.",
+      "evidence": "interim-review.json and startup-race-recheck.json"
+    }
+  ],
+  "remaining_scoped_findings": [],
+  "limitations": [
+    "Trusted host interpreter, tools, libraries and their descendants; no concurrent same-user mutation.",
+    "Qualification audit is not an OS sandbox.",
+    "Synthetic tests prove control-flow behavior only; actual 128-case matrix and SIGINT/SIGTERM receipts must be verified separately."
+  ],
+  "guidance": "Installed gstack review/checklist.md read-only; no setup or telemetry."
+}

@@ -1,0 +1,82 @@
+{
+  "id": "RG-OPSX-DEPS-RECHECK-03",
+  "change": "rg-p0-deps",
+  "schema": "spec-driven",
+  "task": "2.2",
+  "observed_at_utc": "2026-12-13T16:52:50.590857+00:00",
+  "status": "blocked",
+  "dependencies": [
+    "RG-GATE-ARCH",
+    "OpenSpec rg-p0-deps 1.1"
+  ],
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "scope": "Reconcile current advisory change with the exact retained artifact; preserve task and phase gates",
+  "non_goals": [
+    "Candidate execution",
+    "Upgrade or baseline promotion",
+    "Provider login or inference",
+    "Production implementation",
+    "Push merge deploy publish"
+  ],
+  "acceptance": "Authoritative evidence applicable to the retained artifact or reviewed fix-to-binary provenance",
+  "progress": {
+    "total": 17,
+    "complete": 4,
+    "remaining": 13
+  },
+  "completed_this_run": [],
+  "candidate_version": "16.15-0ubuntu0.24.04.1",
+  "candidate_sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+  "candidate_bytes_rechecked": false,
+  "primary_observations": [
+    {
+      "url": "https://ubuntu.com/security/CVE-2026-6460",
+      "method": "web open",
+      "last_updated": "2026-12-09",
+      "package": "postgresql-16",
+      "release": "24.04 LTS noble",
+      "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+    },
+    {
+      "url": "https://ubuntu.com/security/notices/USN-9533-1",
+      "method": "web open",
+      "published": "2026-12-07",
+      "fixed_noble_package_version": "16.16-0ubuntu0.24.04.1"
+    },
+    {
+      "url": "https://www.postgresql.org/support/security/CVE-2026-6460/",
+      "method": "web open",
+      "upstream_branch": "16",
+      "fixed_in": "16.16",
+      "fix_published": "2026-11-12"
+    }
+  ],
+  "interpretation": "Official Noble fixed boundary now known. Retained Pop mirror artifact remains unqualified; no proof of exact binary fixed/vulnerable disposition or official build equivalence. No exploitation claimed.",
+  "verification_commands": [
+    "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+    "python3 -I -B scripts/verify_planning.py --self-test",
+    "git diff --check"
+  ],
+  "implementation_changed": false,
+  "paid_calls": 0,
+  "independent_review": "deps_resume_check confirmed precise provenance blocker; preparing 16.16 manifest/contract change is independently authorized, but promotion needs reviewed evidence",
+  "next_engineering_option": "Prepare and independently review the PGDG16.16 manifest/contract change; do not bypass old qualifier guards or clear task2.2 implicitly.",
+  "validation_results": {
+    "openspec_strict": "PASS",
+    "planning": "PASS: 170 requirements, 42 tasks and eight negative controls",
+    "whitespace": "PASS"
+  },
+  "final_independent_review": {
+    "agent": "deps_resume_check",
+    "verdict": "PASS",
+    "findings": [],
+    "scope": "Evidence consistency, exact-artifact limits, progress, authorization and validation logs"
+  },
+  "observed_handoff_head": "8fb3a038d7b00dc6f3b0f6d8d651eb4f4f499411",
+  "head_note": "External commit observed during run. Lead did not commit, push or revert it."
+}

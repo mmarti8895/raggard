@@ -1,0 +1,99 @@
+{
+  "artifacts": [
+    {
+      "path": "RESULT.md",
+      "bytes": 3782,
+      "sha256": "3423b5d1147b98be4697e58cb3c59e50575df255289899e11c0fa605cf2cd225"
+    },
+    {
+      "path": "baseline-safety-corrected.log",
+      "bytes": 916,
+      "sha256": "dcac27f2661ec6427dc9592e0697873bb28927eba28448513b2fb9eefac01ba1"
+    },
+    {
+      "path": "baseline-safety.log",
+      "bytes": 3283,
+      "sha256": "3f3fb16ea4d11d408db615fb76a8a36ec82673e4d336fa3182b8b7ef1e5e7d36"
+    },
+    {
+      "path": "baseline-test_candidate.py",
+      "bytes": 35105,
+      "sha256": "95b630bc5778bb538df563001dd169df542572b4c66473acf008677e6500b81f"
+    },
+    {
+      "path": "before/qualify.py",
+      "bytes": 52599,
+      "sha256": "04bba25c8be4a8b24b04134f72e28bc60bf0927f7971f2edf5473953418227fd"
+    },
+    {
+      "path": "before/test_candidate.py",
+      "bytes": 30825,
+      "sha256": "798627579536a6a13fa63e324ae55749405849db2cdc2f8baaf3690a404b70ab"
+    },
+    {
+      "path": "before.sha256",
+      "bytes": 245,
+      "sha256": "6dec1ca6cba98b770c364351a45688a507bcf49087bbc31567af32a301ea74a9"
+    },
+    {
+      "path": "candidate-green.log",
+      "bytes": 6198,
+      "sha256": "9dba754e214ada3d71c9f0a929b48b2c14459131216480210e6540cba9d4a701"
+    },
+    {
+      "path": "commands.txt",
+      "bytes": 3284,
+      "sha256": "a176a05eca65b2438dfd171b8a73f2cef47955761116004617e2c1273139fbe3"
+    },
+    {
+      "path": "diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final/qualify.py",
+      "bytes": 53302,
+      "sha256": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65"
+    },
+    {
+      "path": "final/test_candidate.py",
+      "bytes": 37198,
+      "sha256": "cad3232a75b488f2829a19478d5919fbacb1ff58b8cafe54d18b869ed341a924"
+    },
+    {
+      "path": "final-source.sha256",
+      "bytes": 245,
+      "sha256": "ed07559611937e88517a956f102b81a5abeb4e210171ae5eaf071dac92756afa"
+    },
+    {
+      "path": "historical.log",
+      "bytes": 9514,
+      "sha256": "6e93aeb93eb31c11b0adc461d6cd6897a81a9bedf437ef7ce30b324e55dd0d6f"
+    },
+    {
+      "path": "oracles.log",
+      "bytes": 1942,
+      "sha256": "e9d143b441dea79188b521856e479e262364aa040101d51e1886e556b73c4e9e"
+    },
+    {
+      "path": "preservation.log",
+      "bytes": 468,
+      "sha256": "d8bbbaf90d6cf0856ec85f85e87492991f1d041cff1c7aa1d0592f40499b8229"
+    },
+    {
+      "path": "qualify.diff",
+      "bytes": 8860,
+      "sha256": "60ebb71df0a93b4eed8b21c5ccd70d60935e98c2db73321b85388fca3b95f3c7"
+    },
+    {
+      "path": "targeted-green.log",
+      "bytes": 1077,
+      "sha256": "f24450b90861c5891b184e37fe0f97ada400ae8fd37bcfc1a68f3be78bffb25b"
+    },
+    {
+      "path": "test_candidate.diff",
+      "bytes": 7299,
+      "sha256": "454799fc52871871f008e115d85daa9d2cb114d4a6e7c033eba59c4a804311b0"
+    }
+  ]
+}

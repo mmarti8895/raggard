@@ -1,0 +1,38 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "planning",
+      "command": "python3 scripts/verify_planning.py --self-test",
+      "chunk_id": "4bc4fa",
+      "wall_time_seconds": 0.489091972,
+      "exit_code": 0,
+      "original_token_count": 138,
+      "output": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n"
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "openspec",
+      "command": "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+      "chunk_id": "d4e1b2",
+      "wall_time_seconds": 0.918031537,
+      "exit_code": 0,
+      "original_token_count": 8,
+      "output": "Change 'rg-p0-deps' is valid\n"
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "name": "whitespace",
+      "command": "git diff --check",
+      "chunk_id": "9e313d",
+      "wall_time_seconds": 0.061659363,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  }
+]

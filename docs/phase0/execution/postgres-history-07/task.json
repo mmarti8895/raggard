@@ -1,0 +1,42 @@
+{
+  "id": "RG-P0-PG-HISTORY-07",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-STARTUP-06"
+  ],
+  "status": "blocked",
+  "scope": [
+    "Check current availability of exact pinned historical archives",
+    "Define safe restoration prerequisites before historical regression execution"
+  ],
+  "non_goals": [
+    "Historical vulnerability clearance",
+    "Change pins or use16.16 as substitute",
+    "Execute historical server or maintainer scripts",
+    "Paid evaluation or publishing"
+  ],
+  "ownership": "Lead owns evidence. Native dependency specialist audits read-only.",
+  "acceptance_criteria": [
+    "Exact historical artifact identities preserved",
+    "Observed remote results recorded separately from historical receipts",
+    "Driver/native loading prerequisites identified before tests"
+  ],
+  "verification_commands": [
+    "Bounded HTTPS HEAD for the three pinned manifest URLs"
+  ],
+  "completion_evidence": [
+    "availability.json",
+    "REPORT.md"
+  ],
+  "blockers": [
+    "All three recorded historical archive URLs returned404 to HEAD; exact native fixtures remain absent",
+    "Historical positive sentinel test loads libpq before initdb sentinel; safe verified entry requires review before execution"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "environment_creation": {
+    "initial_attempt": "uv venv --no-project --no-config --python /usr/bin/python3 /tmp/raggard-pg-profile-03/venv",
+    "initial_exit_code": 2,
+    "initial_error": "Read-only uv cache under /home/mars/.cache/uv",
+    "successful_command": "uv venv --no-project --no-config --cache-dir /tmp/raggard-pg-profile-03/uv-cache --python /usr/bin/python3 /tmp/raggard-pg-profile-03/venv",
+    "exit_code": 0
+  },
+  "installation": "uv pip install --no-config --no-index --no-cache --require-hashes --no-deps --python /tmp/raggard-pg-profile-03/venv/bin/python --find-links /tmp/raggard-pg-profile-03/wheels -r docs/phase0/execution/postgres-profile-03/driver-inputs.lock",
+  "pip_check": "uv pip check --no-config --no-cache --python /tmp/raggard-pg-profile-03/venv/bin/python",
+  "discovery": {
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C.UTF-8",
+      "LD_LIBRARY_PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu"
+    },
+    "python": "/tmp/raggard-pg-profile-03/venv/bin/python",
+    "flags": [
+      "-I",
+      "-B"
+    ],
+    "expression": "ctypes.util.find_library(\"pq\")",
+    "result": null
+  },
+  "downloads": "Exact curl argv, returncodes and hashes in download-attempt-01.json",
+  "observations": "No driver import, native binary execution or database startup. Installation mutates only the isolated temporary environment."
+}

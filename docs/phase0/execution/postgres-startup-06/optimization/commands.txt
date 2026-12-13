@@ -1,0 +1,23 @@
+Working directory: /home/mars/Desktop/projects/raggard
+Every test command used env -i PATH=/usr/bin:/bin LANG=C.UTF-8 and pinned /usr/bin/python3.12 -I -B -S. No optimization flags, candidate loader controls, inherited environment, DB or diagnostic runs were used in this implementation lane.
+
+Pre-optimization safety baseline:
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py ArtifactPathBoundaries CandidateArtifacts.test_successful_verification_does_not_trust_changed_ancestors_on_next_call CandidateArtifacts.test_failed_verification_does_not_trust_changed_input_on_next_call CandidateArtifacts.test_symlink_above_artifact_root_rejected_after_valid_verification > /tmp/raggard-pg-startup-06/optimization/baseline-safety.log 2>&1
+The initial test draft had two overly specific error-message assertions. The old correct verifier rejected symlinked directories through a type guard, so the draft assertions failed. This is not a source security failure.
+
+Same command after correcting the two assertions to require rejection, preserving positive controls:
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py ArtifactPathBoundaries CandidateArtifacts.test_successful_verification_does_not_trust_changed_ancestors_on_next_call CandidateArtifacts.test_failed_verification_does_not_trust_changed_input_on_next_call CandidateArtifacts.test_symlink_above_artifact_root_rejected_after_valid_verification > /tmp/raggard-pg-startup-06/optimization/baseline-safety-corrected.log 2>&1
+Five tests passed before implementation. This is safety-preservation coverage. The failing performance baseline is the retained actual live3-second setup failure, not fabricated failing safety coverage.
+
+After implementation, with an additional same-reader warm-state regression:
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py ArtifactPathBoundaries CandidateArtifacts.test_successful_verification_does_not_trust_changed_ancestors_on_next_call CandidateArtifacts.test_failed_verification_does_not_trust_changed_input_on_next_call CandidateArtifacts.test_symlink_above_artifact_root_rejected_after_valid_verification > /tmp/raggard-pg-startup-06/optimization/targeted-green.log 2>&1
+
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py > /tmp/raggard-pg-startup-06/optimization/candidate-green.log 2>&1
+
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_qualify.py ObservationOracles > /tmp/raggard-pg-startup-06/optimization/oracles.log 2>&1
+
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_qualify.py > /tmp/raggard-pg-startup-06/optimization/historical.log 2>&1
+
+git diff --check > /tmp/raggard-pg-startup-06/optimization/diff-check.log
+
+AST preservation was checked with python3 -I -B using ast.parse/ast.dump on before/qualify.py and current source; exact named preserved components are recorded in preservation.log. No runtime test is implied by AST equality.

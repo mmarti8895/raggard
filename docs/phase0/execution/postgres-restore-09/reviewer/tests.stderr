@@ -1,0 +1,25 @@
+test_absolute_escaping_and_cyclic_links_are_rejected (__main__.RestorationTests.test_absolute_escaping_and_cyclic_links_are_rejected) ... ok
+test_archive_hash_size_and_symlink_guards (__main__.RestorationTests.test_archive_hash_size_and_symlink_guards) ... ok
+test_conflicting_duplicates_rejected_before_extraction (__main__.RestorationTests.test_conflicting_duplicates_rejected_before_extraction) ... ok
+test_dangerous_member_paths_rejected_before_staging_exists (__main__.RestorationTests.test_dangerous_member_paths_rejected_before_staging_exists) ... ok
+test_every_archive_checked_before_any_decoder_call (__main__.RestorationTests.test_every_archive_checked_before_any_decoder_call) ... ok
+test_existing_preservation_and_invalid_destination_do_not_mutate (__main__.RestorationTests.test_existing_preservation_and_invalid_destination_do_not_mutate) ... ok
+test_existing_staging_and_symlink_parent_rejected (__main__.RestorationTests.test_existing_staging_and_symlink_parent_rejected) ... ok
+test_failed_promotion_retains_staging_and_preserved_partial (__main__.RestorationTests.test_failed_promotion_retains_staging_and_preserved_partial) ... ok
+test_file_ancestor_rejected (__main__.RestorationTests.test_file_ancestor_rejected) ... ok
+test_file_through_symlink_ancestor_rejected_across_archives (__main__.RestorationTests.test_file_through_symlink_ancestor_rejected_across_archives) ... ok
+test_fresh_destination_and_distinct_sibling_guard (__main__.RestorationTests.test_fresh_destination_and_distinct_sibling_guard) ... ok
+test_internal_parent_relative_documentation_links_are_preserved (__main__.RestorationTests.test_internal_parent_relative_documentation_links_are_preserved) ... ok
+test_inventory_detects_altered_missing_and_extra_files (__main__.RestorationTests.test_inventory_detects_altered_missing_and_extra_files) ... ok
+test_inventory_rejects_changed_literal_link_even_if_same_resolution (__main__.RestorationTests.test_inventory_rejects_changed_literal_link_even_if_same_resolution) ... ok
+test_libpq_link_chain_and_identical_duplicate_directory (__main__.RestorationTests.test_libpq_link_chain_and_identical_duplicate_directory) ... ok
+test_preservation_then_promotion_keeps_partial_bytes (__main__.RestorationTests.test_preservation_then_promotion_keeps_partial_bytes) ... ok
+test_real_decoder_assembles_and_promotes_synthetic_fixture (__main__.RestorationTests.test_real_decoder_assembles_and_promotes_synthetic_fixture) ... ok
+test_truncated_tar_and_expansion_bounds_rejected (__main__.RestorationTests.test_truncated_tar_and_expansion_bounds_rejected) ... ok
+test_unsupported_and_setid_members_rejected (__main__.RestorationTests.test_unsupported_and_setid_members_rejected) ... ok
+test_verification_rejects_unsafe_file_and_directory_modes (__main__.RestorationTests.test_verification_rejects_unsafe_file_and_directory_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 2.320s
+
+OK

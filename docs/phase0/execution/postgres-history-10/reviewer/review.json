@@ -1,0 +1,32 @@
+{
+  "review_type": "application",
+  "verdict": "No scoped issues found",
+  "scope": "Separate historical provenance launcher and synthetic guard tests only",
+  "frozen_sources": {
+    "historical_tests.py": "864465fc9436b8de0e026f7ac0011c654c35e16d8f488e994404f882f7b4932f",
+    "test_historical_tests.py": "5419dff9f416696338ad11e3b0029fe10fec879d04482c4401cd9c3750e27405"
+  },
+  "tests": {
+    "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-history-10/implementation/test_historical_tests.py",
+    "chunk_id": "18a443",
+    "wall_time_seconds": 0.177394044,
+    "exit_code": 0,
+    "original_token_count": 404,
+    "output": "test_actual_audit_hook_keeps_caught_violation_fatal_without_execution (__main__.GuardBehavior.test_actual_audit_hook_keeps_caught_violation_fatal_without_execution) ... ok\ntest_all_exact_archive_reads_permitted (__main__.GuardBehavior.test_all_exact_archive_reads_permitted) ... ok\ntest_altered_templates_aliases_wrappers_and_environment_denied (__main__.GuardBehavior.test_altered_templates_aliases_wrappers_and_environment_denied) ... ok\ntest_direct_process_routes_denied (__main__.GuardBehavior.test_direct_process_routes_denied) ... ok\ntest_discovery_and_sentinel_templates_permitted_only_after_verification (__main__.GuardBehavior.test_discovery_and_sentinel_templates_permitted_only_after_verification) ... ok\ntest_frozen_source_rejects_altered_bytes_symlink_and_parent_alias (__main__.GuardBehavior.test_frozen_source_rejects_altered_bytes_symlink_and_parent_alias) ... ok\ntest_gcc_output_must_be_observed_exclusive_tempfile (__main__.GuardBehavior.test_gcc_output_must_be_observed_exclusive_tempfile) ... ok\ntest_malformed_audit_arguments_fail_closed (__main__.GuardBehavior.test_malformed_audit_arguments_fail_closed) ... ok\ntest_negative_cannot_activate (__main__.GuardBehavior.test_negative_cannot_activate) ... ok\ntest_negative_dependencies_and_libraries_denied (__main__.GuardBehavior.test_negative_dependencies_and_libraries_denied) ... ok\ntest_positive_exact_library_and_host_libc_only_after_activation (__main__.GuardBehavior.test_positive_exact_library_and_host_libc_only_after_activation) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.105s\n\nOK\n"
+  },
+  "observed": [
+    "11 synthetic tests passed, including a real isolated audit-hook child that caught a denied os.system attempt but remained fatally marked and created no marker",
+    "Source reads confirmed fixed interpreter/source hashes before importing the unchanged test/qualifier module",
+    "Each child invokes unchanged candidate verification without candidate activation, appends only the verified site path, verifies historical fixtures, and records before/after inputs",
+    "Parent full-run path stops on any failed negative child before positive activation",
+    "Positive allowed tool templates match inspected host ctypes source; exact trusted ldconfig wrapper and host libc remain in trusted host closure",
+    "Six historical test methods remain unchanged and mutate disposable fixtures; positive initdb sentinel prevents legitimate server launch while audit guard independently denies process wrappers"
+  ],
+  "limitations": [
+    "No real launcher --output or --case run was performed by reviewer",
+    "No psycopg import, libpq load, PostgreSQL executable, retained archive extraction or promotion occurred during review",
+    "Python audit guards are defense in depth, not OS sandboxing; host interpreter, loader, libraries, tools and their descendants remain trusted",
+    "Concurrent same-user mutation is excluded by the reviewed contract",
+    "Actual native mapping, SONAME-handle reuse, six historical outcomes and clean completion still require the lead's observed run"
+  ]
+}

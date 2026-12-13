@@ -1,0 +1,2045 @@
+[
+  {
+    "case": "test_changed_native_members_fail_before_candidate_execution",
+    "phase": "negative",
+    "started_utc": "2026-12-13T20:02:12.668209+00:00",
+    "source_hashes": {
+      "qualify.py": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+      "test_qualify.py": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+    },
+    "host_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "status": "passed",
+    "provenance": {
+      "python_binding": {
+        "profile": "pgdg16-alias",
+        "native_manifest_sha256": "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337",
+        "base_manifest_sha256": "5c79296af1fb5b0988232a61f7a5c4443edcad3d6f172fbbb676a97a059b516d",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "environment_snapshot_sha256": "53dbd602ea0257e3b518a39674cce354d45bb1dac9b14cd9899ec2122b4e9113",
+        "native_member_count": 1945,
+        "native_artifacts": [
+          {
+            "name": "postgresql-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+            "bytes": 16488268,
+            "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa"
+          },
+          {
+            "name": "postgresql-client-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+            "bytes": 1934304,
+            "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805"
+          },
+          {
+            "name": "libpq5",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "16",
+            "repository_path": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+            "bytes": 232060,
+            "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460"
+          }
+        ],
+        "python_file_count": 127,
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_wheel_members": 89
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_wheel_members": 20
+          },
+          {
+            "name": "typing-extensions",
+            "version": "4.16.0",
+            "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+            "verified_wheel_members": 4
+          }
+        ],
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        }
+      },
+      "historical_binding": {
+        "native_artifacts": [
+          {
+            "package": "libpq5",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+            "bytes": 151262,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+            "bytes": 15610426,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-client-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+            "bytes": 1301302,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          }
+        ],
+        "native_manifest_sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "native_member_count": 1579,
+        "native_binding_sha256": "763516c68930eb9dac7c3097bee92a6feba6293def5fcc7913fba2b6f7e77208",
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        },
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_package_files": 85
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_package_files": 16
+          }
+        ]
+      }
+    },
+    "process_socket_before": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "test_output": "test_changed_native_members_fail_before_candidate_execution (historical_provenance_cases.ProvenanceBoundary.test_changed_native_members_fail_before_candidate_execution) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.773s\n\nOK\n",
+    "tests_run": 1,
+    "process_socket_after": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "audit_allowed": [
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/libpq5.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      }
+    ],
+    "audit_violations": [],
+    "dependency_modules": [],
+    "input_inventory_summary": {
+      "before_members": 4028,
+      "after_members": 4028,
+      "equal": true,
+      "before_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4",
+      "after_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4"
+    }
+  },
+  {
+    "case": "test_extra_native_fifo_is_rejected_and_directories_are_permitted",
+    "phase": "negative",
+    "started_utc": "2026-12-13T20:01:59.924205+00:00",
+    "source_hashes": {
+      "qualify.py": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+      "test_qualify.py": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+    },
+    "host_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "status": "passed",
+    "provenance": {
+      "python_binding": {
+        "profile": "pgdg16-alias",
+        "native_manifest_sha256": "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337",
+        "base_manifest_sha256": "5c79296af1fb5b0988232a61f7a5c4443edcad3d6f172fbbb676a97a059b516d",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "environment_snapshot_sha256": "53dbd602ea0257e3b518a39674cce354d45bb1dac9b14cd9899ec2122b4e9113",
+        "native_member_count": 1945,
+        "native_artifacts": [
+          {
+            "name": "postgresql-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+            "bytes": 16488268,
+            "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa"
+          },
+          {
+            "name": "postgresql-client-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+            "bytes": 1934304,
+            "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805"
+          },
+          {
+            "name": "libpq5",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "16",
+            "repository_path": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+            "bytes": 232060,
+            "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460"
+          }
+        ],
+        "python_file_count": 127,
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_wheel_members": 89
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_wheel_members": 20
+          },
+          {
+            "name": "typing-extensions",
+            "version": "4.16.0",
+            "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+            "verified_wheel_members": 4
+          }
+        ],
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        }
+      },
+      "historical_binding": {
+        "native_artifacts": [
+          {
+            "package": "libpq5",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+            "bytes": 151262,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+            "bytes": 15610426,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-client-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+            "bytes": 1301302,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          }
+        ],
+        "native_manifest_sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "native_member_count": 1579,
+        "native_binding_sha256": "763516c68930eb9dac7c3097bee92a6feba6293def5fcc7913fba2b6f7e77208",
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        },
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_package_files": 85
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_package_files": 16
+          }
+        ]
+      }
+    },
+    "process_socket_before": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "test_output": "test_extra_native_fifo_is_rejected_and_directories_are_permitted (historical_provenance_cases.ProvenanceBoundary.test_extra_native_fifo_is_rejected_and_directories_are_permitted) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.862s\n\nOK\n",
+    "tests_run": 1,
+    "process_socket_after": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "audit_allowed": [
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/libpq5.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      }
+    ],
+    "audit_violations": [],
+    "dependency_modules": [],
+    "input_inventory_summary": {
+      "before_members": 4028,
+      "after_members": 4028,
+      "equal": true,
+      "before_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4",
+      "after_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4"
+    }
+  },
+  {
+    "case": "test_extra_python_fifo_is_rejected",
+    "phase": "negative",
+    "started_utc": "2026-12-13T20:02:06.570493+00:00",
+    "source_hashes": {
+      "qualify.py": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+      "test_qualify.py": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+    },
+    "host_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "status": "passed",
+    "provenance": {
+      "python_binding": {
+        "profile": "pgdg16-alias",
+        "native_manifest_sha256": "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337",
+        "base_manifest_sha256": "5c79296af1fb5b0988232a61f7a5c4443edcad3d6f172fbbb676a97a059b516d",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "environment_snapshot_sha256": "53dbd602ea0257e3b518a39674cce354d45bb1dac9b14cd9899ec2122b4e9113",
+        "native_member_count": 1945,
+        "native_artifacts": [
+          {
+            "name": "postgresql-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+            "bytes": 16488268,
+            "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa"
+          },
+          {
+            "name": "postgresql-client-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+            "bytes": 1934304,
+            "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805"
+          },
+          {
+            "name": "libpq5",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "16",
+            "repository_path": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+            "bytes": 232060,
+            "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460"
+          }
+        ],
+        "python_file_count": 127,
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_wheel_members": 89
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_wheel_members": 20
+          },
+          {
+            "name": "typing-extensions",
+            "version": "4.16.0",
+            "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+            "verified_wheel_members": 4
+          }
+        ],
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        }
+      },
+      "historical_binding": {
+        "native_artifacts": [
+          {
+            "package": "libpq5",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+            "bytes": 151262,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+            "bytes": 15610426,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-client-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+            "bytes": 1301302,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          }
+        ],
+        "native_manifest_sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "native_member_count": 1579,
+        "native_binding_sha256": "763516c68930eb9dac7c3097bee92a6feba6293def5fcc7913fba2b6f7e77208",
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        },
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_package_files": 85
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_package_files": 16
+          }
+        ]
+      }
+    },
+    "process_socket_before": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "test_output": "test_extra_python_fifo_is_rejected (historical_provenance_cases.ProvenanceBoundary.test_extra_python_fifo_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.820s\n\nOK\n",
+    "tests_run": 1,
+    "process_socket_after": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "audit_allowed": [
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/libpq5.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      }
+    ],
+    "audit_violations": [],
+    "dependency_modules": [],
+    "input_inventory_summary": {
+      "before_members": 4028,
+      "after_members": 4028,
+      "equal": true,
+      "before_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4",
+      "after_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4"
+    }
+  },
+  {
+    "case": "test_retained_profile_reaches_initdb_sentinel",
+    "phase": "positive",
+    "started_utc": "2026-12-13T20:02:28.009044+00:00",
+    "source_hashes": {
+      "qualify.py": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+      "test_qualify.py": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+    },
+    "host_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "status": "passed",
+    "provenance": {
+      "python_binding": {
+        "profile": "pgdg16-alias",
+        "native_manifest_sha256": "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337",
+        "base_manifest_sha256": "5c79296af1fb5b0988232a61f7a5c4443edcad3d6f172fbbb676a97a059b516d",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "environment_snapshot_sha256": "53dbd602ea0257e3b518a39674cce354d45bb1dac9b14cd9899ec2122b4e9113",
+        "native_member_count": 1945,
+        "native_artifacts": [
+          {
+            "name": "postgresql-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+            "bytes": 16488268,
+            "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa"
+          },
+          {
+            "name": "postgresql-client-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+            "bytes": 1934304,
+            "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805"
+          },
+          {
+            "name": "libpq5",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "16",
+            "repository_path": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+            "bytes": 232060,
+            "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460"
+          }
+        ],
+        "python_file_count": 127,
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_wheel_members": 89
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_wheel_members": 20
+          },
+          {
+            "name": "typing-extensions",
+            "version": "4.16.0",
+            "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+            "verified_wheel_members": 4
+          }
+        ],
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        }
+      },
+      "historical_binding": {
+        "native_artifacts": [
+          {
+            "package": "libpq5",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+            "bytes": 151262,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+            "bytes": 15610426,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-client-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+            "bytes": 1301302,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          }
+        ],
+        "native_manifest_sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "native_member_count": 1579,
+        "native_binding_sha256": "763516c68930eb9dac7c3097bee92a6feba6293def5fcc7913fba2b6f7e77208",
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        },
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_package_files": 85
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_package_files": 16
+          }
+        ]
+      }
+    },
+    "process_socket_before": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "test_output": "test_retained_profile_reaches_initdb_sentinel (historical_provenance_cases.ProvenanceBoundary.test_retained_profile_reaches_initdb_sentinel) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.914s\n\nOK\n",
+    "tests_run": 1,
+    "libpq": {
+      "version": 160015,
+      "mapping": [
+        "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+      ],
+      "soname_handle_reused": true
+    },
+    "process_socket_after": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "audit_allowed": [
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/libpq5.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "ctypes.dlopen",
+        "library": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/sbin/ldconfig",
+        "argv": [
+          "/sbin/ldconfig",
+          "-p"
+        ],
+        "cwd": null,
+        "environment": {
+          "LC_ALL": "C",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/gcc",
+        "argv": [
+          "/usr/bin/gcc",
+          "-Wl,-t",
+          "-o",
+          "/tmp/tmplpgmokgu",
+          "-lpq"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C",
+          "PSYCOPG_IMPL": "python",
+          "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+          "LC_ALL": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "ld",
+        "argv": [
+          "ld",
+          "-t",
+          "-L",
+          "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu",
+          "-o",
+          "/dev/null",
+          "-lpq"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C.UTF-8",
+          "PSYCOPG_IMPL": "python",
+          "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/objdump",
+        "argv": [
+          "/usr/bin/objdump",
+          "-p",
+          "-j",
+          ".dynamic",
+          "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu/libpq.so"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C.UTF-8",
+          "PSYCOPG_IMPL": "python",
+          "LD_LIBRARY_PATH": "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu"
+        }
+      },
+      {
+        "event": "ctypes.dlopen",
+        "library": "libpq.so.5"
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/sbin/ldconfig",
+        "argv": [
+          "/sbin/ldconfig",
+          "-p"
+        ],
+        "cwd": null,
+        "environment": {
+          "LC_ALL": "C",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "ctypes.dlopen",
+        "library": "libc.so.6"
+      },
+      {
+        "event": "ctypes.dlopen",
+        "library": "libpq.so.5"
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "ps",
+        "argv": [
+          "ps",
+          "-u",
+          "1000",
+          "-L",
+          "--no-headers"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C.UTF-8",
+          "PSYCOPG_IMPL": "python"
+        }
+      }
+    ],
+    "audit_violations": [],
+    "dependency_modules": [
+      "psycopg",
+      "psycopg._acompat",
+      "psycopg._adapters_map",
+      "psycopg._capabilities",
+      "psycopg._cmodule",
+      "psycopg._column",
+      "psycopg._compat",
+      "psycopg._connection_base",
+      "psycopg._connection_info",
+      "psycopg._conninfo_attempts",
+      "psycopg._conninfo_attempts_async",
+      "psycopg._conninfo_utils",
+      "psycopg._copy",
+      "psycopg._copy_async",
+      "psycopg._copy_base",
+      "psycopg._cursor_base",
+      "psycopg._encodings",
+      "psycopg._enums",
+      "psycopg._oids",
+      "psycopg._pipeline",
+      "psycopg._pipeline_async",
+      "psycopg._pipeline_base",
+      "psycopg._preparing",
+      "psycopg._py_transformer",
+      "psycopg._queries",
+      "psycopg._server_cursor",
+      "psycopg._server_cursor_async",
+      "psycopg._server_cursor_base",
+      "psycopg._struct",
+      "psycopg._tpc",
+      "psycopg._transformer",
+      "psycopg._tstrings",
+      "psycopg._typeinfo",
+      "psycopg._typemod",
+      "psycopg._tz",
+      "psycopg._wrappers",
+      "psycopg.abc",
+      "psycopg.adapt",
+      "psycopg.client_cursor",
+      "psycopg.connection",
+      "psycopg.connection_async",
+      "psycopg.conninfo",
+      "psycopg.copy",
+      "psycopg.cursor",
+      "psycopg.cursor_async",
+      "psycopg.dbapi20",
+      "psycopg.errors",
+      "psycopg.generators",
+      "psycopg.postgres",
+      "psycopg.pq",
+      "psycopg.pq._enums",
+      "psycopg.pq._pq_ctypes",
+      "psycopg.pq.abc",
+      "psycopg.pq.misc",
+      "psycopg.pq.pq_ctypes",
+      "psycopg.raw_cursor",
+      "psycopg.rows",
+      "psycopg.sql",
+      "psycopg.transaction",
+      "psycopg.types",
+      "psycopg.types.array",
+      "psycopg.types.bool",
+      "psycopg.types.composite",
+      "psycopg.types.datetime",
+      "psycopg.types.enum",
+      "psycopg.types.json",
+      "psycopg.types.multirange",
+      "psycopg.types.net",
+      "psycopg.types.none",
+      "psycopg.types.numeric",
+      "psycopg.types.numpy",
+      "psycopg.types.range",
+      "psycopg.types.string",
+      "psycopg.types.uuid",
+      "psycopg.version",
+      "psycopg.waiting",
+      "typing_extensions"
+    ],
+    "input_inventory_summary": {
+      "before_members": 4028,
+      "after_members": 4028,
+      "equal": true,
+      "before_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4",
+      "after_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4"
+    }
+  },
+  {
+    "case": "test_self_consistent_forged_manifest_cannot_reach_native_execution",
+    "phase": "negative",
+    "started_utc": "2026-12-13T20:02:24.326116+00:00",
+    "source_hashes": {
+      "qualify.py": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+      "test_qualify.py": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+    },
+    "host_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "status": "passed",
+    "provenance": {
+      "python_binding": {
+        "profile": "pgdg16-alias",
+        "native_manifest_sha256": "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337",
+        "base_manifest_sha256": "5c79296af1fb5b0988232a61f7a5c4443edcad3d6f172fbbb676a97a059b516d",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "environment_snapshot_sha256": "53dbd602ea0257e3b518a39674cce354d45bb1dac9b14cd9899ec2122b4e9113",
+        "native_member_count": 1945,
+        "native_artifacts": [
+          {
+            "name": "postgresql-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+            "bytes": 16488268,
+            "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa"
+          },
+          {
+            "name": "postgresql-client-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+            "bytes": 1934304,
+            "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805"
+          },
+          {
+            "name": "libpq5",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "16",
+            "repository_path": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+            "bytes": 232060,
+            "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460"
+          }
+        ],
+        "python_file_count": 127,
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_wheel_members": 89
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_wheel_members": 20
+          },
+          {
+            "name": "typing-extensions",
+            "version": "4.16.0",
+            "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+            "verified_wheel_members": 4
+          }
+        ],
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        }
+      },
+      "historical_binding": {
+        "native_artifacts": [
+          {
+            "package": "libpq5",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+            "bytes": 151262,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+            "bytes": 15610426,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-client-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+            "bytes": 1301302,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          }
+        ],
+        "native_manifest_sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "native_member_count": 1579,
+        "native_binding_sha256": "763516c68930eb9dac7c3097bee92a6feba6293def5fcc7913fba2b6f7e77208",
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        },
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_package_files": 85
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_package_files": 16
+          }
+        ]
+      }
+    },
+    "process_socket_before": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "test_output": "test_self_consistent_forged_manifest_cannot_reach_native_execution (historical_provenance_cases.ProvenanceBoundary.test_self_consistent_forged_manifest_cannot_reach_native_execution) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+    "tests_run": 1,
+    "process_socket_after": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "audit_allowed": [
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/libpq5.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      }
+    ],
+    "audit_violations": [],
+    "dependency_modules": [],
+    "input_inventory_summary": {
+      "before_members": 4028,
+      "after_members": 4028,
+      "equal": true,
+      "before_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4",
+      "after_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4"
+    }
+  },
+  {
+    "case": "test_unpinned_wheel_and_extra_loader_file_are_rejected",
+    "phase": "negative",
+    "started_utc": "2026-12-13T20:02:18.596196+00:00",
+    "source_hashes": {
+      "qualify.py": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+      "test_qualify.py": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+    },
+    "host_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "status": "passed",
+    "provenance": {
+      "python_binding": {
+        "profile": "pgdg16-alias",
+        "native_manifest_sha256": "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337",
+        "base_manifest_sha256": "5c79296af1fb5b0988232a61f7a5c4443edcad3d6f172fbbb676a97a059b516d",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "environment_snapshot_sha256": "53dbd602ea0257e3b518a39674cce354d45bb1dac9b14cd9899ec2122b4e9113",
+        "native_member_count": 1945,
+        "native_artifacts": [
+          {
+            "name": "postgresql-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+            "bytes": 16488268,
+            "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa"
+          },
+          {
+            "name": "postgresql-client-16",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "main",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+            "bytes": 1934304,
+            "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805"
+          },
+          {
+            "name": "libpq5",
+            "version": "16.16-1.pgdg24.04+1",
+            "architecture": "amd64",
+            "component": "16",
+            "repository_path": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+            "bytes": 232060,
+            "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460"
+          }
+        ],
+        "python_file_count": 127,
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_wheel_members": 89
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_wheel_members": 20
+          },
+          {
+            "name": "typing-extensions",
+            "version": "4.16.0",
+            "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+            "verified_wheel_members": 4
+          }
+        ],
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        }
+      },
+      "historical_binding": {
+        "native_artifacts": [
+          {
+            "package": "libpq5",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+            "bytes": 151262,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+            "bytes": 15610426,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "package": "postgresql-client-16",
+            "version": "16.15-0ubuntu0.24.04.1",
+            "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+            "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+            "bytes": 1301302,
+            "extract_exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          }
+        ],
+        "native_manifest_sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "native_member_count": 1579,
+        "native_binding_sha256": "763516c68930eb9dac7c3097bee92a6feba6293def5fcc7913fba2b6f7e77208",
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        },
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "version": "3.3.9",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+            "verified_package_files": 85
+          },
+          {
+            "name": "psycopg-pool",
+            "version": "3.3.3",
+            "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+            "verified_package_files": 16
+          }
+        ]
+      }
+    },
+    "process_socket_before": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "test_output": "test_unpinned_wheel_and_extra_loader_file_are_rejected (historical_provenance_cases.ProvenanceBoundary.test_unpinned_wheel_and_extra_loader_file_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.868s\n\nOK\n",
+    "tests_run": 1,
+    "process_socket_after": {
+      "historical_processes": [],
+      "lab_kernel_sockets": []
+    },
+    "audit_allowed": [
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-pg-local-01/packages/libpq5.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      },
+      {
+        "event": "subprocess.Popen",
+        "executable": "/usr/bin/dpkg-deb",
+        "argv": [
+          "/usr/bin/dpkg-deb",
+          "--fsys-tarfile",
+          "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+        ],
+        "cwd": null,
+        "environment": {
+          "PATH": "/usr/bin:/bin",
+          "LANG": "C"
+        }
+      }
+    ],
+    "audit_violations": [],
+    "dependency_modules": [],
+    "input_inventory_summary": {
+      "before_members": 4028,
+      "after_members": 4028,
+      "equal": true,
+      "before_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4",
+      "after_sha256": "a74a4b573595b83bc6ecbeca2c41f0fd246c86d31263bae275e7e13b862137c4"
+    }
+  }
+]

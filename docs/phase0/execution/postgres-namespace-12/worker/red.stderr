@@ -1,0 +1,115 @@
+test_bootstrap_import_guard_is_sticky (__main__.NamespaceBoundary.test_bootstrap_import_guard_is_sticky) ... ERROR
+test_changed_missing_extra_and_fifo_snapshot_members_fail (__main__.NamespaceBoundary.test_changed_missing_extra_and_fifo_snapshot_members_fail) ... ok
+test_exact_snapshot_includes_inert_lock_and_literal_link (__main__.NamespaceBoundary.test_exact_snapshot_includes_inert_lock_and_literal_link) ... ERROR
+test_result_requires_all_128_cases_and_schemas (__main__.NamespaceBoundary.test_result_requires_all_128_cases_and_schemas) ... ERROR
+test_run_paths_cannot_escape_or_use_other_socket_contract (__main__.NamespaceBoundary.test_run_paths_cannot_escape_or_use_other_socket_contract) ... ERROR
+test_snapshot_cannot_grant_unbound_wheel_bytes (__main__.NamespaceBoundary.test_snapshot_cannot_grant_unbound_wheel_bytes) ... ok
+test_snapshot_symlink_ancestor_rejected (__main__.NamespaceBoundary.test_snapshot_symlink_ancestor_rejected) ... ok
+test_wheel_body_and_script_mapping_match_without_execution (__main__.NamespaceBoundary.test_wheel_body_and_script_mapping_match_without_execution) ... ERROR
+test_interruption_retains_signal_and_termination_receipt (__main__.SupervisorBehavior.test_interruption_retains_signal_and_termination_receipt) ... ERROR
+test_output_overflow_fails_with_bounded_receipt (__main__.SupervisorBehavior.test_output_overflow_fails_with_bounded_receipt) ... ERROR
+test_success_retains_output_and_no_escalation (__main__.SupervisorBehavior.test_success_retains_output_and_no_escalation) ... ERROR
+test_timeout_is_recorded_and_owned_child_exits (__main__.SupervisorBehavior.test_timeout_is_recorded_and_owned_child_exits) ... ERROR
+
+======================================================================
+ERROR: test_bootstrap_import_guard_is_sticky (__main__.NamespaceBoundary.test_bootstrap_import_guard_is_sticky)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 111, in test_bootstrap_import_guard_is_sticky
+    guard=n.BootstrapGuard()
+          ^^^^^^^^^^^^^^^^
+AttributeError: module 'namespace_entry' has no attribute 'BootstrapGuard'
+
+======================================================================
+ERROR: test_exact_snapshot_includes_inert_lock_and_literal_link (__main__.NamespaceBoundary.test_exact_snapshot_includes_inert_lock_and_literal_link)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 50, in test_exact_snapshot_includes_inert_lock_and_literal_link
+    self.assertEqual(n.verify_snapshot(environment, snapshot), 4)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-namespace-12/implementation/namespace.py", line 2, in verify_snapshot
+    raise ValueError('not implemented')
+ValueError: not implemented
+
+======================================================================
+ERROR: test_result_requires_all_128_cases_and_schemas (__main__.NamespaceBoundary.test_result_requires_all_128_cases_and_schemas)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 105, in test_result_requires_all_128_cases_and_schemas
+    n.accept_result(result)
+  File "/tmp/raggard-pg-namespace-12/implementation/namespace.py", line 6, in accept_result
+    raise ValueError('not implemented')
+ValueError: not implemented
+
+======================================================================
+ERROR: test_run_paths_cannot_escape_or_use_other_socket_contract (__main__.NamespaceBoundary.test_run_paths_cannot_escape_or_use_other_socket_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 117, in test_run_paths_cannot_escape_or_use_other_socket_contract
+    good=n.RunPaths.from_path(Path('/tmp/raggard-resume-02/pgdg16-namespace-unit'))
+         ^^^^^^^^^^
+AttributeError: module 'namespace_entry' has no attribute 'RunPaths'
+
+======================================================================
+ERROR: test_wheel_body_and_script_mapping_match_without_execution (__main__.NamespaceBoundary.test_wheel_body_and_script_mapping_match_without_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 88, in test_wheel_body_and_script_mapping_match_without_execution
+    self.assertEqual(n.verify_wheels(environment, environment/'site', wheels, selection), 2)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-namespace-12/implementation/namespace.py", line 4, in verify_wheels
+    raise ValueError('not implemented')
+ValueError: not implemented
+
+======================================================================
+ERROR: test_interruption_retains_signal_and_termination_receipt (__main__.SupervisorBehavior.test_interruption_retains_signal_and_termination_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 148, in test_interruption_retains_signal_and_termination_receipt
+    result=self.run_process(Path(root),'import time; time.sleep(30)',on_started=interrupt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 127, in run_process
+    return n.supervise([sys.executable,'-I','-B','-S','-c',code], n.CLEAN_ENV,root,'test',timeout,on_started)
+           ^^^^^^^^^^^
+AttributeError: module 'namespace_entry' has no attribute 'supervise'
+
+======================================================================
+ERROR: test_output_overflow_fails_with_bounded_receipt (__main__.SupervisorBehavior.test_output_overflow_fails_with_bounded_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 156, in test_output_overflow_fails_with_bounded_receipt
+    root=Path(root);result=self.run_process(root,'print("x"*100000)')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 127, in run_process
+    return n.supervise([sys.executable,'-I','-B','-S','-c',code], n.CLEAN_ENV,root,'test',timeout,on_started)
+           ^^^^^^^^^^^
+AttributeError: module 'namespace_entry' has no attribute 'supervise'
+
+======================================================================
+ERROR: test_success_retains_output_and_no_escalation (__main__.SupervisorBehavior.test_success_retains_output_and_no_escalation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 131, in test_success_retains_output_and_no_escalation
+    root=Path(root); result=self.run_process(root,'print("observed")')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 127, in run_process
+    return n.supervise([sys.executable,'-I','-B','-S','-c',code], n.CLEAN_ENV,root,'test',timeout,on_started)
+           ^^^^^^^^^^^
+AttributeError: module 'namespace_entry' has no attribute 'supervise'
+
+======================================================================
+ERROR: test_timeout_is_recorded_and_owned_child_exits (__main__.SupervisorBehavior.test_timeout_is_recorded_and_owned_child_exits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 139, in test_timeout_is_recorded_and_owned_child_exits
+    result=self.run_process(Path(root),'import time; time.sleep(30)',0.1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 127, in run_process
+    return n.supervise([sys.executable,'-I','-B','-S','-c',code], n.CLEAN_ENV,root,'test',timeout,on_started)
+           ^^^^^^^^^^^
+AttributeError: module 'namespace_entry' has no attribute 'supervise'
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.013s
+
+FAILED (errors=9)

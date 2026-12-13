@@ -1,0 +1,62 @@
+{
+  "id": "RG-P0-PG-NAMESPACE-12",
+  "status": "scratch_implementation_pending_independent_review_and_native_execution",
+  "source_hashes": {
+    "namespace.py": "49a13b44a7faac17392b0480fe533ee33a82e79da635927bfada3d5278260080",
+    "test_namespace_interruption.py": "a30912f6a64ab7d5c61305e337016aa4a2e2cfada6c00045627586d77650bdeb",
+    "test_namespace.py": "960ca70f83cbd1d9e87a865f5329cb1dc937488082c16a3be51742dd806cb8b2"
+  },
+  "data_shape": "Frozen VerifiedNamespace holds original native proof, separate namespace proof and fixed owned-run paths. Postmaster binding records exact executable, data/socket/port, PID and process start ticks.",
+  "tests": [
+    {
+      "run": "red",
+      "exit_code": 1,
+      "scope": "Initial missing implementation baseline"
+    },
+    {
+      "run": "green",
+      "exit_code": 0,
+      "count": 12
+    },
+    {
+      "run": "red-lifecycle",
+      "exit_code": 1,
+      "scope": "Exact owned startup reconciliation missing; forced-kill branch already passes"
+    },
+    {
+      "run": "green-04",
+      "exit_code": 0,
+      "count": 15,
+      "scope": "Synthetic file/wheel boundaries and actual inert-process lifecycle only"
+    },
+    {
+      "run": "red-cleanup-review",
+      "exit_code": 1,
+      "count": 18,
+      "result": "Two observed false-clean interrupted parent results and forced-kill precedence error"
+    },
+    {
+      "run": "green-cleanup-review",
+      "exit_code": 0,
+      "count": 18,
+      "result": "All synthetic cases pass; exact owned startup child now exits0 under -S"
+    }
+  ],
+  "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-namespace-12/implementation/test_namespace.py",
+  "execution_limits": "AS1GiB, CPU60s, NOFILE256, NPROC observed user threads+64, FSIZE256MiB, output64KiB per stream, matrix45s. Original namespace SQL statement10000ms/lock5000ms preserved by frozen script.",
+  "review_finding": "Early-start missing PID binding could falsely imply process absence. Fixed with exact executable/-D/uid/start-time reconciliation and bounded SIGINT cleanup. Independent reproduction uses inert processes, not actual PostgreSQL timing. Follow-up review found per-command cleanup_error masked by interruption and missing matrix process-group acceptance on interrupted paths. Parent now attempts teardown, reports setup_failure on either condition, and preserves each command receipt. Forced kill also takes precedence over clean interruption. Three new parent-control-flow tests cover cleanup-error, surviving group and valid clean interruption.",
+  "native_or_selected_code_executed": false,
+  "repository_modified": false,
+  "lead_commands": [
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/namespace.py --run /tmp/raggard-resume-02/pgdg16-namespace-live-01 --preflight-only",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/namespace.py --run /tmp/raggard-resume-02/pgdg16-namespace-live-01",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_namespace_interruption.py --run /tmp/raggard-resume-02/pgdg16-namespace-term-01 --evidence /tmp/raggard-pg-namespace-12/term-01 --signal SIGTERM",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_namespace_interruption.py --run /tmp/raggard-resume-02/pgdg16-namespace-int-01 --evidence /tmp/raggard-pg-namespace-12/int-01 --signal SIGINT"
+  ],
+  "limitations": [
+    "Audit/bootstrap import guard is not an OS sandbox",
+    "Host interpreter/tools/libraries remain trusted; concurrent same-user fixture mutation excluded",
+    "No CVE, production, RLS, authorization, index or reference benchmark acceptance",
+    "All actual namespace/native/signal commands remain for lead after independent review"
+  ]
+}

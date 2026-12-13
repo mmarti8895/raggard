@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/usr/bin/prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=2961",
+    "--fsize=268435456",
+    "--",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/tmp/raggard-pg-startup-06/probe-activation.py",
+    "activate"
+  ],
+  "environment": {
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/bin:/bin"
+  },
+  "exit_code": 0,
+  "output_limited": false,
+  "seconds": 2.941,
+  "stderr": "probe.stderr",
+  "stderr_sha256": "81f586abc9248d5b33d5d666b331be094c12a2666392c9c8e1886404e686fd9a",
+  "stdout": "probe.stdout",
+  "stdout_sha256": "6ae6668bef71f2dc885545848248cea6e3a213bb2e71c8a6b84dd86fb57cbb98",
+  "timed_out": false
+}

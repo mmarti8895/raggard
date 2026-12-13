@@ -1,0 +1,50 @@
+{
+  "id": "RG-P0-PG-NAMESPACE-12",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-NAMESPACE-11"
+  ],
+  "status": "complete",
+  "scope": [
+    "Implement separate verified namespace candidate entry and owned lifecycle",
+    "Synthetic behavioral boundary tests and independent review before real matrix",
+    "Execute unchanged 128-case matrix and both signal cleanup checks only after prerequisites/review pass"
+  ],
+  "non_goals": [
+    "Change qualifier, historical launcher, original namespace assertions or existing profilepins",
+    "RLS/index/encryption/replacement acceptance",
+    "Paid calls, model access, production adoption or publication"
+  ],
+  "ownership": "Worker owns scratch implementation only; lead owns repo integration; reviewers read-only",
+  "acceptance_criteria": [
+    "Every entry repeats frozen host/source/native/Python verification before activation",
+    "Generated snapshot members are exact-bound and have no execution authority",
+    "Exact owned socket/data/PID/version/package identity before tests",
+    "128 unchanged cases pass with128retainedschemas andzeroerrors/failures/skips",
+    "Finite cleanup and interruption receipts fail acceptance after forcedkill",
+    "Independent review and canonical evidence persisted"
+  ],
+  "verification_commands": [
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_namespace.py",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/namespace.py --run <fresh-owned-run> --preflight-only",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/namespace.py --run <fresh-owned-run>",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_namespace_interruption.py --run <fresh-owned-run> --evidence <fresh-evidence> --signal SIGTERM (repeat separately with SIGINT)"
+  ],
+  "completion_evidence": [
+    "REPORT.md",
+    "integrated-synthetic-tests.json",
+    "reviewer/final-review.json",
+    "reviewer/actual-audit.json",
+    "runs/live-02/evidence.json",
+    "observers/term-01/result.json",
+    "observers/int-01/result.json",
+    "raw-manifest.json"
+  ]
+}

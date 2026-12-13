@@ -1,0 +1,73 @@
+{
+  "id": "RG-P0-PG-PROFILE-04",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-GATE-ARCH",
+    "RG-P0-PG-CANDIDATE-02",
+    "RG-P0-PG-PROFILE-03"
+  ],
+  "authorization": "Owner approved ALIAS-PROPOSAL.md and requested continued opsx:apply.",
+  "status": "blocked",
+  "scope": [
+    "Concrete alias manifest/contract revision and independent review",
+    "Exclusive alias creation and observed discovery",
+    "Explicit candidate profile with behavioral TDD",
+    "Independent code review, bounded driver/pool and signal regressions"
+  ],
+  "non_goals": [
+    "Dependency acceptance",
+    "Clear historical16.15 CVE disposition",
+    "Production implementation",
+    "Paid evaluation",
+    "Push, merge, deployment or publication"
+  ],
+  "ownership": "Lead owns manifests and evidence; one implementation worker owns postgres_controls while lead performs read-only work; native reviewers read-only",
+  "acceptance_criteria": [
+    "Only exact approved relative alias admitted",
+    "Candidate and historical input/profile pins remain distinct",
+    "Untrusted inputs fail before import/native execution",
+    "Mapped libpq and server identity exact",
+    "Expected13-case classifications and owned cleanup observed",
+    "Independent findings resolved and evidence/status persisted"
+  ],
+  "verification_commands": [
+    "/usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py",
+    "/usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_qualify.py",
+    "/usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_qualify.py ObservationOracles",
+    "readelf -d /usr/bin/python3.12",
+    "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+    "python3 -I -B scripts/verify_planning.py --self-test",
+    "git diff --check"
+  ],
+  "completion_evidence": [
+    "REPORT.md",
+    "independent-review.md",
+    "trusted-entry/verification.json",
+    "trusted-entry/red.log",
+    "trusted-entry/green.log",
+    "trusted-entry/oracles.log",
+    "NATIVE-LOADER-PROPOSAL.md"
+  ],
+  "completed_units": [
+    "Reviewed concrete alias revision and exclusive creation (inherited receipts)",
+    "Explicit candidate profile and trusted-system-interpreter Python entry correction",
+    "Failing-before22-test receipt, final25-test candidate regressions and13 observation oracles"
+  ],
+  "blockers": [
+    "Critical native-loader ingress before verification through candidate LD_LIBRARY_PATH; concrete clean-loader contract/design revision required",
+    "Six historical provenance regressions cannot execute with missing RESUME-02 inputs"
+  ],
+  "openspec_progress": {
+    "complete": 4,
+    "total": 17,
+    "completed_this_continuation": 0
+  },
+  "live_qualification": "not_run_due_to_security_blocker"
+}
