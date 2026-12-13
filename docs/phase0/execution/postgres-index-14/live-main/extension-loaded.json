@@ -1,0 +1,39 @@
+{
+  "pid": 2021172,
+  "start_ticks": "68378403",
+  "backend": {
+    "stage": "extension_creation",
+    "server": {
+      "pid": 2021512,
+      "version": "160016",
+      "address": null,
+      "role": "raggard_eval",
+      "database": "postgres",
+      "data": "/tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main/data",
+      "port": "55436",
+      "listen": "",
+      "jit": "off"
+    },
+    "process": {
+      "pid": 2021512,
+      "start_ticks": "68379173",
+      "ppid": 2021146,
+      "uid": 1000,
+      "executable": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin/postgres",
+      "vector_maps": [
+        "778b8158f000-778b81596000 r--p 00000000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "778b81596000-778b815b6000 r-xp 00007000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "778b815b6000-778b815bd000 r--p 00027000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "778b815bd000-778b815be000 r--p 0002e000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "778b815be000-778b815bf000 rw-p 0002f000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so"
+      ],
+      "vector_identity": {
+        "path": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "sha256": "2662baf4d36ea56132b6305e3e69ac9877cf0fc1f750c72ba9bea181b53861dd",
+        "device": 64513,
+        "inode": 5940337
+      }
+    }
+  },
+  "rendezvous": false
+}

@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "test_extra_native_fifo_is_rejected_and_directories_are_permitted",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/historical_tests.py",
+        "--repository",
+        "/home/mars/Desktop/projects/raggard",
+        "--case",
+        "test_extra_native_fifo_is_rejected_and_directories_are_permitted",
+        "--receipt",
+        "/tmp/raggard-pg-history-10/credentials18-live/test_extra_native_fifo_is_rejected_and_directories_are_permitted.json"
+      ],
+      "exit_code": 0,
+      "receipt": "/tmp/raggard-pg-history-10/credentials18-live/test_extra_native_fifo_is_rejected_and_directories_are_permitted.json"
+    },
+    {
+      "case": "test_extra_python_fifo_is_rejected",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/historical_tests.py",
+        "--repository",
+        "/home/mars/Desktop/projects/raggard",
+        "--case",
+        "test_extra_python_fifo_is_rejected",
+        "--receipt",
+        "/tmp/raggard-pg-history-10/credentials18-live/test_extra_python_fifo_is_rejected.json"
+      ],
+      "exit_code": 0,
+      "receipt": "/tmp/raggard-pg-history-10/credentials18-live/test_extra_python_fifo_is_rejected.json"
+    },
+    {
+      "case": "test_changed_native_members_fail_before_candidate_execution",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/historical_tests.py",
+        "--repository",
+        "/home/mars/Desktop/projects/raggard",
+        "--case",
+        "test_changed_native_members_fail_before_candidate_execution",
+        "--receipt",
+        "/tmp/raggard-pg-history-10/credentials18-live/test_changed_native_members_fail_before_candidate_execution.json"
+      ],
+      "exit_code": 0,
+      "receipt": "/tmp/raggard-pg-history-10/credentials18-live/test_changed_native_members_fail_before_candidate_execution.json"
+    },
+    {
+      "case": "test_unpinned_wheel_and_extra_loader_file_are_rejected",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/historical_tests.py",
+        "--repository",
+        "/home/mars/Desktop/projects/raggard",
+        "--case",
+        "test_unpinned_wheel_and_extra_loader_file_are_rejected",
+        "--receipt",
+        "/tmp/raggard-pg-history-10/credentials18-live/test_unpinned_wheel_and_extra_loader_file_are_rejected.json"
+      ],
+      "exit_code": 0,
+      "receipt": "/tmp/raggard-pg-history-10/credentials18-live/test_unpinned_wheel_and_extra_loader_file_are_rejected.json"
+    },
+    {
+      "case": "test_self_consistent_forged_manifest_cannot_reach_native_execution",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/historical_tests.py",
+        "--repository",
+        "/home/mars/Desktop/projects/raggard",
+        "--case",
+        "test_self_consistent_forged_manifest_cannot_reach_native_execution",
+        "--receipt",
+        "/tmp/raggard-pg-history-10/credentials18-live/test_self_consistent_forged_manifest_cannot_reach_native_execution.json"
+      ],
+      "exit_code": 0,
+      "receipt": "/tmp/raggard-pg-history-10/credentials18-live/test_self_consistent_forged_manifest_cannot_reach_native_execution.json"
+    },
+    {
+      "case": "test_retained_profile_reaches_initdb_sentinel",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/historical_tests.py",
+        "--repository",
+        "/home/mars/Desktop/projects/raggard",
+        "--case",
+        "test_retained_profile_reaches_initdb_sentinel",
+        "--receipt",
+        "/tmp/raggard-pg-history-10/credentials18-live/test_retained_profile_reaches_initdb_sentinel.json"
+      ],
+      "exit_code": 0,
+      "receipt": "/tmp/raggard-pg-history-10/credentials18-live/test_retained_profile_reaches_initdb_sentinel.json"
+    }
+  ],
+  "source_hashes": {
+    "qualify.py": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+    "test_qualify.py": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+  },
+  "scope": "Historical provenance tests only; no PostgreSQL server execution or dependency acceptance"
+}

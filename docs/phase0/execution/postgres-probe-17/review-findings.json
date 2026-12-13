@@ -1,0 +1,15 @@
+{
+  "status": "resolved",
+  "code_sha256": "24c7a50250e44612614211202ea2caf4941e1727e4b1ab68ed79bd18558e7ee6",
+  "initial_test_sha256": "0ef0b24890bf21b2276d182aee8e7f161e21ab76d21c71b05cfbea8b84067093",
+  "initial_green_count": 54,
+  "test_findings": [
+    "Removal of non-urllib3 external module origin rejection survived all54 tests",
+    "Removal of imported site transitive digest check survived all54 tests",
+    "Removal of open-socket fileno check survived all54 tests"
+  ],
+  "adversarial_proof": "Each correct implementation rejects the constructed scenario; corresponding mutant accepts COMPLETE. No active implementation bypass found.",
+  "resolution_plan": "Add three focused behavioral negatives and independently rerun mutations/full suite; no implementation change or native execution yet",
+  "initial_red_limit": "Original red omitted -S; preserved. Separate exact clean-env-I-B-S baseline replay is post-implementation evidence,14methods3failures46errors, not relabeled chronological red.",
+  "resolution": "Three focused behavioral negatives added;57 full tests pass independently; all three previously surviving mutations now fail their corresponding tests. Bind-allowing mutation already failed17 assertions/9errors. Implementation unchanged."
+}

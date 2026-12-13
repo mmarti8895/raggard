@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "successful": true
+  },
+  "mutations": {
+    "swap_beta_gamma": {
+      "tests": 27,
+      "failures": 2,
+      "errors": 2,
+      "successful": false
+    },
+    "remove_terminal_provenance": {
+      "tests": 27,
+      "failures": 6,
+      "errors": 0,
+      "successful": false
+    }
+  },
+  "restored_green": {
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "successful": true
+  },
+  "test_path": "/tmp/raggard-pg-index-14/runtime/test_index.py",
+  "test_sha256": "1b277bea375252b8c2904a0f7cec73572afb9dce745e582b51a90dd108096067",
+  "production_sources_read_only": {
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py": "e76fc265b2f102e54217fa8fc68135baef55182def7d20f0c5b0ef8c01f62bfb",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_index_interruption.py": "4de38725f0046644cfb625abb537c69aded6c4206dc9f7ed241912a0cbdda9d4",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/test_postgres_index.py": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4"
+  },
+  "selected_modules_loaded": [],
+  "method": "Only inert harness modules and a generated synthetic setup traceback executed. Mutations applied in memory, restored before final green; no production source changed."
+}

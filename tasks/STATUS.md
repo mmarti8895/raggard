@@ -179,3 +179,43 @@ RG-P0-PG-INDEX-13 begins read-only source, artifact and bounded contract prepara
 ## Namespace qualification verified, December 13
 
 RG-P0-PG-NAMESPACE-12 completes its bounded scope after independent code/security and actual receipt review. Eighteen synthetic tests and all 128 unchanged namespace cases pass, with128 matching schemas. SIGTERM143 andSIGINT130 startup-interruption checks pass with no forced kill or fallback; both signal runs occurred before matrix output, so mutation-phase interruption is unverified. Exact sources, 38 wheels and 1,992 snapshot members remain unchanged; an independent host scan finds no owned process/socket/PID file. [Evidence](../docs/phase0/execution/postgres-namespace-12/REPORT.md). OpenSpec remains 4/17; task 3.3, dependency acceptance and downstream gates remain open. Index13 continues separate read-only contract/artifact preparation.
+
+## Index artifact and design preparation, December 13
+
+Index13 completes bounded preparation: exact pgvector0.8.7 archive authentication, static member/native/notice checks, scoped advisory evidence and concrete four-case design pass independent review. No extension code has run. [Evidence](../docs/phase0/execution/postgres-index-13/REPORT.md). Index14 starts two disjoint scratch-only implementation tasks; lead owns final integration and pins. Concrete code/profile review must precede native execution. OpenSpec remains4/17.
+
+## Credential lookup correction, December 13
+
+RG-P0-PG-CREDENTIALS-15 addresses a source-confirmed libpq default password-file lookup gap before further live execution. Lead owns the newly introduced namespace wrapper/tests; runtime worker owns scratch-only index connection/tests. Original qualifier/history/128-case fixture stay unchanged. No user credential file was inspected and earlier runs did not instrument this lookup; no exposure or absence claim is made. Index14 native execution waits for the correction and propagated-pin review. [Task](../docs/phase0/execution/postgres-credentials-15/task.json).
+
+## Index execution paused; credential correction reviewed, December 13
+
+[Index14](../docs/phase0/execution/postgres-index-14/REPORT.md) implements the reviewed separate verifier/builder and four-case fixture. Final [Credentials15](../docs/phase0/execution/postgres-credentials-15/REPORT.md) source/pin review and all 73 synthetic tests pass; both preflights pass. Actual index execution exits 2/setup_failure after a sticky `socket.bind` violation. Four expected case observations were emitted but are not accepted qualification. All six cleanup checks pass; 25 raw receipts and exact final sources are retained. Cause is unverified because the event receipt lacks arguments/stack. No guard widening or native retry occurred.
+
+Apply pauses on this actual error. Index signal runs and fresh corrected namespace matrix/signals remain pending. Earlier Namespace12 receipts bind earlier source; no credential-file lookup/exposure claim is made. The unchanged legacy qualifier remains excluded from live reruns pending its own credential correction. OpenSpec remains 4/17, task 3.3 and all downstream gates remain open. Next: bounded deny-preserving event diagnosis and independent review. Paid spending stays $0.
+
+## Denied-bind diagnosis resumed, December 13
+
+RG-P0-PG-BIND-16 resumes OpenSpec task 3.3. Two read-only specialists favor a bounded recorder within the existing denying guard and failure-path receipt persistence. One scratch-only worker owns the coupled guard/tests; lead owns repository integration and pins. No bind allowance or dependency change is authorized. Independent review precedes a fresh diagnostic native run. [Task](../docs/phase0/execution/postgres-bind-16/task.json). Progress remains 4/17.
+
+Credentials15 completes its bounded correction scope after fresh128-case namespace success and SIGTERM143/SIGINT130 startup cleanup, independently audited against exact reviewed sources. No forced kill or fallback occurred. [Native evidence](../docs/phase0/execution/postgres-credentials-15/native-review.json). Index diagnostics and broader OpenSpec3.3 remain pending; no new OpenSpec checkbox completes.
+
+## Bind origin verified; classification decision pending, December 13
+
+[Bind16](../docs/phase0/execution/postgres-bind-16/REPORT.md) completes diagnostic scope after40 passing synthetic tests, independent source/pin review and one reviewed exact-input diagnostic run. The current denied AF_INET6 ::1 port0 bind is observed in urllib32.8.0 _has_ipv6 line127 during module import. Sticky failure remains enforced; index qualification exits2/setup_failure and all six cleanup checks pass. All26 raw receipts are preserved. The prior uninstrumented Index14 origin is not retroactively asserted.
+
+[Probe17's proposed contract](../docs/phase0/execution/postgres-probe-17/PROPOSED-CONTRACT.md) keeps all binds denied and proposes a sealed initializer with exactly one explicitly recorded expected denial. It changes acceptance classification and requires owner approval under AGENTS.md before implementation. Missing, extra, different or late attempts and diagnostic/import failures remain fatal. No current security rule was relaxed. Credentials15's corrected namespace128 and both startup signal checks now pass; the legacy qualifier gap remains separate. OpenSpec stays4/17, task3.3 and downstream acceptance remain open.
+
+## Probe17 classification approved, December 13
+
+The owner approved the reviewed expected-denied initialization contract with “Approved, apply.” [Approval](../docs/phase0/execution/postgres-probe-17/approval.json) binds the exact proposal digest. Implementation begins with behavioral tests and independent review; every bind remains denied. Lead owns integration and execution. OpenSpec remains4/17 until whole-task criteria pass.
+
+## Approved probe qualification verified; legacy correction begins
+
+[Probe17](../docs/phase0/execution/postgres-probe-17/REPORT.md) completes its approved scope with57 tests, independent code/test review, three positive and one exact dependency-finding observation, plus SIGTERM143/SIGINT130 post-extension-load cleanup. Raw bind denial remains retained. Independent live review passes and exact sources are frozen. Index14 bounded scope completes; async-flat functional and whole-dependency acceptance remain withheld.
+
+[Credentials18](../docs/phase0/execution/postgres-credentials-18/task.json) now owns the previously documented normal/stalled legacy qualifier credential correction and explicit pin cascade. One scratch worker owns the two DSN edits/new tests; lead owns integration and pins. No extra owner gate is introduced. OpenSpec remains4/17.
+
+## Legacy correction integrated; live regression blocked, December 13
+
+[Credentials18](../docs/phase0/execution/postgres-credentials-18/REPORT.md) integrates the two synthetic-password additions and eight reviewed pin updates. All167 affected tests, three preflights and six historical provenance cases pass. Actual candidate12/13 classifications match, but the managed stalled child times out at unchanged3s and the overall run exits2/setup_failure. Owned cleanup passes. SIGTERM143 passes; SIGINT remains unrun after the actual failure. Timing/root cause is unverified; no timeout/guard/classification change or retry was made. Next: bounded timing diagnosis and reviewed correction. OpenSpec stays4/17, task3.3 and downstream acceptance open; paid spending$0.

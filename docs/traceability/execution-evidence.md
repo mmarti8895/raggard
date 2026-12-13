@@ -102,3 +102,23 @@ CORE-009/011/012 and HUB-024 receive [authenticated namespace closure and instal
 ## RG-P0-PG-NAMESPACE-12 — verified namespace execution
 
 CORE-009, CORE-011, CORE-012 and HUB-024 receive additional partial qualification evidence: 18 synthetic controls, 128 unchanged sync/async namespace cases and128 matching schemas, exact 160016 server/client identities, and both startup signal cleanup checks. Independent review and actual receipt/fixture/host-state audit pass. [Report](../phase0/execution/postgres-namespace-12/REPORT.md). Signals were sent before matrix output; mutation-phase interruption remains unverified. No index/RLS/encryption/replacement, advisory or whole-dependency acceptance. OpenSpec task3.3 remains pending and total 4/17 unchanged.
+
+## RG-P0-PG-INDEX-13 — index artifact and contract preparation
+
+CORE-009, CORE-011, CORE-012, HUB-024, FR-04 and FR-08 receive partial preparation evidence. The exact recorded-version pgvector archive matches fresh verified signed-index provenance; independent static review matches all 94 members, notices and selected adapter source correspondence. The concrete four-case design resolves schema, adverse-classification and catalog-oracle findings; its acyclic source trust graph makes launcher trust explicit. [Report](../phase0/execution/postgres-index-13/REPORT.md). No extension/runtime or functional index acceptance is claimed. Index14 owns implementation and actual verification. OpenSpec remains 4/17.
+
+## RG-P0-PG-INDEX-14 and RG-P0-PG-CREDENTIALS-15 — partial, blocked
+
+CORE-009/011/012, HUB-024, FR-04 and FR-08 receive [index implementation and failed-run evidence](../phase0/execution/postgres-index-14/REPORT.md); CORE-009/011/012 and HUB-024 also receive [reviewed credential correction evidence](../phase0/execution/postgres-credentials-15/REPORT.md). All 73 final synthetic tests, independent source/pin review and both preflights pass. Native index execution fails on sticky socket.bind detection; all six cleanup checks pass. Four case observations do not qualify as acceptance. Index signals and revised namespace matrix/signals are pending. Earlier Namespace12 results bind preserved earlier source. Legacy qualifier live use remains excluded pending its credential correction. No requirement or OpenSpec checkbox completes; progress remains 4/17.
+
+## RG-P0-PG-BIND-16 and Credentials15 native completion
+
+CORE-009/011/012 and HUB-024 receive [reviewed bind diagnostic evidence](../phase0/execution/postgres-bind-16/REPORT.md) and [corrected namespace execution evidence](../phase0/execution/postgres-credentials-15/native-review.json). Bind16 has40 passing synthetic checks and actual source-correlated denied probe provenance; qualification still fails with clean teardown. Credentials15 has128 passing namespace cases and both startup signal cleanup checks against its revised source. No credential-file tracing, mutation-phase signal, whole-process/no-egress, dependency or requirement acceptance is inferred. [Probe17](../phase0/execution/postgres-probe-17/PROPOSED-CONTRACT.md) awaits owner approval for a classification change while retaining unconditional bind denial. OpenSpec stays4/17.
+
+## RG-P0-PG-PROBE-17: approved classification and bounded index observations
+
+CORE-009/011/012 and HUB-024 receive [approved implementation and verification evidence](../phase0/execution/postgres-probe-17/REPORT.md). All actual binds remain denied; raw events and the narrow expected-denied disposition persist. The57-test suite and independent mutation audit pass after three coverage gaps are resolved. Normal execution records three positive cases and the exact async-flat finding; both post-extension-load signal checks pass with clean teardown. Independent live/source review passes. Index14 and Probe17 bounded scopes complete, but functional async-flat/dependency acceptance and OpenSpec3.3 remain withheld. Credentials18 is the separate next security-preserving correction. Progress stays4/17.
+
+## RG-P0-PG-CREDENTIALS-18: source correction verified; qualification blocked
+
+CORE-009/011/012 and HUB-024 receive [reviewed two-site credential correction and pin evidence](../phase0/execution/postgres-credentials-18/REPORT.md). All167 affected tests, three preflights and six unchanged historical provenance cases pass. New normal candidate run matches12/13 expected classifications, then fails managed stalled close at unchanged3s; clean shutdown and SIGTERM143 pass. SIGINT is pending and causation remains unverified. No lookup-prevention, full dependency or requirement acceptance is inferred. OpenSpec remains4/17.

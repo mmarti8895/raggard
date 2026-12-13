@@ -1,0 +1,138 @@
+{
+  "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/index.py --run /tmp/raggard-resume-02/pgdg16-namespace-index13-bind16-diagnostic",
+  "exit_code": 2,
+  "source_directory": "/tmp/raggard-resume-02/pgdg16-namespace-index13-bind16-diagnostic",
+  "copy_scope": "All top-level regular files, no database directory; original run retained",
+  "files": [
+    {
+      "path": "native/async_flat.case.json",
+      "bytes": 20192,
+      "sha256": "9f02d212b9e8dc22709be9ed80f5babeaf9370bb7b7605a069b4e3cb55f54e09"
+    },
+    {
+      "path": "native/async_hnsw.case.json",
+      "bytes": 23663,
+      "sha256": "054856eb9e3d8594861442ac62f0966d1d0fb9460be2d3509ba912f62861af69"
+    },
+    {
+      "path": "native/audit.json",
+      "bytes": 3782,
+      "sha256": "f370db694cab536de6ae0248383827f12350c0b992a8ba97d229ef45562c21a1"
+    },
+    {
+      "path": "native/cases-result.json",
+      "bytes": 124670,
+      "sha256": "11dbc0205c229e8115cdaad9833d6663ccca434833360638ab70c3393787d104"
+    },
+    {
+      "path": "native/child-verified.json",
+      "bytes": 703,
+      "sha256": "bd309bfd2669204d51ffebdbed7d7b282f9172218263a57082b12a3ccc5f1360"
+    },
+    {
+      "path": "native/evidence.json",
+      "bytes": 6983,
+      "sha256": "284a9c972be5949c82aedd0f9389d5d209401b7b331c4b81b371dcf7be50464b"
+    },
+    {
+      "path": "native/extension-creation.case.json",
+      "bytes": 14989,
+      "sha256": "375d41e177e77f44fe94cae24d1e671e5210952d3c9fe467f8bf2d22c4a70c30"
+    },
+    {
+      "path": "native/extension-loaded.json",
+      "bytes": 1748,
+      "sha256": "9660b0b0b5639255247f5a924f84dae51ceb370e5773188dc508cc88407042c1"
+    },
+    {
+      "path": "native/init.process.json",
+      "bytes": 1129,
+      "sha256": "13e4847b22ef5e7b6aa87d71eac3af538857c8bf7e48110db5c1713d98cb20eb"
+    },
+    {
+      "path": "native/init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/init.stdout",
+      "bytes": 1024,
+      "sha256": "ef3101ec56274a098f2917f602225674f4d7ddb4149431f76e97e16d71d36d05"
+    },
+    {
+      "path": "native/matrix-child.json",
+      "bytes": 50,
+      "sha256": "728c79936ab809206fdc1d68e1faa30342b8cb73fa737b7761ad047deff64271"
+    },
+    {
+      "path": "native/matrix.process.json",
+      "bytes": 816,
+      "sha256": "43d6ddd71ad538c294e9a4fbcf268c6c48ca2232a18a2de36bc66c3094f24e20"
+    },
+    {
+      "path": "native/matrix.stderr",
+      "bytes": 1044,
+      "sha256": "c3dad50e8ad4f7e2f98f6baafda8d644b9afd647e462446e6fde9e7aade3af85"
+    },
+    {
+      "path": "native/matrix.stdout",
+      "bytes": 294,
+      "sha256": "0a0edb4aaa7dc880d53acf39d4c3d0d4d69c6ff41f2080041b4ba025f01ad60e"
+    },
+    {
+      "path": "native/postgres.log",
+      "bytes": 1335,
+      "sha256": "78eb608c2318e61667b0cbb0a09778516d10b324e969eaa0549215fa1bb87e8a"
+    },
+    {
+      "path": "native/postmaster-binding.json",
+      "bytes": 333,
+      "sha256": "e108e95c45b2cb03526f8ee4008075cd1c2b12c84dbaccef1443e816b6c97f78"
+    },
+    {
+      "path": "native/server-ready.json",
+      "bytes": 561,
+      "sha256": "985c376075433e61d4c70015b6e492227d691fbb1c8bd3ae27b458f6f1b1b6a7"
+    },
+    {
+      "path": "native/start.process.json",
+      "bytes": 1408,
+      "sha256": "aa89584b198c963cb836fbebebc82e4cf6ff4ce865fad39bff62a58309401d56"
+    },
+    {
+      "path": "native/start.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/start.stdout",
+      "bytes": 52,
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+    },
+    {
+      "path": "native/stop.process.json",
+      "bytes": 808,
+      "sha256": "06ba608d2595ad3af21189503e011b55ecab813c56e3f96d5856695940e8be9b"
+    },
+    {
+      "path": "native/stop.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native/stop.stdout",
+      "bytes": 56,
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+    },
+    {
+      "path": "native/sync_flat.case.json",
+      "bytes": 21304,
+      "sha256": "a05826454a83232e0e812b41c7253de711b87099576854667089532308a1273b"
+    },
+    {
+      "path": "native/sync_hnsw.case.json",
+      "bytes": 22747,
+      "sha256": "043a0c21c71f6bbcea49ddb3adf6dfde6f50a3a998b37b9aba60a0827f81be32"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "initial_run_name_rejected": {
+    "chunk_id": "1006e2",
+    "wall_time_seconds": 0.026093194,
+    "exit_code": 1,
+    "original_token_count": 336,
+    "output": "Traceback (most recent call last):\n  File \"/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py\", line 370, in <module>\n    if __name__=='__main__':raise SystemExit(main())\n                                             ^^^^^^\n  File \"/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py\", line 367, in main\n    if args.preflight_only:return preflight(args.run)\n                                  ^^^^^^^^^^^^^^^^^^^\n  File \"/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py\", line 64, in preflight\n    proof,ns,profile=verify_entry(run_root)\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py\", line 58, in verify_entry\n    proof,ns=profile.verify_index(run_root)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index_profile.py\", line 369, in verify_index\n    _run(run_root)\n  File \"/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index_profile.py\", line 301, in _run\n    raise ValueError('Run must be a fresh index13 child of the historical evaluation root')\nValueError: Run must be a fresh index13 child of the historical evaluation root\n"
+  },
+  "corrected_run": "/tmp/raggard-resume-02/pgdg16-namespace-index13-bind16-diagnostic",
+  "corrected_preflight": {
+    "chunk_id": "efaa2b",
+    "wall_time_seconds": 1.184433223,
+    "exit_code": 0,
+    "original_token_count": 106,
+    "output": "{\"status\": \"verified_inputs_only\", \"tree_digest\": \"a970beaf96363cadaaf2ce15458cde792a3b4776eb682d8030826d3b9f1be6d3\", \"namespace\": {\"selection_sha256\": \"7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7\", \"snapshot_sha256\": \"a27f362c48b1cca3ce14130ddbe5271570e0417972f863b45567b116887987e2\", \"wheel_count\": 38, \"snapshot_members\": 1992, \"wheel_payload_members\": 1567, \"generated_bootstrap_execution\": false}}\n"
+  }
+}

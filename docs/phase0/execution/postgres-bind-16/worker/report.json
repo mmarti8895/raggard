@@ -1,0 +1,50 @@
+{
+  "task": "RG-P0-PG-BIND-16",
+  "status": "synthetic_verification_complete_pending_independent_review_and_native_diagnostic",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "methodology": "Pstack tdd; failing behavioral tests recorded before implementation",
+  "source_baseline_sha256": "ae6ac2c8c65cbce502cc59e8cbeafe6c1ce365eab5e1d5bc04de8570c5902b8d",
+  "red": {
+    "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-bind-16/worker/test_index.py",
+    "exit_code": 1,
+    "summary": "Ran 38 tests in 0.075s; FAILED (failures=3, errors=14)",
+    "expected_failures": [
+      "missing recorder API",
+      "early activation/server/import failures not finalized",
+      "missing separate audit.json",
+      "bootstrap check exception skipped sticky guard check"
+    ],
+    "note": "Captured with 38-test test file before two supplemental regression tests were added."
+  },
+  "green": {
+    "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-bind-16/worker/test_index.py",
+    "exit_code": 0,
+    "summary": "Ran 40 tests in 0.078s; OK"
+  },
+  "execution": "Synthetic stdlib tests only. Auto-reviewed escalation used because default sandbox denies socket creation. No PostgreSQL process, selected package execution, install, dependency fetch, or native evaluation run.",
+  "changes": [
+    "CaseGuard records at most four denied bind events and sixteen frames per event with explicit overflow flags",
+    "Exact socket type and primitive arguments only; fixed address/family labels; no arbitrary address/port values, locals, source lines, or exception text",
+    "Exact frame source allowlist and fixed unknown redaction; bounded known function identifiers",
+    "Sticky violation recorded before capture and preserved on BaseException in recorder",
+    "Outer finalization includes activation, server identity, fixture import/run and result writing; bootstrap check then independent audit write then guaranteed guard check"
+  ],
+  "limitations": [
+    "Frame names are unauthenticated diagnostic metadata, not code identity proof; arbitrary in-process code can forge co_filename",
+    "Unknown source files/functions are deliberately redacted and may limit attribution",
+    "Python audit cannot mediate native libpq operations; existing Unix DSN binding remains",
+    "Existing allowed-process and violation lists retain prior semantics; only new bind records and inspected frames are bounded",
+    "No live bind-origin attribution or index acceptance asserted; independent review and lead integration/source pinning are pending"
+  ],
+  "sha256": {
+    "index.py": "8ef069d17ede24a5c0b7c6863a7a59fce9e5fabd456855b7bf88fa6a6adce300",
+    "test_index.py": "31ba4a18addb2de9aa3a9775bab90ee764525e0560302748298ce715941bd8ae",
+    "red.log": "673ce6b86cfaf519b155684ab48e6112d061955fc4222bb5dabc76d3b0366a9a",
+    "green.log": "144a88bea2e2b647cf8aa5e876bcbf92d80c05b75e8f0ded529c1ae7b7135597"
+  }
+}

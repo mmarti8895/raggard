@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/usr/bin/prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=3056",
+    "--fsize=268435456",
+    "--",
+    "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/initdb",
+    "-D",
+    "/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/data",
+    "-L",
+    "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/share/postgresql/16",
+    "--no-locale",
+    "--encoding=UTF8",
+    "--auth-local=trust",
+    "--auth-host=reject",
+    "--username=raggard_eval",
+    "--data-checksums",
+    "--no-clean"
+  ],
+  "environment": {
+    "PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu"
+  },
+  "timeout_seconds": 15,
+  "pid": 2056308,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_limited": false,
+  "termination_sent": false,
+  "forced_kill": false,
+  "interruption_signal": null,
+  "stdout": "init.stdout",
+  "stderr": "init.stderr",
+  "process_group_alive": false,
+  "elapsed_seconds": 0.6464417859970126
+}

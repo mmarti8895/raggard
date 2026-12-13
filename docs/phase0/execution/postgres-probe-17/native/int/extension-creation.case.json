@@ -1,0 +1,636 @@
+{
+  "directories": [
+    {
+      "name": "BINDIR",
+      "setting": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin"
+    },
+    {
+      "name": "PKGLIBDIR",
+      "setting": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib"
+    },
+    {
+      "name": "SHAREDIR",
+      "setting": "/tmp/raggard-pg-index-13/runtime-prefix/usr/share/postgresql/16"
+    }
+  ],
+  "available": [
+    {
+      "name": "vector",
+      "version": "0.8.7"
+    }
+  ],
+  "catalog": {
+    "extension": {
+      "version": "0.8.7",
+      "schema": "rgidx_8e39ec173abb_ext",
+      "oid": 16385
+    },
+    "c_functions": [
+      {
+        "oid": 16387,
+        "proname": "vector_in",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16388,
+        "proname": "vector_out",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16389,
+        "proname": "vector_typmod_in",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16390,
+        "proname": "vector_recv",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16391,
+        "proname": "vector_send",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16393,
+        "proname": "l2_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16394,
+        "proname": "inner_product",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16395,
+        "proname": "cosine_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16396,
+        "proname": "l1_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16397,
+        "proname": "vector_dims",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16398,
+        "proname": "vector_norm",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16399,
+        "proname": "l2_normalize",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16400,
+        "proname": "binary_quantize",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16401,
+        "proname": "subvector",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16402,
+        "proname": "vector_add",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16403,
+        "proname": "vector_sub",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16404,
+        "proname": "vector_mul",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16405,
+        "proname": "vector_concat",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16406,
+        "proname": "vector_lt",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16407,
+        "proname": "vector_le",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16408,
+        "proname": "vector_eq",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16409,
+        "proname": "vector_ne",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16410,
+        "proname": "vector_ge",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16411,
+        "proname": "vector_gt",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16412,
+        "proname": "vector_cmp",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16413,
+        "proname": "vector_l2_squared_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16414,
+        "proname": "vector_negative_inner_product",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16415,
+        "proname": "vector_spherical_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16416,
+        "proname": "vector_accum",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16417,
+        "proname": "vector_avg",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16418,
+        "proname": "vector_combine",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16421,
+        "proname": "vector",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16422,
+        "proname": "array_to_vector",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16423,
+        "proname": "array_to_vector",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16424,
+        "proname": "array_to_vector",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16425,
+        "proname": "array_to_vector",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16426,
+        "proname": "vector_to_float4",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16447,
+        "proname": "ivfflathandler",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16449,
+        "proname": "hnswhandler",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16451,
+        "proname": "ivfflat_halfvec_support",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16452,
+        "proname": "ivfflat_bit_support",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16453,
+        "proname": "hnsw_halfvec_support",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16454,
+        "proname": "hnsw_bit_support",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16455,
+        "proname": "hnsw_sparsevec_support",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16500,
+        "proname": "halfvec_in",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16501,
+        "proname": "halfvec_out",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16502,
+        "proname": "halfvec_typmod_in",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16503,
+        "proname": "halfvec_recv",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16504,
+        "proname": "halfvec_send",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16506,
+        "proname": "l2_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16507,
+        "proname": "inner_product",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16508,
+        "proname": "cosine_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16509,
+        "proname": "l1_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16510,
+        "proname": "vector_dims",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16511,
+        "proname": "l2_norm",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16512,
+        "proname": "l2_normalize",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16513,
+        "proname": "binary_quantize",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16514,
+        "proname": "subvector",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16515,
+        "proname": "halfvec_add",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16516,
+        "proname": "halfvec_sub",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16517,
+        "proname": "halfvec_mul",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16518,
+        "proname": "halfvec_concat",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16519,
+        "proname": "halfvec_lt",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16520,
+        "proname": "halfvec_le",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16521,
+        "proname": "halfvec_eq",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16522,
+        "proname": "halfvec_ne",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16523,
+        "proname": "halfvec_ge",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16524,
+        "proname": "halfvec_gt",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16525,
+        "proname": "halfvec_cmp",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16526,
+        "proname": "halfvec_l2_squared_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16527,
+        "proname": "halfvec_negative_inner_product",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16528,
+        "proname": "halfvec_spherical_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16529,
+        "proname": "halfvec_accum",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16530,
+        "proname": "halfvec_avg",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16531,
+        "proname": "halfvec_combine",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16534,
+        "proname": "halfvec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16535,
+        "proname": "halfvec_to_vector",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16536,
+        "proname": "vector_to_halfvec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16537,
+        "proname": "array_to_halfvec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16538,
+        "proname": "array_to_halfvec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16539,
+        "proname": "array_to_halfvec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16540,
+        "proname": "array_to_halfvec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16541,
+        "proname": "halfvec_to_float4",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16614,
+        "proname": "hamming_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16615,
+        "proname": "jaccard_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16635,
+        "proname": "sparsevec_in",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16636,
+        "proname": "sparsevec_out",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16637,
+        "proname": "sparsevec_typmod_in",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16638,
+        "proname": "sparsevec_recv",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16639,
+        "proname": "sparsevec_send",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16641,
+        "proname": "l2_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16642,
+        "proname": "inner_product",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16643,
+        "proname": "cosine_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16644,
+        "proname": "l1_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16645,
+        "proname": "l2_norm",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16646,
+        "proname": "l2_normalize",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16647,
+        "proname": "sparsevec_lt",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16648,
+        "proname": "sparsevec_le",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16649,
+        "proname": "sparsevec_eq",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16650,
+        "proname": "sparsevec_ne",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16651,
+        "proname": "sparsevec_ge",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16652,
+        "proname": "sparsevec_gt",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16653,
+        "proname": "sparsevec_cmp",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16654,
+        "proname": "sparsevec_l2_squared_distance",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16655,
+        "proname": "sparsevec_negative_inner_product",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16656,
+        "proname": "sparsevec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16657,
+        "proname": "vector_to_sparsevec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16658,
+        "proname": "sparsevec_to_vector",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16659,
+        "proname": "halfvec_to_sparsevec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16660,
+        "proname": "sparsevec_to_halfvec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16661,
+        "proname": "array_to_sparsevec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16662,
+        "proname": "array_to_sparsevec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16663,
+        "proname": "array_to_sparsevec",
+        "probin": "$libdir/vector"
+      },
+      {
+        "oid": 16664,
+        "proname": "array_to_sparsevec",
+        "probin": "$libdir/vector"
+      }
+    ]
+  },
+  "backend": {
+    "stage": "extension_creation",
+    "server": {
+      "pid": 2146675,
+      "version": "160016",
+      "address": null,
+      "role": "raggard_eval",
+      "database": "postgres",
+      "data": "/tmp/raggard-resume-02/pgdg16-namespace-index13-probe17-int/data",
+      "port": "55436",
+      "listen": "",
+      "jit": "off"
+    },
+    "process": {
+      "pid": 2146675,
+      "start_ticks": "68589084",
+      "ppid": 2146431,
+      "uid": 1000,
+      "executable": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin/postgres",
+      "vector_maps": [
+        "71e00d6b7000-71e00d6be000 r--p 00000000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "71e00d6be000-71e00d6de000 r-xp 00007000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "71e00d6de000-71e00d6e5000 r--p 00027000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "71e00d6e5000-71e00d6e6000 r--p 0002e000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "71e00d6e6000-71e00d6e7000 rw-p 0002f000 fc:01 5940337                    /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so"
+      ],
+      "vector_identity": {
+        "path": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+        "sha256": "2662baf4d36ea56132b6305e3e69ac9877cf0fc1f750c72ba9bea181b53861dd",
+        "device": 64513,
+        "inode": 5940337
+      }
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "source_receipt_sha256": "38ec315471db016f8edbfb56db5c3191ed35a9a0ba0251af8ca43e5a25c1eff7",
+  "source_hashes": {
+    "evaluation/dependencies/postgres_controls/index_profile.py": "84676b59728421956b5b68949283c34d3c65125ae112906f718df59b9e6fddd7",
+    "evaluation/dependencies/postgres_controls/prepare_index.py": "107b0156277c1f8f962d3617688ee0c72da457cffad9878111b4f664fb08b25b",
+    "evaluation/dependencies/postgres_controls/test_index_profile.py": "848dcf9dc1ac96d10a9a6efbcb83d2d61051251cb547061fac1b1375165db7fd",
+    "evaluation/dependencies/postgres_controls/index.py": "ae6ac2c8c65cbce502cc59e8cbeafe6c1ce365eab5e1d5bc04de8570c5902b8d",
+    "evaluation/dependencies/postgres_controls/test_index.py": "992e68df78680bd96fd41a36c3633901d71a16b96529f5f3e000f27f5fc73db5",
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": "213c74966efcd02fb40f6dc1dc65c6a048b428e0259716d09921a57eb18a598c",
+    "evaluation/dependencies/test_postgres_index.py": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4",
+    "eval/manifests/postgresql-index-candidate.json": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7",
+    "evaluation/dependencies/postgres_controls/namespace.py": "2fb80ae0419d05e40eeb5004ba0d8240c70f961d27b853e614c5c97a56404db3",
+    "evaluation/dependencies/postgres_controls/test_namespace.py": "306b727fa5a5524d26371c0dcd86fc324cf595c3a5ed8750f4104aac54b5311b",
+    "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": "a94c7d793cc7a56fbeb203caa3f0a8d0bceb94e379098945b8390ebe09502c3d"
+  },
+  "enforced_pins": [
+    {
+      "source": "test_namespace_interruption.py",
+      "constant": "ENTRY_SHA256",
+      "target": "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/namespace.py",
+      "sha256": "2fb80ae0419d05e40eeb5004ba0d8240c70f961d27b853e614c5c97a56404db3"
+    },
+    {
+      "source": "index_profile.py",
+      "constant": "NAMESPACE_SHA",
+      "target": "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/namespace.py",
+      "sha256": "2fb80ae0419d05e40eeb5004ba0d8240c70f961d27b853e614c5c97a56404db3"
+    },
+    {
+      "source": "prepare_index.py",
+      "constant": "PROFILE_SHA",
+      "target": "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index_profile.py",
+      "sha256": "84676b59728421956b5b68949283c34d3c65125ae112906f718df59b9e6fddd7"
+    },
+    {
+      "source": "index.py",
+      "constant": "PROFILE_SHA",
+      "target": "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index_profile.py",
+      "sha256": "84676b59728421956b5b68949283c34d3c65125ae112906f718df59b9e6fddd7"
+    },
+    {
+      "source": "test_index_interruption.py",
+      "constant": "ENTRY_SHA256",
+      "target": "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py",
+      "sha256": "ae6ac2c8c65cbce502cc59e8cbeafe6c1ce365eab5e1d5bc04de8570c5902b8d"
+    },
+    {
+      "source": "index.py",
+      "constant": "FIXTURE_SHA",
+      "target": "/home/mars/Desktop/projects/raggard/evaluation/dependencies/test_postgres_index.py",
+      "sha256": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4"
+    },
+    {
+      "source": "index_profile.py",
+      "constant": "MANIFEST_SHA",
+      "target": "/home/mars/Desktop/projects/raggard/eval/manifests/postgresql-index-candidate.json",
+      "sha256": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7"
+    },
+    {
+      "source": "namespace.py",
+      "constant": "MANIFEST_SHA",
+      "target": "/home/mars/Desktop/projects/raggard/eval/manifests/postgresql-namespace-candidate.json",
+      "sha256": "2287c1b7c544e49680564565ad5ab2a08128ba58922d9ab8f630cea98248e686"
+    }
+  ],
+  "unchanged_original_sources": {
+    "evaluation/dependencies/postgres_controls/qualify.py": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+    "evaluation/dependencies/postgres_controls/test_qualify.py": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db",
+    "evaluation/dependencies/postgres_controls/historical_tests.py": "864465fc9436b8de0e026f7ac0011c654c35e16d8f488e994404f882f7b4932f",
+    "evaluation/dependencies/postgres_controls/test_historical_tests.py": "5419dff9f416696338ad11e3b0029fe10fec879d04482c4401cd9c3750e27405",
+    "evaluation/dependencies/test_postgres_namespace.py": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9",
+    "evaluation/dependencies/test_postgres_index.py": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4",
+    "eval/manifests/postgresql-index-candidate.json": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7"
+  },
+  "namespace_activation_and_entry_verification_unchanged": true,
+  "scope": "AST/hash reads only; no imports, credential reads or native execution."
+}

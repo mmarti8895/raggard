@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=3304",
+    "--fsize=268435456",
+    "--",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/qualify.py",
+    "--profile",
+    "pgdg16-alias",
+    "--native-root",
+    "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root",
+    "--native-manifest",
+    "eval/manifests/postgresql-pgdg16-alias.json",
+    "--wheel-directory",
+    "/tmp/raggard-pg-profile-03/wheels",
+    "--python-environment",
+    "/tmp/raggard-pg-profile-03/venv",
+    "--stalled-child",
+    "/tmp/raggard-resume-05/pg-lab/credentials18-main/stalled-unclosed"
+  ],
+  "environment": {
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/bin:/bin"
+  },
+  "exit_code": -15,
+  "output_limited": false,
+  "seconds": 3.02,
+  "stderr": "stalled-unclosed.stderr",
+  "stderr_sha256": "4ba9d3a37aa451f15d732ba7f3b43137045666f109ef3e28ffda2d460b719a17",
+  "stdout": "stalled-unclosed.stdout",
+  "stdout_sha256": "caf48859fa273f387108db271141ba473c2cb1d0ff07000c93ec91887b273698",
+  "timed_out": true
+}

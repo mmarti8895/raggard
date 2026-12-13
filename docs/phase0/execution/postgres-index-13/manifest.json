@@ -1,0 +1,156 @@
+{
+  "task": "RG-P0-PG-INDEX-13",
+  "status": "preparation_complete_runtime_unverified",
+  "files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 8706,
+      "sha256": "3fd5a7987c569415375313d64bcbf1192559a3c93761eb9f1eac0e11fd913ac9"
+    },
+    {
+      "path": "acquisition-followup.json",
+      "bytes": 617,
+      "sha256": "83157db7b343d9edd6df074fd06a97375cdcb7d3a6cd5c6cabdabd6d70023cea"
+    },
+    {
+      "path": "acquisition.json",
+      "bytes": 1924,
+      "sha256": "800f11809a627a2c3a1c322a61aafebf17cbdaeb713958c936fc24a1ec44203f"
+    },
+    {
+      "path": "archive-inventory.json",
+      "bytes": 24706,
+      "sha256": "ec71657eca42d3b8fae0d27ec9f08ec589c1cbad16ee88c7b033dfa52d1e3531"
+    },
+    {
+      "path": "archive-verification.json",
+      "bytes": 329,
+      "sha256": "0fcbd7b8e784193b223531b71ed380451a9c094cc5574d4ffe4f43110fe16adf"
+    },
+    {
+      "path": "assess.py",
+      "bytes": 5127,
+      "sha256": "c14d2a636ffc9de2344ee817dd2c0f47cf197f533eb7eeefa99a536a17320376"
+    },
+    {
+      "path": "design/ENTRY-DESIGN.md",
+      "bytes": 32838,
+      "sha256": "259e0c99af6571170179a269ea19be5707e5215f000957a87d16d32d637a7289"
+    },
+    {
+      "path": "design/manifest.json",
+      "bytes": 598,
+      "sha256": "59b822c3fd9b8cd9f83d8894395e1e3b3a7774e80616528469f12ac7315255d5"
+    },
+    {
+      "path": "evidence.json",
+      "bytes": 15178,
+      "sha256": "4ed231507d8057af5ec498da46cb2c836632ed0bfce163a60a1719bea4a99be8"
+    },
+    {
+      "path": "proposed-contract.md",
+      "bytes": 4499,
+      "sha256": "4b056f7a7469c765f9c14923cdd264cdb5fb3be536e0cc4bbda130854b760d31"
+    },
+    {
+      "path": "readelf.json",
+      "bytes": 11351,
+      "sha256": "82495e6aff7f6bd8c5f3c75c1bbec44ac168b6f34f1adaa29f8daa48e0f13ca5"
+    },
+    {
+      "path": "reviewer/README.md.gz",
+      "bytes": 12272,
+      "sha256": "cc431d59730d9e58ec4398035119dcca7db898f540d57119f295464a60af6888"
+    },
+    {
+      "path": "reviewer/advisory-observations.json",
+      "bytes": 2504,
+      "sha256": "7c8125c4ca59548e6bbb91ead263da1bb8705946c2a3eca676cd9bbb8c1c4d61"
+    },
+    {
+      "path": "reviewer/artifact-audit.json",
+      "bytes": 2141,
+      "sha256": "2eb442993a07873e56512d53bd12b848c73dd8fb4cdccc1a818301b4e91bde50"
+    },
+    {
+      "path": "reviewer/changelog.Debian.gz",
+      "bytes": 2122,
+      "sha256": "07e39c3828f85d310fcb69f3e9f919d6ec4e77ab0d17615e3c14b060dcf3e2aa"
+    },
+    {
+      "path": "reviewer/copyright",
+      "bytes": 1442,
+      "sha256": "8476ec409c0e342c86141a795c72c6c475d2e50470d9fc7e209567fc78737c8d"
+    },
+    {
+      "path": "reviewer/design-recheck.json",
+      "bytes": 4712,
+      "sha256": "4c7f4dc57729545bcf89eb164a39733dec0e3fcfb32a56adddd3cad86be27077"
+    },
+    {
+      "path": "reviewer/gpgv.stderr",
+      "bytes": 183,
+      "sha256": "d5d3aedabcea4ead302389664bd4c1a12b0c674513a9dbd9619a7ef5f5ca4402"
+    },
+    {
+      "path": "reviewer/gpgv.stdout",
+      "bytes": 348,
+      "sha256": "2e31e4cda89f2d8e50bae80fc04e7fb1d4e9453b8148a5393d67dc6202d15487"
+    },
+    {
+      "path": "reviewer/readelf.txt",
+      "bytes": 10893,
+      "sha256": "42e34d03af6c8ed5199991e5e66b0894d9f916b0ef9e2f8a2dd06b735a1b088c"
+    },
+    {
+      "path": "reviewer/review.json",
+      "bytes": 4433,
+      "sha256": "d0a878d8bf3de6b3cc1cd77de24d28bb27452de465738d10d994ccb3bbb99f49"
+    },
+    {
+      "path": "reviewer/review_artifact.py",
+      "bytes": 6365,
+      "sha256": "00b4265bf29c5dbb6a888a8bfd7a8d8fda09f3e92eea26fb178adf9ec67da82d"
+    },
+    {
+      "path": "specialist/REPORT.md",
+      "bytes": 6794,
+      "sha256": "613e3689de36fab1f4ffbd66a7d26f8e9e6c758cf501c72f778f6935454e2321"
+    },
+    {
+      "path": "specialist/acquisition-followup.json",
+      "bytes": 617,
+      "sha256": "83157db7b343d9edd6df074fd06a97375cdcb7d3a6cd5c6cabdabd6d70023cea"
+    },
+    {
+      "path": "specialist/assess.py",
+      "bytes": 5127,
+      "sha256": "c14d2a636ffc9de2344ee817dd2c0f47cf197f533eb7eeefa99a536a17320376"
+    },
+    {
+      "path": "specialist/evidence.json",
+      "bytes": 15178,
+      "sha256": "4ed231507d8057af5ec498da46cb2c836632ed0bfce163a60a1719bea4a99be8"
+    },
+    {
+      "path": "specialist/proposed-contract.md",
+      "bytes": 4499,
+      "sha256": "4b056f7a7469c765f9c14923cdd264cdb5fb3be536e0cc4bbda130854b760d31"
+    },
+    {
+      "path": "specialist/specialist-manifest.json",
+      "bytes": 522,
+      "sha256": "019f109b56ac2558eac0e3d5f37c775ab6eeb743525c61edba5a1f3df5f47849"
+    },
+    {
+      "path": "specialist-manifest.json",
+      "bytes": 522,
+      "sha256": "019f109b56ac2558eac0e3d5f37c775ab6eeb743525c61edba5a1f3df5f47849"
+    },
+    {
+      "path": "task.json",
+      "bytes": 1757,
+      "sha256": "35d1153a8b27e11d8bebfe5a27b788b04d0ae2087d5d07bdcd35d3cd647cb9da"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "task": "RG-P0-PG-INDEX-14-PROFILE",
+  "verdict": "PASS frozen profile/builder review for lead data-only preparation after integration checks. Native runtime entry remains a separate pending review.",
+  "source_hashes": {
+    "index_profile.py": "c19f8cbf60ac14caa2ebece0930b14a40f6ee0c86a734c9133464849e358082d",
+    "prepare_index.py": "9cd8d74720a7727883c4af0e7fddd7fce54c65d64448b509d9c1d31d87937f41",
+    "test_index_profile.py": "7742eb0d2fd832cdee7df77059b11a4e669ad679146576f637247fc2db9962eb",
+    "postgresql-index-candidate.json": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7"
+  },
+  "design_sha256": "259e0c99af6571170179a269ea19be5707e5215f000957a87d16d32d637a7289",
+  "synthetic_tests": {
+    "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-index-14/profile/test_index_profile.py",
+    "tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 0.244,
+    "exit_code": 0
+  },
+  "checks": [
+    {
+      "check": "Source graph",
+      "status": "PASS",
+      "evidence": "Builder authenticates profile before import; profile authenticates manifest and original namespace before import; manifest holds data references only. Detached handoff is not runtime authority."
+    },
+    {
+      "check": "Complete provenance before proof",
+      "status": "PASS",
+      "evidence": "_inputs verifies unchanged namespace/native/Python base, exact archive references, both control/data inventories, entry-point records and canonical union digest. verify_index verifies the finished exact tree before returning distinct VerifiedIndex containing authentic base."
+    },
+    {
+      "check": "Exact directories, collisions and links",
+      "status": "PASS",
+      "evidence": "Every actual path is enumerated; required ancestors are directories, all non-directory overlaps reject, shared directories must match. Escaping/absolute/cyclic/unapproved dangling links reject. Single retained README.Debian.gz link exception is exact path/target; no wildcard exception."
+    },
+    {
+      "check": "Exclusive preparation",
+      "status": "PASS",
+      "evidence": "Source tree and payload bodies checked before destination mkdir; existing root refuses overwrite; new regular files use xb, symlinks preserved, no hardlinks created; destination checked then full input verification repeated. Failed preparation retains evidence without deleting inputs."
+    },
+    {
+      "check": "Root policy",
+      "status": "PASS",
+      "evidence": "Original root0755 is independently checked; new root0700 is explicit separate policy and digest input. Existing child run directory0700 may be verified; runtime parent must enforce fresh initial run as designed."
+    },
+    {
+      "check": "Real inputs without preparation",
+      "status": "PASS",
+      "evidence": "input-verification.json: authentic base1945 plus extension70 yields2015 non-directory members and211 directories, canonical digest a970beaf96363cadaaf2ce15458cde792a3b4776eb682d8030826d3b9f1be6d3;38-wheel/1992-member namespace proof. No selected modules or libpq/vector mappings; combined prefix and review run absent."
+    }
+  ],
+  "findings": [],
+  "integration_note": "Lead plans deleting only the synthetic test module's first docstring. This reviewed test hash will then differ; record the integrated test hash and rerun tests. Production profile/builder/manifest hashes must remain as reviewed unless separately re-reviewed.",
+  "limits": [
+    "Reviewed operator-invoked source is a trusted root; a Python dataclass/type is not an adversarial capability boundary.",
+    "Host interpreter, parser and descendants are trusted; no concurrent same-user mutation is assumed.",
+    "Real prefix preparation has not been performed by this reviewer; runtime relocation/native behavior remain unobserved.",
+    "No runtime execution, dependency adoption, full advisory clearance or OS sandbox claim."
+  ],
+  "scope": "Read-only source review,23 synthetic tests, and data-only verification of existing artifacts. Wrote only reviewer scratch receipts; no real prefix creation, selected activation, candidate execution, install/build or repository changes."
+}

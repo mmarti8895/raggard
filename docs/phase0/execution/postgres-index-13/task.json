@@ -13,13 +13,14 @@
   "dependencies": [
     "RG-P0-PG-NAMESPACE-12"
   ],
-  "status": "in_progress",
+  "status": "complete",
   "scope": [
     "Read-only exact selected adapter source correspondence for index setup issue",
-    "Prepare bounded synthetic index contract and identify exact pgvector candidate provenance"
+    "Prepare bounded synthetic index contract and identify exact pgvector candidate provenance",
+    "Acquire and statically inspect the exact recorded-version archive as data after signed-index hash verification; never install or execute it"
   ],
   "non_goals": [
-    "No native execution, installation, source build, dependency upgrade or modification of existing exact-tree profiles",
+    "No candidate native execution, installation, source build, dependency upgrade or modification of existing exact-tree profiles",
     "No product implementation, paid calls or performance/security acceptance"
   ],
   "ownership": "Read-only specialist investigates with scratch-only evidence; lead owns repository persistence.",
@@ -33,5 +34,14 @@
     "Primary-source lookups for exact recorded candidate if needed",
     "Independent review and planning/OpenSpec validation"
   ],
-  "completion_evidence": []
+  "completion_evidence": [
+    "REPORT.md",
+    "acquisition.json",
+    "archive-verification.json",
+    "archive-inventory.json",
+    "reviewer/artifact-audit.json",
+    "reviewer/review.json",
+    "reviewer/design-recheck.json",
+    "design/ENTRY-DESIGN.md"
+  ]
 }

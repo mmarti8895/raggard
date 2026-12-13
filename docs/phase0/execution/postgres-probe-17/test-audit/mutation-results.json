@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "returncode": 0,
+    "summary": "_four_public_calls_continue_after_exact_async_finding (__main__.PublicFlowChecks.test_all_four_public_calls_continue_after_exact_async_finding) ... ok\n\n----------------------------------------------------------------------\nRan 54 tests in 0.573s\n\nOK\n",
+    "command": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-probe-17/test-audit/baseline/test_index.py"
+    ]
+  },
+  "allow_external_transitive_origin": {
+    "returncode": 0,
+    "summary": "_four_public_calls_continue_after_exact_async_finding (__main__.PublicFlowChecks.test_all_four_public_calls_continue_after_exact_async_finding) ... ok\n\n----------------------------------------------------------------------\nRan 54 tests in 0.673s\n\nOK\n",
+    "command": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-probe-17/test-audit/allow_external_transitive_origin/test_index.py"
+    ]
+  },
+  "skip_site_transitive_digest": {
+    "returncode": 0,
+    "summary": "_four_public_calls_continue_after_exact_async_finding (__main__.PublicFlowChecks.test_all_four_public_calls_continue_after_exact_async_finding) ... ok\n\n----------------------------------------------------------------------\nRan 54 tests in 0.509s\n\nOK\n",
+    "command": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-probe-17/test-audit/skip_site_transitive_digest/test_index.py"
+    ]
+  },
+  "accept_closed_socket": {
+    "returncode": 0,
+    "summary": "_four_public_calls_continue_after_exact_async_finding (__main__.PublicFlowChecks.test_all_four_public_calls_continue_after_exact_async_finding) ... ok\n\n----------------------------------------------------------------------\nRan 54 tests in 0.541s\n\nOK\n",
+    "command": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-probe-17/test-audit/accept_closed_socket/test_index.py"
+    ]
+  },
+  "allow_bind_event": {
+    "returncode": 1,
+    "summary": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Expected denied probe did not complete exactly\n\n\n----------------------------------------------------------------------\nRan 54 tests in 0.604s\n\nFAILED (failures=17, errors=9)\n",
+    "command": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-probe-17/test-audit/allow_bind_event/test_index.py"
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "task": "RG-P0-PG-PROBE-17",
+  "verdict": "PASS_NORMAL_OBSERVATION_ACCEPTANCE_WITHHELD",
+  "material_findings": [],
+  "run": "/tmp/raggard-resume-02/pgdg16-namespace-index13-probe17-main",
+  "source_hash_matches": {
+    "evaluation/dependencies/postgres_controls/index_profile.py": true,
+    "evaluation/dependencies/postgres_controls/prepare_index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index_profile.py": true,
+    "evaluation/dependencies/postgres_controls/index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": true,
+    "evaluation/dependencies/test_postgres_index.py": true,
+    "eval/manifests/postgresql-index-candidate.json": true,
+    "evaluation/dependencies/postgres_controls/namespace.py": true,
+    "evaluation/dependencies/postgres_controls/test_namespace.py": true,
+    "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": true
+  },
+  "entry_sha256": "24c7a50250e44612614211202ea2caf4941e1727e4b1ab68ed79bd18558e7ee6",
+  "probe_initialization": {
+    "state": "COMPLETE",
+    "disposition": "expected_denied",
+    "module": "urllib3.util.connection",
+    "source": "site/urllib3/util/connection.py",
+    "source_sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+    "has_ipv6": false,
+    "bind_event_index": 0
+  },
+  "raw_violations": [
+    "socket.bind"
+  ],
+  "initial_final_embedded_audit_identical": true,
+  "frames_retained": 16,
+  "frames_truncated": true,
+  "capture_failed": false,
+  "event_overflow": false,
+  "matrix_exit_code": 0,
+  "matrix_elapsed_seconds": 7.370403178996639,
+  "parent_status": "observations_complete_with_dependency_finding",
+  "parent_exit_code_evidence": "Lead reported0; receipt status and reviewed return contract consistent. No independent parent process wrapper receipt inspected.",
+  "classifications": {
+    "sync_flat": "positive",
+    "sync_hnsw": "positive",
+    "async_flat": "dependency_finding",
+    "async_hnsw": "positive"
+  },
+  "async_flat_exception": {
+    "type": "ValueError",
+    "message": "Invalid index_type for pgvector: flat",
+    "frames": [
+      {
+        "file": "/home/mars/Desktop/projects/raggard/evaluation/dependencies/test_postgres_index.py",
+        "line": 204,
+        "function": "cases"
+      },
+      {
+        "file": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/store/postgres/aio.py",
+        "line": 285,
+        "function": "setup",
+        "migration": 2,
+        "index_type": "flat"
+      }
+    ]
+  },
+  "shutdown": {
+    "pidfile_absent": true,
+    "postgres_socket_absent": true,
+    "owned_process_absent": true,
+    "forced_kill_absent": true,
+    "command_cleanup_errors_absent": true,
+    "matrix_process_groups_absent": true
+  },
+  "current_absence_checks": {
+    "pidfile": true,
+    "socket": true,
+    "postmaster_pid": true,
+    "matrix_pid": true
+  },
+  "receipt_consistency": "All four process receipts equal evidence command rows; case receipts equal combined result; initial/final/embedded audit identical; child identities and tree digests agree.",
+  "evidence_sha256": {
+    "stop.process.json": "4561c4a41f4a363f0356cf64f868f4580606b29fc50e3c407b092d67a1dff4aa",
+    "async_flat.case.json": "442941c72c9c51446b4a76748d3eb2c4d84ee4e79b564128287b00f2ab90b9b2",
+    "init.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence.json": "ab2858127bb9334264a5ccc1ab18c455467923ab5984ab01687639ffebd9421f",
+    "sync_flat.case.json": "79bcfc55f8749d12854237661a2380046296559672c75ede13517186dd32c241",
+    "init.process.json": "cf93eb0d7efebe9fc6753d4602f7a29fb76acaf4af815c8c111fff47091f61ec",
+    "postmaster-binding.json": "6586837e850404e282d76411220ea10a6a41969712d64273f914a8b1c94f4bc0",
+    "server-ready.json": "ce65c5a9d06124e590ca832aa77710e4ac9385ca95ffd1fdcec54a4ab313ef84",
+    "matrix.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "extension-loaded.json": "11b03390fcf5dd70a866e8f860b7f667c05ffb9a4ea69191e10a142fe815ee20",
+    "init.stdout": "d37acdadbc6dffc936a921ff2e18b819a19b923df28ebc6f1a31defd532a3778",
+    "stop.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "start.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "matrix.process.json": "322a501b4fb2bf19c02a9a61910a4c82503c972e5e5d063bff8a80ec5402bc72",
+    "stop.stdout": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+    "extension-creation.case.json": "b18250dc2d8c5faabe903639fb19df6af51ae132c1a4be7e7021a230f4e234d1",
+    "postgres.log": "2f832a7c996ceef9a73c80ec3dc7d0126f599a5e12f17d5608af08d6ee8deebf",
+    "start.process.json": "ade26660d766a613ae6276ac9ed2078b99fa84281e5b33fe05ec14cfb8f79137",
+    "matrix-child.json": "40ce71d824bb5acd3f8f68d00592737229eaeba1879d799e3940c09edc784ad6",
+    "probe-initialization.json": "c98822b95810fd410d4889e57206e0089ae54096de94783a47b440d6454a5e9c",
+    "child-verified.json": "0b0dbcca8c196adc12bf73f7d7104cb79528e883008289e243161dc88b078a61",
+    "cases-result.json": "830bfd27cce1c1485236cd56471d4a30e3e4a4a97ea7cd69b06f5e7c6aeb4d4c",
+    "audit.json": "c98822b95810fd410d4889e57206e0089ae54096de94783a47b440d6454a5e9c",
+    "async_hnsw.case.json": "ed1ba170c6c42c358ac22a7931f6f0ef4cac616a56768294daa49756689aee71",
+    "matrix.stdout": "0a0edb4aaa7dc880d53acf39d4c3d0d4d69c6ff41f2080041b4ba025f01ad60e",
+    "start.stdout": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+    "sync_hnsw.case.json": "37f1f646d2d387ada2fdc3629eab779479e39e4b2ab934e006c3e5a84cd8d53b"
+  },
+  "limits": [
+    "All actual binds remain denied; one attempted bind is explicitly classified expected_denied. This is not zero attempted binds.",
+    "Nearest two frames present; sixteen frames retained with truncation, so no full outer-import-chain claim. Metadata is corroboration under trusted-host/runner/static-input assumptions, not hostile-code identity.",
+    "No selected dependency imports, native reruns, database or credential access performed by reviewer. Source receipt hashes and selected probe file rechecked; full native artifact tree not independently rehashed.",
+    "Audit cannot mediate native libpq socket activity; no whole-process/no-egress or general sandbox claim.",
+    "Three positive observations do not resolve async-flat incompatibility or establish full dependency/functional acceptance, performance superiority or production readiness.",
+    "Signal observations pending lead completion notice; no claim about interruption until reviewed separately."
+  ]
+}

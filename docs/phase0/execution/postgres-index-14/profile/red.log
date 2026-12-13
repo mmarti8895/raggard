@@ -1,0 +1,241 @@
+EEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_archive_rejects_duplicate_special_setid_and_escaping_members (__main__.IndexProfileBoundary.test_archive_rejects_duplicate_special_setid_and_escaping_members) (entries=[('.', 'directory', 493, b''), ('usr', 'directory', 493, b''), ('usr/vector', 'regular', 420, b'inert vector bytes'), ('usr/vector', 'regular', 420, b'inert vector bytes')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 98, in test_archive_rejects_duplicate_special_setid_and_escaping_members
+    p._parse_tar(archive(entries))
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_archive_rejects_duplicate_special_setid_and_escaping_members (__main__.IndexProfileBoundary.test_archive_rejects_duplicate_special_setid_and_escaping_members) (entries=[('.', 'directory', 493, b''), ('usr', 'directory', 493, b''), ('usr/vector', 'regular', 420, b'inert vector bytes'), ('usr/fifo', 'special', 420, b'')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 98, in test_archive_rejects_duplicate_special_setid_and_escaping_members
+    p._parse_tar(archive(entries))
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_archive_rejects_duplicate_special_setid_and_escaping_members (__main__.IndexProfileBoundary.test_archive_rejects_duplicate_special_setid_and_escaping_members) (entries=[('.', 'directory', 493, b''), ('bad', 'regular', 2541, b'x')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 98, in test_archive_rejects_duplicate_special_setid_and_escaping_members
+    p._parse_tar(archive(entries))
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_archive_rejects_duplicate_special_setid_and_escaping_members (__main__.IndexProfileBoundary.test_archive_rejects_duplicate_special_setid_and_escaping_members) (entries=[('../escape', 'regular', 420, b'x')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 98, in test_archive_rejects_duplicate_special_setid_and_escaping_members
+    p._parse_tar(archive(entries))
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_archive_rejects_duplicate_special_setid_and_escaping_members (__main__.IndexProfileBoundary.test_archive_rejects_duplicate_special_setid_and_escaping_members) (entries=[('/absolute', 'regular', 420, b'x')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 98, in test_archive_rejects_duplicate_special_setid_and_escaping_members
+    p._parse_tar(archive(entries))
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_archive_rejects_duplicate_special_setid_and_escaping_members (__main__.IndexProfileBoundary.test_archive_rejects_duplicate_special_setid_and_escaping_members) (entries=[('usr//odd', 'regular', 420, b'x')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 98, in test_archive_rejects_duplicate_special_setid_and_escaping_members
+    p._parse_tar(archive(entries))
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_archive_rejects_duplicate_special_setid_and_escaping_members (__main__.IndexProfileBoundary.test_archive_rejects_duplicate_special_setid_and_escaping_members) (entries=[('alias', 'symlink', 511, '/etc/passwd')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 98, in test_archive_rejects_duplicate_special_setid_and_escaping_members
+    p._parse_tar(archive(entries))
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_archive_rejects_duplicate_special_setid_and_escaping_members (__main__.IndexProfileBoundary.test_archive_rejects_duplicate_special_setid_and_escaping_members) (entries=[('alias', 'symlink', 511, '../escape')])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 98, in test_archive_rejects_duplicate_special_setid_and_escaping_members
+    p._parse_tar(archive(entries))
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_artifact_reader_rejects_forgery_symlink_and_setid (__main__.IndexProfileBoundary.test_artifact_reader_rejects_forgery_symlink_and_setid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 152, in test_artifact_reader_rejects_forgery_symlink_and_setid
+    self.assertEqual(p._read(target, digest(b'{}')), b'{}')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 6, in _read
+    raise NotImplementedError('Artifact verification is not implemented')
+NotImplementedError: Artifact verification is not implemented
+
+======================================================================
+ERROR: test_copy_rejects_changed_source_before_destination_creation (__main__.IndexProfileBoundary.test_copy_rejects_changed_source_before_destination_creation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 143, in test_copy_rejects_changed_source_before_destination_creation
+    base, extension, payload, _ = self.inputs()
+                                  ^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 59, in inputs
+    base, _ = p._parse_tar(archive(self.base_entries))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_existing_destination_is_never_overwritten (__main__.IndexProfileBoundary.test_existing_destination_is_never_overwritten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 79, in test_existing_destination_is_never_overwritten
+    base, extension, payload, _ = self.inputs()
+                                  ^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 59, in inputs
+    base, _ = p._parse_tar(archive(self.base_entries))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_merge_rejects_file_collisions_and_directory_conflicts (__main__.IndexProfileBoundary.test_merge_rejects_file_collisions_and_directory_conflicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 101, in test_merge_rejects_file_collisions_and_directory_conflicts
+    base, _, _, _ = self.inputs()
+                    ^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 59, in inputs
+    base, _ = p._parse_tar(archive(self.base_entries))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_missing_ancestor_and_symlink_ancestor_rejected (__main__.IndexProfileBoundary.test_missing_ancestor_and_symlink_ancestor_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 112, in test_missing_ancestor_and_symlink_ancestor_rejected
+    records, _ = p._parse_tar(archive(entries))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_native_environment_requires_proof_type (__main__.IndexProfileBoundary.test_native_environment_requires_proof_type)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 172, in test_native_environment_requires_proof_type
+    p.index_native_environment(object())
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 15, in index_native_environment
+    raise NotImplementedError('Index environment is not implemented')
+NotImplementedError: Index environment is not implemented
+
+======================================================================
+ERROR: test_public_verification_rejects_wrong_run_before_input_access (__main__.IndexProfileBoundary.test_public_verification_rejects_wrong_run_before_input_access) (run=PosixPath('/tmp/wrong'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 168, in test_public_verification_rejects_wrong_run_before_input_access
+    p.verify_index(run)
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 12, in verify_index
+    raise NotImplementedError('Index verification is not implemented')
+NotImplementedError: Index verification is not implemented
+
+======================================================================
+ERROR: test_public_verification_rejects_wrong_run_before_input_access (__main__.IndexProfileBoundary.test_public_verification_rejects_wrong_run_before_input_access) (run=PosixPath('/tmp/raggard-resume-02/pgdg16-namespace-other'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 168, in test_public_verification_rejects_wrong_run_before_input_access
+    p.verify_index(run)
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 12, in verify_index
+    raise NotImplementedError('Index verification is not implemented')
+NotImplementedError: Index verification is not implemented
+
+======================================================================
+ERROR: test_public_verification_rejects_wrong_run_before_input_access (__main__.IndexProfileBoundary.test_public_verification_rejects_wrong_run_before_input_access) (run=PosixPath('relative'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 168, in test_public_verification_rejects_wrong_run_before_input_access
+    p.verify_index(run)
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 12, in verify_index
+    raise NotImplementedError('Index verification is not implemented')
+NotImplementedError: Index verification is not implemented
+
+======================================================================
+ERROR: test_public_verification_rejects_wrong_run_before_input_access (__main__.IndexProfileBoundary.test_public_verification_rejects_wrong_run_before_input_access) (run=PosixPath('/tmp/raggard-resume-02/pgdg16-namespace-index13-'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 168, in test_public_verification_rejects_wrong_run_before_input_access
+    p.verify_index(run)
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 12, in verify_index
+    raise NotImplementedError('Index verification is not implemented')
+NotImplementedError: Index verification is not implemented
+
+======================================================================
+ERROR: test_tree_rejects_special_setid_wrong_ownership_and_root_mode (__main__.IndexProfileBoundary.test_tree_rejects_special_setid_wrong_ownership_and_root_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 130, in test_tree_rejects_special_setid_wrong_ownership_and_root_mode
+    base, extension, payload, combined = self.inputs()
+                                         ^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 59, in inputs
+    base, _ = p._parse_tar(archive(self.base_entries))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_tree_rejects_wrong_bytes_mode_extra_directory_and_missing_member (__main__.IndexProfileBoundary.test_tree_rejects_wrong_bytes_mode_extra_directory_and_missing_member)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 117, in test_tree_rejects_wrong_bytes_mode_extra_directory_and_missing_member
+    base, extension, payload, combined = self.inputs()
+                                         ^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 59, in inputs
+    base, _ = p._parse_tar(archive(self.base_entries))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+======================================================================
+ERROR: test_valid_copy_preserves_alias_bytes_and_disjoint_union (__main__.IndexProfileBoundary.test_valid_copy_preserves_alias_bytes_and_disjoint_union)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 69, in test_valid_copy_preserves_alias_bytes_and_disjoint_union
+    base, extension, payload, combined = self.inputs()
+                                         ^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/test_index_profile.py", line 59, in inputs
+    base, _ = p._parse_tar(archive(self.base_entries))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-index-14/profile/index_profile.py", line 3, in _parse_tar
+    raise NotImplementedError('Combined-prefix archive verification is not implemented')
+NotImplementedError: Combined-prefix archive verification is not implemented
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.019s
+
+FAILED (errors=21)

@@ -1,0 +1,72 @@
+{
+  "task": "RG-P0-PG-INDEX-14-RUNTIME",
+  "verdict": "PASS security/code review for lead bounded execution after remaining independent fixture review and integration prerequisites pass",
+  "reviewed_sources": {
+    "index.py": "e76fc265b2f102e54217fa8fc68135baef55182def7d20f0c5b0ef8c01f62bfb",
+    "test_index.py": "fa09ce245b1a8cf8beb4fd8c5232751872541db457457bfbf60775969f2ec916",
+    "test_index_interruption.py": "4de38725f0046644cfb625abb537c69aded6c4206dc9f7ed241912a0cbdda9d4",
+    "test_postgres_index.py": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4"
+  },
+  "source_receipt": "docs/phase0/execution/postgres-index-14/source-receipt.json",
+  "tests": {
+    "integrated_inert_suite": {
+      "tests": 24,
+      "errors": 0,
+      "failures": 0,
+      "exit_code": 0,
+      "seconds": 0.029
+    },
+    "independent_guard_checks": {
+      "positive_templates": 4,
+      "negative_sticky_events": 11,
+      "exit_code": 0,
+      "receipt": "guard-results.json"
+    }
+  },
+  "checks": [
+    {
+      "boundary": "Bootstrap/provenance",
+      "result": "PASS",
+      "evidence": "Clean pinned host checked before profile import; exact profile/fixture digests; profile proof before activation; full repeat in case child and observer; parent source continuity before child launch; acyclic pins match detached receipt."
+    },
+    {
+      "boundary": "Native/backend identity",
+      "result": "PASS",
+      "evidence": "Combined executable, postmaster binding, private socket/server settings, backend UID/PPID/PID/start identity, extension mapping absolute path/device/inode/hash and no deleted/alternate/JIT mapping. Backend continuity checked across use."
+    },
+    {
+      "boundary": "Public case/acceptance flow",
+      "result": "PASS within security scope",
+      "evidence": "Pinned fixture runs four fixed cases; expected async-flat finding is separate from positive controls; parent requires exact result cardinality/order/classification and successful child exit. Functional and dependency acceptance remain withheld. Independent specialist separately reviews fixture oracles."
+    },
+    {
+      "boundary": "Visible action guard",
+      "result": "PASS within documented audit limits",
+      "evidence": "Deny provider/bootstrap imports, DNS/non-owned sockets and unauthorized subprocess/exec actions. Exact ldconfig/ld/objdump/gcc discovery templates; caught violations remain fatal. Independent direct-event tests exercised four positive and eleven negative/sticky cases."
+    },
+    {
+      "boundary": "Lifecycle/cleanup",
+      "result": "PASS",
+      "evidence": "Bounded process groups; signals registered before activation/native startup; stop errors still reconcile exact owned startup processes and remain fatal; cleanup_error, forced kill, surviving group/process/socket/pidfile reject acceptance. Inert lifecycle tests cover positive, early interruption, stop failure, force and surviving group."
+    },
+    {
+      "boundary": "Signal observation",
+      "result": "PASS for implemented observation contract",
+      "evidence": "Observer pins entry, verifies child argv/PID/start/tree receipt and live extension-loaded backend while connection held open in bounded12-second rendezvous; actual signal/clean shutdown required. No active SQL mutation interruption claim."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "No selected dependency import, native library activation, server execution or real prefix preparation was performed in this review.",
+    "Python audit does not mediate native libpq sockets or create an OS sandbox; fixed owned Unix DSN and trusted selected source constrain this fixture.",
+    "Trusted operator-invoked root source, host interpreter/tools/descendants and no concurrent same-user mutation are explicit assumptions.",
+    "Synthetic tests do not establish runtime relocation, extension compatibility, actual adverse classification or actual interruption cleanup. Those require subsequent observed receipts.",
+    "A complete expected adverse classification is not functional index acceptance or dependency adoption."
+  ],
+  "evidence_files": [
+    "synthetic-results.json",
+    "guard-results.json",
+    "check_guards.py"
+  ],
+  "integration": "Profile and manifest production hashes remain as separately reviewed. All integrated source hashes and enforced profile/fixture pins matched the detached source receipt during independent guard checks."
+}

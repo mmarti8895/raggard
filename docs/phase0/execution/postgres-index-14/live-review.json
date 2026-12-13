@@ -1,0 +1,17 @@
+{
+  "reviewer": "native Codex security specialist /root/launcher_security",
+  "mode": "read-only receipt/source audit; no replay, selected import, native execution or credential access",
+  "qualification": "FAIL",
+  "sticky_enforcement": "PASS",
+  "findings": [
+    "Exactly one socket.bind violation retained; matrix exits1 at final guard.check and parent exits2/setup_failure",
+    "Event arguments, family, address, callsite and stage absent; runtime origin cannot be established",
+    "Four expected case observations and extension/mapping results are partial failed-run evidence",
+    "All six recorded cleanup flags true; no perpetual/current host state claim",
+    "All11 current source hashes match Credentials15 receipt",
+    "All25 copied top-level native receipts byte-identical to originals",
+    "Index14 REPORT.md accurately states these limitations"
+  ],
+  "unverified_hypothesis": "Candidate urllib3/util/connection.py _has_ipv6 performs AF_INET6 bind((host,0)), catches Exception, and is called with ::1 at module initialization. Static consistency only, not attribution or proof of harmlessness.",
+  "recommended_next_action": "Bounded sanitized violation provenance capture (family/address and stack file/line/function, no locals or credentials), retaining unconditional denial/sticky failure; synthetic negative tests and independent review before diagnostic rerun"
+}

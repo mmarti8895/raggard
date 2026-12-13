@@ -1,0 +1,28 @@
+{
+  "commands": [
+    "gpgv --status-fd 1 --keyring /home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/metadata/pgdg.gpg /home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/metadata/InRelease",
+    "curl --fail --proto '=https' --max-time 30 --max-filesize 269092 --output /tmp/raggard-pg-index-13/postgresql-16-pgvector_0.8.7-2.pgdg24.04+1_amd64.deb https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-16-pgvector_0.8.7-2.pgdg24.04+1_amd64.deb"
+  ],
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "bf57b2",
+        "wall_time_seconds": 2.5127e-05,
+        "exit_code": 0,
+        "original_token_count": 133,
+        "output": "[GNUPG:] NEWSIG\ngpgv: Signature made Sat Dec  5 08:28:19 2026 EST\ngpgv:                using RSA key B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8\n[GNUPG:] KEY_CONSIDERED B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8 0\n[GNUPG:] SIG_ID gjYm1Nz0gAfOWnr+UH8iIUQpPRs 2026-12-05 1796477299\n[GNUPG:] GOODSIG 7FCC7D46ACCC4CF8 PostgreSQL Debian Repository\ngpgv: Good signature from \"PostgreSQL Debian Repository\"\n[GNUPG:] VALIDSIG B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8 2026-12-05 1796477299 0 4 0 1 10 01 B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "bb5b0f",
+        "wall_time_seconds": 0.172984303,
+        "exit_code": 0,
+        "original_token_count": 99,
+        "output": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100  262k  100  262k    0     0  1074k      0 --:--:-- --:--:-- --:--:-- 1072k\n"
+      }
+    }
+  ]
+}

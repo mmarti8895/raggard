@@ -1,0 +1,139 @@
+{
+  "path": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/urllib3/util/connection.py",
+  "sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+  "lines": [
+    {
+      "number": 105,
+      "text": "    getaddrinfo, where family=socket.AF_UNSPEC is the default and"
+    },
+    {
+      "number": 106,
+      "text": "    will perform a DNS search for both IPv6 and IPv4 records.\"\"\""
+    },
+    {
+      "number": 107,
+      "text": ""
+    },
+    {
+      "number": 108,
+      "text": "    family = socket.AF_INET"
+    },
+    {
+      "number": 109,
+      "text": "    if HAS_IPV6:"
+    },
+    {
+      "number": 110,
+      "text": "        family = socket.AF_UNSPEC"
+    },
+    {
+      "number": 111,
+      "text": "    return family"
+    },
+    {
+      "number": 112,
+      "text": ""
+    },
+    {
+      "number": 113,
+      "text": ""
+    },
+    {
+      "number": 114,
+      "text": "def _has_ipv6(host: str) -> bool:"
+    },
+    {
+      "number": 115,
+      "text": "    \"\"\"Returns True if the system can bind an IPv6 address.\"\"\""
+    },
+    {
+      "number": 116,
+      "text": "    sock = None"
+    },
+    {
+      "number": 117,
+      "text": "    has_ipv6 = False"
+    },
+    {
+      "number": 118,
+      "text": ""
+    },
+    {
+      "number": 119,
+      "text": "    if socket.has_ipv6:"
+    },
+    {
+      "number": 120,
+      "text": "        # has_ipv6 returns true if cPython was compiled with IPv6 support."
+    },
+    {
+      "number": 121,
+      "text": "        # It does not tell us if the system has IPv6 support enabled. To"
+    },
+    {
+      "number": 122,
+      "text": "        # determine that we must bind to an IPv6 address."
+    },
+    {
+      "number": 123,
+      "text": "        # https://github.com/urllib3/urllib3/pull/611"
+    },
+    {
+      "number": 124,
+      "text": "        # https://bugs.python.org/issue658327"
+    },
+    {
+      "number": 125,
+      "text": "        try:"
+    },
+    {
+      "number": 126,
+      "text": "            sock = socket.socket(socket.AF_INET6)"
+    },
+    {
+      "number": 127,
+      "text": "            sock.bind((host, 0))"
+    },
+    {
+      "number": 128,
+      "text": "            has_ipv6 = True"
+    },
+    {
+      "number": 129,
+      "text": "        except Exception:"
+    },
+    {
+      "number": 130,
+      "text": "            pass"
+    },
+    {
+      "number": 131,
+      "text": ""
+    },
+    {
+      "number": 132,
+      "text": "    if sock:"
+    },
+    {
+      "number": 133,
+      "text": "        sock.close()"
+    },
+    {
+      "number": 134,
+      "text": "    return has_ipv6"
+    },
+    {
+      "number": 135,
+      "text": ""
+    },
+    {
+      "number": 136,
+      "text": ""
+    },
+    {
+      "number": 137,
+      "text": "HAS_IPV6 = _has_ipv6(\"::1\")"
+    }
+  ],
+  "scope": "Read-only selected-source correspondence; input membership already verified by final preflight; no package import"
+}

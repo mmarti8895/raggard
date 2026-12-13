@@ -1,0 +1,54 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-18",
+  "status": "blocked_on_actual_managed_stall_failure",
+  "regression_test_counts": [
+    5,
+    13,
+    11,
+    21,
+    23,
+    37,
+    57
+  ],
+  "regression_tests_total": 167,
+  "preflights": {
+    "candidate": "PASS",
+    "namespace": "PASS",
+    "index": "PASS"
+  },
+  "historical": {
+    "exit_code": 0,
+    "cases": 6,
+    "historical_server_started": false
+  },
+  "candidate": {
+    "exit_code": 2,
+    "status": "setup_failure",
+    "expected_classifications_matched": 12,
+    "total": 13,
+    "unexpected_case": "stalled-managed",
+    "managed_child_exit_code": -15,
+    "managed_child_timed_out": true,
+    "shutdown": {
+      "owned_process_absent": true,
+      "pidfile_absent": true,
+      "postgres_socket_absent": true
+    }
+  },
+  "SIGTERM": {
+    "observer_exit_code": 0,
+    "child_exit_code": 143,
+    "passed": true,
+    "forced_kill": false,
+    "fallback_cleanup": false
+  },
+  "SIGINT": {
+    "status": "not_run_after_actual_failure"
+  },
+  "paid_spend_usd": 0,
+  "limitations": [
+    "No observed real credential-file lookup prevention claim",
+    "Timing/root cause unverified; timeout unchanged",
+    "No full dependency acceptance; OpenSpec remains4/17"
+  ]
+}

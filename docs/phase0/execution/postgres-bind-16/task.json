@@ -1,0 +1,58 @@
+{
+  "id": "RG-P0-PG-BIND-16",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-INDEX-14",
+    "RG-P0-PG-CREDENTIALS-15"
+  ],
+  "status": "done",
+  "scope": [
+    "Add bounded sanitized provenance for denied socket.bind without changing policy",
+    "Behavioral red/green and independent security review before one fresh diagnostic run",
+    "Preserve source-bound diagnostic result and resume state"
+  ],
+  "non_goals": [
+    "No allowance for any bind, network/provider expansion, dependency upgrade or production adoption",
+    "No credential/locals/source-line logging, model calls or paid spending",
+    "No index acceptance from a run containing audit violations"
+  ],
+  "ownership": {
+    "lead": "Final integration, source pins and repository evidence",
+    "specialists": "Read-only alternative designs and independent review; implementation ownership assigned separately"
+  },
+  "acceptance_criteria": [
+    "Unconditional bind denial and sticky failure survive malformed input and diagnostic failure",
+    "Bounded diagnostics omit arbitrary arguments, locals and credential values",
+    "Early and late failures persist audit evidence",
+    "Existing regression checks pass and independent review resolves findings",
+    "One reviewed exact-input run records event origin or explicit evidence limit; cleanup verified"
+  ],
+  "verification_commands": [
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_index.py",
+    "Fresh index preflight and bounded diagnostic run after review",
+    "python3 scripts/verify_planning.py --self-test",
+    "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+    "git diff --check"
+  ],
+  "completion_evidence": [
+    "REPORT.md",
+    "design.json",
+    "scope-review.json",
+    "worker/report.json",
+    "integrated-tests.json",
+    "review/report.json",
+    "source-receipt.json",
+    "native-receipt.json",
+    "native/audit.json",
+    "probe-source.json",
+    "review-live/report.json"
+  ],
+  "parent_acceptance": "withheld: native qualification remains setup_failure; no OpenSpec checkbox"
+}

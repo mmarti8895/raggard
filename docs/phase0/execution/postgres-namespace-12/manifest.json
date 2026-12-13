@@ -8,8 +8,8 @@
   "evidence": [
     {
       "path": "REPORT.md",
-      "bytes": 5359,
-      "sha256": "d315aa495d5c97cf1e03f65bb12d668d6e42e836648fa6147b614e5317e781e0"
+      "bytes": 5937,
+      "sha256": "a2358e3426097bb05fd1c306b8d0bfe5d1c267b367d3097f8630adf59223afd5"
     },
     {
       "path": "baseline-preserved.json",
@@ -25,6 +25,31 @@
       "path": "comment-review.json",
       "bytes": 571,
       "sha256": "aba3c3d1c200d2e174fe923449b849dd4426937c75fa8b28ec0036dee3af8c34"
+    },
+    {
+      "path": "historical-source/REPORT.md.txt",
+      "bytes": 5359,
+      "sha256": "d315aa495d5c97cf1e03f65bb12d668d6e42e836648fa6147b614e5317e781e0"
+    },
+    {
+      "path": "historical-source/manifest.json.txt",
+      "bytes": 17772,
+      "sha256": "1fe95338db7108630c2c2a9c949d0a2eb26be746ce6787a9dcef366da0770e02"
+    },
+    {
+      "path": "historical-source/namespace.py.txt",
+      "bytes": 31693,
+      "sha256": "49a13b44a7faac17392b0480fe533ee33a82e79da635927bfada3d5278260080"
+    },
+    {
+      "path": "historical-source/test_namespace.py.txt",
+      "bytes": 16337,
+      "sha256": "960ca70f83cbd1d9e87a865f5329cb1dc937488082c16a3be51742dd806cb8b2"
+    },
+    {
+      "path": "historical-source/test_namespace_interruption.py.txt",
+      "bytes": 7094,
+      "sha256": "a30912f6a64ab7d5c61305e337016aa4a2e2cfada6c00045627586d77650bdeb"
     },
     {
       "path": "integrated-synthetic-tests.json",
@@ -546,5 +571,6 @@
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
-  ]
+  ],
+  "source_binding_note": "sources identify the earlier Namespace12 live receipts, preserved under historical-source; current Credentials15 source hashes are in its own source-receipt.json"
 }

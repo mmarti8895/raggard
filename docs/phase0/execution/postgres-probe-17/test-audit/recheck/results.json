@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "returncode": 0,
+    "summary": "beInitializerChecks.test_repeat_nesting_and_wrong_stage_poison_initializer) ... ok\ntest_selected_site_transitive_module_source_change_rejects (__main__.ProbeInitializerChecks.test_selected_site_transitive_module_source_change_rejects) ... ok\ntest_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) ... ok\ntest_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) ... ok\ntest_all_four_public_calls_continue_after_exact_async_finding (__main__.PublicFlowChecks.test_all_four_public_calls_continue_after_exact_async_finding) ... ok\n\n----------------------------------------------------------------------\nRan 57 tests in 0.359s\n\nOK\n",
+    "command": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-probe-17/test-audit/recheck/baseline/test_index.py"
+    ]
+  },
+  "allow_external_transitive_origin": {
+    "returncode": 1,
+    "summary": "ts (__main__.ProbeInitializerChecks.test_external_transitive_module_origin_rejects)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/raggard-pg-probe-17/test-audit/recheck/allow_external_transitive_origin/test_index.py\", line 857, in test_external_transitive_module_origin_rejects\n    self.transitive_source_case(external=True)\n  File \"/tmp/raggard-pg-probe-17/test-audit/recheck/allow_external_transitive_origin/test_index.py\", line 848, in transitive_source_case\n    with self.assertRaisesRegex(ValueError,'outside verified site' if external else 'Source digest mismatch'):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 57 tests in 0.387s\n\nFAILED (failures=1)\n",
+    "command": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-probe-17/test-audit/recheck/allow_external_transitive_origin/test_index.py"
+    ]
+  },
+  "skip_site_transitive_digest": {
+    "returncode": 1,
+    "summary": "obeInitializerChecks.test_selected_site_transitive_module_source_change_rejects)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/raggard-pg-probe-17/test-audit/recheck/skip_site_transitive_digest/test_index.py\", line 860, in test_selected_site_transitive_module_source_change_rejects\n    self.transitive_source_case(external=False)\n  File \"/tmp/raggard-pg-probe-17/test-audit/recheck/skip_site_transitive_digest/test_index.py\", line 848, in transitive_source_case\n    with self.assertRaisesRegex(ValueError,'outside verified site' if external else 'Source digest mismatch'):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 57 tests in 0.359s\n\nFAILED (failures=1)\n",
+    "command": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-probe-17/test-audit/recheck/skip_site_transitive_digest/test_index.py"
+    ]
+  },
+  "accept_closed_socket": {
+    "returncode": 1,
+    "summary": "_.PublicFlowChecks.test_all_four_public_calls_continue_after_exact_async_finding) ... ok\n\n======================================================================\nFAIL: test_closed_real_socket_cannot_qualify_as_actual_probe (__main__.ProbeInitializerChecks.test_closed_real_socket_cannot_qualify_as_actual_probe)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/raggard-pg-probe-17/test-audit/recheck/accept_closed_socket/test_index.py\", line 864, in test_closed_real_socket_cannot_qualify_as_actual_probe\n    with self.assertRaisesRegex(ValueError,'did not complete exactly'):\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 57 tests in 0.373s\n\nFAILED (failures=1)\n",
+    "command": [
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-probe-17/test-audit/recheck/accept_closed_socket/test_index.py"
+    ]
+  },
+  "test_sha256": "9bd5b6c6a0079796ebc6e6fe4322a7b97492649c94d40cd18aaeb5a481730c3a"
+}

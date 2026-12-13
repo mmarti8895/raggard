@@ -1,0 +1,15 @@
+{
+  "status": "test_audit_corrected_credentials_correction_pending",
+  "sources": {
+    "evaluation/dependencies/postgres_controls/index_profile.py": "c19f8cbf60ac14caa2ebece0930b14a40f6ee0c86a734c9133464849e358082d",
+    "evaluation/dependencies/postgres_controls/prepare_index.py": "9cd8d74720a7727883c4af0e7fddd7fce54c65d64448b509d9c1d31d87937f41",
+    "evaluation/dependencies/postgres_controls/test_index_profile.py": "848dcf9dc1ac96d10a9a6efbcb83d2d61051251cb547061fac1b1375165db7fd",
+    "evaluation/dependencies/postgres_controls/index.py": "e76fc265b2f102e54217fa8fc68135baef55182def7d20f0c5b0ef8c01f62bfb",
+    "evaluation/dependencies/postgres_controls/test_index.py": "1b277bea375252b8c2904a0f7cec73572afb9dce745e582b51a90dd108096067",
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": "4de38725f0046644cfb625abb537c69aded6c4206dc9f7ed241912a0cbdda9d4",
+    "evaluation/dependencies/test_postgres_index.py": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4",
+    "eval/manifests/postgresql-index-candidate.json": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7"
+  },
+  "changes_from_worker_freeze": "Only reviewed narrative comments/test module banners removed; runtime profile/fixture pins and observer entry pin finalized in dependency order. No original source edits.",
+  "comments_review": "Native comments_review; no suppressions/MUST KILL findings; API/CLI contracts kept."
+}

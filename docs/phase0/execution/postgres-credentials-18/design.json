@@ -1,0 +1,40 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-18",
+  "status": "read_only_preparation_not_started",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependency": "Finish and freeze reviewed Probe17 source/evidence first",
+  "recommended_change": [
+    "qualify.py qualify(): nonempty literal synthetic password passed to actual make_conninfo",
+    "qualify.py stalled_child(): same synthetic password in actual managed/unclosed AsyncConnectionPool DSN"
+  ],
+  "tests": "New test_qualify_credentials.py captures real function construction/consumption and proof-before-activation ordering; no edits to original six historical methods/test_qualify.py",
+  "alternatives": "Direct two-site fix preferred over scoped PGPASSWORD ambient state or passfile filesystem assumptions",
+  "pin_chain": [
+    "qualify.py -> historical_tests.py SOURCE_HASHES and namespace manifest qualifier_sha256",
+    "namespace manifest -> namespace.py MANIFEST_SHA",
+    "namespace.py -> namespace observer ENTRY_SHA256 and index_profile.py NAMESPACE_SHA",
+    "index_profile.py -> index.py/prepare_index.py PROFILE_SHA",
+    "index.py -> index observer ENTRY_SHA256"
+  ],
+  "preserved": [
+    "base/native/index artifact manifests",
+    "locks/parser/fixture pins",
+    "all previous raw receipts and source snapshots"
+  ],
+  "regressions": [
+    "new capture suite with missing/empty password mutations",
+    "ObservationOracles/test_candidate/test_historical_tests/test_namespace/test_index_profile/test_index",
+    "reviewed candidate13-case and both signal runs",
+    "six unchanged historical provenance cases via clean launcher, no historical server",
+    "namespace/index preflight after cascade; do not relabel prior native results new",
+    "planning/OpenSpec/diff checks"
+  ],
+  "reviewer": "/root/probe_next_work",
+  "scope": "read-only; no tests/native/import/network execution",
+  "approval": "Existing Phase0 authorization covers this security-preserving correction; no new owner gate identified"
+}

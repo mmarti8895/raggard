@@ -1,0 +1,405 @@
+test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject) ... 
+  test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject) (mode='capture') ... FAIL
+  test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject) (mode='overflow') ... FAIL
+test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) ... ok
+test_expected_denial_keeps_raw_violation_and_explicit_receipt (__main__.ProbeInitializerChecks.test_expected_denial_keeps_raw_violation_and_explicit_receipt) ... ERROR
+test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) ... 
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='raise RuntimeError("inert import failure")') ... FAIL
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=True') ... FAIL
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=0') ... FAIL
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='del HAS_IPV6') ... FAIL
+test_incomplete_initializer_check_is_fatal (__main__.ProbeInitializerChecks.test_incomplete_initializer_check_is_fatal) ... ok
+test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) ... 
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.bind') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.getaddrinfo') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='import') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.connect') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='subprocess.Popen') ... ERROR
+test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) ... 
+  test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action=None, tail='HAS_IPV6=_has_ipv6("::1")') ... FAIL
+test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim (__main__.ProbeInitializerChecks.test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim) ... ERROR
+test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) ... ok
+test_real_cpython_denial_and_persisted_raw_classification (__main__.ProbeInitializerChecks.test_real_cpython_denial_and_persisted_raw_classification) ... FAIL
+test_repeat_nesting_and_wrong_stage_poison_initializer (__main__.ProbeInitializerChecks.test_repeat_nesting_and_wrong_stage_poison_initializer) ... ERROR
+test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) ... 
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, ("127.0.0.1", 0)))') ... FAIL
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 1)))') ... FAIL
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, False)))') ... FAIL
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 0, 0, 0)))') ... FAIL
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, [host, 0]))') ... FAIL
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (None, (host, 0)))') ... FAIL
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (socket.socket(socket.AF_INET), (host, 0)))') ... FAIL
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (type("Subclass", (socket.socket,), {})(socket.AF_INET6), (host, 0)))') ... FAIL
+test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) ... ok
+
+======================================================================
+ERROR: test_expected_denial_keeps_raw_violation_and_explicit_receipt (__main__.ProbeInitializerChecks.test_expected_denial_keeps_raw_violation_and_explicit_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 610, in test_expected_denial_keeps_raw_violation_and_explicit_receipt
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 103, in initialize_probe
+    self.check()
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 218, in check
+    if any(k.split('.')[0] in PROVIDERS+('_virtualenv','sitecustomize','usercustomize') for k in sys.modules):raise ValueError('Provider/bootstrap module present')
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Provider/bootstrap module present
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.bind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 717, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 103, in initialize_probe
+    self.check()
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 218, in check
+    if any(k.split('.')[0] in PROVIDERS+('_virtualenv','sitecustomize','usercustomize') for k in sys.modules):raise ValueError('Provider/bootstrap module present')
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Provider/bootstrap module present
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.getaddrinfo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 717, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 103, in initialize_probe
+    self.check()
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 218, in check
+    if any(k.split('.')[0] in PROVIDERS+('_virtualenv','sitecustomize','usercustomize') for k in sys.modules):raise ValueError('Provider/bootstrap module present')
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Provider/bootstrap module present
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='import')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 717, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 103, in initialize_probe
+    self.check()
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 218, in check
+    if any(k.split('.')[0] in PROVIDERS+('_virtualenv','sitecustomize','usercustomize') for k in sys.modules):raise ValueError('Provider/bootstrap module present')
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Provider/bootstrap module present
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.connect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 717, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 103, in initialize_probe
+    self.check()
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 218, in check
+    if any(k.split('.')[0] in PROVIDERS+('_virtualenv','sitecustomize','usercustomize') for k in sys.modules):raise ValueError('Provider/bootstrap module present')
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Provider/bootstrap module present
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='subprocess.Popen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 717, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 103, in initialize_probe
+    self.check()
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 218, in check
+    if any(k.split('.')[0] in PROVIDERS+('_virtualenv','sitecustomize','usercustomize') for k in sys.modules):raise ValueError('Provider/bootstrap module present')
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Provider/bootstrap module present
+
+======================================================================
+ERROR: test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim (__main__.ProbeInitializerChecks.test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 671, in test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim
+    recurse(25);guard.check()
+    ^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 669, in recurse
+    if depth:return recurse(depth-1)
+                    ^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 669, in recurse
+    if depth:return recurse(depth-1)
+                    ^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 669, in recurse
+    if depth:return recurse(depth-1)
+                    ^^^^^^^^^^^^^^^^
+  [Previous line repeated 22 more times]
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 670, in recurse
+    return guard.initialize_probe(proof)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 103, in initialize_probe
+    self.check()
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 218, in check
+    if any(k.split('.')[0] in PROVIDERS+('_virtualenv','sitecustomize','usercustomize') for k in sys.modules):raise ValueError('Provider/bootstrap module present')
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Provider/bootstrap module present
+
+======================================================================
+ERROR: test_repeat_nesting_and_wrong_stage_poison_initializer (__main__.ProbeInitializerChecks.test_repeat_nesting_and_wrong_stage_poison_initializer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 699, in test_repeat_nesting_and_wrong_stage_poison_initializer
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 103, in initialize_probe
+    self.check()
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 218, in check
+    if any(k.split('.')[0] in PROVIDERS+('_virtualenv','sitecustomize','usercustomize') for k in sys.modules):raise ValueError('Provider/bootstrap module present')
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Provider/bootstrap module present
+
+======================================================================
+FAIL: test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject) (mode='capture')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 685, in test_capture_failure_or_event_overflow_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject) (mode='overflow')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 685, in test_capture_failure_or_event_overflow_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='raise RuntimeError("inert import failure")')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=True')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='del HAS_IPV6')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action=None, tail='HAS_IPV6=_has_ipv6("::1")')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 630, in test_missing_or_additional_probe_never_qualifies
+    self.assertEqual(len(guard.violations),0 if action else 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_real_cpython_denial_and_persisted_raw_classification (__main__.ProbeInitializerChecks.test_real_cpython_denial_and_persisted_raw_classification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 780, in test_real_cpython_denial_and_persisted_raw_classification
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmps0b5b2dh/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+    HAS_IPV6=_has_ipv6("::1")
+             ^^^^^^^^^^^^^^^^
+  File "/tmp/tmps0b5b2dh/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+    sock=socket.socket(socket.AF_INET6)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+
+======================================================================
+FAIL: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, ("127.0.0.1", 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 647, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 1)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 647, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, False)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 647, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 0, 0, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 647, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, [host, 0]))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 647, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (None, (host, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 647, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (socket.socket(socket.AF_INET), (host, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 647, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+======================================================================
+FAIL: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (type("Subclass", (socket.socket,), {})(socket.AF_INET6), (host, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 647, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    self.assertEqual(guard.violations,['socket.bind'])
+AssertionError: Lists differ: [] != ['socket.bind']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'socket.bind'
+
+- []
++ ['socket.bind']
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.253s
+
+FAILED (failures=16, errors=8)

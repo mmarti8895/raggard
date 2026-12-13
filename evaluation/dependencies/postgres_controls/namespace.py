@@ -26,8 +26,9 @@ REPOSITORY = Path('/home/mars/Desktop/projects/raggard')
 HOST = '/usr/bin/python3.12'
 HOST_SHA = '6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410'
 MANIFEST = REPOSITORY / 'eval/manifests/postgresql-namespace-candidate.json'
-MANIFEST_SHA = '2287c1b7c544e49680564565ad5ab2a08128ba58922d9ab8f630cea98248e686'
+MANIFEST_SHA = '063c48fa77cfe179109c383597faf7a6c2b082fd8dde0d1313b3b682f8c4363b'
 CLEAN_ENV = {'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8'}
+SYNTHETIC_PASSWORD = 'raggard-synthetic-only'
 ROOT_VERSIONS = {'langgraph-checkpoint-postgres': '3.1.3', 'langgraph-checkpoint': '4.3.2',
                  'psycopg': '3.3.9', 'psycopg-pool': '3.3.3'}
 FORBIDDEN_IMPORTS = ('_virtualenv', 'sitecustomize', 'usercustomize')
@@ -455,7 +456,8 @@ def server_identity(verified, binding):
     socket = run.socket / ('.s.PGSQL.' + str(run.port))
     if not stat.S_ISSOCK(socket.lstat().st_mode):
         raise ValueError('Owned Unix socket missing')
-    dsn = make_conninfo(host=str(run.socket), port=run.port, dbname=run.database, user=run.role, connect_timeout=3)
+    dsn = make_conninfo(host=str(run.socket), port=run.port, dbname=run.database, user=run.role,
+                        connect_timeout=3, password=SYNTHETIC_PASSWORD)
     with psycopg.connect(dsn, autocommit=True) as conn:
         identity = conn.execute("SELECT current_setting('server_version_num'), inet_server_addr(), current_user, "
                                 "current_database(), current_setting('data_directory'), current_setting('port'), "
@@ -483,12 +485,17 @@ def run_matrix(run):
     script = REPOSITORY / 'evaluation/dependencies/test_postgres_namespace.py'
     sys.argv = [str(script), '--socket-directory', str(run.socket), '--port', str(run.port),
                 '--database', run.database, '--user', run.role, '--expected-store-version', '3.1.3']
+    previous_password = os.environ.get('PGPASSWORD')
+    os.environ['PGPASSWORD'] = SYNTHETIC_PASSWORD
     try:
         runpy.run_path(str(script), run_name='__main__')
     except SystemExit as exc:
-        guard.check()
         return exc.code if isinstance(exc.code, int) else 1
     finally:
+        if previous_password is None:
+            os.environ.pop('PGPASSWORD', None)
+        else:
+            os.environ['PGPASSWORD'] = previous_password
         guard.check()
     return 1
 

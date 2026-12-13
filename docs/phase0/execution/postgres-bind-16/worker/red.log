@@ -1,0 +1,306 @@
+test_bootstrap_check_failure_cannot_skip_audit_or_guard_check (__main__.AuditPersistenceChecks.test_bootstrap_check_failure_cannot_skip_audit_or_guard_check) ... INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}], "extension_creation": {"passed": true}}
+ERROR
+test_diagnostic_write_failure_cannot_skip_guard_check (__main__.AuditPersistenceChecks.test_diagnostic_write_failure_cannot_skip_guard_check) ... INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) ... 
+  test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='activate') ... ERROR
+  test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='server') ... ERROR
+  test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='import') ... ERROR
+  test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='run') ... FAIL
+INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}], "extension_creation": {"passed": true}}
+  test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='sticky') ... FAIL
+test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) ... 
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('127.0.0.1', 0)) ... ERROR
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('0.0.0.0', 12345)) ... ERROR
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('192.0.2.88', 23456)) ... ERROR
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET6: 10>, address=('::1', 0, 0, 0)) ... ERROR
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET6: 10>, address=('::', 0)) ... ERROR
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_UNIX: 1>, address='/private/credential.sock') ... ERROR
+test_bind_event_and_frame_caps_report_overflow (__main__.BindDiagnosticChecks.test_bind_event_and_frame_caps_report_overflow) ... ERROR
+test_hostile_arguments_never_invoke_properties_or_stringification (__main__.BindDiagnosticChecks.test_hostile_arguments_never_invoke_properties_or_stringification) ... ERROR
+test_known_source_frame_is_sanitized_and_unknown_filename_is_redacted (__main__.BindDiagnosticChecks.test_known_source_frame_is_sanitized_and_unknown_filename_is_redacted) ... ERROR
+test_real_audit_hook_denies_bind_without_creating_listener (__main__.BindDiagnosticChecks.test_real_audit_hook_denies_bind_without_creating_listener) ... FAIL
+test_recorder_failure_preserves_denial_and_sticky_violation (__main__.BindDiagnosticChecks.test_recorder_failure_preserves_denial_and_sticky_violation) ... ERROR
+test_backend_binding_rejects_pid_reuse_parent_executable_uid (__main__.BoundaryChecks.test_backend_binding_rejects_pid_reuse_parent_executable_uid) ... ok
+test_changed_source_rejected_before_import (__main__.BoundaryChecks.test_changed_source_rejected_before_import) ... ok
+test_checked_source_graph_finishes_before_activation (__main__.BoundaryChecks.test_checked_source_graph_finishes_before_activation) ... ok
+test_fixture_pin_failure_prevents_client_activation (__main__.BoundaryChecks.test_fixture_pin_failure_prevents_client_activation) ... ok
+test_guard_denials_remain_sticky (__main__.BoundaryChecks.test_guard_denials_remain_sticky) ... ok
+test_guard_exact_owned_unix_and_discovery_allowances (__main__.BoundaryChecks.test_guard_exact_owned_unix_and_discovery_allowances) ... ok
+test_library_map_exact_identity_and_no_jit (__main__.BoundaryChecks.test_library_map_exact_identity_and_no_jit) ... ok
+test_preflight_never_activates (__main__.BoundaryChecks.test_preflight_never_activates) ... ok
+test_proof_failure_never_activates_or_launches (__main__.BoundaryChecks.test_proof_failure_never_activates_or_launches) ... ok
+test_qualification_never_accepts_cleanup_or_partial_classifications (__main__.BoundaryChecks.test_qualification_never_accepts_cleanup_or_partial_classifications) ... ok
+test_signal_requires_verified_extension_loaded_and_clean_shutdown (__main__.BoundaryChecks.test_signal_requires_verified_extension_loaded_and_clean_shutdown) ... ok
+test_actual_case_child_dsn_includes_nonempty_synthetic_password (__main__.CredentialChecks.test_actual_case_child_dsn_includes_nonempty_synthetic_password) ... {"status": "verified_inputs_only", "tree_digest": "digest", "namespace": {}}
+INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_actual_server_connect_includes_nonempty_synthetic_password (__main__.CredentialChecks.test_actual_server_connect_includes_nonempty_synthetic_password) ... ok
+test_adverse_extracts_real_inert_traceback_and_locals (__main__.FixtureChecks.test_adverse_extracts_real_inert_traceback_and_locals) ... ok
+test_adverse_rejects_each_wrong_terminal_provenance_field (__main__.FixtureChecks.test_adverse_rejects_each_wrong_terminal_provenance_field) ... ok
+test_adverse_requires_exact_trace_and_observed_zero_state (__main__.FixtureChecks.test_adverse_requires_exact_trace_and_observed_zero_state) ... ok
+test_all_four_embeddings_match_independent_literal_oracle (__main__.FixtureChecks.test_all_four_embeddings_match_independent_literal_oracle) ... ok
+test_bad_hnsw_and_schema_fallback_rejected (__main__.FixtureChecks.test_bad_hnsw_and_schema_fallback_rejected) ... ok
+test_embed_is_local_bounded_and_fresh (__main__.FixtureChecks.test_embed_is_local_bounded_and_fresh) ... ok
+test_exact_positive_states (__main__.FixtureChecks.test_exact_positive_states) ... ok
+test_flat_rejects_ann_and_migration_two (__main__.FixtureChecks.test_flat_rejects_ann_and_migration_two) ... ok
+test_search_checks_full_value_namespace_finite_score (__main__.FixtureChecks.test_search_checks_full_value_namespace_finite_score) ... ok
+test_wrong_vectors_field_namespace_and_extra_rows_rejected (__main__.FixtureChecks.test_wrong_vectors_field_namespace_and_extra_rows_rejected) ... ok
+test_connection_identity_cannot_rebind_between_before_and_after (__main__.LifecycleChecks.test_connection_identity_cannot_rebind_between_before_and_after) ... ok
+test_early_interrupt_reconciles_without_pidfile (__main__.LifecycleChecks.test_early_interrupt_reconciles_without_pidfile) ... ok
+test_forced_kill_and_surviving_case_group_cannot_pass (__main__.LifecycleChecks.test_forced_kill_and_surviving_case_group_cannot_pass) ... ok
+test_positive_inert_lifecycle_reaches_and_cleans_child (__main__.LifecycleChecks.test_positive_inert_lifecycle_reaches_and_cleans_child) ... ok
+test_stop_error_still_reconciles_owned_processes_and_is_fatal (__main__.LifecycleChecks.test_stop_error_still_reconciles_owned_processes_and_is_fatal) ... ok
+test_all_four_public_calls_continue_after_exact_async_finding (__main__.PublicFlowChecks.test_all_four_public_calls_continue_after_exact_async_finding) ... ok
+
+======================================================================
+ERROR: test_bootstrap_check_failure_cannot_skip_audit_or_guard_check (__main__.AuditPersistenceChecks.test_bootstrap_check_failure_cannot_skip_audit_or_guard_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 529, in test_bootstrap_check_failure_cannot_skip_audit_or_guard_check
+    records,checks=self.exercise('none',bootstrap_failure=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 512, in exercise
+    n.run_cases(run.root)
+  File "/tmp/raggard-pg-bind-16/worker/index.py", line 225, in run_cases
+    finally:bootstrap.check();guard.check()
+            ^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 495, in bootstrap_check
+    if bootstrap_failure:bind();raise RuntimeError('bootstrap failed')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: bootstrap failed
+
+======================================================================
+ERROR: test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='activate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 518, in test_early_late_and_caught_failures_persist_separate_audit
+    records,checks=self.exercise(stage)
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 512, in exercise
+    n.run_cases(run.root)
+  File "/tmp/raggard-pg-bind-16/worker/index.py", line 201, in run_cases
+    handle,bootstrap,client=activate_client(proof,ns)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 491, in activate
+    if stage=='activate':bind();raise RuntimeError('early')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: early
+
+======================================================================
+ERROR: test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='server')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 518, in test_early_late_and_caught_failures_persist_separate_audit
+    records,checks=self.exercise(stage)
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 512, in exercise
+    n.run_cases(run.root)
+  File "/tmp/raggard-pg-bind-16/worker/index.py", line 203, in run_cases
+    identity=server_identity(proof,ns,binding)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 497, in identity
+    if stage=='server':bind();raise RuntimeError('server failed')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: server failed
+
+======================================================================
+ERROR: test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='import')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 518, in test_early_late_and_caught_failures_persist_separate_audit
+    records,checks=self.exercise(stage)
+                   ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 512, in exercise
+    n.run_cases(run.root)
+  File "/tmp/raggard-pg-bind-16/worker/index.py", line 219, in run_cases
+    fixture=checked_module(FIXTURE,FIXTURE_SHA,'raggard_index_fixture')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 500, in fixture
+    if stage=='import':bind();raise RuntimeError('import failed')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: import failed
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('127.0.0.1', 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 410, in test_addresses_are_classified_without_raw_addresses_or_ports
+    guard=self.guard();self.denied(guard,(sock,address))
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('0.0.0.0', 12345))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 410, in test_addresses_are_classified_without_raw_addresses_or_ports
+    guard=self.guard();self.denied(guard,(sock,address))
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('192.0.2.88', 23456))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 410, in test_addresses_are_classified_without_raw_addresses_or_ports
+    guard=self.guard();self.denied(guard,(sock,address))
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET6: 10>, address=('::1', 0, 0, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 410, in test_addresses_are_classified_without_raw_addresses_or_ports
+    guard=self.guard();self.denied(guard,(sock,address))
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET6: 10>, address=('::', 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 410, in test_addresses_are_classified_without_raw_addresses_or_ports
+    guard=self.guard();self.denied(guard,(sock,address))
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_UNIX: 1>, address='/private/credential.sock')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 410, in test_addresses_are_classified_without_raw_addresses_or_ports
+    guard=self.guard();self.denied(guard,(sock,address))
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_bind_event_and_frame_caps_report_overflow (__main__.BindDiagnosticChecks.test_bind_event_and_frame_caps_report_overflow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 456, in test_bind_event_and_frame_caps_report_overflow
+    guard=self.guard()
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_hostile_arguments_never_invoke_properties_or_stringification (__main__.BindDiagnosticChecks.test_hostile_arguments_never_invoke_properties_or_stringification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 431, in test_hostile_arguments_never_invoke_properties_or_stringification
+    guard=self.guard();self.denied(guard,args)
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_known_source_frame_is_sanitized_and_unknown_filename_is_redacted (__main__.BindDiagnosticChecks.test_known_source_frame_is_sanitized_and_unknown_filename_is_redacted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 441, in test_known_source_frame_is_sanitized_and_unknown_filename_is_redacted
+    guard=self.guard();namespace={'guard':guard}
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_recorder_failure_preserves_denial_and_sticky_violation (__main__.BindDiagnosticChecks.test_recorder_failure_preserves_denial_and_sticky_violation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 470, in test_recorder_failure_preserves_denial_and_sticky_violation
+    guard=self.guard()
+          ^^^^^^^^^^^^
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 365, in guard
+    return n.CaseGuard(Path('/owned/socket'),Path('/original/lib'),Path('/synthetic/site'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: CaseGuard.__init__() takes 3 positional arguments but 4 were given
+
+======================================================================
+FAIL: test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='run')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 519, in test_early_late_and_caught_failures_persist_separate_audit
+    self.assertIn('audit.json',records)
+AssertionError: 'audit.json' not found in {'child-verified.json': {'pid': 2056467, 'start_ticks': '1', 'client': {}, 'server': (), 'tree_digest': 'inert'}}
+
+======================================================================
+FAIL: test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) (stage='sticky')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 519, in test_early_late_and_caught_failures_persist_separate_audit
+    self.assertIn('audit.json',records)
+AssertionError: 'audit.json' not found in {'child-verified.json': {'pid': 2056467, 'start_ticks': '1', 'client': {}, 'server': (), 'tree_digest': 'inert'}, 'cases-result.json': {'cases': [{'case': 'sync_flat', 'classification': 'positive'}, {'case': 'sync_hnsw', 'classification': 'positive'}, {'case': 'async_flat', 'classification': 'dependency_finding'}, {'case': 'async_hnsw', 'classification': 'positive'}], 'extension_creation': {'passed': True}, 'audit': {'allowed': [], 'violations': ['socket.bind'], 'limitation': 'Python audit cannot mediate native libpq socket operations; DSN fixed to owned Unix socket.'}}}
+
+======================================================================
+FAIL: test_real_audit_hook_denies_bind_without_creating_listener (__main__.BindDiagnosticChecks.test_real_audit_hook_denies_bind_without_creating_listener)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-bind-16/worker/test_index.py", line 393, in test_real_audit_hook_denies_bind_without_creating_listener
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 18, in <module>
+AttributeError: 'CaseGuard' object has no attribute 'audit_record'
+
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.075s
+
+FAILED (failures=3, errors=14)
+{"status": "interrupted", "evidence": "/tmp/tmp4waaye5e/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmp45p51qq5/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmp0y_y_nlt/run/evidence.json"}
+{"status": "observations_complete_with_dependency_finding", "evidence": "/tmp/tmp2ua1opa6/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmpx1xkjip1/run/evidence.json"}

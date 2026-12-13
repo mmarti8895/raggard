@@ -1,0 +1,110 @@
+[
+  {
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "evaluation/dependencies/postgres_controls/test_qualify_credentials.py"
+    ],
+    "exit_code": 0,
+    "log": "test_qualify_credentials.py.log"
+  },
+  {
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "evaluation/dependencies/postgres_controls/test_qualify.py",
+      "ObservationOracles"
+    ],
+    "exit_code": 0,
+    "log": "test_qualify.py.log"
+  },
+  {
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "evaluation/dependencies/postgres_controls/test_historical_tests.py"
+    ],
+    "exit_code": 0,
+    "log": "test_historical_tests.py.log"
+  },
+  {
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "evaluation/dependencies/postgres_controls/test_namespace.py"
+    ],
+    "exit_code": 0,
+    "log": "test_namespace.py.log"
+  },
+  {
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "evaluation/dependencies/postgres_controls/test_index_profile.py"
+    ],
+    "exit_code": 0,
+    "log": "test_index_profile.py.log"
+  },
+  {
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "evaluation/dependencies/postgres_controls/test_candidate.py"
+    ],
+    "exit_code": 0,
+    "tests": 37,
+    "log": "test_candidate.py.log"
+  },
+  {
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "evaluation/dependencies/postgres_controls/test_index.py"
+    ],
+    "exit_code": 0,
+    "tests": 57,
+    "log": "test_index.py.log"
+  }
+]

@@ -1,0 +1,169 @@
+{
+  "task": "RG-P0-PG-PROBE-17",
+  "verdict": "PASS_BOUNDED_NORMAL_AND_SIGNAL_EVIDENCE",
+  "material_findings": [],
+  "source_hash_matches": {
+    "evaluation/dependencies/postgres_controls/index_profile.py": true,
+    "evaluation/dependencies/postgres_controls/prepare_index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index_profile.py": true,
+    "evaluation/dependencies/postgres_controls/index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": true,
+    "evaluation/dependencies/test_postgres_index.py": true,
+    "eval/manifests/postgresql-index-candidate.json": true,
+    "evaluation/dependencies/postgres_controls/namespace.py": true,
+    "evaluation/dependencies/postgres_controls/test_namespace.py": true,
+    "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": true
+  },
+  "normal_report_sha256": "b244861095c2c118334fc9d3fc5cf1b4ee141b5cafbc3797e8e7918c183dae71",
+  "normal": "Normal matrix exited0 with one explicitly expected-denied probe, raw violation retained;3positive plus expected async-flat finding; clean shutdown. Full normal receipt audit in normal-report.json.",
+  "signals": {
+    "term": {
+      "run": "/tmp/raggard-resume-02/pgdg16-namespace-index13-probe17-term",
+      "observer": "/tmp/raggard-pg-index-14/signal-probe17-term",
+      "signal_number": 15,
+      "parent_exit_code": 143,
+      "parent_status": "interrupted",
+      "matrix_exit_code": -15,
+      "matrix_termination_sent": true,
+      "forced_kill": false,
+      "fallback_cleanup": false,
+      "initial_probe_receipt_present": true,
+      "initial_probe_raw_violations": [
+        "socket.bind"
+      ],
+      "initial_probe_disposition": "expected_denied",
+      "marker_mtimes_ns": {
+        "probe-initialization.json": 1797198399922939120,
+        "child-verified.json": 1797198399928845231,
+        "extension-loaded.json": 1797198400510673311
+      },
+      "marker_order": "Initial receipt precedes child-verified and extension-loaded in trusted runner source; observed file mtimes consistent.",
+      "signal_scope": "bounded post-extension-load rendezvous; no active SQL mutation claimed",
+      "shutdown": {
+        "pidfile_absent": true,
+        "postgres_socket_absent": true,
+        "owned_process_absent": true,
+        "forced_kill_absent": true,
+        "command_cleanup_errors_absent": true,
+        "matrix_process_groups_absent": true
+      },
+      "current_absence_checks": {
+        "parent": true,
+        "matrix": true,
+        "postmaster": true,
+        "loaded_backend": true,
+        "pidfile": true,
+        "socket": true
+      },
+      "final_audit_present": false,
+      "cases_result_present": false,
+      "evidence_sha256": {
+        "stop.process.json": "7cfa86ab849dda2667ab007e4fdc768dd64be1a8e1a54a6a054c145e61879df3",
+        "init.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence.json": "b040209fece708525685b2740c3acc7846071c26bc81d666c621786b010ecf25",
+        "init.process.json": "f485a1201abf4af37e976aca37cf45c53804604c086ad1a7b7bff888efabd9a1",
+        "postmaster-binding.json": "53eee9304583642a04b03c2946929bbfe8acf5141d943b40357a703be5dc0230",
+        "server-ready.json": "cf3b338ca696f227dc784f253e4ab748d26da6f55f1da143cdb71cccc1b18250",
+        "matrix.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "extension-loaded.json": "8577d7e02486f8c840467d6315fdbee12b1dc0d60a2c41906117a4e96e204c9f",
+        "init.stdout": "51df7d3f7c6158c87844be1b39888fb2f0f673e5aa610ea9b0f94fe7b989dc6d",
+        "stop.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "start.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matrix.process.json": "08bd73025b533cfb39bde44b2c0d2a79cbc506edeaab96bab491a150629b9cc0",
+        "stop.stdout": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+        "extension-creation.case.json": "a5e1bf853927d2c085f733f70942fe027c7f688a5f7896183f47cc166c8ff3ca",
+        "postgres.log": "2bae0706d37b6b9d92ad4105f6eea17823b9128c59a88b94be6733a7d7993490",
+        "start.process.json": "c121511c3164d3455590b76e4ac3d520b133fa27a331e9ad02a0dd233e76dd76",
+        "matrix-child.json": "1ac0e96205dd1858adcaf375bfb87591e98e9e769ea3bcdfcfbf6b348f3a5ab6",
+        "probe-initialization.json": "43ce44b4f31858e31e3a73f006d50d316e6bcb2557234598462f7431a3cf633a",
+        "child-verified.json": "413d0d94a9517d5e6246c90c1045c5ffc13987d7b53d5d820b07b87a4f5b9db9",
+        "matrix.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "start.stdout": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+      },
+      "observer_evidence_sha256": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result.json": "1bee6042d2bfd453fbaab8e6280048c8716e01b17e42478f49400d3cea63203e",
+        "stdout.log": "9919c047c8465ee165b9c2a327299841abee8fd2fe959a423b31498c6712700f"
+      }
+    },
+    "int": {
+      "run": "/tmp/raggard-resume-02/pgdg16-namespace-index13-probe17-int",
+      "observer": "/tmp/raggard-pg-index-14/signal-probe17-int",
+      "signal_number": 2,
+      "parent_exit_code": 130,
+      "parent_status": "interrupted",
+      "matrix_exit_code": -15,
+      "matrix_termination_sent": true,
+      "forced_kill": false,
+      "fallback_cleanup": false,
+      "initial_probe_receipt_present": true,
+      "initial_probe_raw_violations": [
+        "socket.bind"
+      ],
+      "initial_probe_disposition": "expected_denied",
+      "marker_mtimes_ns": {
+        "probe-initialization.json": 1797198440234865257,
+        "child-verified.json": 1797198440240901514,
+        "extension-loaded.json": 1797198440875953294
+      },
+      "marker_order": "Initial receipt precedes child-verified and extension-loaded in trusted runner source; observed file mtimes consistent.",
+      "signal_scope": "bounded post-extension-load rendezvous; no active SQL mutation claimed",
+      "shutdown": {
+        "pidfile_absent": true,
+        "postgres_socket_absent": true,
+        "owned_process_absent": true,
+        "forced_kill_absent": true,
+        "command_cleanup_errors_absent": true,
+        "matrix_process_groups_absent": true
+      },
+      "current_absence_checks": {
+        "parent": true,
+        "matrix": true,
+        "postmaster": true,
+        "loaded_backend": true,
+        "pidfile": true,
+        "socket": true
+      },
+      "final_audit_present": false,
+      "cases_result_present": false,
+      "evidence_sha256": {
+        "stop.process.json": "b4541729349dbe58855fa5748cbbd38b75e0f43976ad4538de1f217dce1e58e5",
+        "init.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "evidence.json": "e4571663fe39cbc08ea1cabca39cfd31ab0581981ff32372af70ce4cd779ce14",
+        "init.process.json": "a5a5ec673b176b0cf1165fcb1e45a39c5c6e78dd94d0ed7985c214268f0d8d55",
+        "postmaster-binding.json": "469d747f5d8e7d18e999a7acea0f7ea435c4950ee31c4b6f96b38133a54e7f8a",
+        "server-ready.json": "8f64adbaaeaaeaf1a02359fbb1e7852f27262b1238ff0ef941f0ee97cbd476e7",
+        "matrix.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "extension-loaded.json": "7e233be05cb8974e45e9dc1fb140bc061a884f46d778dd9ab15f670d963c30b1",
+        "init.stdout": "517d3115dfe599e4d1285f879febb45dae8fa373539bb557d8a8f642e7b82782",
+        "stop.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "start.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matrix.process.json": "f95683e2944923cc9c8890a5a0716c0265a2e6e154665f12eaf7557de0fb360f",
+        "stop.stdout": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+        "extension-creation.case.json": "feb1b86640d40df03eda0bff4d1b3ce63a98774a9e4a72ca72f228b94ba8c3e8",
+        "postgres.log": "5fc923a3665edb1f955f80c04e2727d3d0e6d61c6397877e94b9f4a482e6d967",
+        "start.process.json": "957241558d7513d97f637d2a19ad726301b061176f8a175a1db3659b2d0f23bd",
+        "matrix-child.json": "e74e43e6df210f43364f08a90212e4524e5a41626d60239531712869a35af5a2",
+        "probe-initialization.json": "49b2e821cf5b3b15020a64b8c22d7d9af0e540cb9fe276af2dca8178b6ce76d9",
+        "child-verified.json": "ba25639ad858afb4effca8a7eebca89077d242df97cc202add4457ca6fb8f6b9",
+        "matrix.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "start.stdout": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+      },
+      "observer_evidence_sha256": {
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "result.json": "7085f90217dca0cd6265238f39f0027229a57aa33b556bec01665163291729ba",
+        "stdout.log": "cd52301442c2324ded5e51acf2d3be8380181679daf35807a4f178ea7837d931"
+      }
+    }
+  },
+  "conclusion": "Approved bounded initializer and intended normal/interruption observations are evidenced. Broader dependency, functional index and production acceptance remain withheld.",
+  "limits": [
+    "Signal results observe SIGTERM/SIGINT delivered to parent only after verified child and exact extension-loaded backend at a bounded waiting rendezvous. No active SQL mutation, startup interruption, arbitrary failure timing or transactional rollback claim.",
+    "Both supervisors terminate the matrix child with SIGTERM (exit-15), including when the parent received SIGINT. Parent exits are143 and130. No forced kill/fallback cleanup recorded.",
+    "Interrupted children do not emit audit.json or cases-result.json. Their pre-rendezvous probe-initialization.json preserves the completed raw denied probe; there is no final child audit or completed matrix claim for signal runs. Abrupt termination does not guarantee Python finally execution.",
+    "No selected package imports, native reruns, database or credential access by reviewer. All11 source hashes rechecked after receipt audit; selected probe source checked in normal review.",
+    "Trusted-host/runner/static-input assumptions, forgeable Python frame metadata and unaudited native libpq limitations persist; no zero-attempt/no-egress/general sandbox claim.",
+    "The separate async-flat dependency finding is unresolved; these results do not establish performance superiority, OpenSpec3.3 completion or production readiness."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "task": "RG-P0-PG-INDEX-13-DESIGN",
+  "status": "proposal_ready_for_independent_recheck",
+  "files": [
+    {
+      "path": "/tmp/raggard-pg-index-13/design/ENTRY-DESIGN.md",
+      "bytes": 32838,
+      "sha256": "259e0c99af6571170179a269ea19be5707e5215f000957a87d16d32d637a7289"
+    }
+  ],
+  "selected_imports": false,
+  "native_candidate_execution": false,
+  "installation": false,
+  "repository_edits": false,
+  "tests_run": [],
+  "contract_findings": [
+    "INDEX-CONTRACT-01",
+    "INDEX-CONTRACT-02",
+    "INDEX-CONTRACT-03"
+  ],
+  "revision": "acyclic_source_graph_and_worker_boundary"
+}

@@ -1,0 +1,19 @@
+{
+  "status": "bounded_qualification_verified_dependency_finding_retained",
+  "approved_contract_sha256": "8a50667c6f188eef5832a943942c6a6772deb8c2cd6d1d45a748eecca7abdf10",
+  "sources": {
+    "evaluation/dependencies/postgres_controls/index_profile.py": "84676b59728421956b5b68949283c34d3c65125ae112906f718df59b9e6fddd7",
+    "evaluation/dependencies/postgres_controls/prepare_index.py": "107b0156277c1f8f962d3617688ee0c72da457cffad9878111b4f664fb08b25b",
+    "evaluation/dependencies/postgres_controls/test_index_profile.py": "848dcf9dc1ac96d10a9a6efbcb83d2d61051251cb547061fac1b1375165db7fd",
+    "evaluation/dependencies/postgres_controls/index.py": "24c7a50250e44612614211202ea2caf4941e1727e4b1ab68ed79bd18558e7ee6",
+    "evaluation/dependencies/postgres_controls/test_index.py": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af",
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": "161de160ff6039c0738d20a3688cf8942231317092771ceb20117546b44f4f9c",
+    "evaluation/dependencies/test_postgres_index.py": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4",
+    "eval/manifests/postgresql-index-candidate.json": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7",
+    "evaluation/dependencies/postgres_controls/namespace.py": "2fb80ae0419d05e40eeb5004ba0d8240c70f961d27b853e614c5c97a56404db3",
+    "evaluation/dependencies/postgres_controls/test_namespace.py": "306b727fa5a5524d26371c0dcd86fc324cf595c3a5ed8750f4104aac54b5311b",
+    "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": "a94c7d793cc7a56fbeb203caa3f0a8d0bceb94e379098945b8390ebe09502c3d"
+  },
+  "scope": "Approved index initializer/classification, behavioral tests and downstream interruption pin only; selected artifacts, fixture and other runner code unchanged",
+  "comment_only_change": "Removed one test-class narrative docstring after independent57-test mutation audit; integrated57 tests pass"
+}

@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "source_hashes": {
+    "evaluation/dependencies/postgres_controls/index_profile.py": "c19f8cbf60ac14caa2ebece0930b14a40f6ee0c86a734c9133464849e358082d",
+    "evaluation/dependencies/postgres_controls/prepare_index.py": "9cd8d74720a7727883c4af0e7fddd7fce54c65d64448b509d9c1d31d87937f41",
+    "evaluation/dependencies/postgres_controls/test_index_profile.py": "848dcf9dc1ac96d10a9a6efbcb83d2d61051251cb547061fac1b1375165db7fd",
+    "evaluation/dependencies/postgres_controls/index.py": "e76fc265b2f102e54217fa8fc68135baef55182def7d20f0c5b0ef8c01f62bfb",
+    "evaluation/dependencies/postgres_controls/test_index.py": "fa09ce245b1a8cf8beb4fd8c5232751872541db457457bfbf60775969f2ec916",
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": "4de38725f0046644cfb625abb537c69aded6c4206dc9f7ed241912a0cbdda9d4",
+    "evaluation/dependencies/test_postgres_index.py": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4",
+    "eval/manifests/postgresql-index-candidate.json": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7"
+  },
+  "observations": [
+    {
+      "positive_template": "/sbin/ldconfig",
+      "passed": true
+    },
+    {
+      "positive_template": "ld",
+      "passed": true
+    },
+    {
+      "positive_template": "/usr/bin/objdump",
+      "passed": true
+    },
+    {
+      "positive_template": "/usr/bin/gcc",
+      "passed": true
+    },
+    {
+      "negative_event": "subprocess.Popen",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "subprocess.Popen",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "subprocess.Popen",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "subprocess.Popen",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "socket.connect",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "socket.connect",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "socket.getaddrinfo",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "import",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "os.exec",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "os.posix_spawn",
+      "denied_and_sticky": true
+    },
+    {
+      "negative_event": "ctypes.dlopen",
+      "denied_and_sticky": true
+    }
+  ],
+  "scope": "Direct inert audit-event boundary tests; no audit hooks installed, discovery tools executed, selected imports or native loads."
+}

@@ -1,3 +1,5 @@
+> Current execution hold (December 13, 2026): [Credentials18](../../../docs/phase0/execution/postgres-credentials-18/REPORT.md) integrates the reviewed synthetic-password correction and source pins. All167 affected tests and three preflights pass, but the new live run exits2: the managed stalled child misses its unchanged three-second deadline. Owned cleanup and SIGTERM pass; SIGINT is pending. Preserve the failed receipt and diagnose timing before another live qualification. The commands below document the supported entry paths, not a successful current qualification.
+
 # Run PostgreSQL driver and pool controls
 
 The [approved clean-loader revision](../../../docs/phase0/execution/postgres-profile-05/design.md) verifies candidate inputs before native loading. Boundary tests cover clean preflight, exact libpq loading, SONAME reuse, and rejected runtime-soname fixtures. The subsequent [startup correction and execution evidence](../../../docs/phase0/execution/postgres-startup-06/REPORT.md) records independent review, all13 expected live classifications and both signal cleanup passes. Broader dependency acceptance remains pending.
@@ -77,7 +79,7 @@ This suite does not test RLS, real authentication, cross-tenant authorization, e
 
 ## Historical provenance regression
 
-The exact 16.15 archives, extracted tree and original driver/pool wheels were restored in [Restore09](../../../docs/phase0/execution/postgres-restore-09/REPORT.md). The former full historical virtual environment was not restored. The supported provenance entry uses the pinned host interpreter and verified three-wheel Python snapshot. It leaves the original qualifier, historical manifest, lock and six test methods unchanged.
+The exact 16.15 archives, extracted tree and original driver/pool wheels were restored in [Restore09](../../../docs/phase0/execution/postgres-restore-09/REPORT.md). The former full historical virtual environment was not restored. The supported provenance entry uses the pinned host interpreter and verified three-wheel Python snapshot. Credentials18 adds synthetic passwords to the qualifier and updates its source pin; the historical manifest, lock and six test methods remain unchanged.
 
 ```sh
 env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
@@ -105,7 +107,7 @@ Host interpreter, loader, libraries and verification/discovery tools remain trus
 
 ## Namespace qualification
 
-The separate namespace entry verifies the [38-wheel profile](../../../eval/manifests/postgresql-namespace-candidate.json), all 1,992 installed snapshot members, original wheel payloads and native candidate before activation. Generated entrypoints and bootstrap files remain inert. Each Python child repeats verification through the pinned host interpreter. The existing qualifier and all 128 namespace test bodies remain unchanged.
+The separate namespace entry verifies the [38-wheel profile](../../../eval/manifests/postgresql-namespace-candidate.json), all 1,992 installed snapshot members, original wheel payloads and native candidate before activation. Generated entrypoints and bootstrap files remain inert. Each Python child repeats verification through the pinned host interpreter. Credentials18 updates the qualifier source binding; all 128 namespace test bodies remain unchanged.
 
 Use a fresh direct child of `/tmp/raggard-resume-02` whose name starts with `pgdg16-namespace-`. Preflight does not create the run directory or load selected dependencies.
 
@@ -132,3 +134,11 @@ env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S \
 ```
 
 Repeat the observer with SIGINT and fresh run/evidence directories. It requires an observed live server and matrix child before signaling, then checks their removal with no fallback or forced kill. The [Namespace12 evidence](../../../docs/phase0/execution/postgres-namespace-12/REPORT.md) records actual outcomes. These are local development measurements; index, RLS, authorization, encryption, checkpoint recovery, replacement and dependency acceptance remain separate.
+
+## Denied capability probe and approved initialization
+
+[Bind16](../../../docs/phase0/execution/postgres-bind-16/REPORT.md) records the selected urllib3 import-time IPv6 probe. The guard denies its bind. The owner subsequently approved [Probe17](../../../docs/phase0/execution/postgres-probe-17/approval.json), which initializes the exact verified module once and explicitly classifies that single blocked probe. Every actual bind remains denied, raw events persist, and unexpected attempts remain fatal.
+
+[Probe17 results](../../../docs/phase0/execution/postgres-probe-17/REPORT.md) include57 passing tests, independently reviewed source/pins, three positive index cases, the documented async-flat finding and both post-extension-load signal cleanup checks. Functional index and whole-dependency acceptance remain withheld. Diagnostics do not establish whole-process network isolation.
+
+Credentials18's source correction and pin review pass, but its managed stalled-child regression fails. Live qualification remains paused for diagnosis. Existing source snapshots and run receipts retain their original identities; Probe17's observations remain bound to its frozen source.

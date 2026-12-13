@@ -1,0 +1,30 @@
+{
+  "preflight": {
+    "chunk_id": "622882",
+    "wall_time_seconds": 0.000010339,
+    "exit_code": 0,
+    "original_token_count": 86,
+    "output": "{\"status\": \"verified_inputs_only\", \"namespace\": {\"selection_sha256\": \"7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7\", \"snapshot_sha256\": \"a27f362c48b1cca3ce14130ddbe5271570e0417972f863b45567b116887987e2\", \"wheel_count\": 38, \"snapshot_members\": 1992, \"wheel_payload_members\": 1567, \"generated_bootstrap_execution\": false}}\n"
+  },
+  "matrix": {
+    "chunk_id": "426f4e",
+    "wall_time_seconds": 0.000015189,
+    "exit_code": 0,
+    "original_token_count": 28,
+    "output": "{\"status\": \"passed\", \"evidence\": \"/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/evidence.json\"}\n"
+  },
+  "sigterm": {
+    "chunk_id": "d9c7f4",
+    "wall_time_seconds": 0.000013195,
+    "exit_code": 0,
+    "original_token_count": 310,
+    "output": "{\n  \"command\": [\n    \"/usr/bin/python3.12\",\n    \"-I\",\n    \"-B\",\n    \"-S\",\n    \"/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/namespace.py\",\n    \"--run\",\n    \"/tmp/raggard-resume-02/pgdg16-namespace-credentials15-term\"\n  ],\n  \"entry_sha256\": \"2fb80ae0419d05e40eeb5004ba0d8240c70f961d27b853e614c5c97a56404db3\",\n  \"signal_number\": 15,\n  \"signal_sent\": true,\n  \"forced_kill\": false,\n  \"fallback_cleanup\": false,\n  \"passed\": true,\n  \"parent_pid\": 2057873,\n  \"owned_postmaster\": {\n    \"pid\": 2058047,\n    \"start_ticks\": \"68457108\",\n    \"executable\": \"/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/postgres\",\n    \"data\": \"/tmp/raggard-resume-02/pgdg16-namespace-credentials15-term/data\",\n    \"socket\": \"/tmp/raggard-resume-02/pgdg16-namespace-credentials15-term/socket\",\n    \"port\": 55436\n  },\n  \"matrix_child\": {\n    \"pid\": 2058055,\n    \"start_ticks\": \"68457119\"\n  },\n  \"exit_code\": 143,\n  \"parent_status\": \"interrupted\",\n  \"interruption_signal\": 15,\n  \"parent_cleanup_passed\": true,\n  \"child_termination_recorded\": true,\n  \"child_group_absent\": true,\n  \"owned_process_absent\": true,\n  \"matrix_child_absent\": true,\n  \"pidfile_absent\": true,\n  \"socket_absent\": true\n}\n"
+  },
+  "sigint": {
+    "chunk_id": "2671e6",
+    "wall_time_seconds": 0.000012384,
+    "exit_code": 0,
+    "original_token_count": 309,
+    "output": "{\n  \"command\": [\n    \"/usr/bin/python3.12\",\n    \"-I\",\n    \"-B\",\n    \"-S\",\n    \"/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/namespace.py\",\n    \"--run\",\n    \"/tmp/raggard-resume-02/pgdg16-namespace-credentials15-int\"\n  ],\n  \"entry_sha256\": \"2fb80ae0419d05e40eeb5004ba0d8240c70f961d27b853e614c5c97a56404db3\",\n  \"signal_number\": 2,\n  \"signal_sent\": true,\n  \"forced_kill\": false,\n  \"fallback_cleanup\": false,\n  \"passed\": true,\n  \"parent_pid\": 2058546,\n  \"owned_postmaster\": {\n    \"pid\": 2058816,\n    \"start_ticks\": \"68458678\",\n    \"executable\": \"/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/postgres\",\n    \"data\": \"/tmp/raggard-resume-02/pgdg16-namespace-credentials15-int/data\",\n    \"socket\": \"/tmp/raggard-resume-02/pgdg16-namespace-credentials15-int/socket\",\n    \"port\": 55436\n  },\n  \"matrix_child\": {\n    \"pid\": 2058824,\n    \"start_ticks\": \"68458689\"\n  },\n  \"exit_code\": 130,\n  \"parent_status\": \"interrupted\",\n  \"interruption_signal\": 2,\n  \"parent_cleanup_passed\": true,\n  \"child_termination_recorded\": true,\n  \"child_group_absent\": true,\n  \"owned_process_absent\": true,\n  \"matrix_child_absent\": true,\n  \"pidfile_absent\": true,\n  \"socket_absent\": true\n}\n"
+  }
+}

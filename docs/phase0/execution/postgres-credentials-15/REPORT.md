@@ -1,0 +1,21 @@
+# RG-P0-PG-CREDENTIALS-15: bounded correction verified
+
+December 13, 2026. Parent RG-P0-DEPS, OpenSpec task 3.3; 4/17 unchanged. Requirements CORE-009/011/012 and HUB-024 receive partial security verification evidence. The bounded correction is now complete after the subsequent native regression described below. The preceding checkpoint is retained under the next heading.
+
+## Earlier paused checkpoint
+
+Source review established that libpq can consult a default password file when password/passfile are absent; removing HOME and using local trust authentication do not establish prevention. No user credential file was inspected. Earlier runs did not instrument lookup, so neither credential exposure nor absence of lookup is claimed.
+
+The index parent and case child now use one connection-options helper with a nonempty literal synthetic password. The namespace parent supplies the same synthetic value. Its frozen matrix receives temporary PGPASSWORD only after verification/activation, with the prior value or absence restored before the final guard check on normal, exceptional and SystemExit paths. Shared activation and the original qualifier/history/128-case fixture remain unchanged. Affected downstream source pins were updated and independently checked.
+
+Behavioral red/green evidence includes parent/child argument capture, namespace verification ordering and environment restoration. The initial namespace red run produced 11 subcase failures across three methods; its captured tool output is slightly truncated. Final tests pass: 21 namespace, 23 profile and 29 index (73 total), independently repeated. Missing/empty password mutations fail both index capture tests. Final comment-only cleanup retained AST behavior and passed all 29 index tests again. See integrated-tests.json, final-index-tests.json, review/review.json and source-receipt.json. final-source preserves exact reviewed bytes.
+
+Both final preflights passed (preflights.json). The subsequent [Index14 native run](../postgres-index-14/REPORT.md) failed on sticky socket.bind audit detection; cleanup passed. Its partial case observations do not close live acceptance. The revised namespace matrix and signal runs have not run. Namespace12's 128 passing cases and startup interruption receipts bind earlier source bytes, preserved under its historical-source directory; they are not new-source verification or credential-file instrumentation.
+
+The unchanged qualify.py live connection path still lacks this correction and is excluded from live reruns pending separately scoped correction/review. Its use for read-only artifact verification does not itself establish a database connection. No security waiver or assumption of credential isolation is substituted for missing evidence. This task remains blocked/incomplete at the OpenSpec error pause; independent diagnosis of Index14 is the next action.
+
+## Subsequent verified namespace regression, December 13
+
+The resumed session completed the pending corrected-source namespace regression. All128 distinct cases pass with128 matching schemas and no failures/errors/skips. SIGTERM143 andSIGINT130 both pass without forced kill or fallback; signal coverage remains child startup only, not SQL mutation or credential-environment restoration. All six cleanup checks pass in each run. [Independent native receipt review](native-review.json) confirms matching source/fixture hashes, raw outputs and process receipts, and recorded processes/socket/PID file absent at audit time.
+
+All57 top-level regular native/signal receipts are preserved under native, with byte hashes in native-receipt.json. native-commands.json records tool outcomes. This completes the bounded Credentials15 acceptance criteria: corrected namespace execution is verified and the index execution was classified as an unrelated sticky bind failure. It does not complete Index14/OpenSpec3.3 or the legacy qualifier credential correction. The earlier paragraphs describe the prior pause; source-receipt.json remains the original reviewed snapshot. Bind16 subsequently changes index diagnostic behavior only, preserving its synthetic credential options. No password-file access tracing or exposure claim is added.
