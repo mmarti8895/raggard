@@ -1,0 +1,98 @@
+{
+  "task": "RG-P0-PG-TIMING-19",
+  "kind": "reviewer_recommendation_proposal_only",
+  "decision": "Prefer a narrowly scoped managed-only5s total-process deadline proposal over a startup/behavior handshake redesign; do not implement or execute without explicit owner approval.",
+  "evidence": "actual-review.json: managed close began2.671705199s after child_start; nominal3s deadline left at most0.328294801s, shorter than configured0.5s close grace. Instrumented single-run evidence supports inadequate available grace in that run but does not establish5s sufficiency or original-run causation.",
+  "approval_required": {
+    "source": "AGENTS.md Change Control",
+    "instruction": "Do not automatically change approved security controls. These operations require explicit approval.",
+    "application": "Raising managed supervisor deadline3s to5s relaxes an approved execution-budget/test gate. Reviewers cannot authorize that change. This receipt is a concrete proposal, not approval."
+  },
+  "candidate_amendment": {
+    "managed_total_process_seconds": {
+      "before": 3,
+      "proposed": 5
+    },
+    "unclosed_total_process_seconds": 3,
+    "managed_pool_close_seconds": 0.5,
+    "global_suite_seconds": 90,
+    "retained": [
+      "Pre-spawn timer start; full artifact proof inside child budget",
+      "Same exact native/Python artifacts and clean host",
+      "Same limits on memory/CPU/process/file descriptors/file size/output",
+      "Existing event requirements, classifications and expected observations",
+      "Process-group termination and owned shutdown behavior",
+      "Original Credentials18 and Timing19 evidence, without relabeling"
+    ],
+    "global_90_caveat": "Concrete PROPOSED-CONTRACT identifies the retained outer launcher as timeout --kill-after=20s 90s. It explicitly does not claim internal qualify.py enforcement; preserve this exact launcher if approved.",
+    "scope": "Only pgdg16-alias candidate managed child; both historical-profile modes remain3s."
+  },
+  "tradeoffs": [
+    {
+      "option": "Managed-only total5s",
+      "recommendation": "Preferred bounded proposal",
+      "advantages": [
+        "Small code/control surface and no new interprocess protocol.",
+        "Preserves repeat verification and the original3s negative/unclosed control.",
+        "At observed timing leaves nominal headroom for0.5s close and subsequent teardown."
+      ],
+      "costs": [
+        "Explicit3s gate relaxation; changes managed total-time acceptance and must be recorded.",
+        "Can still fail if setup or teardown exceeds5s; no success guarantee.",
+        "Requires source pin cascade and reviewed regressions; cannot claim directly comparable3s result."
+      ]
+    },
+    {
+      "option": "Separate bounded startup plus behavior handshake",
+      "recommendation": "Defer",
+      "advantages": [
+        "Measures behavior from an explicit ready boundary rather than setup elapsed time."
+      ],
+      "costs": [
+        "New readiness trust boundary, state machine and parent/child protocol.",
+        "Must cap startup and total wall time and reject forged/missing/duplicate/out-of-order readiness.",
+        "More control and cleanup changes; moving timer start is not a neutral instrumentation change."
+      ]
+    },
+    {
+      "option": "Further verification/startup optimization under3s",
+      "recommendation": "Only after a concrete safe target is identified",
+      "advantages": [
+        "Can retain original3s contract if full semantics stay intact."
+      ],
+      "costs": [
+        "Current coarse timing identifies a phase, not redundant operations.",
+        "Past invocation-local deduplication already addressed one source of overhead.",
+        "Do not cache proof across processes/runs, skip artifact checks or narrow validation to gain time.",
+        "Additional profiling adds overhead and work without an identified small safe optimization."
+      ]
+    }
+  ],
+  "required_review_before_implementation": [
+    "Explicit owner approval tied to managed-only3s->5s scope and retained controls.",
+    "Record new timing contract and rationale, including non-comparability to historical3s qualification and unknown sufficiency.",
+    "Locate existing global90s launcher enforcement and preserve it; if absent, correct claim instead of inventing enforcement."
+  ],
+  "verification_if_approved": [
+    "Add synthetic command capture asserting managed5/unclosed3, close0.5, no changed classifier or proof ordering; use missing/wrong-budget mutants.",
+    "Keep existing historical test bodies intact; cascade qualifier hash through all eight active source pin consumers and independently review.",
+    "Run focused qualification/boundary/history regressions and updated namespace/index preflights.",
+    "Use one reviewed fresh qualification run under amended contract with retained failure receipts and no automatic retries; remaining SIGINT/SIGTERM evidence only after actual results warrant continuation.",
+    "Accept managed case only with existing required explicit_close/error_propagated and normal exit; timeouts/setup_failure remain failures."
+  ],
+  "actions": "Proposal written only under reviewer scratch; no source changes, deadline changes or rerun.",
+  "proposal_review": {
+    "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-timing-19/PROPOSED-CONTRACT.md",
+    "sha256": "e7b8d12a8ca3102f32a232b76ab4da2596fd915e260c1a83b36c84bb6c745f69",
+    "verdict": "Supported as a proposal pending owner approval; no execution or implementation authorized by this review.",
+    "findings": [],
+    "checks": [
+      "Narrows5s to candidate managed only, retaining unclosed and all historical modes3s.",
+      "Clearly declares total-time gate relaxation and required explicit owner approval under AGENTS.md.",
+      "Names existing outer90s launcher and20s kill grace without claiming internal enforcement.",
+      "Retains full artifact proof,0.5s close, source/artifact guards, event classifiers and cleanup.",
+      "Explicitly admits no proven5s sufficiency, unmeasured instrumentation overhead and unknown prior-run causation.",
+      "Specifies failing behavioral coverage across both profiles/modes, complete pin cascade, independent review, fresh13-case/signals and no automatic further widening."
+    ]
+  }
+}

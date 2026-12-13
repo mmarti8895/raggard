@@ -1,0 +1,53 @@
+test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) ... ok
+test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) ... ok
+test_managed_failures_still_cannot_pass (__main__.StalledBudgets.test_managed_failures_still_cannot_pass) ... 
+  test_managed_failures_still_cannot_pass (__main__.StalledBudgets.test_managed_failures_still_cannot_pass) (exit_code=-15, timed_out=True, limited=False, events=[{'event': 'accepted_startup'}, {'event': 'main_error'}, {'event': 'cancellation_snapshot', 'workers': [{'name': 'rgpg05-stalled-worker-0', 'cancelling': 1, 'done': False}]}]) ... FAIL
+  test_managed_failures_still_cannot_pass (__main__.StalledBudgets.test_managed_failures_still_cannot_pass) (exit_code=-9, timed_out=True, limited=False, events=[{'event': 'accepted_startup'}, {'event': 'main_error'}, {'event': 'cancellation_snapshot', 'workers': [{'name': 'rgpg05-stalled-worker-0', 'cancelling': 1, 'done': False}]}]) ... FAIL
+test_managed_terminated_timeout_retains_existing_failure_classification (__main__.StalledBudgets.test_managed_terminated_timeout_retains_existing_failure_classification) ... 
+  test_managed_terminated_timeout_retains_existing_failure_classification (__main__.StalledBudgets.test_managed_terminated_timeout_retains_existing_failure_classification) (profile='historical16.15') ... FAIL
+  test_managed_terminated_timeout_retains_existing_failure_classification (__main__.StalledBudgets.test_managed_terminated_timeout_retains_existing_failure_classification) (profile='pgdg16-alias') ... FAIL
+test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) ... ok
+test_process_failures_remain_setup_failures_and_stop_owned_server (__main__.StalledBudgets.test_process_failures_remain_setup_failures_and_stop_owned_server) ... ok
+
+======================================================================
+FAIL: test_managed_failures_still_cannot_pass (__main__.StalledBudgets.test_managed_failures_still_cannot_pass) (exit_code=-15, timed_out=True, limited=False, events=[{'event': 'accepted_startup'}, {'event': 'main_error'}, {'event': 'cancellation_snapshot', 'workers': [{'name': 'rgpg05-stalled-worker-0', 'cancelling': 1, 'done': False}]}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/security/overbroad_timeout_classification/test_qualify_budgets.py", line 185, in test_managed_failures_still_cannot_pass
+    self.assertEqual(case["status"], expected)
+AssertionError: 'setup_failure' != 'behavior_failure'
+- setup_failure
++ behavior_failure
+
+
+======================================================================
+FAIL: test_managed_failures_still_cannot_pass (__main__.StalledBudgets.test_managed_failures_still_cannot_pass) (exit_code=-9, timed_out=True, limited=False, events=[{'event': 'accepted_startup'}, {'event': 'main_error'}, {'event': 'cancellation_snapshot', 'workers': [{'name': 'rgpg05-stalled-worker-0', 'cancelling': 1, 'done': False}]}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/security/overbroad_timeout_classification/test_qualify_budgets.py", line 185, in test_managed_failures_still_cannot_pass
+    self.assertEqual(case["status"], expected)
+AssertionError: 'setup_failure' != 'behavior_failure'
+- setup_failure
++ behavior_failure
+
+
+======================================================================
+FAIL: test_managed_terminated_timeout_retains_existing_failure_classification (__main__.StalledBudgets.test_managed_terminated_timeout_retains_existing_failure_classification) (profile='historical16.15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/security/overbroad_timeout_classification/test_qualify_budgets.py", line 200, in test_managed_terminated_timeout_retains_existing_failure_classification
+    self.assertEqual(pg.qualify(capture.args), 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_managed_terminated_timeout_retains_existing_failure_classification (__main__.StalledBudgets.test_managed_terminated_timeout_retains_existing_failure_classification) (profile='pgdg16-alias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/security/overbroad_timeout_classification/test_qualify_budgets.py", line 200, in test_managed_terminated_timeout_retains_existing_failure_classification
+    self.assertEqual(pg.qualify(capture.args), 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.062s
+
+FAILED (failures=4)

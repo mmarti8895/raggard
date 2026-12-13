@@ -1,0 +1,53 @@
+{
+  "id": "RG-P0-PG-CREDENTIALS-15",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-NAMESPACE-12",
+    "RG-P0-PG-INDEX-13"
+  ],
+  "status": "done",
+  "scope": [
+    "Prevent libpq default password-file lookup with explicit nonempty synthetic connection credentials",
+    "Cover namespace frozen matrix through post-verification scoped PGPASSWORD and restore on every exit",
+    "Repin affected new source graph and reverify changed entries"
+  ],
+  "non_goals": [
+    "No inspection of user credential files or claim about earlier uninstrumented lookups",
+    "No original qualifier, historical launcher or 128-case fixture edit",
+    "No paid calls, real credentials, permission expansion or production acceptance"
+  ],
+  "ownership": {
+    "lead": "namespace.py,test_namespace.py and all final pins/integration",
+    "runtime_worker": "Scratch-only index.py/test_index.py correction",
+    "reviewers": "Read-only code/tests/source review"
+  },
+  "acceptance_criteria": [
+    "Behavioral red/green captures both index connection paths and namespace parent DSN",
+    "Namespace verification/activation precede temporary synthetic environment; restoration survives SystemExit, exceptions and guard failure",
+    "Independent review passes and affected pins/tests match",
+    "Revised live namespace evidence and index execution classified without overstating credentials observations"
+  ],
+  "verification_commands": [
+    "Clean pinned-host namespace and index synthetic tests",
+    "Independent fix and source-pin review",
+    "Reviewed fresh namespace matrix/signals and index execution",
+    "Planning/OpenSpec validation"
+  ],
+  "completion_evidence": [
+    "REPORT.md",
+    "source-receipt.json",
+    "integrated-tests.json",
+    "review/review.json",
+    "native-commands.json",
+    "native-receipt.json",
+    "native-review.json"
+  ],
+  "remaining_parent_work": "Index14 sticky bind qualification, legacy qualifier credential correction and broader RG-P0-DEPS acceptance remain separate."
+}

@@ -1,0 +1,300 @@
+{
+  "task": "RG-P0-PG-BUDGET-20",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "status": "worker_frozen_ready_for_independent_review",
+  "proposal": {
+    "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-timing-19/PROPOSED-CONTRACT.md",
+    "sha256": "e7b8d12a8ca3102f32a232b76ab4da2596fd915e260c1a83b36c84bb6c745f69",
+    "approval": "Owner approval relayed by lead before implementation"
+  },
+  "baseline": {
+    "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-budget-20/baseline.json",
+    "sha256": "8b73725a9ed9f7b235fb8e7110597b1579863905914090b8b5ee47220ff83d13",
+    "qualifier_source": "/tmp/raggard-pg-credentials-18/worker/qualify.py",
+    "qualifier_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740"
+  },
+  "implemented": [
+    "Candidate managed total supervisor timeout 5 seconds; unclosed and both historical modes remain 3 seconds",
+    "Per-mode bounds mapping is the single budget source used by actual process dispatch",
+    "Selected timeout_seconds recorded in standalone receipt and matching command/case process evidence",
+    "Scoped fail-closed fix: only managed timed_out records otherwise classified pass become setup_failure"
+  ],
+  "discovered_gap": "Existing event classifier permits timed_out=True, exit_code=0 and complete managed close events to pass. Lead explicitly authorized local dispatch rejection only for this falsepass. check_stalled_connect remains byte-identical; terminated timeout behavior_failure remains unchanged.",
+  "files": {
+    "all_five.log": "9805e39e01d9379bf69cf9b96521d7fdb89fb330e14727f9c0899f6446d1e58c",
+    "all_three.log": "098d7618d85bd16cf0024d96a9ea3288935e36c954871cc620b0fbc5259c3395",
+    "final-green.log": "11f2dff5051cb3482f55c51b8e8232248efdbb9f15f2e45de84dc0b92d831f3e",
+    "final-tdd.json": "6914ed8224bbcbc087ac71e622fed7404830d50561b180de059a2662f04a5b5e",
+    "green-final-tests.log": "8b7c2e1f2f3e74432463952bfff2718d21e601729662cd2c97cda2c3e7d14a80",
+    "green.log": "fd966eb5db9dc3aeb7d56944b8293ea6dc6511542e6e91226c3b0213209df632",
+    "missing_budget_evidence.log": "d82bb0166b1e4b2efe5aca97136eb7b91c90e8b01d9413a507032b81e96ae9b3",
+    "mutations.json": "ec232859998c23891894e52316cd4a814e1ad2e67d08fb262062a9f7986e8137",
+    "profile_guard_removed.log": "519e5bbb865e92591fb67e50e3055cb8fd205dafc8b0920b18f118759957ce4d",
+    "qualify.diff": "4ab1e3594b1ee19b32e21b5130c01cb45ac6afe370f10eeaeb229205fb02a9b4",
+    "qualify.py": "df83b4e65d620872f1b4ec19221888642bbf980642cd3ab21667e0128e842082",
+    "red-final-tests.log": "3da6ac09facbfb56fd055038f828313292b3906c147dbe0dcd22e5827691acdd",
+    "red-initial-fixture-warning.log": "50b9b356d16afb343d17f0831752b0cfc2c1c3a16160f0ce6baabd2401d9edce",
+    "red.log": "7d10f164c77e61479ec4a48c334cdb3bc1ab0570be218a7d82ced908b77fce6e",
+    "stale_standalone_receipt.log": "4515a91f133f218d8705d37eb0e1415c3b71c1c0be574292639ea99e303ed1a5",
+    "test_qualify_budgets.py": "7944fa4cd047596a1ca698e34b0cd2533a8e9463a3ed32b189a00bbae1ab600d",
+    "timeout_failure_reclassified.log": "0a774fc85cab2ea9a29175b6ec455d53358f3b69b020c99fe8b01dcbeb239749",
+    "timeout_falsepass_restored.log": "46fb70f19eb111c2b5af35f3f7f85d559fdafc222f5e5eb1acd84f43f6123018"
+  },
+  "host_python": {
+    "path": "/usr/bin/python3.12",
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "final_tdd": [
+    {
+      "label": "red-final-tests",
+      "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+      "test_sha256": "7944fa4cd047596a1ca698e34b0cd2533a8e9463a3ed32b189a00bbae1ab600d",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py"
+      ],
+      "exit_code": 1,
+      "log": "red-final-tests.log"
+    },
+    {
+      "label": "green-final-tests",
+      "source_sha256": "df83b4e65d620872f1b4ec19221888642bbf980642cd3ab21667e0128e842082",
+      "test_sha256": "7944fa4cd047596a1ca698e34b0cd2533a8e9463a3ed32b189a00bbae1ab600d",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py"
+      ],
+      "exit_code": 0,
+      "log": "green-final-tests.log"
+    }
+  ],
+  "results": {
+    "red_final_tests": {
+      "exit_code": 1,
+      "methods": 6,
+      "failures": 4
+    },
+    "green_final_tests": {
+      "exit_code": 0,
+      "methods": 6
+    },
+    "final_green_after_mutations": {
+      "exit_code": 0,
+      "methods": 6
+    }
+  },
+  "initial_fixture_correction": "First red run exposed AsyncMock wait_for retaining nested coroutine. Changed stdlib stub to direct identity callable; later red/green runs have no warnings. Initial log retained as red-initial-fixture-warning.log.",
+  "mutation_results": [
+    {
+      "mutation": "all_five",
+      "source_sha256": "ef9534acf159af3d07a69a9bbd80002be125a9a1827b3cd090ad602d9bf98330",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+        "StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence",
+        "StalledBudgets.test_historical_both_three_in_dispatch_and_evidence"
+      ],
+      "exit_code": 1,
+      "log": "all_five.log",
+      "expected_failure": true
+    },
+    {
+      "mutation": "all_three",
+      "source_sha256": "8b29512b1450fe4deca273b7630b30718a84737a6654ad45cce42c9f683f245d",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+        "StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence"
+      ],
+      "exit_code": 1,
+      "log": "all_three.log",
+      "expected_failure": true
+    },
+    {
+      "mutation": "profile_guard_removed",
+      "source_sha256": "5f61f0c277aeff359b1266865a8215d1eb1dea61a3beae30a0d1ea8a616ffd3b",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+        "StalledBudgets.test_historical_both_three_in_dispatch_and_evidence"
+      ],
+      "exit_code": 1,
+      "log": "profile_guard_removed.log",
+      "expected_failure": true
+    },
+    {
+      "mutation": "missing_budget_evidence",
+      "source_sha256": "d5b346a8598d69185f3e8033959947a082120212e5083f367b9acae6d51c7591",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+        "StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence",
+        "StalledBudgets.test_historical_both_three_in_dispatch_and_evidence"
+      ],
+      "exit_code": 1,
+      "log": "missing_budget_evidence.log",
+      "expected_failure": true
+    },
+    {
+      "mutation": "stale_standalone_receipt",
+      "source_sha256": "91b6e1a8cf45007e147bd550ab3559142ed2418abe2ade64b74a5215429b4002",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+        "StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence",
+        "StalledBudgets.test_historical_both_three_in_dispatch_and_evidence"
+      ],
+      "exit_code": 1,
+      "log": "stale_standalone_receipt.log",
+      "expected_failure": true
+    },
+    {
+      "mutation": "timeout_falsepass_restored",
+      "source_sha256": "ee895cbe7f73cbcf71d6717c379f446d141c7b4dde3e7160140e0e1a830cba74",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+        "StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected"
+      ],
+      "exit_code": 1,
+      "log": "timeout_falsepass_restored.log",
+      "expected_failure": true
+    },
+    {
+      "mutation": "timeout_failure_reclassified",
+      "source_sha256": "60efc2e741eeba0f4d383347a4592d06ead21c7487499b445df016823f1c9230",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+        "StalledBudgets.test_managed_terminated_timeout_retains_existing_failure_classification"
+      ],
+      "exit_code": 1,
+      "log": "timeout_failure_reclassified.log",
+      "expected_failure": true
+    }
+  ],
+  "existing_test_file_hashes": {
+    "evaluation/dependencies/postgres_controls/test_qualify.py": {
+      "baseline20_sha256": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db",
+      "current_sha256": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+    },
+    "evaluation/dependencies/postgres_controls/test_candidate.py": {
+      "baseline20_sha256": "cad3232a75b488f2829a19478d5919fbacb1ff58b8cafe54d18b869ed341a924",
+      "current_sha256": "cad3232a75b488f2829a19478d5919fbacb1ff58b8cafe54d18b869ed341a924"
+    },
+    "evaluation/dependencies/postgres_controls/test_historical_tests.py": {
+      "baseline20_sha256": "5419dff9f416696338ad11e3b0029fe10fec879d04482c4401cd9c3750e27405",
+      "current_sha256": "5419dff9f416696338ad11e3b0029fe10fec879d04482c4401cd9c3750e27405"
+    },
+    "evaluation/dependencies/postgres_controls/test_namespace.py": {
+      "baseline20_sha256": "306b727fa5a5524d26371c0dcd86fc324cf595c3a5ed8750f4104aac54b5311b",
+      "current_sha256": "306b727fa5a5524d26371c0dcd86fc324cf595c3a5ed8750f4104aac54b5311b"
+    },
+    "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": {
+      "baseline20_sha256": "a050043ccdb8a09bba310491fac833f541b6f8202d47656f10da7802d979455b",
+      "current_sha256": "0415a318743cbb303c430aa1f3935a9c7ed5c950e0f8df4932f8f78abe2e1cb7"
+    },
+    "evaluation/dependencies/postgres_controls/test_index.py": {
+      "baseline20_sha256": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af",
+      "current_sha256": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af"
+    },
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": {
+      "baseline20_sha256": "4cda20a41b914154738330416145b89e685b998a99f2daf5b023763a7c995269",
+      "current_sha256": "c00c35e7f7e1d9f24a3d4e7d8bfc4e8c8bcfe2ae00991626a327452e11ebee43"
+    },
+    "evaluation/dependencies/postgres_controls/test_qualify_credentials.py": {
+      "baseline20_sha256": "fbbb1a6c9aee933334434d6c1a462267958eaa18f9f4fa5dcae76af8c70d35ef",
+      "current_sha256": "fbbb1a6c9aee933334434d6c1a462267958eaa18f9f4fa5dcae76af8c70d35ef"
+    },
+    "evaluation/dependencies/postgres_controls/test_interruption.py": {
+      "baseline20_sha256": "03ceedba9fcad550b42427c2927dd9d4d67840ffcd81a85b1b573f052b3641a4",
+      "current_sha256": "03ceedba9fcad550b42427c2927dd9d4d67840ffcd81a85b1b573f052b3641a4"
+    }
+  },
+  "baseline_comparison_note": "Budget20 baseline is authoritative. Original test_qualify.py verified byte-identical. Lead began integration after worker source/test hashes were frozen and before report creation; any source-pin observer differences at this report snapshot are lead-owned. Worker20 did not edit any repository file.",
+  "changed_top_level_functions": [
+    "qualify"
+  ],
+  "unchanged_function_sha256": {
+    "process": "666fc7852718f0e51cf9ca43c73b6e9ae1f8005b652028796e344045616a936b",
+    "check_stalled_connect": "a3c40af5b2e28d15520aedbbfbe445fb6387e1f2d7e91e1b8b572d3b2e21eca1",
+    "stalled_child": "3e6b581a8caee3a1cbd633ef02946668dfb5c07b2a21f2ec62c76e9620d51dd0",
+    "verify_profile": "d17ac96059b818738cd97259e6a34d604af6dc604c1ad96173ec2ea5d7748b0a",
+    "activate_profile": "cd1dadeda636e797d481fa0e11f22a8de6a09ab2ca3f237331f92316e928ca65",
+    "main": "1574f7e50abcd7d3fe55492c01d8ded27318184541e3b05153525efa26909154"
+  },
+  "verification_limits": [
+    "All selected dependencies, native activation, processes, sockets and file access stubbed; no PostgreSQL/native qualification",
+    "Non-stalled case results synthetic to reach actual dispatch; no live case acceptance claim",
+    "Outer 90-second launcher is outside qualifier and unchanged",
+    "Lead owns repository integration, eight-pin cascade, independent review, native qualification and evidence completion"
+  ]
+}

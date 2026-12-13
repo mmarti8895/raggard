@@ -1,0 +1,656 @@
+{
+  "archive": "/tmp/raggard-pg-index-13/postgresql-16-pgvector_0.8.7-2.pgdg24.04+1_amd64.deb",
+  "execution": "Host dpkg-deb parser only; no package code or maintainer script executed",
+  "sections": {
+    "payload": {
+      "tar_bytes": 768000,
+      "members": [
+        {
+          "name": ".",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/include",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/include/postgresql",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/include/postgresql/16",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/include/postgresql/16/server",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/include/postgresql/16/server/extension",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/include/postgresql/16/server/extension/vector",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/include/postgresql/16/server/extension/vector/halfvec.h",
+          "size": 2205,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "451a53dded6a1e662d2bc9f75d0ecd655a347e0bfda9c7c05f9bc253fd4d7d3b"
+        },
+        {
+          "name": "usr/include/postgresql/16/server/extension/vector/sparsevec.h",
+          "size": 1423,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "89b01077de88c3597e687b04303499c35610b108cc64b05284d38d909dfc67bc"
+        },
+        {
+          "name": "usr/include/postgresql/16/server/extension/vector/vector.h",
+          "size": 999,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "a67272ea44553d174968f575a91da71dfe82b8278ec2c70d51e37c154e2f0049"
+        },
+        {
+          "name": "usr/lib",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/lib/postgresql",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/lib/postgresql/16",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/bitutils.bc",
+          "size": 6668,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "019d10649160a142336346f48f6ec21c0342cb7b449cfca6c8f87c3e75017f62"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/bitvec.bc",
+          "size": 5016,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "398d1c659dba5bc5b2bb75e798b6b6f39df6d521982b624257ed5fd2a2e6808f"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/halfutils.bc",
+          "size": 14232,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "41563ce677a925099809aa4970d18d2ac9bffcaad0ead63738bee2a772e1181b"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/halfvec.bc",
+          "size": 45928,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "ac8b96cf89c728e0be18b093e81bbb6a2834e039e10df3a160f69fcaae12bca6"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/hnsw.bc",
+          "size": 11024,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "bd6bf5340a99192749838d5e071a3c7aa602ab7752db18420fca620719a3bfcb"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/hnswbuild.bc",
+          "size": 25748,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "c3fab26728f8d8aa87e1db46b1c46b8e8c4e37ee6d7b7536dd8c2fd1f2a1e95f"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/hnswinsert.bc",
+          "size": 14384,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "e9904356c60ee87811f1d06d521f5bb20b4afc873c611dc3df4a5e88f59d1eb9"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/hnswscan.bc",
+          "size": 9128,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "c2e06c14c66422bd1d20391157e9507e7905219b55a5c4865f5bd304db061e5d"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/hnswutils.bc",
+          "size": 49424,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "07885538d4577421f16cd16d0a70bcc6d01643c0de4c4a5a9e1274321b510203"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/hnswvacuum.bc",
+          "size": 13884,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "31db48a30c9396da98534eb48097084932558a92db43cadafbd7fc77752d0043"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/ivfbuild.bc",
+          "size": 25792,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "abc3626faaf5da45fe9696f74eb5e748ad1af2818061ec9dc5d73b021d8137d0"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/ivfflat.bc",
+          "size": 8856,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "5d67a1a011bfe08ef149e06e5d6d737ab2d72ea3346d4a859cb271f14b5ba2dc"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/ivfinsert.bc",
+          "size": 7440,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "8a79bb6d0c1965532a04c253005573f9f1865ea6244a915d413cc4f1cf4ff80e"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/ivfkmeans.bc",
+          "size": 13348,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "01d74b0db2c5d41ba91011fe98c83c2dc730224d77c709a066b1f09ff676b86a"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/ivfscan.bc",
+          "size": 13080,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "caae5746b7f2eefc2394f8e9c32e7335965f482f4ecc3b51d0e869a517923ebe"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/ivfutils.bc",
+          "size": 16096,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "7dda996aef1b7ffcce69d3b3187aee70550fab58e06b6376dec40c952e4fe97d"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/ivfvacuum.bc",
+          "size": 5432,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "94a6a30f82b1cef125ec7e687a90bba37a14a0ec0ef66bdf35d02cdf027f02d9"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/sparsevec.bc",
+          "size": 36784,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "19fab61dab1cbacda582b4a1a68a785ee1b26f1b5ef54ad3d98e053c10454c3b"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector/src/vector.bc",
+          "size": 42784,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "344d3ba7b7c651f95b86bc72e8974ac4a4eababee72968edf7ba70efa5a4946f"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/bitcode/vector.index.bc",
+          "size": 27192,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "ba3bc60dfbf79c5dc4b32d8fac9eb8ec4cc4309357858f6a3e635f6d3fdfd71c"
+        },
+        {
+          "name": "usr/lib/postgresql/16/lib/vector.so",
+          "size": 194632,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "2662baf4d36ea56132b6305e3e69ac9877cf0fc1f750c72ba9bea181b53861dd",
+          "inspection_copy": "/tmp/raggard-pg-index-13/vector-payload.so"
+        },
+        {
+          "name": "usr/share",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/share/doc",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/share/doc/postgresql-16-pgvector",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/share/doc/postgresql-16-pgvector/README.md.gz",
+          "size": 12272,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "cc431d59730d9e58ec4398035119dcca7db898f540d57119f295464a60af6888"
+        },
+        {
+          "name": "usr/share/doc/postgresql-16-pgvector/changelog.Debian.gz",
+          "size": 2122,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "07e39c3828f85d310fcb69f3e9f919d6ec4e77ab0d17615e3c14b060dcf3e2aa"
+        },
+        {
+          "name": "usr/share/doc/postgresql-16-pgvector/copyright",
+          "size": 1442,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "8476ec409c0e342c86141a795c72c6c475d2e50470d9fc7e209567fc78737c8d",
+          "text": "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: pgvector\nSource: https://github.com/pgvector/pgvector\n\nFiles: *\nCopyright: Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group\n           Portions Copyright (c) 1994, The Regents of the University of California\nLicense: PostgreSQL\n\nFiles: debian/*\nCopyright: 2023-2026 Bradford D. Boyle <bradford.d.boyle@gmail.com>\nLicense: PostgreSQL\n\nLicense: PostgreSQL\n Permission to use, copy, modify, and distribute this software and its\n documentation for any purpose, without fee, and without a written agreement\n is hereby granted, provided that the above copyright notice and this\n paragraph and the following two paragraphs appear in all copies.\n .\n IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR\n DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING\n LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS\n DOCUMENTATION, EVEN IF THE UNIVERSITY OF CALIFORNIA HAS BEEN ADVISED OF THE\n POSSIBILITY OF SUCH DAMAGE.\n .\n THE UNIVERSITY OF CALIFORNIA SPECIFICALLY DISCLAIMS ANY WARRANTIES,\n INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY\n AND FITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PROVIDED HEREUNDER IS\n ON AN \"AS IS\" BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO OBLIGATIONS TO\n PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.\n"
+        },
+        {
+          "name": "usr/share/postgresql",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/share/postgresql/16",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.1.0--0.1.1.sql",
+          "size": 2047,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "7b98ca899d63e8128ea3c980634b2d675e0dc6e7f27843e666d4e9980db0ab63"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.1.1--0.1.3.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "57024ba8abad34b9ca151310748518b061a36e2df9b5ba0487e1cd186b1a208f"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.1.3--0.1.4.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "98e7caa4958e026c56613ed779abe469adca9e5e82190d20e19aa345c5e6f71f"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.1.4--0.1.5.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "3fa555492b673f9e0402fefdbd3fc0e479afb29b7141b49145bed8dc691b2c4f"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.1.5--0.1.6.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "557e3d9df2b9f5a5a2428545dbcfa7d99d62f489bbd44127445a36663a8953d1"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.1.6--0.1.7.sql",
+          "size": 403,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "0975ff29e6b8268382253ce0e75cc6b5364582280ef1a7b40a137ce4c6267887"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.1.7--0.1.8.sql",
+          "size": 396,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "fcac329c0901fdcb1d3884e7bf8017c75632136dea88fb8b6352de7e61d4aba5"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.1.8--0.2.0.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "ac330285f527a73d4def55b5de17eae6729a0c052139bb0345aa1a92af96d516"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.2.0--0.2.1.sql",
+          "size": 744,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "0ccec7b1bc7c5e76f5da10b06713e45b08aebcdca7c833ffb4fda8f44d7ae872"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.2.1--0.2.2.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "79a1492abf44c7641893b9f80ce51ee9a12e523f35a3350bf859e16d06dfaa25"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.2.2--0.2.3.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "a46540236f5eef0955c7b48a34c468332ffdf28242ec39e3e93ff3129e9a5d61"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.2.3--0.2.4.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "def15581c900e51eab8ebde541ada84f36ba9c1c39c6e5c272d1523ed114ccdd"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.2.4--0.2.5.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "bc11f67c5e2aa15709332d68d91cdfffc80189403608d7ceed2da573edd8eab8"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.2.5--0.2.6.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "a9d31e2be0607f0462399e0b8f79a2e267fef8117b1c50a9e9b1c7758cd9e29a"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.2.6--0.2.7.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "25cf8bc50ee366705e58fd3ccc8ea1d4069e7ad3558dd220fbe0ebc1ac28a0ff"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.2.7--0.3.0.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "4edaecabf8186776e0eae84b6312885cb0c6cf4e83ae698a547e735f113231f8"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.3.0--0.3.1.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "f6b5b78e08bd948567a0a56d7102d53b5ab1d2cde7ccf41e41bd899642406a1c"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.3.1--0.3.2.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "d04695948d418cc70cfb688aa2e34ae83b3a7dc00ec93e5b53b0dbc3ead8c6ac"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.3.2--0.4.0.sql",
+          "size": 864,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "5ac5156b94b840961ad6a212bc1fd4bd090c3b6948d760c221d5db469d100712"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.4.0--0.4.1.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "190593e701eb39797e357aacf515ef904674e7a5eb67cda7f9dd1bf8e510439e"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.4.1--0.4.2.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "7ca4a21f4bba3a9d0b2bc9d3cac1e1677be1c513ddaecc20e4f5b084cc89d2a9"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.4.2--0.4.3.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "2f980ceb5fdab1b0e8e88fac0554cffce7477f82217aec66feb558a7eda9e2b9"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.4.3--0.4.4.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "bef1ec174a0bbceebdf4defebbf9f7514500bfc89d44e481cdf8a2692989ca52"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.4.4--0.5.0.sql",
+          "size": 1426,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "1d0b08225f08a59a78dd90e5ccd33c6f12913a51d65392c784f6907272c40292"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.5.0--0.5.1.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "9654eb95f90ccef166e84f9991cc2ed4f50ef3f0e49bdd60860fdac9124eb1ab"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.5.1--0.6.0.sql",
+          "size": 243,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "f75c37c441bf79d4b41766409118d519b2ed491c807636da11ecf40df87a96b8"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.6.0--0.6.1.sql",
+          "size": 459,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "2b0c4292e217cd7fabc3b008f60728a1c5da2b55c77c12afcd96dff3243e28bd"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.6.1--0.6.2.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "0c51abf5c5f89150a1b0ce8424a461471b8543687252cf3827c04c81d4712224"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.6.2--0.7.0.sql",
+          "size": 20375,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "97732d03249e50f32b43ea46a81acd21f6770b65dcfeb1c45f86ce483fe8dbd6"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.7.0--0.7.1.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "936696328866f90b7c9f4085b18d46f9bb938acd22ab2416ddd77650857f3dc2"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.7.1--0.7.2.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "ed25b8ad8066518108c06ea80e2e931172e58aacebd024d753e0c2fb294168fa"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.7.2--0.7.3.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "59507662ab28371501e610e4dffbb0588216f2e7efbdc4202212600573cc138f"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.7.3--0.7.4.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "122d2985b021236c02258e3d28d9151d7eb4987ccce2875137390b5209b8c379"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.7.4--0.8.0.sql",
+          "size": 1227,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "54bfa94b97113d5a2923434ca49e049dd04027a20142babeea2e6c1ae19ff157"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.8.0--0.8.1.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "3740d7be31c57afd9e39aed6a79eb4f4ce11ed98f800279263ea84d36e59a858"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.8.1--0.8.2.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "cae4091b67aef59e3af8eca0593cd2e0f9798641e5ab82847e79950b1e40618d"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.8.2--0.8.3.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "6ffb6557d31466d1395ca04726761a9e6bb39b22695e7c97f6c91c8257918ee3"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.8.3--0.8.4.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "58df40c3a5167e4b31fa47a6ab676713af7185a8dee0e693128b4fc05aff8949"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.8.4--0.8.5.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "35bf2123e2c539fa92eb0262d31f542eccce34a161287f02359b128decc6ccfe"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.8.5--0.8.6.sql",
+          "size": 153,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "28cf4605f53cfc5f1ab27fbaa052ded2614e19827a33eb305f4bcd0ec1769531"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.8.6--0.8.7.sql",
+          "size": 11833,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "910d5594be4593f495b5dc0df78afa1a06c616727e1453aa479ba71a01b156d8"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector--0.8.7.sql",
+          "size": 42850,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "a4ceca5931cb614b40bec09ce6994a57058513d9af612c15b1458a338134609d"
+        },
+        {
+          "name": "usr/share/postgresql/16/extension/vector.control",
+          "size": 145,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "9f7d0fcada5e68aa41adf9d5b3ab3fd43c83f2edd462c391a0f715d72a9941ec",
+          "text": "comment = 'vector data type and ivfflat and hnsw access methods'\ndefault_version = '0.8.7'\nmodule_pathname = '$libdir/vector'\nrelocatable = true\n"
+        }
+      ]
+    },
+    "control": {
+      "tar_bytes": 10240,
+      "members": [
+        {
+          "name": ".",
+          "size": 0,
+          "mode": "0o755",
+          "type": "directory"
+        },
+        {
+          "name": "control",
+          "size": 544,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "1c15fc060151f05c9bea3316e52dd5b598c696745c4b828f50b7e47aac4324f7",
+          "text": "Package: postgresql-16-pgvector\nSource: pgvector\nVersion: 0.8.7-2.pgdg24.04+1\nArchitecture: amd64\nMaintainer: Debian PostgreSQL Maintainers <team+postgresql@tracker.debian.org>\nInstalled-Size: 745\nDepends: postgresql-16 (>> 16.16), libc6 (>= 2.38)\nBreaks: postgresql-16-jit-llvm (<< 19)\nSection: database\nPriority: optional\nHomepage: https://github.com/pgvector/pgvector\nDescription: Open-source vector similarity search for Postgres\n Supports exact and approximate nearest neighbor search for L2 distance, inner\n product, and cosine distance.\n"
+        },
+        {
+          "name": "md5sums",
+          "size": 6404,
+          "mode": "0o644",
+          "type": "file",
+          "sha256": "0d5d9e69112e30cfc6fb3ddc6820aa3f52644e06d1397e987d72386972057e4b"
+        }
+      ]
+    }
+  }
+}

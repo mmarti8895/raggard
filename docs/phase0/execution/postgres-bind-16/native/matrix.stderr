@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py", line 431, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py", line 429, in main
+    return run_cases(args.run,args.signal_rendezvous) if args.case_child else qualify(args.run,args.signal_rendezvous)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py", line 286, in run_cases
+    finally:guard.check()
+            ^^^^^^^^^^^^^
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py", line 124, in check
+    if self.violations:raise ValueError('Forbidden case attempts remain fatal')
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Forbidden case attempts remain fatal

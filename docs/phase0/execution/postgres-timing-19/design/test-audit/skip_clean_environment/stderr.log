@@ -1,0 +1,15 @@
+test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment (__main__.ObserverTests.test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment) ... 
+  test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment (__main__.ObserverTests.test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment) (flags={'isolated': 1, 'dont_write_bytecode': 1, 'no_site': 1}, executable='/usr/bin/python3.12', environment={'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8', 'PYTHONPATH': '/untrusted'}) ... FAIL
+
+======================================================================
+FAIL: test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment (__main__.ObserverTests.test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment) (flags={'isolated': 1, 'dont_write_bytecode': 1, 'no_site': 1}, executable='/usr/bin/python3.12', environment={'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8', 'PYTHONPATH': '/untrusted'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/skip_clean_environment/test_diagnostic.py", line 134, in test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment
+    with self.subTest(flags=vars(flags),executable=executable,environment=environment),patch.object(d,'digest',side_effect=hash_result),patch.object(d.sys,'flags',flags),patch.object(d.sys,'executable',executable),patch.dict(d.os.environ,environment,clear=True),self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

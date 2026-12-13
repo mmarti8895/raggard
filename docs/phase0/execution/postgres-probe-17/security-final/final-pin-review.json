@@ -1,0 +1,28 @@
+{
+  "task": "RG-P0-PG-PROBE-17",
+  "verdict": "PASS",
+  "material_findings": [],
+  "integration_source_matches": {
+    "evaluation/dependencies/postgres_controls/index_profile.py": true,
+    "evaluation/dependencies/postgres_controls/prepare_index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index_profile.py": true,
+    "evaluation/dependencies/postgres_controls/index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": true,
+    "evaluation/dependencies/test_postgres_index.py": true,
+    "eval/manifests/postgresql-index-candidate.json": true,
+    "evaluation/dependencies/postgres_controls/namespace.py": true,
+    "evaluation/dependencies/postgres_controls/test_namespace.py": true,
+    "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": true
+  },
+  "source_receipt_sha256": "860cd72c3cd1a6109bf5202a21c3c53f55a8a68c8ec0361e7d206543177e7ea9",
+  "implementation_sha256": "24c7a50250e44612614211202ea2caf4941e1727e4b1ab68ed79bd18558e7ee6",
+  "test_sha256": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af",
+  "observer_sha256": "161de160ff6039c0738d20a3688cf8942231317092771ceb20117546b44f4f9c",
+  "test_audit_sha256": "a7dadb2edb1249a5c1bdaafcf9cc243b23051056c2cbd7cc70647b4fb62e1083",
+  "test_delta": "Exact single removal of narrative ProbeInitializerChecks class docstring from independently audited test9bd5b6c6a0079796ebc6e6fe4322a7b97492649c94d40cd18aaeb5a481730c3a; no behavioral change.",
+  "resolved_test_gaps": "Auditor final-report and recheck/results inspected: baseline57 pass; external-origin, site-digest and closed-socket mutants each killed by dedicated negative test.",
+  "tests": "No repeated execution needed for exact comment-only delta. Lead reports integrated57 pass; independent auditor observed57 pass and targeted mutant failures.",
+  "disposition": "Integrated code/source pin review complete. Fresh exact-input preflight and one bounded native normal qualification may proceed under existing owner-approved contract. Both interruption observations remain contingent on normal prerequisite success.",
+  "limitations": "Existing trusted-host/runner/static-input assumptions and native audit limitations remain; this is not native qualification or production/dependency acceptance. No selected imports, native execution, credential access or repository edits performed."
+}

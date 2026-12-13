@@ -1,0 +1,68 @@
+{
+  "task": "RG-P0-PG-PROBE-17",
+  "reviewer": "probe_security",
+  "pr_type": "application",
+  "verdict": "PASS_CODE_PENDING_TEST_AUDIT_RESOLUTION",
+  "material_findings": [],
+  "scope": "Frozen worker index.py and test_index.py delta against repository Bind16 baseline; surrounding proof, activation, finalization, parent acceptance and interruption readiness paths. No repository edits.",
+  "source_sha256": {
+    "/tmp/raggard-pg-probe-17/worker/index.py": "24c7a50250e44612614211202ea2caf4941e1727e4b1ab68ed79bd18558e7ee6",
+    "/tmp/raggard-pg-probe-17/worker/test_index.py": "0ef0b24890bf21b2276d182aee8e7f161e21ab76d21c71b05cfbea8b84067093",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/index.py": "8ef069d17ede24a5c0b7c6863a7a59fce9e5fabd456855b7bf88fa6a6adce300",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_index.py": "31ba4a18addb2de9aa3a9775bab90ee764525e0560302748298ce715941bd8ae",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/test_postgres_index.py": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4"
+  },
+  "approval": {
+    "artifact": "docs/phase0/execution/postgres-probe-17/PROPOSED-CONTRACT.md",
+    "sha256": "8a50667c6f188eef5832a943942c6a6772deb8c2cd6d1d45a748eecca7abdf10",
+    "matches_approval_json": true,
+    "scope": "Owner-approved exact classification exception; no new owner gate."
+  },
+  "checks": [
+    "Every socket.bind appends raw violation before recorder and unconditionally raises; no bind permission added and no raw record cleared.",
+    "Single-use NEW/ACTIVE/COMPLETE/FAILED lifecycle: invalid entry, repeated/nested initialization, incomplete import and every BaseException poison state; stage restored in finally; scope cannot encompass fixture execution.",
+    "Existing verify_entry proves pinned host/source graph and full selected wheel/snapshot before activation. Initializer rejects preloaded urllib3; verifies snapshot binding, target digest and entire package inventory/bytes before and after import; imported site source origins checked against snapshot; urllib3 SourceFileLoader and module origin identity checked.",
+    "Completion requires exactly one blocked real exact-type open AF_INET6 socket, two-field tuple (::1, int 0), exact nearest two source frames, false HAS_IPV6, completed module import, no capture failure/event overflow or other violation.",
+    "Late/additional/malformed/wrong-family/address/port/subclass events remain fatal; extra forbidden action cannot be masked by completed probe. Outer-frame truncation is explicitly retained and permitted only beyond required nearest frames.",
+    "Immediate probe-initialization.json persistence occurs before child-verified and extension-loaded markers and fixture import; write failure aborts. Final audit and check execute via nested finally after bootstrap or persistence failure. Parent requires zero matrix exit before accepting observations.",
+    "Public fixture and SQL/DSN controls unchanged; synthetic credential only; no vendor monkeypatch, dependency upgrade, external API or new shell execution.",
+    "Independent read-only package correspondence verifies all 38 urllib3 package files against selected 2.8.0 wheel and installed snapshot; package-source.json records exact digests."
+  ],
+  "checklist": "/home/mars/.codex/skills/gstack/review/checklist.md",
+  "checklist_coverage": "Both passes applied. SQL/data safety, concurrency, LLM trust, shell injection, value consumers and gate integrity reviewed first; remaining categories inspected. No new SQL, LLM/UI surface, async workload, cryptography, dependency/distribution change or timing assertion. Explicit gate relaxation is exactly the owner-approved classification contract. Existing DSN/finalization tests isolate the new initializer while added behavior/integration tests exercise its real path. No test removal or weakened assertion found.",
+  "verification": {
+    "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-probe-17/worker/test_index.py",
+    "sandbox_attempt": {
+      "exit_code": 1,
+      "result": "54 tests; 6 failures and 42 errors/subcase errors because inert socket creation is prohibited; follow-on ordering failures caused by early socket error. Retained log."
+    },
+    "independent_run": {
+      "exit_code": 0,
+      "result": "54 tests in 0.605s; OK",
+      "permission": "Auto-review approved escalation for inert socket creation only; real audit test observes unbound socket after denied bind."
+    },
+    "logs": {
+      "synthetic-sandbox.log": "1d68229265980f7dccdf1f5df992060c9d689db2f1078544b8bc8f3fa7db8f25",
+      "synthetic-independent.log": "d219873f2045e732196f8b94544974b822cdda69ec7b4b6bdd1cb936353eca83",
+      "package-source.json": "bb85d776e7eea1d3e3db2d0fb67b73a1837db01959850f3ea2c9c85a8bb02cc3"
+    }
+  },
+  "limitations": [
+    "PASS applies to exact frozen source and synthetic verification; no selected dependency import, native PostgreSQL qualification, database/credential access or interruption run performed by reviewer.",
+    "Trusted host, trusted runner, static verified inputs and normal import machinery remain assumptions. Python module/frame metadata and in-process state are forgeable; this is not hostile-code isolation or whole-process/no-egress attestation.",
+    "Native libpq operations remain outside Python audit and constrained by the existing owned Unix DSN and outer resource/cleanup controls.",
+    "Stdlib imports rely on existing trusted-host assumption; this review independently hashes urllib3 package files, not every host standard-library file.",
+    "No new tenant, context-node, authorization or prompt-injection runtime interfaces are introduced; broader product isolation is not certified.",
+    "Storage failure prevents complete audit persistence but fails execution; a previously completed probe receipt may remain COMPLETE when a later unrelated violation makes the run fail.",
+    "Lead must integrate exact reviewed bytes, update observer entry pin and verify fresh exact inputs before native execution. Async-flat dependency finding and broader acceptance gates remain unresolved.",
+    "Native execution remains blocked on the two independently identified test gaps and their reviewed regression additions; this receipt does not authorize skipping that gate."
+  ],
+  "external_test_audit_followup": {
+    "reported_by": "lead /root",
+    "open_gaps": [
+      "Mutation removing non-urllib3 external-origin rejection survives existing tests.",
+      "Mutation removing imported site transitive-closure hash verification survives existing tests."
+    ],
+    "assessment": "No implementation bypass identified in this review. Add focused negative tests for both guards and independently review/re-run the test delta before native execution. Code verdict remains PASS for frozen index hash."
+  }
+}

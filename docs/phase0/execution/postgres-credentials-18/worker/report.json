@@ -1,0 +1,172 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-18",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "status": "worker_frozen_ready_for_independent_review",
+  "scope": "Scratch-only two direct synthetic password additions and new stdlib boundary tests",
+  "source_baseline_sha256": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+  "files": {
+    "final-green.log": "770533afaca7fd6815e1ce808a8b5c0cd43aecfcce99dda90e6abc382fb928e2",
+    "green.log": "ce3e273e75e84d6e0035710e8fd11f1c28c1ea65cba22c9c7cd2f65bc893a5f1",
+    "mutations.json": "dda5af0ffd8ce539df34cf84bbb9cd98696448b2da2a5e96d59ec2599b781701",
+    "normal_empty.log": "838f921728764561595fb3bb45f3d8ae8de1d15b9daa0ea43f1b594bfc3c5907",
+    "normal_missing.log": "67b1d724a825052c397a4cd22d98623f0a6c3080b9520143f7d3744f00dca201",
+    "qualify.diff": "cc5fdedb8d74846b876e4f695df9e193594afd7839a9f881a12778d889f96712",
+    "qualify.py": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+    "red.log": "6a17fee72fc6449b125b1a0dc3b4a5ca9759b29289810f33b20fe972d38e2419",
+    "stalled_empty.log": "f14497c36d1cedc9b885871e90fedfa93bc087c40de3c911611e730a56e4e122",
+    "stalled_missing.log": "f2c89ddfcc4dff95e9337919666c23e8710b8e696f2628fee2c466713642466d",
+    "test_qualify_credentials.py": "fbbb1a6c9aee933334434d6c1a462267958eaa18f9f4fa5dcae76af8c70d35ef"
+  },
+  "host_python": {
+    "path": "/usr/bin/python3.12",
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "test_command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py",
+  "runs": [
+    {
+      "log": "red.log",
+      "exit_code": 1,
+      "tests": 5,
+      "failed_subtests": 6,
+      "reason": "password absent at actual normal/stalled construction calls; proof failure tests pass"
+    },
+    {
+      "log": "green.log",
+      "exit_code": 0,
+      "tests": 5
+    },
+    {
+      "log": "final-green.log",
+      "exit_code": 0,
+      "tests": 5
+    }
+  ],
+  "mutation_results": [
+    {
+      "mutation": "normal_missing",
+      "source_sha256": "2b4aa25210d7c0d9d25624e9606d79e78c1be3c480eed5610d236aef05c79987",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py",
+        "CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password"
+      ],
+      "exit_code": 1,
+      "log": "normal_missing.log",
+      "expected_failure": true
+    },
+    {
+      "mutation": "normal_empty",
+      "source_sha256": "91ccb5ae3e10f56cc7d7c539557b3c8a560227f3105229ca2dfefb6b75bde290",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py",
+        "CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password"
+      ],
+      "exit_code": 1,
+      "log": "normal_empty.log",
+      "expected_failure": true
+    },
+    {
+      "mutation": "stalled_missing",
+      "source_sha256": "ff6d2732c74fe0cfb3291b1667564f1821f01376742bab41f68fca2254932fca",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py",
+        "CredentialBoundaries.test_stalled_managed_constructor_has_explicit_synthetic_password",
+        "CredentialBoundaries.test_stalled_unclosed_constructor_has_explicit_synthetic_password"
+      ],
+      "exit_code": 1,
+      "log": "stalled_missing.log",
+      "expected_failure": true
+    },
+    {
+      "mutation": "stalled_empty",
+      "source_sha256": "f54502a046c93ff6432e476239f35dafe76d7db15d9a484ce26672ae351f6c85",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py",
+        "CredentialBoundaries.test_stalled_managed_constructor_has_explicit_synthetic_password",
+        "CredentialBoundaries.test_stalled_unclosed_constructor_has_explicit_synthetic_password"
+      ],
+      "exit_code": 1,
+      "log": "stalled_empty.log",
+      "expected_failure": true
+    }
+  ],
+  "unchanged_old_tests": {
+    "evaluation/dependencies/postgres_controls/test_qualify.py": {
+      "expected": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db",
+      "actual": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+    },
+    "evaluation/dependencies/postgres_controls/test_candidate.py": {
+      "expected": "cad3232a75b488f2829a19478d5919fbacb1ff58b8cafe54d18b869ed341a924",
+      "actual": "cad3232a75b488f2829a19478d5919fbacb1ff58b8cafe54d18b869ed341a924"
+    },
+    "evaluation/dependencies/postgres_controls/test_historical_tests.py": {
+      "expected": "5419dff9f416696338ad11e3b0029fe10fec879d04482c4401cd9c3750e27405",
+      "actual": "5419dff9f416696338ad11e3b0029fe10fec879d04482c4401cd9c3750e27405"
+    },
+    "evaluation/dependencies/postgres_controls/test_namespace.py": {
+      "expected": "306b727fa5a5524d26371c0dcd86fc324cf595c3a5ed8750f4104aac54b5311b",
+      "actual": "306b727fa5a5524d26371c0dcd86fc324cf595c3a5ed8750f4104aac54b5311b"
+    },
+    "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": {
+      "expected": "a94c7d793cc7a56fbeb203caa3f0a8d0bceb94e379098945b8390ebe09502c3d",
+      "actual": "a94c7d793cc7a56fbeb203caa3f0a8d0bceb94e379098945b8390ebe09502c3d"
+    },
+    "evaluation/dependencies/postgres_controls/test_index.py": {
+      "expected": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af",
+      "actual": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af"
+    },
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": {
+      "expected": "161de160ff6039c0738d20a3688cf8942231317092771ceb20117546b44f4f9c",
+      "actual": "161de160ff6039c0738d20a3688cf8942231317092771ceb20117546b44f4f9c"
+    }
+  },
+  "boundaries": [
+    "Both profiles exercised",
+    "Normal make_conninfo arguments and returned DSN consumed by connect captured",
+    "Both stalled managed/unclosed pool constructor arguments captured; sentinel before pool.open",
+    "Failed proof prevents activation/connect/listener/pool",
+    "Environment compared before/after every scenario",
+    "Native, process, selected dependencies, file access, listener and threads stubbed"
+  ],
+  "limitations": [
+    "Synthetic capture only; no empirical credential-file lookup prevention claim",
+    "No native qualification or historical server run",
+    "Pin cascade, independent review and downstream regressions remain lead-owned"
+  ]
+}

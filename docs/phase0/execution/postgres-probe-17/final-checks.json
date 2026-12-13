@@ -1,0 +1,32 @@
+{
+  "planning": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "fdbc1b",
+      "wall_time_seconds": 0.210942494,
+      "exit_code": 0,
+      "original_token_count": 138,
+      "output": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n"
+    }
+  },
+  "openspec": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "b3aef5",
+      "wall_time_seconds": 0.336732764,
+      "exit_code": 0,
+      "original_token_count": 8,
+      "output": "Change 'rg-p0-deps' is valid\n"
+    }
+  },
+  "diff_check": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "ee37e3",
+      "wall_time_seconds": 0.000013596,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  }
+}

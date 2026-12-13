@@ -1,0 +1,45 @@
+{
+  "status": "PASS read-only exact artifact and selected source correspondence",
+  "archive": {
+    "filename": "postgresql-16-pgvector_0.8.7-2.pgdg24.04+1_amd64.deb",
+    "sha256": "8db618ce0d3505fbe81edcbcb6518be0e113bb9ce4f569f934b0101bcba4bfc2",
+    "bytes": 269092
+  },
+  "fresh_gpgv_exit": 0,
+  "fingerprint": "B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8",
+  "index_sha256": "12f8ee58b208bbb23028ae2fa27ab3cfdd6d943bdd9efa3dc155f6c01db780e8",
+  "section_counts": {
+    "payload": 91,
+    "control": 3
+  },
+  "member_policy": "All actual members match recorded names/types/modes/sizes/file SHA256; no links/devices or maintainer scripts; no setuid/setgid/sticky payload members. No extraction or code execution.",
+  "notice_files": {
+    "copyright": "8476ec409c0e342c86141a795c72c6c475d2e50470d9fc7e209567fc78737c8d",
+    "changelog.Debian.gz": "07e39c3828f85d310fcb69f3e9f919d6ec4e77ab0d17615e3c14b060dcf3e2aa",
+    "README.md.gz": "cc431d59730d9e58ec4398035119dcca7db898f540d57119f295464a60af6888"
+  },
+  "vector_control": "comment = 'vector data type and ivfflat and hnsw access methods'\ndefault_version = '0.8.7'\nmodule_pathname = '$libdir/vector'\nrelocatable = true\n",
+  "native_static": {
+    "sha256": "2662baf4d36ea56132b6305e3e69ac9877cf0fc1f750c72ba9bea181b53861dd",
+    "needed": [
+      "libc.so.6"
+    ],
+    "glibc_versions": [
+      "GLIBC_2.14",
+      "GLIBC_2.2.5",
+      "GLIBC_2.38",
+      "GLIBC_2.4"
+    ],
+    "rpath": false,
+    "runpath": false,
+    "inspection_only": true
+  },
+  "selected_source_and_prior_pins_unchanged": true,
+  "inputs": {
+    "proposed-contract.md": "4b056f7a7469c765f9c14923cdd264cdb5fb3be536e0cc4bbda130854b760d31",
+    "REPORT.md": "613e3689de36fab1f4ffbd66a7d26f8e9e6c758cf501c72f778f6935454e2321",
+    "archive-inventory.json": "ec71657eca42d3b8fae0d27ec9f08ec589c1cbad16ee88c7b033dfa52d1e3531",
+    "evidence.json": "4ed231507d8057af5ec498da46cb2c836632ed0bfce163a60a1719bea4a99be8"
+  },
+  "scope": "Standard library data verification plus trusted host gpgv/dpkg-deb/readelf parsers. No dependency import, extension loading, server startup, installation, build or test replay."
+}

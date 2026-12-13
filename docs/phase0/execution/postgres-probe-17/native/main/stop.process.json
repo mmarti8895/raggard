@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin/pg_ctl",
+    "-D",
+    "/tmp/raggard-resume-02/pgdg16-namespace-index13-probe17-main/data",
+    "-m",
+    "fast",
+    "-w",
+    "-t",
+    "10",
+    "stop"
+  ],
+  "environment": {
+    "PATH": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/x86_64-linux-gnu"
+  },
+  "timeout_seconds": 15,
+  "pid": 2143752,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_limited": false,
+  "termination_sent": false,
+  "forced_kill": false,
+  "interruption_signal": null,
+  "stdout": "stop.stdout",
+  "stderr": "stop.stderr",
+  "process_group_alive": false,
+  "elapsed_seconds": 0.10204183199675754
+}

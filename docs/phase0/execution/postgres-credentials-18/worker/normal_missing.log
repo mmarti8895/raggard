@@ -1,0 +1,38 @@
+test_normal_conninfo_and_connect_receive_explicit_synthetic_password (__main__.CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password) ... 
+  test_normal_conninfo_and_connect_receive_explicit_synthetic_password (__main__.CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password) (profile='historical16.15') ... FAIL
+  test_normal_conninfo_and_connect_receive_explicit_synthetic_password (__main__.CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password) (profile='pgdg16-alias') ... FAIL
+
+======================================================================
+FAIL: test_normal_conninfo_and_connect_receive_explicit_synthetic_password (__main__.CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password) (profile='historical16.15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py", line 123, in test_normal_conninfo_and_connect_receive_explicit_synthetic_password
+    capture.make_conninfo.assert_called_once_with(
+  File "/usr/lib/python3.12/unittest/mock.py", line 956, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 944, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: mock(host='/tmp/raggard-resume-05/pg-lab/credentials18-capture/socket', port=55433, dbname='postgres', user='raggard_eval', connect_timeout=3, application_name='raggard_pg05_synthetic', password='raggard-synthetic-only')
+  Actual: mock(host='/tmp/raggard-resume-05/pg-lab/credentials18-capture/socket', port=55433, dbname='postgres', user='raggard_eval', connect_timeout=3, application_name='raggard_pg05_synthetic')
+
+======================================================================
+FAIL: test_normal_conninfo_and_connect_receive_explicit_synthetic_password (__main__.CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password) (profile='pgdg16-alias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py", line 123, in test_normal_conninfo_and_connect_receive_explicit_synthetic_password
+    capture.make_conninfo.assert_called_once_with(
+  File "/usr/lib/python3.12/unittest/mock.py", line 956, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 944, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: mock(host='/tmp/raggard-resume-05/pg-lab/credentials18-capture/socket', port=55433, dbname='postgres', user='raggard_eval', connect_timeout=3, application_name='raggard_pg05_synthetic', password='raggard-synthetic-only')
+  Actual: mock(host='/tmp/raggard-resume-05/pg-lab/credentials18-capture/socket', port=55433, dbname='postgres', user='raggard_eval', connect_timeout=3, application_name='raggard_pg05_synthetic')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+FAILED (failures=2)

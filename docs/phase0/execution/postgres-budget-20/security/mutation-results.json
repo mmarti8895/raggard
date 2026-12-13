@@ -1,0 +1,144 @@
+{
+  "task": "RG-P0-PG-BUDGET-20",
+  "status": "PASS",
+  "tests_per_run": 6,
+  "mutations_killed": 8,
+  "records": [
+    {
+      "case": "fixed",
+      "exit_code": 0,
+      "expected_outcome": true,
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/security/fixed/test_qualify_budgets.py"
+      ],
+      "source_sha256": "df83b4e65d620872f1b4ec19221888642bbf980642cd3ab21667e0128e842082",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b556e7c894207c31ad6e75cdd74ecaae9ebf22ebbcd850f4066398e606959d87"
+    },
+    {
+      "case": "candidate_three",
+      "exit_code": 1,
+      "expected_outcome": true,
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/security/candidate_three/test_qualify_budgets.py"
+      ],
+      "source_sha256": "da6b5437ac519270034eceab5d907c24fddc4e2c0ba210c2b2020346a87bea15",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "d44a58f4377348c01f21adbcab3dc87939766129339eabb837bf933c697b1d6a"
+    },
+    {
+      "case": "historical_five",
+      "exit_code": 1,
+      "expected_outcome": true,
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/security/historical_five/test_qualify_budgets.py"
+      ],
+      "source_sha256": "5f61f0c277aeff359b1266865a8215d1eb1dea61a3beae30a0d1ea8a616ffd3b",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6ae31b0475b934219796330b5a976a4bfef7aabdd720431857df574572edffb4"
+    },
+    {
+      "case": "unclosed_five",
+      "exit_code": 1,
+      "expected_outcome": true,
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/security/unclosed_five/test_qualify_budgets.py"
+      ],
+      "source_sha256": "bbed339011ed63697c99cd9656b5cc6d5a7be6ce97352b68b30a40275c62481b",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "38f041b9405db82e2ec45c200ba2871802ec930914bf1651eec33776e573b43f"
+    },
+    {
+      "case": "actual_dispatch_three",
+      "exit_code": 1,
+      "expected_outcome": true,
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/security/actual_dispatch_three/test_qualify_budgets.py"
+      ],
+      "source_sha256": "6b3e5ed15761d9d4f159e8fa61395bb7d993700f935537f35f80f5fa60e0e8b9",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fda21ff0b0d920ca74fa52b4577eca8527ebb4f20cfc94b3476df128f2b533bd"
+    },
+    {
+      "case": "wrong_recorded_budget",
+      "exit_code": 1,
+      "expected_outcome": true,
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/security/wrong_recorded_budget/test_qualify_budgets.py"
+      ],
+      "source_sha256": "6bf5a8ecd34a87a7e8c895de5ab2ee0aa2f24ad4ecdedd02a0fc115d9064fdc1",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f5b8afea6a6ca98e836a0fae5cac44bf0ce28376d538caea5e78d0f9e8e366d5"
+    },
+    {
+      "case": "omitted_standalone_rewrite",
+      "exit_code": 1,
+      "expected_outcome": true,
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/security/omitted_standalone_rewrite/test_qualify_budgets.py"
+      ],
+      "source_sha256": "91b6e1a8cf45007e147bd550ab3559142ed2418abe2ade64b74a5215429b4002",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "dca9acc0bdad09e6dd44e55ebbe7f33518ca7cb51d88e857c900678ee089c2bb"
+    },
+    {
+      "case": "managed_timeout_falsepass",
+      "exit_code": 1,
+      "expected_outcome": true,
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/security/managed_timeout_falsepass/test_qualify_budgets.py"
+      ],
+      "source_sha256": "ee895cbe7f73cbcf71d6717c379f446d141c7b4dde3e7160140e0e1a830cba74",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "722a91f9368d1196e548592ffc61037533462f3df70a2e8cc082b596f0751253"
+    },
+    {
+      "case": "overbroad_timeout_classification",
+      "exit_code": 1,
+      "expected_outcome": true,
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-budget-20/security/overbroad_timeout_classification/test_qualify_budgets.py"
+      ],
+      "source_sha256": "60efc2e741eeba0f4d383347a4592d06ead21c7487499b445df016823f1c9230",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "72c3e5f74fba38ed79a911d69c91328fa993f53a6d5acf3a4bf234270fbbd490"
+    }
+  ],
+  "scope": "Independent isolated stdlib captures only; no native or selected execution."
+}

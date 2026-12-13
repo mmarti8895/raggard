@@ -1,0 +1,38 @@
+{
+  "task": "RG-P0-PG-PROBE-17",
+  "status": "synthetic_green_awaiting_independent_review",
+  "approved_contract_sha256": "8a50667c6f188eef5832a943942c6a6772deb8c2cd6d1d45a748eecca7abdf10",
+  "files": {
+    "index.py": "24c7a50250e44612614211202ea2caf4941e1727e4b1ab68ed79bd18558e7ee6",
+    "test_index.py": "0ef0b24890bf21b2276d182aee8e7f161e21ab76d21c71b05cfbea8b84067093"
+  },
+  "red": {
+    "command": "/usr/bin/python3.12 -I -B /tmp/raggard-pg-probe-17/worker/test_index.py ProbeInitializerChecks",
+    "log": "red.log",
+    "result": "13 methods, 1 failure, 43 subcase errors; missing initializer API. Run omitted -S, so host site bootstrap also affected existing guard checks; missing API evidence remains valid."
+  },
+  "green": {
+    "command": "/usr/bin/python3.12 -I -B -S /tmp/raggard-pg-probe-17/worker/test_index.py",
+    "log": "green-final.log",
+    "result": "54 tests passed, exit 0",
+    "permission": "auto-reviewed escalation for inert socket creation; sandbox EPERM recorded in full-sandbox.log"
+  },
+  "implemented": [
+    "Single-use verified urllib3 initializer with NEW/ACTIVE/COMPLETE/FAILED states",
+    "All binds denied; raw singleton denial retained plus explicit expected_denied receipt only after exact source/origin/loader/HAS_IPV6 and event validation",
+    "Pinned snapshot and complete urllib3 package inventory/bytes rechecked before and after import; newly imported selected sources checked against snapshot",
+    "Immediate probe-initialization.json receipt before readiness markers; final audit still enforced",
+    "Malformed, extra, late, incomplete, import, provenance and persistence failures remain fatal"
+  ],
+  "test_scope": "Generated inert urllib3-named package only; no selected candidate imports or native qualification. Real child CPython audit prevents IPv6 bind and checks unbound socket getsockname. Existing40 tests retained with isolated initializer mocks for legacy finalization/DSN tests;14 new methods exercise initializer and flow integration.",
+  "limitations": [
+    "Trusted host, trusted runner and static verified inputs remain assumptions; in-process metadata is not hostile-code authentication",
+    "Native libpq operations remain DSN-bound and outside Python audit",
+    "Independent review, lead source-pin integration and exact-input native qualification remain pending"
+  ],
+  "logs": {
+    "red.log": "b420c0f1df7fe65e009c82e698b29c1b0f574b904b84fa1da36db66ed7f13502",
+    "green-final.log": "acbb185fee7ceac1123a7f13083468f1be338a5932516adc54c21a4ea92baebf",
+    "full-sandbox.log": "8fbd930529bdedd89dc0b3414fa8de6da107e91d9207e5ee8145e68753670284"
+  }
+}

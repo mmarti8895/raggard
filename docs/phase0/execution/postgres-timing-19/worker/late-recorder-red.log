@@ -1,0 +1,29 @@
+test_late_recording_failure_preserves_cleanup_and_fails_diagnostic (__main__.ObserverTests.test_late_recording_failure_preserves_cleanup_and_fails_diagnostic) ... {"stage": "verify_begin", "monotonic_ns": 49953856545848}
+{"stage": "verify_end", "monotonic_ns": 49953856617664}
+{"stage": "activate_begin", "monotonic_ns": 49953857173523}
+{"stage": "activate_end", "monotonic_ns": 49953857374743}
+{"stage": "imports_begin", "monotonic_ns": 49953857389481}
+{"stage": "imports_end", "monotonic_ns": 49953857401133}
+{"stage": "identity_begin", "monotonic_ns": 49953857408046}
+{"stage": "identity_end", "monotonic_ns": 49953857590681}
+{"stage": "loop_begin", "monotonic_ns": 49953858614775}
+{"stage": "main_error", "monotonic_ns": 49953859201993}
+{"stage": "close_begin", "monotonic_ns": 49953859344723}
+{"stage": "close_end", "monotonic_ns": 49953859508191}
+{"stage": "loop_exception", "monotonic_ns": 49953859531425}
+{"stage": "loop_exit", "monotonic_ns": 49953859544240}
+{"stage": "cleanup_end", "monotonic_ns": 49953859956157}
+FAIL
+
+======================================================================
+FAIL: test_late_recording_failure_preserves_cleanup_and_fails_diagnostic (__main__.ObserverTests.test_late_recording_failure_preserves_cleanup_and_fails_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 119, in test_late_recording_failure_preserves_cleanup_and_fails_diagnostic
+    with stack,patch.object(d,'check_run'),patch.object(d,'emit',side_effect=recorder),patch.object(f.pg,'main',side_effect=lambda argv:f.pg.stalled_child(run/'peer',True,f.inputs)),self.assertRaisesRegex(RuntimeError,'Diagnostic recording failed'):
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.101s
+
+FAILED (failures=1)

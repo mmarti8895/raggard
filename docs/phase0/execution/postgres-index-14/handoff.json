@@ -1,0 +1,31 @@
+{
+  "change": "rg-p0-deps",
+  "schema": "spec-driven",
+  "complete": 4,
+  "total": 17,
+  "openspec_task_3_3": "pending",
+  "index_run": "setup_failure",
+  "violation": [
+    "socket.bind"
+  ],
+  "event_origin": "unverified: no arguments or originating stack retained",
+  "cleanup": "all six recorded checks true",
+  "reviewed_synthetic_tests": {
+    "profile": 23,
+    "index": 29,
+    "namespace": 21,
+    "total": 73
+  },
+  "pending": [
+    "Deny-preserving bounded event diagnosis and independent review before native retry",
+    "Index SIGTERM/SIGINT observations",
+    "Revised namespace native matrix and signals",
+    "Separately scoped legacy qualifier credential correction before live reruns"
+  ],
+  "native_runs_after_failure": 0,
+  "paid_evaluation_spending_usd": 0,
+  "planning_check": "PASS: 170 requirements,42 tasks,8 negative controls",
+  "openspec_strict_validation": "PASS",
+  "diff_check": "PASS",
+  "acceptance": "withheld"
+}

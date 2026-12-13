@@ -1,0 +1,75 @@
+{
+  "task": "RG-P0-PG-INDEX-13-DESIGN",
+  "verdict": "PASS design acceptance for bounded implementation",
+  "reviewed_design": {
+    "path": "/tmp/raggard-pg-index-13/design/ENTRY-DESIGN.md",
+    "sha256": "259e0c99af6571170179a269ea19be5707e5215f000957a87d16d32d637a7289",
+    "bytes": 32838
+  },
+  "resolved": [
+    {
+      "id": "INDEX-CONTRACT-01",
+      "evidence": "Dedicated extension-only schema with explicit versioned creation positive control; per-case schemas/search_path exclude public/other cases; type/schema catalog observations; existing-extension adapter branch limitation explicit."
+    },
+    {
+      "id": "INDEX-CONTRACT-02",
+      "evidence": "Exact aio.py migration2 ValueError and independently observed migrations[0,1], vector table, zero data/embedding calls and absent ANN state; any different error/state fails. Adverse finding is not functional acceptance."
+    },
+    {
+      "id": "INDEX-CONTRACT-03",
+      "evidence": "Fixed local vectors/dims3/text/cosine/config; exact three stored records and vector rows; unique top alpha; hnsw ready/valid/access method/opclass; flat excludes ANN but permits primary-key index; no planner/performance claim."
+    }
+  ],
+  "trust_graph_review": {
+    "status": "PASS within stated trusted-root assumptions",
+    "evidence": [
+      "Reviewed entry is an explicit trust root; downstream profile/fixture hashes enforced before import/activation.",
+      "Profile pins artifact manifest and unchanged namespace module; detached source receipt is not consumed as runtime authority; no self-pin or cycle.",
+      "Signal observer pins entry; parent checks child entry consistency and child independently re-verifies downstream inputs.",
+      "Path-only profile API constructs RunPaths internally and returns the same checked NamespaceHelpers handle; no forged base proof or registries."
+    ],
+    "limitations": [
+      "No entry authenticity against replacement before operator invocation is claimed.",
+      "No concurrent same-user fixture mutation remains an explicit assumption.",
+      "Runtime type checks alone are not authority; actual implementation must produce proof only through verification."
+    ]
+  },
+  "native_design_review": {
+    "status": "PASS for implementation design; runtime unverified",
+    "evidence": [
+      "Separate exact combined prefix preserves original roots/manifests; exclusive data preparation, no hardlinks, exact member collision/ancestor/link/hash checks.",
+      "Server directory query, extension version/namespace/function metadata and same-backend mapping/device/inode/hash checks provide complementary observations.",
+      "Bounded lifecycle reuses corrected helper semantics with explicit combined executable; ordinary and signal cleanup acceptance fail closed.",
+      "Case-child Python audit guard limits visible actions but does not claim to contain native socket operations."
+    ]
+  },
+  "upstream_source_checks": [
+    {
+      "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_16/src/backend/utils/misc/pg_config.c",
+      "checked_date": "2026-12-13",
+      "observation": "SQL function calls get_configdata using my_exec_path."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_16/src/common/config_info.c",
+      "checked_date": "2026-12-13",
+      "observation": "BINDIR comes from executable path; PKGLIBDIR and SHAREDIR use path helpers. This supports requiring actual runtime outputs before extension creation."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/postgres/postgres/REL_16_16/src/backend/commands/extension.c",
+      "checked_date": "2026-12-13",
+      "observation": "Extension control distinguishes SQL schema relocatability and script directory; source observation is not candidate binary reproducibility proof."
+    }
+  ],
+  "remaining_findings": [],
+  "implementation_conditions": [
+    "Preserve frozen design and original source/profile pins.",
+    "Two workers retain non-overlapping profile and runtime ownership; lead integrates pins in dependency order.",
+    "Run adversarial synthetic tests and independent concrete code/profile review before prefix preparation or native execution as required by the design."
+  ],
+  "not_approved_by_this_receipt": [
+    "Any native extension/server execution.",
+    "Runtime compatibility or actual async-flat outcome.",
+    "All dependency acceptance, full advisory clearance, production use or reference benchmark claims."
+  ],
+  "execution": "Read-only design/source review and browser primary-source reads. No selected dependency import, native execution, build/install, repository edit or synthetic/runtime tests performed in this design recheck."
+}

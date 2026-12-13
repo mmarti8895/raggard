@@ -1,0 +1,62 @@
+[
+  {
+    "variant": "baseline",
+    "scenario": "external_origin",
+    "outcome": "rejected",
+    "detail": "Imported module is outside verified site or trusted host library"
+  },
+  {
+    "variant": "allow_external_transitive_origin",
+    "scenario": "external_origin",
+    "outcome": "accepted",
+    "detail": {
+      "state": "COMPLETE",
+      "disposition": "expected_denied",
+      "module": "urllib3.util.connection",
+      "source": "site/urllib3/util/connection.py",
+      "source_sha256": "841387675b3720d7c347b969bbe64e5029ffc117e088e66b0e2f10450198e30d",
+      "has_ipv6": false,
+      "bind_event_index": 0
+    }
+  },
+  {
+    "variant": "baseline",
+    "scenario": "changed_site_source",
+    "outcome": "rejected",
+    "detail": "Source digest mismatch: /tmp/tmpotnvsr_h/environment/lib/python3.12/site-packages/_raggard_probe17_inert_helper.py"
+  },
+  {
+    "variant": "skip_site_transitive_digest",
+    "scenario": "changed_site_source",
+    "outcome": "accepted",
+    "detail": {
+      "state": "COMPLETE",
+      "disposition": "expected_denied",
+      "module": "urllib3.util.connection",
+      "source": "site/urllib3/util/connection.py",
+      "source_sha256": "841387675b3720d7c347b969bbe64e5029ffc117e088e66b0e2f10450198e30d",
+      "has_ipv6": false,
+      "bind_event_index": 0
+    }
+  },
+  {
+    "variant": "baseline",
+    "scenario": "closed_socket",
+    "outcome": "rejected",
+    "detail": "Expected denied probe did not complete exactly"
+  },
+  {
+    "variant": "accept_closed_socket",
+    "scenario": "closed_socket",
+    "outcome": "accepted",
+    "detail": {
+      "state": "COMPLETE",
+      "disposition": "expected_denied",
+      "module": "urllib3.util.connection",
+      "source": "site/urllib3/util/connection.py",
+      "source_sha256": "9c3f1db611cb954c2cfe57f3aa7db36a46aa9cf0b45eeaed4feff0cdf3fe6db4",
+      "has_ipv6": false,
+      "bind_event_index": 0
+    }
+  }
+]

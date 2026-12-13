@@ -1,0 +1,25 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-18",
+  "phase": "read_only_preparation",
+  "status": "awaiting_worker_freeze",
+  "review_method": "Installed gstack review/checklist.md read for focused independent review; no full gstack workflow invoked.",
+  "planned_change": "Only add same explicit nonempty synthetic password to qualify make_conninfo and stalled AsyncConnectionPool DSNs.",
+  "active_pin_chain": [
+    "qualify.py -> historical_tests.py SOURCE_HASHES and namespace manifest qualifier_sha256",
+    "namespace manifest -> namespace.py MANIFEST_SHA",
+    "namespace.py -> test_namespace_interruption.py ENTRY_SHA256 and index_profile.py NAMESPACE_SHA",
+    "index_profile.py -> index.py PROFILE_SHA and prepare_index.py PROFILE_SHA",
+    "index.py -> test_index_interruption.py ENTRY_SHA256"
+  ],
+  "siblings": {
+    "restore_history.py": "Only pins unchanged historical native artifact manifest; no qualifier source pin.",
+    "postgresql-pgdg16-candidate.json historical_bindings": "Historical base-preparation metadata; keep unchanged.",
+    "prior Credentials15/Namespace12 audit scripts": "Historical evidence pins; keep unchanged.",
+    "test_interruption.py": "Records live qualifier digest dynamically; no static qualifier pin."
+  },
+  "limits": [
+    "No moving worker source inspected.",
+    "No imports, selected/native execution, real credential access or repository edits.",
+    "Approval for affected execution deferred until frozen correction and propagated pins pass review."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "task": "RG-P0-PG-TIMING-19",
+  "status": "draft_findings_pending_freeze",
+  "method": "Read-only static focused gstack checklist review; no test/native execution",
+  "findings": [
+    {
+      "id": "TIMING19-SEC-1",
+      "severity": "blocking",
+      "location": "diagnostic.py insert_markers close_begin/loop_exit and emit",
+      "trigger": "stderr print/flush raises OSError or BrokenPipeError at an inserted marker",
+      "mechanism": "close_begin executes before original await pool.close(timeout=0.5); loop_exit executes before stopped.set(), listener.close(), thread.join(timeout=1). Exception in observer skips original cleanup.",
+      "recommended_fix": "Record marker I/O failure as deferred diagnostic error, preserving original control flow and cleanup; fail diagnostic after original invocation has unwound. Do not emit fabricated completion markers. Add late-marker failure tests for close and cleanup boundaries."
+    }
+  ],
+  "aligned_controls": [
+    "Canonical source bytes hash checked before exec; __file__ remains canonical.",
+    "Derived body removes timing calls back to exact original text/AST.",
+    "Pinned host and clean -I -B -S bootstrap checked.",
+    "Existing main route retains resource setup and verify-before-activation.",
+    "Supervisor uses original process() with3s and original prlimit values.",
+    "Receipt marks diagnostic_only and not_evaluated qualification.",
+    "Cleanup states distinguish filesystem socket path from /proc/net/unix match; whole-process-group census explicitly unclaimed."
+  ],
+  "limitations": "Draft may still change. No clearance until final freeze, fix verification and independent synthetic review."
+}

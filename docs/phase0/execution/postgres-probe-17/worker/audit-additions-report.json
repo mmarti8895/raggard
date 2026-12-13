@@ -1,0 +1,19 @@
+{
+  "task": "RG-P0-PG-PROBE-17",
+  "scope": "Test-only closure of three independent mutation-audit gaps; original source and earlier evidence preserved",
+  "files": {
+    "index.py": "24c7a50250e44612614211202ea2caf4941e1727e4b1ab68ed79bd18558e7ee6",
+    "test_index.py": "9bd5b6c6a0079796ebc6e6fe4322a7b97492649c94d40cd18aaeb5a481730c3a"
+  },
+  "added_tests": [
+    "test_external_transitive_module_origin_rejects",
+    "test_selected_site_transitive_module_source_change_rejects",
+    "test_closed_real_socket_cannot_qualify_as_actual_probe"
+  ],
+  "result": "57 tests passed, exit 0",
+  "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-probe-17/worker/test_index.py",
+  "log": "green-audit-additions.log",
+  "log_sha256": "8d42a58ff24ea13e6f10fb24b7866cbcbe849ff273fea2b21d834e606c064ad2",
+  "earlier_evidence": "report.json, green-final.log and red.log unchanged; baseline replay remains against original54-test frozen suite",
+  "execution_scope": "Synthetic inert sources only; auto-reviewed escalation allows socket creation. No selected dependency or native execution."
+}

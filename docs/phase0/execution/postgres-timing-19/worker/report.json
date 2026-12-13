@@ -1,0 +1,88 @@
+{
+  "task": "RG-P0-PG-TIMING-19",
+  "status": "frozen_after_review_finding",
+  "implementation": "One exact-source instrumented stalled_child, original module globals and canonical __file__; independent diagnostic code filename; parent and child reviewed-self-hash/host checks; original process3s and fixed managed main route",
+  "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+  "files": {
+    "derived-stalled-child.py": "a076ce042943b2de85e8a9928730ba57368f71b9384c112c9045aca989205ae7",
+    "design.md": "af5460d295cd67337c2da008fc080ad6a650547d9f836ed9a00e9e23c31547ab",
+    "diagnostic.py": "af044f551ba409a6df2097aa06527aefc9559ad2dc204fb78552dc9f4f8f79f7",
+    "expanded-tests-attempt.log": "4f1f470465258ed5b72aaeac7d77bd2e6211d115f2429c3828589b78c45de557",
+    "final-green.log": "1b70a2a88d1dc553286da398e699246e64d2849244562216a8a4ae0278f6a0d7",
+    "green-attempt.log": "ecff77f5971d31fbeae2011372f91638e83ce3cef79b4324409653fc502f9322",
+    "green.log": "5f88dd81aaca119537b1288becf53b7880cadef3e0011fdbcb69e380412e453c",
+    "late-recorder-bound-red.log": "197097598c19c1ce8e5bb3418249e631ca8a0d3deee989a7b2d3f0a9d65424d0",
+    "late-recorder-red.log": "074fa4f8526e51eb792cd6adab7c384335609084ed10438ad94debc43f6c2535",
+    "original-stalled-child.py": "386dbe5893edba94955818c1473ab392b5a2983180c726dedda544ed42a4f210",
+    "red.log": "817c4dd6166fb75b17e55b44695a0940e3df0e083ec9b13fba387222e4a51f73",
+    "review-green.log": "506b6b3080d0d5bbb6a26f95f9825bd81d45036c5f338ec72bb67c8ca6f0763b",
+    "test_diagnostic.py": "68aecdf089e01c31dd34ebbfe1916a9c0e21ec8058b33aa471ed36cf94f32759"
+  },
+  "parity": {
+    "text": true,
+    "original_function_sha256": "386dbe5893edba94955818c1473ab392b5a2983180c726dedda544ed42a4f210",
+    "derived_function_sha256": "a076ce042943b2de85e8a9928730ba57368f71b9384c112c9045aca989205ae7"
+  },
+  "command": [
+    "/usr/bin/env",
+    "-i",
+    "PATH=/usr/bin:/bin",
+    "LANG=C.UTF-8",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py"
+  ],
+  "runs": [
+    {
+      "log": "red.log",
+      "exit_code": 1,
+      "reason": "12tests against empty API target; missing implementation errors"
+    },
+    {
+      "log": "green-attempt.log",
+      "exit_code": 1,
+      "reason": "Two fixture errors: global mocked sockets prevented real asyncio loop; fixed test to drive mocked coroutine synchronously, no source bug claim"
+    },
+    {
+      "log": "green.log",
+      "exit_code": 0,
+      "tests": 12
+    },
+    {
+      "log": "expanded-tests-attempt.log",
+      "exit_code": 1,
+      "reason": "New cleanup fixture used unbound mocked read_text incorrectly; corrected test binding"
+    },
+    {
+      "log": "final-green.log",
+      "exit_code": 0,
+      "tests": 16
+    },
+    {
+      "log": "late-recorder-red.log",
+      "exit_code": 1,
+      "reason": "Initial new assertion missed default-bound recorder hook; corrected test injection before source correction"
+    },
+    {
+      "log": "late-recorder-bound-red.log",
+      "exit_code": 1,
+      "reason": "Actual late recorder OSError propagated from close/loop-exit marker, interrupting original cleanup"
+    },
+    {
+      "log": "review-green.log",
+      "exit_code": 0,
+      "tests": 18
+    }
+  ],
+  "execution": "Only stdlib synthetic tests and two bounded inert Python subprocess controls (3s timeout and output cap); no selected dependencies/native loading/server/real credential files",
+  "limits": [
+    "Markers add unmeasured overhead",
+    "Function marker completion is not qualification acceptance or subprocess success",
+    "Cleanup records exact socket path/kernel state; no independent whole-process-group census",
+    "Canonical qualifier and prior receipts unchanged"
+  ],
+  "resolved_finding": "After resources owned, observer write exceptions are retained until unchanged pg.main/close/finally finish, then diagnostic raises; early failures remain immediate. Original pg.main exceptions propagate without replacement.",
+  "tests_added": "Late failed-write behavior/cleanup and matched-hash wrong-host/missing-each-flag/dirty-environment controls"
+}

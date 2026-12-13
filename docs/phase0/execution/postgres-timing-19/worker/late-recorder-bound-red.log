@@ -1,0 +1,66 @@
+test_late_recording_failure_preserves_cleanup_and_fails_diagnostic (__main__.ObserverTests.test_late_recording_failure_preserves_cleanup_and_fails_diagnostic) ... ERROR
+
+======================================================================
+ERROR: test_late_recording_failure_preserves_cleanup_and_fails_diagnostic (__main__.ObserverTests.test_late_recording_failure_preserves_cleanup_and_fails_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/diagnostic.py:derived-stalled-child", line 68, in main
+    "--native-manifest", str(self.native_manifest)]
+RuntimeError: synthetic startup failure
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/diagnostic.py:derived-stalled-child", line 77, in stalled_child
+    class VerifiedProfile:
+            ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 70, in run
+    return coroutine.send(None)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-timing-19/worker/diagnostic.py:derived-stalled-child", line 71, in main
+    if self.python_environment is not None:
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 118, in recorder
+    raise OSError('synthetic closed stderr')
+OSError: synthetic closed stderr
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 121, in test_late_recording_failure_preserves_cleanup_and_fails_diagnostic
+    d.child(f.pg,run)
+  File "/tmp/raggard-pg-timing-19/worker/diagnostic.py", line 186, in child
+    result = pg.main(['--profile', 'pgdg16-alias', '--native-root', str(ROOT / '.local/postgresql-16.16/root'),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 120, in <lambda>
+    with stack,patch.object(d,'check_run'),patch.object(d,'install',side_effect=lambda pg,raw:original_install(pg,raw,recorder)),patch.object(d,'emit',side_effect=recorder),patch.object(f.pg,'main',side_effect=lambda argv:f.pg.stalled_child(run/'peer',True,f.inputs)),self.assertRaisesRegex(RuntimeError,'Diagnostic recording failed'):
+                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-timing-19/worker/diagnostic.py:derived-stalled-child", line 86, in stalled_child
+    return {"PATH": f"{root / 'usr/lib/postgresql/16/bin'}:/usr/bin:/bin", "LANG": "C.UTF-8",
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 118, in recorder
+    raise OSError('synthetic closed stderr')
+OSError: synthetic closed stderr
+
+----------------------------------------------------------------------
+Ran 1 test in 0.121s
+
+FAILED (errors=1)

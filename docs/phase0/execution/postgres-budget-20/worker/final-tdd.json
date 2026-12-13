@@ -1,0 +1,38 @@
+[
+  {
+    "label": "red-final-tests",
+    "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+    "test_sha256": "7944fa4cd047596a1ca698e34b0cd2533a8e9463a3ed32b189a00bbae1ab600d",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py"
+    ],
+    "exit_code": 1,
+    "log": "red-final-tests.log"
+  },
+  {
+    "label": "green-final-tests",
+    "source_sha256": "df83b4e65d620872f1b4ec19221888642bbf980642cd3ab21667e0128e842082",
+    "test_sha256": "7944fa4cd047596a1ca698e34b0cd2533a8e9463a3ed32b189a00bbae1ab600d",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py"
+    ],
+    "exit_code": 0,
+    "log": "green-final-tests.log"
+  }
+]

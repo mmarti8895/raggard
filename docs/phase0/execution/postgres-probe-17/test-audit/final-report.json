@@ -1,0 +1,29 @@
+{
+  "task": "RG-P0-PG-PROBE-17",
+  "status": "PASS",
+  "scope": "Independent behavioral test audit; native execution remains lead-owned",
+  "requirements": ["CORE-009", "CORE-011", "CORE-012", "HUB-024"],
+  "implementation_sha256": "24c7a50250e44612614211202ea2caf4941e1727e4b1ab68ed79bd18558e7ee6",
+  "revised_test_sha256": "9bd5b6c6a0079796ebc6e6fe4322a7b97492649c94d40cd18aaeb5a481730c3a",
+  "verification": {
+    "revised_baseline": {"tests_run": 57, "passed": 57, "failures": 0, "errors": 0},
+    "external_transitive_origin_mutation": {"tests_run": 57, "failures": 1, "killed_by": "test_external_transitive_module_origin_rejects"},
+    "site_transitive_digest_mutation": {"tests_run": 57, "failures": 1, "killed_by": "test_selected_site_transitive_module_source_change_rejects"},
+    "closed_socket_mutation": {"tests_run": 57, "failures": 1, "killed_by": "test_closed_real_socket_cannot_qualify_as_actual_probe"},
+    "initial_allow_bind_mutation": {"tests_run": 54, "failures": 17, "errors": 9, "status": "killed"}
+  },
+  "resolved_findings": [
+    {"id": "PROBE17-TEST-01", "resolution": "Added real inert helper imports exercising external transitive origin and changed selected-site source; each independently kills the corresponding formerly surviving mutation."},
+    {"id": "PROBE17-TEST-02", "resolution": "Added closed real socket negative; independently kills the formerly surviving fileno-check mutation."}
+  ],
+  "remaining_findings": [],
+  "gate_integrity": "Owner-approved expected-denial qualification recognized. Existing unrelated 39 tests retain assertions. No test removed, threshold weakened, selected dependency patched or implementation control relaxed to address audit findings.",
+  "receipt_order": "Behavioral fixture validates receipt persistence before server identity and fixture access. Source inspection confirms signal-ready callback can execute only after those steps. No native signal observation performed in this audit.",
+  "limits": [
+    "Synthetic inert modules and stdlib socket operations only; no selected dependency, native PostgreSQL, server or credential access.",
+    "Mutations are a bounded targeted check, not exhaustive proof of all possible regressions.",
+    "Python frame names remain diagnostic corroboration under trusted-host/runner/static-input assumptions, not hostile-code authentication.",
+    "This PASS concerns test sufficiency for reviewed contract; it does not claim native qualification, async-flat dependency resolution or production readiness."
+  ],
+  "evidence": ["report.json", "mutation-results.json", "adversarial-results.json", "recheck/results.json", "recheck/baseline/run.log"]
+}

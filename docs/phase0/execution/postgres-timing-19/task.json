@@ -1,0 +1,58 @@
+{
+  "id": "RG-P0-PG-TIMING-19",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-CREDENTIALS-18 diagnostic evidence"
+  ],
+  "status": "done",
+  "scope": [
+    "Bounded stage timing diagnostic for managed stalled child",
+    "Exact-source binding, clean pinned host, unchanged3s total supervisor and existing resource controls",
+    "Behavioral observer tests, independent review, one diagnostic execution and evidence"
+  ],
+  "non_goals": [
+    "No qualifier/vendor changes, deadline changes, artifact upgrades or acceptance relabeling",
+    "No historical server, actual PostgreSQL server, real credential files or paid calls",
+    "No push/merge/deploy/publish"
+  ],
+  "ownership": {
+    "lead": "design decision, repository integration, native execution, evidence",
+    "worker": "isolated scratch diagnostic/tests only",
+    "reviewers": "read-only independent design/code/evidence review"
+  },
+  "acceptance_criteria": [
+    "Diagnostic records named monotonic stages without suppressing failure",
+    "Source mismatch/rejected proof fails before activation/socket",
+    "Same pinned host/clean launcher/full proof and3s total supervisor",
+    "Exact unmodified qualification logic except explicit timing observation",
+    "Tests and independent review pass before native diagnostic",
+    "Preserve raw result, source bindings, cleanup and limitations; no qualification claim"
+  ],
+  "verification_commands": [
+    "Clean pinned Python -I -B -S diagnostic synthetic tests",
+    "Independent source/pin/guard review",
+    "Reviewed same3s diagnostic with fresh owned path",
+    "Planning self-test, strict OpenSpec validation and git diff --check"
+  ],
+  "completion_evidence": [
+    "REPORT.md",
+    "source-receipt.json",
+    "worker/report.json",
+    "security/final-review.json",
+    "design/test-audit.json",
+    "native/result.json",
+    "native-receipt.json",
+    "measurements.json",
+    "commands.json",
+    "security/actual-review.json",
+    "security/amendment-recommendation.json"
+  ],
+  "downstream_blocker": "Owner approval pending for PROPOSED-CONTRACT.md; no qualification acceptance"
+}

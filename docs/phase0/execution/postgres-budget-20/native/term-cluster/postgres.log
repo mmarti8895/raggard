@@ -1,0 +1,11 @@
+2026-12-13 18:27:28.215 EST [2489428] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-13 18:27:28.216 EST [2489428] LOG:  listening on Unix socket "/tmp/raggard-resume-05/pg-lab/budget20-term/cluster/socket/.s.PGSQL.55433"
+2026-12-13 18:27:28.221 EST [2489431] LOG:  database system was shut down at 2026-12-13 18:27:27 EST
+2026-12-13 18:27:28.229 EST [2489428] LOG:  database system is ready to accept connections
+2026-12-13 18:27:28.324 EST [2489428] LOG:  received fast shutdown request
+2026-12-13 18:27:28.325 EST [2489428] LOG:  aborting any active transactions
+2026-12-13 18:27:28.327 EST [2489428] LOG:  background worker "logical replication launcher" (PID 2489434) exited with exit code 1
+2026-12-13 18:27:28.327 EST [2489429] LOG:  shutting down
+2026-12-13 18:27:28.329 EST [2489429] LOG:  checkpoint starting: shutdown immediate
+2026-12-13 18:27:28.336 EST [2489429] LOG:  checkpoint complete: wrote 3 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/17558B0, redo lsn=0/17558B0
+2026-12-13 18:27:28.341 EST [2489428] LOG:  database system is shut down

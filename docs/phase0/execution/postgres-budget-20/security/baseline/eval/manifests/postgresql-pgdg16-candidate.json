@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "candidate_id": "pgdg-noble-amd64-16.16-1",
+  "status": "prepared_unqualified",
+  "purpose": "Reviewed preparation input only. No current runner consumes this manifest.",
+  "task": "RG-P0-PG-CANDIDATE-02",
+  "contract": "evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md",
+  "production_acceptance": false,
+  "baseline_promoted": false,
+  "native_root": ".local/postgresql-16.16/root",
+  "package_version": "16.16-1.pgdg24.04+1",
+  "architecture": "amd64",
+  "server_version_num": 160016,
+  "libpq_version_num": 160016,
+  "packages": [
+    {
+      "name": "postgresql-16",
+      "version": "16.16-1.pgdg24.04+1",
+      "architecture": "amd64",
+      "component": "main",
+      "repository_path": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+      "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+      "bytes": 16488268,
+      "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa"
+    },
+    {
+      "name": "postgresql-client-16",
+      "version": "16.16-1.pgdg24.04+1",
+      "architecture": "amd64",
+      "component": "main",
+      "repository_path": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+      "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+      "bytes": 1934304,
+      "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805"
+    },
+    {
+      "name": "libpq5",
+      "version": "16.16-1.pgdg24.04+1",
+      "architecture": "amd64",
+      "component": "16",
+      "repository_path": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+      "archive_path": "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+      "bytes": 232060,
+      "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460"
+    }
+  ],
+  "authentication": {
+    "key_fingerprint": "B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8",
+    "trust_scope": "Retained signed snapshot, not fresh repository metadata or complete security acceptance",
+    "bindings": [
+      {
+        "path": "docs/phase0/execution/postgres-local-01/metadata/ACCC4CF8.asc",
+        "sha256": "0144068502a1eddd2a0280ede10ef607d1ec592ce819940991203941564e8e76"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/metadata/pgdg.gpg",
+        "sha256": "8ca1b2fb3a2533cc44b87ee146a03858f6e8ea31c1f165dfd38dc270c04ada0f"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/metadata/InRelease",
+        "sha256": "05bc96df8a2a6b0e4d990f07c30b4afda714e745382565a835c182cdb866a92f"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/metadata/main-Packages.gz",
+        "sha256": "12f8ee58b208bbb23028ae2fa27ab3cfdd6d943bdd9efa3dc155f6c01db780e8"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/metadata/16-Packages.gz",
+        "sha256": "254fdca52bd27765ccd9b2b60ecfc86fc7dd7519d984066329b7753a047cbd3f"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/metadata/authentication.json",
+        "sha256": "f50390b67fe7dac343d1c2c6aca8d824c53d8738446f021651f281673184784e"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/metadata/selected-packages.json",
+        "sha256": "19fb4586d99b3958b4234547e0ff8a80ff2831f3ea84b6c05d2a01bee6fbf104"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/metadata/archive-checks.json",
+        "sha256": "13a4f52833dd689a9fdf07710996fee0dfbe00001c5714fa302339057bcdc91f"
+      }
+    ]
+  },
+  "installation": {
+    "files": {
+      "path": "docs/phase0/execution/postgres-local-01/installed-files.json",
+      "sha256": "ad5711cd0c57d08d30b992bd3c37f337aa17fcd1a6911f26497bc21b21e7c021"
+    },
+    "non_directory_members": 1944,
+    "extra_members_allowed": [],
+    "symlinks": [
+      {
+        "path": "usr/lib/x86_64-linux-gnu/libpq.so.5",
+        "symlink": "libpq.so.5.16"
+      },
+      {
+        "path": "usr/share/doc/postgresql-16/README.Debian.gz",
+        "symlink": "../postgresql-common/README.Debian.gz"
+      }
+    ],
+    "linker_alias_present": false,
+    "bindings": [
+      {
+        "path": "docs/phase0/execution/postgres-local-01/extraction.json",
+        "sha256": "20e01950d710fa3affa3922ea7bdeaab74b8c12cee885227ba93e74addd128b3"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/notices.json",
+        "sha256": "26866271405bc0a8443ce0024987e20eaae1797d5f4fb20d9c315dfad0b34a37"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/loader-observations.json",
+        "sha256": "e82776204a7f80c768ae8ee2ec407c75bc703bd2fc981a00ef455ec5119df287"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/packaging-limits.json",
+        "sha256": "20429c3c28807c2a057872f8ed02127d868085a59d15fc9ef53fc25c1810c87b"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/smoke.py",
+        "sha256": "0a6efc28fe7e72776e306589368187b003bd924b86e30badb509e8c6e6ed9252"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/smoke-source-binding.json",
+        "sha256": "9d21e4177320ccdbf4bef6f78150f0e935334b73ecaa2a23fc1d9053cd0ba2f1"
+      },
+      {
+        "path": "docs/phase0/execution/postgres-local-01/smoke-03/result.json",
+        "sha256": "b24638e961ffa6c784329e15141fd50a83852145ef7002a23dde6c6752283a0d"
+      }
+    ]
+  },
+  "python": {
+    "version": "3.12",
+    "implementation": "python",
+    "packages": {
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "lock": {
+      "path": "docs/phase0/dependency-results/resolution/candidate.lock",
+      "sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b"
+    },
+    "wheel_directory": null,
+    "environment": null,
+    "status": "missing_exact_environment_and_wheels"
+  },
+  "historical_bindings": [
+    {
+      "path": "docs/phase0/execution/resume-02/native-artifacts.json",
+      "sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/qualify.py",
+      "sha256": "7663601fa90a4b895d00704f7e9b09f34c085a1d5c3db1995ba483b84f47999a"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_qualify.py",
+      "sha256": "6e6ee1fe385a9f3ff4e574f1837f9ccf5009936609e74700ed52a87bbf278c50"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_interruption.py",
+      "sha256": "e32cb2083a61255f7315fc86c61e5c8851b9a3ca90b3aa18ad8c4b35a901dd3d"
+    },
+    {
+      "path": "evaluation/dependencies/native_notices/inventory.py",
+      "sha256": "75d7a6405b0d3b6b0bb08a222a9fbefce5074afc3c9ba8b0243361d83fa4e5ad"
+    },
+    {
+      "path": "evaluation/dependencies/test_postgres_namespace.py",
+      "sha256": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9"
+    }
+  ],
+  "execution_policy": {
+    "paid_spending_usd": 0,
+    "provider_calls": false,
+    "listen_addresses": "",
+    "jit": "off",
+    "synthetic_data_only": true,
+    "reference_benchmark": false,
+    "limits": "Preserve existing qualifier finite limits and owned teardown; candidate runtime has not been qualified."
+  },
+  "unresolved": [
+    "Exact driver/pool wheels and isolated environment are absent",
+    "libpq discovery with this alias-free tree needs a reviewed deterministic implementation",
+    "Full current host-library, LLVM, native notice and advisory closure",
+    "New profile integrity and pre-execution provenance regressions",
+    "All candidate-specific driver/pool, interruption and namespace observations",
+    "Remaining index, RLS, authorization, encryption, recovery and replacement contracts",
+    "Historical16.15 security disposition remains unresolved"
+  ],
+  "namespace_prerequisites": {
+    "packages": {
+      "langgraph-checkpoint": "4.3.2",
+      "langgraph-checkpoint-postgres": "3.1.3"
+    },
+    "transitive_dependencies": "Exact unchanged candidate.lock with verified artifacts",
+    "environment": null,
+    "socket_policy": "Reviewed owned-run path adaptation required; existing test restricts /tmp/raggard-resume-02",
+    "status": "pending"
+  }
+}

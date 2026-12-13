@@ -1,0 +1,58 @@
+{
+  "task": "RG-P0-PG-INDEX-14-PROFILE",
+  "status": "frozen_for_independent_review",
+  "implementation_files": [
+    "index_profile.py",
+    "prepare_index.py",
+    "test_index_profile.py",
+    "postgresql-index-candidate.json"
+  ],
+  "artifacts": {
+    "index_profile.py": {
+      "sha256": "c19f8cbf60ac14caa2ebece0930b14a40f6ee0c86a734c9133464849e358082d",
+      "bytes": 17904
+    },
+    "prepare_index.py": {
+      "sha256": "9cd8d74720a7727883c4af0e7fddd7fce54c65d64448b509d9c1d31d87937f41",
+      "bytes": 2467
+    },
+    "test_index_profile.py": {
+      "sha256": "7742eb0d2fd832cdee7df77059b11a4e669ad679146576f637247fc2db9962eb",
+      "bytes": 18771
+    },
+    "postgresql-index-candidate.json": {
+      "sha256": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7",
+      "bytes": 2367
+    },
+    "red.log": {
+      "sha256": "e05263727aae5e3c5cdfde99c1c790ae3bd4d5e6af0c2ba449382c51fbc7ffc9",
+      "bytes": 18436
+    },
+    "red-dangling.log": {
+      "sha256": "19f3c2100cd078ae1b6ec5fc77cb996e1b3234c92307fc21397e17d8427af6f9",
+      "bytes": 1212
+    },
+    "green.log": {
+      "sha256": "809995e6e89497511b09512776bfdb3ab998a2d9c64eb9db49440998804126a5",
+      "bytes": 122
+    },
+    "generate_manifest.py": {
+      "sha256": "c19c048c8c14d1bb45a9597425156f9ab79074fd1cf521afcfe79df1c38ed98f",
+      "bytes": 4740
+    },
+    "manifest-generation.log": {
+      "sha256": "500aef82fa4929961cb3cd94e2acb8d0856899ebad089a4d27882558688fee80",
+      "bytes": 460
+    },
+    "manifest-generation.json": {
+      "sha256": "4fd6ceeb54950f1d30138c5333f7d92a8e848af4a7381fcc6eb35073078a6cc3",
+      "bytes": 3607
+    },
+    "REPORT.md": {
+      "sha256": "e7aa7b34528fbcb2af168db13bb4f1d71acb9655ad938cf8a74521b5c1db02bd",
+      "bytes": 4725
+    }
+  },
+  "combined_prefix_absent": true,
+  "source_graph": "acyclic; this receipt is detached and is not consumed as runtime authority"
+}

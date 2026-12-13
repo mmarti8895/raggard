@@ -1,0 +1,30 @@
+{
+  "task": "RG-P0-PG-BUDGET-20",
+  "regression_tests_passed": 173,
+  "preflights_passed": [
+    "candidate",
+    "namespace",
+    "index"
+  ],
+  "historical_cases_passed": 6,
+  "candidate": {
+    "expected_classifications_matched": 13,
+    "total": 13,
+    "positive_cases": 9,
+    "expected_negative_controls": 4,
+    "managed_budget_seconds": 5,
+    "managed_observed_seconds": 3.153,
+    "managed_timed_out": false,
+    "unclosed_budget_seconds": 3,
+    "shutdown": "all3 predicates pass"
+  },
+  "signals": {
+    "SIGTERM": 143,
+    "SIGINT": 130,
+    "forced_kill": false,
+    "fallback_cleanup": false
+  },
+  "paid_spend_usd": 0,
+  "full_dependency_acceptance": "withheld",
+  "independent_actual_review": "PASS"
+}

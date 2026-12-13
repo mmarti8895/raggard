@@ -1,0 +1,29 @@
+test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) ... ok
+test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) ... ok
+test_managed_failures_still_cannot_pass (__main__.StalledBudgets.test_managed_failures_still_cannot_pass) ... ok
+test_managed_terminated_timeout_retains_existing_failure_classification (__main__.StalledBudgets.test_managed_terminated_timeout_retains_existing_failure_classification) ... ok
+test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) ... 
+  test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) (profile='historical16.15') ... FAIL
+  test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) (profile='pgdg16-alias') ... FAIL
+test_process_failures_remain_setup_failures_and_stop_owned_server (__main__.StalledBudgets.test_process_failures_remain_setup_failures_and_stop_owned_server) ... ok
+
+======================================================================
+FAIL: test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) (profile='historical16.15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/security/managed_timeout_falsepass/test_qualify_budgets.py", line 191, in test_managed_timeout_with_complete_events_and_zero_exit_is_rejected
+    self.assertEqual(pg.qualify(capture.args), 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) (profile='pgdg16-alias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/security/managed_timeout_falsepass/test_qualify_budgets.py", line 191, in test_managed_timeout_with_complete_events_and_zero_exit_is_rejected
+    self.assertEqual(pg.qualify(capture.args), 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.062s
+
+FAILED (failures=2)

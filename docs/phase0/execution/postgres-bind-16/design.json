@@ -1,0 +1,49 @@
+{
+  "selected": "guard-owned recorder",
+  "alternatives": [
+    {
+      "shape": "guard-owned recorder",
+      "decision": "selected: existing guard remains sole authority; sticky state established before diagnostic capture"
+    },
+    {
+      "shape": "single delegating observation wrapper",
+      "decision": "rejected: extra exception/control layer for a narrow diagnostic"
+    },
+    {
+      "shape": "separate audit hook",
+      "decision": "rejected: hook registration order can hide denied events or record an attempt without disposition"
+    }
+  ],
+  "data_contract": {
+    "records_max": 4,
+    "frames_inspected_and_emitted_max": 16,
+    "record_fields": [
+      "fixed event/stage",
+      "trusted socket family label",
+      "fixed address/port classification",
+      "known source file identifiers with line and bounded function",
+      "truncation/capture failure"
+    ],
+    "privacy": "No locals, source lines, raw args, unknown paths/functions, exception text, DSNs, environment or credential bytes; exact source filename allowlist prevents prefix-only co_filename leaks",
+    "authorization": "All binds unconditionally denied; sticky violation set first; diagnostic failure cannot permit operation",
+    "persistence": "Separate audit.json in outer finally covering candidate activation, server identity and fixture import/run; nested finally preserves bootstrap/guard checks even if persistence fails"
+  },
+  "reviews": [
+    "/root/bind_design read-only security design",
+    "/root/bind_alternative read-only architecture alternative"
+  ],
+  "blast_radius": [
+    "index.py CaseGuard and run_cases",
+    "test_index.py behavioral coverage",
+    "test_index_interruption.py downstream reviewed entry pin",
+    "new evidence/status/traceability only"
+  ],
+  "unchanged": [
+    "selected dependency artifacts/fixtures",
+    "namespace implementation",
+    "server/socket/resource limits",
+    "bind/provider/network denial policy",
+    "approved requirements and phase gates"
+  ],
+  "plan": "Synthetic failing-before/green then independent review before fresh preflight and one bounded diagnostic native run"
+}

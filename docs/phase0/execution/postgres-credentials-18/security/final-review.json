@@ -1,0 +1,45 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-18",
+  "pr_type": "application",
+  "verdict": "PASS",
+  "findings": [],
+  "gate_edits": "Only two explicit synthetic password literals and eight exact downstream hash replacements; original historical test bodies and safety controls preserved.",
+  "qualifier_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+  "new_test_sha256": "fbbb1a6c9aee933334434d6c1a462267958eaa18f9f4fa5dcae76af8c70d35ef",
+  "pin_receipt_matches_actual": true,
+  "unchanged_sibling_artifacts": [
+    {
+      "path": "eval/manifests/postgresql-pgdg16-candidate.json",
+      "sha256": "5c79296af1fb5b0988232a61f7a5c4443edcad3d6f172fbbb676a97a059b516d"
+    },
+    {
+      "path": "eval/manifests/postgresql-pgdg16-alias.json",
+      "sha256": "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/restore_history.py",
+      "sha256": "5fdc5e9af22d5b0d9392aa59bd0ecf347ce69ad72c1b98787e7d68793c3bedc1"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_interruption.py",
+      "sha256": "03ceedba9fcad550b42427c2927dd9d4d67840ffcd81a85b1b573f052b3641a4"
+    }
+  ],
+  "evidence": [
+    "correction-review.json",
+    "capture-results.json",
+    "pin-review.json"
+  ],
+  "execution_clearance": {
+    "candidate": "Bounded pgdg16-alias preflight, existing 13-case qualification and existing SIGINT/SIGTERM observers using reviewed exact artifacts and fresh owned evidence roots.",
+    "historical": "Only unchanged six historical provenance cases through existing clean historical_tests.py launcher; no historical server execution.",
+    "namespace_index": "Updated-chain preflight-only.",
+    "condition": "Source hashes must remain bound to pin-review.json and all existing guards/bounds apply.",
+    "not_granted": [
+      "Changed artifacts or pins without re-review",
+      "Full dependency acceptance",
+      "Claim that actual user credential lookup was observed prevented"
+    ]
+  },
+  "reviewer_execution": "Only isolated stdlib synthetic captures plus read-only source/hash checks; no selected/native execution or user credential access."
+}

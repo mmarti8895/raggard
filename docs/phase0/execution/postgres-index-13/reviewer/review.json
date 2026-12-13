@@ -1,0 +1,47 @@
+{
+  "task": "RG-P0-PG-INDEX-13",
+  "verdict": "ALLOW bounded implementation/preparation within the four-case scope, after contract details below are frozen. BLOCK native execution until exact extension profile and runner receive independent review.",
+  "evidence": "artifact-audit.json; fresh gpgv.stdout/stderr; retained copyright, changelog.Debian.gz and README.md.gz; readelf.txt; advisory-observations.json",
+  "findings": [
+    {
+      "id": "INDEX-CONTRACT-01",
+      "severity": "required contract completion",
+      "issue": "The proposed contract leaves extension-owning schema and each case search_path unspecified. CREATE EXTENSION runs only once globally, while vector type/operator lookup follows search_path.",
+      "required": "Freeze an owned extension schema plus per-case schemas/search_path (or equivalent isolation with exact evidence). Record extension namespace and actual loaded native path. Do not silently compensate by modifying vendor SQL."
+    },
+    {
+      "id": "INDEX-CONTRACT-02",
+      "severity": "required contract completion",
+      "issue": "Any async-flat exception would be too broad for an expected adverse classification.",
+      "required": "Require the exact ValueError for Invalid index_type for pgvector: flat at migration2, and record prior vector migrations, table/index and record state. Source predicts migrations0/1 persisted under autocommit; this remains an unverified runtime expectation. Other errors fail the case."
+    },
+    {
+      "id": "INDEX-CONTRACT-03",
+      "severity": "required contract completion",
+      "issue": "Three records and a closest-record query do not alone prove HNSW was created correctly or used.",
+      "required": "Freeze local embedding values, indexed fields, vector dimensions3, distance type and ann_index_config.kind. Require catalog method hnsw plus ready/valid index and exact vector-table state; flat means no ANN index, not no primary-key indexes. Report functional retrieval only unless a separately observed plan supports index-use claim."
+    }
+  ],
+  "passes": [
+    "Fresh independent gpgv exit0 and expected fingerprint; retained signed InRelease hash/size binds Packages.gz and its exact candidate hash/size binds the acquired archive.",
+    "Exact91payload+3control members independently parsed and matched; no links/devices/maintainer scripts or special permission bits.",
+    "Complete package copyright notice retained with README and Debian changelog.",
+    "Selected base.py/aio.py match authenticated retained wheel bytes; static source supports sync-flat skip and async-flat migration2 rejection hypothesis.",
+    "vector.control declares0.8.7 and $libdir/vector; ELF64amd64 only direct DT_NEEDED libc.so.6, required GLIBC versions through2.38, no RPATH/RUNPATH.",
+    "Original qualification source and manifest pins remain unchanged."
+  ],
+  "before_native_run": [
+    "Define and verify a separate exact extension/combined-prefix profile from authenticated native and pgvector archives, accounting for every added file and lookup path without modifying or weakening original profiles.",
+    "Review clean host entry, source/profile hash checks before imports/native loading in every mode, actual server/backend extension mapping proof, bounded child lifecycle and signal cleanup.",
+    "Add and independently run synthetic failures for missing/wrong archives/profiles/members and wrong loaded identity. Preserve immutable vendor bytes and unchanged baseline tests.",
+    "Freeze concrete four-case contract and review the actual implementation before native execution."
+  ],
+  "acceptance_limits": [
+    "This review permits preparation and bounded implementation, not native execution or production adoption.",
+    "Known pgvector advisory version dispositions are documented separately; no blanket CVE or native closure clearance.",
+    "Runtime extension relocation, PostgreSQL symbol resolution, actual loaded extension0.8.7, async-flat classification and all functional outcomes remain unobserved.",
+    "A correctly observed async-flat adverse result is dependency evidence, not functional acceptance or authorization to waive requirements.",
+    "No provider calls, real credentials, spending, install/build, deployment, source version changes or original-profile mutation.",
+    "Trusted host/tools/descendants and no concurrent same-user mutation remain explicit assumptions; this is not an OS sandbox."
+  ]
+}
