@@ -1,0 +1,246 @@
+[viewport] Viewport set to 1440x1000
+
+[screenshot] Screenshot saved: /home/mars/Desktop/projects/raggard/docs/phase0/execution/review-ui-01/screenshots/resources-table.png
+
+[fill] Filled #search
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+@e2 [complementary]
+  @e3 [link] "Raggard resources"
+    @e4 [text]: raggard /
+  @e5 [text]: Northstar workspace Sample organization DEMO WORKSPACE
+  @e6 [navigation] "Main navigation"
+    @e7 [button] "Resources 5"
+    @e8 [button] "Context nodes 3"
+    @e9 [button] "Approvals 2"
+  @e10 [text]: A space to try things
+  @e11 [paragraph]: Explore the interface with synthetic data. Changes last until you refresh.
+  @e12 [button] "Reset demo"
+  @e13 [text]: JL Jamie Lee Demo administrator
+@e14 [text]: Interactive preview · Sample data only No live connections
+@e15 [main]
+  @e16 [text]: Workspace Resources
+  @e17 [region] "Resources"
+    @e18 [text]: YOUR KNOWLEDGE, CONNECTED
+    @e19 [heading] "Resources" [level=1]
+    @e20 [paragraph]: Bring your sources together. Keep their context in view.
+    @e21 [button] "Add source"
+    @e22 [text]: Registered sources
+    @e23 [strong]: "5"
+    @e24 [text]: In this sample workspace Healthy sources
+    @e25 [strong]: "3"
+    @e26 [text]: Ready for authorized reads Needs attention
+    @e27 [strong]: "1"
+    @e28 [text]: Review source health Sample records
+    @e29 [strong]: 14,826
+    @e30 [text]: Across registered sources
+    @e31 [heading] "Source library" [level=2]
+    @e32 [paragraph]: Read-only by default. Access is granted per context node.
+    @e33 [text]: SAMPLE WORKSPACE Search resources
+    @e34 [searchbox] "Search resources": Asset
+    @e35 [text]: Filter by status
+    @e36 [combobox] "Filter by status"
+      @e37 [option] "All statuses" [selected]
+      @e38 [option] "Healthy"
+      @e39 [option] "Needs attention"
+      @e40 [option] "Paused"
+      @e41 [option] "Draft"
+    @e42 [group] "Resource layout"
+      @e43 [button] "Table" [pressed]
+      @e44 [button] "Cards"
+    @e45 [region] "Source table. Scroll horizontally on small screens."
+      @e46 [table] "Registered sample resources"
+        @e47 [caption]: Registered sample resources
+        @e48 [rowgroup]
+          @e49 [row] "Source Health Records Last updated Owner Action"
+            @e50 [columnheader] "Source"
+            @e51 [columnheader] "Health"
+            @e52 [columnheader] "Records"
+            @e53 [columnheader] "Last updated"
+            @e54 [columnheader] "Owner"
+            @e55 [columnheader] "Action"
+        @e56 [rowgroup]
+          @e57 [row] "Asset inventory PostgreSQL Healthy 12,480 8 minutes ago Platform team View Asset inventory details"
+            @e58 [cell] "Asset inventory PostgreSQL"
+              @e59 [strong]: Asset inventory
+              @e60 [text]: PostgreSQL
+            @e61 [cell] "Healthy"
+            @e62 [cell] "12,480"
+            @e63 [cell] "8 minutes ago"
+            @e64 [cell] "Platform team"
+            @e65 [cell] "View Asset inventory details"
+              @e66 [button] "View Asset inventory details": Details ↗
+    @e67 [text]: Showing 1 of 5 sources Table view · Built for scanning
+    @e68 [complementary]
+      @e69 [strong]: Connected does not mean shared.
+      @e70 [paragraph]: Sources are only available to context nodes with an explicit resource binding.
+@e71 [contentinfo]: Raggard Context, with boundaries. Design preview · December 2026
+@e72 [status]: Showing 1 of 5 sources
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[fill] Filled #search
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+@e2 [complementary]
+  @e3 [link] "Raggard resources"
+    @e4 [text]: raggard /
+  @e5 [text]: Northstar workspace Sample organization DEMO WORKSPACE
+  @e6 [navigation] "Main navigation"
+    @e7 [button] "Resources 5"
+    @e8 [button] "Context nodes 3"
+    @e9 [button] "Approvals 2"
+  @e10 [text]: A space to try things
+  @e11 [paragraph]: Explore the interface with synthetic data. Changes last until you refresh.
+  @e12 [button] "Reset demo"
+  @e13 [text]: JL Jamie Lee Demo administrator
+@e14 [text]: Interactive preview · Sample data only No live connections
+@e15 [main]
+  @e16 [text]: Workspace Resources
+  @e17 [region] "Resources"
+    @e18 [text]: YOUR KNOWLEDGE, CONNECTED
+    @e19 [heading] "Resources" [level=1]
+    @e20 [paragraph]: Bring your sources together. Keep their context in view.
+    @e21 [button] "Add source"
+    @e22 [text]: Registered sources
+    @e23 [strong]: "5"
+    @e24 [text]: In this sample workspace Healthy sources
+    @e25 [strong]: "3"
+    @e26 [text]: Ready for authorized reads Needs attention
+    @e27 [strong]: "1"
+    @e28 [text]: Review source health Sample records
+    @e29 [strong]: 14,826
+    @e30 [text]: Across registered sources
+    @e31 [heading] "Source library" [level=2]
+    @e32 [paragraph]: Read-only by default. Access is granted per context node.
+    @e33 [text]: SAMPLE WORKSPACE Search resources
+    @e34 [searchbox] "Search resources": no-such-source
+    @e35 [text]: Filter by status
+    @e36 [combobox] "Filter by status"
+      @e37 [option] "All statuses" [selected]
+      @e38 [option] "Healthy"
+      @e39 [option] "Needs attention"
+      @e40 [option] "Paused"
+      @e41 [option] "Draft"
+    @e42 [group] "Resource layout"
+      @e43 [button] "Table" [pressed]
+      @e44 [button] "Cards"
+    @e45 [heading] "No sources match your search" [level=3]
+    @e46 [paragraph]: Try a different name or clear the filters to see all sources.
+    @e47 [button] "Clear search and filters"
+    @e48 [text]: Showing 0 of 5 sources Table view · Built for scanning
+    @e49 [complementary]
+      @e50 [strong]: Connected does not mean shared.
+      @e51 [paragraph]: Sources are only available to context nodes with an explicit resource binding.
+@e52 [contentinfo]: Raggard Context, with boundaries. Design preview · December 2026
+@e53 [status]: Showing 0 of 5 sources
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[fill] ERROR: Usage: browse fill <selector> <value>
+
+[select] Selected "Paused" in #status-filter
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+@e2 [complementary]
+  @e3 [link] "Raggard resources"
+    @e4 [text]: raggard /
+  @e5 [text]: Northstar workspace Sample organization DEMO WORKSPACE
+  @e6 [navigation] "Main navigation"
+    @e7 [button] "Resources 5"
+    @e8 [button] "Context nodes 3"
+    @e9 [button] "Approvals 2"
+  @e10 [text]: A space to try things
+  @e11 [paragraph]: Explore the interface with synthetic data. Changes last until you refresh.
+  @e12 [button] "Reset demo"
+  @e13 [text]: JL Jamie Lee Demo administrator
+@e14 [text]: Interactive preview · Sample data only No live connections
+@e15 [main]
+  @e16 [text]: Workspace Resources
+  @e17 [region] "Resources"
+    @e18 [text]: YOUR KNOWLEDGE, CONNECTED
+    @e19 [heading] "Resources" [level=1]
+    @e20 [paragraph]: Bring your sources together. Keep their context in view.
+    @e21 [button] "Add source"
+    @e22 [text]: Registered sources
+    @e23 [strong]: "5"
+    @e24 [text]: In this sample workspace Healthy sources
+    @e25 [strong]: "3"
+    @e26 [text]: Ready for authorized reads Needs attention
+    @e27 [strong]: "1"
+    @e28 [text]: Review source health Sample records
+    @e29 [strong]: 14,826
+    @e30 [text]: Across registered sources
+    @e31 [heading] "Source library" [level=2]
+    @e32 [paragraph]: Read-only by default. Access is granted per context node.
+    @e33 [text]: SAMPLE WORKSPACE Search resources
+    @e34 [searchbox] "Search resources": no-such-source
+    @e35 [text]: Filter by status
+    @e36 [combobox] "Filter by status"
+      @e37 [option] "All statuses"
+      @e38 [option] "Healthy"
+      @e39 [option] "Needs attention"
+      @e40 [option] "Paused" [selected]
+      @e41 [option] "Draft"
+    @e42 [group] "Resource layout"
+      @e43 [button] "Table" [pressed]
+      @e44 [button] "Cards"
+    @e45 [heading] "No sources match your search" [level=3]
+    @e46 [paragraph]: Try a different name or clear the filters to see all sources.
+    @e47 [button] "Clear search and filters"
+    @e48 [text]: Showing 0 of 5 sources Table view · Built for scanning
+    @e49 [complementary]
+      @e50 [strong]: Connected does not mean shared.
+      @e51 [paragraph]: Sources are only available to context nodes with an explicit resource binding.
+@e52 [contentinfo]: Raggard Context, with boundaries. Design preview · December 2026
+@e53 [status]: Showing 0 of 5 sources
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[select] Selected "all" in #status-filter
+
+[click] Clicked #card-layout → now at http://127.0.0.1:8765/
+
+[screenshot] Screenshot saved: /home/mars/Desktop/projects/raggard/docs/phase0/execution/review-ui-01/screenshots/resources-cards.png
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources 5"
+    @e4 [button] "Context nodes 3"
+    @e5 [button] "Approvals 2"
+  @e6 [button] "Reset demo"
+    @e7 [button] "Add source"
+    @e8 [searchbox] "Search resources": no-such-source
+    @e9 [combobox] "Filter by status"
+      @e10 [option] "All statuses" [selected]
+      @e11 [option] "Healthy"
+      @e12 [option] "Needs attention"
+      @e13 [option] "Paused"
+      @e14 [option] "Draft"
+      @e15 [button] "Table"
+      @e16 [button] "Cards" [pressed]
+    @e17 [button] "Clear search and filters"
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "5"
+@c5 [cursor:pointer] "◇"
+@c6 [cursor:pointer] "3"
+@c7 [cursor:pointer] "✓"
+@c8 [cursor:pointer] "2"
+@c9 [cursor:pointer] "↺"
+@c10 [cursor:pointer] "＋"
+@c11 [cursor:pointer] "☰"
+@c12 [cursor:pointer] "▦"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---

@@ -1,0 +1,47 @@
+{
+  "observed_at_utc": "2026-12-06T04:40:48.571423+00:00",
+  "commands": [
+    {
+      "command": "python3 docs/phase0/execution/maintenance-02/analyze.py",
+      "exit_code": 0,
+      "result": {
+        "packages": 71,
+        "upstreams": 62,
+        "issue_samples": 81,
+        "policy_located_groups": 40,
+        "inactivity_indicators": 6,
+        "capped_activity_groups": 30,
+        "latest_differs_packages": 4
+      }
+    },
+    {
+      "command": "python3 scripts/verify_planning.py --self-test",
+      "exit_code": 0,
+      "result": "170requirements,42tasks; eight negative mutations rejected; preserved PRDs"
+    },
+    {
+      "command": "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+      "exit_code": 0,
+      "result": "valid"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    }
+  ],
+  "corrections": [
+    "PyPI lookup initially failed for case/underscore names; PEP503normalization corrected",
+    "Host path count corrected from2 to43",
+    "Six issue-author self-response samples excluded",
+    "Connector plaintext crypto blob initially parsed as JSON; exact blob verified after removal of writer-added newline",
+    "A python alias command failed127; python3 used successfully"
+  ],
+  "tool_limits": [
+    "An OpenSpec apply command returned valid JSON/exit0 but telemetry DNSflush failed; subsequent checks use supported OPENSPEC_TELEMETRY=0"
+  ],
+  "independent_review": "PASS: independent-review.md; no material evidence/status findings",
+  "qualification_accepted": false,
+  "head_observed": "754635cc86349f666f7fce4ee88086c5440cb97f",
+  "head_note": "HEAD advanced externally from earlier5e4d48d to754635c; no lead commit or reset"
+}

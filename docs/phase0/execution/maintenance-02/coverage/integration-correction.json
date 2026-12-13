@@ -1,0 +1,8 @@
+{
+  "finding": "Worker mapping counted two top-level inventory keys as library paths; actual unique path count43",
+  "original_worker_sha256": "375c6a2076ad0bee7f19eaa829cfadd77ea75d3b9ca6c2c5349f2b4427ac7f04",
+  "corrected_mapping_sha256": "fbbedeff20aefdca89ecde802c217caf1170729b11b261171c402f15ccb72fed",
+  "proof": "Unique library_evidence/path values across30 historical_host_scope/rows; also matches asset-matrix counts.host_library_paths",
+  "observed_unique_paths": 43,
+  "original_worker_artifact_preserved": "/tmp/raggard-maintenance-02/coverage/mapping.json"
+}

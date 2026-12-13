@@ -1,0 +1,74 @@
+[click] Clicked [aria-label="Review Publish policy review v0.4.0"] → now at http://127.0.0.1:8765/
+
+[click] Clicked #decision-form button[type="submit"] → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources 6"
+    @e4 [button] "Context nodes 3"
+    @e5 [button] "Approvals 2"
+  @e6 [button] "Reset demo"
+      @e7 [button] "Review Publish policy review v0.4.0": Review request
+      @e8 [button] "Review Temporary exception for sample asset": Review request
+  @e9 [button] "Close approval review": ×
+    @e10 [link] "Enter a reason with at least 8 characters."
+    @e11 [radio] "Approve"
+    @e12 [radio] "Decline" [checked]
+  @e13 [textbox] "Reason for decision" [invalid]
+  @e14 [button] "Cancel"
+  @e15 [button] "Record demo decision"
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "6"
+@c5 [cursor:pointer] "◇"
+@c6 [cursor:pointer] "3"
+@c7 [cursor:pointer] "✓"
+@c8 [cursor:pointer] "2"
+@c9 [cursor:pointer] "↺"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[js] error-summary
+
+[fill] Filled #decision-reason
+
+[js] Sample evidence reviewed for this demo.
+
+[click] Clicked input[name="decision"][value="Approve"] → now at http://127.0.0.1:8765/
+
+[click] Clicked #decision-form button[type="submit"] → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources 6"
+    @e4 [button] "Context nodes 3"
+    @e5 [button] "Approvals 1"
+  @e6 [button] "Reset demo"
+      @e7 [button] "View decision for Publish policy review v0.4.0": View decision
+      @e8 [button] "Review Temporary exception for sample asset": Review request
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "6"
+@c5 [cursor:pointer] "◇"
+@c6 [cursor:pointer] "3"
+@c7 [cursor:pointer] "✓"
+@c8 [cursor:pointer] "1"
+@c9 [cursor:pointer] "↺"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[js] {
+  "tag": "BUTTON",
+  "id": "",
+  "label": "View decision for Publish policy review v0.4.0"
+}

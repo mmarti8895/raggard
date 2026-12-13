@@ -1,0 +1,243 @@
+{
+  "status": "ISSUES",
+  "scope": [
+    "DSPy 3.5.0",
+    "MCP 2.3.0",
+    "LangGraph 1.2.25",
+    "langgraph-checkpoint-postgres 3.1.3",
+    "langgraph-checkpoint-sqlite 3.1.2"
+  ],
+  "observed_window_utc": {
+    "start": "2026-12-06T04:13:00Z",
+    "end": "2026-12-06T04:16:16Z"
+  },
+  "method": "37 bounded GitHub connector GET observations. Eight selected issue records and all reported comments (counts <=10) fetched; default-branch commits capped at30 per repository. No code execution, dependency installation, credentials, messages to maintainers or repository edits.",
+  "candidate_records": [
+    {
+      "project": "DSPy",
+      "selected_version": "3.5.0",
+      "release": {
+        "version": "3.5.0",
+        "published_at": "2026-11-10T16:25:47Z",
+        "source": "source-01.json",
+        "pointer": "/0"
+      },
+      "repository": {
+        "archived": false,
+        "pushed_at": "2026-12-03T14:10:41Z",
+        "source": "source-00.json"
+      },
+      "maintenance": "Current stable release and substantive post-release fix activity counter an abandonment assertion. Recent sample is strongly concentrated on isaacbmiller; maintainer continuity is not established by contributor counts.",
+      "issue_response": [
+        {
+          "number": 9574,
+          "state": "closed",
+          "closed_at": "2026-12-01T13:44:37Z",
+          "first_observed_collaborator_comment": "2026-05-04T15:56:29Z",
+          "sources": [
+            "source-06.json",
+            "source-07.json",
+            "source-26.json",
+            "source-27.json"
+          ],
+          "assessment": "Closure references commit8faf1c2934138f37a8ffc041b78213e3e7b3655d, authored/committed Dec1, after the selected Nov10 release. This establishes current repair activity, not fix delivery in3.5.0."
+        },
+        {
+          "number": 11009,
+          "state": "open",
+          "comments": 3,
+          "maintainer_associated_comments": 0,
+          "sources": [
+            "source-08.json",
+            "source-09.json"
+          ],
+          "assessment": "Three NONE-associated community comments; two now dated Dec5. Assignment/PR discussion is not accepted fix delivery."
+        },
+        {
+          "number": 11014,
+          "state": "open",
+          "comments": 2,
+          "maintainer_associated_comments": 0,
+          "sources": [
+            "source-10.json",
+            "source-11.json"
+          ],
+          "assessment": "Community diagnosis points to upstream lm15 change and later vendor synchronization; no maintainer approval or selected-artifact delivery established."
+        }
+      ],
+      "security_policy": {
+        "source": "source-28.md",
+        "assessment": "Private GitHub vulnerability reporting, fallback maintainer email and best-effort acknowledgement/remediation; no promised SLA or supported-version matrix observed."
+      },
+      "migration_risk": "Medium behind a Reasoner/model-gateway boundary; high if optimized programs, serialized history or framework formats become public state.3.5.0 release explicitly changes prompts/defaults/APIs, introduces XMLAdapter default and native LM routing; re-evaluation required. Upstream cache-security language does not override Raggard's measured unresolved cache controls.",
+      "unresolved_gate_fields": [
+        "Complete90/180-day non-bot activity census",
+        "Current maintainer/release authority and succession evidence",
+        "Supported-version policy beyond current release",
+        "Exact pinned-artifact delivery and runtime applicability of sampled fixes"
+      ]
+    },
+    {
+      "project": "MCP Python SDK",
+      "selected_version": "2.3.0",
+      "release": {
+        "version": "v2.3.0",
+        "published_at": "2026-10-02T22:02:27Z",
+        "source": "source-03.json",
+        "pointer": "/0"
+      },
+      "repository": {
+        "archived": false,
+        "pushed_at": "2026-12-01T16:52:41Z",
+        "source": "source-02.json"
+      },
+      "maintenance": "Stable release and substantive default-branch changes remain visible. Recent human-author sample spans three accounts; rights/ownership and response SLA are not inferred.",
+      "issue_response": [
+        {
+          "number": 2578,
+          "state": "open",
+          "comments": 10,
+          "maintainer_associated_comments": 0,
+          "sources": [
+            "source-12.json",
+            "source-13.json"
+          ],
+          "assessment": "The issue's broad claim that Entra rejects resource unconditionally is contested in later community discussion. Nov17 comments reject a fallback that drops resource based on error codes and narrow proposal to exact resource identity. No Raggard policy weakening or behavior change follows."
+        },
+        {
+          "number": 3691,
+          "state": "open",
+          "comments": 3,
+          "maintainer_associated_comments": 0,
+          "sources": [
+            "source-14.json",
+            "source-15.json"
+          ],
+          "assessment": "Three NONE-associated comments propose/describe media-type checks; no maintainer response or delivered fix shown."
+        },
+        {
+          "number": 3962,
+          "state": "closed",
+          "state_reason": "not_planned",
+          "comments": 1,
+          "sources": [
+            "source-16.json",
+            "source-17.json"
+          ],
+          "assessment": "Author closes duplicate of3691, not a fix. Preserve open qualification."
+        }
+      ],
+      "security_policy": {
+        "source": "source-30.md",
+        "assessment": "Newest2.x is current stable; newest1.x receives critical/security fixes. Older1.x and prereleases unsupported. Private GitHub security advisory process specified.2.3.0 is newest in retrieved release sample."
+      },
+      "migration_risk": "Low-to-medium transport replacement behind canonical application tools/resources, but auth/audience/URI and media-type negative tests remain expensive.2.3.0 has behavioral changes and higher httpx2 requirement; latest main commits include removal of Python3.10 support, which must not be attributed to the selected release.",
+      "unresolved_gate_fields": [
+        "Complete90/180-day non-bot activity census",
+        "Current maintainer/release authority and succession evidence",
+        "Exact selected-version reproduction and delivery of the unresolved sampled issues"
+      ]
+    },
+    {
+      "project": "LangGraph core and checkpoint adapters",
+      "selected_versions": {
+        "langgraph": "1.2.25",
+        "langgraph-checkpoint": "4.3.2",
+        "langgraph-checkpoint-postgres": "3.1.3",
+        "langgraph-checkpoint-sqlite": "3.1.2"
+      },
+      "releases": [
+        {
+          "version": "1.2.25",
+          "published_at": "2026-12-01T15:43:20Z",
+          "source": "source-05.json",
+          "pointer": "/0"
+        },
+        {
+          "version": "checkpointpostgres==3.1.3",
+          "published_at": "2026-10-12T23:05:31Z",
+          "source": "source-22.json"
+        },
+        {
+          "version": "checkpointsqlite==3.1.2",
+          "published_at": "2026-10-12T22:54:47Z",
+          "source": "source-23.json"
+        },
+        {
+          "version": "checkpointpostgres==3.2.0",
+          "published_at": "2026-10-14T19:54:57Z",
+          "source": "source-25.json"
+        },
+        {
+          "version": "checkpointpostgres==3.2.1",
+          "published_at": "2026-11-14T01:39:04Z",
+          "source": "source-05.json",
+          "pointer": "/8"
+        },
+        {
+          "version": "checkpointsqlite==3.1.3",
+          "published_at": "2026-10-30T22:18:54Z",
+          "source": "source-24.json"
+        }
+      ],
+      "repository": {
+        "archived": false,
+        "pushed_at": "2026-12-06T00:32:09Z",
+        "source": "source-04.json"
+      },
+      "maintenance": "Multiple independently versioned packages show continuing releases and substantive changes. Mixed CLI/API/SDK/core feeds are not interchangeable support evidence.",
+      "issue_response": [
+        {
+          "number": 10015,
+          "state": "open",
+          "comments": 5,
+          "maintainer_associated_comments": 0,
+          "sources": [
+            "source-18.json",
+            "source-19.json"
+          ],
+          "assessment": "Community repro/fix offers concern async PostgresStore flat-index setup, not current maintainer acceptance. No issue closure, new release or exact selected3.1.3 applicability established."
+        },
+        {
+          "number": 7986,
+          "state": "closed",
+          "comments": 5,
+          "sources": [
+            "source-20.json",
+            "source-21.json"
+          ],
+          "assessment": "CONTRIBUTOR eliornl says langgraph-api0.19.0 and later fix request validation, then closes Dec4. Separate API package; neither core1.2.25 nor pinned checkpoint acceptance follows."
+        }
+      ],
+      "release_composition_caveat": "Selected postgres3.1.3 and sqlite3.1.2 release notes include namespace-label validation#9217. SQLite3.1.3 additionally lists checkpoint NUL rejection#9383. The current lock already selects shared langgraph-checkpoint4.3.2, so release notes alone do not establish the selected composition lacks that fix. Reconcile exact shared code and retained negative tests under task3.4; do not blindly upgrade.",
+      "security_policy": {
+        "sources": [
+          "source-32.json",
+          "source-34.json",
+          "source-35.md"
+        ],
+        "assessment": "Root and .github/SECURITY.md returned404. Organization .github SECURITY.md points to LangChain VDP and Open Source VDP. This establishes an organization policy pointer, not verified LangGraph package-specific support scope, response SLA or VDP coverage."
+      },
+      "migration_risk": "Medium-to-high for persisted checkpoints, interrupted executions and serialization; lower for completed canonical outputs. Core/checkpoint/Postgres/SQLite/API/SDK release delivery and schema migrations must be qualified separately. New pruning or pooling behavior is not automatically equivalent to selected pins.",
+      "unresolved_gate_fields": [
+        "Complete90/180-day non-bot activity census",
+        "Current maintainer/release authority and succession evidence",
+        "Explicit LangGraph/core/adapter support lifetime and VDP scope",
+        "Exact selected package composition and missing regression coverage"
+      ]
+    }
+  ],
+  "activity_sample_policy": {
+    "source_files": [
+      "source-29.json",
+      "source-31.json",
+      "source-33.json"
+    ],
+    "per_repository_cap": 30,
+    "query_since_utc": "2026-06-09T00:00:00Z",
+    "classification": "author.type User counted as non-bot author; Bot excluded; web-flow committers do not turn human-authored changes into bots. User type is not proof of maintainer status or absence of automation.",
+    "scope": "All sampled commit dates lie within both90 and180-day windows. Counts are lower bounds for both windows, not complete totals. No broad search/pagination or popularity metric used."
+  },
+  "no_adoption_approval": true,
+  "no_security_clearance": true
+}

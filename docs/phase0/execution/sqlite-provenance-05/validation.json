@@ -1,0 +1,36 @@
+{
+  "scope": "Final document/planning checks after canonical partial evidence updates",
+  "checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "9013b9",
+        "wall_time_seconds": 0.212684228,
+        "exit_code": 0,
+        "original_token_count": 138,
+        "output": "SELF-TEST PASS: rejected missing requirement\nSELF-TEST PASS: rejected priority downgrade\nSELF-TEST PASS: rejected cycle\nSELF-TEST PASS: rejected unknown requirement\nSELF-TEST PASS: rejected false completion\nSELF-TEST PASS: rejected false verification\nSELF-TEST PASS: rejected invalid status\nSELF-TEST PASS: rejected approval gate bypass\nPASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM\nThis checker does not execute product tests or empirical dependency/platform gates.\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "5046a2",
+        "wall_time_seconds": 0.269938469,
+        "exit_code": 0,
+        "original_token_count": 8,
+        "output": "Change 'rg-p0-deps' is valid\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "5d67cc",
+        "wall_time_seconds": 0.000021771,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    }
+  ],
+  "product_runtime_tests": false
+}

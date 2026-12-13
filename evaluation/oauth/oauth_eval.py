@@ -962,95 +962,138 @@ def run_smoke(*, authorize_only=True, confirm_plan_only=False):
     return result
 
 
+@contextlib.contextmanager
+def _supervisor_signals():
+    """Queue cancellation through fork setup; keep cleanup immune to repeats."""
+    signals = (signal.SIGTERM, signal.SIGINT)
+    previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, signals)
+    previous_handlers = {}
+    cancelled = False
+
+    def cancel(*_):
+        nonlocal cancelled
+        cancelled = True
+
+    try:
+        for signum in signals:
+            previous_handlers[signum] = signal.getsignal(signum)
+            signal.signal(signum, cancel)
+        yield lambda: cancelled, previous_mask
+    finally:
+        signal.pthread_sigmask(signal.SIG_BLOCK, signals)
+        for signum, handler in previous_handlers.items():
+            signal.signal(signum, handler)
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
+
+
 def _supervise(authorize_only, confirmed, *, limit=_SUPERVISOR_SECONDS):
     global _WATCHDOG_FD
-    read_fd, write_fd = os.pipe2(os.O_CLOEXEC | os.O_NONBLOCK)
-    pid = os.fork()
-    if pid == 0:
-        os.close(read_fd)
-        _WATCHDOG_FD = write_fd
+    with _supervisor_signals() as (cancelled, previous_mask):
+        read_fd, write_fd = os.pipe2(os.O_CLOEXEC | os.O_NONBLOCK)
         try:
-            os.environ.clear()
-            os.umask(0o077)
-            os.chdir("/")
-            signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
-            result = run_smoke(authorize_only=authorize_only, confirm_plan_only=confirmed)
-            print(json.dumps(result, sort_keys=True), flush=True)
-            if result["cleanup"] == "unconfirmed":
-                print("Remote revocation unconfirmed. Disconnect the app in https://chatgpt.com/settings/usage", flush=True)
-            os._exit(0 if result["outcome"] in ("authorized_catalog", "completed", "completed_missing_usage") else 1)
+            pid = os.fork()
         except BaseException:
-            print('{"outcome":"worker_failed","cleanup":"unconfirmed","callback_diagnostics":{"status":"unavailable"}}', flush=True)
-            os._exit(1)
-    os.close(write_fd)
-    deadline = time.monotonic() + limit
-    network_deadline = None
-    active = None
-    pending = b""
-    frames = 0
+            os.close(read_fd)
+            os.close(write_fd)
+            raise
+        if pid == 0:
+            os.close(read_fd)
+            _WATCHDOG_FD = write_fd
+            try:
+                os.environ.clear()
+                os.umask(0o077)
+                os.chdir("/")
+                interrupted = False
 
-    def stop(outcome):
-        with contextlib.suppress(ProcessLookupError):
-            os.kill(pid, signal.SIGKILL)
-        os.waitpid(pid, 0)
-        print(json.dumps({"outcome": outcome, "cleanup": "unconfirmed", "request_completion": "unknown",
-                          "active_operation": active, "callback_diagnostics": {"status": "unavailable"}}, separators=(",", ":")), flush=True)
-        print("Disconnect the app in https://chatgpt.com/settings/usage", flush=True)
-        return 1
+                def interrupt_worker(*_):
+                    nonlocal interrupted
+                    if not interrupted:
+                        interrupted = True
+                        raise KeyboardInterrupt()
 
-    pipe_closed = False
-    try:
-        while True:
-            now = time.monotonic()
-            child, status = os.waitpid(pid, os.WNOHANG)
-            if child:
-                return os.waitstatus_to_exitcode(status)
-            while not pipe_closed and select.select([read_fd], [], [], 0)[0]:
-                data = os.read(read_fd, 64)
-                if not data:
-                    pipe_closed = True
-                    break
-                pending += data
-                if len(pending) > 64:
-                    return stop("worker_failed")
-                while len(pending) >= 3:
-                    frame, pending = pending[:3], pending[3:]
-                    frames += 1
-                    if frames > 12 or re.fullmatch(b"[SF][0-5]\n", frame) is None:
+                signal.signal(signal.SIGTERM, interrupt_worker)
+                signal.signal(signal.SIGINT, interrupt_worker)
+                signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
+                result = run_smoke(authorize_only=authorize_only, confirm_plan_only=confirmed)
+                print(json.dumps(result, sort_keys=True), flush=True)
+                if result["cleanup"] == "unconfirmed":
+                    print("Remote revocation unconfirmed. Disconnect the app in https://chatgpt.com/settings/usage", flush=True)
+                os._exit(0 if result["outcome"] in ("authorized_catalog", "completed", "completed_missing_usage") else 1)
+            except BaseException:
+                print('{"outcome":"worker_failed","cleanup":"unconfirmed","callback_diagnostics":{"status":"unavailable"}}', flush=True)
+                os._exit(1)
+        os.close(write_fd)
+        deadline = time.monotonic() + limit
+        network_deadline = None
+        active = None
+        pending = b""
+        frames = 0
+
+        def stop(outcome):
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(pid, signal.SIGKILL)
+            os.waitpid(pid, 0)
+            print(json.dumps({"outcome": outcome, "cleanup": "unconfirmed", "request_completion": "unknown",
+                              "active_operation": active, "callback_diagnostics": {"status": "unavailable"}}, separators=(",", ":")), flush=True)
+            print("Disconnect the app in https://chatgpt.com/settings/usage", flush=True)
+            return 1
+
+        pipe_closed = False
+        try:
+            signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
+            while True:
+                if cancelled():
+                    raise KeyboardInterrupt()
+                now = time.monotonic()
+                child, status = os.waitpid(pid, os.WNOHANG)
+                if child:
+                    return os.waitstatus_to_exitcode(status)
+                while not pipe_closed and select.select([read_fd], [], [], 0)[0]:
+                    data = os.read(read_fd, 64)
+                    if not data:
+                        pipe_closed = True
+                        break
+                    pending += data
+                    if len(pending) > 64:
                         return stop("worker_failed")
-                    operation = _NETWORK_OPERATIONS[frame[1] - ord("0")]
-                    if frame[0] == ord("S"):
-                        if active is not None:
+                    while len(pending) >= 3:
+                        frame, pending = pending[:3], pending[3:]
+                        frames += 1
+                        if frames > 12 or re.fullmatch(b"[SF][0-5]\n", frame) is None:
                             return stop("worker_failed")
-                        active = operation
-                        network_deadline = time.monotonic() + (_STREAM_SECONDS if operation == "responses" else _NETWORK_SECONDS)
-                    else:
-                        if active != operation:
-                            return stop("worker_failed")
-                        active = network_deadline = None
-            if now >= deadline:
-                return stop("supervisor_timeout")
-            if network_deadline is not None and now >= network_deadline:
-                return stop("network_deadline_exceeded")
-            wait = min(.05, deadline - now)
-            if network_deadline is not None:
-                wait = min(wait, network_deadline - now)
-            if pipe_closed:
-                time.sleep(max(0, wait))
-            else:
-                select.select([read_fd], [], [], max(0, wait))
-    except KeyboardInterrupt:
-        with contextlib.suppress(ProcessLookupError):
-            os.kill(pid, signal.SIGTERM)
-        deadline = time.monotonic() + _NETWORK_SECONDS + 1
-        while time.monotonic() < deadline:
-            child, status = os.waitpid(pid, os.WNOHANG)
-            if child:
-                return 1
-            time.sleep(.05)
-        return stop("cancelled")
-    finally:
-        os.close(read_fd)
+                        operation = _NETWORK_OPERATIONS[frame[1] - ord("0")]
+                        if frame[0] == ord("S"):
+                            if active is not None:
+                                return stop("worker_failed")
+                            active = operation
+                            network_deadline = time.monotonic() + (_STREAM_SECONDS if operation == "responses" else _NETWORK_SECONDS)
+                        else:
+                            if active != operation:
+                                return stop("worker_failed")
+                            active = network_deadline = None
+                if now >= deadline:
+                    return stop("supervisor_timeout")
+                if network_deadline is not None and now >= network_deadline:
+                    return stop("network_deadline_exceeded")
+                wait = min(.05, deadline - now)
+                if network_deadline is not None:
+                    wait = min(wait, network_deadline - now)
+                if pipe_closed:
+                    time.sleep(max(0, wait))
+                else:
+                    select.select([read_fd], [], [], max(0, wait))
+        except KeyboardInterrupt:
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(pid, signal.SIGTERM)
+            deadline = time.monotonic() + _NETWORK_SECONDS + 1
+            while time.monotonic() < deadline:
+                child, status = os.waitpid(pid, os.WNOHANG)
+                if child:
+                    return 1
+                time.sleep(.05)
+            return stop("cancelled")
+        finally:
+            os.close(read_fd)
 
 
 def _main():

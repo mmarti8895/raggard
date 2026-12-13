@@ -7,6 +7,7 @@ import hashlib
 import io
 import itertools
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -16,10 +17,26 @@ import zipfile
 MAX_WHEEL = 128 * 1024 * 1024
 MAX_MEMBER = 64 * 1024 * 1024
 MAX_EXPANDED = 512 * 1024 * 1024
+MAX_TAGS = 4096
+NO_SELECTION = object()
 
 
 def normalized(name):
     return re.sub(r'[-_.]+', '-', name).lower()
+
+
+def expanded_tags(tags):
+    result = set()
+    count = 0
+    for tag in tags:
+        axes = [part.split('.') for part in tag.split('-')]
+        if len(axes) != 3 or any(not component for axis in axes for component in axis):
+            raise ValueError('invalid wheel Tag')
+        count += math.prod(len(axis) for axis in axes)
+        if count > MAX_TAGS:
+            raise ValueError('wheel Tag expansion exceeds limit')
+        result.update(itertools.product(*axes))
+    return result
 
 
 def inspect_wheel(path, published, info):
@@ -66,8 +83,8 @@ def inspect_wheel(path, published, info):
         wheel_tags = wheel_metadata.get_all('Tag', [])
         if not wheel_tags or any(not re.fullmatch(r'[A-Za-z0-9_.]+-[A-Za-z0-9_.]+-[A-Za-z0-9_.]+', tag) for tag in wheel_tags):
             raise ValueError('invalid or missing wheel Tag')
-        declared_tags = {tuple(parts) for tag in wheel_tags for parts in itertools.product(*(part.split('.') for part in tag.split('-')))}
-        filename_tags = set(itertools.product(*(part.split('.') for part in path.name[:-4].rsplit('-', 3)[1:])))
+        declared_tags = expanded_tags(wheel_tags)
+        filename_tags = expanded_tags(['-'.join(path.name[:-4].rsplit('-', 3)[1:])])
         if declared_tags != filename_tags:
             raise ValueError('wheel Tag does not match artifact filename')
         result['wheel_format'] = {'version': '1.0', 'root_is_purelib': wheel_metadata['Root-Is-Purelib'] == 'true', 'tags': sorted('-'.join(tag) for tag in declared_tags)}
@@ -110,11 +127,19 @@ def inspect_wheel(path, published, info):
     return result
 
 
-def collect(metadata_dir, wheel_dir, selection=None):
+def collect(metadata_dir, wheel_dir, selection=NO_SELECTION):
     records = []
-    selected = {normalized(item['name']): item for item in selection['packages']} if selection else None
-    if selection and len(selected) != len(selection['packages']):
-        raise ValueError('duplicate selected package')
+    selected = None
+    if selection is not NO_SELECTION:
+        if not isinstance(selection, dict) or not isinstance(selection.get('packages'), list) or not selection['packages']:
+            raise ValueError('invalid selection: requires a nonempty packages list')
+        for item in selection['packages']:
+            if not isinstance(item, dict) or any(not isinstance(item.get(key), str) or not item[key]
+                                                for key in ('name', 'version', 'filename', 'sha256', 'metadata_sha256')):
+                raise ValueError('invalid selection: incomplete package pin')
+        selected = {normalized(item['name']): item for item in selection['packages']}
+        if len(selected) != len(selection['packages']):
+            raise ValueError('duplicate selected package')
     seen = set()
     for path in sorted(metadata_dir.glob('*.json')):
         raw = path.read_bytes()
@@ -156,7 +181,7 @@ def main():
     parser.add_argument('--output', type=Path, default=base / 'artifact-evidence.json')
     args = parser.parse_args()
     try:
-        selection = json.loads(args.selection.read_text()) if args.selection else None
+        selection = json.loads(args.selection.read_text()) if args.selection else NO_SELECTION
         report = collect(args.metadata_dir, args.wheel_dir, selection)
         args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
     except (ValueError, OSError, KeyError, TypeError, zipfile.BadZipFile) as error:

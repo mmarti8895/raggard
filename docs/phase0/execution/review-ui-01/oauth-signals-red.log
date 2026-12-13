@@ -1,0 +1,89 @@
+test_failed_fork_restores_handlers_mask_and_fds (test_supervisor_signals.SupervisorSignalTests.test_failed_fork_restores_handlers_mask_and_fds) ... FAIL
+test_repeated_group_signals_preserve_child_cleanup (test_supervisor_signals.SupervisorSignalTests.test_repeated_group_signals_preserve_child_cleanup) ... FAIL
+test_repeated_termination_does_not_interrupt_cleanup (test_supervisor_signals.SupervisorSignalTests.test_repeated_termination_does_not_interrupt_cleanup) ... FAIL
+test_sigint_runs_child_cleanup_and_reaps (test_supervisor_signals.SupervisorSignalTests.test_sigint_runs_child_cleanup_and_reaps) ... FAIL
+test_sigterm_runs_child_cleanup_and_reaps (test_supervisor_signals.SupervisorSignalTests.test_sigterm_runs_child_cleanup_and_reaps) ... FAIL
+test_stubborn_child_is_killed_and_reaped_within_grace_bound (test_supervisor_signals.SupervisorSignalTests.test_stubborn_child_is_killed_and_reaped_within_grace_bound) ... FAIL
+test_success_restores_handlers_and_mask (test_supervisor_signals.SupervisorSignalTests.test_success_restores_handlers_and_mask) ... ok
+test_termination_during_fork_setup_reaps_child (test_supervisor_signals.SupervisorSignalTests.test_termination_during_fork_setup_reaps_child) ... FAIL
+
+======================================================================
+FAIL: test_failed_fork_restores_handlers_mask_and_fds (test_supervisor_signals.SupervisorSignalTests.test_failed_fork_restores_handlers_mask_and_fds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 183, in test_failed_fork_restores_handlers_mask_and_fds
+    result, _ = self.result()
+                ^^^^^^^^^^^^^
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 150, in result
+    self.assertTrue(result["fds_restored"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_repeated_group_signals_preserve_child_cleanup (test_supervisor_signals.SupervisorSignalTests.test_repeated_group_signals_preserve_child_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 177, in test_repeated_group_signals_preserve_child_cleanup
+    result, _ = self.result()
+                ^^^^^^^^^^^^^
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 142, in result
+    self.assertEqual(self.process.returncode, 0)
+AssertionError: -15 != 0
+
+======================================================================
+FAIL: test_repeated_termination_does_not_interrupt_cleanup (test_supervisor_signals.SupervisorSignalTests.test_repeated_termination_does_not_interrupt_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 190, in test_repeated_termination_does_not_interrupt_cleanup
+    self.wait_file("cleanup")
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 138, in wait_file
+    self.fail(f"Supervisor did not reach {name}; exit={self.process.poll()}")
+AssertionError: Supervisor did not reach cleanup; exit=143
+
+======================================================================
+FAIL: test_sigint_runs_child_cleanup_and_reaps (test_supervisor_signals.SupervisorSignalTests.test_sigint_runs_child_cleanup_and_reaps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 165, in test_sigint_runs_child_cleanup_and_reaps
+    result, _ = self.result()
+                ^^^^^^^^^^^^^
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 142, in result
+    self.assertEqual(self.process.returncode, 0)
+AssertionError: 130 != 0
+
+======================================================================
+FAIL: test_sigterm_runs_child_cleanup_and_reaps (test_supervisor_signals.SupervisorSignalTests.test_sigterm_runs_child_cleanup_and_reaps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 157, in test_sigterm_runs_child_cleanup_and_reaps
+    result, _ = self.result()
+                ^^^^^^^^^^^^^
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 142, in result
+    self.assertEqual(self.process.returncode, 0)
+AssertionError: 143 != 0
+
+======================================================================
+FAIL: test_stubborn_child_is_killed_and_reaped_within_grace_bound (test_supervisor_signals.SupervisorSignalTests.test_stubborn_child_is_killed_and_reaped_within_grace_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 203, in test_stubborn_child_is_killed_and_reaped_within_grace_bound
+    result, stdout = self.result()
+                     ^^^^^^^^^^^^^
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 142, in result
+    self.assertEqual(self.process.returncode, 0)
+AssertionError: 143 != 0
+
+======================================================================
+FAIL: test_termination_during_fork_setup_reaps_child (test_supervisor_signals.SupervisorSignalTests.test_termination_during_fork_setup_reaps_child)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 211, in test_termination_during_fork_setup_reaps_child
+    result, _ = self.result()
+                ^^^^^^^^^^^^^
+  File "/tmp/raggard-oauth-fix/tests/test_supervisor_signals.py", line 142, in result
+    self.assertEqual(self.process.returncode, 0)
+AssertionError: 143 != 0
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.249s
+
+FAILED (failures=7)

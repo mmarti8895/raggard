@@ -1,0 +1,50 @@
+{
+  "id": "RG-P0-DEPS-SQLITE-PROVENANCE-05",
+  "openspec_task": "2.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "status": "verified_partial_evidence_parent_task_blocked",
+  "started_at_utc": "2026-12-06T05:33:35.522122+00:00",
+  "head": "cba09481e4be6cee01cb5f2c66a268ee094080bf",
+  "prerequisites": [
+    "OpenSpec task1.1 and2.1 complete",
+    "Read CLI context files and current handoff",
+    "Existing exact-wheel notice proposal reviewed"
+  ],
+  "scope": "Trace unqualified501-byte generated sqlite-vec initializer prefix and retain exact primary provenance evidence",
+  "non_goals": [
+    "Install or execute candidate/generator code",
+    "License election or distribution approval",
+    "Baseline replacement",
+    "Model calls",
+    "Push,merge,deploy,publish"
+  ],
+  "acceptance": [
+    "Exact wheel identity remains bound",
+    "Any source correspondence is demonstrated against immutable source bytes",
+    "Unknown build identity or permissions remain explicit",
+    "Independent review and persisted evidence"
+  ],
+  "verification_commands": [
+    "Offline byte/hash comparisons recorded with outputs",
+    "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+    "python3 -I -B scripts/verify_planning.py --self-test"
+  ],
+  "updated_at_utc": "2026-12-13T16:03:19.271167+00:00",
+  "resolved_subquestions": [
+    "Exact501-byte generated prefix and complete1905-byte initializer match immutable candidate template plus tagged helper",
+    "Exact sqlite-vec source config declares alternative MIT/Apache intent"
+  ],
+  "remaining_gates": [
+    "Historical generator executable identity",
+    "Generator/output licensing scope",
+    "Native obligations and recipient delivery",
+    "Owner distribution decision"
+  ],
+  "openspec_task_complete": false,
+  "independent_review": "PASS: independent-review.md"
+}

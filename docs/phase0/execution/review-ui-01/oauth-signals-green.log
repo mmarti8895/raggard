@@ -1,0 +1,13 @@
+test_failed_fork_restores_handlers_mask_and_fds (test_supervisor_signals.SupervisorSignalTests.test_failed_fork_restores_handlers_mask_and_fds) ... ok
+test_repeated_group_signals_preserve_child_cleanup (test_supervisor_signals.SupervisorSignalTests.test_repeated_group_signals_preserve_child_cleanup) ... ok
+test_repeated_termination_does_not_interrupt_cleanup (test_supervisor_signals.SupervisorSignalTests.test_repeated_termination_does_not_interrupt_cleanup) ... ok
+test_sigint_runs_child_cleanup_and_reaps (test_supervisor_signals.SupervisorSignalTests.test_sigint_runs_child_cleanup_and_reaps) ... ok
+test_sigterm_runs_child_cleanup_and_reaps (test_supervisor_signals.SupervisorSignalTests.test_sigterm_runs_child_cleanup_and_reaps) ... ok
+test_stubborn_child_is_killed_and_reaped_within_grace_bound (test_supervisor_signals.SupervisorSignalTests.test_stubborn_child_is_killed_and_reaped_within_grace_bound) ... ok
+test_success_restores_handlers_and_mask (test_supervisor_signals.SupervisorSignalTests.test_success_restores_handlers_and_mask) ... ok
+test_termination_during_fork_setup_reaps_child (test_supervisor_signals.SupervisorSignalTests.test_termination_during_fork_setup_reaps_child) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.792s
+
+OK

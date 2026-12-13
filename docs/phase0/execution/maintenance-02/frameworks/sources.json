@@ -1,0 +1,302 @@
+{
+  "method": "GitHub connector GET only; bounded source research; no candidate execution",
+  "time_note": "Window covers observations; precise per-request timestamps were not captured. Two initial policy summaries failed JSON parsing because the connector returned Markdown; cached results were inspected correctly without refetch.",
+  "sources": [
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy",
+      "file": "source-00.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "eb18673c565d3712a4af0a4c188d2a8e73735af0d7cd60b184cbe4d9f5af129a"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/releases?per_page=3",
+      "file": "source-01.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "c181fa95534e3f3807a4645b0815db1ec325b3c2f91065f24bc9ab44fc85cba6"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk",
+      "file": "source-02.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "61c6c7e3177662f326dda5dc80cbf5de68feed90559ebb6c362dd18815e700d4"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/releases?per_page=3",
+      "file": "source-03.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "563a18cbdf8dd5297b4fd059106ba458919a902bef966e792499790ca1c8f1e6"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph",
+      "file": "source-04.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "677f7a809d2aaf2086a29a284035e21f675a434de203bc925274ce6fa0e68655"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=20",
+      "file": "source-05.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "4e0eec37c16f199abcbd0ef5ef63459dbca0d2e8990b50c496c99ff6cbbd2eb1"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574",
+      "file": "source-06.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "a039ed1de536fc305be75073402631454186691bd6a97a3cbfb414c8f1f6a9f1"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574/comments?per_page=100",
+      "file": "source-07.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "3b0a1154fdd1a8793da0265a142eef9ea53d766120b2a500eecd008cadca44c4"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11009",
+      "file": "source-08.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "539d258781e270ff02030ce586af7a5f2e2d5da3c6b048f464f8e2d51218fc5c"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11009/comments?per_page=100",
+      "file": "source-09.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "126fd244bcc582fe08b658c956460bdc78e0ff62ef8e83edfb50159f023d6ef3"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11014",
+      "file": "source-10.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "bf106fe2fd8e7afb2ca6c55c6dba56b7f14ba8b34a8bc8ba947046ac64cdf484"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/11014/comments?per_page=100",
+      "file": "source-11.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "8c5dca3b8b4147ecf8bed0eb66c87d108b78328da35b8fd612f96accaefe9a84"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/2578",
+      "file": "source-12.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "323297b4d533c67727c7c7d18abe402257376e142e6169af3934904e0eb1616e"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/2578/comments?per_page=100",
+      "file": "source-13.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "5d59850adbfb214033570ecd2707ca8da1a1045af032cf4dc49ee6250a649696"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3691",
+      "file": "source-14.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "4864fedc6f0a2ddef03dd382f6a48cd14aee1daa2e3baf8f5bdf07a2ac92b9ab"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3691/comments?per_page=100",
+      "file": "source-15.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "5074b2305ca58c11816da82afe319a6b59efc6fc575a119a0caea6503790692a"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3962",
+      "file": "source-16.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "d8509189eb0e532f51d58701daf03e14c1844a5f89dd4b8268d75d831cacd8bb"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/issues/3962/comments?per_page=100",
+      "file": "source-17.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "8d5cd383934aa67d6497feab84b4064b7675ccf890ad436cd9a61dea67c558f8"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/issues/10015",
+      "file": "source-18.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "c50c90d40fcf8184a705b2cdff1cc844930a1a6658400c6e8da778c214f53e0a"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/issues/10015/comments?per_page=100",
+      "file": "source-19.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "b75e74c8b0875753a96e511b50c3b36b867c709f99ed2fefff4de248ca9ef95d"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/issues/7986",
+      "file": "source-20.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "44c4737374a741dd4cceebbe834c8f5a8e3bf132458770000682ed358b4346b4"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/issues/7986/comments?per_page=100",
+      "file": "source-21.json",
+      "is_error": false,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "5c31382080dcb642723d8db617e3a4068911049b92841b11b3501c3d33b87530"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/releases/tags/checkpointpostgres%3D%3D3.1.3",
+      "file": "source-22.json",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "7570032195fe48480b049ffe276ccc8ec230b382c9ed240dada610bbb7b660a6"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/releases/tags/checkpointsqlite%3D%3D3.1.2",
+      "file": "source-23.json",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "f917750f65c777111506103ceca953173ced2396476c59be62de85de5205a803"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/releases/tags/checkpointsqlite%3D%3D3.1.3",
+      "file": "source-24.json",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "8be64aefbcd6fa345c3993a115008310e4e8a4921165b27a41a60dbe81fa0b30"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/releases/tags/checkpointpostgres%3D%3D3.2.0",
+      "file": "source-25.json",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "9ca5d65abd0845d15fb0251399a1da54c02426bf2c818ee1a47735a04eacc7cc"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/issues/9574/events?per_page=100",
+      "file": "source-26.json",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "babb6a0e3494393d85d2172e8b79d0f5b4941e85d14907dace6d3b2a335765e0"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/commits/8faf1c2934138f37a8ffc041b78213e3e7b3655d",
+      "file": "source-27.json",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "eb72df12f1b3a449be6e4373bc6c7428d0e8f4880e6ba316ef97cc4ca4985dbe"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/contents/SECURITY.md",
+      "file": "source-28.md",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "bc280c987be52f98b9eb2f3871566b2cd503b6f527d952f35698a143bdb7de03"
+    },
+    {
+      "url": "https://api.github.com/repos/stanfordnlp/dspy/commits?since=2026-06-09T00%3A00%3A00Z&per_page=30",
+      "file": "source-29.json",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "e2ec8ce7a5fff4e1fd0b135e6e1490873fa1dadd7f3687f8d557fa2b38f79d6c"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/contents/SECURITY.md",
+      "file": "source-30.md",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "9bdcf5b3b946f45d879d793fdb430bf07d092afd8bbdc12d498707b0299a4ab9"
+    },
+    {
+      "url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/commits?since=2026-06-09T00%3A00%3A00Z&per_page=30",
+      "file": "source-31.json",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "56321f5732a00ebe17ca0f03c3f96e6d58dccebd9fac21af44dbfc4fb947098c"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/contents/SECURITY.md",
+      "file": "source-32.json",
+      "is_error": true,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "ca4828f0aadbc42c0beae349c718cc5db0cacc81b79fc20ef619b13a479b13d9"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/commits?since=2026-06-09T00%3A00%3A00Z&per_page=30",
+      "file": "source-33.json",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "60d4f7a2710684a18b85bf2984184edc4dc2c98c0a471c82c1aa404427584b96"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/contents/.github/SECURITY.md",
+      "file": "source-34.json",
+      "is_error": true,
+      "representation": "normalized parsed JSON; original object field values preserved",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "ca4828f0aadbc42c0beae349c718cc5db0cacc81b79fc20ef619b13a479b13d9"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/.github/contents/SECURITY.md",
+      "file": "source-35.md",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "7c70ce696dd39b96462aaccf43b97ebee691a9833aedc8aaa3babe80956bf26d"
+    },
+    {
+      "url": "https://api.github.com/repos/langchain-ai/langgraph/contents/README.md",
+      "file": "source-36.md",
+      "is_error": false,
+      "representation": "connector content string",
+      "observed_window_utc": "2026-12-06T04:13:00Z through 2026-12-06T04:16:16Z",
+      "sha256": "26bab20a17fb1e0ba71e388671af9746ab4d1001dee70b9d9f8e22cfc867a48e"
+    }
+  ]
+}

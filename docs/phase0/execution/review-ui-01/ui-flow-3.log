@@ -1,0 +1,102 @@
+[click] Clicked #detail-footer .primary → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources 6"
+    @e4 [button] "Context nodes 3"
+    @e5 [button] "Approvals 2"
+  @e6 [button] "Reset demo"
+    @e7 [button] "Add source"
+    @e8 [searchbox] "Search resources"
+    @e9 [combobox] "Filter by status"
+      @e10 [option] "All statuses" [selected]
+      @e11 [option] "Healthy"
+      @e12 [option] "Needs attention"
+      @e13 [option] "Paused"
+      @e14 [option] "Draft"
+      @e15 [button] "Table"
+      @e16 [button] "Cards" [pressed]
+      @e17 [button] "View Security playbooks details": View source details ↗
+      @e18 [button] "View Asset inventory details": View source details ↗
+      @e19 [button] "View Incident archive details": View source details ↗
+      @e20 [button] "View Policy handbook details": View source details ↗
+      @e21 [button] "View Service catalog details": View source details ↗
+      @e22 [button] "View Engineering handbook details": View source details ↗
+  @e23 [button] "Close details": ×
+  @e24 [button] "Close"
+  @e25 [button] "Resume in demo"
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "6"
+@c5 [cursor:pointer] "◇"
+@c6 [cursor:pointer] "3"
+@c7 [cursor:pointer] "✓"
+@c8 [cursor:pointer] "2"
+@c9 [cursor:pointer] "↺"
+@c10 [cursor:pointer] "＋"
+@c11 [cursor:pointer] "☰"
+@c12 [cursor:pointer] "▦"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[press] Pressed Escape
+
+[js] View Security playbooks details
+
+[click] Clicked [data-view="nodes"] → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources 6"
+    @e4 [button] "Context nodes 3"
+    @e5 [button] "Approvals 2"
+  @e6 [button] "Reset demo"
+      @e7 [button] "Inspect Incident triage definition": Inspect definition ↗
+      @e8 [button] "Inspect Asset context definition": Inspect definition ↗
+      @e9 [button] "Inspect Policy review definition": Inspect definition ↗
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "6"
+@c5 [cursor:pointer] "◇"
+@c6 [cursor:pointer] "3"
+@c7 [cursor:pointer] "✓"
+@c8 [cursor:pointer] "2"
+@c9 [cursor:pointer] "↺"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[click] Clicked [data-view="approvals"] → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources 6"
+    @e4 [button] "Context nodes 3"
+    @e5 [button] "Approvals 2"
+  @e6 [button] "Reset demo"
+      @e7 [button] "Review Publish policy review v0.4.0": Review request
+      @e8 [button] "Review Temporary exception for sample asset": Review request
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "6"
+@c5 [cursor:pointer] "◇"
+@c6 [cursor:pointer] "3"
+@c7 [cursor:pointer] "✓"
+@c8 [cursor:pointer] "2"
+@c9 [cursor:pointer] "↺"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---

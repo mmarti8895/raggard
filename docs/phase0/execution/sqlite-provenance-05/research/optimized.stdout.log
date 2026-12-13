@@ -1,0 +1,207 @@
+{
+  "task_id": "RG-P0-DEPS-SQLITE-PROVENANCE-05",
+  "checks": [
+    {
+      "file": "setup_action.yml.response",
+      "upstream_path": "action.yml",
+      "bytes": 233,
+      "sha256": "5a69b8e5e2bba34050c297fa198931ff7838517647d0e230fef8962b157b2674",
+      "git_blob_sha1": "e59ea66763fae33390f9e160cd28d07382e1dc3d",
+      "status": "PASS"
+    },
+    {
+      "file": "setup_src_main.ts.response",
+      "upstream_path": "src/main.ts",
+      "bytes": 2596,
+      "sha256": "727d6f4908dacc39374e70e9d2cad08d59f3b1f27d8fb1b8a7d3f3145e8f9bdb",
+      "git_blob_sha1": "beffed3030d0cdb139ad9c5e32a06a797ff911c8",
+      "status": "PASS"
+    },
+    {
+      "file": "setup_version.json.response",
+      "upstream_path": "version.json",
+      "bytes": 2122,
+      "sha256": "c6d11d09e7eee282ccdf1cc619db49963dba8aea70d233a0d4ae964d6dbb695b",
+      "git_blob_sha1": "e494262f038656fd98d78e0a2ed8f702828a2650",
+      "status": "PASS"
+    },
+    {
+      "file": "setup_bundle.response",
+      "upstream_path": "dist/index.js",
+      "bytes": 1128437,
+      "sha256": "bd2d9106dc207de48ea5df3b159fe9f8055ec039dfbbba0f54569ebf9ec41f80",
+      "git_blob_sha1": "7e465f0662894d2d349c4a11cd9c640c52a19008",
+      "status": "PASS"
+    },
+    {
+      "file": "setup_license.response",
+      "upstream_path": "LICENSE",
+      "bytes": 1053,
+      "sha256": "32d0bae2419f014f5066af5915264c966efdb7b6e7fe8f90cf87dc75c5a8d6d0",
+      "git_blob_sha1": "5f9e342dcc1e39277b96077541676ce6307de2c7",
+      "status": "PASS"
+    },
+    {
+      "file": "gen_src_targets_pip.rs.response",
+      "upstream_path": "src/targets/pip.rs",
+      "bytes": 14726,
+      "sha256": "51bf8fdee95a0f8821aa26c811162c750c069aa7062f7bf87a4c99917633e463",
+      "git_blob_sha1": "e1527733907a26a0fc64169249c0cd545c0790a1",
+      "status": "PASS"
+    },
+    {
+      "file": "gen_Cargo.toml.response",
+      "upstream_path": "Cargo.toml",
+      "bytes": 692,
+      "sha256": "e39aa8ebc911ca1e2c0c8ab6d6430bddaf6f951a7727749f1a314d4a4c785b5d",
+      "git_blob_sha1": "c90f950c8ba9eb286ac88e202f72afc7a6a215c7",
+      "status": "PASS"
+    },
+    {
+      "file": "gen_README.md.response",
+      "upstream_path": "README.md",
+      "bytes": 692,
+      "sha256": "c62296f2438b46e59b6c16dc29c665414fa393ed3fa6564370dcd4e71e89da1b",
+      "git_blob_sha1": "a2e804185c47bb0384d77ff74d83c920aa1dbbd3",
+      "status": "PASS"
+    },
+    {
+      "file": "vec_config.response",
+      "upstream_path": "sqlite-dist.toml",
+      "bytes": 504,
+      "sha256": "eea05d137eb02b0f59712bd69bd7b987786a72c33607be92ca4db6f53a458bc2",
+      "git_blob_sha1": "ab1c08a36692836190d5093f8d32dbb632f11b1f",
+      "status": "PASS"
+    }
+  ],
+  "tree_checks": [
+    {
+      "repository": "setup",
+      "directory": "/",
+      "sha1": "58c842df739ba1d52851aba9186aaea1e7a9593d",
+      "status": "PASS"
+    },
+    {
+      "repository": "setup",
+      "directory": ".github",
+      "sha1": "dd43becd4729071bb32dcb71b7fc9d7af28ec79d",
+      "status": "PASS"
+    },
+    {
+      "repository": "setup",
+      "directory": ".github/workflows",
+      "sha1": "4e33b33e1ff671133207f11f793844b5f7a32e08",
+      "status": "PASS"
+    },
+    {
+      "repository": "setup",
+      "directory": "__fixtures__",
+      "sha1": "c558da48a19606bca76582ddbe98729b947bd2a1",
+      "status": "PASS"
+    },
+    {
+      "repository": "setup",
+      "directory": "__tests__",
+      "sha1": "369e5793d0943dd5485bfa101339030ebfc21cbc",
+      "status": "PASS"
+    },
+    {
+      "repository": "setup",
+      "directory": "dist",
+      "sha1": "a1151ce24f2ff00df89561e247f123accdb178df",
+      "status": "PASS"
+    },
+    {
+      "repository": "setup",
+      "directory": "src",
+      "sha1": "4071ac3ca23007c4c3d0cdb80bd33dc3c800d820",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": "/",
+      "sha1": "8d5f808c3c30bf84def6aaf13428db302ae99fd3",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": ".github",
+      "sha1": "67f76fea60fd30a20ab415f603e472b06e41ff8b",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": ".github/workflows",
+      "sha1": "29731ec5e7d4fe6b2d8963d8e8d9af9632f248fb",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": "docs",
+      "sha1": "0fb9dceb8dde466e2b04bf6b6b48decdd8f8787f",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": "docs/.vitepress",
+      "sha1": "41ec90e7f46e34f21079b30259aded98c669ff1b",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": "docs/targets",
+      "sha1": "d45c6fc6299c562d38ac714b0294a44f3fd2dd18",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": "sample",
+      "sha1": "886c9efcae469f80963477bc1c6f4f17f886edb6",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": "sample/wasm32-emscripten",
+      "sha1": "95552c9a7873dedc092fafb9e69054beab0cf451",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": "src",
+      "sha1": "0548f874416dd4a1c147e5120734526dd25f44e3",
+      "status": "PASS"
+    },
+    {
+      "repository": "generator",
+      "directory": "src/targets",
+      "sha1": "5e475b3f910df9e9e3716f79649e0d9f08e79b64",
+      "status": "PASS"
+    }
+  ],
+  "commit_tree_binding_verified": true,
+  "observed_tag_commit_binding_verified": true,
+  "exact_wheel_sha256": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786",
+  "exact_wheel_size": 163388,
+  "wheel_metadata": "Wheel-Version: 1.0\nGenerator: sqlite-dist 0.0.1-alpha.22\nRoot-Is-Purelib: false\nTag: py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64",
+  "package_metadata": "Metadata-Version: 2.1\nName: sqlite-vec\nVersion: 0.1.9\nHome-page: https://TODO.com\nAuthor: TODO\nLicense: MIT License, Apache License, Version 2.0\nDescription-Content-Type: text/markdown\n\n\nTODO readme",
+  "release_manifest_build_info": {
+    "sqlite_dist_version": "TODO"
+  },
+  "source_commit": "1eed44c38fadf03dd16d9c6e30ec3fafb149a5fc",
+  "source_tree": "8d5f808c3c30bf84def6aaf13428db302ae99fd3",
+  "substitutions": {
+    "version": "0.1.9",
+    "package_name": "sqlite-vec",
+    "entrypoint": "vec0"
+  },
+  "rendered_prefix_sha256": "122a300eab14fae3606dd3376bd269d67e554ab06d7e89cf215067216f8a3d0c",
+  "rendered_prefix_bytes": 501,
+  "prefix_exact_match": true,
+  "complete_initializer_exact_match": true,
+  "historical_generator_executable_identity_verified": false,
+  "generator_source_license_paths": [],
+  "generator_cargo_license_field_present": false,
+  "candidate_code_executed": false,
+  "upstream_code_executed": false,
+  "method": "Read source as bytes, extract one Rust raw string, substitute three literal data values, compare exact wheel member bytes. No Rust or Python candidate code imported or executed."
+}

@@ -1,0 +1,51 @@
+{
+  "task_id": "RG-P0-DEPS-LICENSES-03",
+  "status": "source_license_evidence_recovered_distribution_unreviewed",
+  "selected_wheel": {
+    "filename": "sqlite_vec-0.1.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux1_x86_64.whl",
+    "sha256": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786",
+    "source_release_manifest_match": true,
+    "embedded_license_files": []
+  },
+  "source_commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+  "source_tree": "4158801ed18d6b5f36b82661d391b1ce92208ccb",
+  "source_licenses": [
+    {
+      "source_path": "LICENSE-MIT",
+      "local_path": "source/LICENSE-MIT",
+      "commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+      "source_url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/LICENSE-MIT",
+      "bytes": 1068,
+      "sha256": "6ce72bbe12d975bd5286e5ab0a064c069693300c47bccbc57bec18485f1621ea",
+      "git_blob_sha1": "9c106bc48c760f7ed9f5b8255dea7adeef029cbe",
+      "matches_tree": true
+    },
+    {
+      "source_path": "LICENSE-APACHE",
+      "local_path": "source/LICENSE-APACHE",
+      "commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+      "source_url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/LICENSE-APACHE",
+      "bytes": 10931,
+      "sha256": "a38070a94d4afd9cd710e3ce67bd1de78097cfe1784c1f0109ac95d3c196bfdc",
+      "git_blob_sha1": "abbef71fa08fc8040d469ea4e6e99f0ff8edd6cb",
+      "matches_tree": true
+    }
+  ],
+  "native_binary": {
+    "bytes": 159816,
+    "sha256": "5923730861b86c707cca5602b5f91092f9e52a46706dbc6e269fd4bb9c4498e8",
+    "matches_exact_release_payload": true
+  },
+  "python_helper": {
+    "sha256": "12038b99f015816f51364c6febc14749cab33553ab0d15583c657e08356f911e",
+    "exact_tagged_helper_is_wheel_initializer_suffix": true,
+    "generated_prefix_source_not_independently_reproduced": true
+  },
+  "commit_signature_verified": false,
+  "publisher_attestation": "not_verified",
+  "reproducible_build": "not_performed",
+  "native_transitive_license_closure": "unreviewed",
+  "distribution_approval": "not_granted",
+  "wheel_notice_deficiency": "unchanged",
+  "upstream_code_executed": false
+}

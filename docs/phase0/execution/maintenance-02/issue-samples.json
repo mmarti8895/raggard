@@ -1,0 +1,653 @@
+{
+  "method": "Latest open and closed non-PR issues found within20 most recently updated mixed issues/PRs; at most2 per upstream; bounded qualitative sample, not SLA",
+  "samples": [
+    {
+      "upstream": "agronholm/anyio",
+      "issue_number": 1534,
+      "issue_source": "sources/agronholm__anyio-issues.json",
+      "issue_url": "https://github.com/agronholm/anyio/issues/1534",
+      "state": "open",
+      "comments_expected": 6
+    },
+    {
+      "upstream": "agronholm/anyio",
+      "issue_number": 1459,
+      "issue_source": "sources/agronholm__anyio-issues.json",
+      "issue_url": "https://github.com/agronholm/anyio/issues/1459",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "aminalaee/uuid-utils",
+      "issue_number": 211,
+      "issue_source": "sources/aminalaee__uuid-utils-issues.json",
+      "issue_url": "https://github.com/aminalaee/uuid-utils/issues/211",
+      "state": "closed",
+      "comments_expected": 3
+    },
+    {
+      "upstream": "annotated-types/annotated-types",
+      "issue_number": 112,
+      "issue_source": "sources/annotated-types__annotated-types-issues.json",
+      "issue_url": "https://github.com/annotated-types/annotated-types/issues/112",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "annotated-types/annotated-types",
+      "issue_number": 93,
+      "issue_source": "sources/annotated-types__annotated-types-issues.json",
+      "issue_url": "https://github.com/annotated-types/annotated-types/issues/93",
+      "state": "closed",
+      "comments_expected": 4
+    },
+    {
+      "upstream": "asg017/sqlite-vec",
+      "issue_number": 368,
+      "issue_source": "sources/asg017__sqlite-vec-issues.json",
+      "issue_url": "https://github.com/asg017/sqlite-vec/issues/368",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "certifi/python-certifi",
+      "issue_number": 456,
+      "issue_source": "sources/certifi__python-certifi-issues.json",
+      "issue_url": "https://github.com/certifi/python-certifi/issues/456",
+      "state": "closed",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "cloudpipe/cloudpickle",
+      "issue_number": 628,
+      "issue_source": "sources/cloudpipe__cloudpickle-issues.json",
+      "issue_url": "https://github.com/cloudpipe/cloudpickle/issues/628",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "cloudpipe/cloudpickle",
+      "issue_number": 593,
+      "issue_source": "sources/cloudpipe__cloudpickle-issues.json",
+      "issue_url": "https://github.com/cloudpipe/cloudpickle/issues/593",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "eliben/pycparser",
+      "issue_number": 643,
+      "issue_source": "sources/eliben__pycparser-issues.json",
+      "issue_url": "https://github.com/eliben/pycparser/issues/643",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "eliben/pycparser",
+      "issue_number": 560,
+      "issue_source": "sources/eliben__pycparser-issues.json",
+      "issue_url": "https://github.com/eliben/pycparser/issues/560",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "encode/httpcore",
+      "issue_number": 1093,
+      "issue_source": "sources/encode__httpcore-issues.json",
+      "issue_url": "https://github.com/encode/httpcore/issues/1093",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "encode/httpx",
+      "issue_number": 3355,
+      "issue_source": "sources/encode__httpx-issues.json",
+      "issue_url": "https://github.com/encode/httpx/issues/3355",
+      "state": "open",
+      "comments_expected": 3
+    },
+    {
+      "upstream": "fastapi/fastapi",
+      "issue_number": 16871,
+      "issue_source": "sources/fastapi__fastapi-issues.json",
+      "issue_url": "https://github.com/fastapi/fastapi/issues/16871",
+      "state": "closed",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "gepa-ai/gepa",
+      "issue_number": 594,
+      "issue_source": "sources/gepa-ai__gepa-issues.json",
+      "issue_url": "https://github.com/gepa-ai/gepa/issues/594",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "grantjenks/python-diskcache",
+      "issue_number": 395,
+      "issue_source": "sources/grantjenks__python-diskcache-issues.json",
+      "issue_url": "https://github.com/grantjenks/python-diskcache/issues/395",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "indygreg/python-zstandard",
+      "issue_number": 390,
+      "issue_source": "sources/indygreg__python-zstandard-issues.json",
+      "issue_url": "https://github.com/indygreg/python-zstandard/issues/390",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "indygreg/python-zstandard",
+      "issue_number": 354,
+      "issue_source": "sources/indygreg__python-zstandard-issues.json",
+      "issue_url": "https://github.com/indygreg/python-zstandard/issues/354",
+      "state": "closed",
+      "comments_expected": 10
+    },
+    {
+      "upstream": "jawah/charset_normalizer",
+      "issue_number": 840,
+      "issue_source": "sources/jawah__charset_normalizer-issues.json",
+      "issue_url": "https://github.com/jawah/charset_normalizer/issues/840",
+      "state": "open",
+      "comments_expected": 3
+    },
+    {
+      "upstream": "jpadilla/pyjwt",
+      "issue_number": 1277,
+      "issue_source": "sources/jpadilla__pyjwt-issues.json",
+      "issue_url": "https://github.com/jpadilla/pyjwt/issues/1277",
+      "state": "open",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "kjd/idna",
+      "issue_number": 290,
+      "issue_source": "sources/kjd__idna-issues.json",
+      "issue_url": "https://github.com/kjd/idna/issues/290",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "kludex/python-multipart",
+      "issue_number": 375,
+      "issue_source": "sources/kludex__python-multipart-issues.json",
+      "issue_url": "https://github.com/Kludex/python-multipart/issues/375",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "kludex/python-multipart",
+      "issue_number": 365,
+      "issue_source": "sources/kludex__python-multipart-issues.json",
+      "issue_url": "https://github.com/Kludex/python-multipart/issues/365",
+      "state": "closed",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "kludex/starlette",
+      "issue_number": 3786,
+      "issue_source": "sources/kludex__starlette-issues.json",
+      "issue_url": "https://github.com/Kludex/starlette/issues/3786",
+      "state": "open",
+      "comments_expected": 5
+    },
+    {
+      "upstream": "kludex/starlette",
+      "issue_number": 3798,
+      "issue_source": "sources/kludex__starlette-issues.json",
+      "issue_url": "https://github.com/Kludex/starlette/issues/3798",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "kludex/uvicorn",
+      "issue_number": 2757,
+      "issue_source": "sources/kludex__uvicorn-issues.json",
+      "issue_url": "https://github.com/Kludex/uvicorn/issues/2757",
+      "state": "open",
+      "comments_expected": 7
+    },
+    {
+      "upstream": "kludex/uvicorn",
+      "issue_number": 2722,
+      "issue_source": "sources/kludex__uvicorn-issues.json",
+      "issue_url": "https://github.com/Kludex/uvicorn/issues/2722",
+      "state": "closed",
+      "comments_expected": 6
+    },
+    {
+      "upstream": "langchain-ai/langchain",
+      "issue_number": 42281,
+      "issue_source": "sources/langchain-ai__langchain-issues.json",
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/42281",
+      "state": "open",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "langchain-ai/langgraph",
+      "issue_number": 9679,
+      "issue_source": "sources/langchain-ai__langgraph-issues.json",
+      "issue_url": "https://github.com/langchain-ai/langgraph/issues/9679",
+      "state": "open",
+      "comments_expected": 5
+    },
+    {
+      "upstream": "langchain-ai/langgraph",
+      "issue_number": 8686,
+      "issue_source": "sources/langchain-ai__langgraph-issues.json",
+      "issue_url": "https://github.com/langchain-ai/langgraph/issues/8686",
+      "state": "closed",
+      "comments_expected": 6
+    },
+    {
+      "upstream": "langchain-ai/langsmith-python",
+      "issue_number": 105,
+      "issue_source": "sources/langchain-ai__langsmith-python-issues.json",
+      "issue_url": "https://github.com/langchain-ai/langsmith-python/issues/105",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "langchain-ai/langsmith-python",
+      "issue_number": 134,
+      "issue_source": "sources/langchain-ai__langsmith-python-issues.json",
+      "issue_url": "https://github.com/langchain-ai/langsmith-python/issues/134",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "mangiucugna/json_repair",
+      "issue_number": 257,
+      "issue_source": "sources/mangiucugna__json_repair-issues.json",
+      "issue_url": "https://github.com/mangiucugna/json_repair/issues/257",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "modelcontextprotocol/python-sdk",
+      "issue_number": 3979,
+      "issue_source": "sources/modelcontextprotocol__python-sdk-issues.json",
+      "issue_url": "https://github.com/modelcontextprotocol/python-sdk/issues/3979",
+      "state": "open",
+      "comments_expected": 4
+    },
+    {
+      "upstream": "mrabarnett/mrab-regex",
+      "issue_number": 397,
+      "issue_source": "sources/mrabarnett__mrab-regex-issues.json",
+      "issue_url": "https://github.com/mrabarnett/mrab-regex/issues/397",
+      "state": "open",
+      "comments_expected": 3
+    },
+    {
+      "upstream": "mrabarnett/mrab-regex",
+      "issue_number": 425,
+      "issue_source": "sources/mrabarnett__mrab-regex-issues.json",
+      "issue_url": "https://github.com/mrabarnett/mrab-regex/issues/425",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "omnilib/aiosqlite",
+      "issue_number": 408,
+      "issue_source": "sources/omnilib__aiosqlite-issues.json",
+      "issue_url": "https://github.com/omnilib/aiosqlite/issues/408",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "open-telemetry/opentelemetry-python",
+      "issue_number": 5550,
+      "issue_source": "sources/open-telemetry__opentelemetry-python-issues.json",
+      "issue_url": "https://github.com/open-telemetry/opentelemetry-python/issues/5550",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "pallets/click",
+      "issue_number": 3016,
+      "issue_source": "sources/pallets__click-issues.json",
+      "issue_url": "https://github.com/pallets/click/issues/3016",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "pallets/click",
+      "issue_number": 3926,
+      "issue_source": "sources/pallets__click-issues.json",
+      "issue_url": "https://github.com/pallets/click/issues/3926",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "psf/requests",
+      "issue_number": 7657,
+      "issue_source": "sources/psf__requests-issues.json",
+      "issue_url": "https://github.com/psf/requests/issues/7657",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "psf/requests",
+      "issue_number": 7654,
+      "issue_source": "sources/psf__requests-issues.json",
+      "issue_url": "https://github.com/psf/requests/issues/7654",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "psycopg/psycopg",
+      "issue_number": 1500,
+      "issue_source": "sources/psycopg__psycopg-issues.json",
+      "issue_url": "https://github.com/psycopg/psycopg/issues/1500",
+      "state": "open",
+      "comments_expected": 13
+    },
+    {
+      "upstream": "psycopg/psycopg",
+      "issue_number": 1530,
+      "issue_source": "sources/psycopg__psycopg-issues.json",
+      "issue_url": "https://github.com/psycopg/psycopg/issues/1530",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "pyca/cryptography",
+      "issue_number": 16133,
+      "issue_source": "sources/pyca__cryptography-issues.json",
+      "issue_url": "https://github.com/pyca/cryptography/issues/16133",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "pyca/cryptography",
+      "issue_number": 15801,
+      "issue_source": "sources/pyca__cryptography-issues.json",
+      "issue_url": "https://github.com/pyca/cryptography/issues/15801",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "pydantic/httpx2",
+      "issue_number": 1397,
+      "issue_source": "sources/pydantic__httpx2-issues.json",
+      "issue_url": "https://github.com/pydantic/httpx2/issues/1397",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "pydantic/httpx2",
+      "issue_number": 1057,
+      "issue_source": "sources/pydantic__httpx2-issues.json",
+      "issue_url": "https://github.com/pydantic/httpx2/issues/1057",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "pydantic/pydantic",
+      "issue_number": 14494,
+      "issue_source": "sources/pydantic__pydantic-issues.json",
+      "issue_url": "https://github.com/pydantic/pydantic/issues/14494",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "pydantic/pydantic",
+      "issue_number": 14203,
+      "issue_source": "sources/pydantic__pydantic-issues.json",
+      "issue_url": "https://github.com/pydantic/pydantic/issues/14203",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "pydantic/typing-inspection",
+      "issue_number": 73,
+      "issue_source": "sources/pydantic__typing-inspection-issues.json",
+      "issue_url": "https://github.com/pydantic/typing-inspection/issues/73",
+      "state": "closed",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "pypa/packaging",
+      "issue_number": 271,
+      "issue_source": "sources/pypa__packaging-issues.json",
+      "issue_url": "https://github.com/pypa/packaging/issues/271",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "pypa/packaging",
+      "issue_number": 1399,
+      "issue_source": "sources/pypa__packaging-issues.json",
+      "issue_url": "https://github.com/pypa/packaging/issues/1399",
+      "state": "closed",
+      "comments_expected": 3
+    },
+    {
+      "upstream": "python-attrs/attrs",
+      "issue_number": 1664,
+      "issue_source": "sources/python-attrs__attrs-issues.json",
+      "issue_url": "https://github.com/python-attrs/attrs/issues/1664",
+      "state": "closed",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "python-cffi/cffi",
+      "issue_number": 299,
+      "issue_source": "sources/python-cffi__cffi-issues.json",
+      "issue_url": "https://github.com/python-cffi/cffi/issues/299",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "python-cffi/cffi",
+      "issue_number": 297,
+      "issue_source": "sources/python-cffi__cffi-issues.json",
+      "issue_url": "https://github.com/python-cffi/cffi/issues/297",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "python-distro/distro",
+      "issue_number": 382,
+      "issue_source": "sources/python-distro__distro-issues.json",
+      "issue_url": "https://github.com/python-distro/distro/issues/382",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "python-distro/distro",
+      "issue_number": 36,
+      "issue_source": "sources/python-distro__distro-issues.json",
+      "issue_url": "https://github.com/python-distro/distro/issues/36",
+      "state": "closed",
+      "comments_expected": 8
+    },
+    {
+      "upstream": "python-hyper/h11",
+      "issue_number": 214,
+      "issue_source": "sources/python-hyper__h11-issues.json",
+      "issue_url": "https://github.com/python-hyper/h11/issues/214",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "python-jsonschema/jsonschema",
+      "issue_number": 1615,
+      "issue_source": "sources/python-jsonschema__jsonschema-issues.json",
+      "issue_url": "https://github.com/python-jsonschema/jsonschema/issues/1615",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "python-jsonschema/jsonschema",
+      "issue_number": 1428,
+      "issue_source": "sources/python-jsonschema__jsonschema-issues.json",
+      "issue_url": "https://github.com/python-jsonschema/jsonschema/issues/1428",
+      "state": "closed",
+      "comments_expected": 7
+    },
+    {
+      "upstream": "python-jsonschema/jsonschema-specifications",
+      "issue_number": 149,
+      "issue_source": "sources/python-jsonschema__jsonschema-specifications-issues.json",
+      "issue_url": "https://github.com/python-jsonschema/jsonschema-specifications/issues/149",
+      "state": "closed",
+      "comments_expected": 5
+    },
+    {
+      "upstream": "python-jsonschema/referencing",
+      "issue_number": 448,
+      "issue_source": "sources/python-jsonschema__referencing-issues.json",
+      "issue_url": "https://github.com/python-jsonschema/referencing/issues/448",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "python-trio/sniffio",
+      "issue_number": 62,
+      "issue_source": "sources/python-trio__sniffio-issues.json",
+      "issue_url": "https://github.com/python-trio/sniffio/issues/62",
+      "state": "open",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "python-trio/sniffio",
+      "issue_number": 52,
+      "issue_source": "sources/python-trio__sniffio-issues.json",
+      "issue_url": "https://github.com/python-trio/sniffio/issues/52",
+      "state": "closed",
+      "comments_expected": 1
+    },
+    {
+      "upstream": "python-websockets/websockets",
+      "issue_number": 1787,
+      "issue_source": "sources/python-websockets__websockets-issues.json",
+      "issue_url": "https://github.com/python-websockets/websockets/issues/1787",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "python/typing_extensions",
+      "issue_number": 793,
+      "issue_source": "sources/python__typing_extensions-issues.json",
+      "issue_url": "https://github.com/python/typing_extensions/issues/793",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "python/typing_extensions",
+      "issue_number": 809,
+      "issue_source": "sources/python__typing_extensions-issues.json",
+      "issue_url": "https://github.com/python/typing_extensions/issues/809",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "requests/toolbelt",
+      "issue_number": 413,
+      "issue_source": "sources/requests__toolbelt-issues.json",
+      "issue_url": "https://github.com/requests/toolbelt/issues/413",
+      "state": "open",
+      "comments_expected": 3
+    },
+    {
+      "upstream": "requests/toolbelt",
+      "issue_number": 299,
+      "issue_source": "sources/requests__toolbelt-issues.json",
+      "issue_url": "https://github.com/requests/toolbelt/issues/299",
+      "state": "closed",
+      "comments_expected": 4
+    },
+    {
+      "upstream": "sethmlarson/truststore",
+      "issue_number": 274,
+      "issue_source": "sources/sethmlarson__truststore-issues.json",
+      "issue_url": "https://github.com/sethmlarson/truststore/issues/274",
+      "state": "open",
+      "comments_expected": 9
+    },
+    {
+      "upstream": "stanfordnlp/dspy",
+      "issue_number": 11027,
+      "issue_source": "sources/stanfordnlp__dspy-issues.json",
+      "issue_url": "https://github.com/stanfordnlp/dspy/issues/11027",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "stefankoegl/python-json-patch",
+      "issue_number": 69,
+      "issue_source": "sources/stefankoegl__python-json-patch-issues.json",
+      "issue_url": "https://github.com/stefankoegl/python-json-patch/issues/69",
+      "state": "closed",
+      "comments_expected": 3
+    },
+    {
+      "upstream": "stefankoegl/python-json-pointer",
+      "issue_number": 129,
+      "issue_source": "sources/stefankoegl__python-json-pointer-issues.json",
+      "issue_url": "https://github.com/stefankoegl/python-json-pointer/issues/129",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "sysid/sse-starlette",
+      "issue_number": 216,
+      "issue_source": "sources/sysid__sse-starlette-issues.json",
+      "issue_url": "https://github.com/sysid/sse-starlette/issues/216",
+      "state": "closed",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "tkem/cachetools",
+      "issue_number": 489,
+      "issue_source": "sources/tkem__cachetools-issues.json",
+      "issue_url": "https://github.com/tkem/cachetools/issues/489",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "tqdm/tqdm",
+      "issue_number": 357,
+      "issue_source": "sources/tqdm__tqdm-issues.json",
+      "issue_url": "https://github.com/tqdm/tqdm/issues/357",
+      "state": "open",
+      "comments_expected": 2
+    },
+    {
+      "upstream": "urllib3/urllib3",
+      "issue_number": 5411,
+      "issue_source": "sources/urllib3__urllib3-issues.json",
+      "issue_url": "https://github.com/urllib3/urllib3/issues/5411",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "urllib3/urllib3",
+      "issue_number": 5387,
+      "issue_source": "sources/urllib3__urllib3-issues.json",
+      "issue_url": "https://github.com/urllib3/urllib3/issues/5387",
+      "state": "closed",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "yaml/pyyaml",
+      "issue_number": 1032,
+      "issue_source": "sources/yaml__pyyaml-issues.json",
+      "issue_url": "https://github.com/yaml/pyyaml/issues/1032",
+      "state": "open",
+      "comments_expected": 0
+    },
+    {
+      "upstream": "yaml/pyyaml",
+      "issue_number": 980,
+      "issue_source": "sources/yaml__pyyaml-issues.json",
+      "issue_url": "https://github.com/yaml/pyyaml/issues/980",
+      "state": "closed",
+      "comments_expected": 1
+    }
+  ]
+}
