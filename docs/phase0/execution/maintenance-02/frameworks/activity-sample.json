@@ -1,0 +1,60 @@
+[
+  {
+    "project": "DSPy",
+    "source": "source-29.json",
+    "sample_size": 30,
+    "non_bot_author_commits": 29,
+    "bot_author_commits": 1,
+    "human_author_accounts": {
+      "isaacbmiller": 28,
+      "santino18727-debug": 1
+    },
+    "oldest_sample_commit": "2026-11-09T19:36:41Z",
+    "newest_sample_commit": "2026-12-03T14:10:40Z",
+    "window_reference_utc": "2026-12-06T04:13:00+00:00",
+    "complete_90_day_census": false,
+    "complete_180_day_census": false,
+    "90_day_non_bot_lower_bound": 29,
+    "180_day_non_bot_lower_bound": 29
+  },
+  {
+    "project": "MCP Python SDK",
+    "source": "source-31.json",
+    "sample_size": 30,
+    "non_bot_author_commits": 25,
+    "bot_author_commits": 5,
+    "human_author_accounts": {
+      "Kludex": 15,
+      "vijaydeepsinha": 1,
+      "maxisbey": 9
+    },
+    "oldest_sample_commit": "2026-10-02T13:32:28Z",
+    "newest_sample_commit": "2026-11-05T10:45:39Z",
+    "window_reference_utc": "2026-12-06T04:13:00+00:00",
+    "complete_90_day_census": false,
+    "complete_180_day_census": false,
+    "90_day_non_bot_lower_bound": 25,
+    "180_day_non_bot_lower_bound": 25
+  },
+  {
+    "project": "LangGraph",
+    "source": "source-33.json",
+    "sample_size": 30,
+    "non_bot_author_commits": 22,
+    "bot_author_commits": 8,
+    "human_author_accounts": {
+      "jdrogers940": 1,
+      "eliornl": 3,
+      "ccurme": 10,
+      "sera-wi": 2,
+      "HugoDurand": 6
+    },
+    "oldest_sample_commit": "2026-11-25T19:43:12Z",
+    "newest_sample_commit": "2026-12-04T21:47:31Z",
+    "window_reference_utc": "2026-12-06T04:13:00+00:00",
+    "complete_90_day_census": false,
+    "complete_180_day_census": false,
+    "90_day_non_bot_lower_bound": 22,
+    "180_day_non_bot_lower_bound": 22
+  }
+]

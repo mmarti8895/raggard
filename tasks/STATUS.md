@@ -83,3 +83,33 @@ The local PostgreSQL 16.16 direct-binary installation now passes its [final smok
 ## Active independent maintenance work
 
 The lead resumes OpenSpec task4.1 under [RG-OPSX-DEPS-MAINT-02](../docs/phase0/execution/maintenance-02/task.json). Native research specialists are read-only; lead owns repository integration. The checklist permits this independent research while2.2 remains pending. No new approval or acceptance is inferred.
+
+## Current maintenance update and notice work
+
+Task4.1 passed independent substantive review in [maintenance-02](../docs/phase0/execution/maintenance-02/REPORT.md). OpenSpec now reports **4/17 complete** (1.1,2.1,4.1,5.3). All71 Python pins have dated release/upstream observations;40/62 upstream groups have located policy text. Six inactivity indicators require replacement review or an evidenced exemption; none was granted. Migration costs are estimates and task4.2 rehearsals remain unexecuted. Native/vendor gaps and dependency adoption remain blocked.
+
+The lead continues independent task2.3 in [sqlite-notice-04](../docs/phase0/execution/sqlite-notice-04/task.json). A single exact wheel was restored under a new temporary verification directory; this does not restore the historical74-payload environment. Its source/release byte verification and12 verifier cases pass. Missing embedded notices and owner distribution decisions remain unresolved. No package is installed or executed.
+
+The [sqlite-vec notice proposal](../docs/phase0/execution/sqlite-notice-04/REPORT.md) now passes independent technical and final proposal review. Task2.3 remains blocked: embedded notices are absent; generated/native licensing scope, recipient delivery and the owner distribution decision remain unresolved. Both exact source license texts are preserved without an inferred OR/AND election. The owner has been asked for distribution intent; no publication or dependency adoption is authorized.
+
+The [compatibility reconciliation](../docs/phase0/execution/compatibility-04/REPORT.md) preserves historical MCP/DSPy/LangGraph evidence and separates optional Singer/Graphiti paths. Three fixture hashes and six historical log hashes match; both selected store matrices already include24 passing NUL-label cases. Task3.4 remains pending for missing real-adapter cases and exact execution inputs. No historical behavior was rerun or relabeled new.
+
+Final independent review passed the partial compatibility reconciliation with no material findings. [The handoff](../docs/phase0/execution/maintenance-02/handoff.json) records4/17 progress, completed4.1, pending2.3/3.4 and concrete next actions. Strict OpenSpec and planning validation pass. This pause at the distribution decision does not claim all independent engineering is exhausted.
+
+## Active generated-wrapper provenance investigation
+
+The lead resumes independent task2.3 evidence work in [sqlite-provenance-05](../docs/phase0/execution/sqlite-provenance-05/task.json). Distribution intent remains unanswered. A native specialist traces the generated initializer without executing upstream code; the lead owns repository integration. OpenSpec remains4/17 and no acceptance gate changes.
+
+## Current wrapper provenance result
+
+[sqlite-provenance-05](../docs/phase0/execution/sqlite-provenance-05/REPORT.md) establishes exact template correspondence for the generated501-byte prefix and complete1905-byte initializer. The exact sqlite-vec configuration declares `MIT OR Apache`, which resolves the prior source-level choice uncertainty. Generator/output licensing scope and historical executable identity remain unverified. Missing wheel notices, native closure, recipient delivery and owner distribution intent remain open. Task2.3 stays pending and OpenSpec remains4/17. Source retrievals date to December6; offline hardening continued December13.
+
+[containment-scope-06](../docs/phase0/execution/containment-scope-06/REPORT.md) defines permitted static follow-up and preserves the host rejection. No rejected experiment was retried, and no behavioral test ran for that review. Tasks3.1 and3.2 remain pending. The existing Phase0 authorization still permits separate safe work within its scope.
+
+Final independent review passed the new provenance and containment-scope evidence with no material findings. [The current handoff](../docs/phase0/execution/sqlite-provenance-05/handoff.json) records4/17 progress, no new completed OpenSpec task, resolved source-correspondence questions and precise remaining gates. Normal/optimized byte comparisons and altered-source rejection passed. Planning, strict OpenSpec and whitespace checks passed. Other independent engineering remains; no dependency or phase acceptance is implied.
+
+## Active owner-requested review and UI preview
+
+RG-REVIEW-UI-01 reviews existing evaluation tools and prepares a disposable synthetic interface preview. [The task](../docs/phase0/execution/review-ui-01/task.json) records scope and ownership. Lead owns repository integration; independent code/security reviewers are read-only, and UI/OAuth workers own separate temporary directories. No production frontend exists in this checkout. This work does not complete OpenSpec tasks, change the $0 evaluation cap, or open RG-GATE-IMPLEMENT.
+
+RG-REVIEW-UI-01 is complete within its bounded scope. [Review and demonstration evidence](../docs/phase0/execution/review-ui-01/REPORT.md) records three evaluation-tool fixes, a prototype focus fix, 19 wheel tests, 62 OAuth tests, seven memory tests and verified desktop/mobile interactions. Independent review found no remaining scoped blocker. The synthetic preview is retained for design discussion; no production UI acceptance, OpenSpec progress or phase gate changed.

@@ -1,0 +1,56 @@
+{
+  "id": "RG-REVIEW-UI-01",
+  "scope": "Code/security review and fixes to existing evaluation utilities; isolated synthetic UI prototype",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "RIH-01",
+    "SCN-01",
+    "WF-03"
+  ],
+  "non_goals": [
+    "Production UI or backend implementation",
+    "Clear Phase0 gates",
+    "Real OAuth/provider calls",
+    "Dependency upgrades",
+    "Push/merge/deploy/publish"
+  ],
+  "status": "done",
+  "started_at_utc": "2026-12-13T16:12:47.460500+00:00",
+  "acceptance": [
+    "Concrete findings supported by source/repro",
+    "Fixes pass targeted behavioral tests and independent review",
+    "UI meaningful flows exercised in browser with screenshots",
+    "Prototype clearly separated from production readiness"
+  ],
+  "ownership": "Lead repository integration; review lanes read-only; frontend scratch only",
+  "completed_at_utc": "2026-12-13T16:24:28.434675+00:00",
+  "evidence": [
+    "REPORT.md",
+    "independent-review.md",
+    "wheel-green.log",
+    "oauth-full.log",
+    "memory-guard.log",
+    "planning.log",
+    "ui-flow-5.log",
+    "ui-flow-6.log"
+  ],
+  "limits": [
+    "Synthetic UI only",
+    "No production gate accepted",
+    "No paid model calls"
+  ],
+  "dependencies": [],
+  "prerequisite_evidence": [
+    "Owner-requested review/preview scope; existing executable tooling inspected",
+    "Approved Phase 0 gates preserved; preview isolated from production"
+  ],
+  "verification_commands": [
+    "python3 -B -m unittest discover -s evaluation/dependencies/wheel_artifacts -p test_inspect_python_artifacts.py -v",
+    "TMPDIR=/tmp python3 -B -m unittest discover -s evaluation/oauth/tests -p 'test_*.py' -v",
+    "TMPDIR=/tmp python3 -B evaluation/oauth/test_memory_guard.py",
+    "python3 -B scripts/verify_planning.py --self-test",
+    "node --check docs/phase0/execution/review-ui-01/preview/app.js",
+    "git diff --check"
+  ]
+}

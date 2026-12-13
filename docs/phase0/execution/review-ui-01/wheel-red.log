@@ -1,0 +1,84 @@
+test_archive_traversal_member_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_archive_traversal_member_rejected) ... ok
+test_compressed_tag_expansion_is_rejected_before_exhausting_memory (test_inspect_python_artifacts.ArtifactCliTests.test_compressed_tag_expansion_is_rejected_before_exhausting_memory) ... FAIL
+test_corrupt_bytes_rejected_even_with_optimization (test_inspect_python_artifacts.ArtifactCliTests.test_corrupt_bytes_rejected_even_with_optimization) ... ok
+test_declared_licence_spelling_is_collected (test_inspect_python_artifacts.ArtifactCliTests.test_declared_licence_spelling_is_collected) ... ok
+test_declared_license_path_is_collected_without_filename_heuristics (test_inspect_python_artifacts.ArtifactCliTests.test_declared_license_path_is_collected_without_filename_heuristics) ... ok
+test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) ... 
+  test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection={}) ... FAIL
+  test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection=[]) ... FAIL
+  test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection=None) ... FAIL
+  test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection={'packages': []}) ... FAIL
+  test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection={'packages': [None]}) ... FAIL
+  test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection={'packages': [{}]}) ... FAIL
+test_internal_record_mismatch_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_internal_record_mismatch_rejected) ... ok
+test_mismatched_package_name_rejected_even_with_optimization (test_inspect_python_artifacts.ArtifactCliTests.test_mismatched_package_name_rejected_even_with_optimization) ... ok
+test_mismatched_version_rejected_even_with_optimization (test_inspect_python_artifacts.ArtifactCliTests.test_mismatched_version_rejected_even_with_optimization) ... ok
+test_missing_license_evidence_stays_unresolved (test_inspect_python_artifacts.ArtifactCliTests.test_missing_license_evidence_stays_unresolved) ... ok
+test_missing_record_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_missing_record_rejected) ... ok
+test_missing_wheel_metadata_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_missing_wheel_metadata_rejected) ... ok
+test_selected_pin_mismatches_are_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_selected_pin_mismatches_are_rejected) ... ok
+test_selected_pin_positive_control (test_inspect_python_artifacts.ArtifactCliTests.test_selected_pin_positive_control) ... ok
+test_unsupported_wheel_version_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_unsupported_wheel_version_rejected) ... ok
+test_valid_artifact_positive_control_without_import (test_inspect_python_artifacts.ArtifactCliTests.test_valid_artifact_positive_control_without_import) ... ok
+test_wheel_tag_mismatch_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_wheel_tag_mismatch_rejected) ... ok
+
+======================================================================
+FAIL: test_compressed_tag_expansion_is_rejected_before_exhausting_memory (test_inspect_python_artifacts.ArtifactCliTests.test_compressed_tag_expansion_is_rejected_before_exhausting_memory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/test_inspect_python_artifacts.py", line 146, in test_compressed_tag_expansion_is_rejected_before_exhausting_memory
+    self.assertIn('ValueError', result.stderr)
+AssertionError: 'ValueError' not found in 'Traceback (most recent call last):\n  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/tmplpqo4_3b/inspect.py", line 170, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/tmplpqo4_3b/inspect.py", line 160, in main\n    report = collect(args.metadata_dir, args.wheel_dir, selection)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/tmplpqo4_3b/inspect.py", line 142, in collect\n    record = {\'name\': info[\'name\'], \'version\': info[\'version\'], \'purl\': f\'pkg:pypi/{name}@{info["version"]}\', \'requires_python\': info.get(\'requires_python\'), \'license_expression\': info.get(\'license_expression\'), \'license_declared\': info.get(\'license\'), \'requires_dist\': info.get(\'requires_dist\'), \'metadata_sha256\': hashlib.sha256(raw).hexdigest(), \'source\': f\'https://pypi.org/pypi/{name}/{info["version"]}/json\', \'artifacts\': [inspect_wheel(wheel_dir / published[\'filename\'], published, info)]}\n                                                                                                                                                                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/tmplpqo4_3b/inspect.py", line 69, in inspect_wheel\n    declared_tags = {tuple(parts) for tag in wheel_tags for parts in itertools.product(*(part.split(\'.\') for part in tag.split(\'-\')))}\n                     ^^^^^^^^^^^^\nMemoryError\n'
+
+======================================================================
+FAIL: test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/test_inspect_python_artifacts.py", line 154, in test_explicit_invalid_selection_never_disables_pin_validation
+    self.assertEqual(result.returncode, 1, result.stderr)
+AssertionError: 0 != 1 : 
+
+======================================================================
+FAIL: test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/test_inspect_python_artifacts.py", line 154, in test_explicit_invalid_selection_never_disables_pin_validation
+    self.assertEqual(result.returncode, 1, result.stderr)
+AssertionError: 0 != 1 : 
+
+======================================================================
+FAIL: test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/test_inspect_python_artifacts.py", line 154, in test_explicit_invalid_selection_never_disables_pin_validation
+    self.assertEqual(result.returncode, 1, result.stderr)
+AssertionError: 0 != 1 : 
+
+======================================================================
+FAIL: test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection={'packages': []})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/test_inspect_python_artifacts.py", line 155, in test_explicit_invalid_selection_never_disables_pin_validation
+    self.assertIn('invalid selection', result.stderr)
+AssertionError: 'invalid selection' not found in 'Artifact inspection failed: ValueError: missing selected package metadata\n'
+
+======================================================================
+FAIL: test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection={'packages': [None]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/test_inspect_python_artifacts.py", line 155, in test_explicit_invalid_selection_never_disables_pin_validation
+    self.assertIn('invalid selection', result.stderr)
+AssertionError: 'invalid selection' not found in "Artifact inspection failed: TypeError: 'NoneType' object is not subscriptable\n"
+
+======================================================================
+FAIL: test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) (selection={'packages': [{}]})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/wheel_artifacts/test_inspect_python_artifacts.py", line 155, in test_explicit_invalid_selection_never_disables_pin_validation
+    self.assertIn('invalid selection', result.stderr)
+AssertionError: 'invalid selection' not found in "Artifact inspection failed: KeyError: 'name'\n"
+
+----------------------------------------------------------------------
+Ran 17 tests in 6.455s
+
+FAILED (failures=7)

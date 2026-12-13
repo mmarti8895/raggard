@@ -1,0 +1,154 @@
+[js] {
+  "tag": "BUTTON",
+  "id": "",
+  "label": "View decision for Publish policy review v0.4.0"
+}
+
+[screenshot] Screenshot saved: /home/mars/Desktop/projects/raggard/docs/phase0/execution/review-ui-01/screenshots/approval-recorded.png
+
+[click] Clicked [data-view="nodes"] → now at http://127.0.0.1:8765/
+
+[click] Clicked [aria-label="Inspect Incident triage definition"] → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+@e2 [complementary]
+  @e3 [link] "Raggard resources"
+    @e4 [text]: raggard /
+  @e5 [text]: Northstar workspace Sample organization DEMO WORKSPACE
+  @e6 [navigation] "Main navigation"
+    @e7 [button] "Resources 5"
+    @e8 [button] "Context nodes 3"
+    @e9 [button] "Approvals 1"
+  @e10 [text]: A space to try things
+  @e11 [paragraph]: Explore the interface with synthetic data. Changes last until you refresh.
+  @e12 [button] "Reset demo"
+  @e13 [text]: JL Jamie Lee Demo administrator
+@e14 [text]: Interactive preview · Sample data only No live connections
+@e15 [main]
+  @e16 [text]: Workspace Context nodes
+  @e17 [region] "Context nodes"
+    @e18 [text]: FOCUSED, COMPOSABLE CONTEXT
+    @e19 [heading] "Context nodes" [level=1]
+    @e20 [paragraph]: Independent capabilities with explicit sources and versioned boundaries.
+    @e21 [text]: 3 sample definitions
+    @e22 [heading] "Node catalog" [level=2]
+    @e23 [paragraph]: Explore sample definitions, bindings, and operating limits.
+    @e24 [article]
+      @e25 [text]: ◇ Published v1.3.0
+      @e26 [heading] "Incident triage" [level=3]
+      @e27 [paragraph]: Bring playbooks and historical incidents into a focused triage review.
+      @e28 [text]: Security playbooks Incident archive
+      @e29 [term]: Owner
+      @e30 [definition]: Security team
+      @e31 [term]: Memory
+      @e32 [definition]: Execution only
+      @e33 [button] "Inspect Incident triage definition": Inspect definition ↗
+    @e34 [article]
+      @e35 [text]: ◇ Published v2.1.0
+      @e36 [heading] "Asset context" [level=3]
+      @e37 [paragraph]: Resolve asset ownership and service context for an investigation.
+      @e38 [text]: Asset inventory
+      @e39 [term]: Owner
+      @e40 [definition]: Platform team
+      @e41 [term]: Memory
+      @e42 [definition]: Execution only
+      @e43 [button] "Inspect Asset context definition": Inspect definition ↗
+    @e44 [article]
+      @e45 [text]: ◇ Draft v0.4.0
+      @e46 [heading] "Policy review" [level=3]
+      @e47 [paragraph]: Compare a proposed exception with an explicitly bound policy source.
+      @e48 [text]: Policy handbook
+      @e49 [term]: Owner
+      @e50 [definition]: Governance team
+      @e51 [term]: Memory
+      @e52 [definition]: Execution only
+      @e53 [button] "Inspect Policy review definition": Inspect definition ↗
+    @e54 [complementary]
+      @e55 [strong]: Scoped by design.
+      @e56 [paragraph]: Each definition lists its own resources. This preview does not execute models or publish nodes.
+@e57 [contentinfo]: Raggard Context, with boundaries. Design preview · December 2026
+@e58 [status]: "Demo decision recorded: approved. No external changes were made."
+@e59 [dialog] "Incident triage"
+  @e60 [text]: SAMPLE CONTEXT NODE
+  @e61 [heading] "Incident triage" [level=2]
+  @e62 [button] "Close details": ×
+  @e63 [text]: Published
+  @e64 [paragraph]: Bring playbooks and historical incidents into a focused triage review.
+  @e65 [term]: Version
+  @e66 [definition]: v1.3.0
+  @e67 [term]: Owner
+  @e68 [definition]: Security team
+  @e69 [term]: Input
+  @e70 [definition]: Incident summary and evidence IDs
+  @e71 [term]: Output
+  @e72 [definition]: Structured triage recommendation
+  @e73 [term]: Execution limit
+  @e74 [definition]: 8,000 tokens · 30 seconds
+  @e75 [term]: Memory scope
+  @e76 [definition]: Execution only
+  @e77 [heading] "Explicit resource bindings" [level=3]
+  @e78 [text]: Security playbooks Incident archive These are illustrative definitions. This preview does not execute, validate, publish, or change node permissions.
+  @e79 [button] "Close definition"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[press] Pressed Escape
+
+[viewport] Viewport set to 390x844
+
+[click] Clicked [data-view="resources"] → now at http://127.0.0.1:8765/
+
+[click] Clicked #card-layout → now at http://127.0.0.1:8765/
+
+[screenshot] Screenshot saved: /home/mars/Desktop/projects/raggard/docs/phase0/execution/review-ui-01/screenshots/resources-mobile.png
+
+[js] {
+  "viewport": 390,
+  "page": 390
+}
+
+[click] Clicked #add-source → now at http://127.0.0.1:8765/
+
+[press] Pressed Tab
+
+[js] {
+  "focus": "INPUT",
+  "inside": true
+}
+
+[click] Clicked #wizard-next → now at http://127.0.0.1:8765/
+
+[click] Clicked #wizard-next → now at http://127.0.0.1:8765/
+
+[screenshot] Screenshot saved (viewport): /home/mars/Desktop/projects/raggard/docs/phase0/execution/review-ui-01/screenshots/validation-mobile.png
+
+[js] {
+  "summaryFocused": "error-summary",
+  "viewport": 390,
+  "page": 390
+}
+
+[press] Pressed Escape
+
+[js] {
+  "dialogOpen": false,
+  "focus": "add-source"
+}
+
+[console] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[network] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+GET http://127.0.0.1:8765/ → 200 (9ms, 8149B)
+GET http://127.0.0.1:8765/styles.css → 200 (3ms, 16880B)
+GET http://127.0.0.1:8765/app.js → 200 (126ms, 26517B)
+GET http://127.0.0.1:8765/ → 200 (2ms, 8218B)
+GET http://127.0.0.1:8765/styles.css → 200 (3ms, 16978B)
+GET http://127.0.0.1:8765/app.js → 200 (2ms, 26590B)
+GET http://127.0.0.1:8765/ → 200 (3ms, ?B)
+GET http://127.0.0.1:8765/styles.css → 304 (3ms, ?B)
+GET http://127.0.0.1:8765/app.js → 200 (10ms, 26602B)
+--- END UNTRUSTED EXTERNAL CONTENT ---

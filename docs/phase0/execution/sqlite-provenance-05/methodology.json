@@ -1,0 +1,35 @@
+{
+  "method": "Explicitly read installed instruction files; this is not evidence that current host registered a Pstack slash-command invocation",
+  "pstack_files": {
+    "poteto-mode": {
+      "path": "/home/mars/.codex/plugins/cache/pstack-codex/pstack/0.3.3/skills/poteto-mode/SKILL.md",
+      "sha256": "15cdde88a1d784bdbf9197a21a9587345b3b6a6d52f241df6729ddad5d38a6a6"
+    },
+    "how": {
+      "path": "/home/mars/.codex/plugins/cache/pstack-codex/pstack/0.3.3/skills/how/SKILL.md",
+      "sha256": "945b3d580012e5d6668924bbcb199118b0953696f612e0b5c59fa785851e50e4"
+    },
+    "swarm": {
+      "path": "/home/mars/.codex/plugins/cache/pstack-codex/pstack/0.3.3/skills/swarm/SKILL.md",
+      "sha256": "ede005b9f5e6b489518c9739f89a203f761c26b4a626f280dd16899707ef64e5"
+    },
+    "principle-prove-it-works": {
+      "path": "/home/mars/.codex/plugins/cache/pstack-codex/pstack/0.3.3/skills/principle-prove-it-works/SKILL.md",
+      "sha256": "f5d20e651b3473872e7af9c7b0db175af748e7f135f4b9672325c73dfe6a4e82"
+    },
+    "unslop": {
+      "path": "/home/mars/.codex/plugins/cache/pstack-codex/pstack/0.3.3/skills/unslop/SKILL.md",
+      "sha256": "59feccdd32dbcb9400002a96926e9536997dc9afe28f309e216e065a3bc7a92c"
+    },
+    "technical-writing": {
+      "path": "/home/mars/.codex/plugins/cache/pstack-codex/pstack/0.3.3/skills/technical-writing/SKILL.md",
+      "sha256": "0014dacc3e5a92a6d6554edd6d0048ace9a9ecba2e65dd7ebaf9d1e001580a85"
+    },
+    "show-me-your-work": {
+      "path": "/home/mars/.codex/plugins/cache/pstack-codex/pstack/0.3.3/skills/show-me-your-work/SKILL.md",
+      "sha256": "22cee7a35fd840d9e83b306209817293cb84adcff037f80568766a98696af742"
+    }
+  },
+  "principle": "Prove It Works: compare actual wheel/source bytes and require independent artifact review; source correspondence is not inferred from filenames",
+  "gstack_scope": "Installed review guidance can inform independent evidence review; no complete runtime workflow claimed"
+}

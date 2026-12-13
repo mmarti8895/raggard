@@ -1,0 +1,21 @@
+{
+  "status": "PASS for offline receipt reconciliation only",
+  "checks": [
+    "71 selected Python pins; Singer and Graphiti absent from selected inventory",
+    "MCP fixture and two log hashes match historical receipt; no new run",
+    "SQLite/Postgres fixtures and four log hashes match historical receipts; each green log has24 named passing NUL-label cases",
+    "DSPy tag commit and published wheel metadata bind historical275-file comparison; source/build replay not performed",
+    "Retained Singer2.x and DSPy>=4 declarations are disjoint; no current resolver execution",
+    "Retained Graphiti v0.32.1 security-policy excerpt explicitly lacks reference-server auth/isolation; not a live or complete-policy refresh"
+  ],
+  "input_files": 51,
+  "source_fixtures_sha_match": 3,
+  "historical_logs_sha_match": 6,
+  "named_nul_green_counts": {
+    "sqlite": 24,
+    "postgres": 24
+  },
+  "historical_tests_rerun": false,
+  "all_inputs_unchanged": true,
+  "task3_4_complete": false
+}

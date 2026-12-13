@@ -1,0 +1,39 @@
+{
+  "id": "RG-P0-DEPS-SQLITE-NOTICE-04",
+  "openspec_task": "2.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "status": "blocked_distribution_decision_and_scope_evidence",
+  "scope": "Exact wheel byte verification and supplemental notice/distribution proposal",
+  "non_goals": [
+    "Distribution or production approval",
+    "Package installation or native execution",
+    "Wheel mutation",
+    "License choice on owner behalf"
+  ],
+  "prerequisites": [
+    "Task1.1 baseline",
+    "Task2.1 coverage",
+    "Retained reviewed source-license evidence"
+  ],
+  "acceptance": [
+    "Exact restored wheel verifies against immutable hashes",
+    "Notice texts match exact source",
+    "Independent technical license review",
+    "Owner distribution decision and remaining provenance/native gaps stay explicit"
+  ],
+  "started_at_utc": "2026-12-06T04:39:08.274503+00:00",
+  "blockers": [
+    "License scope/expression for generated/native contents unverified",
+    "Architecture approval excludes assumed distribution-license decisions",
+    "Recipient delivery format and native closure not accepted"
+  ],
+  "historical_frozen_files_verified_unchanged": 41,
+  "independent_final_review": "PASS proposal only; ../maintenance-02/independent-review.md",
+  "owner_question_pending": true,
+  "updated_at_utc": "2026-12-06T04:43:52.426919+00:00"
+}

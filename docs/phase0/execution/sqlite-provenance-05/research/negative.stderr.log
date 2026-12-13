@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/raggard-sqlite-provenance-05/research/negative-source-case/verify_correspondence.py", line 55, in <module>
+    raise ValueError("Evidence check failed: len(data) == member['size'] and git_blob(data) == member['sha']")
+ValueError: Evidence check failed: len(data) == member['size'] and git_blob(data) == member['sha']

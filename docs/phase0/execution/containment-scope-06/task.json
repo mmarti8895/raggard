@@ -1,0 +1,46 @@
+{
+  "id": "RG-P0-DEPS-CONTAINMENT-SCOPE-06",
+  "openspec_task": "3.1",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "status": "partial_scope_review_only",
+  "recorded_at_utc": "2026-12-06T05:36:47.621658+00:00",
+  "scope": "Read-only review of host rejection and boundaries for further qualification",
+  "non_goals": [
+    "Retry or reconstruct rejected work",
+    "Execute candidate code",
+    "Grant security waiver",
+    "Approve runtime sandbox"
+  ],
+  "prerequisites": [
+    "Recorded host rejection read",
+    "Historical cache controls and security policy read"
+  ],
+  "acceptance": [
+    "Describe allowed static evidence work without representing it as runtime qualification",
+    "Retain concrete missing exact-input and sandbox-profile prerequisites",
+    "Keep3.1 and3.2 pending"
+  ],
+  "source_hashes": {
+    "SECURITY.md": "22cb96359e9f614bae990ef92f7d59aefccd9974b3b1be630b04e038572b427e",
+    "docs/adr/0005-isolation-and-secrets.md": "b232a2ad45738f707d7fe124ccf5752e8ef83fa8d82d6ed4fcb9fb8908199ac9",
+    "docs/phase0/execution/architecture-approval.json": "3f41df72605baed0ab19eee07e6225ed1d04dfcad76c33bdd48a15d5d6ceb7c0",
+    "docs/phase0/execution/resume-05/cache-keys-host-block.json": "bea8f948fb79a742ac4559ead029b52ae6d93e561f1bf4cafb1303f08493f74c",
+    "docs/phase0/dependency-results/dspy-cache/README.md": "ae25ab9ad6466e12ee7efedd44640839d6185a667c7529b2dc5328bae269b0ca",
+    "docs/phase0/execution/resume-05/cache/REPORT.md": "5d085c13740fb465d511ec01af8c980c505ec7d80d8ac9d7b99035decd64a88d",
+    "docs/phase0/execution/resume-05/cache-review/corrected/REPORT.md": "7ba50e85590836dc7544b1c557262298af3de4f12e8e6561a13a5b62729d6ec4",
+    "docs/phase0/execution/resume-05/cache/integration.json": "ebb2cf07007e08985eea7ba38c4fbcc0e8bd517c7a52f8716bb5615b75b44b59",
+    "openspec/changes/rg-p0-deps/tasks.md": "76ce93fc004cdcd12af8ff5a8e0c2d8f55dbf47dcf2ce1b96edc0ba4e16dcd08"
+  },
+  "native_specialist": "/root/containment_scope_review",
+  "tests_executed": 0,
+  "network_calls": 0,
+  "candidate_execution": false,
+  "task3_1_complete": false,
+  "task3_2_complete": false,
+  "independent_final_review": "PASS: ../sqlite-provenance-05/independent-review.md"
+}

@@ -1,0 +1,48 @@
+{
+  "observed_at_utc": "2026-12-13T15:58:28.231363+00:00",
+  "runs": [
+    {
+      "case": "normal",
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "/tmp/raggard-sqlite-provenance-05/research/verify_correspondence.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "optimized",
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-sqlite-provenance-05/research/verify_correspondence.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "status": "PASS"
+    },
+    {
+      "case": "changed generator template source, optimized Python",
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-O",
+        "/tmp/raggard-sqlite-provenance-05/research/negative-source-case/verify_correspondence.py"
+      ],
+      "exit_code": 1,
+      "expected": "nonzero with explicit evidence failure",
+      "status": "PASS",
+      "mutation": "One literal line changed from os import path to from os import math",
+      "source_before_sha256": "51bf8fdee95a0f8821aa26c811162c750c069aa7062f7bf87a4c99917633e463",
+      "source_after_sha256": "2271778b3267412dc1e79147fa3c0d2f57094b5e9ddf79faff1823b1dce09fb4"
+    }
+  ],
+  "candidate_code_executed": false,
+  "upstream_code_executed": false
+}
