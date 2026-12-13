@@ -1,0 +1,196 @@
+{
+  "task": "RG-P0-PG-BUDGET-20",
+  "verdict": "PASS_SCOPED_LOCAL_VERIFICATION",
+  "findings": [],
+  "copied_raw_files_verified": 64,
+  "current_and_final_source_hashes_verified": 18,
+  "qualifier_sha256": "df83b4e65d620872f1b4ec19221888642bbf980642cd3ab21667e0128e842082",
+  "normal": {
+    "status": "expected_observations",
+    "expected_classifications_matched": 13,
+    "total_cases": 13,
+    "known_negative_controls": [
+      "prepared-empty-0",
+      "prepared-error-0",
+      "marker-reset-False-normal",
+      "stalled-unclosed"
+    ],
+    "children": [
+      {
+        "case": "stalled-managed",
+        "budget_seconds": 5,
+        "observed_seconds": 3.153,
+        "exit_code": 0,
+        "timed_out": false,
+        "classification": "pass",
+        "standalone_aggregate_consistent": true
+      },
+      {
+        "case": "stalled-unclosed",
+        "budget_seconds": 3,
+        "observed_seconds": 3.049,
+        "exit_code": -15,
+        "timed_out": true,
+        "classification": "behavior_failure",
+        "standalone_aggregate_consistent": true
+      }
+    ],
+    "shutdown": {
+      "owned_process_absent": true,
+      "pidfile_absent": true,
+      "postgres_socket_absent": true
+    }
+  },
+  "signals": [
+    {
+      "signal": 15,
+      "child_exit_code": 143,
+      "passed": true,
+      "forced_kill": false,
+      "fallback_cleanup": false,
+      "reported_shutdown": {
+        "owned_process_absent": true,
+        "pidfile_absent": true,
+        "postgres_socket_absent": true
+      }
+    },
+    {
+      "signal": 2,
+      "child_exit_code": 130,
+      "passed": true,
+      "forced_kill": false,
+      "fallback_cleanup": false,
+      "reported_shutdown": {
+        "owned_process_absent": true,
+        "pidfile_absent": true,
+        "postgres_socket_absent": true
+      }
+    }
+  ],
+  "historical": [
+    {
+      "case": "test_changed_native_members_fail_before_candidate_execution",
+      "phase": "negative",
+      "status": "passed",
+      "inputs_and_process_socket_states_restored": true,
+      "audit_violations": []
+    },
+    {
+      "case": "test_unpinned_wheel_and_extra_loader_file_are_rejected",
+      "phase": "negative",
+      "status": "passed",
+      "inputs_and_process_socket_states_restored": true,
+      "audit_violations": []
+    },
+    {
+      "case": "test_extra_python_fifo_is_rejected",
+      "phase": "negative",
+      "status": "passed",
+      "inputs_and_process_socket_states_restored": true,
+      "audit_violations": []
+    },
+    {
+      "case": "test_extra_native_fifo_is_rejected_and_directories_are_permitted",
+      "phase": "negative",
+      "status": "passed",
+      "inputs_and_process_socket_states_restored": true,
+      "audit_violations": []
+    },
+    {
+      "case": "test_retained_profile_reaches_initdb_sentinel",
+      "phase": "positive",
+      "status": "passed",
+      "inputs_and_process_socket_states_restored": true,
+      "audit_violations": []
+    },
+    {
+      "case": "test_self_consistent_forged_manifest_cannot_reach_native_execution",
+      "phase": "negative",
+      "status": "passed",
+      "inputs_and_process_socket_states_restored": true,
+      "audit_violations": []
+    }
+  ],
+  "regressions": [
+    {
+      "log": "test_qualify_budgets.py.log",
+      "tests": 6,
+      "sha256": "8b7c2e1f2f3e74432463952bfff2718d21e601729662cd2c97cda2c3e7d14a80"
+    },
+    {
+      "log": "test_qualify_credentials.py.log",
+      "tests": 5,
+      "sha256": "a80c209ef1fd1eac45397a9ec757210c31a439487bb768a920608e2f33fbb9a1"
+    },
+    {
+      "log": "test_qualify.py.log",
+      "tests": 13,
+      "sha256": "ecdf15c17b192a3dfe97d5fbc464e584ce0fec1e074c126b61bf7c995c3f8769"
+    },
+    {
+      "log": "test_historical_tests.py.log",
+      "tests": 11,
+      "sha256": "19a4107cd6f20186f176d751721bc561847ca1a2999928f3c1071ca2e2d745bb"
+    },
+    {
+      "log": "test_namespace.py.log",
+      "tests": 21,
+      "sha256": "d30f4febc4aecad9451de12f7e755b68899925178d13f092b9fe4db1622e848c"
+    },
+    {
+      "log": "test_index_profile.py.log",
+      "tests": 23,
+      "sha256": "dc778c87713f0a61dccc960d94267a021ce4629d6a301550865e988199a4cd9f"
+    },
+    {
+      "log": "test_candidate.py.log",
+      "tests": 37,
+      "sha256": "40c511ba57539e7b1ff5dd97ef57ae911cf701279310c45170bc2142834c98da"
+    },
+    {
+      "log": "test_index.py.log",
+      "tests": 57,
+      "sha256": "632ba9b1de3509b8ee8cb32c5ceab478189c527f1e15d6911bd0c68beef3ae2b"
+    }
+  ],
+  "regression_tests_total": 173,
+  "preflights": {
+    "candidate": "passed_inputs_only",
+    "namespace": "passed_inputs_only",
+    "index": "passed_inputs_only"
+  },
+  "prior_evidence": [
+    {
+      "task": "postgres-credentials-18",
+      "files": 149,
+      "unchanged": true
+    },
+    {
+      "task": "postgres-timing-19",
+      "files": 64,
+      "unchanged": true
+    }
+  ],
+  "outer_launcher": {
+    "command_record_sha256": "e3a8591e80202969b42592b845949af6c27dc3fbd998ecea87582d120994b5ec",
+    "normal_recorded_argv_prefix": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "timeout",
+      "--kill-after=20s",
+      "90s"
+    ],
+    "observed_exit_code": 0,
+    "evidence_scope": "Independently checked lead commands.json contains exact timeout --kill-after=20s90s argv and observed_exit_code0. Lead separately cited exec_command chunk553ece/session3289 and write_stdin chunkda0977 exit0; those parent tool calls are relayed evidence, not independently visible in this reviewer transcript. Child receipts do not independently attest the outer wrapper; no separate kernel attestation claimed."
+  },
+  "acceptance": "Approved Budget20 scoped evaluator amendment satisfies observed local verification:13expected classifications, signals,173regressions,6historical provenance cases and3input preflights. Broader dependency/production adoption, full task3.3 closure, tenant/RLS authorization, benchmark superiority and real credential-lookup prevention are not established.",
+  "limitations": [
+    "The four behavior_failure controls remain expected observed failures;13/13 means expected classifications, not13positive passes.",
+    "Managed3.153s belongs to the approved5s contract; it does not erase or pass the earlier3s Credentials18 failure.",
+    "One local run does not establish a statistically reliable5s budget or original timeout causation.",
+    "Cleanup claims follow specific receipts and historical audit states; no independent whole-system/process-group census."
+  ],
+  "reviewer_actions": "Read-only source/hash/JSON/AST/log audit only. No native rerun, package execution, credential access or repository edits."
+}

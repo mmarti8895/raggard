@@ -219,3 +219,23 @@ The owner approved the reviewed expected-denied initialization contract with “
 ## Legacy correction integrated; live regression blocked, December 13
 
 [Credentials18](../docs/phase0/execution/postgres-credentials-18/REPORT.md) integrates the two synthetic-password additions and eight reviewed pin updates. All167 affected tests, three preflights and six historical provenance cases pass. Actual candidate12/13 classifications match, but the managed stalled child times out at unchanged3s and the overall run exits2/setup_failure. Owned cleanup passes. SIGTERM143 passes; SIGINT remains unrun after the actual failure. Timing/root cause is unverified; no timeout/guard/classification change or retry was made. Next: bounded timing diagnosis and reviewed correction. OpenSpec stays4/17, task3.3 and downstream acceptance open; paid spending$0.
+
+## Managed-child timing diagnosis resumed, December 13
+
+[Timing19](../docs/phase0/execution/postgres-timing-19/task.json) resumes task3.3 after the user invokes OpenSpec apply. Two read-only specialist designs favor sparse source-bound stage markers over profiling or vendor hooks. One scratch worker owns observer/tests; lead owns integration and reviewed execution. The qualifier, source pins, three-second deadline and acceptance rules stay unchanged. Credentials18 failure remains preserved; OpenSpec4/17.
+
+## Timing diagnosis complete; budget amendment proposed, December 13
+
+[Timing19](../docs/phase0/execution/postgres-timing-19/REPORT.md) passes 18 tests, seven independent late-recorder failure checks and three behavioral mutations. Its single native diagnostic records verification 2.194672s, activation 0.351857s and close begin 2.671705s after the first child marker, then termination under the unchanged three-second limit. No close-end was observed; no matching live kernel socket remained. Instrumentation overhead and original failure causation remain unverified. Canonical qualifier/pins are unchanged.
+
+The [proposed candidate managed-only five-second allowance](../docs/phase0/execution/postgres-timing-19/PROPOSED-CONTRACT.md) requires owner approval under AGENTS.md; unclosed and historical modes would retain three seconds. No budget change or retry was performed. Credentials18, task 3.3 and downstream acceptance remain pending; OpenSpec stays 4/17 and paid spending $0.
+
+## Managed-candidate timing amendment approved, December 13
+
+The owner approved [Timing19's exact proposal](../docs/phase0/execution/postgres-timing-19/PROPOSED-CONTRACT.md). [Budget20](../docs/phase0/execution/postgres-budget-20/approval.json) records approval and begins behavioral implementation: candidate managed five seconds, all other child modes three. One scratch worker owns source/tests, lead owns the full pin chain and execution, and an independent specialist reviews. Explicit per-case evidence replaces the ambiguous scalar budget. A caller-level check will reject timed-out managed receipts even if exit0 and complete events appear, preserving the original classifier and unclosed control. No local user command is currently needed.
+
+## Approved budget amendment verified, December 13
+
+[Budget20](../docs/phase0/execution/postgres-budget-20/REPORT.md) applies the owner-approved candidate managed-only five-second allowance and propagates all eight source pins. Unclosed and historical child modes remain three seconds. A caller check prevents a timed-out managed false pass while preserving original classifiers and existing failure outcomes. All 173 regressions, three preflights and six historical provenance cases pass. The fresh candidate suite matches all 13 expected observations; managed closes and propagates the synthetic error, exits0 untimed in3.153s. SIGTERM143/SIGINT130 cleanup passes without forced kill or fallback.
+
+This supplies the successful normal and SIGINT evidence previously missing for the credential correction under the approved budget. Credentials18 and Timing19 frozen files remain historical snapshots, not current blockers requiring repeat approval. Current state is Budget20; broader task3.3, async-flat and dependency acceptance remain pending. OpenSpec4/17; paid spending$0. No user-local commands were required.

@@ -1,0 +1,63 @@
+{
+  "task": "RG-P0-PG-BUDGET-20",
+  "status": "PASS",
+  "qualifier_sha256": "df83b4e65d620872f1b4ec19221888642bbf980642cd3ab21667e0128e842082",
+  "new_test_sha256": "7944fa4cd047596a1ca698e34b0cd2533a8e9463a3ed32b189a00bbae1ab600d",
+  "pin_updates": [
+    {
+      "path": "evaluation/dependencies/postgres_controls/historical_tests.py",
+      "before_sha256": "a0507b2ab9af7e6542ade28404ae41b63b0aa4b98ffb63c3260a3d80c4b9dce5",
+      "sha256": "9592783ac1b75422375554e81d9b85ab837fd6815ac87ec01bc499e7906c4057"
+    },
+    {
+      "path": "eval/manifests/postgresql-namespace-candidate.json",
+      "before_sha256": "063c48fa77cfe179109c383597faf7a6c2b082fd8dde0d1313b3b682f8c4363b",
+      "sha256": "e8076fd1f4457e2d51d392ca93f0035c25be57a9c91c449f2b4605fd888396f9"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/namespace.py",
+      "before_sha256": "5a7169da7f5a0a90a7dd9ba58e54f7d8f66951b3881a7d431497cf0ebad5c034",
+      "sha256": "0927ba1e3c071fcc3111305985ad334a44aac6dc1bf0525715553a9819b02f55"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_namespace_interruption.py",
+      "before_sha256": "a050043ccdb8a09bba310491fac833f541b6f8202d47656f10da7802d979455b",
+      "sha256": "0415a318743cbb303c430aa1f3935a9c7ed5c950e0f8df4932f8f78abe2e1cb7"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/index_profile.py",
+      "before_sha256": "9f472d8aae3a4997bb51c0ff2cc72b1a182e1ed2b8eae673acd76dc6c5192163",
+      "sha256": "dcdb289c5ad4cde9134c3caa2eee67385a54e0d29622032d6ea689944c94e020"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/index.py",
+      "before_sha256": "759ed4d5e627f0a4376a8e9388f8cb673a843844f193d68e0c7532ced7e459aa",
+      "sha256": "1760dca953db113ba6d99ece5274d7e6ecb1c7d11545308d85f403e0e0fd35b2"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/prepare_index.py",
+      "before_sha256": "dd201a10f810fde8e5d8f4af6f0ce1738f052bb099a5078dd6cec0b5bb3502a3",
+      "sha256": "f394295e991f0f2ec7e49511f2572c94d8390716efe5fe0d2e8ca67236231d6c"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_index_interruption.py",
+      "before_sha256": "4cda20a41b914154738330416145b89e685b998a99f2daf5b023763a7c995269",
+      "sha256": "c00c35e7f7e1d9f24a3d4e7d8bfc4e8c8bcfe2ae00991626a327452e11ebee43"
+    }
+  ],
+  "budget20_baseline_matches_independent_snapshot": true,
+  "only_qualify_function_AST_changed": true,
+  "other_original_files_unchanged": true,
+  "frozen_prior_evidence": [
+    {
+      "task": "postgres-credentials-18",
+      "files": 149,
+      "status": "unchanged"
+    },
+    {
+      "task": "postgres-timing-19",
+      "files": 64,
+      "status": "unchanged"
+    }
+  ]
+}

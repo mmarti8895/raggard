@@ -1,0 +1,141 @@
+test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) ... 
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=0) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=1) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=2) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=3) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=4) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=5) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=6) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=7) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=8) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=9) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=10) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=11) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=12) ... FAIL
+  test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=13) ... FAIL
+test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) ... FAIL
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=11)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=12)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) (missing=13)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 142, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(events[:index]+events[index+1:])['function_complete'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py", line 144, in test_missing_or_out_of_order_stage_cannot_be_complete
+    self.assertFalse(d.assess(duplicate)['function_complete'])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=15)

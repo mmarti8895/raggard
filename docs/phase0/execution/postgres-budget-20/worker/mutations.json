@@ -1,0 +1,138 @@
+[
+  {
+    "mutation": "all_five",
+    "source_sha256": "ef9534acf159af3d07a69a9bbd80002be125a9a1827b3cd090ad602d9bf98330",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+      "StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence",
+      "StalledBudgets.test_historical_both_three_in_dispatch_and_evidence"
+    ],
+    "exit_code": 1,
+    "log": "all_five.log",
+    "expected_failure": true
+  },
+  {
+    "mutation": "all_three",
+    "source_sha256": "8b29512b1450fe4deca273b7630b30718a84737a6654ad45cce42c9f683f245d",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+      "StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence"
+    ],
+    "exit_code": 1,
+    "log": "all_three.log",
+    "expected_failure": true
+  },
+  {
+    "mutation": "profile_guard_removed",
+    "source_sha256": "5f61f0c277aeff359b1266865a8215d1eb1dea61a3beae30a0d1ea8a616ffd3b",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+      "StalledBudgets.test_historical_both_three_in_dispatch_and_evidence"
+    ],
+    "exit_code": 1,
+    "log": "profile_guard_removed.log",
+    "expected_failure": true
+  },
+  {
+    "mutation": "missing_budget_evidence",
+    "source_sha256": "d5b346a8598d69185f3e8033959947a082120212e5083f367b9acae6d51c7591",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+      "StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence",
+      "StalledBudgets.test_historical_both_three_in_dispatch_and_evidence"
+    ],
+    "exit_code": 1,
+    "log": "missing_budget_evidence.log",
+    "expected_failure": true
+  },
+  {
+    "mutation": "stale_standalone_receipt",
+    "source_sha256": "91b6e1a8cf45007e147bd550ab3559142ed2418abe2ade64b74a5215429b4002",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+      "StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence",
+      "StalledBudgets.test_historical_both_three_in_dispatch_and_evidence"
+    ],
+    "exit_code": 1,
+    "log": "stale_standalone_receipt.log",
+    "expected_failure": true
+  },
+  {
+    "mutation": "timeout_falsepass_restored",
+    "source_sha256": "ee895cbe7f73cbcf71d6717c379f446d141c7b4dde3e7160140e0e1a830cba74",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+      "StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected"
+    ],
+    "exit_code": 1,
+    "log": "timeout_falsepass_restored.log",
+    "expected_failure": true
+  },
+  {
+    "mutation": "timeout_failure_reclassified",
+    "source_sha256": "60efc2e741eeba0f4d383347a4592d06ead21c7487499b445df016823f1c9230",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py",
+      "StalledBudgets.test_managed_terminated_timeout_retains_existing_failure_classification"
+    ],
+    "exit_code": 1,
+    "log": "timeout_failure_reclassified.log",
+    "expected_failure": true
+  }
+]

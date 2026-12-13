@@ -1,0 +1,107 @@
+{
+  "argv": [
+    "/usr/bin/prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=3247",
+    "--fsize=268435456",
+    "--",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-timing-19/diagnostic/diagnostic.py",
+    "--child",
+    "--run",
+    "/tmp/raggard-resume-05/pg-lab/timing19-managed-01",
+    "--sha256",
+    "af044f551ba409a6df2097aa06527aefc9559ad2dc204fb78552dc9f4f8f79f7"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "exit_code": -15,
+  "timed_out": true,
+  "output_limited": false,
+  "seconds": 3.035,
+  "stdout": "probe.stdout",
+  "stderr": "probe.stderr",
+  "stdout_sha256": "36ea43f73319a52a98739e125d8dfb63e2bd4df1f88a65c093a7689c106dffd1",
+  "stderr_sha256": "962ec790618cd34ea9c1d9c495ae0388fed321c6546631989e0d20729176e8c0",
+  "function_complete": false,
+  "last_stage": "close_begin",
+  "diagnostic_only": true,
+  "qualification_acceptance": "not_evaluated",
+  "events": [
+    {
+      "stage": "child_start",
+      "monotonic_ns": 50084804991016
+    },
+    {
+      "stage": "module_begin",
+      "monotonic_ns": 50084805042503
+    },
+    {
+      "stage": "module_end",
+      "monotonic_ns": 50084870144236
+    },
+    {
+      "stage": "verify_begin",
+      "monotonic_ns": 50084889607707
+    },
+    {
+      "stage": "verify_end",
+      "monotonic_ns": 50087084279423
+    },
+    {
+      "stage": "activate_begin",
+      "monotonic_ns": 50087084405351
+    },
+    {
+      "stage": "activate_end",
+      "monotonic_ns": 50087436262689
+    },
+    {
+      "stage": "imports_begin",
+      "monotonic_ns": 50087436307363
+    },
+    {
+      "stage": "imports_end",
+      "monotonic_ns": 50087463478417
+    },
+    {
+      "stage": "identity_begin",
+      "monotonic_ns": 50087463508925
+    },
+    {
+      "stage": "identity_end",
+      "monotonic_ns": 50087464818998
+    },
+    {
+      "stage": "loop_begin",
+      "monotonic_ns": 50087465226899
+    },
+    {
+      "stage": "main_error",
+      "monotonic_ns": 50087476626563
+    },
+    {
+      "stage": "close_begin",
+      "monotonic_ns": 50087476696215
+    }
+  ],
+  "binding": {
+    "qualifier_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+    "host_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "observer_sha256": "af044f551ba409a6df2097aa06527aefc9559ad2dc204fb78552dc9f4f8f79f7",
+    "original_function_sha256": "386dbe5893edba94955818c1473ab392b5a2983180c726dedda544ed42a4f210",
+    "derived_function_sha256": "a076ce042943b2de85e8a9928730ba57368f71b9384c112c9045aca989205ae7",
+    "exact_strip_parity": true
+  },
+  "socket_path_present": true,
+  "socket_path_is_socket": true,
+  "kernel_socket_present": false,
+  "cleanup_scope": "Original supervisor waited for child; exact socket state only. No independent whole-process-group census."
+}

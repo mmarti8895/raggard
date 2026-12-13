@@ -11,7 +11,7 @@ import sys
 HOST = Path('/usr/bin/python3.12')
 HOST_SHA = '6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410'
 PROFILE = Path(__file__).with_name('index_profile.py')
-PROFILE_SHA = '9f472d8aae3a4997bb51c0ff2cc72b1a182e1ed2b8eae673acd76dc6c5192163'
+PROFILE_SHA = 'dcdb289c5ad4cde9134c3caa2eee67385a54e0d29622032d6ea689944c94e020'
 CLEAN_ENV = {'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8'}
 
 

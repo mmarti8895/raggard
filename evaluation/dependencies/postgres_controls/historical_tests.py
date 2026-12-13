@@ -22,7 +22,7 @@ REPOSITORY = Path('/home/mars/Desktop/projects/raggard')
 HOST = '/usr/bin/python3.12'
 HOST_SHA = '6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410'
 SOURCE_HASHES = {
-    'qualify.py': '83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740',
+    'qualify.py': 'df83b4e65d620872f1b4ec19221888642bbf980642cd3ab21667e0128e842082',
     'test_qualify.py': '410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db',
 }
 CLEAN_ENV = {'PATH': '/usr/bin:/bin', 'LANG': 'C.UTF-8'}

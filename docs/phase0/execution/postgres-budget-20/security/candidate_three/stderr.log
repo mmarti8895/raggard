@@ -1,0 +1,27 @@
+test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) ... FAIL
+test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) ... ok
+test_managed_failures_still_cannot_pass (__main__.StalledBudgets.test_managed_failures_still_cannot_pass) ... ok
+test_managed_terminated_timeout_retains_existing_failure_classification (__main__.StalledBudgets.test_managed_terminated_timeout_retains_existing_failure_classification) ... ok
+test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) ... ok
+test_process_failures_remain_setup_failures_and_stop_owned_server (__main__.StalledBudgets.test_process_failures_remain_setup_failures_and_stop_owned_server) ... ok
+
+======================================================================
+FAIL: test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/security/candidate_three/test_qualify_budgets.py", line 165, in test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence
+    self.assert_dispatch("pgdg16-alias", {"stalled-unclosed": 3, "stalled-managed": 5})
+  File "/tmp/raggard-pg-budget-20/security/candidate_three/test_qualify_budgets.py", line 143, in assert_dispatch
+    self.assertEqual({name: call["timeout"] for name, call in actual.items()}, expected)
+AssertionError: {'stalled-unclosed': 3, 'stalled-managed': 3} != {'stalled-unclosed': 3, 'stalled-managed': 5}
+- {'stalled-managed': 3, 'stalled-unclosed': 3}
+?                     ^
+
++ {'stalled-managed': 5, 'stalled-unclosed': 3}
+?                     ^
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.069s
+
+FAILED (failures=1)

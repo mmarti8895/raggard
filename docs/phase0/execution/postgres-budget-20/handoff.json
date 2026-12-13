@@ -1,0 +1,20 @@
+{
+  "change": "rg-p0-deps",
+  "schema": "spec-driven",
+  "complete": 4,
+  "total": 17,
+  "bounded_task": "RG-P0-PG-BUDGET-20",
+  "bounded_status": "done",
+  "approved_contract_sha256": "e7b8d12a8ca3102f32a232b76ab4da2596fd915e260c1a83b36c84bb6c745f69",
+  "owner_approval": "applied_and_verified;do_not_ask_again",
+  "credential_correction_current_validation": "PASS under approved budget;earlier failure snapshots preserved",
+  "native_cases": 13,
+  "signals": {
+    "SIGTERM": 143,
+    "SIGINT": 130
+  },
+  "next_task": "Resolve retained async-flat behavior and remaining exact PostgreSQL/integration contracts",
+  "whole_dependency_acceptance": "withheld",
+  "user_local_commands_needed": false,
+  "paid_spend_usd": 0
+}

@@ -1,0 +1,85 @@
+{
+  "task": "RG-P0-PG-TIMING-19",
+  "status": "proposed_contract_amendment_not_approved_not_implemented",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "evidence": {
+    "receipt": "/tmp/raggard-resume-05/pg-lab/timing19-managed-01/result.json",
+    "sha256": "b9224df7c5a275c1c0d65afaff879b809c13d3537736f8ee4858eab6d31711d0",
+    "diagnostic_only": true,
+    "observed_total_seconds": 3.035,
+    "child_exit_code": -15,
+    "last_stage": "close_begin",
+    "verify_seconds": 2.194671716,
+    "activate_seconds": 0.351857338,
+    "close_begin_after_child_start_seconds": 2.671705199,
+    "function_complete": false,
+    "kernel_socket_present_after": false,
+    "socket_filesystem_entry_present_after": true
+  },
+  "supported_conclusion": "In this instrumented local run, verification and activation occupied most of the existing total3s process budget; close_begin occurred2.671705199s after child_start and no close_end was observed before supervisor termination. The observation is censored, with unmeasured instrumentation/launcher overhead. It does not establish a defect cause or how long managed close would need.",
+  "preferred_amendment": {
+    "scope": "Only pgdg16-alias candidate stalled-managed case in qualification; retain historical profile timing unchanged because no historical server qualification is authorized.",
+    "change": "Change this case total-process supervisory threshold from3s to5s, still measured from before Popen; no readiness reset, dynamic retry, or profile bypass.",
+    "unchanged": [
+      "Unclosed-pool total-process threshold3s and expected dependency-failure control",
+      "Original managed pool.close(timeout=0.5) argument",
+      "Existing1GiB address-space,60s CPU,256files,thread-count+64 process and256MiB file limits",
+      "Existing65536byte stream cap, process-group SIGTERM/SIGKILL supervision and cleanup allowances",
+      "Existing outer90s qualification supervisor and its20s kill grace",
+      "Every source/artifact/environment verification and clean pinned host entry",
+      "All observation classifiers, expected outcomes and requirement/dependency gates",
+      "All packages/artifact identities, synthetic credentials and private Unix socket paths"
+    ],
+    "rationale": "A small case-specific total-budget revision accommodates observed trusted verification/startup work without a new handshake state machine or bypassing repeated verification. Five seconds is a proposed bounded engineering allowance, not a statistically established requirement or guarantee. It leaves the unclosed cancellation experiment at its existing3s.",
+    "limit_precision": "Five seconds is the supervisor threshold, not an absolute process-lifetime cap; existing polling and termination grace can make observed elapsed time longer. The pool.close0.5 argument is retained, not asserted to guarantee completion within0.5s."
+  },
+  "alternatives": [
+    {
+      "name": "Separate startup10s and behavior3s with readiness handshake",
+      "benefit": "Separates integrity/startup work from behavior timing explicitly.",
+      "cost": "Adds readiness protocol and trusted message/source validation, two clocks, partial-startup/late-readiness/duplicate-marker handling and more supervision tests; increases total allowed exposure substantially.",
+      "disposition": "Do not choose for this bounded correction. Reconsider only if a broader qualification contract needs separate startup/behavior budgets."
+    },
+    {
+      "name": "Further verification optimization under unchanged3s",
+      "benefit": "Preserves current allowance and could reduce overhead.",
+      "cost": "This diagnostic has coarse stage timings only; it does not identify redundant work within current verification. Prior ancestor deduplication already occurred. Optimization risks extra source and proof complexity without a measured target.",
+      "disposition": "Possible separate investigation, not supported as immediate minimal correction by this single run; never skip checks."
+    },
+    {
+      "name": "No contract change",
+      "benefit": "Preserves every current control.",
+      "cost": "Managed qualification remains failed/blocked; cannot infer success from prior Startup06 or diagnose close completion beyond the current deadline.",
+      "disposition": "Valid owner choice; retain failure and do not promote acceptance."
+    }
+  ],
+  "approval": {
+    "required_before_implementation": true,
+    "source": "/home/mars/Desktop/projects/raggard/AGENTS.md, Change Control",
+    "quote": "Do not automatically: ... Change approved security controls. ... These operations require explicit approval.",
+    "application": "The proposed deadline increase changes an approved execution-budget control. Current apply/diagnostic authorization does not itself approve widening that limit. Prepare this exact scoped proposal for owner acceptance before code or native rerun."
+  },
+  "acceptance_criteria": [
+    "Owner accepts exact candidate managed-only5s amendment; other profile/case limits remain3s.",
+    "Behavioral test captures actual supervisor calls and proves candidate managed5/unclosed3, historical managed3/unclosed3; source change stays confined to case-specific timeout selection plus mandatory source-pin cascade.",
+    "Missing source/proof still rejects before selected activation; existing artifact/security tests remain passing.",
+    "Timed-out managed run remains setup_failure even when close markers are absent or incomplete; no classifier/expected-case mutation.",
+    "Independent review confirms no guard/credential/artifact change and all downstream source pins match; preserve Timing19 diagnostic and Credentials18 failure receipts unchanged.",
+    "Fresh clean-launcher candidate qualification matches all13 expected classifications under approved limits and owned cleanup; actual managed explicit_close/error_propagated and normal exit are required.",
+    "Fresh SIGTERM and SIGINT checks pass with owned cleanup and source-bound receipts; an actual failure pauses, with no automatic further deadline increase.",
+    "Run affected source/pin regression suites and updated-chain preflights; maintain unchanged historical method bodies and existing six historical provenance checks without server execution.",
+    "Persist exact measurements, command/source hashes, findings, review, status and traceability; whole OpenSpec3.3/dependency acceptance remains subject to separate async-flat and other unresolved contracts."
+  ],
+  "targeted_mutation_tests": [
+    "Widen all cases to5s: unclosed/historical tests must fail.",
+    "Keep candidate managed3s: candidate positive budget test must fail.",
+    "Move deadline start after readiness or accept timed-out managed result: supervisor/oracle tests must fail."
+  ],
+  "implementation_ownership": "One worker owns qualification timeout selection/tests in isolated scratch; lead integrates source and full8-pin cascade; independent reviewer verifies gates and receipts.",
+  "execution_performed": "Read-only receipt/code inspection only; no proposal implementation, no native execution, no repository edit."
+}

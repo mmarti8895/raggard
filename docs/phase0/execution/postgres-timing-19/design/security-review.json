@@ -1,0 +1,79 @@
+{
+  "task": "RG-P0-PG-TIMING-19",
+  "review_type": "read_only_design",
+  "status": "design_supported_pending_frozen_code_and_synthetic_tests",
+  "reviewed_inputs": [
+    "docs/phase0/execution/postgres-startup-06/diagnostic/probe.py",
+    "docs/phase0/execution/postgres-startup-06/diagnostic/probe-activation.py",
+    "docs/phase0/execution/postgres-startup-06/diagnostic/supervise.py",
+    "docs/phase0/execution/postgres-startup-06/diagnostic/supervise-activation.py",
+    "/tmp/raggard-pg-credentials-18/security/actual-review.json",
+    "evaluation/dependencies/postgres_controls/qualify.py"
+  ],
+  "qualifier_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+  "known_failure": "Credentials18 managed child reached accepted_startup/main_error/snapshot then supervisor SIGTERM at3.041s before explicit_close/error_propagated. No timestamps distinguish prior proof/import work from close/loop teardown. Root cause remains unknown.",
+  "recommended_mechanism": {
+    "form": "Two scratch files: minimal observer child and supervisor; independently frozen and hash-bound. Import hash-verified original qualifier module without changing repository code or any downstream pins.",
+    "instrumentation": "Instrument only a source-exact copy of stalled_child extracted from the pinned source, inserting a small fixed set of timestamp-only observer calls. Compile into the original module globals (or equivalent proven preservation of original __file__, paths, callables and proof inputs). Do not execute the whole qualifier under a scratch __file__ that changes repository-relative artifact paths.",
+    "proof_of_equivalence": "Reject source hash mismatch before import. Require each approved insertion anchor exactly once. Removing only the approved observer statements must reproduce the original function AST; prefer exact text reconstruction too. No removed/reordered original statements, changed literals, new exception handlers, changed return values, added sleeps or swallowed exceptions.",
+    "markers": [
+      "diagnostic child start",
+      "verify_profile begin/end",
+      "activate_profile begin/end",
+      "selected imports begin/end",
+      "client identity observation begin/end including maps/version gathering",
+      "asyncio.run begin",
+      "original main_error emit boundary",
+      "managed close begin/end around unchanged await pool.close(timeout=0.5)",
+      "coroutine normal/exceptional exit where reachable without changing exception handling",
+      "asyncio.run return or propagation boundary in existing except/finally",
+      "existing cleanup begin/end",
+      "stalled_child result"
+    ],
+    "output": "Bounded structured marker records with fixed stage names, monotonic timestamps and diagnostic namespace; no DSN, environment, argument dumps, credentials or arbitrary object repr. Preserve original stdout events unchanged. Small direct stderr writes avoid buffered loss; treat write failure as diagnostic failure. Markers from peer and main thread may interleave and must not imply cross-thread causality solely from file order.",
+    "supervision": "Reuse frozen original process() and the same prlimit values and clean PATH/LANG host -I -B -S launch. Keep timeout=3 measured before child spawn; no ready-handshake reset, second startup allowance, retry or hidden extra behavioral window. Hash pin host/source/observer/supervisor before launch. Child verification and activation remain inside this total deadline.",
+    "cleanup": "Use one new owned pg-lab socket directory proven absent before launch. Keep existing child listener-close/thread-join and process-group termination unchanged. Report process termination and socket path state independently; any supervisor cleanup must be narrowly bound to this newly created owned path and verified socket type, never arbitrary user paths. No PostgreSQL server is needed."
+  },
+  "alternatives": [
+    {
+      "name": "Startup06 broad helper/subprocess/CDLL wrappers and per-file profiling",
+      "decision": "Do not carry forward",
+      "reason": "More calls, output, global monkey patches, overlapping inclusive times and observer overhead than needed to identify the stalled stage."
+    },
+    {
+      "name": "Coarse verify/activate wrappers only",
+      "decision": "Insufficient alone",
+      "reason": "Low complexity but cannot directly mark local main_error/close/asyncio teardown; attaching pool wrappers requires careful deferred imports and changes broader objects."
+    },
+    {
+      "name": "Global sys.settrace/cProfile",
+      "decision": "Avoid for first diagnostic",
+      "reason": "Per-line/call observer overhead affects a tight3s limit and mixes event-loop worker activity; unnecessary for coarse stage attribution."
+    },
+    {
+      "name": "Source-exact scratch insertion",
+      "decision": "Preferred",
+      "reason": "Small explicit reviewed diff, original statements/guards preserved and exact stage boundaries available; diagnostic overhead still nonzero and unmeasured."
+    }
+  ],
+  "required_negative_tests": [
+    "Qualifier/host/observer hash mismatch rejected before selected import, activation, listener or process launch as appropriate.",
+    "Missing/duplicate insertion anchors rejected; any changed original AST statement, constant, guard, close timeout or ordering rejected.",
+    "Synthetic failed verify never reaches activation/import/listener/pool.",
+    "Synthetic activation or identity failure never reaches listener/pool.",
+    "Injected monotonic clock proves nondecreasing stage ordering and exact marker placement without asserting wall-clock performance.",
+    "Mock managed close and asyncio teardown distinguish begin, completed close and enclosing loop exit without swallowing synthetic exceptions.",
+    "Supervisor uses exactly3s with original bounds; timeout/output-limit fixture validates process-group termination and bounded output.",
+    "Existing destination/symlink/out-of-root input rejected before socket/process activity.",
+    "Synthetic cleanup records distinguish live process, leftover socket and clean exit; never infer cleanup only from receipt status."
+  ],
+  "interpretation_rules": [
+    "Stage markers prove only which boundaries were reached and their observed timestamps in the instrumented run.",
+    "A kill between markers bounds the last observed stage; it does not establish the precise blocked instruction or counterfactual uninstrumented timing.",
+    "Do not subtract inclusive nested timings as independent durations or claim an exact observer overhead correction.",
+    "Retain original Credentials18 failure and keep completion/dependency acceptance withheld. A diagnostic success is not a qualification rerun/pass.",
+    "Any changed timeout/guard/proof/artifact or revised startup-vs-behavior timing contract is outside this design and requires its own concrete review."
+  ],
+  "execution_clearance": "None from this design receipt; await worker freeze and independent synthetic/code review.",
+  "actions": "Only source/receipt reads and this scratch recommendation; no selected imports, native execution, repository edits, retries or changed controls."
+}

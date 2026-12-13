@@ -1,0 +1,17 @@
+{
+  "task": "RG-P0-PG-BUDGET-20",
+  "review": "approved_scope_assessment",
+  "approved_proposal_sha256": "e7b8d12a8ca3102f32a232b76ab4da2596fd915e260c1a83b36c84bb6c745f69",
+  "observed_code_fact": "check_stalled_connect with accepted_startup/main_error/explicit_close/error_propagated, timed_out=True and exit_code=0 reaches final pass branch; only timeout exits -15/-9 enter its timeout classification branch.",
+  "scope_assessment": "Fail-closed caller enforcement of managed timeout not passing is authorized by explicit approved proposal line20; preserve classifier body and unclosed timeout control. No new owner gate needed for that exact enforcement.",
+  "narrowing_recommendation": "Retain output_limited override and add only (managed and record['timed_out'] and status == 'pass') to convert discovered false passes to setup_failure.",
+  "reason": "An unconditional managed+timed_out override also converts existing behavior_failure from managed timeout/-15 with cancelling live worker into setup_failure. That changes already-failing final classifications without being necessary to the approved no-timeout-pass invariant.",
+  "required_regression_focus": [
+    "Both profiles reject complete managed success events with timed_out=True/exit0.",
+    "Both profiles preserve prior managed timeout/-15/cancelling-worker behavior_failure classification.",
+    "Unclosed timeout expected behavior_failure remains unchanged.",
+    "Output-limited override and incomplete-event rejection remain unchanged."
+  ],
+  "execution": "Static read-only inspection only; no draft inspection/test/native execution in this step.",
+  "status": "Await lead/worker adjustment and frozen review"
+}

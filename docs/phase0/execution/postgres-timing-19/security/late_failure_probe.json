@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "failed_marker": "loop_begin",
+      "pool_close_preserved": true,
+      "listener_close_preserved": true,
+      "thread_join_preserved": true,
+      "diagnostic_failure_observed": true
+    },
+    {
+      "failed_marker": "main_error",
+      "pool_close_preserved": true,
+      "listener_close_preserved": true,
+      "thread_join_preserved": true,
+      "diagnostic_failure_observed": true
+    },
+    {
+      "failed_marker": "close_begin",
+      "pool_close_preserved": true,
+      "listener_close_preserved": true,
+      "thread_join_preserved": true,
+      "diagnostic_failure_observed": true
+    },
+    {
+      "failed_marker": "close_end",
+      "pool_close_preserved": true,
+      "listener_close_preserved": true,
+      "thread_join_preserved": true,
+      "diagnostic_failure_observed": true
+    },
+    {
+      "failed_marker": "loop_exception",
+      "pool_close_preserved": true,
+      "listener_close_preserved": true,
+      "thread_join_preserved": true,
+      "diagnostic_failure_observed": true
+    },
+    {
+      "failed_marker": "loop_exit",
+      "pool_close_preserved": true,
+      "listener_close_preserved": true,
+      "thread_join_preserved": true,
+      "diagnostic_failure_observed": true
+    },
+    {
+      "failed_marker": "cleanup_end",
+      "pool_close_preserved": true,
+      "listener_close_preserved": true,
+      "thread_join_preserved": true,
+      "diagnostic_failure_observed": true
+    }
+  ]
+}

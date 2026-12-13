@@ -1,0 +1,146 @@
+test_failed_close_has_no_close_end_and_error_is_not_swallowed (__main__.ObserverTests.test_failed_close_has_no_close_end_and_error_is_not_swallowed) ... ERROR
+test_failed_proof_activation_identity_cannot_reach_listener (__main__.ObserverTests.test_failed_proof_activation_identity_cannot_reach_listener) ... ERROR
+test_hash_mismatch_rejects_before_module_execution (__main__.ObserverTests.test_hash_mismatch_rejects_before_module_execution) ... ERROR
+test_host_or_script_hash_failure_stops_before_source_load (__main__.ObserverTests.test_host_or_script_hash_failure_stops_before_source_load) ... ERROR
+test_insertions_restore_exact_text_and_ast (__main__.ObserverTests.test_insertions_restore_exact_text_and_ast) ... ERROR
+test_managed_close_stages_and_original_exception_propagation (__main__.ObserverTests.test_managed_close_stages_and_original_exception_propagation) ... ERROR
+test_missing_duplicate_or_changed_anchors_reject (__main__.ObserverTests.test_missing_duplicate_or_changed_anchors_reject) ... ERROR
+test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) ... ERROR
+test_recorder_failure_prevents_verification (__main__.ObserverTests.test_recorder_failure_prevents_verification) ... ERROR
+test_run_path_rejects_outside_existing_and_symlink (__main__.ObserverTests.test_run_path_rejects_outside_existing_and_symlink) ... ERROR
+test_source_change_rejected_before_instrumentation (__main__.ObserverTests.test_source_change_rejected_before_instrumentation) ... ERROR
+test_supervisor_keeps_three_second_deadline_and_resource_bounds (__main__.ObserverTests.test_supervisor_keeps_three_second_deadline_and_resource_bounds) ... ERROR
+
+======================================================================
+ERROR: test_failed_close_has_no_close_end_and_error_is_not_swallowed (__main__.ObserverTests.test_failed_close_has_no_close_end_and_error_is_not_swallowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 93, in test_failed_close_has_no_close_end_and_error_is_not_swallowed
+    stack,f=self.fixture(close_error=RuntimeError('close failed'))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 48, in fixture
+    pg = d.load_qualifier()
+         ^^^^^^^^^^^^^^^^
+AttributeError: module 'timing19' has no attribute 'load_qualifier'
+
+======================================================================
+ERROR: test_failed_proof_activation_identity_cannot_reach_listener (__main__.ObserverTests.test_failed_proof_activation_identity_cannot_reach_listener)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 75, in test_failed_proof_activation_identity_cannot_reach_listener
+    stack, f=self.fixture(failure)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 48, in fixture
+    pg = d.load_qualifier()
+         ^^^^^^^^^^^^^^^^
+AttributeError: module 'timing19' has no attribute 'load_qualifier'
+
+======================================================================
+ERROR: test_hash_mismatch_rejects_before_module_execution (__main__.ObserverTests.test_hash_mismatch_rejects_before_module_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 23, in test_hash_mismatch_rejects_before_module_execution
+    with patch.object(d, 'SOURCE_SHA', '0' * 64), patch('builtins.exec') as execute:
+  File "/usr/lib/python3.12/unittest/mock.py", line 1458, in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1431, in get_original
+    raise AttributeError(
+AttributeError: <module 'timing19' from '/tmp/raggard-pg-timing-19/worker/diagnostic.py'> does not have the attribute 'SOURCE_SHA'
+
+======================================================================
+ERROR: test_host_or_script_hash_failure_stops_before_source_load (__main__.ObserverTests.test_host_or_script_hash_failure_stops_before_source_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 137, in test_host_or_script_hash_failure_stops_before_source_load
+    with patch.object(d,'digest',side_effect=lambda p:'bad' if (p==d.HOST)==(target=='host') else ('a'*64 if target=='host' else d.HOST_SHA)),self.assertRaises(ValueError):
+  File "/usr/lib/python3.12/unittest/mock.py", line 1458, in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1431, in get_original
+    raise AttributeError(
+AttributeError: <module 'timing19' from '/tmp/raggard-pg-timing-19/worker/diagnostic.py'> does not have the attribute 'digest'
+
+======================================================================
+ERROR: test_insertions_restore_exact_text_and_ast (__main__.ObserverTests.test_insertions_restore_exact_text_and_ast)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 29, in test_insertions_restore_exact_text_and_ast
+    original, derived = d.instrument(RAW)
+                        ^^^^^^^^^^^^
+AttributeError: module 'timing19' has no attribute 'instrument'
+
+======================================================================
+ERROR: test_managed_close_stages_and_original_exception_propagation (__main__.ObserverTests.test_managed_close_stages_and_original_exception_propagation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 83, in test_managed_close_stages_and_original_exception_propagation
+    stack,f=self.fixture()
+            ^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 48, in fixture
+    pg = d.load_qualifier()
+         ^^^^^^^^^^^^^^^^
+AttributeError: module 'timing19' has no attribute 'load_qualifier'
+
+======================================================================
+ERROR: test_missing_duplicate_or_changed_anchors_reject (__main__.ObserverTests.test_missing_duplicate_or_changed_anchors_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 36, in test_missing_duplicate_or_changed_anchors_reject
+    original, _ = d.instrument(RAW)
+                  ^^^^^^^^^^^^
+AttributeError: module 'timing19' has no attribute 'instrument'
+
+======================================================================
+ERROR: test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 106, in test_missing_or_out_of_order_stage_cannot_be_complete
+    events=[{'stage':s,'monotonic_ns':i} for i,s in enumerate(d.FUNCTION_STAGES)]
+                                                              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'timing19' has no attribute 'FUNCTION_STAGES'
+
+======================================================================
+ERROR: test_recorder_failure_prevents_verification (__main__.ObserverTests.test_recorder_failure_prevents_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 100, in test_recorder_failure_prevents_verification
+    pg=d.load_qualifier();d.install(pg,RAW,Mock(side_effect=OSError('record')))
+       ^^^^^^^^^^^^^^^^
+AttributeError: module 'timing19' has no attribute 'load_qualifier'
+
+======================================================================
+ERROR: test_run_path_rejects_outside_existing_and_symlink (__main__.ObserverTests.test_run_path_rejects_outside_existing_and_symlink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 127, in test_run_path_rejects_outside_existing_and_symlink
+    with patch.object(d,'LAB',root):
+  File "/usr/lib/python3.12/unittest/mock.py", line 1458, in __enter__
+    original, local = self.get_original()
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1431, in get_original
+    raise AttributeError(
+AttributeError: <module 'timing19' from '/tmp/raggard-pg-timing-19/worker/diagnostic.py'> does not have the attribute 'LAB'
+
+======================================================================
+ERROR: test_source_change_rejected_before_instrumentation (__main__.ObserverTests.test_source_change_rejected_before_instrumentation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 45, in test_source_change_rejected_before_instrumentation
+    d.instrument(RAW.replace(b'timeout=0.5', b'timeout=5'))
+    ^^^^^^^^^^^^
+AttributeError: module 'timing19' has no attribute 'instrument'
+
+======================================================================
+ERROR: test_supervisor_keeps_three_second_deadline_and_resource_bounds (__main__.ObserverTests.test_supervisor_keeps_three_second_deadline_and_resource_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py", line 113, in test_supervisor_keeps_three_second_deadline_and_resource_bounds
+    pg=d.load_qualifier()
+       ^^^^^^^^^^^^^^^^
+AttributeError: module 'timing19' has no attribute 'load_qualifier'
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.004s
+
+FAILED (errors=12)

@@ -122,3 +122,11 @@ CORE-009/011/012 and HUB-024 receive [approved implementation and verification e
 ## RG-P0-PG-CREDENTIALS-18: source correction verified; qualification blocked
 
 CORE-009/011/012 and HUB-024 receive [reviewed two-site credential correction and pin evidence](../phase0/execution/postgres-credentials-18/REPORT.md). All167 affected tests, three preflights and six unchanged historical provenance cases pass. New normal candidate run matches12/13 expected classifications, then fails managed stalled close at unchanged3s; clean shutdown and SIGTERM143 pass. SIGINT is pending and causation remains unverified. No lookup-prevention, full dependency or requirement acceptance is inferred. OpenSpec remains4/17.
+
+## RG-P0-PG-TIMING-19: stage diagnostic complete, acceptance unchanged
+
+CORE-009/011/012 and HUB-024 receive [reviewed stage-timing evidence](../phase0/execution/postgres-timing-19/REPORT.md): 18 tests, seven independent recorder-failure checks, three killed mutations and one exact-source diagnostic under unchanged bounds. Close began 2.671705s after the first child marker and did not finish before the three-second supervisor terminated the child. This does not qualify managed close or prove prior failure causation. Canonical source and prior receipts remain unchanged. Owner decision on the proposed managed-candidate-only timing amendment is pending; OpenSpec remains 4/17.
+
+## RG-P0-PG-BUDGET-20: approved allowance and fresh qualification evidence
+
+CORE-009/011/012 and HUB-024 receive [approved implementation and verification evidence](../phase0/execution/postgres-budget-20/REPORT.md). All 173 affected regressions, three preflights, six historical provenance cases, 13 expected candidate observations and both signal-cleanup checks pass. Actual managed allowance is five seconds; other profile/mode child budgets remain three. Timeout false passes are rejected at the caller with the original classifier preserved. Current credential-correction qualification succeeds under the approved amendment; original failed/diagnostic receipts remain preserved. This does not close full requirements, async-flat or OpenSpec3.3; progress remains4/17.
