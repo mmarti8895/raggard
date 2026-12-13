@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Raggard · Interactive preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#resources" aria-label="Raggard resources"><span class="brand-mark" aria-hidden="true">r.</span>raggard<span class="brand-dot">/</span></a>
+    <div class="workspace"><span class="workspace-icon" aria-hidden="true">N</span><div>Northstar workspace<small>Sample organization</small></div><span class="sample-tag">DEMO</span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button data-view="resources" aria-current="page"><span aria-hidden="true">▤</span>Resources<span class="nav-count" id="source-count">5</span></button>
+      <button data-view="nodes"><span aria-hidden="true">◇</span>Context nodes<span class="nav-count">3</span></button>
+      <button data-view="approvals"><span aria-hidden="true">✓</span>Approvals<span class="nav-count" id="approval-count">2</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="preview-note"><span class="tiny-dot"></span> A space to try things<p>Explore the interface with synthetic data. Changes last until you refresh.</p><button class="text-button" id="reset">Reset demo <span aria-hidden="true">↺</span></button></div><div class="profile"><span class="avatar">JL</span><div>Jamie Lee<small>Demo administrator</small></div></div></div>
+  </aside>
+  <div class="shell">
+    <div class="preview-banner"><span><span class="tiny-dot"></span>Interactive preview <span class="separator">·</span> Sample data only</span><span class="banner-secondary">No live connections</span></div>
+    <main id="main" tabindex="-1">
+      <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <span id="breadcrumb-current">Resources</span></div>
+      <section id="resources-view" aria-labelledby="resources-title">
+        <header class="page-header"><div><div class="eyebrow">YOUR KNOWLEDGE, CONNECTED</div><h1 id="resources-title">Resources</h1><p>Bring your sources together. Keep their context in view.</p></div><button class="primary" id="add-source"><span aria-hidden="true">＋</span> Add source</button></header>
+        <div class="stats" aria-label="Resource summary"><div><span>Registered sources</span><strong id="total-stat">5</strong><small>In this sample workspace</small></div><div><span>Healthy sources</span><strong id="healthy-stat">3 <i class="tiny-dot"></i></strong><small>Ready for authorized reads</small></div><div><span>Needs attention</span><strong id="attention-stat">1 <i class="tiny-dot amber"></i></strong><small>Review source health</small></div><div><span>Sample records</span><strong id="records-stat">14,826</strong><small>Across registered sources</small></div></div>
+        <div class="section-header"><div><h2>Source library</h2><p>Read-only by default. Access is granted per context node.</p></div><span class="subtle-chip">SAMPLE WORKSPACE</span></div>
+        <div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Search resources</span><input id="search" type="search" placeholder="Search sources or owners…" autocomplete="off"></label><label class="filter"><span class="sr-only">Filter by status</span><select id="status-filter"><option value="all">All statuses</option><option value="Healthy">Healthy</option><option value="Needs attention">Needs attention</option><option value="Paused">Paused</option><option value="Draft">Draft</option></select></label><div class="layout-switch" role="group" aria-label="Resource layout"><button id="table-layout" aria-pressed="true"><span aria-hidden="true">☰</span>Table</button><button id="card-layout" aria-pressed="false"><span aria-hidden="true">▦</span>Cards</button></div></div>
+        <div id="resource-results"></div>
+        <div class="results-footer"><span id="result-count">Showing 5 sources</span><span id="layout-note">Table view · Built for scanning</span></div>
+        <aside class="quiet-note"><span aria-hidden="true">◈</span><div><strong>Connected does not mean shared.</strong><p>Sources are only available to context nodes with an explicit resource binding.</p></div></aside>
+      </section>
+      <section id="nodes-view" aria-labelledby="nodes-title" hidden><header class="page-header"><div><div class="eyebrow">FOCUSED, COMPOSABLE CONTEXT</div><h1 id="nodes-title">Context nodes</h1><p>Independent capabilities with explicit sources and versioned boundaries.</p></div><span class="pill healthy">3 sample definitions</span></header><div class="section-header"><div><h2>Node catalog</h2><p>Explore sample definitions, bindings, and operating limits.</p></div></div><div id="node-grid" class="card-grid"></div><aside class="quiet-note"><span aria-hidden="true">◇</span><div><strong>Scoped by design.</strong><p>Each definition lists its own resources. This preview does not execute models or publish nodes.</p></div></aside></section>
+      <section id="approvals-view" aria-labelledby="approvals-title" hidden><header class="page-header"><div><div class="eyebrow">HUMAN JUDGMENT, RECORDED</div><h1 id="approvals-title">Approvals</h1><p>Review the proposed change and capture a reason for your decision.</p></div><span class="subtle-chip">DEMO DECISIONS ONLY</span></header><div id="approval-list"></div><aside class="quiet-note"><span aria-hidden="true">✓</span><div><strong>Your decision stays in this preview.</strong><p>Approving a sample request changes its display only. No policies, permissions, or systems are changed.</p></div></aside></section>
+    </main>
+    <footer class="page-footer"><span>Raggard <span aria-hidden="true">/</span> Context, with boundaries.</span><span>Design preview · December 2026</span><button id="mobile-reset" class="text-button">Reset demo ↺</button></footer>
+  </div>
+  <div id="announcement" role="status" aria-live="polite" class="sr-only"></div>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="wizard" aria-labelledby="wizard-title"><div class="dialog-header"><div><div class="eyebrow">RESOURCE ONBOARDING</div><h2 id="wizard-title">Add a sample source</h2></div><button class="icon-button close-dialog" aria-label="Close onboarding">×</button></div><ol class="steps" aria-label="Onboarding progress"><li>1 <span>Connector</span></li><li>2 <span>Details</span></li><li>3 <span>Review</span></li></ol><form id="wizard-form" novalidate><div id="wizard-body" class="dialog-body"></div><div class="dialog-footer"><button type="button" class="secondary" id="wizard-cancel">Cancel</button><div class="button-row"><button type="button" class="secondary" id="wizard-back">Back</button><button type="submit" class="primary" id="wizard-next">Continue</button></div></div></form></dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-header"><div><div class="eyebrow" id="detail-eyebrow">RESOURCE DETAILS</div><h2 id="detail-title"></h2></div><button class="icon-button close-dialog" aria-label="Close details">×</button></div><div id="detail-body" class="dialog-body"></div><div id="detail-footer" class="dialog-footer"></div></dialog>
+  <dialog id="approval-dialog" aria-labelledby="decision-title"><div class="dialog-header"><div><div class="eyebrow">SAMPLE APPROVAL REQUEST</div><h2 id="decision-title">Review request</h2></div><button class="icon-button close-dialog" aria-label="Close approval review">×</button></div><form id="decision-form" novalidate><div id="decision-body" class="dialog-body"></div><div class="dialog-footer"><button class="secondary" type="button" id="decision-cancel">Cancel</button><button class="primary" type="submit">Record demo decision</button></div></form></dialog>
+</body>
+</html>

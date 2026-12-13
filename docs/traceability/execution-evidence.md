@@ -54,3 +54,11 @@ CORE-009/011/012 and HUB-024 receive [maintenance-02](../phase0/execution/mainte
 The [sqlite-vec notice proposal](../phase0/execution/sqlite-notice-04/REPORT.md) adds exact-wheel/source verification and12 passing verifier cases for CORE-009/011/012 and HUB-024. Independent review confirms the proposed two-text supplement; task2.3 remains pending because scope/provenance/native obligations, recipient delivery and owner distribution intent are unresolved. Missing embedded notices are not suppressed.
 
 [Compatibility reconciliation](../phase0/execution/compatibility-04/REPORT.md) adds fresh integrity checks of51 inputs,three fixture bindings and six historical logs for the same dependency requirements. MCP audience configuration and checkpoint namespace results remain historical bounded evidence; generated/vendor provenance, ingress, optional connectors and remaining runtime cases stay open. Task3.4 is not complete.
+
+## Generated wrapper source correspondence
+
+CORE-009/011/012 and HUB-024 receive [sqlite-provenance-05](../phase0/execution/sqlite-provenance-05/REPORT.md). Nine source-file and17 tree checks bind exact template correspondence to the selected wheel. The source config explicitly declares alternative MIT/Apache intent. Historical generator executable identity and output licensing remain separate unverified gates. Normal/optimized comparisons pass; changed-source rejection is observed. No product requirement or task2.3 completion is claimed. The [containment scope review](../phase0/execution/containment-scope-06/REPORT.md) preserves the host restriction without new runtime execution or acceptance.
+
+## RG-REVIEW-UI-01 — December 13, 2026
+
+[Evidence](../phase0/execution/review-ui-01/REPORT.md): CORE-009/CORE-011 evaluation guardrails hardened (bounded/pinned wheel inspection and bounded OAuth worker cancellation). RIH-01/SCN-01/WF-03 are illustrated only in a disposable synthetic UI; no production acceptance. 19 wheel + 62 OAuth + seven memory tests pass; planning retains all 170 requirements. Independent review and desktop/mobile browser evidence retained. OpenSpec 4/17 and RG-GATE-IMPLEMENT unchanged.

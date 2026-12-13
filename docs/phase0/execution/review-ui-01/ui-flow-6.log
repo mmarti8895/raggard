@@ -1,0 +1,78 @@
+[click] Clicked #mobile-reset → now at http://127.0.0.1:8765/
+
+[js] {
+  "sources": "5",
+  "approvals": "2"
+}
+
+[click] Clicked #add-source → now at http://127.0.0.1:8765/
+
+[click] Clicked #wizard-next → now at http://127.0.0.1:8765/
+
+[fill] Filled #source-name
+
+[js] <img src=x onerror=alert(1)>
+
+[click] Clicked #wizard-next → now at http://127.0.0.1:8765/
+
+[click] Clicked #wizard-next → now at http://127.0.0.1:8765/
+
+[js] {
+  "literal": true,
+  "images": 0
+}
+
+[click] Clicked [data-view="approvals"] → now at http://127.0.0.1:8765/
+
+[click] Clicked [aria-label="Review Temporary exception for sample asset"] → now at http://127.0.0.1:8765/
+
+[fill] Filled #decision-reason
+
+[js] {
+  "reason": "Declined in demo pending more evidence.",
+  "decision": "Decline"
+}
+
+[click] Clicked #decision-form button[type="submit"] → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources"
+    @e4 [button] "Context nodes"
+    @e5 [button] "Approvals"
+      @e6 [button] "Review Publish policy review v0.4.0": Review request
+      @e7 [button] "View decision for Temporary exception for sample asset": View decision
+  @e8 [button] "Reset demo ↺"
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "◇"
+@c5 [cursor:pointer] "✓"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[click] Clicked #mobile-reset → now at http://127.0.0.1:8765/
+
+[viewport] Viewport set to 1440x1000
+
+[console] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+(no console errors)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[network] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+GET http://127.0.0.1:8765/ → 200 (9ms, 8149B)
+GET http://127.0.0.1:8765/styles.css → 200 (3ms, 16880B)
+GET http://127.0.0.1:8765/app.js → 200 (126ms, 26517B)
+GET http://127.0.0.1:8765/ → 200 (2ms, 8218B)
+GET http://127.0.0.1:8765/styles.css → 200 (3ms, 16978B)
+GET http://127.0.0.1:8765/app.js → 200 (2ms, 26590B)
+GET http://127.0.0.1:8765/ → 200 (3ms, ?B)
+GET http://127.0.0.1:8765/styles.css → 304 (3ms, ?B)
+GET http://127.0.0.1:8765/app.js → 200 (10ms, 26602B)
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[screenshot] Screenshot saved (viewport): /home/mars/Desktop/projects/raggard/docs/phase0/execution/review-ui-01/screenshots/final-preview.png

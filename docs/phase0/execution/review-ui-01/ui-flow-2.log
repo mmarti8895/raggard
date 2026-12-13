@@ -1,0 +1,454 @@
+[click] Clicked #wizard-next → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources 5"
+    @e4 [button] "Context nodes 3"
+    @e5 [button] "Approvals 2"
+  @e6 [button] "Reset demo"
+    @e7 [button] "Add source"
+    @e8 [searchbox] "Search resources"
+    @e9 [combobox] "Filter by status"
+      @e10 [option] "All statuses" [selected]
+      @e11 [option] "Healthy"
+      @e12 [option] "Needs attention"
+      @e13 [option] "Paused"
+      @e14 [option] "Draft"
+      @e15 [button] "Table"
+      @e16 [button] "Cards" [pressed]
+      @e17 [button] "View Security playbooks details": View source details ↗
+      @e18 [button] "View Asset inventory details": View source details ↗
+      @e19 [button] "View Incident archive details": View source details ↗
+      @e20 [button] "View Policy handbook details": View source details ↗
+      @e21 [button] "View Service catalog details": View source details ↗
+  @e22 [button] "Close onboarding": ×
+  @e23 [textbox] "Source name"
+  @e24 [combobox] "Owner"
+    @e25 [option] "Security team" [selected]
+    @e26 [option] "Platform team"
+    @e27 [option] "Governance team"
+  @e28 [combobox] "Preferred access mode"
+    @e29 [option] "Indexed" [selected]
+    @e30 [option] "Live read"
+  @e31 [button] "Cancel"
+  @e32 [button] "Back"
+  @e33 [button] "Continue"
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "5"
+@c5 [cursor:pointer] "◇"
+@c6 [cursor:pointer] "3"
+@c7 [cursor:pointer] "✓"
+@c8 [cursor:pointer] "2"
+@c9 [cursor:pointer] "↺"
+@c10 [cursor:pointer] "＋"
+@c11 [cursor:pointer] "☰"
+@c12 [cursor:pointer] "▦"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[click] Clicked #wizard-next → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+@e2 [complementary]
+  @e3 [link] "Raggard resources"
+    @e4 [text]: raggard /
+  @e5 [text]: Northstar workspace Sample organization DEMO WORKSPACE
+  @e6 [navigation] "Main navigation"
+    @e7 [button] "Resources 5"
+    @e8 [button] "Context nodes 3"
+    @e9 [button] "Approvals 2"
+  @e10 [text]: A space to try things
+  @e11 [paragraph]: Explore the interface with synthetic data. Changes last until you refresh.
+  @e12 [button] "Reset demo"
+  @e13 [text]: JL Jamie Lee Demo administrator
+@e14 [text]: Interactive preview · Sample data only No live connections
+@e15 [main]
+  @e16 [text]: Workspace Resources
+  @e17 [region] "Resources"
+    @e18 [text]: YOUR KNOWLEDGE, CONNECTED
+    @e19 [heading] "Resources" [level=1]
+    @e20 [paragraph]: Bring your sources together. Keep their context in view.
+    @e21 [button] "Add source"
+    @e22 [text]: Registered sources
+    @e23 [strong]: "5"
+    @e24 [text]: In this sample workspace Healthy sources
+    @e25 [strong]: "3"
+    @e26 [text]: Ready for authorized reads Needs attention
+    @e27 [strong]: "1"
+    @e28 [text]: Review source health Sample records
+    @e29 [strong]: 14,826
+    @e30 [text]: Across registered sources
+    @e31 [heading] "Source library" [level=2]
+    @e32 [paragraph]: Read-only by default. Access is granted per context node.
+    @e33 [text]: SAMPLE WORKSPACE Search resources
+    @e34 [searchbox] "Search resources"
+    @e35 [text]: Filter by status
+    @e36 [combobox] "Filter by status"
+      @e37 [option] "All statuses" [selected]
+      @e38 [option] "Healthy"
+      @e39 [option] "Needs attention"
+      @e40 [option] "Paused"
+      @e41 [option] "Draft"
+    @e42 [group] "Resource layout"
+      @e43 [button] "Table"
+      @e44 [button] "Cards" [pressed]
+    @e45 [article]
+      @e46 [text]: Healthy Indexed
+      @e47 [strong]: Security playbooks
+      @e48 [text]: Git repository
+      @e49 [term]: Records
+      @e50 [definition]: "248"
+      @e51 [term]: Last updated
+      @e52 [definition]: 2 minutes ago
+      @e53 [term]: Owner
+      @e54 [definition]: Security team
+      @e55 [term]: Permission
+      @e56 [definition]: Read only
+      @e57 [button] "View Security playbooks details": View source details ↗
+    @e58 [article]
+      @e59 [text]: Healthy Live read
+      @e60 [strong]: Asset inventory
+      @e61 [text]: PostgreSQL
+      @e62 [term]: Records
+      @e63 [definition]: 12,480
+      @e64 [term]: Last updated
+      @e65 [definition]: 8 minutes ago
+      @e66 [term]: Owner
+      @e67 [definition]: Platform team
+      @e68 [term]: Permission
+      @e69 [definition]: Read only
+      @e70 [button] "View Asset inventory details": View source details ↗
+    @e71 [article]
+      @e72 [text]: Healthy Indexed
+      @e73 [strong]: Incident archive
+      @e74 [text]: Object storage
+      @e75 [term]: Records
+      @e76 [definition]: 1,846
+      @e77 [term]: Last updated
+      @e78 [definition]: 24 minutes ago
+      @e79 [term]: Owner
+      @e80 [definition]: Security team
+      @e81 [term]: Permission
+      @e82 [definition]: Read only
+      @e83 [button] "View Incident archive details": View source details ↗
+    @e84 [article]
+      @e85 [text]: Needs attention Indexed
+      @e86 [strong]: Policy handbook
+      @e87 [text]: Local files
+      @e88 [term]: Records
+      @e89 [definition]: "164"
+      @e90 [term]: Last updated
+      @e91 [definition]: 3 hours ago
+      @e92 [term]: Owner
+      @e93 [definition]: Governance team
+      @e94 [term]: Permission
+      @e95 [definition]: Read only
+      @e96 [button] "View Policy handbook details": View source details ↗
+    @e97 [article]
+      @e98 [text]: Paused Live read
+      @e99 [strong]: Service catalog
+      @e100 [text]: HTTP API
+      @e101 [term]: Records
+      @e102 [definition]: "88"
+      @e103 [term]: Last updated
+      @e104 [definition]: Yesterday
+      @e105 [term]: Owner
+      @e106 [definition]: Platform team
+      @e107 [term]: Permission
+      @e108 [definition]: Read only
+      @e109 [button] "View Service catalog details": View source details ↗
+    @e110 [text]: Showing 5 of 5 sources Card view · More room for each source
+    @e111 [complementary]
+      @e112 [strong]: Connected does not mean shared.
+      @e113 [paragraph]: Sources are only available to context nodes with an explicit resource binding.
+@e114 [contentinfo]: Raggard Context, with boundaries. Design preview · December 2026
+@e115 [status]: Card view selected.
+@e116 [dialog] "Add a sample source"
+  @e117 [text]: RESOURCE ONBOARDING
+  @e118 [heading] "Add a sample source" [level=2]
+  @e119 [button] "Close onboarding": ×
+  @e120 [list] "Onboarding progress"
+    @e121 [listitem]: 1 Connector
+    @e122 [listitem]: 2 Details
+    @e123 [listitem]: 3 Review
+  @e124 [alert]
+    @e125 [strong]: There is a problem
+    @e126 [link] "Enter a source name with at least 2 characters."
+  @e127 [paragraph]: Give your sample source a recognizable name. No credentials or network details are needed.
+  @e128 [text]: Source name Required. 2–60 characters. Use a sample name only.
+  @e129 [textbox] "Source name" [invalid]
+  @e130 [paragraph]: Enter a source name with at least 2 characters.
+  @e131 [text]: Owner
+  @e132 [combobox] "Owner"
+    @e133 [option] "Security team" [selected]
+    @e134 [option] "Platform team"
+    @e135 [option] "Governance team"
+  @e136 [text]: Preferred access mode
+  @e137 [combobox] "Preferred access mode"
+    @e138 [option] "Indexed" [selected]
+    @e139 [option] "Live read"
+  @e140 [text]: This preference is illustrative. Actual capabilities require connector validation.
+  @e141 [button] "Cancel"
+  @e142 [button] "Back"
+  @e143 [button] "Continue"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[js] error-summary
+
+[fill] Filled #source-name
+
+[js] Engineering handbook
+
+[click] Clicked #wizard-next → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+@e2 [complementary]
+  @e3 [link] "Raggard resources"
+    @e4 [text]: raggard /
+  @e5 [text]: Northstar workspace Sample organization DEMO WORKSPACE
+  @e6 [navigation] "Main navigation"
+    @e7 [button] "Resources 5"
+    @e8 [button] "Context nodes 3"
+    @e9 [button] "Approvals 2"
+  @e10 [text]: A space to try things
+  @e11 [paragraph]: Explore the interface with synthetic data. Changes last until you refresh.
+  @e12 [button] "Reset demo"
+  @e13 [text]: JL Jamie Lee Demo administrator
+@e14 [text]: Interactive preview · Sample data only No live connections
+@e15 [main]
+  @e16 [text]: Workspace Resources
+  @e17 [region] "Resources"
+    @e18 [text]: YOUR KNOWLEDGE, CONNECTED
+    @e19 [heading] "Resources" [level=1]
+    @e20 [paragraph]: Bring your sources together. Keep their context in view.
+    @e21 [button] "Add source"
+    @e22 [text]: Registered sources
+    @e23 [strong]: "5"
+    @e24 [text]: In this sample workspace Healthy sources
+    @e25 [strong]: "3"
+    @e26 [text]: Ready for authorized reads Needs attention
+    @e27 [strong]: "1"
+    @e28 [text]: Review source health Sample records
+    @e29 [strong]: 14,826
+    @e30 [text]: Across registered sources
+    @e31 [heading] "Source library" [level=2]
+    @e32 [paragraph]: Read-only by default. Access is granted per context node.
+    @e33 [text]: SAMPLE WORKSPACE Search resources
+    @e34 [searchbox] "Search resources"
+    @e35 [text]: Filter by status
+    @e36 [combobox] "Filter by status"
+      @e37 [option] "All statuses" [selected]
+      @e38 [option] "Healthy"
+      @e39 [option] "Needs attention"
+      @e40 [option] "Paused"
+      @e41 [option] "Draft"
+    @e42 [group] "Resource layout"
+      @e43 [button] "Table"
+      @e44 [button] "Cards" [pressed]
+    @e45 [article]
+      @e46 [text]: Healthy Indexed
+      @e47 [strong]: Security playbooks
+      @e48 [text]: Git repository
+      @e49 [term]: Records
+      @e50 [definition]: "248"
+      @e51 [term]: Last updated
+      @e52 [definition]: 2 minutes ago
+      @e53 [term]: Owner
+      @e54 [definition]: Security team
+      @e55 [term]: Permission
+      @e56 [definition]: Read only
+      @e57 [button] "View Security playbooks details": View source details ↗
+    @e58 [article]
+      @e59 [text]: Healthy Live read
+      @e60 [strong]: Asset inventory
+      @e61 [text]: PostgreSQL
+      @e62 [term]: Records
+      @e63 [definition]: 12,480
+      @e64 [term]: Last updated
+      @e65 [definition]: 8 minutes ago
+      @e66 [term]: Owner
+      @e67 [definition]: Platform team
+      @e68 [term]: Permission
+      @e69 [definition]: Read only
+      @e70 [button] "View Asset inventory details": View source details ↗
+    @e71 [article]
+      @e72 [text]: Healthy Indexed
+      @e73 [strong]: Incident archive
+      @e74 [text]: Object storage
+      @e75 [term]: Records
+      @e76 [definition]: 1,846
+      @e77 [term]: Last updated
+      @e78 [definition]: 24 minutes ago
+      @e79 [term]: Owner
+      @e80 [definition]: Security team
+      @e81 [term]: Permission
+      @e82 [definition]: Read only
+      @e83 [button] "View Incident archive details": View source details ↗
+    @e84 [article]
+      @e85 [text]: Needs attention Indexed
+      @e86 [strong]: Policy handbook
+      @e87 [text]: Local files
+      @e88 [term]: Records
+      @e89 [definition]: "164"
+      @e90 [term]: Last updated
+      @e91 [definition]: 3 hours ago
+      @e92 [term]: Owner
+      @e93 [definition]: Governance team
+      @e94 [term]: Permission
+      @e95 [definition]: Read only
+      @e96 [button] "View Policy handbook details": View source details ↗
+    @e97 [article]
+      @e98 [text]: Paused Live read
+      @e99 [strong]: Service catalog
+      @e100 [text]: HTTP API
+      @e101 [term]: Records
+      @e102 [definition]: "88"
+      @e103 [term]: Last updated
+      @e104 [definition]: Yesterday
+      @e105 [term]: Owner
+      @e106 [definition]: Platform team
+      @e107 [term]: Permission
+      @e108 [definition]: Read only
+      @e109 [button] "View Service catalog details": View source details ↗
+    @e110 [text]: Showing 5 of 5 sources Card view · More room for each source
+    @e111 [complementary]
+      @e112 [strong]: Connected does not mean shared.
+      @e113 [paragraph]: Sources are only available to context nodes with an explicit resource binding.
+@e114 [contentinfo]: Raggard Context, with boundaries. Design preview · December 2026
+@e115 [status]: Card view selected.
+@e116 [dialog] "Add a sample source"
+  @e117 [text]: RESOURCE ONBOARDING
+  @e118 [heading] "Add a sample source" [level=2]
+  @e119 [button] "Close onboarding": ×
+  @e120 [list] "Onboarding progress"
+    @e121 [listitem]: 1 Connector
+    @e122 [listitem]: 2 Details
+    @e123 [listitem]: 3 Review
+  @e124 [paragraph]: Review the sample configuration. Your source will appear as a draft with no records or context node access.
+  @e125 [term]: Source name
+  @e126 [definition]: Engineering handbook
+  @e127 [term]: Connector
+  @e128 [definition]: Local files
+  @e129 [term]: Owner
+  @e130 [definition]: Security team
+  @e131 [term]: Preferred access
+  @e132 [definition]: Indexed
+  @e133 [term]: Permissions
+  @e134 [definition]: Read only
+  @e135 [term]: Node access
+  @e136 [definition]: None. Explicit binding required.
+  @e137 [term]: Initial state
+  @e138 [definition]: Draft · Not connected
+  @e139 [text]: Creating this draft only changes the sample list in your browser. Nothing is saved after refresh or sent to a server.
+  @e140 [button] "Cancel"
+  @e141 [button] "Back"
+  @e142 [button] "Create demo draft"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[screenshot] Screenshot saved: /home/mars/Desktop/projects/raggard/docs/phase0/execution/review-ui-01/screenshots/onboarding-review.png
+
+[click] Clicked #wizard-next → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources 6"
+    @e4 [button] "Context nodes 3"
+    @e5 [button] "Approvals 2"
+  @e6 [button] "Reset demo"
+    @e7 [button] "Add source"
+    @e8 [searchbox] "Search resources"
+    @e9 [combobox] "Filter by status"
+      @e10 [option] "All statuses" [selected]
+      @e11 [option] "Healthy"
+      @e12 [option] "Needs attention"
+      @e13 [option] "Paused"
+      @e14 [option] "Draft"
+      @e15 [button] "Table"
+      @e16 [button] "Cards" [pressed]
+      @e17 [button] "View Security playbooks details": View source details ↗
+      @e18 [button] "View Asset inventory details": View source details ↗
+      @e19 [button] "View Incident archive details": View source details ↗
+      @e20 [button] "View Policy handbook details": View source details ↗
+      @e21 [button] "View Service catalog details": View source details ↗
+      @e22 [button] "View Engineering handbook details": View source details ↗
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "6"
+@c5 [cursor:pointer] "◇"
+@c6 [cursor:pointer] "3"
+@c7 [cursor:pointer] "✓"
+@c8 [cursor:pointer] "2"
+@c9 [cursor:pointer] "↺"
+@c10 [cursor:pointer] "＋"
+@c11 [cursor:pointer] "☰"
+@c12 [cursor:pointer] "▦"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---
+
+[js] {
+  "focus": "add-source",
+  "count": "6"
+}
+
+[click] Clicked [aria-label="View Security playbooks details"] → now at http://127.0.0.1:8765/
+
+[snapshot] --- BEGIN UNTRUSTED EXTERNAL CONTENT (source: http://127.0.0.1:8765/) ---
+--- BEGIN UNTRUSTED EXTERNAL C​ONTENT (source: http://127.0.0.1:8765/) ---
+@e1 [link] "Skip to content"
+  @e2 [link] "Raggard resources"
+    @e3 [button] "Resources 6"
+    @e4 [button] "Context nodes 3"
+    @e5 [button] "Approvals 2"
+  @e6 [button] "Reset demo"
+    @e7 [button] "Add source"
+    @e8 [searchbox] "Search resources"
+    @e9 [combobox] "Filter by status"
+      @e10 [option] "All statuses" [selected]
+      @e11 [option] "Healthy"
+      @e12 [option] "Needs attention"
+      @e13 [option] "Paused"
+      @e14 [option] "Draft"
+      @e15 [button] "Table"
+      @e16 [button] "Cards" [pressed]
+      @e17 [button] "View Security playbooks details": View source details ↗
+      @e18 [button] "View Asset inventory details": View source details ↗
+      @e19 [button] "View Incident archive details": View source details ↗
+      @e20 [button] "View Policy handbook details": View source details ↗
+      @e21 [button] "View Service catalog details": View source details ↗
+      @e22 [button] "View Engineering handbook details": View source details ↗
+  @e23 [button] "Close details": ×
+  @e24 [button] "Close"
+  @e25 [button] "Pause in demo"
+
+── cursor-interactive (not in ARIA tree) ──
+@c1 [cursor:pointer] "r."
+@c2 [cursor:pointer] "/"
+@c3 [cursor:pointer] "▤"
+@c4 [cursor:pointer] "6"
+@c5 [cursor:pointer] "◇"
+@c6 [cursor:pointer] "3"
+@c7 [cursor:pointer] "✓"
+@c8 [cursor:pointer] "2"
+@c9 [cursor:pointer] "↺"
+@c10 [cursor:pointer] "＋"
+@c11 [cursor:pointer] "☰"
+@c12 [cursor:pointer] "▦"
+--- END UNTRUSTED EXTERNAL C​ONTENT ---
+--- END UNTRUSTED EXTERNAL CONTENT ---

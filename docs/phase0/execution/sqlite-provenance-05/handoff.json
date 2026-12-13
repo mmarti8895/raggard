@@ -1,0 +1,38 @@
+{
+  "at_utc": "2026-12-13T16:03:19.271167+00:00",
+  "change": "rg-p0-deps",
+  "schema": "spec-driven",
+  "progress": {
+    "complete": 4,
+    "total": 17,
+    "remaining": 13
+  },
+  "openspec_tasks_completed_this_run": [],
+  "verified_partial_work": [
+    "2.3 exact generated initializer source correspondence and package-level alternative-license declaration",
+    "3.1 read-only scope review preserving host rejection and missing runtime prerequisites"
+  ],
+  "pause_reason": "Task2.3 retains unresolved generator/output licensing and historical build identity; owner distribution intent is still unanswered. Tasks3.1/3.2 lack accepted executable scope/runtime prerequisites.",
+  "other_independent_engineering_remains": true,
+  "next_actions": [
+    "Record owner distribution target when provided: evaluation-only, hosted service or installable software; no publishing permission inferred",
+    "Resolve generated-output licensing scope and historical executable provenance with authoritative evidence; do not infer either from template equality",
+    "Complete native notice and delivery review for2.3/2.4",
+    "For3.1, conduct exact static caller coverage within the documented boundary before defining a separate permitted runtime unit",
+    "For3.3, review the proposedADR0008 qualification manifest/contract change before adapting old pinned16.15tests"
+  ],
+  "invariants": [
+    "Paid evaluation spending remains$0; no new login or model call without billing confirmation",
+    "Rejected serialized-key experiment must not be retried through another tool",
+    "Product caching and recursion remain disabled",
+    "RG-P0-DEPS and downstream gates remainblocked;RG-GATE-IMPLEMENTclosed",
+    "No push,merge,deploy,publish"
+  ],
+  "evidence": [
+    "REPORT.md",
+    "independent-review.md",
+    "research/verification-runs.json",
+    "validation.json",
+    "../containment-scope-06/REPORT.md"
+  ]
+}

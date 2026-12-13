@@ -1,0 +1,24 @@
+test_archive_traversal_member_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_archive_traversal_member_rejected) ... ok
+test_compressed_tag_expansion_is_rejected_before_exhausting_memory (test_inspect_python_artifacts.ArtifactCliTests.test_compressed_tag_expansion_is_rejected_before_exhausting_memory) ... ok
+test_compressed_tags_match_filename_with_combined_or_separate_headers (test_inspect_python_artifacts.ArtifactCliTests.test_compressed_tags_match_filename_with_combined_or_separate_headers) ... ok
+test_corrupt_bytes_rejected_even_with_optimization (test_inspect_python_artifacts.ArtifactCliTests.test_corrupt_bytes_rejected_even_with_optimization) ... ok
+test_declared_licence_spelling_is_collected (test_inspect_python_artifacts.ArtifactCliTests.test_declared_licence_spelling_is_collected) ... ok
+test_declared_license_path_is_collected_without_filename_heuristics (test_inspect_python_artifacts.ArtifactCliTests.test_declared_license_path_is_collected_without_filename_heuristics) ... ok
+test_empty_compressed_tag_component_is_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_empty_compressed_tag_component_is_rejected) ... ok
+test_explicit_invalid_selection_never_disables_pin_validation (test_inspect_python_artifacts.ArtifactCliTests.test_explicit_invalid_selection_never_disables_pin_validation) ... ok
+test_internal_record_mismatch_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_internal_record_mismatch_rejected) ... ok
+test_mismatched_package_name_rejected_even_with_optimization (test_inspect_python_artifacts.ArtifactCliTests.test_mismatched_package_name_rejected_even_with_optimization) ... ok
+test_mismatched_version_rejected_even_with_optimization (test_inspect_python_artifacts.ArtifactCliTests.test_mismatched_version_rejected_even_with_optimization) ... ok
+test_missing_license_evidence_stays_unresolved (test_inspect_python_artifacts.ArtifactCliTests.test_missing_license_evidence_stays_unresolved) ... ok
+test_missing_record_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_missing_record_rejected) ... ok
+test_missing_wheel_metadata_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_missing_wheel_metadata_rejected) ... ok
+test_selected_pin_mismatches_are_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_selected_pin_mismatches_are_rejected) ... ok
+test_selected_pin_positive_control (test_inspect_python_artifacts.ArtifactCliTests.test_selected_pin_positive_control) ... ok
+test_unsupported_wheel_version_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_unsupported_wheel_version_rejected) ... ok
+test_valid_artifact_positive_control_without_import (test_inspect_python_artifacts.ArtifactCliTests.test_valid_artifact_positive_control_without_import) ... ok
+test_wheel_tag_mismatch_rejected (test_inspect_python_artifacts.ArtifactCliTests.test_wheel_tag_mismatch_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 6.408s
+
+OK
