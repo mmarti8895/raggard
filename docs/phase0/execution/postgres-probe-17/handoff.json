@@ -1,0 +1,23 @@
+{
+  "change": "rg-p0-deps",
+  "schema": "spec-driven",
+  "complete": 4,
+  "total": 17,
+  "bounded_tasks_done": [
+    "RG-P0-PG-INDEX-14",
+    "RG-P0-PG-PROBE-17"
+  ],
+  "qualification_observation_status": "observations_complete_with_dependency_finding",
+  "raw_bind_denial_retained": true,
+  "all_actual_binds_denied": true,
+  "signals": {
+    "SIGTERM": 143,
+    "SIGINT": 130,
+    "forced_kill": false,
+    "fallback": false
+  },
+  "functional_index_acceptance": "withheld: async-flat finding",
+  "next_task": "RG-P0-PG-CREDENTIALS-18",
+  "next_status": "in_progress; scratch-only worker, lead full pin ownership",
+  "paid_spend_usd": 0
+}

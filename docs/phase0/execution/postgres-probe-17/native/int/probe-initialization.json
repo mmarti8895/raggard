@@ -1,0 +1,162 @@
+{
+  "allowed": [
+    {
+      "event": "subprocess.Popen",
+      "executable": "/sbin/ldconfig",
+      "argv": [
+        "/sbin/ldconfig",
+        "-p"
+      ]
+    },
+    {
+      "event": "subprocess.Popen",
+      "executable": "/usr/bin/gcc",
+      "argv": [
+        "/usr/bin/gcc",
+        "-Wl,-t",
+        "-o",
+        "/tmp/tmpjxw7mbx5",
+        "-lpq"
+      ]
+    },
+    {
+      "event": "subprocess.Popen",
+      "executable": "ld",
+      "argv": [
+        "ld",
+        "-t",
+        "-L",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu",
+        "-o",
+        "/dev/null",
+        "-lpq"
+      ]
+    },
+    {
+      "event": "subprocess.Popen",
+      "executable": "/usr/bin/objdump",
+      "argv": [
+        "/usr/bin/objdump",
+        "-p",
+        "-j",
+        ".dynamic",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so"
+      ]
+    },
+    {
+      "event": "subprocess.Popen",
+      "executable": "/sbin/ldconfig",
+      "argv": [
+        "/sbin/ldconfig",
+        "-p"
+      ]
+    }
+  ],
+  "violations": [
+    "socket.bind"
+  ],
+  "bind_events": [
+    {
+      "family": "AF_INET6",
+      "address": "::1",
+      "port_zero": true,
+      "stage": "probe_initialization",
+      "frames": [
+        {
+          "file": "site/urllib3/util/connection.py",
+          "line": 127,
+          "function": "_has_ipv6"
+        },
+        {
+          "file": "site/urllib3/util/connection.py",
+          "line": 137,
+          "function": "<module>"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap_external",
+          "line": 995,
+          "function": "exec_module"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "site/urllib3/util/__init__.py",
+          "line": 4,
+          "function": "<module>"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap_external",
+          "line": 995,
+          "function": "exec_module"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1310,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1360,
+          "function": "_find_and_load"
+        }
+      ],
+      "frames_overflow": true,
+      "probe_shape": true
+    }
+  ],
+  "bind_events_overflow": false,
+  "bind_capture_failed": false,
+  "probe_initialization": {
+    "state": "COMPLETE",
+    "disposition": "expected_denied",
+    "module": "urllib3.util.connection",
+    "source": "site/urllib3/util/connection.py",
+    "source_sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+    "has_ipv6": false,
+    "bind_event_index": 0
+  },
+  "limitation": "Python audit cannot mediate native libpq socket operations; DSN fixed to owned Unix socket. Frame names are diagnostic metadata, not authenticated code identity."
+}

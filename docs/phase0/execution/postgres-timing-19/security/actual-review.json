@@ -1,0 +1,57 @@
+{
+  "task": "RG-P0-PG-TIMING-19",
+  "audit_status": "PASS",
+  "qualification_acceptance": "not_evaluated",
+  "source_bindings_verified": {
+    "qualifier_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+    "host_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "observer_sha256": "af044f551ba409a6df2097aa06527aefc9559ad2dc204fb78552dc9f4f8f79f7",
+    "original_function_sha256": "386dbe5893edba94955818c1473ab392b5a2983180c726dedda544ed42a4f210",
+    "derived_function_sha256": "a076ce042943b2de85e8a9928730ba57368f71b9384c112c9045aca989205ae7",
+    "exact_strip_parity": true
+  },
+  "raw_files": {
+    "result.json": "b9224df7c5a275c1c0d65afaff879b809c13d3537736f8ee4858eab6d31711d0",
+    "probe.json": "67b490f25834ca3d1b556439609337c717c02ae1c62a0af384aec372b7112172",
+    "probe.stdout": "36ea43f73319a52a98739e125d8dfb63e2bd4df1f88a65c093a7689c106dffd1",
+    "probe.stderr": "962ec790618cd34ea9c1d9c495ae0388fed321c6546631989e0d20729176e8c0"
+  },
+  "controls": "Reviewed original process() total3s pre-spawn supervisor and prlimit flags preserved; clean pinned host/source/observer matched. No source or artifact amendment.",
+  "observation": {
+    "child_exit_code": -15,
+    "timed_out": true,
+    "supervisor_seconds": 3.035,
+    "last_stage": "close_begin",
+    "function_complete": false,
+    "stage_seconds": {
+      "verify": 2.194671716,
+      "activate": 0.351857338,
+      "imports": 0.027171054,
+      "identity": 0.001310073
+    },
+    "close_begin_seconds_after_child_start": 2.671705199,
+    "nominal_remaining_seconds_upper_bound": 0.3282948010000002,
+    "nominal_remaining_explanation": "Parent3s timer begins before child_start; exact offset unavailable. Upper bound is arithmetic, not a measured remaining deadline.",
+    "socket_path_present": true,
+    "socket_path_is_socket": true,
+    "kernel_socket_present": false,
+    "cleanup_scope": "Original supervisor waited for child; exact socket state only. No independent whole-process-group census."
+  },
+  "supported_conclusions": [
+    "In this instrumented run verification and activation consumed approximately2.546529054s combined; managed close was reached2.671705199s after first child marker.",
+    "At most0.328294801s of the nominal3s budget remained when close began, less than its configured0.5s grace. The actual kill/readiness timestamps are not recorded.",
+    "No close-end/loop-exit/cleanup-end event was observed before deadline termination.",
+    "Original supervisor reaped its child; a filesystem socket node remained and no matching kernel socket was reported at receipt collection."
+  ],
+  "not_established": [
+    "Exact original Credentials18 cause or counterfactual timing without instrumentation.",
+    "Whether managed close or loop teardown would finish with more time.",
+    "That5s is sufficient or statistically reliable.",
+    "Calibrated timestamp/logging/bootstrap overhead or exact parent/child start offset.",
+    "Whole-process-group absence or complete filesystem cleanup.",
+    "Qualification/dependency acceptance."
+  ],
+  "reviewer_actions": "Read-only JSON/source/hash/AST arithmetic audit; no further execution, selected imports, native code, credentials or repository edits.",
+  "copied_raw_files_verified": 4,
+  "measurements_json_matches_raw_math": true
+}

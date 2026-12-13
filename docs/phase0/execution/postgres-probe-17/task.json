@@ -1,0 +1,51 @@
+{
+  "id": "RG-P0-PG-PROBE-17",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-BIND-16"
+  ],
+  "status": "done",
+  "scope": [
+    "Implement only owner-approved PROPOSED-CONTRACT.md",
+    "Behavioral TDD, independent review, source pins and exact-input verification"
+  ],
+  "non_goals": [
+    "No permitted bind, model call, vendor patch, upgrade, general sandbox claim or production acceptance"
+  ],
+  "ownership": {
+    "worker": "Scratch-only index.py and test_index.py implementation/red-green",
+    "lead": "Repository integration, observer pin, execution and persistent evidence",
+    "reviewers": "Read-only independent security/test/actual evidence review"
+  },
+  "acceptance_criteria": [
+    "Owner approval recorded against exact proposal digest before implementation",
+    "All bind operations remain denied and raw violation facts retained",
+    "All negative classification and finalization cases pass independent review",
+    "Normal native prerequisite and applicable interruption checks observed without acceptance overstatement"
+  ],
+  "verification_commands": [
+    "Focused behavioral red/green and existing index regression suite",
+    "Independent code/security/test audit",
+    "Reviewed fresh index preflight/native run and then interruption checks only after normal prerequisite",
+    "Planning/OpenSpec/whitespace checks"
+  ],
+  "completion_evidence": [
+    "approval.json",
+    "REPORT.md",
+    "source-receipt.json",
+    "commands.json",
+    "worker/audit-additions-report.json",
+    "test-audit/final-report.json",
+    "security-final/final-pin-review.json",
+    "native-receipt.json",
+    "live-review/report.json"
+  ],
+  "approval_evidence": "approval.json"
+}

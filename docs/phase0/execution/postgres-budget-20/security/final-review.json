@@ -1,0 +1,37 @@
+{
+  "task": "RG-P0-PG-BUDGET-20",
+  "pr_type": "application",
+  "verdict": "PASS",
+  "findings": [],
+  "approved_proposal_sha256": "e7b8d12a8ca3102f32a232b76ab4da2596fd915e260c1a83b36c84bb6c745f69",
+  "qualifier_sha256": "df83b4e65d620872f1b4ec19221888642bbf980642cd3ab21667e0128e842082",
+  "new_test_sha256": "7944fa4cd047596a1ca698e34b0cd2533a8e9463a3ed32b189a00bbae1ab600d",
+  "gate_edits": "Owner-approved candidate pgdg16-alias managed total deadline3->5 only; all other profile/mode child deadlines3. Caller narrows managed timeout falsepass to setup_failure only when unchanged classifier returned pass. No other budget/guard/classifier relaxation.",
+  "independent_tests": {
+    "new_methods_passed": 6,
+    "mutants_killed": 8,
+    "evidence": "mutation-results.json",
+    "scope": "stdlib fake dispatch/process/native boundaries only"
+  },
+  "reviewed_behavior": [
+    "Same budget map drives report.bounds, actual process timeout and timeout_seconds in aggregate/standalone command records.",
+    "Deep-copy standalone fixture proves missing rewrite fails, independent from returned-record mutation.",
+    "Both profiles reject managed complete-events/exit0/timed_outTrue false pass; prior behavior_failure and unclosed timeout remain unchanged.",
+    "Full original check_stalled_connect, process supervisor, proof gates, resource controls,0.5s pool close, credential literals and historical test bodies unchanged.",
+    "Eight exact source pin replacements match Budget20 baseline and actual files; original test files and artifact manifests unchanged.",
+    "Frozen Credentials18(149files) and Timing19(64files) manifests verified without mismatches."
+  ],
+  "evidence": [
+    "pin-review.json",
+    "mutation-results.json",
+    "timeout-edge-review.json"
+  ],
+  "execution_clearance": {
+    "candidate": "Existing37-case candidate boundary/native-marker tests, candidate exact-input preflight, one fresh13-case pgdg16-alias qualification with candidate managed5/unclosed3 and outer timeout --kill-after=20s90s, plus existing SIGTERM/SIGINT observers after inspecting normal result.",
+    "historical": "Six unchanged provenance cases only via clean historical launcher; no historical PostgreSQL server.",
+    "namespace_index": "Updated-chain preflight-only; no broader live rerun required for pin-only changes.",
+    "conditions": "Exact reviewed source/artifact/host proof and all other bounds remain. New owned Budget20 evidence roots. If managed case fails, preserve result and stop; no automatic retry or extension.",
+    "acceptance": "Execution clearance only; actual tests/native receipts and cleanup must be audited before task acceptance. Full dependency acceptance remains separately gated."
+  },
+  "reviewer_actions": "Only read-only code/hash/AST checks and isolated synthetic captures/mutations. No selected/native execution, server launch, real credential access or repository edits."
+}

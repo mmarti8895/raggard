@@ -1,4 +1,5 @@
 import hashlib
+from contextlib import nullcontext
 import importlib.util
 import io
 import json
@@ -11,7 +12,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 import zipfile
 
 spec = importlib.util.spec_from_file_location('namespace_entry', Path(__file__).with_name('namespace.py'))
@@ -122,6 +123,82 @@ class NamespaceBoundary(unittest.TestCase):
         for path in ('/tmp/other','/tmp/raggard-resume-02/pgdg16-namespace-a/../escape',
                      '/tmp/raggard-resume-02/other','/tmp/raggard-resume-02/pgdg16-namespace-a/b'):
             with self.subTest(path=path), self.assertRaises(ValueError): n.RunPaths.from_path(Path(path))
+
+
+class CredentialIsolation(unittest.TestCase):
+    def test_parent_identity_supplies_explicit_synthetic_password(self):
+        run = n.RunPaths.from_path(Path('/tmp/raggard-resume-02/pgdg16-namespace-credentials-unit'))
+        expected = ('160016', None, run.role, run.database, str(run.data), str(run.port), '', 'off')
+        captured = {}
+        driver, conninfo = ModuleType('psycopg'), ModuleType('psycopg.conninfo')
+        def make_conninfo(**options):
+            captured.update(options)
+            return 'inert-dsn'
+        conninfo.make_conninfo = make_conninfo
+        connection = SimpleNamespace(execute=lambda query: SimpleNamespace(fetchone=lambda: expected))
+        driver.connect = lambda dsn, **options: nullcontext(connection)
+        proof = SimpleNamespace(run=run, native=SimpleNamespace(inputs=SimpleNamespace(native_root=Path('/inert'))))
+        with patch.dict(sys.modules, {'psycopg': driver, 'psycopg.conninfo': conninfo}), \
+             patch.object(n, 'bound_run'), patch.object(n, 'inspect_postmaster'), \
+             patch.object(Path, 'lstat', return_value=SimpleNamespace(st_mode=stat.S_IFSOCK | 0o700)):
+            self.assertEqual(n.server_identity(proof, {}), expected)
+        self.assertEqual(captured, {'host': str(run.socket), 'port': 55436, 'dbname': 'postgres',
+                                    'user': 'raggard_eval', 'connect_timeout': 3,
+                                    'password': 'raggard-synthetic-only'})
+
+    def matrix(self, previous, failure, guard_failure=False):
+        run = n.RunPaths.from_path(Path('/tmp/raggard-resume-02/pgdg16-namespace-credentials-unit'))
+        events = []
+        guard_environments = []
+        def verified(_):
+            events.append(('verify', os.environ.get('PGPASSWORD')))
+            return SimpleNamespace(namespace_proof={}), None
+        def check():
+            guard_environments.append(os.environ.get('PGPASSWORD'))
+            if guard_failure:
+                raise RuntimeError('inert guard failure')
+        guard = SimpleNamespace(check=check)
+        def activated(_):
+            events.append(('activate', os.environ.get('PGPASSWORD')))
+            return None, guard, {}
+        def fixture(*args, **kwargs):
+            events.append(('fixture', os.environ.get('PGPASSWORD')))
+            raise failure
+        with patch.dict(os.environ, n.CLEAN_ENV, clear=True), patch.object(sys, 'argv', []):
+            if previous is not None:
+                os.environ['PGPASSWORD'] = previous
+            with patch.object(n, 'verify_namespace', side_effect=verified), \
+                 patch.object(n, 'activate', side_effect=activated), \
+                 patch.object(n, 'file_bytes', return_value=b'{}'), \
+                 patch.object(n, 'server_identity', return_value=()), \
+                 patch.object(n.runpy, 'run_path', side_effect=fixture):
+                try:
+                    result = n.run_matrix(run)
+                except Exception as exc:
+                    result = type(exc).__name__
+            restored = os.environ.get('PGPASSWORD')
+        return events, restored, result, guard_environments
+
+    def test_matrix_password_is_scoped_after_verification_and_activation(self):
+        events, restored, result, guard_environments = self.matrix(None, SystemExit(0))
+        self.assertEqual(events, [('verify', None), ('activate', None),
+                                  ('fixture', 'raggard-synthetic-only')])
+        self.assertIsNone(restored)
+        self.assertEqual(result, 0)
+        self.assertEqual(guard_environments, [None])
+
+    def test_matrix_restores_synthetic_prior_state_on_error_and_guard_failure(self):
+        for previous in (None, '', 'previous-synthetic-sentinel'):
+            for failure, guard_failure in ((ValueError('inert fixture failure'), False),
+                                            (SystemExit(0), True),
+                                            (ValueError('inert fixture failure'), True)):
+                with self.subTest(previous=previous, guard_failure=guard_failure, failure=type(failure).__name__):
+                    events, restored, result, guard_environments = self.matrix(previous, failure, guard_failure)
+                    self.assertEqual(events, [('verify', previous), ('activate', previous),
+                                              ('fixture', 'raggard-synthetic-only')])
+                    self.assertEqual(restored, previous)
+                    self.assertEqual(result, 'RuntimeError' if guard_failure else 'ValueError')
+                    self.assertEqual(guard_environments, [previous])
 
 
 class InterruptionAcceptance(unittest.TestCase):

@@ -1,0 +1,24 @@
+test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) ... 
+  test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) (profile='historical16.15') ... FAIL
+  test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) (profile='pgdg16-alias') ... FAIL
+
+======================================================================
+FAIL: test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) (profile='historical16.15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 191, in test_managed_timeout_with_complete_events_and_zero_exit_is_rejected
+    self.assertEqual(pg.qualify(capture.args), 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_managed_timeout_with_complete_events_and_zero_exit_is_rejected (__main__.StalledBudgets.test_managed_timeout_with_complete_events_and_zero_exit_is_rejected) (profile='pgdg16-alias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 191, in test_managed_timeout_with_complete_events_and_zero_exit_is_rejected
+    self.assertEqual(pg.qualify(capture.args), 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 1 test in 0.012s
+
+FAILED (failures=2)

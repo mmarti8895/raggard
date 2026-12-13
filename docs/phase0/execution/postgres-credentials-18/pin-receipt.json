@@ -1,0 +1,39 @@
+{
+  "qualifier_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+  "new_test_sha256": "fbbb1a6c9aee933334434d6c1a462267958eaa18f9f4fa5dcae76af8c70d35ef",
+  "pin_updates_in_order": [
+    {
+      "path": "evaluation/dependencies/postgres_controls/historical_tests.py",
+      "sha256": "a0507b2ab9af7e6542ade28404ae41b63b0aa4b98ffb63c3260a3d80c4b9dce5"
+    },
+    {
+      "path": "eval/manifests/postgresql-namespace-candidate.json",
+      "sha256": "063c48fa77cfe179109c383597faf7a6c2b082fd8dde0d1313b3b682f8c4363b"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/namespace.py",
+      "sha256": "5a7169da7f5a0a90a7dd9ba58e54f7d8f66951b3881a7d431497cf0ebad5c034"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_namespace_interruption.py",
+      "sha256": "a050043ccdb8a09bba310491fac833f541b6f8202d47656f10da7802d979455b"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/index_profile.py",
+      "sha256": "9f472d8aae3a4997bb51c0ff2cc72b1a182e1ed2b8eae673acd76dc6c5192163"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/index.py",
+      "sha256": "759ed4d5e627f0a4376a8e9388f8cb673a843844f193d68e0c7532ced7e459aa"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/prepare_index.py",
+      "sha256": "dd201a10f810fde8e5d8f4af6f0ce1738f052bb099a5078dd6cec0b5bb3502a3"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_index_interruption.py",
+      "sha256": "4cda20a41b914154738330416145b89e685b998a99f2daf5b023763a7c995269"
+    }
+  ],
+  "historical_bindings_preserved": true
+}

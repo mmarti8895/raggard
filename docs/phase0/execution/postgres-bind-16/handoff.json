@@ -1,0 +1,25 @@
+{
+  "change": "rg-p0-deps",
+  "schema": "spec-driven",
+  "progress": {
+    "complete": 4,
+    "total": 17
+  },
+  "bounded_tasks_done": [
+    "RG-P0-PG-CREDENTIALS-15",
+    "RG-P0-PG-BIND-16"
+  ],
+  "parent_task_3_3": "pending",
+  "current_index_qualification": "setup_failure with observed denied urllib32.8.0 IPv6 probe; cleanup passed",
+  "current_policy": "Every bind denied; every recorded attempt sticky fatal; unchanged",
+  "next_task": "RG-P0-PG-PROBE-17",
+  "next_prerequisite": "Owner approval of proposed acceptance-classification contract before implementation",
+  "proposal_sha256": "8a50667c6f188eef5832a943942c6a6772deb8c2cd6d1d45a748eecca7abdf10",
+  "other_unresolved_work": [
+    "Legacy qualifier synthetic credential correction",
+    "Index normal prerequisite and applicable interruption observations",
+    "Broader RG-P0-DEPS advisory/license/containment/portability/model/reference gates"
+  ],
+  "paid_spend_usd": 0,
+  "push_merge_deploy_publish": false
+}

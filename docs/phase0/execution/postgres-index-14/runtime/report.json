@@ -1,0 +1,89 @@
+{
+  "task": "RG-P0-PG-INDEX-14-RUNTIME",
+  "status": "scratch_implementation_frozen_pending_final_pins_and_independent_review",
+  "files": [
+    {
+      "path": "/tmp/raggard-pg-index-14/runtime/index.py",
+      "sha256": "474730dbf4d7df9c256df039f1d1ab3a62ebbff85e5f08ecb6069a47d544ef33",
+      "bytes": 22177
+    },
+    {
+      "path": "/tmp/raggard-pg-index-14/runtime/test_index.py",
+      "sha256": "474ac5eed33378f9b77940f20529ededd8de44ad8857bba20eccb26f25aeee56",
+      "bytes": 19199
+    },
+    {
+      "path": "/tmp/raggard-pg-index-14/runtime/test_index_interruption.py",
+      "sha256": "9e367a0b8416c19a762a3ae9b45d33b856e10eeca7c7098c6588407a37b0973f",
+      "bytes": 8745
+    },
+    {
+      "path": "/tmp/raggard-pg-index-14/runtime/test_postgres_index.py",
+      "sha256": "95fbe80210777837e76abfecf7d42d6dbf36513e140c5a7c1bcf642b8cb2129c",
+      "bytes": 17797
+    }
+  ],
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024",
+    "FR-04",
+    "FR-08"
+  ],
+  "design_sha256": "259e0c99af6571170179a269ea19be5707e5215f000957a87d16d32d637a7289",
+  "verification": [
+    {
+      "command": "/usr/bin/python3.12 -I -B -S /tmp/raggard-pg-index-14/runtime/test_index.py",
+      "log": "red-behavioral.log",
+      "tests": 21,
+      "failures": 1,
+      "errors": 1,
+      "note": "stop-error cleanup omitted reconciliation; missing connection continuity validator"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-index-14/runtime/test_index.py",
+      "log": "green-final.log",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "compile(source,path,exec) for four owned sources",
+      "result": "passed; no code execution or bytecode write"
+    }
+  ],
+  "behavior": [
+    "source pins and clean host before proof/activation; child independently repeats full verification",
+    "authentic namespace client proof plus explicit combined native identity",
+    "runtime extension lookup directory checks before explicit versioned CREATE EXTENSION positive control",
+    "backend pid/ppid/uid/start/executable and vector mapping device/inode/hash checks before/after use, LLVM/JIT rejected",
+    "four public store cases; exact vectors/catalog/schema/OID/ready-valid/opclass checks; async-flat exact migration2 traceback and observed empty partial state",
+    "precise ctypes driver discovery and sticky Python-visible network/process/provider restrictions",
+    "45-second child supervision and owned cleanup; stop failure continues independent ownership reconciliation but is fatal",
+    "SIGTERM/SIGINT observer waits for verified child and loaded backend with bounded12-second rendezvous; no SQL-mutation-interruption claim"
+  ],
+  "lead_integration": [
+    "copy index.py,test_index.py,test_index_interruption.py to evaluation/dependencies/postgres_controls",
+    "copy test_postgres_index.py to evaluation/dependencies",
+    "set index.py PROFILE_SHA to final index_profile.py digest and FIXTURE_SHA to final leaf fixture digest",
+    "set observer ENTRY_SHA256 to final index.py digest only after index pins set",
+    "generate detached source receipt last; no reverse/self pins",
+    "rerun inert tests and independent code/security review before preparation or native execution"
+  ],
+  "limitations": [
+    "All native/selected imports and PostgreSQL execution remain unperformed by worker",
+    "UNINTEGRATED_PROFILE_PIN_FAIL_CLOSED,UNINTEGRATED_FIXTURE_PIN_FAIL_CLOSED,UNINTEGRATED_ENTRY_PIN_FAIL_CLOSED deliberately reject execution until lead integration",
+    "Python audit does not mediate native socket operations; libpq DSN fixed to owned Unix path",
+    "Existing-extension public adapter branch only; no planner/ANN-performance claim",
+    "Functional index and overall dependency acceptance remain withheld",
+    "No original source, profile or repository file was edited"
+  ],
+  "commands_after_review": [
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/index.py --run /tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main --preflight-only",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/index.py --run /tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_index_interruption.py --run /tmp/raggard-resume-02/pgdg16-namespace-index13-index14-term --evidence /tmp/raggard-pg-index-14/signal-term --signal SIGTERM",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_index_interruption.py --run /tmp/raggard-resume-02/pgdg16-namespace-index13-index14-int --evidence /tmp/raggard-pg-index-14/signal-int --signal SIGINT"
+  ]
+}

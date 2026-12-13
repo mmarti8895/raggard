@@ -1,0 +1,52 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-15",
+  "verdict": "PASS narrow credential correction; reviewed index and namespace entries may proceed to their already-authorized bounded qualification runs after ordinary preflight",
+  "finding": "INDEX-CREDENTIAL-01 resolved for supported index and namespace paths",
+  "verified_sources_receipt": "pin-verification.json",
+  "tests": {
+    "total": 73,
+    "namespace": {
+      "count": 21,
+      "seconds": 2.474,
+      "exit_code": 0
+    },
+    "profile": {
+      "count": 23,
+      "seconds": 0.203,
+      "exit_code": 0
+    },
+    "index": {
+      "count": 29,
+      "seconds": 0.024,
+      "exit_code": 0,
+      "final_test_sha256": "992e68df78680bd96fd41a36c3633901d71a16b96529f5f3e000f27f5fc73db5"
+    }
+  },
+  "findings": [],
+  "correction_checks": [
+    "Both actual index call paths consume shared fixed nonempty synthetic password options; inert connect and DSN capture tests cover them.",
+    "Namespace parent/server identity DSN supplies the same synthetic password explicitly.",
+    "Frozen128-case namespace fixture receives temporary PGPASSWORD only after full verification and client activation; environment restored before guard.check on SystemExit and ordinary errors, including guard failure.",
+    "Prior absent, empty and synthetic environment states are restored by tests; no real credentials used.",
+    "Eleven source hashes and eight enforced downstream pins match final receipt. Original qualifier/history/128fixture and new index fixture bodies remain unchanged; shared namespace activation and entry verification ASTs unchanged.",
+    "Final index test-comment removal has identical AST to previously tested source; final29tests independently rerun successfully."
+  ],
+  "historical_limits": [
+    "Previous native receipts belong to previous source hashes. They did not instrument default credential-file lookup and do not establish its absence.",
+    "No user credential file was read or inspected; no credential exposure is claimed.",
+    "Mitigation's avoidance of libpq password-file fallback is source-based plus parameter/environment tests; native file-access tracing was not performed."
+  ],
+  "legacy_gap": "Original qualify.py live DSN remains unchanged and unhardened. No actual live qualifier run is covered or approved by this receipt until separately corrected; unchanged data-only provenance verification is unaffected.",
+  "scope": "Narrow read-only delta/pin review and synthetic regression execution only. No candidate native code, database connections, real prefix preparation, credential-file inspection or repository edits.",
+  "references": [
+    "../runtime/red.log",
+    "../runtime/mutation-missing-password.log",
+    "../runtime/mutation-empty-password.log"
+  ],
+  "evidence": [
+    "synthetic-results.json",
+    "final-runtime-tests.json",
+    "pin-verification.json",
+    "check_pins.py"
+  ]
+}

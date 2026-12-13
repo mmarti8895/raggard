@@ -1,0 +1,49 @@
+{
+  "checked_date": "2026-12-13",
+  "scope": "Current primary-source browsing only. Version-level disposition for identified pgvector issues; not an exhaustive advisory scan or binary patch attestation.",
+  "sources": [
+    {
+      "url": "https://github.com/pgvector/pgvector/issues/1036",
+      "title": "Buffer overflow with IVFFlat index build",
+      "cve": "CVE-2026-103484",
+      "exact_excerpt": "Versions Affected: 0.8.6 and below\nFixed Versions: 0.8.7",
+      "disposition": "Selected upstream version0.8.7 is the reported fixed version; no source-to-binary reproduction performed."
+    },
+    {
+      "url": "https://www.postgresql.org/about/news/pgvector-087-released-3392/",
+      "title": "pgvector0.8.7 Released",
+      "published": "2026-10-05",
+      "observation": "Maintainer announcement identifies CVE-2026-103484 as fixed by0.8.7."
+    },
+    {
+      "url": "https://github.com/pgvector/pgvector/issues/1006",
+      "title": "Buffer overflow with IVFFlat index build on32-bit systems",
+      "cve": "CVE-2026-18022",
+      "exact_excerpt": "Versions Affected: 0.8.5 and below\nFixed Versions: 0.8.6",
+      "disposition": "Selected0.8.7 exceeds the reported fixed release; selected artifact is ELF64amd64. No exploit reproduction."
+    },
+    {
+      "url": "https://github.com/pgvector/pgvector/issues/959",
+      "title": "Buffer overflow with parallel HNSW index build",
+      "cve": "CVE-2026-3172",
+      "exact_excerpt": "Versions Affected: 0.6.0 to 0.8.1\nFixed Versions: 0.8.2",
+      "disposition": "Selected0.8.7 exceeds the reported fixed release. Fixed worker limits remain containment, not patch evidence."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pgvector/pgvector/v0.8.7/CHANGELOG.md",
+      "title": "Taggedv0.8.7 changelog",
+      "observation": "Lists the three issue links under releases0.8.7,0.8.6 and0.8.2."
+    },
+    {
+      "url": "https://github.com/pgvector/pgvector/security/advisories",
+      "title": "Repository security advisories",
+      "exact_excerpt": "There aren't any published security advisories",
+      "disposition": "This empty channel is not a no-vulnerabilities statement: maintainers publish the issues above elsewhere."
+    }
+  ],
+  "remaining_gaps": [
+    "No exhaustive server/host/native transitive advisory clearance.",
+    "No signed upstream source tag or reproducible source-to-binary proof.",
+    "Package version labels and PGDG authenticated origin do not independently attest every upstream fix."
+  ]
+}

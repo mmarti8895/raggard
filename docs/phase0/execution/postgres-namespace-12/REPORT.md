@@ -29,3 +29,7 @@ The independent read-only audit matched 128 distinct case names (64 synchronous 
 The host interpreter, standard library, loader, tools and native host dependencies remain trusted. Concurrent same-user fixture mutation is excluded. Python audit guards and resource limits do not establish OS containment. No paid calls, login, dependency upgrade, push, merge, deployment or publication occurred.
 
 This unit does not qualify indexes, RLS, real authentication, cross-tenant authorization, encrypted transport, checkpoint recovery, replacement, native licenses or advisory acceptance. The next index unit needs a separately reviewed pgvector artifact/profile and bounded fixture; adding extension files to the existing exact native tree is not permitted. Full RG-P0-DEPS acceptance and downstream gates remain closed.
+
+## Later source correction, December 13
+
+Credentials15 changes the namespace wrapper and affected tests/observer pins to supply explicit synthetic libpq credentials. The original source bytes for this report remain under historical-source. This report's live128-case and signal results apply to those earlier bytes; they do not verify the revised source or instrument default credential-file lookup. [Credentials15](../postgres-credentials-15/REPORT.md) retains reviewed synthetic results and the outstanding revised native regression. Original raw run receipts are unchanged.

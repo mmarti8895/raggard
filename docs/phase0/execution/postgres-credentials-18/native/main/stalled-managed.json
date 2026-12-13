@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=3304",
+    "--fsize=268435456",
+    "--",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/qualify.py",
+    "--profile",
+    "pgdg16-alias",
+    "--native-root",
+    "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root",
+    "--native-manifest",
+    "eval/manifests/postgresql-pgdg16-alias.json",
+    "--wheel-directory",
+    "/tmp/raggard-pg-profile-03/wheels",
+    "--python-environment",
+    "/tmp/raggard-pg-profile-03/venv",
+    "--stalled-child",
+    "/tmp/raggard-resume-05/pg-lab/credentials18-main/stalled-managed",
+    "--managed"
+  ],
+  "environment": {
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/bin:/bin"
+  },
+  "exit_code": -15,
+  "output_limited": false,
+  "seconds": 3.041,
+  "stderr": "stalled-managed.stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "stalled-managed.stdout",
+  "stdout_sha256": "36ea43f73319a52a98739e125d8dfb63e2bd4df1f88a65c093a7689c106dffd1",
+  "timed_out": true
+}

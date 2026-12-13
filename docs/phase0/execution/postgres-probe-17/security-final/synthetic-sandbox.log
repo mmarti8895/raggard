@@ -1,0 +1,1330 @@
+test_bootstrap_check_failure_cannot_skip_audit_or_guard_check (__main__.AuditPersistenceChecks.test_bootstrap_check_failure_cannot_skip_audit_or_guard_check) ... INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_diagnostic_write_failure_cannot_skip_guard_check (__main__.AuditPersistenceChecks.test_diagnostic_write_failure_cannot_skip_guard_check) ... INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) ... INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_failures_without_bind_attempt_still_persist_audit (__main__.AuditPersistenceChecks.test_failures_without_bind_attempt_still_persist_audit) ... ok
+test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) ... 
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('127.0.0.1', 0)) ... ERROR
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('0.0.0.0', 12345)) ... ERROR
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('192.0.2.88', 23456)) ... ERROR
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET6: 10>, address=('::1', 0, 0, 0)) ... ERROR
+  test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET6: 10>, address=('::', 0)) ... ERROR
+test_bind_event_and_frame_caps_report_overflow (__main__.BindDiagnosticChecks.test_bind_event_and_frame_caps_report_overflow) ... ok
+test_hostile_arguments_never_invoke_properties_or_stringification (__main__.BindDiagnosticChecks.test_hostile_arguments_never_invoke_properties_or_stringification) ... ERROR
+test_known_source_frame_is_sanitized_and_unknown_filename_is_redacted (__main__.BindDiagnosticChecks.test_known_source_frame_is_sanitized_and_unknown_filename_is_redacted) ... ok
+test_real_audit_hook_denies_bind_without_creating_listener (__main__.BindDiagnosticChecks.test_real_audit_hook_denies_bind_without_creating_listener) ... FAIL
+test_recorder_failure_preserves_denial_and_sticky_violation (__main__.BindDiagnosticChecks.test_recorder_failure_preserves_denial_and_sticky_violation) ... ok
+test_socket_subclass_cannot_supply_a_fake_family_property (__main__.BindDiagnosticChecks.test_socket_subclass_cannot_supply_a_fake_family_property) ... ok
+test_backend_binding_rejects_pid_reuse_parent_executable_uid (__main__.BoundaryChecks.test_backend_binding_rejects_pid_reuse_parent_executable_uid) ... ok
+test_changed_source_rejected_before_import (__main__.BoundaryChecks.test_changed_source_rejected_before_import) ... ok
+test_checked_source_graph_finishes_before_activation (__main__.BoundaryChecks.test_checked_source_graph_finishes_before_activation) ... ok
+test_fixture_pin_failure_prevents_client_activation (__main__.BoundaryChecks.test_fixture_pin_failure_prevents_client_activation) ... ok
+test_guard_denials_remain_sticky (__main__.BoundaryChecks.test_guard_denials_remain_sticky) ... ok
+test_guard_exact_owned_unix_and_discovery_allowances (__main__.BoundaryChecks.test_guard_exact_owned_unix_and_discovery_allowances) ... ok
+test_library_map_exact_identity_and_no_jit (__main__.BoundaryChecks.test_library_map_exact_identity_and_no_jit) ... ok
+test_preflight_never_activates (__main__.BoundaryChecks.test_preflight_never_activates) ... ok
+test_proof_failure_never_activates_or_launches (__main__.BoundaryChecks.test_proof_failure_never_activates_or_launches) ... ok
+test_qualification_never_accepts_cleanup_or_partial_classifications (__main__.BoundaryChecks.test_qualification_never_accepts_cleanup_or_partial_classifications) ... ok
+test_signal_requires_verified_extension_loaded_and_clean_shutdown (__main__.BoundaryChecks.test_signal_requires_verified_extension_loaded_and_clean_shutdown) ... ok
+test_actual_case_child_dsn_includes_nonempty_synthetic_password (__main__.CredentialChecks.test_actual_case_child_dsn_includes_nonempty_synthetic_password) ... {"status": "verified_inputs_only", "tree_digest": "digest", "namespace": {}}
+INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_actual_server_connect_includes_nonempty_synthetic_password (__main__.CredentialChecks.test_actual_server_connect_includes_nonempty_synthetic_password) ... ok
+test_adverse_extracts_real_inert_traceback_and_locals (__main__.FixtureChecks.test_adverse_extracts_real_inert_traceback_and_locals) ... ok
+test_adverse_rejects_each_wrong_terminal_provenance_field (__main__.FixtureChecks.test_adverse_rejects_each_wrong_terminal_provenance_field) ... ok
+test_adverse_requires_exact_trace_and_observed_zero_state (__main__.FixtureChecks.test_adverse_requires_exact_trace_and_observed_zero_state) ... ok
+test_all_four_embeddings_match_independent_literal_oracle (__main__.FixtureChecks.test_all_four_embeddings_match_independent_literal_oracle) ... ok
+test_bad_hnsw_and_schema_fallback_rejected (__main__.FixtureChecks.test_bad_hnsw_and_schema_fallback_rejected) ... ok
+test_embed_is_local_bounded_and_fresh (__main__.FixtureChecks.test_embed_is_local_bounded_and_fresh) ... ok
+test_exact_positive_states (__main__.FixtureChecks.test_exact_positive_states) ... ok
+test_flat_rejects_ann_and_migration_two (__main__.FixtureChecks.test_flat_rejects_ann_and_migration_two) ... ok
+test_search_checks_full_value_namespace_finite_score (__main__.FixtureChecks.test_search_checks_full_value_namespace_finite_score) ... ok
+test_wrong_vectors_field_namespace_and_extra_rows_rejected (__main__.FixtureChecks.test_wrong_vectors_field_namespace_and_extra_rows_rejected) ... ok
+test_connection_identity_cannot_rebind_between_before_and_after (__main__.LifecycleChecks.test_connection_identity_cannot_rebind_between_before_and_after) ... ok
+test_early_interrupt_reconciles_without_pidfile (__main__.LifecycleChecks.test_early_interrupt_reconciles_without_pidfile) ... ok
+test_forced_kill_and_surviving_case_group_cannot_pass (__main__.LifecycleChecks.test_forced_kill_and_surviving_case_group_cannot_pass) ... ok
+test_positive_inert_lifecycle_reaches_and_cleans_child (__main__.LifecycleChecks.test_positive_inert_lifecycle_reaches_and_cleans_child) ... ok
+test_stop_error_still_reconciles_owned_processes_and_is_fatal (__main__.LifecycleChecks.test_stop_error_still_reconciles_owned_processes_and_is_fatal) ... ok
+test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject) ... ERROR
+test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) ... 
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure=None) ... ERROR
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='initial_write') ... FAIL
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='final_write') ... FAIL
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='import') ... FAIL
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='late') ... FAIL
+test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) ... 
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='during_import') ... ERROR
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='origin') ... ERROR
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='loader') ... ERROR
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='closure_source') ... ERROR
+test_expected_denial_keeps_raw_violation_and_explicit_receipt (__main__.ProbeInitializerChecks.test_expected_denial_keeps_raw_violation_and_explicit_receipt) ... ERROR
+test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) ... 
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='raise RuntimeError("inert import failure")') ... ERROR
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=True') ... ERROR
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=0') ... ERROR
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='del HAS_IPV6') ... ERROR
+test_incomplete_initializer_check_is_fatal (__main__.ProbeInitializerChecks.test_incomplete_initializer_check_is_fatal) ... ok
+test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) ... 
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.bind') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.getaddrinfo') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='import') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.connect') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='subprocess.Popen') ... ERROR
+test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) ... ERROR
+test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) ... 
+  test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action='pass', tail=None) ... ERROR
+  test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action=None, tail='HAS_IPV6=_has_ipv6("::1")') ... ERROR
+test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim (__main__.ProbeInitializerChecks.test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim) ... ERROR
+test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) ... ok
+test_real_cpython_denial_and_persisted_raw_classification (__main__.ProbeInitializerChecks.test_real_cpython_denial_and_persisted_raw_classification) ... FAIL
+test_repeat_nesting_and_wrong_stage_poison_initializer (__main__.ProbeInitializerChecks.test_repeat_nesting_and_wrong_stage_poison_initializer) ... ERROR
+test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) ... 
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, ("127.0.0.1", 0)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 1)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, False)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 0, 0, 0)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, [host, 0]))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (None, (host, 0)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='sock.close(); sock=socket.socket(socket.AF_INET); guard("socket.bind", (sock, (host, 0)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='sock.close(); sock=type("Subclass", (socket.socket,), {})(socket.AF_INET6); guard("socket.bind", (sock, (host, 0)))') ... ERROR
+test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) ... 
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='line', position=0) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='function', position=0) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='file', position=0) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='line', position=1) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='function', position=1) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='file', position=1) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field=None, position=None) ... ERROR
+test_all_four_public_calls_continue_after_exact_async_finding (__main__.PublicFlowChecks.test_all_four_public_calls_continue_after_exact_async_finding) ... ok
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('127.0.0.1', 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 412, in test_addresses_are_classified_without_raw_addresses_or_ports
+    with self.subTest(family=family,address=address),socket.socket(family) as sock:
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('0.0.0.0', 12345))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 412, in test_addresses_are_classified_without_raw_addresses_or_ports
+    with self.subTest(family=family,address=address),socket.socket(family) as sock:
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET: 2>, address=('192.0.2.88', 23456))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 412, in test_addresses_are_classified_without_raw_addresses_or_ports
+    with self.subTest(family=family,address=address),socket.socket(family) as sock:
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET6: 10>, address=('::1', 0, 0, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 412, in test_addresses_are_classified_without_raw_addresses_or_ports
+    with self.subTest(family=family,address=address),socket.socket(family) as sock:
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) (family=<AddressFamily.AF_INET6: 10>, address=('::', 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 412, in test_addresses_are_classified_without_raw_addresses_or_ports
+    with self.subTest(family=family,address=address),socket.socket(family) as sock:
+                                                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_hostile_arguments_never_invoke_properties_or_stringification (__main__.BindDiagnosticChecks.test_hostile_arguments_never_invoke_properties_or_stringification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 439, in test_hostile_arguments_never_invoke_properties_or_stringification
+    with socket.socket() as sock:
+         ^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 675, in test_capture_failure_or_event_overflow_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpo9t51klv/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpo9t51klv/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 346, in run_cases
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpkqjkb4p2/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpkqjkb4p2/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 824, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    else:self.assertEqual(n.run_cases(run.root),0)
+                          ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 381, in run_cases
+    finally:guard.check()
+            ^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 217, in check
+    raise ValueError('Forbidden case attempts remain fatal')
+ValueError: Forbidden case attempts remain fatal
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='during_import')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 739, in import_changed
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpbrdwpbrb/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpbrdwpbrb/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='origin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 739, in import_changed
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpg1hs99qe/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpg1hs99qe/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='loader')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 739, in import_changed
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpk1h2s_op/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpk1h2s_op/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='closure_source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 739, in import_changed
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpcgmed7wi/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpcgmed7wi/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_expected_denial_keeps_raw_violation_and_explicit_receipt (__main__.ProbeInitializerChecks.test_expected_denial_keeps_raw_violation_and_explicit_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 608, in test_expected_denial_keeps_raw_violation_and_explicit_receipt
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp6kr_zmwi/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp6kr_zmwi/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='raise RuntimeError("inert import failure")')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    with self.assertRaises((ValueError,RuntimeError)):guard.initialize_probe(proof)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmprni8vt7o/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmprni8vt7o/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=True')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    with self.assertRaises((ValueError,RuntimeError)):guard.initialize_probe(proof)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpt2y987_e/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpt2y987_e/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    with self.assertRaises((ValueError,RuntimeError)):guard.initialize_probe(proof)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpn7ghg77l/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpn7ghg77l/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='del HAS_IPV6')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    with self.assertRaises((ValueError,RuntimeError)):guard.initialize_probe(proof)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp50_o45lv/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp50_o45lv/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.bind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpwal_fs8e/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpwal_fs8e/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.getaddrinfo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpj47q6bxt/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpj47q6bxt/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='import')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpgxztgbo7/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpgxztgbo7/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.connect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp8o6jyfmx/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp8o6jyfmx/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='subprocess.Popen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp65gdif5f/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp65gdif5f/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 724, in test_late_or_other_forbidden_action_remains_fatal
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpgwanyx57/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpgwanyx57/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action='pass', tail=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 626, in test_missing_or_additional_probe_never_qualifies
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpt0x5e_lj/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpt0x5e_lj/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action=None, tail='HAS_IPV6=_has_ipv6("::1")')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 626, in test_missing_or_additional_probe_never_qualifies
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpw3jfegya/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpw3jfegya/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim (__main__.ProbeInitializerChecks.test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 668, in test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim
+    recurse(25);guard.check()
+    ^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 666, in recurse
+    if depth:return recurse(depth-1)
+                    ^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 666, in recurse
+    if depth:return recurse(depth-1)
+                    ^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 666, in recurse
+    if depth:return recurse(depth-1)
+                    ^^^^^^^^^^^^^^^^
+  [Previous line repeated 22 more times]
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 667, in recurse
+    return guard.initialize_probe(proof)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp488rip28/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp488rip28/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_repeat_nesting_and_wrong_stage_poison_initializer (__main__.ProbeInitializerChecks.test_repeat_nesting_and_wrong_stage_poison_initializer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 701, in test_repeat_nesting_and_wrong_stage_poison_initializer
+    guard.initialize_probe(proof)
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp7mkd11lt/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp7mkd11lt/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, ("127.0.0.1", 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpa3bl_gp5/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpa3bl_gp5/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 1)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpijprc3sd/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpijprc3sd/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, False)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp3r8ypcb7/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp3r8ypcb7/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 0, 0, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpecg0irc0/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpecg0irc0/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, [host, 0]))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp0ko3cvt8/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp0ko3cvt8/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (None, (host, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpzz_f5zlc/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpzz_f5zlc/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='sock.close(); sock=socket.socket(socket.AF_INET); guard("socket.bind", (sock, (host, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpywu1de33/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpywu1de33/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='sock.close(); sock=type("Subclass", (socket.socket,), {})(socket.AF_INET6); guard("socket.bind", (sock, (host, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp2aqf42k6/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp2aqf42k6/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='line', position=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 654, in altered
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpvqc90av5/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpvqc90av5/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='function', position=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 654, in altered
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpj63o5xco/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpj63o5xco/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='file', position=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 654, in altered
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp5g6u6yr5/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp5g6u6yr5/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='line', position=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 654, in altered
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmplirpzeui/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmplirpzeui/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='function', position=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 654, in altered
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpb7orrv7f/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpb7orrv7f/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='file', position=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 654, in altered
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmp7x3he5zp/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmp7x3he5zp/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field=None, position=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 654, in altered
+    module=real_import(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpeosjy3y6/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+  File "/tmp/tmpeosjy3y6/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+======================================================================
+FAIL: test_real_audit_hook_denies_bind_without_creating_listener (__main__.BindDiagnosticChecks.test_real_audit_hook_denies_bind_without_creating_listener)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 396, in test_real_audit_hook_denies_bind_without_creating_listener
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 6, in <module>
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+
+======================================================================
+FAIL: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='initial_write')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 825, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    self.assertEqual(order[0:2],['activation','probe-initialization.json'])
+AssertionError: Lists differ: ['activation', 'audit.json'] != ['activation', 'probe-initialization.json']
+
+First differing element 1:
+'audit.json'
+'probe-initialization.json'
+
+- ['activation', 'audit.json']
++ ['activation', 'probe-initialization.json']
+
+======================================================================
+FAIL: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='final_write')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 825, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    self.assertEqual(order[0:2],['activation','probe-initialization.json'])
+AssertionError: Lists differ: ['activation', 'audit.json'] != ['activation', 'probe-initialization.json']
+
+First differing element 1:
+'audit.json'
+'probe-initialization.json'
+
+- ['activation', 'audit.json']
++ ['activation', 'probe-initialization.json']
+
+======================================================================
+FAIL: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='import')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 825, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    self.assertEqual(order[0:2],['activation','probe-initialization.json'])
+AssertionError: Lists differ: ['activation', 'audit.json'] != ['activation', 'probe-initialization.json']
+
+First differing element 1:
+'audit.json'
+'probe-initialization.json'
+
+- ['activation', 'audit.json']
++ ['activation', 'probe-initialization.json']
+
+======================================================================
+FAIL: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='late')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 825, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    self.assertEqual(order[0:2],['activation','probe-initialization.json'])
+AssertionError: Lists differ: ['activation', 'audit.json'] != ['activation', 'probe-initialization.json']
+
+First differing element 1:
+'audit.json'
+'probe-initialization.json'
+
+- ['activation', 'audit.json']
++ ['activation', 'probe-initialization.json']
+
+======================================================================
+FAIL: test_real_cpython_denial_and_persisted_raw_classification (__main__.ProbeInitializerChecks.test_real_cpython_denial_and_persisted_raw_classification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/worker/test_index.py", line 782, in test_real_cpython_denial_and_persisted_raw_classification
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+  File "/tmp/raggard-pg-probe-17/worker/index.py", line 116, in initialize_probe
+    module=importlib.import_module(PROBE_MODULE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/tmp/tmpyka_m0je/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 137, in <module>
+    HAS_IPV6=_has_ipv6("::1")
+             ^^^^^^^^^^^^^^^^
+  File "/tmp/tmpyka_m0je/environment/lib/python3.12/site-packages/urllib3/util/connection.py", line 115, in _has_ipv6
+    sock=socket.socket(socket.AF_INET6)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+PermissionError: [Errno 1] Operation not permitted
+
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.575s
+
+FAILED (failures=6, errors=42)
+{"status": "interrupted", "evidence": "/tmp/tmp4rl03mrb/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmppayaulcx/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmp2rb_2a2i/run/evidence.json"}
+{"status": "observations_complete_with_dependency_finding", "evidence": "/tmp/tmpy78lwuuq/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmpq4lva7qz/run/evidence.json"}

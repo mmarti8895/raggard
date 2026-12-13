@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "Data-only original namespace verification plus exact archive and tree-input verification; no prefix creation, activation, selected imports or candidate execution. Scratch manifest path supplied to reviewed module; its original hash verification remained enforced.",
+  "combined_tree_sha256": "a970beaf96363cadaaf2ce15458cde792a3b4776eb682d8030826d3b9f1be6d3",
+  "base_non_directory": 1945,
+  "extension_non_directory": 70,
+  "combined_non_directory": 2015,
+  "combined_directories_excluding_root": 211,
+  "namespace_proof": {
+    "selection_sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7",
+    "snapshot_sha256": "a27f362c48b1cca3ce14130ddbe5271570e0417972f863b45567b116887987e2",
+    "wheel_count": 38,
+    "snapshot_members": 1992,
+    "wheel_payload_members": 1567,
+    "generated_bootstrap_execution": false
+  },
+  "combined_prefix_absent": true,
+  "run_root_absent": true,
+  "selected_modules": [],
+  "candidate_mappings": []
+}

@@ -12,7 +12,7 @@ import sys
 import time
 
 
-ENTRY_SHA256 = '49a13b44a7faac17392b0480fe533ee33a82e79da635927bfada3d5278260080'
+ENTRY_SHA256 = '0927ba1e3c071fcc3111305985ad334a44aac6dc1bf0525715553a9819b02f55'
 ENTRY = Path(__file__).with_name('namespace.py').resolve()
 
 

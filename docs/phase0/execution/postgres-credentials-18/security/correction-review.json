@@ -1,0 +1,23 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-18",
+  "pr_type": "application",
+  "method": "Focused read-only gstack review checklist critical and informational passes; independent synthetic negative testing.",
+  "status": "correction_passed_awaiting_pin_review",
+  "findings": [],
+  "gate_edits": "No gates relaxed. Frozen qualifier changes exactly two literal password arguments; new capture suite adds assertions without changing original tests.",
+  "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+  "test_sha256": "fbbb1a6c9aee933334434d6c1a462267958eaa18f9f4fa5dcae76af8c70d35ef",
+  "behavior_evidence": "capture-results.json",
+  "checks": {
+    "credentials": "Both DSN construction paths pass the exact nonempty synthetic password; no environment wrapper or credential-file access.",
+    "authorization": "Unchanged verify-before-activate calls; failure capture blocks activation, connect/pool/listener. No expanded approval authority.",
+    "sandboxing": "No changed artifact/native proofs, profiles, paths, limits, shutdown guards or classification.",
+    "audit": "Same report and execution lifecycle; stdout logs contain synthetic-only values.",
+    "tenant_context_prompt_injection": "No runtime tenancy/context/prompt interfaces changed; no broader isolation acceptance inferred.",
+    "other_checklist_categories": "No changed SQL, shell command interpolation, concurrency timing, enum domain, prompt, frontend, release/build path or time-window semantics."
+  },
+  "limitations": [
+    "Boundary mocks prove call-site arguments and ordering, not real libpq credential-file lookup prevention.",
+    "Execution clearance remains pending integrated source pin verification."
+  ]
+}

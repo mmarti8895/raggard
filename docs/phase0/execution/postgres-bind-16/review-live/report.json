@@ -1,0 +1,181 @@
+{
+  "task": "RG-P0-PG-BIND-16",
+  "verdict": "PASS_DIAGNOSTIC_EVIDENCE_WITH_ACCEPTANCE_WITHHELD",
+  "material_findings": [],
+  "run": "/tmp/raggard-resume-02/pgdg16-namespace-index13-bind16-diagnostic",
+  "source_hash_matches": {
+    "evaluation/dependencies/postgres_controls/index_profile.py": true,
+    "evaluation/dependencies/postgres_controls/prepare_index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index_profile.py": true,
+    "evaluation/dependencies/postgres_controls/index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index.py": true,
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": true,
+    "evaluation/dependencies/test_postgres_index.py": true,
+    "eval/manifests/postgresql-index-candidate.json": true,
+    "evaluation/dependencies/postgres_controls/namespace.py": true,
+    "evaluation/dependencies/postgres_controls/test_namespace.py": true,
+    "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": true
+  },
+  "entry_sha256": "8ef069d17ede24a5c0b7c6863a7a59fce9e5fabd456855b7bf88fa6a6adce300",
+  "combined_tree_digest": "a970beaf96363cadaaf2ce15458cde792a3b4776eb682d8030826d3b9f1be6d3",
+  "source_binding": "All 11 integrated source hashes match frozen receipt. Run entry digest matches reviewed source; namespace selection/snapshot digest receipts match files. Recorded combined tree digest matches candidate manifest and child receipt; no independent full native tree rehash performed.",
+  "static_source": [
+    {
+      "path": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/urllib3/util/__init__.py",
+      "sha256": "faa792d1071e8af6b3bc110a0cd142008fba00271d0ce1384ccbe8ed22cd9404",
+      "matches_snapshot_and_selected_wheel": true
+    },
+    {
+      "path": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/urllib3/util/connection.py",
+      "sha256": "2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74",
+      "matches_snapshot_and_selected_wheel": true
+    }
+  ],
+  "selected_package": {
+    "name": "urllib3",
+    "version": "2.8.0",
+    "wheel_sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+  },
+  "observation": {
+    "denied_events": [
+      "socket.bind"
+    ],
+    "bind": {
+      "family": "AF_INET6",
+      "address": "::1",
+      "port_zero": true,
+      "stage": "fixture_run",
+      "frames": [
+        {
+          "file": "site/urllib3/util/connection.py",
+          "line": 127,
+          "function": "_has_ipv6"
+        },
+        {
+          "file": "site/urllib3/util/connection.py",
+          "line": 137,
+          "function": "<module>"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap_external",
+          "line": 995,
+          "function": "exec_module"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "site/urllib3/util/__init__.py",
+          "line": 4,
+          "function": "<module>"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap_external",
+          "line": 995,
+          "function": "exec_module"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 935,
+          "function": "_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1331,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1360,
+          "function": "_find_and_load"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 488,
+          "function": "_call_with_frames_removed"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1310,
+          "function": "_find_and_load_unlocked"
+        },
+        {
+          "file": "stdlib/importlib/_bootstrap",
+          "line": 1360,
+          "function": "_find_and_load"
+        }
+      ],
+      "frames_overflow": true
+    },
+    "bind_capture_failed": false,
+    "bind_events_overflow": false,
+    "child_exit_code": 1,
+    "parent_status": "setup_failure",
+    "parent_exit_code": "2 reported by lead; consistent with reviewed qualify() return contract; no standalone parent process receipt available here",
+    "acceptance": "dependency and functional index withheld"
+  },
+  "mechanism": "Selected urllib3/util/connection.py line127 calls sock.bind((host,0)); line137 calls _has_ipv6(\"::1\") during import. Lines129-130 catch Exception, explaining continued case execution; final sticky guard raises in matrix.stderr. urllib3/util/__init__.py line4 imports .connection. These exact source bytes match the selected wheel and installed snapshot.",
+  "receipt_consistency": "Embedded audit equals separate audit.json; all four process receipts equal evidence command rows; child PID and tree digest agree; six shutdown checks true; matrix exited1 without timeout/forced kill/live process group.",
+  "current_absence_checks": {
+    "postmaster_pidfile_absent": true,
+    "postgres_socket_absent": true,
+    "recorded_postmaster_pid_absent": true,
+    "recorded_matrix_pid_absent": true
+  },
+  "evidence_sha256": {
+    "audit.json": "f370db694cab536de6ae0248383827f12350c0b992a8ba97d229ef45562c21a1",
+    "evidence.json": "284a9c972be5949c82aedd0f9389d5d209401b7b331c4b81b371dcf7be50464b",
+    "matrix.process.json": "43d6ddd71ad538c294e9a4fbcf268c6c48ca2232a18a2de36bc66c3094f24e20",
+    "matrix.stderr": "c3dad50e8ad4f7e2f98f6baafda8d644b9afd647e462446e6fde9e7aade3af85",
+    "cases-result.json": "11dbc0205c229e8115cdaad9833d6663ccca434833360638ab70c3393787d104",
+    "child-verified.json": "bd309bfd2669204d51ffebdbed7d7b282f9172218263a57082b12a3ccc5f1360",
+    "matrix-child.json": "728c79936ab809206fdc1d68e1faa30342b8cb73fa737b7761ad047deff64271",
+    "init.process.json": "13e4847b22ef5e7b6aa87d71eac3af538857c8bf7e48110db5c1713d98cb20eb",
+    "start.process.json": "aa89584b198c963cb836fbebebc82e4cf6ff4ce865fad39bff62a58309401d56",
+    "stop.process.json": "06ba608d2595ad3af21189503e011b55ecab813c56e3f96d5856695940e8be9b"
+  },
+  "recommendation": "Next contract/design task should retain unconditional bind denial and attempt-fatal acceptance, and evaluate a supported offline import path or dependency closure that avoids socket capability probing. Do not accept this run merely because the probe appears benign. Any exception or change from no-attempt to denied-attempt acceptance requires a separately approved security-control decision; no implementation or permission is implied here.",
+  "limitations": [
+    "Current provenance does not retrospectively identify the earlier Index14 bind origin.",
+    "Sixteen captured frames are truncated; full higher-level importer chain is not observed.",
+    "Frame names remain unauthenticated diagnostic metadata; static hash correspondence strengthens interpretation but is not whole-process attestation.",
+    "Python audit is not a native sandbox or proof of whole-process/no-egress behavior; native libpq operations and unobserved syscall paths are outside this evidence.",
+    "Read-only review performed no selected dependency import, native run, database access, credential access or guard changes."
+  ],
+  "alternative_contract_assessment": {
+    "proposal": "Controlled verified import initializer; every bind remains denied; exactly one denied urllib3 IPv6 capability probe may receive explicitly expected-denied classification.",
+    "verdict": "Viable draft direction under frozen-source and trusted-runner assumptions; not approval or authorization to implement.",
+    "approval": "Owner approval required because acceptance changes from every denied attempt being fatal; approved security controls must not change silently.",
+    "required_properties": [
+      "All actual bind operations remain unconditionally denied before classification.",
+      "Preserve denial events and provenance in the audit; do not erase or silently reset sticky violation history.",
+      "Expectation bounded to one sealed initializer lifecycle with successful completion and complete validated diagnostic capture; missing, extra, different or late events and capture failure fail closed.",
+      "Frame metadata alone cannot authorize classification. Pinned source and trusted-runner assumptions must define the boundary explicitly.",
+      "No HAS_IPV6 monkeypatch or vendor patch implied; fixture/public adapter remains unchanged.",
+      "Adversarial tests and independent contract/code review precede any implementation acceptance."
+    ],
+    "limitations": "Not suitable as an authenticated hostile-code boundary; does not prove whole-process/no-egress behavior."
+  }
+}

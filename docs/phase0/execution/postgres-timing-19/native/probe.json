@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=3247",
+    "--fsize=268435456",
+    "--",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-timing-19/diagnostic/diagnostic.py",
+    "--child",
+    "--run",
+    "/tmp/raggard-resume-05/pg-lab/timing19-managed-01",
+    "--sha256",
+    "af044f551ba409a6df2097aa06527aefc9559ad2dc204fb78552dc9f4f8f79f7"
+  ],
+  "environment": {
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/bin:/bin"
+  },
+  "exit_code": -15,
+  "output_limited": false,
+  "seconds": 3.035,
+  "stderr": "probe.stderr",
+  "stderr_sha256": "962ec790618cd34ea9c1d9c495ae0388fed321c6546631989e0d20729176e8c0",
+  "stdout": "probe.stdout",
+  "stdout_sha256": "36ea43f73319a52a98739e125d8dfb63e2bd4df1f88a65c093a7689c106dffd1",
+  "timed_out": true
+}

@@ -1,0 +1,27 @@
+{
+  "basis": "Lead transcription of observed public exec_command/write_stdin tool results; not independent kernel attestation",
+  "normal_run": {
+    "command_record": "commands.json candidate-normal",
+    "exec_chunk_id": "553ece",
+    "session_id": 3289,
+    "completion_chunk_id": "da0977",
+    "observed_exit_code": 0,
+    "outer_launcher": [
+      "timeout",
+      "--kill-after=20s",
+      "90s"
+    ]
+  },
+  "signals": {
+    "SIGTERM": {
+      "completion_chunk_id": "976ca0",
+      "observer_exit_code": 0,
+      "child_exit_code": 143
+    },
+    "SIGINT": {
+      "completion_chunk_id": "f05508",
+      "observer_exit_code": 0,
+      "child_exit_code": 130
+    }
+  }
+}

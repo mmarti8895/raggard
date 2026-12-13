@@ -792,7 +792,7 @@ def stalled_child(socket_directory: Path, managed: bool, inputs: ProfileInputs) 
     thread.start()
 
     async def main():
-        pool = AsyncConnectionPool(f"host={socket_directory} port=55434 dbname=synthetic user=synthetic connect_timeout=10",
+        pool = AsyncConnectionPool(f"host={socket_directory} port=55434 dbname=synthetic user=synthetic connect_timeout=10 password=raggard-synthetic-only",
                                    open=False, min_size=1, max_size=1, num_workers=1,
                                    reconnect_timeout=1, name="rgpg05-stalled")
         await pool.open()
@@ -876,7 +876,9 @@ def qualify(args) -> int:
                             "user_threads_observed": len(thread_counts), "nproc": nproc,
                             "file_bytes": 268435456, "command_output_bytes_per_stream": 65536, "max_connections": 8,
                             "statement_timeout_ms": 5000, "lock_timeout_ms": 2000,
-                            "live_cases_seconds": 45, "stalled_child_seconds": 3}
+                            "live_cases_seconds": 45,
+                            "stalled_child_seconds": {"stalled-unclosed": 3,
+                                                      "stalled-managed": 5 if inputs.profile == "pgdg16-alias" else 3}}
         init = process(limits + [str(binary / "initdb"), "-D", str(data), "-L", str(root / "usr/share/postgresql/16"),
                                 "--no-locale", "--encoding=UTF8", "--auth-local=trust", "--auth-host=reject",
                                 "--username=raggard_eval", "--data-checksums", "--no-clean"], env, directory, "init", 15)
@@ -891,7 +893,7 @@ def qualify(args) -> int:
             raise RuntimeError("Private PostgreSQL startup failed")
         report["owned_postgres_pid"] = int((data / "postmaster.pid").read_text().splitlines()[0])
         dsn = make_conninfo(host=str(sockets), port=55433, dbname="postgres", user="raggard_eval", connect_timeout=3,
-                           application_name="raggard_pg05_synthetic")
+                           application_name="raggard_pg05_synthetic", password="raggard-synthetic-only")
         with psycopg.connect(dsn, autocommit=True) as conn:
             identity = conn.execute("SELECT current_setting('server_version_num'), inet_server_addr(), current_user").fetchone()
             check_server_identity(profile, identity)
@@ -906,12 +908,15 @@ def qualify(args) -> int:
         asyncio.run(asyncio.wait_for(collect_pools(), timeout=45))
         for managed in (False, True):
             name = "stalled-managed" if managed else "stalled-unclosed"
+            stalled_timeout = report["bounds"]["stalled_child_seconds"][name]
             record = process(limits + profile_command(inputs) + ["--stalled-child", str(directory / name),
-                                       *( ["--managed"] if managed else [])], python_process_environment(verified), directory, name, 3)
+                                       *( ["--managed"] if managed else [])], python_process_environment(verified), directory, name, stalled_timeout)
+            record["timeout_seconds"] = stalled_timeout
+            write_json(directory / (name + ".json"), record)
             report["commands"].append(record)
             events = [json.loads(line) for line in (directory / record["stdout"]).read_text().splitlines()]
             status = check_stalled_connect(events, record["timed_out"], record["exit_code"])
-            if record["output_limited"]:
+            if record["output_limited"] or (managed and record["timed_out"] and status == "pass"):
                 status = "setup_failure"
             report["cases"].append({"id": name, "expected": "pass" if managed else "behavior_failure", "status": status,
                                     "events": events, "process": record})

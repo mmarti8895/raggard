@@ -1,0 +1,14 @@
+test_late_recording_failure_preserves_cleanup_and_fails_diagnostic (__main__.ObserverTests.test_late_recording_failure_preserves_cleanup_and_fails_diagnostic) ... FAIL
+
+======================================================================
+FAIL: test_late_recording_failure_preserves_cleanup_and_fails_diagnostic (__main__.ObserverTests.test_late_recording_failure_preserves_cleanup_and_fails_diagnostic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-timing-19/design/test-audit/ignore_late_recorder_failure/test_diagnostic.py", line 120, in test_late_recording_failure_preserves_cleanup_and_fails_diagnostic
+    with stack,patch.object(d,'check_run'),patch.object(d,'install',side_effect=lambda pg,raw:original_install(pg,raw,recorder)),patch.object(d,'emit',side_effect=recorder),patch.object(f.pg,'main',side_effect=lambda argv:f.pg.stalled_child(run/'peer',True,f.inputs)),self.assertRaisesRegex(RuntimeError,'Diagnostic recording failed'):
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.072s
+
+FAILED (failures=1)

@@ -1,0 +1,72 @@
+{
+  "task": "RG-P0-PG-TIMING-19",
+  "role": "read-only architecture comparison",
+  "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+  "observed_facts": [
+    "Credentials18 managed child reached accepted_startup/main_error/cancellation_snapshot but not explicit_close/error_propagated before process supervisor SIGTERM at3.041s.",
+    "Original process() starts monotonic deadline before Popen and retains3-second timeout; original stalled_child includes verification/activation/identity before listening.",
+    "Startup06 prior diagnostic used wrappers and stopped before sockets; it cannot measure current close or loop teardown."
+  ],
+  "alternatives": [
+    {
+      "mechanism": "Exact scratch instrumentation of only the bound stalled_child function",
+      "advantage": "Marks await close and asyncio.run completion without patching selected dependency methods or adding generic callback overhead. Canonical helper functions and file remain unchanged.",
+      "cost": "Derived diagnostic function is a distinct artifact; prove exact only-marker AST delta and record source/hash. Adds finite print overhead."
+    },
+    {
+      "mechanism": "Function wrappers",
+      "advantage": "Good for verify_profile/activate_profile/check_client_identity, as Startup06 precedent.",
+      "cost": "Cannot observe local emit or exact close await without replacing selected AsyncConnectionPool.close or asyncio.run globally. Hybrid wrapping is more moving parts than one derived function."
+    },
+    {
+      "mechanism": "sys.setprofile or tracing",
+      "advantage": "Can observe exact runtime function boundaries without source text edits.",
+      "cost": "Callbacks fire for unrelated calls and coroutine suspend/resume, complicating completion meaning and distorting a3-second budget. Reject for initial smallest diagnostic."
+    }
+  ],
+  "recommendation": "Standalone scratch probe imports exact hash-bound canonical module, then installs one derived stalled_child function with marker-only insertions. Preserve canonical module __file__ for existing artifact-root checks but give compiled derived function a separate diagnostic filename; record both baseline and derived hashes. Do not present derived function as canonical qualification or update downstream source pins.",
+  "data_shape": {
+    "stage": "closed enum of finite locations",
+    "event": "begin/end or original behavior-event name",
+    "monotonic_ns": "absolute host monotonic timestamp plus optional elapsed from child entry",
+    "source": "baseline and derived function identities in receipt"
+  },
+  "locations": [
+    "Child entry before imports and module import begin/end in probe",
+    "stalled_child verify_profile before/after",
+    "activate_profile before/after",
+    "selected imports before/after",
+    "client identity before/after",
+    "existing local emit records timestamp to separate stderr channel before unchanged stdout event",
+    "immediately before await pool.close(timeout=0.5), immediately after successful await",
+    "before asyncio.run(main()); after normal return or at first exception handler statement, labelled loop_return/loop_exception, never loop_success on exception",
+    "before and after existing stopped.set/listener.close/thread.join finally cleanup"
+  ],
+  "preserved": [
+    "Exact signature/calls/arguments/await semantics and all existing checks",
+    "Synthetic password and private Unix path under fresh owned lab root",
+    "Three-second total parent deadline using unchanged process() and existing prlimit settings",
+    "Pinned host -I -B -S clean environment, artifact checks before selected code activation",
+    "No server process, vendor patches, new dependency versions, paid calls, qualification acceptance or expected-result changes"
+  ],
+  "tests": [
+    "Baseline/derived source exact SHA binding; missing/duplicated anchors reject before compile/import of selected deps",
+    "Strip only allowed marker AST expressions from derived function and compare entire AST including signatures/arguments/control flow to baseline",
+    "Stdlib fakes prove verify failure prevents activation/listener/close; activation failure prevents listener; identity failure prevents listener",
+    "Managed success emits close_begin/close_end/loop_exception/error_propagated/cleanup markers in causal order; failed close has no close_end",
+    "Unmanaged path never emits close markers",
+    "Recorder failure propagates; no fabricated successful completion or continued activation after failed initial recording",
+    "Supervisor inert fixture proves unchanged3s timeout/termination/output limits; record child PID/process-group and absence after exit",
+    "Synthetic stdout behavior records unchanged; stage timestamps monotonic with concurrent peer ordering considered"
+  ],
+  "cleanup": [
+    "No database is started. On natural exit existing finally closes listener and joins peer. On supervisor termination verify child/process group absent and no live kernel Unix socket for exact owned path.",
+    "A leftover private socket filesystem entry after SIGTERM is inert evidence, not a live listener; report separately and do not remove unrelated paths."
+  ],
+  "limitations": [
+    "Instrumentation/printing/import overhead is unmeasured; absence of later stage is censored at supervisor deadline, not proof that stage would never complete.",
+    "One local development run cannot establish causal contribution of credential change or repeatability, reference performance or dependency acceptance.",
+    "Absolute monotonic times support parent/child comparison on same host only; capture parent start immediately before existing process() or expose observer start without moving deadline."
+  ],
+  "execution": "No native or selected dependency execution performed; repository untouched."
+}

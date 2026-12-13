@@ -1,0 +1,58 @@
+{
+  "task": "RG-P0-PG-TIMING-19",
+  "pr_type": "application",
+  "verdict": "PASS",
+  "findings": [],
+  "resolved_findings": {
+    "TIMING19-SEC-1": "Late marker failures are deferred through original pool/listener/thread cleanup and cause diagnostic failure afterward; independently tested all seven reachable late stages."
+  },
+  "source_bindings": {
+    "diagnostic.py": "af044f551ba409a6df2097aa06527aefc9559ad2dc204fb78552dc9f4f8f79f7",
+    "test_diagnostic.py": "68aecdf089e01c31dd34ebbfe1916a9c0e21ec8058b33aa471ed36cf94f32759"
+  },
+  "qualifier_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+  "host_sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+  "integrated_bytes_match_reviewed_freeze": true,
+  "tests": {
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-timing-19/worker/test_diagnostic.py"
+    ],
+    "exit_code": 0,
+    "tests_run": 18,
+    "stdout_sha256": "b0dcb3d008002e5712bcd68033fd268eb9952220f0a16a383b6f117af1fff1b4",
+    "stderr_sha256": "ed95bb4f3b57f0d5e6f8df2aacd21d3f072cd2d46714a264172f165581baa194",
+    "independent_late_failure_cases": 7,
+    "independent_evidence": "late_failure_probe.json"
+  },
+  "gate_edits": "No original qualification gates changed. Exact source text/AST parity after stripping marker calls; full proof and0.5s close remain; supervisor is existing process() with total3s from pre-spawn and unchanged resource/output bounds.",
+  "security_checks": [
+    "Hash-bound canonical qualifier before exec; exact host and isolated/no-site/no-bytecode flags and clean environment.",
+    "No selected package/native activation before original proof; synthetic reject cases stop before listener.",
+    "Instrumented function uses original globals and canonical __file__; original source/body restored by stripping timing calls.",
+    "Private fresh direct child under pg-lab; observer emits fixed stage names and monotonic timestamps only.",
+    "Original socket/pool cleanup retained; receipt distinguishes filesystem socket entry and matching kernel socket state.",
+    "No source pin cascade or dependency/qualification acceptance claim."
+  ],
+  "execution_clearance": {
+    "scope": "One managed timing diagnostic through integrated diagnostic.py supervisor, clean pinned host, same total3-second deadline and resource/output bounds, fresh timing19-* direct owned pg-lab directory, exact reviewed source/artifacts.",
+    "postgresql_server_execution": false,
+    "qualification_acceptance": "not_evaluated",
+    "retries_or_wider_deadline": false,
+    "condition": "Recheck observer SHA af044f551ba409a6df2097aa06527aefc9559ad2dc204fb78552dc9f4f8f79f7 and existing source/host/artifact proofs; any code or control change requires review."
+  },
+  "limitations": [
+    "Markers add uncalibrated overhead; no causal claim about original Credentials18 timing from diagnostic alone.",
+    "Supervisor waits for its child and reports exact socket state; no independent whole-process-group census.",
+    "Filesystem socket entry may remain after process exits; this is reported, not equated with a live listener.",
+    "Original Credentials18 failure and incomplete acceptance remain unchanged."
+  ],
+  "reviewer_actions": "Only read-only source checks and stdlib synthetic tests including inert timeout/output children; no selected/native execution, server or real credential access."
+}

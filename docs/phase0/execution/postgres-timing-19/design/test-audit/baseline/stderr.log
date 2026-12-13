@@ -1,0 +1,23 @@
+test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment (__main__.ObserverTests.test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment) ... ok
+test_child_calls_original_main_with_fixed_managed_candidate_route (__main__.ObserverTests.test_child_calls_original_main_with_fixed_managed_candidate_route) ... ok
+test_cleanup_receipt_separates_kernel_and_filesystem_socket (__main__.ObserverTests.test_cleanup_receipt_separates_kernel_and_filesystem_socket) ... ok
+test_failed_close_has_no_close_end_and_error_is_not_swallowed (__main__.ObserverTests.test_failed_close_has_no_close_end_and_error_is_not_swallowed) ... ok
+test_failed_proof_activation_identity_cannot_reach_listener (__main__.ObserverTests.test_failed_proof_activation_identity_cannot_reach_listener) ... ok
+test_hash_mismatch_rejects_before_module_execution (__main__.ObserverTests.test_hash_mismatch_rejects_before_module_execution) ... ok
+test_host_or_script_hash_failure_stops_before_source_load (__main__.ObserverTests.test_host_or_script_hash_failure_stops_before_source_load) ... ok
+test_insertions_restore_exact_text_and_ast (__main__.ObserverTests.test_insertions_restore_exact_text_and_ast) ... ok
+test_late_recording_failure_preserves_cleanup_and_fails_diagnostic (__main__.ObserverTests.test_late_recording_failure_preserves_cleanup_and_fails_diagnostic) ... ok
+test_managed_close_stages_and_original_exception_propagation (__main__.ObserverTests.test_managed_close_stages_and_original_exception_propagation) ... ok
+test_missing_duplicate_or_changed_anchors_reject (__main__.ObserverTests.test_missing_duplicate_or_changed_anchors_reject) ... ok
+test_missing_or_out_of_order_stage_cannot_be_complete (__main__.ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete) ... ok
+test_original_supervisor_caps_synthetic_output (__main__.ObserverTests.test_original_supervisor_caps_synthetic_output) ... ok
+test_original_supervisor_terminates_timed_out_synthetic_child (__main__.ObserverTests.test_original_supervisor_terminates_timed_out_synthetic_child) ... ok
+test_recorder_failure_prevents_verification (__main__.ObserverTests.test_recorder_failure_prevents_verification) ... ok
+test_run_path_rejects_outside_existing_and_symlink (__main__.ObserverTests.test_run_path_rejects_outside_existing_and_symlink) ... ok
+test_source_change_rejected_before_instrumentation (__main__.ObserverTests.test_source_change_rejected_before_instrumentation) ... ok
+test_supervisor_keeps_three_second_deadline_and_resource_bounds (__main__.ObserverTests.test_supervisor_keeps_three_second_deadline_and_resource_bounds) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 3.540s
+
+OK

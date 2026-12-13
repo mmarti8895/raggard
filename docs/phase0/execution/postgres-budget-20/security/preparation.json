@@ -1,0 +1,42 @@
+{
+  "task": "RG-P0-PG-BUDGET-20",
+  "status": "prepared_awaiting_worker_freeze",
+  "approved_proposal_sha256": "e7b8d12a8ca3102f32a232b76ab4da2596fd915e260c1a83b36c84bb6c745f69",
+  "approval_basis": "Lead relayed explicit owner approval of exact proposal in latest turn; no renewed permission requested. Frozen proposal status text remains historical and is not edited.",
+  "baseline_sources": "baseline.json",
+  "acceptance_matrix": [
+    {
+      "profile": "pgdg16-alias",
+      "managed": true,
+      "total_seconds": 5
+    },
+    {
+      "profile": "pgdg16-alias",
+      "managed": false,
+      "total_seconds": 3
+    },
+    {
+      "profile": "historical16.15",
+      "managed": true,
+      "total_seconds": 3
+    },
+    {
+      "profile": "historical16.15",
+      "managed": false,
+      "total_seconds": 3
+    }
+  ],
+  "required_checks": [
+    "Only existing stalled-child dispatch budget selection and accurate selected-budget evidence change.",
+    "Behavioral captures must exercise all four profile/mode combinations and actual process timeout consumption.",
+    "Wrong-selector/always5/historical5/missing-or-inaccurate-evidence mutations must fail relevant assertions.",
+    "All classifiers/expected cases/proof-before-activation/pool.close0.5/other time and resource controls preserved.",
+    "No readiness handshake or timer reset; approved budget includes complete child startup/proof/activation/teardown.",
+    "Exactly eight source-pin cascade updates; unchanged historical bodies/tests/artifact manifests and old evidence.",
+    "Outer normal launcher remains timeout --kill-after=20s90s, enforced externally.",
+    "Fresh reviewed13-case candidate plus signal evidence; managed failure still blocks and no automatic further widening."
+  ],
+  "prior_evidence_policy": "Timing19 diagnostic and all prior raw receipts remain frozen; new evidence must use Budget20 paths and distinguish amended contract.",
+  "execution_clearance": "None yet; await frozen review and final propagated pins.",
+  "reviewer_actions": "Read-only proposal/current-source inventory; baseline/receipt copies only in reviewer scratch. No moving worker reads or execution."
+}

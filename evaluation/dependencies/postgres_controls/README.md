@@ -1,3 +1,5 @@
+> Current verified run (December 13, 2026): [Budget20](../../../docs/phase0/execution/postgres-budget-20/REPORT.md) implements the owner-approved five-second limit for the candidate managed child only. All 173 regression tests, three preflights, six historical provenance cases, all 13 expected live observations and both signal-cleanup checks pass. Unclosed and historical child modes remain at three seconds. Broader dependency acceptance remains pending.
+
 # Run PostgreSQL driver and pool controls
 
 The [approved clean-loader revision](../../../docs/phase0/execution/postgres-profile-05/design.md) verifies candidate inputs before native loading. Boundary tests cover clean preflight, exact libpq loading, SONAME reuse, and rejected runtime-soname fixtures. The subsequent [startup correction and execution evidence](../../../docs/phase0/execution/postgres-startup-06/REPORT.md) records independent review, all13 expected live classifications and both signal cleanup passes. Broader dependency acceptance remains pending.
@@ -52,7 +54,7 @@ The prepared-statement cases inspect the public server catalog at 0, 10 and 20 i
 
 The pool cases cancel a queued checkout and an active pg_sleep query. Pool queue statistics and pg_stat_activity provide barriers before cancellation. Both cases require cancellation propagation, successful reuse on the same backend, explicit close and no newly pending tasks. Marker controls show leakage without a reset callback, then reset success after return, rollback and cancellation on the same backend PID. Setting the next synthetic tenant marker must still work.
 
-The stalled-connect child uses a private Unix listener that accepts a real libpq startup packet and leaves the handshake pending. It raises a synthetic main-coroutine error. The unclosed-pool control requires a live cancelled worker snapshot and a supervised timeout before classifying swallowed cancellation. A timeout or failure alone is insufficient. The explicit-close control must propagate the original synthetic error and exit normally. These controls reproduce the retained report for psycopg issue 1502 without changing dependency code.
+The stalled-connect child uses a private Unix listener that accepts a real libpq startup packet and leaves the handshake pending. It raises a synthetic main-coroutine error. The unclosed-pool control requires a live cancelled worker snapshot and a supervised timeout before classifying swallowed cancellation. A timeout or failure alone is insufficient. The explicit-close control must propagate the original synthetic error and exit normally. These controls reproduce the retained report for psycopg issue 1502 without changing dependency code. The candidate managed child has a five-second total supervisor deadline; the unclosed control and both historical modes retain three seconds. Per-case timeout_seconds records the actual selection. A timed-out managed result cannot pass, even with exit0 and complete events.
 
 The command records CPU, memory, process, file, connection, statement and wall limits. Each captured stdout and stderr stream is limited to 65,536 bytes. The process limit is the observed current user's thread count plus 64 and is not a production containment profile. Native file limits permit PostgreSQL WAL segments. SIGTERM and SIGINT enter owned teardown, retain interruption evidence and return 143 or 130. The outer timeout allows 20 seconds after SIGTERM, exceeding the stop supervisor's 15-second bound. The outer timeout is a final guard, not an expected successful outcome. SIGKILL cannot run cleanup. If the evaluator is forcibly killed, inspect its evidence and stop only its recorded owned cluster from the same execution context.
 
@@ -77,7 +79,7 @@ This suite does not test RLS, real authentication, cross-tenant authorization, e
 
 ## Historical provenance regression
 
-The exact 16.15 archives, extracted tree and original driver/pool wheels were restored in [Restore09](../../../docs/phase0/execution/postgres-restore-09/REPORT.md). The former full historical virtual environment was not restored. The supported provenance entry uses the pinned host interpreter and verified three-wheel Python snapshot. It leaves the original qualifier, historical manifest, lock and six test methods unchanged.
+The exact 16.15 archives, extracted tree and original driver/pool wheels were restored in [Restore09](../../../docs/phase0/execution/postgres-restore-09/REPORT.md). The former full historical virtual environment was not restored. The supported provenance entry uses the pinned host interpreter and verified three-wheel Python snapshot. Credentials18 adds synthetic passwords to the qualifier and updates its source pin; the historical manifest, lock and six test methods remain unchanged.
 
 ```sh
 env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
@@ -105,7 +107,7 @@ Host interpreter, loader, libraries and verification/discovery tools remain trus
 
 ## Namespace qualification
 
-The separate namespace entry verifies the [38-wheel profile](../../../eval/manifests/postgresql-namespace-candidate.json), all 1,992 installed snapshot members, original wheel payloads and native candidate before activation. Generated entrypoints and bootstrap files remain inert. Each Python child repeats verification through the pinned host interpreter. The existing qualifier and all 128 namespace test bodies remain unchanged.
+The separate namespace entry verifies the [38-wheel profile](../../../eval/manifests/postgresql-namespace-candidate.json), all 1,992 installed snapshot members, original wheel payloads and native candidate before activation. Generated entrypoints and bootstrap files remain inert. Each Python child repeats verification through the pinned host interpreter. Credentials18 updates the qualifier source binding; all 128 namespace test bodies remain unchanged.
 
 Use a fresh direct child of `/tmp/raggard-resume-02` whose name starts with `pgdg16-namespace-`. Preflight does not create the run directory or load selected dependencies.
 
@@ -132,3 +134,11 @@ env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S \
 ```
 
 Repeat the observer with SIGINT and fresh run/evidence directories. It requires an observed live server and matrix child before signaling, then checks their removal with no fallback or forced kill. The [Namespace12 evidence](../../../docs/phase0/execution/postgres-namespace-12/REPORT.md) records actual outcomes. These are local development measurements; index, RLS, authorization, encryption, checkpoint recovery, replacement and dependency acceptance remain separate.
+
+## Denied capability probe and approved initialization
+
+[Bind16](../../../docs/phase0/execution/postgres-bind-16/REPORT.md) records the selected urllib3 import-time IPv6 probe. The guard denies its bind. The owner subsequently approved [Probe17](../../../docs/phase0/execution/postgres-probe-17/approval.json), which initializes the exact verified module once and explicitly classifies that single blocked probe. Every actual bind remains denied, raw events persist, and unexpected attempts remain fatal.
+
+[Probe17 results](../../../docs/phase0/execution/postgres-probe-17/REPORT.md) include57 passing tests, independently reviewed source/pins, three positive index cases, the documented async-flat finding and both post-extension-load signal cleanup checks. Functional index and whole-dependency acceptance remain withheld. Diagnostics do not establish whole-process network isolation.
+
+Credentials18's earlier managed-case failure is preserved. The owner-approved Budget20 amendment now has a fresh passing normal run and both signal checks. Existing source snapshots and run receipts retain their original identities; Probe17's observations remain bound to its frozen source.

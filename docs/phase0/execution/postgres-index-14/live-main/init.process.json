@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/usr/bin/prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=3059",
+    "--fsize=268435456",
+    "--",
+    "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin/initdb",
+    "-D",
+    "/tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main/data",
+    "-L",
+    "/tmp/raggard-pg-index-13/runtime-prefix/usr/share/postgresql/16",
+    "--no-locale",
+    "--encoding=UTF8",
+    "--auth-local=trust",
+    "--auth-host=reject",
+    "--username=raggard_eval",
+    "--data-checksums",
+    "--no-clean"
+  ],
+  "environment": {
+    "PATH": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/x86_64-linux-gnu"
+  },
+  "timeout_seconds": 15,
+  "pid": 2021111,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_limited": false,
+  "termination_sent": false,
+  "forced_kill": false,
+  "interruption_signal": null,
+  "stdout": "init.stdout",
+  "stderr": "init.stderr",
+  "process_group_alive": false,
+  "elapsed_seconds": 0.8821904619981069
+}

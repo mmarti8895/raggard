@@ -1,0 +1,72 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-18",
+  "status": "passed",
+  "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+  "links": [
+    {
+      "consumer": "evaluation/dependencies/postgres_controls/historical_tests.py",
+      "field": "SOURCE_HASHES",
+      "source": "evaluation/dependencies/postgres_controls/qualify.py",
+      "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+      "consumer_sha256": "a0507b2ab9af7e6542ade28404ae41b63b0aa4b98ffb63c3260a3d80c4b9dce5"
+    },
+    {
+      "consumer": "eval/manifests/postgresql-namespace-candidate.json",
+      "field": "qualifier_sha256",
+      "source": "evaluation/dependencies/postgres_controls/qualify.py",
+      "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+      "consumer_sha256": "063c48fa77cfe179109c383597faf7a6c2b082fd8dde0d1313b3b682f8c4363b"
+    },
+    {
+      "consumer": "evaluation/dependencies/postgres_controls/namespace.py",
+      "field": "MANIFEST_SHA",
+      "source": "eval/manifests/postgresql-namespace-candidate.json",
+      "source_sha256": "063c48fa77cfe179109c383597faf7a6c2b082fd8dde0d1313b3b682f8c4363b",
+      "consumer_sha256": "5a7169da7f5a0a90a7dd9ba58e54f7d8f66951b3881a7d431497cf0ebad5c034"
+    },
+    {
+      "consumer": "evaluation/dependencies/postgres_controls/test_namespace_interruption.py",
+      "field": "ENTRY_SHA256",
+      "source": "evaluation/dependencies/postgres_controls/namespace.py",
+      "source_sha256": "5a7169da7f5a0a90a7dd9ba58e54f7d8f66951b3881a7d431497cf0ebad5c034",
+      "consumer_sha256": "a050043ccdb8a09bba310491fac833f541b6f8202d47656f10da7802d979455b"
+    },
+    {
+      "consumer": "evaluation/dependencies/postgres_controls/index_profile.py",
+      "field": "NAMESPACE_SHA",
+      "source": "evaluation/dependencies/postgres_controls/namespace.py",
+      "source_sha256": "5a7169da7f5a0a90a7dd9ba58e54f7d8f66951b3881a7d431497cf0ebad5c034",
+      "consumer_sha256": "9f472d8aae3a4997bb51c0ff2cc72b1a182e1ed2b8eae673acd76dc6c5192163"
+    },
+    {
+      "consumer": "evaluation/dependencies/postgres_controls/index.py",
+      "field": "PROFILE_SHA",
+      "source": "evaluation/dependencies/postgres_controls/index_profile.py",
+      "source_sha256": "9f472d8aae3a4997bb51c0ff2cc72b1a182e1ed2b8eae673acd76dc6c5192163",
+      "consumer_sha256": "759ed4d5e627f0a4376a8e9388f8cb673a843844f193d68e0c7532ced7e459aa"
+    },
+    {
+      "consumer": "evaluation/dependencies/postgres_controls/prepare_index.py",
+      "field": "PROFILE_SHA",
+      "source": "evaluation/dependencies/postgres_controls/index_profile.py",
+      "source_sha256": "9f472d8aae3a4997bb51c0ff2cc72b1a182e1ed2b8eae673acd76dc6c5192163",
+      "consumer_sha256": "dd201a10f810fde8e5d8f4af6f0ce1738f052bb099a5078dd6cec0b5bb3502a3"
+    },
+    {
+      "consumer": "evaluation/dependencies/postgres_controls/test_index_interruption.py",
+      "field": "ENTRY_SHA256",
+      "source": "evaluation/dependencies/postgres_controls/index.py",
+      "source_sha256": "759ed4d5e627f0a4376a8e9388f8cb673a843844f193d68e0c7532ced7e459aa",
+      "consumer_sha256": "4cda20a41b914154738330416145b89e685b998a99f2daf5b023763a7c995269"
+    }
+  ],
+  "preserved_original_test_files": [
+    "test_qualify.py",
+    "test_candidate.py",
+    "test_historical_tests.py",
+    "test_namespace.py",
+    "test_index.py"
+  ],
+  "index_artifact_manifest_unchanged": true,
+  "historical_launcher_changes": "Only qualifier source hash; original historical methods untouched."
+}

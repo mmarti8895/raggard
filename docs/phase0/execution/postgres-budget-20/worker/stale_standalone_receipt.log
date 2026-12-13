@@ -1,0 +1,47 @@
+test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) ... 
+  test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) (name='stalled-unclosed') ... FAIL
+  test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) (name='stalled-managed') ... FAIL
+test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) ... 
+  test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) (name='stalled-unclosed') ... FAIL
+  test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) (name='stalled-managed') ... FAIL
+
+======================================================================
+FAIL: test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) (name='stalled-unclosed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 162, in assert_dispatch
+    self.assertEqual(standalone, command)
+AssertionError: {'arg[458 chars]lse, 'stdout': 'stalled-unclosed.stdout'} != {'arg[458 chars]lse, 'stdout': 'stalled-unclosed.stdout', 'timeout_seconds': 3}
+Diff is 843 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) (name='stalled-managed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 162, in assert_dispatch
+    self.assertEqual(standalone, command)
+AssertionError: {'arg[468 chars]alse, 'stdout': 'stalled-managed.stdout'} != {'arg[468 chars]alse, 'stdout': 'stalled-managed.stdout', 'timeout_seconds': 5}
+Diff is 868 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) (name='stalled-unclosed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 162, in assert_dispatch
+    self.assertEqual(standalone, command)
+AssertionError: {'arg[455 chars]lse, 'stdout': 'stalled-unclosed.stdout'} != {'arg[455 chars]lse, 'stdout': 'stalled-unclosed.stdout', 'timeout_seconds': 3}
+Diff is 828 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) (name='stalled-managed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 162, in assert_dispatch
+    self.assertEqual(standalone, command)
+AssertionError: {'arg[465 chars]alse, 'stdout': 'stalled-managed.stdout'} != {'arg[465 chars]alse, 'stdout': 'stalled-managed.stdout', 'timeout_seconds': 3}
+Diff is 853 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.014s
+
+FAILED (failures=4)

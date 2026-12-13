@@ -1,0 +1,80 @@
+[
+  {
+    "mutation": "normal_missing",
+    "source_sha256": "2b4aa25210d7c0d9d25624e9606d79e78c1be3c480eed5610d236aef05c79987",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py",
+      "CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password"
+    ],
+    "exit_code": 1,
+    "log": "normal_missing.log",
+    "expected_failure": true
+  },
+  {
+    "mutation": "normal_empty",
+    "source_sha256": "91ccb5ae3e10f56cc7d7c539557b3c8a560227f3105229ca2dfefb6b75bde290",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py",
+      "CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password"
+    ],
+    "exit_code": 1,
+    "log": "normal_empty.log",
+    "expected_failure": true
+  },
+  {
+    "mutation": "stalled_missing",
+    "source_sha256": "ff6d2732c74fe0cfb3291b1667564f1821f01376742bab41f68fca2254932fca",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py",
+      "CredentialBoundaries.test_stalled_managed_constructor_has_explicit_synthetic_password",
+      "CredentialBoundaries.test_stalled_unclosed_constructor_has_explicit_synthetic_password"
+    ],
+    "exit_code": 1,
+    "log": "stalled_missing.log",
+    "expected_failure": true
+  },
+  {
+    "mutation": "stalled_empty",
+    "source_sha256": "f54502a046c93ff6432e476239f35dafe76d7db15d9a484ce26672ae351f6c85",
+    "command": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/usr/bin:/bin",
+      "LANG=C.UTF-8",
+      "/usr/bin/python3.12",
+      "-I",
+      "-B",
+      "-S",
+      "/tmp/raggard-pg-credentials-18/worker/test_qualify_credentials.py",
+      "CredentialBoundaries.test_stalled_managed_constructor_has_explicit_synthetic_password",
+      "CredentialBoundaries.test_stalled_unclosed_constructor_has_explicit_synthetic_password"
+    ],
+    "exit_code": 1,
+    "log": "stalled_empty.log",
+    "expected_failure": true
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "baseline": {
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "successful": true
+  },
+  "mutations": {
+    "swap_beta_gamma_contract_vectors": {
+      "tests": 27,
+      "failures": 2,
+      "errors": 2,
+      "successful": false
+    },
+    "remove_all_terminal_frame_provenance_checks": {
+      "tests": 27,
+      "failures": 6,
+      "errors": 0,
+      "successful": false
+    }
+  },
+  "direct_negative_probes": {
+    "file": "rejected",
+    "line": "rejected",
+    "function": "rejected",
+    "migration": "rejected",
+    "index_type": "rejected"
+  },
+  "additional_oracle_probes": {
+    "dimension": "rejected",
+    "vector_type_schema": "rejected",
+    "store_migrations": "rejected",
+    "opclass_schema": "rejected"
+  },
+  "synthetic_traceback_extraction": {
+    "terminal_frame": {
+      "file": "/synthetic/site/langgraph/store/postgres/aio.py",
+      "line": 285,
+      "function": "setup",
+      "migration": 2,
+      "index_type": "flat"
+    },
+    "traceback_retained": true,
+    "validated": true
+  },
+  "fresh_config_objects": true,
+  "source_receipt": {
+    "evaluation/dependencies/postgres_controls/index_profile.py": {
+      "expected": "c19f8cbf60ac14caa2ebece0930b14a40f6ee0c86a734c9133464849e358082d",
+      "actual": "c19f8cbf60ac14caa2ebece0930b14a40f6ee0c86a734c9133464849e358082d"
+    },
+    "evaluation/dependencies/postgres_controls/prepare_index.py": {
+      "expected": "9cd8d74720a7727883c4af0e7fddd7fce54c65d64448b509d9c1d31d87937f41",
+      "actual": "9cd8d74720a7727883c4af0e7fddd7fce54c65d64448b509d9c1d31d87937f41"
+    },
+    "evaluation/dependencies/postgres_controls/test_index_profile.py": {
+      "expected": "848dcf9dc1ac96d10a9a6efbcb83d2d61051251cb547061fac1b1375165db7fd",
+      "actual": "848dcf9dc1ac96d10a9a6efbcb83d2d61051251cb547061fac1b1375165db7fd"
+    },
+    "evaluation/dependencies/postgres_controls/index.py": {
+      "expected": "e76fc265b2f102e54217fa8fc68135baef55182def7d20f0c5b0ef8c01f62bfb",
+      "actual": "e76fc265b2f102e54217fa8fc68135baef55182def7d20f0c5b0ef8c01f62bfb"
+    },
+    "evaluation/dependencies/postgres_controls/test_index.py": {
+      "expected": "fa09ce245b1a8cf8beb4fd8c5232751872541db457457bfbf60775969f2ec916",
+      "actual": "fa09ce245b1a8cf8beb4fd8c5232751872541db457457bfbf60775969f2ec916"
+    },
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": {
+      "expected": "4de38725f0046644cfb625abb537c69aded6c4206dc9f7ed241912a0cbdda9d4",
+      "actual": "4de38725f0046644cfb625abb537c69aded6c4206dc9f7ed241912a0cbdda9d4"
+    },
+    "evaluation/dependencies/test_postgres_index.py": {
+      "expected": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4",
+      "actual": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4"
+    },
+    "eval/manifests/postgresql-index-candidate.json": {
+      "expected": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7",
+      "actual": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7"
+    }
+  },
+  "adapter_byte_hashes": {
+    "base.py": "d17a3fd90e9d74930ddc1b4ee5ce8f30c20d1d972bf446d3412009c83798abf3",
+    "aio.py": "a0362f730898e615f6101537c6be0fefc6dcea2a45883ac9717a89e5daf8e57c",
+    "__init__.py": "1c3df4c5c3dfe1b6b5296a2f5fa7b93527aea1181e52bd043b523f27847a96fe"
+  },
+  "selected_modules_loaded": []
+}

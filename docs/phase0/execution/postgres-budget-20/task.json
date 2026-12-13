@@ -1,0 +1,63 @@
+{
+  "id": "RG-P0-PG-BUDGET-20",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-TIMING-19",
+    "owner approval of exact proposal"
+  ],
+  "status": "done",
+  "scope": [
+    "Candidate managed-only5s dispatch and explicit selected-budget evidence",
+    "Behavioral regression tests and full reviewed source-pin cascade",
+    "Fresh candidate13 cases and both signal cleanup checks under unchanged outer90s launcher",
+    "Enforce approved managed-timeout rejection at caller, including timed_out with exit0; classifier body unchanged"
+  ],
+  "non_goals": [
+    "No changes to unclosed/historical3s,close0.5,classifiers,artifact versions,guards or remaining resource controls",
+    "No paid calls/real credentials/historical server/push/merge/deploy/publish"
+  ],
+  "ownership": {
+    "worker": "scratch qualify.py and new budget tests only",
+    "lead": "integration,pins,native execution,evidence and state",
+    "independent": "read-only source,test and receipt review"
+  },
+  "acceptance_criteria": [
+    "Owner approval bound to exact proposal",
+    "Failing then passing actual dispatch/evidence tests across profiles and modes",
+    "Independent correction/pin review",
+    "Affected tests,exact-input preflights,normal13 cases and both signal checks",
+    "Original historical test bodies and previous raw receipts preserved",
+    "Evidence and traceability persist;no full dependency claim",
+    "Both profiles reject timed-out managed records regardless of exit0/complete events; unclosed expected timeout remains intact"
+  ],
+  "verification_commands": [
+    "Clean host -I -B -S test_qualify_budgets.py and affected existing tests",
+    "Candidate/namespace/index preflight-only",
+    "Reviewed fresh13-case candidate with outer timeout --kill-after=20s90s",
+    "Both existing interruption observers",
+    "Six unchanged historical provenance cases without historical server",
+    "Planning self-test,strictOpenSpec,git diff --check"
+  ],
+  "completion_evidence": [
+    "approval.json",
+    "REPORT.md",
+    "worker/report.json",
+    "security/final-review.json",
+    "security/actual-review.json",
+    "source-receipt.json",
+    "pin-receipt.json",
+    "regression/results.json",
+    "commands.json",
+    "execution-receipt.json",
+    "observed-results.json",
+    "native-receipt.json",
+    "final-checks.json"
+  ]
+}

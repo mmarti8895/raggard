@@ -1,0 +1,53 @@
+{
+  "task": "RG-P0-PG-BIND-16",
+  "reviewer": "bind_security_review",
+  "pr_type": "application",
+  "verdict": "PASS",
+  "material_findings": [],
+  "scope": "All changed hunks in frozen index.py and test_index.py against pre-integration repository originals; surrounding guard/finalization/parent acceptance and namespace activation; integrated observer entry pin.",
+  "source_sha256": {
+    "evaluation/dependencies/postgres_controls/index.py": "8ef069d17ede24a5c0b7c6863a7a59fce9e5fabd456855b7bf88fa6a6adce300",
+    "evaluation/dependencies/postgres_controls/test_index.py": "31ba4a18addb2de9aa3a9775bab90ee764525e0560302748298ce715941bd8ae",
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": "028f5eacc12df516e8f212f87c692ec30a361e87ceefebf709d0477344b0fef3"
+  },
+  "checks": [
+    "Sticky violation precedes recorder; unconditional bind denial and BaseException-safe capture remain enforced.",
+    "New metadata capped at four events and sixteen inspected frames; fixed family/address labels; exact primitive argument types avoid hostile callbacks; unknown paths/functions redacted; no locals/source lines/raw arguments/exception messages.",
+    "Outer finally covers activation, identity, context import, fixture import/run and results; nested finally executes guard check after audit write or bootstrap failures.",
+    "Parent successful_command requires zero child status before result acceptance; caught bind cannot qualify a run.",
+    "Existing tests preserved; added tests cover real audit hook, hostile args, subclass spoofing, frame source redaction, overflow, capture failure and early/late persistence.",
+    "All 11 integrated source receipt hashes match; observer ENTRY_SHA256 matches frozen index.py."
+  ],
+  "checklist": "/home/mars/.codex/skills/gstack/review/checklist.md",
+  "checklist_coverage": "Both passes reviewed. No new SQL, async work, enums, shell invocations, LLM interfaces, cache, cryptography, UI, timing assertions, dependency change, distribution change or authorization expansion. Gate hunks add behavioral tests and preserve existing assertions. Source shape follows current evaluation controls.",
+  "verification": {
+    "sandbox_attempt": "40 tests; 1 failure and 6 errors caused by prohibited socket creation. Initial shell wrapper subsequently errored on readonly zsh status variable; preserved test log is authoritative.",
+    "independent_command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-bind-16/worker/test_index.py",
+    "execution": "Auto-review approved escalation solely for inert socket creation; no binds accepted, external connections, selected dependency imports, credential reads or native diagnostics.",
+    "exit_code": 0,
+    "result": "Ran 40 tests in 0.077s; OK",
+    "log": "/tmp/raggard-pg-bind-16/review/synthetic-independent.log",
+    "log_sha256": "7f6adff1adfac96ea108757de026f1fc567b19bec73cf9f3f603843b47d704f5",
+    "source_receipt_hash_matches": {
+      "evaluation/dependencies/postgres_controls/index_profile.py": true,
+      "evaluation/dependencies/postgres_controls/prepare_index.py": true,
+      "evaluation/dependencies/postgres_controls/test_index_profile.py": true,
+      "evaluation/dependencies/postgres_controls/index.py": true,
+      "evaluation/dependencies/postgres_controls/test_index.py": true,
+      "evaluation/dependencies/postgres_controls/test_index_interruption.py": true,
+      "evaluation/dependencies/test_postgres_index.py": true,
+      "eval/manifests/postgresql-index-candidate.json": true,
+      "evaluation/dependencies/postgres_controls/namespace.py": true,
+      "evaluation/dependencies/postgres_controls/test_namespace.py": true,
+      "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": true
+    }
+  },
+  "limitations": [
+    "Review is exact-source and synthetic; it does not establish live bind origin or PostgreSQL/index acceptance.",
+    "Python audit is not a native-code sandbox; existing libpq Unix socket binding and outer execution limits are unchanged.",
+    "Frame source/function names are diagnostic and forgeable by in-process code; they are not authenticated identity.",
+    "Existing allowed/violation lists retain prior unbounded semantics; newly introduced bind metadata and frame work are bounded.",
+    "Tenant/context/authorization/prompt injection interfaces are not changed or independently certified by this diagnostic-only review.",
+    "Audit persistence cannot be guaranteed when storage itself fails, but mandatory guard check still executes."
+  ]
+}

@@ -1,0 +1,43 @@
+test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) ... FAIL
+test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) ... FAIL
+test_managed_failures_still_cannot_pass (__main__.StalledBudgets.test_managed_failures_still_cannot_pass) ... /usr/lib/python3.12/unittest/mock.py:2188: RuntimeWarning: coroutine 'qualify.<locals>.collect_pools' was never awaited
+  def __init__(self, name, parent):
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/mock.py:767: RuntimeWarning: coroutine 'qualify.<locals>.collect_pools' was never awaited
+  def __setattr__(self, name, value):
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_process_failures_remain_setup_failures_and_stop_owned_server (__main__.StalledBudgets.test_process_failures_remain_setup_failures_and_stop_owned_server) ... ok
+
+======================================================================
+FAIL: test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 164, in test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence
+    self.assert_dispatch("pgdg16-alias", {"stalled-unclosed": 3, "stalled-managed": 5})
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 143, in assert_dispatch
+    self.assertEqual({name: call["timeout"] for name, call in actual.items()}, expected)
+AssertionError: {'stalled-unclosed': 3, 'stalled-managed': 3} != {'stalled-unclosed': 3, 'stalled-managed': 5}
+- {'stalled-managed': 3, 'stalled-unclosed': 3}
+?                     ^
+
++ {'stalled-managed': 5, 'stalled-unclosed': 3}
+?                     ^
+
+
+======================================================================
+FAIL: test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 167, in test_historical_both_three_in_dispatch_and_evidence
+    self.assert_dispatch("historical16.15", {"stalled-unclosed": 3, "stalled-managed": 3})
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 144, in assert_dispatch
+    self.assertEqual(report["bounds"]["stalled_child_seconds"], expected)
+AssertionError: 3 != {'stalled-unclosed': 3, 'stalled-managed': 3}
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.104s
+
+FAILED (failures=2)
+sys:1: RuntimeWarning: coroutine 'qualify.<locals>.collect_pools' was never awaited
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback

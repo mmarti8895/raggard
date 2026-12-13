@@ -1,0 +1,24 @@
+[
+  {
+    "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-index-14/profile/test_index_profile.py",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "484965",
+      "wall_time_seconds": 0.52498002,
+      "exit_code": 0,
+      "original_token_count": 31,
+      "output": ".......................\n----------------------------------------------------------------------\nRan 23 tests in 0.244s\n\nOK\n"
+    }
+  },
+  {
+    "command": "sha256sum /tmp/raggard-pg-index-14/profile/index_profile.py /tmp/raggard-pg-index-14/profile/prepare_index.py /tmp/raggard-pg-index-14/profile/test_index_profile.py /tmp/raggard-pg-index-14/profile/postgresql-index-candidate.json",
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "18d840",
+      "wall_time_seconds": 0.051644312,
+      "exit_code": 0,
+      "original_token_count": 121,
+      "output": "c19f8cbf60ac14caa2ebece0930b14a40f6ee0c86a734c9133464849e358082d  /tmp/raggard-pg-index-14/profile/index_profile.py\n9cd8d74720a7727883c4af0e7fddd7fce54c65d64448b509d9c1d31d87937f41  /tmp/raggard-pg-index-14/profile/prepare_index.py\n7742eb0d2fd832cdee7df77059b11a4e669ad679146576f637247fc2db9962eb  /tmp/raggard-pg-index-14/profile/test_index_profile.py\n3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7  /tmp/raggard-pg-index-14/profile/postgresql-index-candidate.json\n"
+    }
+  }
+]

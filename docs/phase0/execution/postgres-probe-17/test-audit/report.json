@@ -1,0 +1,46 @@
+{
+  "task": "RG-P0-PG-PROBE-17",
+  "review": "independent behavioral test and gate-integrity audit",
+  "status": "changes_requested_for_test_coverage",
+  "requirements": ["CORE-009", "CORE-011", "CORE-012", "HUB-024"],
+  "reviewed_source_sha256": "24c7a50250e44612614211202ea2caf4941e1727e4b1ab68ed79bd18558e7ee6",
+  "reviewed_tests_sha256": "0ef0b24890bf21b2276d182aee8e7f161e21ab76d21c71b05cfbea8b84067093",
+  "baseline": {"tests_run": 54, "result": "passed", "log": "baseline/run.log"},
+  "findings": [
+    {
+      "id": "PROBE17-TEST-01",
+      "severity": "required coverage gap",
+      "location": "worker/test_index.py:730",
+      "summary": "Transitive source/origin rejection outside the urllib3 package is untested.",
+      "proof": "All 54 tests pass independently after removing external non-urllib3 origin rejection or removing imported site source digest validation. Real inert helper imports reject in original code and classify COMPLETE in the respective mutant.",
+      "fix": "Add generated helper imports outside the trusted roots and inside site with source changed during import; assert initialization raises, state FAILED, no disposition and activation stage restored. Preserve their failing-against-mutant evidence.",
+      "implementation_bypass": false
+    },
+    {
+      "id": "PROBE17-TEST-02",
+      "severity": "required coverage gap",
+      "location": "worker/test_index.py:630",
+      "summary": "Malformed closed-socket probe is not covered.",
+      "proof": "All 54 tests pass after removing fileno>=0. Generated probe closes its real socket before submitting the bind audit event; original code rejects while the mutant classifies COMPLETE.",
+      "fix": "Add the closed-socket action to the existing malformed argument table.",
+      "implementation_bypass": false
+    }
+  ],
+  "covered": [
+    "Exactly one expected denial preserves socket.bind violation and explicit receipt",
+    "Missing, extra, malformed address/family/port/socket subclass, late and other forbidden events reject",
+    "Nested/repeated/wrong-stage/failed import/incomplete initialization reject",
+    "Required nearest frames, capture failure and event overflow reject",
+    "Package source/snapshot/inventory/origin/loader changes reject",
+    "Actual CPython socket bind remains denied before OS bind; removing denial is killed by 17 failures and 9 errors",
+    "Early audit persistence occurs before server identity and fixture execution; early/final audit write failures fail the run",
+    "Existing 39 tests preserved; only two existing inert flow setups additionally mock the newly introduced initializer, with assertions unchanged"
+  ],
+  "limits": [
+    "Synthetic generated packages and stdlib sockets only; no selected dependency import, native PostgreSQL, server or credential access",
+    "Tests exercise the Python-visible guard and trusted-input classification, not hostile in-process isolation",
+    "Signal-readiness ordering is established by early-receipt-before-fixture behavioral assertion plus code inspection of ready callback; no actual signal or native qualification was performed",
+    "Expected-denial approval is recognized; no approval or security policy change is requested"
+  ],
+  "evidence": ["mutations.py", "mutation-results.json", "adversarial.py", "adversarial-results.json"]
+}

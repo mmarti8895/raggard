@@ -1,0 +1,61 @@
+{
+  "id": "RG-P0-PG-CREDENTIALS-18",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-PROBE-17"
+  ],
+  "status": "blocked",
+  "scope": [
+    "Add explicit nonempty synthetic credentials to normal and stalled legacy qualifier DSNs",
+    "New behavioral capture tests without modifying existing historical test bodies",
+    "Review and propagate complete source-pin chain; record affected regressions and cleanup"
+  ],
+  "non_goals": [
+    "No real credentials/user credential-file inspection or claim of observed lookup prevention",
+    "No historical server execution, vendor patch, upgrade, waiver or changed guards/artifacts/timeouts/classifications",
+    "No paid calls or push/merge/deploy/publish"
+  ],
+  "ownership": {
+    "implementation": "One scratch worker for qualify.py and new test_qualify_credentials.py after Probe17 freeze",
+    "lead": "Repository integration, complete downstream pin cascade, execution and evidence",
+    "reviewers": "Read-only security/test and actual receipt audits"
+  },
+  "acceptance_criteria": [
+    "Complete/freeze Probe17 evidence before shared source changes",
+    "Capture exact synthetic password in real normal make_conninfo and stalled AsyncConnectionPool calls; failed proof prevents activation/connect/listener",
+    "Missing/empty credential mutations fail targeted tests",
+    "Original test_qualify.py and all historical methods byte-identical",
+    "Independent correction/pin review and affected synthetic regressions pass",
+    "Reviewed candidate13-case/signals and six historical provenance cases without historical server; updated namespace/index preflight",
+    "Persist exact evidence and traceability"
+  ],
+  "verification_commands": [
+    "Clean host -I -B -S test_qualify_credentials.py",
+    "Existing ObservationOracles, test_candidate.py, test_historical_tests.py, test_namespace.py, test_index_profile.py, test_index.py",
+    "Reviewed candidate preflight/normal/signals with fresh credentials18 evidence paths",
+    "Clean historical_tests.py with fresh output; no historical server",
+    "Updated-chain namespace/index preflight-only",
+    "Planning self-tests, strict OpenSpec validation, git diff --check"
+  ],
+  "completion_evidence": [
+    "REPORT.md",
+    "observed-results.json",
+    "security/final-review.json",
+    "pin-receipt.json",
+    "regression/results.json",
+    "native-receipt.json",
+    "source-receipt.json",
+    "security/actual-review.json",
+    "commands.json",
+    "final-checks.json"
+  ],
+  "prerequisite_evidence": "../postgres-probe-17/live-review/report.json",
+  "blocker": "Actual managed stalled-child setup_failure at unchanged3s; stage timing/root cause unverified; SIGINT pending."
+}

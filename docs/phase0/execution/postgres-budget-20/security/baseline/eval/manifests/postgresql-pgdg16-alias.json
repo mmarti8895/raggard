@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "profile": "pgdg16-alias",
+  "status": "evaluation_only_unqualified",
+  "base_preparation": {
+    "path": "eval/manifests/postgresql-pgdg16-candidate.json",
+    "sha256": "5c79296af1fb5b0988232a61f7a5c4443edcad3d6f172fbbb676a97a059b516d"
+  },
+  "contract": "evaluation/dependencies/postgres_controls/PGDG16-ALIAS-CONTRACT.md",
+  "native_root": ".local/postgresql-16.16/root",
+  "packages": [
+    {
+      "name": "postgresql-16",
+      "version": "16.16-1.pgdg24.04+1",
+      "architecture": "amd64",
+      "component": "main",
+      "repository_path": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+      "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+      "bytes": 16488268,
+      "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa"
+    },
+    {
+      "name": "postgresql-client-16",
+      "version": "16.16-1.pgdg24.04+1",
+      "architecture": "amd64",
+      "component": "main",
+      "repository_path": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+      "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+      "bytes": 1934304,
+      "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805"
+    },
+    {
+      "name": "libpq5",
+      "version": "16.16-1.pgdg24.04+1",
+      "architecture": "amd64",
+      "component": "16",
+      "repository_path": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+      "archive_path": "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+      "bytes": 232060,
+      "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460"
+    }
+  ],
+  "installed_base_files": {
+    "path": "docs/phase0/execution/postgres-local-01/installed-files.json",
+    "sha256": "ad5711cd0c57d08d30b992bd3c37f337aa17fcd1a6911f26497bc21b21e7c021"
+  },
+  "extra_members": [
+    {
+      "path": "usr/lib/x86_64-linux-gnu/libpq.so",
+      "symlink": "libpq.so.5"
+    }
+  ],
+  "expected_non_directory_members": 1945,
+  "server_version_num": 160016,
+  "libpq_version_num": 160016,
+  "libpq_relative_path": "usr/lib/x86_64-linux-gnu/libpq.so.5.16",
+  "python": {
+    "major_minor": [
+      3,
+      12
+    ],
+    "executable": "/tmp/raggard-pg-profile-03/venv/bin/python",
+    "site_packages": "/tmp/raggard-pg-profile-03/venv/lib/python3.12/site-packages",
+    "wheel_directory": "/tmp/raggard-pg-profile-03/wheels",
+    "implementation": "python",
+    "candidate_lock": {
+      "path": "docs/phase0/dependency-results/resolution/candidate.lock",
+      "sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b"
+    },
+    "packages": [
+      {
+        "name": "psycopg",
+        "version": "3.3.9",
+        "filename": "psycopg-3.3.9-py3-none-any.whl",
+        "sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+        "bytes": 219041
+      },
+      {
+        "name": "psycopg-pool",
+        "version": "3.3.3",
+        "filename": "psycopg_pool-3.3.3-py3-none-any.whl",
+        "sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+        "bytes": 40304
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+        "bytes": 45571
+      }
+    ],
+    "environment_snapshot": {
+      "path": "docs/phase0/execution/postgres-profile-03/python-environment-snapshot.json",
+      "sha256": "53dbd602ea0257e3b518a39674cce354d45bb1dac9b14cd9899ec2122b4e9113"
+    }
+  },
+  "constraints": {
+    "paid_spending_usd": 0,
+    "provider_calls": false,
+    "synthetic_data_only": true,
+    "listen_addresses": "",
+    "jit": "off",
+    "reference_benchmark": false,
+    "baseline_promoted": false
+  },
+  "namespace_status": "Separate38-wheel environment and owned-socket adaptation remain pending; not part of three-wheel driver profile."
+}

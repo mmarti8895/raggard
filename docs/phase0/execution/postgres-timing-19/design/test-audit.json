@@ -1,0 +1,93 @@
+{
+  "task": "RG-P0-PG-TIMING-19",
+  "verdict": "PASS for bounded diagnostic test sufficiency",
+  "scope": "Independent focused behavioral mutation audit; not duplicate full security review or native clearance",
+  "frozen_source_sha256": "af044f551ba409a6df2097aa06527aefc9559ad2dc204fb78552dc9f4f8f79f7",
+  "frozen_tests_sha256": "68aecdf089e01c31dd34ebbfe1916a9c0e21ec8058b33aa471ed36cf94f32759",
+  "baseline": {
+    "tests": 18,
+    "exit_code": 0,
+    "seconds_reported": 3.54
+  },
+  "mutations": [
+    {
+      "name": "last_marker_suffices",
+      "source_sha256": "258c57b8317023dc7215d854be2381ddc38686455c6125ee4c7f678f6012f04d",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-timing-19/design/test-audit/last_marker_suffices/test_diagnostic.py",
+        "ObserverTests.test_missing_or_out_of_order_stage_cannot_be_complete"
+      ],
+      "exit_code": 1,
+      "expected": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5d0a3aea5139ed0e1c82e1c7eb25c463037f3b30842955ec12617d2c5e6ccd4c"
+    },
+    {
+      "name": "skip_clean_environment",
+      "source_sha256": "a4e11f3fbc25f6da0bbdc4e3ba7fdbc9158c71fed818071816ccc51d495a6add",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-timing-19/design/test-audit/skip_clean_environment/test_diagnostic.py",
+        "ObserverTests.test_bootstrap_rejects_each_missing_flag_wrong_executable_and_environment"
+      ],
+      "exit_code": 1,
+      "expected": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "08b44898da153a0c918c6df5fd419be31f27c6aed5783bd8c0dd99aed3492210"
+    },
+    {
+      "name": "ignore_late_recorder_failure",
+      "source_sha256": "58b23dce9c44b71175faa899469d376f28f884e31c4521eff56c33021d772278",
+      "command": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "LANG=C.UTF-8",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-timing-19/design/test-audit/ignore_late_recorder_failure/test_diagnostic.py",
+        "ObserverTests.test_late_recording_failure_preserves_cleanup_and_fails_diagnostic"
+      ],
+      "exit_code": 1,
+      "expected": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3cf56670df23590494be1de2c96db8eab3c37781d2098811034fb14cae5ded6f"
+    }
+  ],
+  "resolved_test_gaps": [
+    "Early test draft only removed final stage; expanded tests now omit every required stage, duplicate a stage and swap stage names while preserving monotonic timestamps. Last-marker-only mutant fails15subtests.",
+    "Early bootstrap tests only checked hash failures; final tests reject each missing isolation flag, wrong executable and extra environment key. Removing clean-environment enforcement fails its behavioral test.",
+    "Late marker write failures now preserve original cleanup and then fail diagnostic. Removing final observer-error failure causes the test to fail."
+  ],
+  "other_reviewed_coverage": [
+    "Exact text and AST restoration of derived function; source change and missing/duplicate/changed anchors rejected.",
+    "Stdlib fakes reject verification/activation/identity failures before listener; proof rejection prevents activation.",
+    "Original managed close timeout0.5 and exception semantics captured; no close_end on failed close.",
+    "Parent supervisor exact process timeout3 and unchanged prlimit/clean environment asserted; original supervisor behavior additionally exercised with inert timeout/output-cap child controls.",
+    "Host/script hash checks, fixed child entry through original main and derived filename preservation tested."
+  ],
+  "limits": [
+    "Proof-order fixtures use preloaded fake dependency modules; proof-before-selected-import assurance also rests on exact source/AST parity and original reviewed function, not a real dependency import trace.",
+    "No selected dependency/native library/server execution, real credentials, paid calls or repository changes. Baseline includes two bounded inert stdlib child processes.",
+    "No statistical performance, causal timing conclusion, OS containment or dependency acceptance implied."
+  ],
+  "evidence": "test-audit/results.json and each case stdout.log/stderr.log",
+  "findings": []
+}

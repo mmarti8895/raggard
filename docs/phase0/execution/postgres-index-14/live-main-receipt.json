@@ -1,0 +1,134 @@
+{
+  "source_directory": "/tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main",
+  "entry_command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/index.py --run /tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main",
+  "observed_exit_code": 2,
+  "status": "setup_failure",
+  "copy_scope": "All 25 top-level regular files; database directory excluded; original run retained",
+  "files": [
+    {
+      "path": "async_flat.case.json",
+      "size": 20182,
+      "sha256": "a37b1ca573dd822c67487d0580258d197102d89f565f94d84a59320114c256df"
+    },
+    {
+      "path": "async_hnsw.case.json",
+      "size": 23653,
+      "sha256": "7fd7db2dc3d332036b7e0bb44955354a671794b2ab400f9f53291df44a34dd73"
+    },
+    {
+      "path": "cases-result.json",
+      "size": 121919,
+      "sha256": "a9d7c00b5d2862c4c1b011449eef5ed48f8a06ff2af112526d807258833c7a56"
+    },
+    {
+      "path": "child-verified.json",
+      "size": 698,
+      "sha256": "032e2980b637770d82d52fd3ff83e080a61c564536ef9fddf5f59591f597f97f"
+    },
+    {
+      "path": "evidence.json",
+      "size": 6937,
+      "sha256": "23b9be95b09d085d7d6a9eed46162327dd7376a05b14cc1cede53af2a85f5605"
+    },
+    {
+      "path": "extension-creation.case.json",
+      "size": 14984,
+      "sha256": "fdc4b483d253e4ba702bc508c18d9aa06c4b72401cba38080bd5cbc4146081bf"
+    },
+    {
+      "path": "extension-loaded.json",
+      "size": 1743,
+      "sha256": "610cc4a69d79792cc5b37a8d56dd576c6a7687c082b2ed021f27ecfef663084f"
+    },
+    {
+      "path": "init.process.json",
+      "size": 1124,
+      "sha256": "e38e8b68330dc56cd8e6f66baf953337670f26a8937ba310ce1c5d510af0f0bc"
+    },
+    {
+      "path": "init.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "init.stdout",
+      "size": 1014,
+      "sha256": "23d2a2e87cc18e52fe67ebbc1da065c9241576636a691bdabb885c7398d399b5"
+    },
+    {
+      "path": "matrix-child.json",
+      "size": 50,
+      "sha256": "3e6aa1eba1e3605db5fbed004bb5caf28c51c91b64480b687ceb6bff79081072"
+    },
+    {
+      "path": "matrix.process.json",
+      "size": 811,
+      "sha256": "51b53417ea60c6653d58dbff88bdce1de94bc343b4990d70e126e3d4325ff8c3"
+    },
+    {
+      "path": "matrix.stderr",
+      "size": 1079,
+      "sha256": "e5f75f703952973ba809976d568a982d6c0e00a180c6c84be61c6c9659525602"
+    },
+    {
+      "path": "matrix.stdout",
+      "size": 294,
+      "sha256": "0a0edb4aaa7dc880d53acf39d4c3d0d4d69c6ff41f2080041b4ba025f01ad60e"
+    },
+    {
+      "path": "postgres.log",
+      "size": 1330,
+      "sha256": "ca39eea9ac970286b56e08ab91526420d746184d5d4a7f5c5545df687820b495"
+    },
+    {
+      "path": "postmaster-binding.json",
+      "size": 323,
+      "sha256": "31702f51536da23b09df64def04c7d8d70028bab380e012c6a057d2076a28624"
+    },
+    {
+      "path": "server-ready.json",
+      "size": 546,
+      "sha256": "6f2d5aeeb61c9ccaf6fa614c8aa160ae59456e0e7fcd7610ee945bd767911da7"
+    },
+    {
+      "path": "start.process.json",
+      "size": 1392,
+      "sha256": "b0c564a06ad677924afb1e79d43385cde921cd2060d38a3410b5421ec76ed657"
+    },
+    {
+      "path": "start.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "start.stdout",
+      "size": 52,
+      "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+    },
+    {
+      "path": "stop.process.json",
+      "size": 803,
+      "sha256": "aa47da08f098e8802651523bf3c5b059b7e4debdad5650d8e7abcc8ea1f49fba"
+    },
+    {
+      "path": "stop.stderr",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stop.stdout",
+      "size": 56,
+      "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+    },
+    {
+      "path": "sync_flat.case.json",
+      "size": 21294,
+      "sha256": "6b2171aee32552d99ff941e523cd8f5de1cceb714c454a2e19564b90f20bfb4a"
+    },
+    {
+      "path": "sync_hnsw.case.json",
+      "size": 22737,
+      "sha256": "7872b36c383a9e9a5b9ef305606a167f02aae18ce154fcc68dcd1659b6d49545"
+    }
+  ]
+}

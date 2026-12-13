@@ -1,0 +1,16 @@
+test_actual_audit_hook_keeps_caught_violation_fatal_without_execution (__main__.GuardBehavior.test_actual_audit_hook_keeps_caught_violation_fatal_without_execution) ... ok
+test_all_exact_archive_reads_permitted (__main__.GuardBehavior.test_all_exact_archive_reads_permitted) ... ok
+test_altered_templates_aliases_wrappers_and_environment_denied (__main__.GuardBehavior.test_altered_templates_aliases_wrappers_and_environment_denied) ... ok
+test_direct_process_routes_denied (__main__.GuardBehavior.test_direct_process_routes_denied) ... ok
+test_discovery_and_sentinel_templates_permitted_only_after_verification (__main__.GuardBehavior.test_discovery_and_sentinel_templates_permitted_only_after_verification) ... ok
+test_frozen_source_rejects_altered_bytes_symlink_and_parent_alias (__main__.GuardBehavior.test_frozen_source_rejects_altered_bytes_symlink_and_parent_alias) ... ok
+test_gcc_output_must_be_observed_exclusive_tempfile (__main__.GuardBehavior.test_gcc_output_must_be_observed_exclusive_tempfile) ... ok
+test_malformed_audit_arguments_fail_closed (__main__.GuardBehavior.test_malformed_audit_arguments_fail_closed) ... ok
+test_negative_cannot_activate (__main__.GuardBehavior.test_negative_cannot_activate) ... ok
+test_negative_dependencies_and_libraries_denied (__main__.GuardBehavior.test_negative_dependencies_and_libraries_denied) ... ok
+test_positive_exact_library_and_host_libc_only_after_activation (__main__.GuardBehavior.test_positive_exact_library_and_host_libc_only_after_activation) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.091s
+
+OK

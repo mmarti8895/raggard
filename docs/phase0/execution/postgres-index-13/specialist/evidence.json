@@ -1,0 +1,288 @@
+{
+  "scope": "Read-only data inspection; no download, selected code import, native execution, repository write, or acceptance claim",
+  "chain_hash_checks": [
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/metadata/main-Packages.gz",
+      "size": 1632023,
+      "sha256": "12f8ee58b208bbb23028ae2fa27ab3cfdd6d943bdd9efa3dc155f6c01db780e8",
+      "historical_manifest_sha256": "12f8ee58b208bbb23028ae2fa27ab3cfdd6d943bdd9efa3dc155f6c01db780e8",
+      "matches": true
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/metadata/InRelease",
+      "size": 188743,
+      "sha256": "05bc96df8a2a6b0e4d990f07c30b4afda714e745382565a835c182cdb866a92f",
+      "historical_manifest_sha256": "05bc96df8a2a6b0e4d990f07c30b4afda714e745382565a835c182cdb866a92f",
+      "matches": true
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/metadata/authentication.json",
+      "size": 1007,
+      "sha256": "f50390b67fe7dac343d1c2c6aca8d824c53d8738446f021651f281673184784e",
+      "historical_manifest_sha256": "f50390b67fe7dac343d1c2c6aca8d824c53d8738446f021651f281673184784e",
+      "matches": true
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/metadata/ACCC4CF8.asc",
+      "size": 4812,
+      "sha256": "0144068502a1eddd2a0280ede10ef607d1ec592ce819940991203941564e8e76",
+      "historical_manifest_sha256": "0144068502a1eddd2a0280ede10ef607d1ec592ce819940991203941564e8e76",
+      "matches": true
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/metadata/pgdg.gpg",
+      "size": 3494,
+      "sha256": "8ca1b2fb3a2533cc44b87ee146a03858f6e8ea31c1f165dfd38dc270c04ada0f",
+      "historical_manifest_sha256": "8ca1b2fb3a2533cc44b87ee146a03858f6e8ea31c1f165dfd38dc270c04ada0f",
+      "matches": true
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/metadata/selected-packages.json",
+      "size": 3820,
+      "sha256": "19fb4586d99b3958b4234547e0ff8a80ff2831f3ea84b6c05d2a01bee6fbf104",
+      "historical_manifest_sha256": "19fb4586d99b3958b4234547e0ff8a80ff2831f3ea84b6c05d2a01bee6fbf104",
+      "matches": true
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/packaging-limits.json",
+      "size": 545,
+      "sha256": "20429c3c28807c2a057872f8ed02127d868085a59d15fc9ef53fc25c1810c87b",
+      "historical_manifest_sha256": "20429c3c28807c2a057872f8ed02127d868085a59d15fc9ef53fc25c1810c87b",
+      "matches": true
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/loader-observations.json",
+      "size": 16381,
+      "sha256": "e82776204a7f80c768ae8ee2ec407c75bc703bd2fc981a00ef455ec5119df287",
+      "historical_manifest_sha256": "e82776204a7f80c768ae8ee2ec407c75bc703bd2fc981a00ef455ec5119df287",
+      "matches": true
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-local-01/independent-review.json",
+      "size": 1046,
+      "sha256": "8bd18ebe27d34f7850f77d983c70dbaa2b90c209e4dd3497d764568b05380bfc",
+      "historical_manifest_sha256": "8bd18ebe27d34f7850f77d983c70dbaa2b90c209e4dd3497d764568b05380bfc",
+      "matches": true
+    }
+  ],
+  "inrelease_index_lines": [
+    "Date: Sat, 05 Dec 2026 13:28:19 UTC",
+    " 4e2c0262fcbb19cdfabbf2ef7b8304bd 1632023 main/binary-amd64/Packages.gz",
+    " 109cedfb95776a69fb72d96ce9da5477eac626f4 1632023 main/binary-amd64/Packages.gz",
+    " 12f8ee58b208bbb23028ae2fa27ab3cfdd6d943bdd9efa3dc155f6c01db780e8 1632023 main/binary-amd64/Packages.gz",
+    " 355a4012ea8a73bf44862143b7008a9585a7a43b8bbbc2cf3417f8beb5481002a27600de03ec40d198fb36bdb18e1cb65d1c7e2ae803a4aa5327fb82382dd49f 1632023 main/binary-amd64/Packages.gz"
+  ],
+  "historical_signature_receipt": {
+    "gpg_exit_code": 0,
+    "gpg_stdout": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8 0\n[GNUPG:] SIG_ID gjYm1Nz0gAfOWnr+UH8iIUQpPRs 2026-12-05 1796477299\n[GNUPG:] GOODSIG 7FCC7D46ACCC4CF8 PostgreSQL Debian Repository\n[GNUPG:] VALIDSIG B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8 2026-12-05 1796477299 0 4 0 1 10 01 B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8\n",
+    "gpg_stderr": "gpgv: Signature made Sat Dec  5 08:28:19 2026 EST\ngpgv:                using RSA key B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8\ngpgv: Good signature from \"PostgreSQL Debian Repository\"\n",
+    "index_checks": [
+      {
+        "component": "main",
+        "size": 1632023,
+        "sha256": "12f8ee58b208bbb23028ae2fa27ab3cfdd6d943bdd9efa3dc155f6c01db780e8"
+      },
+      {
+        "component": "16",
+        "size": 7964,
+        "sha256": "254fdca52bd27765ccd9b2b60ecfc86fc7dd7519d984066329b7753a047cbd3f"
+      }
+    ],
+    "inrelease_sha256": "05bc96df8a2a6b0e4d990f07c30b4afda714e745382565a835c182cdb866a92f"
+  },
+  "signature_validation_fresh": false,
+  "candidate": {
+    "Package": "postgresql-16-pgvector",
+    "Source": "pgvector",
+    "Version": "0.8.7-2.pgdg24.04+1",
+    "Architecture": "amd64",
+    "Maintainer": "Debian PostgreSQL Maintainers <team+postgresql@tracker.debian.org>",
+    "Installed-Size": "745",
+    "Depends": "postgresql-16 (>> 16.16), libc6 (>= 2.38)",
+    "Breaks": "postgresql-16-jit-llvm (<< 19)",
+    "Homepage": "https://github.com/pgvector/pgvector",
+    "Priority": "optional",
+    "Section": "database",
+    "Filename": "pool/main/p/pgvector/postgresql-16-pgvector_0.8.7-2.pgdg24.04+1_amd64.deb",
+    "Size": "269092",
+    "SHA512": "5193f77f2171c22181de3cdf06ffee62c71e78cd49886916753e7d5dffb17a2815b526b9d5f37b7108f63bd1d9b8de7ebbba199d248bf67da7a5b8b66caaaf10",
+    "SHA256": "8db618ce0d3505fbe81edcbcb6518be0e113bb9ce4f569f934b0101bcba4bfc2",
+    "SHA1": "3d57bc21976e8b82df46b50caf9e0ef1a4efac19",
+    "MD5sum": "cea83eb413840482a6437f58467183be",
+    "Description": "Open-source vector similarity search for Postgres\n Supports exact and approximate nearest neighbor search for L2 distance, inner\n product, and cosine distance."
+  },
+  "archive_url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgvector/postgresql-16-pgvector_0.8.7-2.pgdg24.04+1_amd64.deb",
+  "other_retained_087_packaging_revisions": [
+    {
+      "version": "0.8.7-1.pgdg24.04+2",
+      "sha256": "edebe2d29a5002a6c5d38040c5acf454c2b6799a48447e750dc63156b99cb236"
+    },
+    {
+      "version": "0.8.7-1.pgdg24.04+1",
+      "sha256": "da584c72f1d84203734a59a773eeb64e0b2b4245393c3fe8eb3013b96ac29daa"
+    }
+  ],
+  "original_native_selection": [
+    {
+      "Package": "postgresql-16",
+      "Version": "16.16-1.pgdg24.04+1",
+      "Architecture": "amd64",
+      "Maintainer": "Debian PostgreSQL Maintainers <team+postgresql@tracker.debian.org>",
+      "Installed-Size": "57287",
+      "Depends": "locales | locales-all, postgresql-client-16, postgresql-common (>= 252~), ssl-cert, tzdata, debconf (>= 0.5) | debconf-2.0, libc6 (>= 2.38), libgcc-s1 (>= 3.3.1), libgssapi-krb5-2 (>= 1.14+dfsg), libicu74 (>= 74.1-1~), libldap2 (>= 2.6.2), libllvm19, liblz4-1 (>= 0.0~r130), libpam0g (>= 0.99.7.1), libpq5 (>= 16~~), libselinux1 (>= 3.1~), libssl3t64 (>= 3.0.0), libstdc++6 (>= 5.2), libsystemd0, libuuid1 (>= 2.16), libxml2 (>= 2.7.4), libxslt1.1 (>= 1.1.25), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+      "Recommends": "sysstat",
+      "Breaks": "dbconfig-common (<< 2.0.22~)",
+      "Provides": "postgresql-16-jit-llvm (= 19), postgresql-contrib-16",
+      "Homepage": "http://www.postgresql.org/",
+      "Priority": "optional",
+      "Section": "database",
+      "Filename": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+      "Size": "16488268",
+      "SHA512": "4d0c456669ec22023964ca48bfb5417e58970df05cb88fda60962c054fb56efedbad788b43bec727f229db8cc4ca6c2fe1d3b7db414e035de09c96804f6c1fcc",
+      "SHA256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa",
+      "SHA1": "c38e653c1ce518b037fde885ab788e89784de5a4",
+      "MD5sum": "620cc1cc9deba528b663ae9c47e353fa",
+      "Description": "The World's Most Advanced Open Source Relational Database",
+      "Postgresql-Catversion": "202307071",
+      "component": "main"
+    },
+    {
+      "Package": "postgresql-client-16",
+      "Source": "postgresql-16",
+      "Version": "16.16-1.pgdg24.04+1",
+      "Architecture": "amd64",
+      "Maintainer": "Debian PostgreSQL Maintainers <team+postgresql@tracker.debian.org>",
+      "Installed-Size": "9199",
+      "Depends": "libpq5 (>= 16.16), postgresql-client-common (>= 182~), sensible-utils, libc6 (>= 2.38), liblz4-1 (>= 0.0~r127), libreadline8t64 (>= 6.0), libssl3t64 (>= 3.0.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.1.4)",
+      "Suggests": "postgresql-16, postgresql-doc-16",
+      "Provides": "postgresql-client",
+      "Multi-Arch": "foreign",
+      "Homepage": "http://www.postgresql.org/",
+      "Priority": "optional",
+      "Section": "database",
+      "Filename": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+      "Size": "1934304",
+      "SHA512": "b0e8b58738def17037dd42a60945997fe7f4f1601e4fa704ab8f41ccd709cae10c2481b8592cfdd19a2d0776e3e429832b83b86417e74abc677bb4ce870c352e",
+      "SHA256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805",
+      "SHA1": "63d139723abcc8edaaa7794a4e3c561b2529b1b6",
+      "MD5sum": "b344ddc7c030b11ab055121dca3ee137",
+      "Description": "front-end programs for PostgreSQL 16",
+      "component": "main"
+    },
+    {
+      "Package": "libpq5",
+      "Source": "postgresql-16",
+      "Version": "16.16-1.pgdg24.04+1",
+      "Architecture": "amd64",
+      "Maintainer": "Debian PostgreSQL Maintainers <team+postgresql@tracker.debian.org>",
+      "Installed-Size": "1076",
+      "Depends": "libc6 (>= 2.38), libgssapi-krb5-2 (>= 1.17), libldap2 (>= 2.6.2), libssl3t64 (>= 3.0.0)",
+      "Multi-Arch": "same",
+      "Homepage": "http://www.postgresql.org/",
+      "Priority": "optional",
+      "Section": "16/libs",
+      "Filename": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+      "Size": "232060",
+      "SHA512": "cb5768d6840a8d3467d9af041e0f52c609de209477961814326b5d6f05323e65c083c8f2b1d177c6b82e57d9dabde0049ccaefa3407cd344aca39b270a13873b",
+      "SHA256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460",
+      "SHA1": "0e5975e2c161b8d6daa0e615ee8968df180521b2",
+      "MD5sum": "97d4bea7db828aa26c661285d151e146",
+      "Description": "PostgreSQL C client library",
+      "component": "16"
+    }
+  ],
+  "host_dpkg_metadata": [
+    {
+      "Package": "libc6",
+      "Status": "install ok installed",
+      "Architecture": "amd64",
+      "Version": "2.39-0ubuntu8.12"
+    },
+    {
+      "Package": "libc6",
+      "Status": "install ok installed",
+      "Architecture": "i386",
+      "Version": "2.39-0ubuntu8.12"
+    },
+    {
+      "Package": "libllvm19",
+      "Status": "install ok installed",
+      "Architecture": "amd64",
+      "Version": "1:19.1.1-1ubuntu1~24.04.2"
+    }
+  ],
+  "adapter_selection": {
+    "name": "langgraph-checkpoint-postgres",
+    "version": "3.1.3",
+    "filename": "langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+    "sha256": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4",
+    "url": "https://files.pythonhosted.org/packages/41/42/659106ed829ee026144e32ddd589735f978d2ed09681020e5965cdfca04c/langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+    "size": 52048,
+    "metadata_file": "metadata/langgraph-checkpoint-postgres.json",
+    "metadata_sha256": "b6f334c5cc89eafe1d6fa6ab58ec75bbeac934446705de43fadaf193e981f35a"
+  },
+  "adapter_closure_receipt": {
+    "path": "/home/mars/Desktop/projects/raggard/docs/phase0/execution/postgres-namespace-11/closure.json",
+    "size": 20306,
+    "sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7"
+  },
+  "adapter_wheel": {
+    "path": "/tmp/raggard-pg-namespace-04/wheels/langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+    "size": 52048,
+    "sha256": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4"
+  },
+  "source_byte_correspondence": [
+    {
+      "wheel_member": "langgraph/store/postgres/base.py",
+      "wheel_member_sha256": "d17a3fd90e9d74930ddc1b4ee5ce8f30c20d1d972bf446d3412009c83798abf3",
+      "installed": {
+        "path": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/store/postgres/base.py",
+        "size": 55522,
+        "sha256": "d17a3fd90e9d74930ddc1b4ee5ce8f30c20d1d972bf446d3412009c83798abf3"
+      },
+      "matches": true
+    },
+    {
+      "wheel_member": "langgraph/store/postgres/aio.py",
+      "wheel_member_sha256": "a0362f730898e615f6101537c6be0fefc6dcea2a45883ac9717a89e5daf8e57c",
+      "installed": {
+        "path": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/store/postgres/aio.py",
+        "size": 22583,
+        "sha256": "a0362f730898e615f6101537c6be0fefc6dcea2a45883ac9717a89e5daf8e57c"
+      },
+      "matches": true
+    }
+  ],
+  "artifact_inventory": {
+    "roots": [
+      "/tmp",
+      "/home/mars/Desktop/projects/raggard/.local",
+      "/var/cache/apt/archives"
+    ],
+    "files_considered": 212737,
+    "matches": [],
+    "errors": [
+      "[Errno 13] Permission denied: '/tmp/coroot-node-agent'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-bluetooth.service-QT7a0b'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-colord.service-21R6kK'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-dbus-broker.service-niZQVs'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-systemd-resolved.service-4EZPPO'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-fwupd.service-idYGdA'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-polkit.service-5rD41B'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-upower.service-fQSO46'",
+      "[Errno 13] Permission denied: '/tmp/snap-private-tmp'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-systemd-logind.service-o8AEo6'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-ModemManager.service-vDmnqz'",
+      "[Errno 13] Permission denied: '/tmp/codex-daemon-1000'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-switcheroo-control.service-hZQI1e'",
+      "[Errno 13] Permission denied: '/tmp/systemd-private-976ba5db6f784da4a536cc30b1f6a39b-chrony.service-s79xC4'",
+      "[Errno 13] Permission denied: '/var/cache/apt/archives/partial'"
+    ],
+    "limit": "No symlink traversal; permission errors mean inventory is not exhaustive"
+  },
+  "assessor": {
+    "path": "/tmp/raggard-pg-index-13/assess.py",
+    "size": 5127,
+    "sha256": "c14d2a636ffc9de2344ee817dd2c0f47cf197f533eb7eeefa99a536a17320376"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "task_id": "RG-P0-PG-NAMESPACE-12",
+  "status": "passed",
+  "started_utc": "2026-12-13T21:24:37.058225+00:00",
+  "namespace": {
+    "selection_sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7",
+    "snapshot_sha256": "a27f362c48b1cca3ce14130ddbe5271570e0417972f863b45567b116887987e2",
+    "wheel_count": 38,
+    "snapshot_members": 1992,
+    "wheel_payload_members": 1567,
+    "generated_bootstrap_execution": false
+  },
+  "client": {
+    "packages": {
+      "langgraph-checkpoint-postgres": "3.1.3",
+      "langgraph-checkpoint": "4.3.2",
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "libpq": 160016,
+    "implementation": "python",
+    "loaded_libpq": [
+      "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ]
+  },
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=3056",
+        "--fsize=268435456",
+        "--",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/initdb",
+        "-D",
+        "/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/data",
+        "-L",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/share/postgresql/16",
+        "--no-locale",
+        "--encoding=UTF8",
+        "--auth-local=trust",
+        "--auth-host=reject",
+        "--username=raggard_eval",
+        "--data-checksums",
+        "--no-clean"
+      ],
+      "environment": {
+        "PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin:/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu"
+      },
+      "timeout_seconds": 15,
+      "pid": 2056308,
+      "exit_code": 0,
+      "timed_out": false,
+      "output_limited": false,
+      "termination_sent": false,
+      "forced_kill": false,
+      "interruption_signal": null,
+      "stdout": "init.stdout",
+      "stderr": "init.stderr",
+      "process_group_alive": false,
+      "elapsed_seconds": 0.6464417859970126
+    },
+    {
+      "command": [
+        "/usr/bin/prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=3056",
+        "--fsize=268435456",
+        "--",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/pg_ctl",
+        "-D",
+        "/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/data",
+        "-l",
+        "/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/postgres.log",
+        "-o",
+        "-c listen_addresses='' -c unix_socket_directories=/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/socket -c unix_socket_permissions=0700 -c shared_buffers=32MB -c max_connections=8 -c jit=off -c work_mem=4MB -c max_parallel_workers=0 -c statement_timeout=5000 -c lock_timeout=2000 -c idle_in_transaction_session_timeout=5000 -c timezone=UTC -p 55436",
+        "-w",
+        "-t",
+        "10",
+        "start"
+      ],
+      "environment": {
+        "PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin:/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu"
+      },
+      "timeout_seconds": 15,
+      "pid": 2056362,
+      "exit_code": 0,
+      "timed_out": false,
+      "output_limited": false,
+      "termination_sent": false,
+      "forced_kill": false,
+      "interruption_signal": null,
+      "stdout": "start.stdout",
+      "stderr": "start.stderr",
+      "process_group_alive": false,
+      "elapsed_seconds": 0.11255998799606459
+    },
+    {
+      "command": [
+        "/usr/bin/prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=3056",
+        "--fsize=268435456",
+        "--",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/namespace.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main",
+        "--matrix-child"
+      ],
+      "environment": {
+        "PATH": "/usr/bin:/bin",
+        "LANG": "C.UTF-8"
+      },
+      "timeout_seconds": 45,
+      "pid": 2056373,
+      "exit_code": 0,
+      "timed_out": false,
+      "output_limited": false,
+      "termination_sent": false,
+      "forced_kill": false,
+      "interruption_signal": null,
+      "stdout": "matrix.stdout",
+      "stderr": "matrix.stderr",
+      "process_group_alive": false,
+      "elapsed_seconds": 7.764682443004858
+    },
+    {
+      "command": [
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/pg_ctl",
+        "-D",
+        "/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/data",
+        "-m",
+        "fast",
+        "-w",
+        "-t",
+        "10",
+        "stop"
+      ],
+      "environment": {
+        "PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin:/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu"
+      },
+      "timeout_seconds": 15,
+      "pid": 2056729,
+      "exit_code": 0,
+      "timed_out": false,
+      "output_limited": false,
+      "termination_sent": false,
+      "forced_kill": false,
+      "interruption_signal": null,
+      "stdout": "stop.stdout",
+      "stderr": "stop.stderr",
+      "process_group_alive": false,
+      "elapsed_seconds": 0.2019560900007491
+    }
+  ],
+  "owned_postmaster": {
+    "pid": 2056365,
+    "start_ticks": "68452774",
+    "executable": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/postgres",
+    "data": "/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/data",
+    "socket": "/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/socket",
+    "port": 55436
+  },
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "open_files": 256,
+    "nproc": 3056,
+    "file_bytes": 268435456,
+    "output_bytes_per_stream": 65536,
+    "matrix_wall_seconds": 45
+  },
+  "dependency_acceptance": "withheld",
+  "server": [
+    "160016",
+    null,
+    "raggard_eval",
+    "postgres",
+    "/tmp/raggard-resume-02/pgdg16-namespace-credentials15-main/data",
+    "55436",
+    "",
+    "off"
+  ],
+  "matrix_result": {
+    "errors": [],
+    "failures": [],
+    "retained_schema_count": 128,
+    "retained_schema_prefix": "rgpg_f5aa72583050_",
+    "schemas_match_cases": true,
+    "skipped": [],
+    "successful": true,
+    "tests_run": 128
+  },
+  "shutdown": {
+    "pidfile_absent": true,
+    "postgres_socket_absent": true,
+    "owned_process_absent": true,
+    "forced_kill_absent": true,
+    "command_cleanup_errors_absent": true,
+    "matrix_process_groups_absent": true
+  }
+}

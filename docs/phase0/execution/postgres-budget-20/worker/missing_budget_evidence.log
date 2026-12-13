@@ -1,0 +1,43 @@
+test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) ... 
+  test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) (name='stalled-unclosed') ... FAIL
+  test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) (name='stalled-managed') ... FAIL
+test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) ... 
+  test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) (name='stalled-unclosed') ... FAIL
+  test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) (name='stalled-managed') ... FAIL
+
+======================================================================
+FAIL: test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) (name='stalled-unclosed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 159, in assert_dispatch
+    self.assertIn("timeout_seconds", case["process"])
+AssertionError: 'timeout_seconds' not found in {'argv': ['prlimit', '--as=1073741824', '--cpu=60', '--nofile=256', '--nproc=65', '--fsize=268435456', '--', '/synthetic/python', '-I', '-B', '-S', 'qualify.py', '--profile', 'pgdg16-alias', '--native-root', '/synthetic/native', '--native-manifest', '/synthetic/manifest', '--stalled-child', '/tmp/raggard-resume-05/pg-lab/budget20-capture/stalled-unclosed'], 'environment': {'PATH': '/synthetic/python'}, 'exit_code': -15, 'timed_out': True, 'output_limited': False, 'stdout': 'stalled-unclosed.stdout'}
+
+======================================================================
+FAIL: test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_candidate_managed_five_unclosed_three_in_dispatch_and_evidence) (name='stalled-managed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 159, in assert_dispatch
+    self.assertIn("timeout_seconds", case["process"])
+AssertionError: 'timeout_seconds' not found in {'argv': ['prlimit', '--as=1073741824', '--cpu=60', '--nofile=256', '--nproc=65', '--fsize=268435456', '--', '/synthetic/python', '-I', '-B', '-S', 'qualify.py', '--profile', 'pgdg16-alias', '--native-root', '/synthetic/native', '--native-manifest', '/synthetic/manifest', '--stalled-child', '/tmp/raggard-resume-05/pg-lab/budget20-capture/stalled-managed', '--managed'], 'environment': {'PATH': '/synthetic/python'}, 'exit_code': 0, 'timed_out': False, 'output_limited': False, 'stdout': 'stalled-managed.stdout'}
+
+======================================================================
+FAIL: test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) (name='stalled-unclosed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 159, in assert_dispatch
+    self.assertIn("timeout_seconds", case["process"])
+AssertionError: 'timeout_seconds' not found in {'argv': ['prlimit', '--as=1073741824', '--cpu=60', '--nofile=256', '--nproc=65', '--fsize=268435456', '--', '/synthetic/python', '-I', '-B', 'qualify.py', '--profile', 'historical16.15', '--native-root', '/synthetic/native', '--native-manifest', '/synthetic/manifest', '--stalled-child', '/tmp/raggard-resume-05/pg-lab/budget20-capture/stalled-unclosed'], 'environment': {'PATH': '/synthetic/python'}, 'exit_code': -15, 'timed_out': True, 'output_limited': False, 'stdout': 'stalled-unclosed.stdout'}
+
+======================================================================
+FAIL: test_historical_both_three_in_dispatch_and_evidence (__main__.StalledBudgets.test_historical_both_three_in_dispatch_and_evidence) (name='stalled-managed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-budget-20/worker/test_qualify_budgets.py", line 159, in assert_dispatch
+    self.assertIn("timeout_seconds", case["process"])
+AssertionError: 'timeout_seconds' not found in {'argv': ['prlimit', '--as=1073741824', '--cpu=60', '--nofile=256', '--nproc=65', '--fsize=268435456', '--', '/synthetic/python', '-I', '-B', 'qualify.py', '--profile', 'historical16.15', '--native-root', '/synthetic/native', '--native-manifest', '/synthetic/manifest', '--stalled-child', '/tmp/raggard-resume-05/pg-lab/budget20-capture/stalled-managed', '--managed'], 'environment': {'PATH': '/synthetic/python'}, 'exit_code': 0, 'timed_out': False, 'output_limited': False, 'stdout': 'stalled-managed.stdout'}
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.011s
+
+FAILED (failures=4)

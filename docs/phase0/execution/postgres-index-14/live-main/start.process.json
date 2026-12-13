@@ -1,0 +1,39 @@
+{
+  "command": [
+    "/usr/bin/prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=3059",
+    "--fsize=268435456",
+    "--",
+    "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin/pg_ctl",
+    "-D",
+    "/tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main/data",
+    "-l",
+    "/tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main/postgres.log",
+    "-o",
+    "-c listen_addresses='' -c unix_socket_directories=/tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main/socket -c unix_socket_permissions=0700 -c shared_buffers=32MB -c max_connections=8 -c jit=off -c work_mem=4MB -c max_parallel_workers=0 -c statement_timeout=5000 -c lock_timeout=2000 -c idle_in_transaction_session_timeout=5000 -c timezone=UTC -p 55436",
+    "-w",
+    "-t",
+    "10",
+    "start"
+  ],
+  "environment": {
+    "PATH": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/x86_64-linux-gnu"
+  },
+  "timeout_seconds": 15,
+  "pid": 2021143,
+  "exit_code": 0,
+  "timed_out": false,
+  "output_limited": false,
+  "termination_sent": false,
+  "forced_kill": false,
+  "interruption_signal": null,
+  "stdout": "start.stdout",
+  "stderr": "start.stderr",
+  "process_group_alive": false,
+  "elapsed_seconds": 0.1147660429996904
+}

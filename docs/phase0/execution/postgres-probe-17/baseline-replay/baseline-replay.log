@@ -1,0 +1,583 @@
+test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject) ... ERROR
+test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) ... 
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure=None) ... ERROR
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='initial_write') ... ERROR
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='final_write') ... FAIL
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='import') ... ERROR
+  test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='late') ... ERROR
+test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) ... 
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='source') ... ERROR
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='snapshot') ... ERROR
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='extra') ... ERROR
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='during_import') ... ERROR
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='origin') ... ERROR
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='loader') ... ERROR
+  test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='closure_source') ... ERROR
+test_expected_denial_keeps_raw_violation_and_explicit_receipt (__main__.ProbeInitializerChecks.test_expected_denial_keeps_raw_violation_and_explicit_receipt) ... ERROR
+test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) ... 
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='raise RuntimeError("inert import failure")') ... ERROR
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=True') ... ERROR
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=0') ... ERROR
+  test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='del HAS_IPV6') ... ERROR
+test_incomplete_initializer_check_is_fatal (__main__.ProbeInitializerChecks.test_incomplete_initializer_check_is_fatal) ... FAIL
+test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) ... 
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.bind') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.getaddrinfo') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='import') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.connect') ... ERROR
+  test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='subprocess.Popen') ... ERROR
+test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) ... ERROR
+test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) ... 
+  test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action='pass', tail=None) ... ERROR
+  test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action=None, tail='HAS_IPV6=_has_ipv6("::1")') ... ERROR
+test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim (__main__.ProbeInitializerChecks.test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim) ... ERROR
+test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) ... 
+  test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) (name='urllib3') ... ERROR
+  test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) (name='urllib3.util') ... ERROR
+  test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) (name='urllib3.util.connection') ... ERROR
+  test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) (name=None) ... ERROR
+test_real_cpython_denial_and_persisted_raw_classification (__main__.ProbeInitializerChecks.test_real_cpython_denial_and_persisted_raw_classification) ... FAIL
+test_repeat_nesting_and_wrong_stage_poison_initializer (__main__.ProbeInitializerChecks.test_repeat_nesting_and_wrong_stage_poison_initializer) ... ERROR
+test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) ... 
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, ("127.0.0.1", 0)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 1)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, False)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 0, 0, 0)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, [host, 0]))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (None, (host, 0)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='sock.close(); sock=socket.socket(socket.AF_INET); guard("socket.bind", (sock, (host, 0)))') ... ERROR
+  test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='sock.close(); sock=type("Subclass", (socket.socket,), {})(socket.AF_INET6); guard("socket.bind", (sock, (host, 0)))') ... ERROR
+test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) ... 
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='line', position=0) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='function', position=0) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='file', position=0) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='line', position=1) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='function', position=1) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='file', position=1) ... ERROR
+  test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field=None, position=None) ... ERROR
+
+======================================================================
+ERROR: test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 675, in test_capture_failure_or_event_overflow_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 824, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    else:self.assertEqual(n.run_cases(run.root),0)
+                          ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/index.py", line 252, in run_cases
+    handle,bootstrap,client=activate_client(proof,ns)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 798, in activate
+    self.assertEqual(guard.probe_state,'NEW')
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'probe_state'
+
+======================================================================
+ERROR: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='initial_write')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 823, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    with self.assertRaises((ValueError,RuntimeError,OSError)):n.run_cases(run.root)
+                                                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/index.py", line 252, in run_cases
+    handle,bootstrap,client=activate_client(proof,ns)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 798, in activate
+    self.assertEqual(guard.probe_state,'NEW')
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'probe_state'
+
+======================================================================
+ERROR: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='import')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 823, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    with self.assertRaises((ValueError,RuntimeError,OSError)):n.run_cases(run.root)
+                                                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/index.py", line 252, in run_cases
+    handle,bootstrap,client=activate_client(proof,ns)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 798, in activate
+    self.assertEqual(guard.probe_state,'NEW')
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'probe_state'
+
+======================================================================
+ERROR: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='late')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 823, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    with self.assertRaises((ValueError,RuntimeError,OSError)):n.run_cases(run.root)
+                                                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/index.py", line 252, in run_cases
+    handle,bootstrap,client=activate_client(proof,ns)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 798, in activate
+    self.assertEqual(guard.probe_state,'NEW')
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'probe_state'
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='snapshot')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='extra')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='during_import')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='origin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='loader')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) (mode='closure_source')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 749, in test_changed_source_snapshot_extra_member_and_origin_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_expected_denial_keeps_raw_violation_and_explicit_receipt (__main__.ProbeInitializerChecks.test_expected_denial_keeps_raw_violation_and_explicit_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 608, in test_expected_denial_keeps_raw_violation_and_explicit_receipt
+    guard.initialize_probe(proof)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='raise RuntimeError("inert import failure")')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    with self.assertRaises((ValueError,RuntimeError)):guard.initialize_probe(proof)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=True')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    with self.assertRaises((ValueError,RuntimeError)):guard.initialize_probe(proof)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='HAS_IPV6=0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    with self.assertRaises((ValueError,RuntimeError)):guard.initialize_probe(proof)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) (tail='del HAS_IPV6')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 730, in test_failed_import_or_nonfalse_capability_reject
+    with self.assertRaises((ValueError,RuntimeError)):guard.initialize_probe(proof)
+                                                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.bind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.getaddrinfo')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='import')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='socket.connect')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) (event='subprocess.Popen')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 719, in test_late_or_other_forbidden_action_remains_fatal
+    guard.initialize_probe(proof)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 724, in test_late_or_other_forbidden_action_remains_fatal
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action='pass', tail=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 626, in test_missing_or_additional_probe_never_qualifies
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) (action=None, tail='HAS_IPV6=_has_ipv6("::1")')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 626, in test_missing_or_additional_probe_never_qualifies
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim (__main__.ProbeInitializerChecks.test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 668, in test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim
+    recurse(25);guard.check()
+    ^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 666, in recurse
+    if depth:return recurse(depth-1)
+                    ^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 666, in recurse
+    if depth:return recurse(depth-1)
+                    ^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 666, in recurse
+    if depth:return recurse(depth-1)
+                    ^^^^^^^^^^^^^^^^
+  [Previous line repeated 22 more times]
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 667, in recurse
+    return guard.initialize_probe(proof)
+           ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) (name='urllib3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 696, in test_preloaded_target_parent_and_prior_violation_reject_before_import
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) (name='urllib3.util')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 696, in test_preloaded_target_parent_and_prior_violation_reject_before_import
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) (name='urllib3.util.connection')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 696, in test_preloaded_target_parent_and_prior_violation_reject_before_import
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) (name=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 696, in test_preloaded_target_parent_and_prior_violation_reject_before_import
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_repeat_nesting_and_wrong_stage_poison_initializer (__main__.ProbeInitializerChecks.test_repeat_nesting_and_wrong_stage_poison_initializer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 701, in test_repeat_nesting_and_wrong_stage_poison_initializer
+    guard.initialize_probe(proof)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, ("127.0.0.1", 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 1)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, False)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, (host, 0, 0, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (sock, [host, 0]))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='guard("socket.bind", (None, (host, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='sock.close(); sock=socket.socket(socket.AF_INET); guard("socket.bind", (sock, (host, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) (action='sock.close(); sock=type("Subclass", (socket.socket,), {})(socket.AF_INET6); guard("socket.bind", (sock, (host, 0)))')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 643, in test_wrong_address_port_family_shape_and_socket_subclass_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='line', position=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='function', position=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='file', position=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='line', position=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='function', position=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field='file', position=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+ERROR: test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) (field=None, position=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 660, in test_wrong_or_missing_required_frames_reject
+    with self.assertRaises(ValueError):guard.initialize_probe(proof)
+                                       ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+======================================================================
+FAIL: test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) (failure='final_write')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 825, in test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt
+    self.assertEqual(order[0:2],['activation','probe-initialization.json'])
+AssertionError: Lists differ: ['activation', 'audit.json'] != ['activation', 'probe-initialization.json']
+
+First differing element 1:
+'audit.json'
+'probe-initialization.json'
+
+- ['activation', 'audit.json']
++ ['activation', 'probe-initialization.json']
+
+======================================================================
+FAIL: test_incomplete_initializer_check_is_fatal (__main__.ProbeInitializerChecks.test_incomplete_initializer_check_is_fatal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 755, in test_incomplete_initializer_check_is_fatal
+    with self.assertRaises(ValueError):guard.check()
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_real_cpython_denial_and_persisted_raw_classification (__main__.ProbeInitializerChecks.test_real_cpython_denial_and_persisted_raw_classification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-probe-17/baseline-replay/test_index.py", line 782, in test_real_cpython_denial_and_persisted_raw_classification
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+AttributeError: 'CaseGuard' object has no attribute 'initialize_probe'
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.225s
+
+FAILED (failures=3, errors=46)

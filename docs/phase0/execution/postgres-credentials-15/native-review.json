@@ -1,0 +1,38 @@
+{
+  "reviewer": "/root/bind_alternative",
+  "mode": "read-only stdlib audit; no native reruns, selected imports or credential access",
+  "verdict": "PASS bounded matrix and startup interruption evidence",
+  "source_binding": "namespace.py, test_namespace.py and test_namespace_interruption.py match source-receipt.json; frozen fixture hash matches current bytes",
+  "matrix": {
+    "tests": 128,
+    "distinct_pass_lines": 128,
+    "schemas": 128,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "subprocess_receipts_matching": 4,
+    "all_commands_exit_zero": true,
+    "elapsed_seconds": 7.765
+  },
+  "signals": {
+    "SIGTERM": {
+      "exit_code": 143,
+      "passed": true
+    },
+    "SIGINT": {
+      "exit_code": 130,
+      "passed": true
+    },
+    "matrix_children_exit_code": -15,
+    "child_elapsed_seconds_approx": 0.023,
+    "forced_kill": false,
+    "fallback": false
+  },
+  "cleanup": "All six checks pass per run; recorded processes/socket/PID file absent at audit time",
+  "limits": "Signal evidence is child startup only: no matrix output/result, no proof of interruption during SQL mutation or credential-environment restoration. No credential-file lookup/exposure claim or dependency acceptance.",
+  "evidence_sha256": {
+    "main": "f7dd589f4721cc54da0e74437c033a47147a6c716c8bbf834259cd2fbeb8bb35",
+    "term": "50d18e4d288f7f4b0e777de6eb3fee73f81c352ff65cd94b64141a043eb6e39c",
+    "int": "4f406b5e295611259da954f87a0509b918698337b2076d5c14982b1247420e7e"
+  }
+}

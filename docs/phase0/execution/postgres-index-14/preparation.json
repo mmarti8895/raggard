@@ -1,0 +1,14 @@
+{
+  "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/prepare_index.py --run /tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main",
+  "exit_code": 0,
+  "output": {
+    "candidate_activation": false,
+    "combined_root": "/tmp/raggard-pg-index-13/runtime-prefix",
+    "combined_tree_sha256": "a970beaf96363cadaaf2ce15458cde792a3b4776eb682d8030826d3b9f1be6d3",
+    "extension_archive_sha256": "8db618ce0d3505fbe81edcbcb6518be0e113bb9ce4f569f934b0101bcba4bfc2",
+    "extension_inventory_sha256": "ec71657eca42d3b8fae0d27ec9f08ec589c1cbad16ee88c7b033dfa52d1e3531",
+    "run": "/tmp/raggard-resume-02/pgdg16-namespace-index13-index14-main",
+    "status": "prepared_and_verified_data_only"
+  },
+  "scope": "Reviewed builder copied authenticated data into a separate prefix and reverified it. No package installation, maintainer script, selected import, native candidate load or server execution."
+}

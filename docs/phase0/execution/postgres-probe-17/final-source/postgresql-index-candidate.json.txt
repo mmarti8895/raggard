@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "profile": "pgdg16-index",
+  "status": "evaluation_only_unqualified",
+  "combined_root": "/tmp/raggard-pg-index-13/runtime-prefix",
+  "combined_root_mode": "0o700",
+  "owner": {
+    "uid": 1000,
+    "gid": 1000
+  },
+  "base_root": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root",
+  "base_root_mode": "0o755",
+  "base_manifest": {
+    "path": "eval/manifests/postgresql-pgdg16-alias.json",
+    "bytes": 4003,
+    "sha256": "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337"
+  },
+  "extension_archive": {
+    "path": "/tmp/raggard-pg-index-13/postgresql-16-pgvector_0.8.7-2.pgdg24.04+1_amd64.deb",
+    "bytes": 269092,
+    "sha256": "8db618ce0d3505fbe81edcbcb6518be0e113bb9ce4f569f934b0101bcba4bfc2"
+  },
+  "extension_inventory": {
+    "path": "docs/phase0/execution/postgres-index-13/archive-inventory.json",
+    "bytes": 24706,
+    "sha256": "ec71657eca42d3b8fae0d27ec9f08ec589c1cbad16ee88c7b033dfa52d1e3531"
+  },
+  "extension_package": {
+    "name": "postgresql-16-pgvector",
+    "version": "0.8.7-2.pgdg24.04+1",
+    "architecture": "amd64"
+  },
+  "directory_policy": "Archive root0755 is payload metadata; fresh owned combined container0700. Shared archive directories require identical mode/type; all output members owned by declared uid/gid. Every non-directory collision fails.",
+  "combined_tree_sha256": "a970beaf96363cadaaf2ce15458cde792a3b4776eb682d8030826d3b9f1be6d3",
+  "counts": {
+    "base_non_directory": 1945,
+    "extension_non_directory": 70,
+    "combined_non_directory": 2015,
+    "combined_directories_excluding_root": 211,
+    "shared_directories_including_archive_root": 12
+  },
+  "extension_library": {
+    "path": "usr/lib/postgresql/16/lib/vector.so",
+    "mode": "0o644",
+    "type": "regular",
+    "bytes": 194632,
+    "sha256": "2662baf4d36ea56132b6305e3e69ac9877cf0fc1f750c72ba9bea181b53861dd"
+  },
+  "extension_control": {
+    "path": "usr/share/postgresql/16/extension/vector.control",
+    "mode": "0o644",
+    "type": "regular",
+    "bytes": 145,
+    "sha256": "9f7d0fcada5e68aa41adf9d5b3ab3fd43c83f2edd462c391a0f715d72a9941ec"
+  },
+  "extension_sql": {
+    "path": "usr/share/postgresql/16/extension/vector--0.8.7.sql",
+    "mode": "0o644",
+    "type": "regular",
+    "bytes": 42850,
+    "sha256": "a4ceca5931cb614b40bec09ce6994a57058513d9af612c15b1458a338134609d"
+  }
+}

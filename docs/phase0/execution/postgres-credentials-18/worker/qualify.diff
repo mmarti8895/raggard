@@ -1,0 +1,20 @@
+--- qualify.py.before
++++ qualify.py.after
+@@ -792,7 +792,7 @@
+     thread.start()
+ 
+     async def main():
+-        pool = AsyncConnectionPool(f"host={socket_directory} port=55434 dbname=synthetic user=synthetic connect_timeout=10",
++        pool = AsyncConnectionPool(f"host={socket_directory} port=55434 dbname=synthetic user=synthetic connect_timeout=10 password=raggard-synthetic-only",
+                                    open=False, min_size=1, max_size=1, num_workers=1,
+                                    reconnect_timeout=1, name="rgpg05-stalled")
+         await pool.open()
+@@ -891,7 +891,7 @@
+             raise RuntimeError("Private PostgreSQL startup failed")
+         report["owned_postgres_pid"] = int((data / "postmaster.pid").read_text().splitlines()[0])
+         dsn = make_conninfo(host=str(sockets), port=55433, dbname="postgres", user="raggard_eval", connect_timeout=3,
+-                           application_name="raggard_pg05_synthetic")
++                           application_name="raggard_pg05_synthetic", password="raggard-synthetic-only")
+         with psycopg.connect(dsn, autocommit=True) as conn:
+             identity = conn.execute("SELECT current_setting('server_version_num'), inet_server_addr(), current_user").fetchone()
+             check_server_identity(profile, identity)

@@ -1,0 +1,24 @@
+test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject) ... ok
+test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) ... ok
+test_expected_denial_keeps_raw_violation_and_explicit_receipt (__main__.ProbeInitializerChecks.test_expected_denial_keeps_raw_violation_and_explicit_receipt) ... ok
+test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) ... ok
+test_incomplete_initializer_check_is_fatal (__main__.ProbeInitializerChecks.test_incomplete_initializer_check_is_fatal) ... ok
+test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) ... ok
+test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) ... ok
+test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim (__main__.ProbeInitializerChecks.test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim) ... ok
+test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) ... ok
+test_real_cpython_denial_and_persisted_raw_classification (__main__.ProbeInitializerChecks.test_real_cpython_denial_and_persisted_raw_classification) ... ok
+test_repeat_nesting_and_wrong_stage_poison_initializer (__main__.ProbeInitializerChecks.test_repeat_nesting_and_wrong_stage_poison_initializer) ... ok
+test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) ... /tmp/tmpzt7fq1ds/environment/lib/python3.12/site-packages/urllib3/util/connection.py:130: ResourceWarning: unclosed <socket.socket fd=4, family=2, type=1, proto=0, laddr=('0.0.0.0', 0)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/tmpwjhihdse/environment/lib/python3.12/site-packages/urllib3/util/connection.py:130: ResourceWarning: unclosed <urllib3.util.connection.Subclass fd=4, family=10, type=1, proto=0, laddr=('::', 0, 0, 0)>
+  return False
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.382s
+
+OK

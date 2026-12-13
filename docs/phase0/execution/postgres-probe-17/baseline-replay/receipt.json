@@ -1,0 +1,19 @@
+{
+  "task": "RG-P0-PG-PROBE-17",
+  "type": "post_implementation_immutable_baseline_replay",
+  "description": "Frozen final synthetic tests replayed against immutable Bind16 original source after implementation. This supplements, and is not represented as, the original chronological red run.",
+  "baseline_source": "docs/phase0/execution/postgres-bind-16/final-source/index.py.txt",
+  "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-probe-17/baseline-replay/test_index.py ProbeInitializerChecks",
+  "exit_code": 1,
+  "result": "FAILED (failures=3, errors=46)",
+  "summary": [
+    "Ran 14 tests in 0.225s"
+  ],
+  "files": {
+    "index.py": "8ef069d17ede24a5c0b7c6863a7a59fce9e5fabd456855b7bf88fa6a6adce300",
+    "test_index.py": "0ef0b24890bf21b2276d182aee8e7f161e21ab76d21c71b05cfbea8b84067093",
+    "baseline-replay.log": "2035ce7ba3b7ec99ccb130f6aab45db93f8ad0f70ee453e7392170411460f582"
+  },
+  "test_file_matches_final": true,
+  "scope": "No selected dependency or native execution. Missing API errors occur before any new synthetic socket operation; child real-audit test also fails on absent initializer before bind."
+}

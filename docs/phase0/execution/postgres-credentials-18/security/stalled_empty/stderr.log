@@ -1,0 +1,74 @@
+test_failed_normal_proof_prevents_activation_and_connection (__main__.CredentialBoundaries.test_failed_normal_proof_prevents_activation_and_connection) ... ok
+test_failed_stalled_proof_prevents_activation_listener_and_pool (__main__.CredentialBoundaries.test_failed_stalled_proof_prevents_activation_listener_and_pool) ... ok
+test_normal_conninfo_and_connect_receive_explicit_synthetic_password (__main__.CredentialBoundaries.test_normal_conninfo_and_connect_receive_explicit_synthetic_password) ... ok
+test_stalled_managed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_managed_constructor_has_explicit_synthetic_password) ... 
+  test_stalled_managed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_managed_constructor_has_explicit_synthetic_password) (profile='historical16.15') ... FAIL
+  test_stalled_managed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_managed_constructor_has_explicit_synthetic_password) (profile='pgdg16-alias') ... FAIL
+test_stalled_unclosed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_unclosed_constructor_has_explicit_synthetic_password) ... 
+  test_stalled_unclosed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_unclosed_constructor_has_explicit_synthetic_password) (profile='historical16.15') ... FAIL
+  test_stalled_unclosed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_unclosed_constructor_has_explicit_synthetic_password) (profile='pgdg16-alias') ... FAIL
+
+======================================================================
+FAIL: test_stalled_managed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_managed_constructor_has_explicit_synthetic_password) (profile='historical16.15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-credentials-18/security/stalled_empty/test_qualify_credentials.py", line 140, in check_stalled
+    self.assertEqual(dict(fields), {"host": str(ROOT / "stalled"), "port": "55434",
+AssertionError: {'hos[127 chars] 'connect_timeout': '10', 'password': ''} != {'hos[127 chars] 'connect_timeout': '10', 'password': 'raggard-synthetic-only'}
+  {'connect_timeout': '10',
+   'dbname': 'synthetic',
+   'host': '/tmp/raggard-resume-05/pg-lab/credentials18-capture/stalled',
+-  'password': '',
++  'password': 'raggard-synthetic-only',
+   'port': '55434',
+   'user': 'synthetic'}
+
+======================================================================
+FAIL: test_stalled_managed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_managed_constructor_has_explicit_synthetic_password) (profile='pgdg16-alias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-credentials-18/security/stalled_empty/test_qualify_credentials.py", line 140, in check_stalled
+    self.assertEqual(dict(fields), {"host": str(ROOT / "stalled"), "port": "55434",
+AssertionError: {'hos[127 chars] 'connect_timeout': '10', 'password': ''} != {'hos[127 chars] 'connect_timeout': '10', 'password': 'raggard-synthetic-only'}
+  {'connect_timeout': '10',
+   'dbname': 'synthetic',
+   'host': '/tmp/raggard-resume-05/pg-lab/credentials18-capture/stalled',
+-  'password': '',
++  'password': 'raggard-synthetic-only',
+   'port': '55434',
+   'user': 'synthetic'}
+
+======================================================================
+FAIL: test_stalled_unclosed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_unclosed_constructor_has_explicit_synthetic_password) (profile='historical16.15')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-credentials-18/security/stalled_empty/test_qualify_credentials.py", line 140, in check_stalled
+    self.assertEqual(dict(fields), {"host": str(ROOT / "stalled"), "port": "55434",
+AssertionError: {'hos[127 chars] 'connect_timeout': '10', 'password': ''} != {'hos[127 chars] 'connect_timeout': '10', 'password': 'raggard-synthetic-only'}
+  {'connect_timeout': '10',
+   'dbname': 'synthetic',
+   'host': '/tmp/raggard-resume-05/pg-lab/credentials18-capture/stalled',
+-  'password': '',
++  'password': 'raggard-synthetic-only',
+   'port': '55434',
+   'user': 'synthetic'}
+
+======================================================================
+FAIL: test_stalled_unclosed_constructor_has_explicit_synthetic_password (__main__.CredentialBoundaries.test_stalled_unclosed_constructor_has_explicit_synthetic_password) (profile='pgdg16-alias')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-credentials-18/security/stalled_empty/test_qualify_credentials.py", line 140, in check_stalled
+    self.assertEqual(dict(fields), {"host": str(ROOT / "stalled"), "port": "55434",
+AssertionError: {'hos[127 chars] 'connect_timeout': '10', 'password': ''} != {'hos[127 chars] 'connect_timeout': '10', 'password': 'raggard-synthetic-only'}
+  {'connect_timeout': '10',
+   'dbname': 'synthetic',
+   'host': '/tmp/raggard-resume-05/pg-lab/credentials18-capture/stalled',
+-  'password': '',
++  'password': 'raggard-synthetic-only',
+   'port': '55434',
+   'user': 'synthetic'}
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.023s
+
+FAILED (failures=4)

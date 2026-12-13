@@ -1,0 +1,45 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-15-INDEX",
+  "finding": "INDEX-CREDENTIAL-01",
+  "red": {
+    "tests": 29,
+    "failures": 2,
+    "errors": 0,
+    "log": "red.log"
+  },
+  "mutations": {
+    "missing_password": {
+      "tests": 29,
+      "failures": 2,
+      "errors": 0,
+      "successful": false
+    },
+    "empty_password": {
+      "tests": 29,
+      "failures": 2,
+      "errors": 0,
+      "successful": false
+    }
+  },
+  "restored_green": {
+    "tests": 29,
+    "failures": 0,
+    "errors": 0,
+    "successful": true
+  },
+  "sources": {
+    "index.py": "c252cd58808621dd407b25919201c25c619d722b78b06fc0a9739456d2e380bc",
+    "test_index.py": "82798a02b9d64511f9972e55b591e64113d573bb319376f869b36c4022113556"
+  },
+  "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-credentials-15/runtime/test_index.py",
+  "selected_modules_loaded": [],
+  "implementation": "One connection_options(run) returns fixed owned host/port/dbname/user/connect_timeout and literal nonempty password=raggard-synthetic-only. Actual server_identity and run_cases consume the same helper.",
+  "test_scope": "Both actual call paths executed with inert psycopg/conninfo capture stubs; no selected imports or native execution. All27 audited tests retained. Missing/empty helper mutations each cause both capture tests to fail.",
+  "pending": "Lead integrates index.py/test_index.py and repins profile then entry then observer after namespace correction. Current profile pin deliberately unchanged in scratch.",
+  "changes_excluded": [
+    "No repository edits",
+    "No namespace/profile/fixture/observer modifications",
+    "No credential-file reads",
+    "No native qualification claim"
+  ]
+}

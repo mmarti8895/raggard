@@ -1,0 +1,35 @@
+test_backend_binding_rejects_pid_reuse_parent_executable_uid (audit_tests.BoundaryChecks.test_backend_binding_rejects_pid_reuse_parent_executable_uid) ... ok
+test_changed_source_rejected_before_import (audit_tests.BoundaryChecks.test_changed_source_rejected_before_import) ... ok
+test_checked_source_graph_finishes_before_activation (audit_tests.BoundaryChecks.test_checked_source_graph_finishes_before_activation) ... ok
+test_fixture_pin_failure_prevents_client_activation (audit_tests.BoundaryChecks.test_fixture_pin_failure_prevents_client_activation) ... ok
+test_guard_denials_remain_sticky (audit_tests.BoundaryChecks.test_guard_denials_remain_sticky) ... ok
+test_guard_exact_owned_unix_and_discovery_allowances (audit_tests.BoundaryChecks.test_guard_exact_owned_unix_and_discovery_allowances) ... ok
+test_library_map_exact_identity_and_no_jit (audit_tests.BoundaryChecks.test_library_map_exact_identity_and_no_jit) ... ok
+test_preflight_never_activates (audit_tests.BoundaryChecks.test_preflight_never_activates) ... {"status": "verified_inputs_only", "tree_digest": "digest", "namespace": {}}
+ok
+test_proof_failure_never_activates_or_launches (audit_tests.BoundaryChecks.test_proof_failure_never_activates_or_launches) ... ok
+test_qualification_never_accepts_cleanup_or_partial_classifications (audit_tests.BoundaryChecks.test_qualification_never_accepts_cleanup_or_partial_classifications) ... ok
+test_signal_requires_verified_extension_loaded_and_clean_shutdown (audit_tests.BoundaryChecks.test_signal_requires_verified_extension_loaded_and_clean_shutdown) ... ok
+test_adverse_requires_exact_trace_and_observed_zero_state (audit_tests.FixtureChecks.test_adverse_requires_exact_trace_and_observed_zero_state) ... ok
+test_bad_hnsw_and_schema_fallback_rejected (audit_tests.FixtureChecks.test_bad_hnsw_and_schema_fallback_rejected) ... ok
+test_embed_is_local_bounded_and_fresh (audit_tests.FixtureChecks.test_embed_is_local_bounded_and_fresh) ... ok
+test_exact_positive_states (audit_tests.FixtureChecks.test_exact_positive_states) ... ok
+test_flat_rejects_ann_and_migration_two (audit_tests.FixtureChecks.test_flat_rejects_ann_and_migration_two) ... ok
+test_search_checks_full_value_namespace_finite_score (audit_tests.FixtureChecks.test_search_checks_full_value_namespace_finite_score) ... ok
+test_wrong_vectors_field_namespace_and_extra_rows_rejected (audit_tests.FixtureChecks.test_wrong_vectors_field_namespace_and_extra_rows_rejected) ... ok
+test_connection_identity_cannot_rebind_between_before_and_after (audit_tests.LifecycleChecks.test_connection_identity_cannot_rebind_between_before_and_after) ... ok
+test_early_interrupt_reconciles_without_pidfile (audit_tests.LifecycleChecks.test_early_interrupt_reconciles_without_pidfile) ... {"status": "interrupted", "evidence": "/tmp/tmpy4wwu7f_/run/evidence.json"}
+ok
+test_forced_kill_and_surviving_case_group_cannot_pass (audit_tests.LifecycleChecks.test_forced_kill_and_surviving_case_group_cannot_pass) ... {"status": "setup_failure", "evidence": "/tmp/tmpfrjhc9ad/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmpt7hnyjn6/run/evidence.json"}
+ok
+test_positive_inert_lifecycle_reaches_and_cleans_child (audit_tests.LifecycleChecks.test_positive_inert_lifecycle_reaches_and_cleans_child) ... {"status": "observations_complete_with_dependency_finding", "evidence": "/tmp/tmpetbv2g1j/run/evidence.json"}
+ok
+test_stop_error_still_reconciles_owned_processes_and_is_fatal (audit_tests.LifecycleChecks.test_stop_error_still_reconciles_owned_processes_and_is_fatal) ... {"status": "setup_failure", "evidence": "/tmp/tmp_53q_4u6/run/evidence.json"}
+ok
+test_all_four_public_calls_continue_after_exact_async_finding (audit_tests.PublicFlowChecks.test_all_four_public_calls_continue_after_exact_async_finding) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.024s
+
+OK

@@ -1,0 +1,14 @@
+{
+  "units": "seconds",
+  "verification": 2.194671716,
+  "activation": 0.351857338,
+  "imports": 0.027171054,
+  "identity": 0.001310073,
+  "close_begin_after_first_child_marker": 2.671705199,
+  "reported_supervisor_total": 3.035,
+  "last_stage": "close_begin",
+  "close_completed": false,
+  "instrumentation_overhead": "unmeasured",
+  "scope": "one local diagnostic; first child marker occurs after supervisor starts; no parent absolute start recorded",
+  "causation": "Prior failure cause not established; current diagnostic terminated after close_begin before close_end under same total3s limit"
+}

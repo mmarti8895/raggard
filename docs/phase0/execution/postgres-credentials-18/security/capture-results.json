@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "records": [
+    {
+      "case": "fixed",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-credentials-18/security/fixed/test_qualify_credentials.py"
+      ],
+      "exit_code": 0,
+      "expected_outcome": true,
+      "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "479b93f23010a3812b0747b02961c6e94d7ec7f251f8a383b55a6701fbe12445"
+    },
+    {
+      "case": "normal_missing",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-credentials-18/security/normal_missing/test_qualify_credentials.py"
+      ],
+      "exit_code": 1,
+      "expected_outcome": true,
+      "source_sha256": "2b4aa25210d7c0d9d25624e9606d79e78c1be3c480eed5610d236aef05c79987",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7498553ecfbeb66d262e2d2efa0b2f9f009e55deed4e674052ee02995a66a266"
+    },
+    {
+      "case": "normal_empty",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-credentials-18/security/normal_empty/test_qualify_credentials.py"
+      ],
+      "exit_code": 1,
+      "expected_outcome": true,
+      "source_sha256": "91ccb5ae3e10f56cc7d7c539557b3c8a560227f3105229ca2dfefb6b75bde290",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5a2dbcbd1466bbb98eb3bcb0e64c78fb6dc9f5e64855a00541f045bffd3ba9a5"
+    },
+    {
+      "case": "stalled_missing",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-credentials-18/security/stalled_missing/test_qualify_credentials.py"
+      ],
+      "exit_code": 1,
+      "expected_outcome": true,
+      "source_sha256": "ff6d2732c74fe0cfb3291b1667564f1821f01376742bab41f68fca2254932fca",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6539b96a274c003d755ee65f169f1c46ae1a1db16d6e476646d9c0dd254d554c"
+    },
+    {
+      "case": "stalled_empty",
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/tmp/raggard-pg-credentials-18/security/stalled_empty/test_qualify_credentials.py"
+      ],
+      "exit_code": 1,
+      "expected_outcome": true,
+      "source_sha256": "f54502a046c93ff6432e476239f35dafe76d7db15d9a484ce26672ae351f6c85",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e2e3aa21d7c5af1da20c31de96f7685dcfb50e3538ef651093121a13db8a7e88"
+    }
+  ],
+  "scope": "Independent isolated stdlib-only synthetic construction captures; no native/selected execution or credential lookup prevention claim."
+}

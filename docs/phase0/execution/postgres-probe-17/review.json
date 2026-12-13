@@ -1,0 +1,16 @@
+{
+  "reviewer": "/root/bind_security_review",
+  "mode": "read-only proposal review, no tests/native execution",
+  "verdict": "Approval-ready in substance; no implementation authorized",
+  "finding": "Name the exact initializer import target before freezing approval digest",
+  "resolution": "Lead explicitly named urllib3.util.connection; no other proposal change",
+  "reviewed_properties": [
+    "Unconditional denial and raw events retained",
+    "One sealed initializer with explicit expected-denied disposition",
+    "Required nearest two frames distinguished from truncated outer chain",
+    "Missing/extra/late/proof/import/diagnostic/audit failures fatal",
+    "Trusted-runner limits explicit, no hostile-code or no-egress guarantee"
+  ],
+  "final_proposal_sha256": "8a50667c6f188eef5832a943942c6a6772deb8c2cd6d1d45a748eecca7abdf10",
+  "approval": "pending owner"
+}

@@ -1,0 +1,192 @@
+{
+  "task": "RG-P0-PG-CREDENTIALS-18",
+  "audit_status": "passed_for_receipt_integrity_not_acceptance",
+  "native_copies_checked": 50,
+  "current_and_snapshot_sources_checked": 17,
+  "source_sha256": "83c5a97829943d7b5538280f64c729d4157598708ebca4bb792b1936ca715740",
+  "regressions": [
+    {
+      "log": "test_candidate.py.log",
+      "count": 37,
+      "sha256": "2c6133bcddf325c4258c1893d07b5201a95d6ab78b2306c24b04f9cefa13f253"
+    },
+    {
+      "log": "test_historical_tests.py.log",
+      "count": 11,
+      "sha256": "f05427c357b4df40ec5165eb9e7714d77b42bfff5c5cc2a288c3f5f3d6212da1"
+    },
+    {
+      "log": "test_index.py.log",
+      "count": 57,
+      "sha256": "3e66858f08c0280f2bed155ea1b4c243b953a6a25b22f0def94c880f2b2554c8"
+    },
+    {
+      "log": "test_index_profile.py.log",
+      "count": 23,
+      "sha256": "dc778c87713f0a61dccc960d94267a021ce4629d6a301550865e988199a4cd9f"
+    },
+    {
+      "log": "test_namespace.py.log",
+      "count": 21,
+      "sha256": "1939190a85a0b7e14709c7834441d16c8ff666e35ed55d8787d4604d3c08a334"
+    },
+    {
+      "log": "test_qualify.py.log",
+      "count": 13,
+      "sha256": "d1c27ae60ab6b8b83d8e87be17b7284ecc4fe9f5211d5f30c874b1d98d7cfbec"
+    },
+    {
+      "log": "test_qualify_credentials.py.log",
+      "count": 5,
+      "sha256": "479b93f23010a3812b0747b02961c6e94d7ec7f251f8a383b55a6701fbe12445"
+    }
+  ],
+  "historical": [
+    {
+      "case": "test_changed_native_members_fail_before_candidate_execution",
+      "status": "passed",
+      "phase": "negative",
+      "audit_violations": []
+    },
+    {
+      "case": "test_unpinned_wheel_and_extra_loader_file_are_rejected",
+      "status": "passed",
+      "phase": "negative",
+      "audit_violations": []
+    },
+    {
+      "case": "test_extra_python_fifo_is_rejected",
+      "status": "passed",
+      "phase": "negative",
+      "audit_violations": []
+    },
+    {
+      "case": "test_extra_native_fifo_is_rejected_and_directories_are_permitted",
+      "status": "passed",
+      "phase": "negative",
+      "audit_violations": []
+    },
+    {
+      "case": "test_retained_profile_reaches_initdb_sentinel",
+      "status": "passed",
+      "phase": "positive",
+      "audit_violations": []
+    },
+    {
+      "case": "test_self_consistent_forged_manifest_cannot_reach_native_execution",
+      "status": "passed",
+      "phase": "negative",
+      "audit_violations": []
+    }
+  ],
+  "candidate_status": "setup_failure",
+  "candidate_matched_cases": 12,
+  "candidate_total_cases": 13,
+  "managed_child": {
+    "events": [
+      {
+        "event": "accepted_startup",
+        "first_eight_bytes": "0000002b00030000"
+      },
+      {
+        "event": "main_error"
+      },
+      {
+        "event": "cancellation_snapshot",
+        "workers": [
+          {
+            "cancelling": 0,
+            "done": false,
+            "name": "rgpg05-stalled-worker-0"
+          }
+        ]
+      }
+    ],
+    "expected": "pass",
+    "id": "stalled-managed",
+    "process": {
+      "argv": [
+        "prlimit",
+        "--as=1073741824",
+        "--cpu=60",
+        "--nofile=256",
+        "--nproc=3304",
+        "--fsize=268435456",
+        "--",
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/qualify.py",
+        "--profile",
+        "pgdg16-alias",
+        "--native-root",
+        "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root",
+        "--native-manifest",
+        "eval/manifests/postgresql-pgdg16-alias.json",
+        "--wheel-directory",
+        "/tmp/raggard-pg-profile-03/wheels",
+        "--python-environment",
+        "/tmp/raggard-pg-profile-03/venv",
+        "--stalled-child",
+        "/tmp/raggard-resume-05/pg-lab/credentials18-main/stalled-managed",
+        "--managed"
+      ],
+      "environment": {
+        "LANG": "C.UTF-8",
+        "PATH": "/usr/bin:/bin"
+      },
+      "exit_code": -15,
+      "output_limited": false,
+      "seconds": 3.041,
+      "stderr": "stalled-managed.stderr",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "stalled-managed.stdout",
+      "stdout_sha256": "36ea43f73319a52a98739e125d8dfb63e2bd4df1f88a65c093a7689c106dffd1",
+      "timed_out": true
+    },
+    "status": "setup_failure"
+  },
+  "normal_shutdown": {
+    "owned_process_absent": true,
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "sigterm": {
+    "passed": true,
+    "child_exit_code": 143,
+    "shutdown": {
+      "owned_process_absent": true,
+      "pidfile_absent": true,
+      "postgres_socket_absent": true
+    }
+  },
+  "sigint": "Not run after failure (lead report); no result claimed.",
+  "evidenced_cause": "Supervisor killed the managed child at the unchanged 3-second total-process deadline before explicit_close/error_propagated. The exact distribution of elapsed time across startup/provenance/activation and managed close is not measured.",
+  "code_facts": [
+    "qualify.py process() starts its monotonic deadline before Popen; no readiness handshake resets it.",
+    "stalled_child() repeats verify_profile then activate_profile and client identity before listener/pool operations.",
+    "Managed snapshot has cancelling=0/done=false at the scheduled snapshot; this is not a later terminal observation.",
+    "Existing managed close timeout=0.5 is within the same outer 3-second deadline; later asyncio.run teardown also lies within it."
+  ],
+  "hypotheses_not_findings": [
+    "Repeated provenance consumes most deadline margin.",
+    "Host scheduling/load variability affected available margin.",
+    "Explicit synthetic password altered startup timing.",
+    "Pool close or loop teardown did not finish in remaining time."
+  ],
+  "acceptance": "Credential correction and pins remain reviewed; Credentials18 completion and full dependency acceptance are withheld because the managed case failed and SIGINT remains unexecuted. Successful SIGTERM and historical results cannot substitute for the failed normal case.",
+  "recommended_next_step": {
+    "now": "Preserve the failed run, retain current guards/deadlines, and perform read-only comparison against Startup06 stage diagnostics and current pinned close implementation.",
+    "separate_diagnostic_task": "Design and independently review a scratch observer with monotonic stage markers around verify_profile, activate_profile/client identity, accepted_startup/main_error, close begin/end, and loop teardown. First validate observer ordering and fail-closed behavior using stdlib fakes.",
+    "execution_constraint": "No automatic retry or native execution by this audit. Any subsequently reviewed diagnostic run must preserve exact artifacts, source binding, 3-second supervisory limit and owned cleanup; treat timing as diagnostic evidence, not qualification success.",
+    "decision_after_evidence": "Only consider optimization or a separately reviewed timing contract after stage evidence; never remove proof checks or silently widen a gate."
+  },
+  "reviewer_actions": "Read-only receipt/source/package-code inspection and hash/assertion audit; no native execution, credential access, source edits, retries or changed limits.",
+  "historical_receipt_checks": {
+    "all_six_input_inventories_restored": true,
+    "all_six_process_socket_states_restored": true,
+    "all_six_no_server_initdb_pg_ctl_allowed_events": true,
+    "all_six_no_audit_violations": true
+  }
+}
