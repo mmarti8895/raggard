@@ -1,0 +1,5 @@
+{
+  "exit_code": 0,
+  "stdout": "[\n  {\n    \"fault\": \"noop_bootstrap\",\n    \"error\": null,\n    \"connections\": 6,\n    \"fifth_positive\": true,\n    \"bootstrap_closed\": false,\n    \"runtime_closed\": true\n  },\n  {\n    \"fault\": \"noop_runtime\",\n    \"error\": null,\n    \"connections\": 6,\n    \"fifth_positive\": true,\n    \"bootstrap_closed\": true,\n    \"runtime_closed\": false\n  }\n]\n",
+  "stderr": ""
+}

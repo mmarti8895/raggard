@@ -1,0 +1,131 @@
+{
+  "task": "RG-P0-PG-ASYNCFLAT-21",
+  "review_type": "read_only_design_security",
+  "method": "Previously loaded installed gstack-review SKILL and review/checklist.md guidance: scope, gate integrity, SQL/data safety, boundary trust, lifecycle and completeness. No full gstack workflow/telemetry or native execution.",
+  "verdict": "SUPPORTED_AS_ADDITIVE_EXPERIMENT_PENDING_ACCEPTANCE_CHECKS",
+  "source_bindings": {
+    "evaluation/dependencies/test_postgres_index.py": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4",
+    "evaluation/dependencies/postgres_controls/index.py": "1760dca953db113ba6d99ece5274d7e6ecb1c7d11545308d85f403e0e0fd35b2",
+    "evaluation/dependencies/postgres_controls/test_index.py": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af",
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": "c00c35e7f7e1d9f24a3d4e7d8bfc4e8c8bcfe2ae00991626a327452e11ebee43",
+    "evaluation/dependencies/postgres_controls/index_profile.py": "dcdb289c5ad4cde9134c3caa2eee67385a54e0d29622032d6ea689944c94e020",
+    "eval/manifests/postgresql-index-candidate.json": "3bcf437a9d9f19c8a16c1e8aa47a05184e9b7d7620814be3c121f3f7377a3eb7",
+    "eval/manifests/postgresql-namespace-candidate.json": "e8076fd1f4457e2d51d392ca93f0035c25be57a9c91c449f2b4605fd888396f9"
+  },
+  "scope": "Fifth separately named async_flat_sync_bootstrap only. Public synchronous PostgresStore.setup on fresh schema, close that owned connection, native AsyncPostgresStore aput/asearch on independently verified async connection; never async setup.",
+  "approval_assessment": "No new owner gate identified for this additive bounded experiment. No approved security control, original finding, vendor bytes/version, budget or production adoption decision may change.",
+  "acceptance_holes_to_close_before_runtime": [
+    {
+      "id": "AF21-1",
+      "boundary": "Original matrix preservation",
+      "required": "Keep original CASES and original four-case function behavior plus exact validate_adverse body intact. Append a separate supplemental execution after the four results; do not append new name blindly into the existing loop that invokes native async setup. Runner must require original four exact ordered names/classifications AND exactly one named positive supplemental case; missing/duplicate/replaced cases reject.",
+      "negative_tests": [
+        "Missing fifth",
+        "Duplicate fifth",
+        "Original async_flat relabeled positive",
+        "Fifth mislabeled dependency_finding",
+        "Original case reordered/replaced"
+      ]
+    },
+    {
+      "id": "AF21-2",
+      "boundary": "Sync close before handoff",
+      "required": "Public sync setup once, no writes/search/embeddings during bootstrap, exact empty store/vector state and natural migrations[0,1,2,3]/[0,1]. Close sync connection before any AsyncConnection opening; record observed closed state. A close failure or still-open connection prevents handoff. No fake migration2 row or private setup call.",
+      "negative_tests": [
+        "Sync setup raises",
+        "Sync close raises",
+        "Close returns but connection remains open",
+        "Async connect attempted before sync close",
+        "Unexpected embedding/write during bootstrap"
+      ]
+    },
+    {
+      "id": "AF21-3",
+      "boundary": "Independent connection authority and type resolution",
+      "required": "Both connections independently verify expected server/database/role/data/port/private socket/JIT, loaded vector native identity, exact per-case search_path/current_schema, vector type OID vs extension schema and extension version/schema/OID/C-function provenance. Check before/after process continuity per connection. Do not require distinct PIDs or equal PIDs across sequential connections; bind PID+start_ticks within each connection.",
+      "negative_tests": [
+        "Wrong database or role",
+        "Changed backend PID/start_ticks within a phase",
+        "public fallback or altered search_path",
+        "Wrong vector OID/schema",
+        "Changed extension OID/provenance"
+      ]
+    },
+    {
+      "id": "AF21-4",
+      "boundary": "Same persisted schema across handoff",
+      "required": "Compare schema-keyed table names/OIDs, vector type identity, extension identity and exact migration lists from sync postsetup to async prewrite, then final state. Async prewrite must be empty and flat with no ANN index. Comparing each state only against itself is insufficient; self-consistent table replacement between phases must reject.",
+      "negative_tests": [
+        "Same table names with replaced OIDs",
+        "Changed migration list",
+        "Added migration2 record",
+        "Extra table/public leak",
+        "Unexpected HNSW/IVFFlat index",
+        "Async begins on another otherwise-valid schema"
+      ]
+    },
+    {
+      "id": "AF21-5",
+      "boundary": "Native async functional proof",
+      "required": "Instantiate selected native AsyncPostgresStore with identical flat/dims3/fields[text]/cosine/vector configuration and deterministic local embedder. Await public aput alpha/beta/gamma then asearch query-nearest; assert order/adapters and zero native async setup calls. Verify exact stored rows/vectors and requested search result identities/scores; maintain no provider imports/calls and existing embedding bounds.",
+      "negative_tests": [
+        "Async setup invoked",
+        "Sync wrapper used instead of native AsyncPostgresStore",
+        "Wrong configuration or missing awaited call",
+        "Wrong vectors/rows/results or stale cross-schema data",
+        "Provider/embedding unexpected call"
+      ]
+    },
+    {
+      "id": "AF21-6",
+      "boundary": "Failure and lifecycle accounting",
+      "required": "Use owned async connection try/finally and awaited close on setup/identity/put/search/validation failure. Complete scheduled public operations before connection close. No TTL sweeper startup, private background-task cancellation/monkeypatch, or invented public lifecycle guarantee. Existing matrix45s/process group cleanup and loop shutdown remain final containment; report pending-task/runtime warnings honestly. Supplemental exceptions remain failures, never the retained direct async_flat finding.",
+      "negative_tests": [
+        "Failure at async identity/each write/search/final validation",
+        "Connection-close failure",
+        "Unexpected asyncsetup-like error in supplemental case",
+        "Cleanup failure cannot produce accepted result"
+      ]
+    },
+    {
+      "id": "AF21-7",
+      "boundary": "Inventory and audit provenance",
+      "required": "Distinct fifth schema in same owned cluster; final inventory includes all five schemas and exactly their expected four tables with no table fallback into public/extension schema. Persist partial and completed phase receipts, API sequence, independent backend observations, schema identities and closure observation. Preserve sticky CaseGuard/probe initializer/provider/native/socket restrictions unchanged.",
+      "negative_tests": [
+        "Foreign schema/table inventory",
+        "Missing phase evidence",
+        "Self-asserted adapter label inconsistent with actual fake call sequence",
+        "Guard violation swallowed by supplemental function"
+      ]
+    },
+    {
+      "id": "AF21-8",
+      "boundary": "Whole-run budget and signal claims",
+      "required": "Existing45s matrix budget covers original four plus fifth together; no per-case45s reset, startup bypass or new resource allowance. Existing signal observers rendezvous after extension load BEFORE adapter cases: retain them without claiming they test sync-to-async handoff or active put/search interruption. Synthetic failure tests cover handoff unwinding.",
+      "negative_tests": [
+        "Matrix timeout changed",
+        "Signal result falsely labeled handoff coverage"
+      ]
+    },
+    {
+      "id": "AF21-9",
+      "boundary": "Pin and regression completeness",
+      "required": "New fixture bytes must update index.py FIXTURE_SHA, then index observer ENTRY_SHA256; audit all current consumers of four-case result contract. Keep profile/native/namespace artifact pins unchanged except genuine source dependent pins. Original tests stay effective; add supplemental behavioral tests, test exact original-four-plus-fifth acceptance and run reviewed preflight/live/signal evidence only after freeze.",
+      "negative_tests": [
+        "Stale fixture hash prevents activation",
+        "Stale entry observer pin rejects",
+        "Four-only results mistakenly satisfy new runner",
+        "New case accepted without phase-specific evidence"
+      ]
+    }
+  ],
+  "acceptance_limits": [
+    "A positive fifth result establishes this observed public-API composition only.",
+    "Direct AsyncPostgresStore.setup flat migration2 finding remains frozen and visible.",
+    "No upstream support/endorsement, vendor fix, waiver, all-four-direct-positive claim or functional index/dependency adoption inferred.",
+    "Synthetic schema/backend checks are not tenant isolation, RLS/authorization, context isolation or hostile-code sandbox proof.",
+    "No performance claim or paid/provider execution."
+  ],
+  "reviewer_actions": "Read-only source/contract/security-policy inspection; only this scratch report written. No imports of selected packages, native execution, database connections, network calls or repository edits.",
+  "next": "Await worker freeze; independently inspect additive diff, adversarial synthetic tests, complete pin chain and exact frozen prior evidence before any execution clearance."
+}

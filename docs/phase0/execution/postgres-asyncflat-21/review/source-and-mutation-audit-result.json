@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/tmp/raggard-pg-asyncflat-21/review/source-and-mutation-audit.py\", line 32, in <module>\n    assert item['killed'],name\n           ~~~~^^^^^^^^^^\nAssertionError: omit_handoff_state_equality\n"
+}

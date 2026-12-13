@@ -1,0 +1,37 @@
+{
+  "status": "bounded draft for independent fixture/security review, not execution evidence",
+  "task": "Proposed checkpoint-saver reconnect/recovery evaluation",
+  "inputs": "Existing pinned sharedcheckpoint4.3.2/Postgresadapter3.1.3/38wheelclosure and exact candidatePG16.16; no package changes",
+  "public_apis": {
+    "sync": "PostgresSaver(conn).setup(), put(config, checkpoint, metadata, new_versions), put_writes(config,writes,task_id,task_path), get_tuple(config), list(config), delete_thread(thread_id)",
+    "async": "AsyncPostgresSaver(conn).setup(), aput, aput_writes, aget_tuple, alist, adelete_thread; signatures mirror async source",
+    "shared": "empty_checkpoint() builds documented Checkpoint structure; get_next_version(current,None) generates compatible channelversion"
+  },
+  "source_lines": {
+    "sync": "langgraph/checkpoint/postgres/__init__.py:45,85,112,192,263,347,381",
+    "async": "langgraph/checkpoint/postgres/aio.py:90,119,181,232,307,340",
+    "shared": "langgraph/checkpoint/base/__init__.py:93,140,843",
+    "version": "langgraph/checkpoint/postgres/base.py:612"
+  },
+  "minimal_matrix": [
+    "Separate sync andasyncownedSQLschemas. Public setup twice must be idempotent; record expectedmigrationtables/versions.",
+    "Create syntheticthreadA/nsA checkpointC1 with primitive values plus one list/dict blob, metadata, explicitnewchannelversions. Persist throughpublicput andretrieve exactid.",
+    "Publicput_writes records two inert pendingwrites with known taskids; publicget_tuple reconstructs exactcontents. Do not usepickle/customobjects/untrustedpayloads.",
+    "CreateC2 with parentC1; public latestget andlist showexactparentage/order; samecheckpointid/namespace underdifferentthread andsamethread/differentnamespace remain logicallydistinct. These are keypartition tests, notauthorization.",
+    "Close connection and create newpublicsaver on freshconnection; retrieve C1/C2/pendingwrites andcompare normalized canonical synthetic data. Assert fresh backendPID where applicable.",
+    "Afterparentfixture exits, a separately supervised cleanhostinterpreter child repeats fullinputverification and reconstructs committedstate usingpublicgettuple. This establishes evaluatorprocessreplacement persistence, notdatabasecrashrecovery.",
+    "Publicdelete_thread deletesonlydesignatedsyntheticthread and associatedcheckpoint/writes/blobs; secondthread survives. Allcleanupsowned."
+  ],
+  "containment": "Unchanged cleanenv pinnedhost -I -B -S, verifiedcandidate activation, privatesocket/TCPoff, syntheticexplicitcredential, JIToff, fixed existingresource/statement/walllimits and owned cleanup. Do not loosen initializers/auditguards for saverimports; unexpected import violation stops execution forreview. Parent/child/interruption paths use same trusted entry.",
+  "acceptance": "Only observed matrix expectations, independent review, source/artifactbindings, regression andcleanup permit this boundedtask completion. Store NUL tests are reusedhistorically ratherthanrerun.",
+  "not_claimed": [
+    "LangGraphgraphengine interrupt/resume correctness",
+    "databasecrash/kill durability",
+    "atomiccheckpoint+pendingwritecommit across distinctpubliccalls",
+    "Raggard budget/approval ledger enforcement or replay",
+    "tenant/resource authorization/RLS/TLS",
+    "whole3.3/3.4/dependencyadoption"
+  ],
+  "architectural_note": "No blanket owner gate follows from proposed database.md. Public selected API characterization is authorized Phase0 work. If required graphengine recovery or consumedbudget correctness is next, define a separate concrete runtime/ledger contract and exactfixture before claiming those results. Do not addproductiontables or weaken existingcontrols.",
+  "alternatives": "Start with bounded reconnection/processreplacement, which fits existingconnectionprofile. Databasecrash and realgraphengine replay expand failuremodel and need separate reviewed contracts. Neither is silently credited byreconnectsuccess."
+}

@@ -130,3 +130,7 @@ CORE-009/011/012 and HUB-024 receive [reviewed stage-timing evidence](../phase0/
 ## RG-P0-PG-BUDGET-20: approved allowance and fresh qualification evidence
 
 CORE-009/011/012 and HUB-024 receive [approved implementation and verification evidence](../phase0/execution/postgres-budget-20/REPORT.md). All 173 affected regressions, three preflights, six historical provenance cases, 13 expected candidate observations and both signal-cleanup checks pass. Actual managed allowance is five seconds; other profile/mode child budgets remain three. Timeout false passes are rejected at the caller with the original classifier preserved. Current credential-correction qualification succeeds under the approved amendment; original failed/diagnostic receipts remain preserved. This does not close full requirements, async-flat or OpenSpec3.3; progress remains4/17.
+
+## RG-P0-PG-ASYNCFLAT-21 — implementation with verification pending
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain an additive fifth public-API qualification fixture and synthetic handoff/cleanup evidence. It targets FR-04/FR-08 evaluation only, without implementing production requirements. Independent review corrected a silent no-op connection-close false pass. Native compatibility, final full-suite and interruption verification remain blocked by managed terminal process-launch failure. Original direct async-flat finding and all acceptance gates remain. [Report](../phase0/execution/postgres-asyncflat-21/REPORT.md). No OpenSpec checkbox changed.

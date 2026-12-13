@@ -1,0 +1,23 @@
+{
+  "change": "rg-p0-deps",
+  "schema": "spec-driven",
+  "complete": 4,
+  "total": 17,
+  "bounded_task": "RG-P0-PG-ASYNCFLAT-21",
+  "bounded_status": "blocked_native_verification",
+  "code_integrated": true,
+  "independent_findings_resolved": [
+    "AF21-SEC-1 silent no-op close",
+    "prewrite guard test mutation survival"
+  ],
+  "final_targeted_tests": 6,
+  "non_socket_tests_after_runtime_fix": 38,
+  "prior_full_suite_tests": 61,
+  "final_full_suite_tests": 62,
+  "final_full_suite_result": "BLOCKED socket permissions",
+  "new_native_runs": 0,
+  "next_task": "Restore managed terminal and complete final full suite, preflight, normal five-case matrix and both signal observers",
+  "whole_dependency_acceptance": "withheld",
+  "paid_spend_usd": 0,
+  "source_receipt": "source-receipt.json"
+}

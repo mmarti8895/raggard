@@ -1,4 +1,4 @@
-"""Verified four-case PostgreSQL/pgvector evaluation; acceptance remains withheld."""
+"""Verified five-case PostgreSQL/pgvector evaluation; acceptance remains withheld."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -22,10 +22,10 @@ CLEAN_ENV={'PATH':'/usr/bin:/bin','LANG':'C.UTF-8'}
 PROFILE=Path(__file__).with_name('index_profile.py')
 PROFILE_SHA = 'dcdb289c5ad4cde9134c3caa2eee67385a54e0d29622032d6ea689944c94e020'
 FIXTURE=REPOSITORY/'evaluation/dependencies/test_postgres_index.py'
-FIXTURE_SHA='a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4'
+FIXTURE_SHA='3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e'
 PROBE_MODULE='urllib3.util.connection'
 PROBE_SHA='2633bbdb69731e5ccb5cf4e4afd65605d86c7979cc5633126f50c92d5ad74a74'
-CASES=('sync_flat','sync_hnsw','async_flat','async_hnsw')
+CASES=('sync_flat','sync_hnsw','async_flat','async_hnsw','async_flat_sync_bootstrap')
 PROVIDERS=('openai','anthropic','litellm','boto3','botocore','google','cohere','groq','mistralai','huggingface_hub','transformers','sentence_transformers','langchain_openai','langchain_anthropic','langchain_community','langchain_google_genai','langchain_aws')
 
 
@@ -324,9 +324,9 @@ def server_identity(proof,ns,binding):
 
 def accept_observations(result):
     cases=result.get('cases',[])
-    if (len(cases)!=4 or [c.get('case') for c in cases]!=list(CASES)
+    if (len(cases)!=5 or [c.get('case') for c in cases]!=list(CASES)
         or any(c.get('classification')!=('dependency_finding' if c['case']=='async_flat' else 'positive') for c in cases)
-        or result.get('extension_creation',{}).get('passed') is not True):raise ValueError('Four exact observations and extension positive control required')
+        or result.get('extension_creation',{}).get('passed') is not True):raise ValueError('Five exact observations and extension positive control required')
 
 
 def check_command_cleanup(command):

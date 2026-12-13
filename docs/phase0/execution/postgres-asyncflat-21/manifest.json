@@ -1,0 +1,332 @@
+{
+  "task": "RG-P0-PG-ASYNCFLAT-21",
+  "status": "implementation_reviewed_native_verification_blocked",
+  "file_count": 65,
+  "files": [
+    {
+      "path": "REPORT.md",
+      "size": 3208,
+      "sha256": "634c102660048dbe4acaaa00dd7c097806766f70dad82d66006d1436f6be29f8"
+    },
+    {
+      "path": "RESUME.md",
+      "size": 2547,
+      "sha256": "a8b54b0987f6d8a94985bc003d4805eed564f819920edc7e4bcf35827a1e7c86"
+    },
+    {
+      "path": "adversarial/report.json",
+      "size": 7033,
+      "sha256": "f3c4914287a9e39b1a672571fc764711402f03c2d9e6b337b20c6ceb2ca71ac8"
+    },
+    {
+      "path": "baseline-source/index.py",
+      "size": 31814,
+      "sha256": "1760dca953db113ba6d99ece5274d7e6ecb1c7d11545308d85f403e0e0fd35b2"
+    },
+    {
+      "path": "baseline-source/test_index.py",
+      "size": 56216,
+      "sha256": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af"
+    },
+    {
+      "path": "baseline-source/test_index_interruption.py",
+      "size": 8693,
+      "sha256": "c00c35e7f7e1d9f24a3d4e7d8bfc4e8c8bcfe2ae00991626a327452e11ebee43"
+    },
+    {
+      "path": "baseline-source/test_postgres_index.py",
+      "size": 17552,
+      "sha256": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4"
+    },
+    {
+      "path": "baseline.json",
+      "size": 716,
+      "sha256": "f5d4ef92e5e601e28e94d36e97949cb359392100573239b5f83de2cf542044f6"
+    },
+    {
+      "path": "contract-review.json",
+      "size": 10971,
+      "sha256": "cff70374c5b54c4d99c2158b6d174e119fa7862794c422b9bab4f532cff181df"
+    },
+    {
+      "path": "decisions.md",
+      "size": 1538,
+      "sha256": "43e9bd134e2575fee4baeda1f05323237bedb4ae59f7e2c42d949ed6ebac4359"
+    },
+    {
+      "path": "design-security-review.json",
+      "size": 9611,
+      "sha256": "81c4d48de5d7dc29d314668fc9a63fc6ccdd1998a6e48f85075ace71c0ee350f"
+    },
+    {
+      "path": "execution-state.json",
+      "size": 896,
+      "sha256": "21e04b0700cc8a2ee2e9d9e5af374131c3027d1d144c8d364ceadf6783cdec18"
+    },
+    {
+      "path": "final-checks.json",
+      "size": 1135,
+      "sha256": "8464cb3adeed15a75946f3a036b44f6a0f86af7e18386b36bf2ee35d55a3d489"
+    },
+    {
+      "path": "final-source/index.py",
+      "size": 31842,
+      "sha256": "dbfbe6f88b5b912b9579c9f9d7d5ca7ea898a5f39746b762c2d9759df2ce951b"
+    },
+    {
+      "path": "final-source/test_index.py",
+      "size": 64293,
+      "sha256": "95c03d04729736db9c43eba40efc5cb5ff612f0f47730ac9f7e7b5c7c9d43dea"
+    },
+    {
+      "path": "final-source/test_index_interruption.py",
+      "size": 8693,
+      "sha256": "feec9d0bc325d7f22eab7f1302f7c13c630ea448406676d2ac6416d9bb7e191d"
+    },
+    {
+      "path": "final-source/test_postgres_index.py",
+      "size": 21390,
+      "sha256": "3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e"
+    },
+    {
+      "path": "handoff.json",
+      "size": 798,
+      "sha256": "d94fc2c8ae51ebf6911133538837476f9c07a15b829600eee20da379b00a8438"
+    },
+    {
+      "path": "integrated-close-tests.json",
+      "size": 1280,
+      "sha256": "d715b35b39b6d6018154f79b6ff59dbba587ae43ee6928584ca432a14bb2ef3d"
+    },
+    {
+      "path": "integrated-final-targeted-tests.json",
+      "size": 1280,
+      "sha256": "276431ff53fc636b8979ae49c2bbbf95c52be0a9c26d9534699cfb7a02d9cf8c"
+    },
+    {
+      "path": "integrated-tests.log",
+      "size": 12091,
+      "sha256": "75eeeffab3dea3031d127b160834b552486e718c7b6e0047e902b38544f0f32e"
+    },
+    {
+      "path": "next-work/proposed-recovery-contract.json",
+      "size": 3986,
+      "sha256": "d5da20fc61d35cb78610bb1189b608ce106c099dd87689865b9bf932c297caa2"
+    },
+    {
+      "path": "next-work/reconciliation.json",
+      "size": 6116,
+      "sha256": "d7bd188aa0a6031ce4302e6839b94889874be33309265bbc5085e69036ebeecb"
+    },
+    {
+      "path": "plan.md",
+      "size": 1409,
+      "sha256": "1b62a8488f197e3a3e2d5290862f1ac1a14fa350e7703de67ab73394e1efa3a5"
+    },
+    {
+      "path": "remaining-obligations.json",
+      "size": 10454,
+      "sha256": "e3f0b89502392c6acd00be48ed88c0561cd0b2df1739b0790cbcbc79577aa27c"
+    },
+    {
+      "path": "review/design-security-review.json",
+      "size": 9611,
+      "sha256": "81c4d48de5d7dc29d314668fc9a63fc6ccdd1998a6e48f85075ace71c0ee350f"
+    },
+    {
+      "path": "review/final-review.json",
+      "size": 9943,
+      "sha256": "2c0a1fbb4fc247bab76c0591bdb96c79efd8a86524571b344e99ff3bb04baff6"
+    },
+    {
+      "path": "review/final-worker-hashes.json",
+      "size": 421,
+      "sha256": "64e84ae8212e8792cf709f5bdd0f7e9b75903c223eb73c40d0eee14500420e5e"
+    },
+    {
+      "path": "review/independent-final-38.json",
+      "size": 8035,
+      "sha256": "78e1577bda25a69500672c3f1739d5845a439bcc5789f3f87a29211781c211c4"
+    },
+    {
+      "path": "review/independent-targeted.json",
+      "size": 953,
+      "sha256": "3efbae9a6be8591f641fb9e3d263db9a77dd318f8110fbbe2f7e0e1693392c68"
+    },
+    {
+      "path": "review/integrated-source-audit.json",
+      "size": 1596,
+      "sha256": "776db3e035031e5ee65c073fb8ab0c3f501e47cc0e050a23f76a3cf7bb4b26c9"
+    },
+    {
+      "path": "review/noop-close-attempt-1.json",
+      "size": 396,
+      "sha256": "481ad4c7c17758ad88c9f9b7ee41587394f82bdd164f050353a09e7eaa8373a2"
+    },
+    {
+      "path": "review/noop-close-before.json",
+      "size": 433,
+      "sha256": "fce11daf402f472f50f1065ffa3700b7a2351a9efa9c5f64c30f0ffde898f989"
+    },
+    {
+      "path": "review/noop-close-probe.py",
+      "size": 1233,
+      "sha256": "de7ea718218106de102990bdec6335415e9d20da6345f9b3a65cc9b404758a2d"
+    },
+    {
+      "path": "review/pin-and-prior-source-audit.json",
+      "size": 5431,
+      "sha256": "1a70d53c11566b7857ad9cfc07eb00121f8afc6c19dcfb1a52b301b8b8984627"
+    },
+    {
+      "path": "review/prewrite-guard-mutant-result.json",
+      "size": 1063,
+      "sha256": "089c0581ecf36e0188fc1249b47dabed9719f5fb61c0d268e86264e5e36d496d"
+    },
+    {
+      "path": "review/prewrite-guard-mutant.py",
+      "size": 1356,
+      "sha256": "63df4becb32d52d1376394bb42063a1dde2bfb713baabac2dca9fe0feda9c556"
+    },
+    {
+      "path": "review/source-and-mutation-audit-result.json",
+      "size": 291,
+      "sha256": "8d620e35fa4087d351d544ef4887ad8960dff5b82481f45afc2466054114d22a"
+    },
+    {
+      "path": "review/source-and-mutation-audit.py",
+      "size": 3207,
+      "sha256": "da0cdd9f03e6d75cd6dfd891392157639037f141f8f0718c2134933c466c8b27"
+    },
+    {
+      "path": "review/source-body-audit-result.json",
+      "size": 1605,
+      "sha256": "f7da88ca81c7df7b4e2f631bb9e9aeca67e14c896662d326c37a59e8783dee60"
+    },
+    {
+      "path": "review/source-body-audit.py",
+      "size": 1446,
+      "sha256": "0d639f7c830bdc94216f56a62eb51558339f4a72d04d3104fedb91729b3f3db2"
+    },
+    {
+      "path": "selected-source-review.md",
+      "size": 7543,
+      "sha256": "862a83ec434f5b340f646cec7f488ac306281f3e56dc16912ca7da3c17a4e843"
+    },
+    {
+      "path": "source-receipt-before-close-correction.json",
+      "size": 518,
+      "sha256": "02c6f5b088dd5dfd8e2b52799dd5aa71db6f148ac0587be4fc69e0ad68a5139f"
+    },
+    {
+      "path": "source-receipt.json",
+      "size": 518,
+      "sha256": "e9675c6a527533cd3a947ae170e6077c427df3245c22c2594c0f81cb2d1023a3"
+    },
+    {
+      "path": "task.json",
+      "size": 3038,
+      "sha256": "7e47f637433e14ef2bd1ff28c322bf89dcbd31e42056acdc07caf98efda4a27f"
+    },
+    {
+      "path": "upstream-observation.json",
+      "size": 792,
+      "sha256": "31b1b26b050e1b80e7c3f7b83ee2510793d706c9e137e5f9684c8bde87a03212"
+    },
+    {
+      "path": "worker/closure-review-full-green.log",
+      "size": 112372,
+      "sha256": "b2b7d94a0a7512e70cbf8da4ea98cf4ab08ecf787ff1af551e8deb35fb2f8e93"
+    },
+    {
+      "path": "worker/closure-review-green.log",
+      "size": 1036,
+      "sha256": "28b775277e067d1073c92927360776afe950b9d58528fe81bf18f71810ba6278"
+    },
+    {
+      "path": "worker/closure-review-nonsocket-green.log",
+      "size": 7431,
+      "sha256": "55adba53485aecaf1eb11a5a1150b33250aebf8941ef85a0bd4c2b723028798e"
+    },
+    {
+      "path": "worker/closure-review-red.log",
+      "size": 3300,
+      "sha256": "4a922ceb5e7effb0c9592d3e52fd07d1a0a5682af421ee5321d866e0bd0804de"
+    },
+    {
+      "path": "worker/final-freeze.json",
+      "size": 1291,
+      "sha256": "3b4610b5ac9a15452839e1bb6b6c4628a58eb034364bbdec59479fb7643fccb3"
+    },
+    {
+      "path": "worker/final-green.log",
+      "size": 891,
+      "sha256": "b6139443d6d31b8ad13f8663e6bce24d8b21c0f2bdd9ded5f0be33b4d430d508"
+    },
+    {
+      "path": "worker/full-final-green.log",
+      "size": 12091,
+      "sha256": "7c275cf4b64ee17ec06265ce1fd35780293b2bb2e31e8d2e2683c3be96b6b05b"
+    },
+    {
+      "path": "worker/full-green.log",
+      "size": 12091,
+      "sha256": "79d47e4d7899fbed99eaed637f89ddad2edbfd3e05f594826fe16d80fe071df2"
+    },
+    {
+      "path": "worker/full-sandbox-attempt.log",
+      "size": 112227,
+      "sha256": "80bda7a4edd87f29d3533d725c369d93ea2f38bd44379ab4ccd53e29ff433d63"
+    },
+    {
+      "path": "worker/green.log",
+      "size": 891,
+      "sha256": "b55b496047843ebcb86d89ccd989f977c11e457557e3329a37d9b919cf39ef89"
+    },
+    {
+      "path": "worker/index.py.diff",
+      "size": 1986,
+      "sha256": "53997b5102869b08e2d3a13633cee86c8337d9629923061eec1d40fd9e169a74"
+    },
+    {
+      "path": "worker/prewrite-review-green.log",
+      "size": 1036,
+      "sha256": "631c3597db655660e6512618f8f3a112ce536b0b7b9d5db7fb97e7f0ada65067"
+    },
+    {
+      "path": "worker/red-final-tests.log",
+      "size": 12641,
+      "sha256": "3423e31b6bef2ca95dedb3c5c462423432046975b577441188a20b8dd757292b"
+    },
+    {
+      "path": "worker/red.log",
+      "size": 11929,
+      "sha256": "96c3c222244e70376039b59eade985462929c2fe8b91790e6e8e14747d2abba1"
+    },
+    {
+      "path": "worker/report.json",
+      "size": 12324,
+      "sha256": "87e3569cac34e77ed901fd37e8c57a34d729f4b33ecb9bda9de5981a5918569e"
+    },
+    {
+      "path": "worker/test_index.py.diff",
+      "size": 16387,
+      "sha256": "feeae3beaefc3763a0a53fe89ecc3c52e162c4db5d44f81c4d7c386013c90c0d"
+    },
+    {
+      "path": "worker/test_index_interruption.py.diff",
+      "size": 661,
+      "sha256": "2090b345f5498d36baad39b3eb46af816e1b4332c79d2f52734e6a3f24f216cd"
+    },
+    {
+      "path": "worker/test_postgres_index.py",
+      "size": 21390,
+      "sha256": "3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e"
+    },
+    {
+      "path": "worker/test_postgres_index.py.diff",
+      "size": 9554,
+      "sha256": "fee6e6b4b5d6dfd320f7073cf2eb7338dd91f3fab52c7bae937a9ac3f16bfa62"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "assessment": "Remaining OpenSpec3.3 scope after retained observations; supplemental fifth result remains hypothetical",
+  "status": "read_only_scope_assessment; no completion or waiver decision",
+  "source_hashes": {
+    "openspec/changes/rg-p0-deps/tasks.md": "76ce93fc004cdcd12af8ff5a8e0c2d8f55dbf47dcf2ce1b96edc0ba4e16dcd08",
+    "openspec/changes/rg-p0-deps/specs/dependency-qualification/spec.md": "d742dac6f8fbb96f4be06485418f059f5d81b6d8af3009d67757842a9682b346",
+    "evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md": "40945a437d9dd39982e45d1f1164021355c325a483fbf77537075697117e8e18",
+    "evaluation/dependencies/postgres_controls/PGDG16-ALIAS-CONTRACT.md": "25141b8f8fb1d90b2ff8321d6b7bdaf0479212bbdc5eb92776f5c458f80abbdc",
+    "evaluation/dependencies/postgres_controls/README.md": "009578b9f2109594ae380c0711049a16d0c9d241ac229350782e10f94a41e7bb",
+    "docs/contracts/database.md": "1c84c45fba76d9a258767d5db1dd5302af29dd704e0a7ffaeb1b2bd9da3ac22c",
+    "docs/phase0/execution/postgres-budget-20/REPORT.md": "8b4f8fd25bdfd1211346bc1b5472649d032a20070d6f1ad84572432793529243",
+    "docs/phase0/execution/postgres-probe-17/REPORT.md": "872e1bc4ca6be3dca8c72527b74533099727541a7a00913b8f15a27a73a32c35",
+    "docs/phase0/execution/postgres-index-13/proposed-contract.md": "4b056f7a7469c765f9c14923cdd264cdb5fb3be536e0cc4bbda130854b760d31",
+    "docs/phase0/execution/maintenance-02/frameworks/REPORT.md": "747e28b615aaca567bfc4c7210792fe969aabbae2641e068a910d4a7dbafa3a9",
+    "docs/phase0/execution/maintenance-02/migration/REPORT.md": "ea9d9605e4d9e0d268044b593169fc1de08c0526cd24614e3167895128d0813c",
+    "evaluation/dependencies/test_sqlite_namespace.py": "a3c3e20fbf31a228ae548e5ef56c62cbdaff1e085964371473d7e6fd0faa55e4",
+    "evaluation/dependencies/test_postgres_namespace.py": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9"
+  },
+  "established_existing_coverage": [
+    {
+      "boundary": "Driver/prepared statements, pool cancellation/reset/stalled lifecycle",
+      "evidence": "Budget20 REPORT.md:25-32 reports13 matching observations including9 pass and4 expected behavior_failure; bothsignalcleanup and sixhistorical provenance cases. PGDG16-CONTRACT.md:47-51 identifies required observations.",
+      "limitation": "Expected behavior_failure is reproduced defect, not functional correction."
+    },
+    {
+      "boundary": "Namespace, exact inputs and extension matrix",
+      "evidence": "Namespace12/Credentials15 report128 cases; Probe17 REPORT.md:25 reports3positive indexcases plus directasyncflatdependencyfinding. Original controls retain exact artifact/loadedidentity bindings.",
+      "limitation": "Single-connection namespace coverage does not establish RLS, real authentication, TLS or checkpoint durability."
+    },
+    {
+      "boundary": "Supplemental sync-bootstrap/async-runtime case",
+      "evidence": "None assumed. Parent is implementing separately.",
+      "limitation": "Even a future positive result cannot be credited to direct AsyncPostgresStore.setup or substituted for its failure."
+    }
+  ],
+  "remaining_specific_obligations": [
+    {
+      "id": "index_finding_disposition",
+      "state": "open",
+      "required": "Record exact directasyncflat failure, effect on qualified modes/lifecycles and restrictions, any separately observed supplemental profile, independent review and sourcebound regression. Preserve nofourfunctionalpasses and no vendorpatch/upgrade/waiver.",
+      "source": "Index13 proposed-contract.md:17,23; Probe17 REPORT.md:25,35; OpenSpec tasks.md:25"
+    },
+    {
+      "id": "driver_defect_dispositions",
+      "state": "observed_defects_not_fixed",
+      "required": "Consolidate known preparedempty/error growth, noreset marker leakage and unclosed stalledpool results with exact observed safe controls (thresholdNone, resetcallback, explicitclose). Distinguish characterization from constraints that an eventual adapter must enforce. No claim that a successful expected-observation suite repairs upstream.",
+      "source": "postgres_controls/README.md paragraphs Preparedstatements/Poolcases/Stalledconnect; Budget20 REPORT.md:25-28; PGDG16-CONTRACT.md:33,47-50"
+    },
+    {
+      "id": "rls_and_authorization",
+      "state": "not_covered_by_current_receipts",
+      "required": "A separate bounded candidate contract/evidence is still required for RLS and authorization. Database proposed contract names nonowner/nonsuperuser/nonbypass roles, transactionlocal identity, pooledreuse, tenantpredicates and partition/view isolation. Do not treat markerreset or namespacetests as proof.",
+      "source": "PGDG16-CONTRACT.md:55; PGDG16-ALIAS-CONTRACT.md Scope limits; database.md Keys and roles",
+      "limit": "No exact frozen test matrix located in reviewed sources. Define and review it before evaluation; production schema implementation remains gated."
+    },
+    {
+      "id": "encrypted_transport",
+      "state": "not_covered_by_private_unix_socket_runs",
+      "required": "Separate bounded encrypted-transport contract/evidence remains missing; current TCPdisabled local profile cannot establish TLS server/client identity or encryption.",
+      "source": "PGDG16-CONTRACT.md:31,55; PGDG16-ALIAS-CONTRACT.md Scope limits",
+      "limit": "Current evidence profile must not silently enable TCP or relax denying guards. Determine a reviewed permitted test environment/profile first."
+    },
+    {
+      "id": "checkpoint_recovery",
+      "state": "not_covered_by_namespace_or_index_matrix",
+      "required": "Define exactselected checkpoint/recovery fixture and gather observed recovery/integrity evidence, preserving vendor-independent ownership and scoped state.",
+      "source": "PGDG16-CONTRACT.md:55; postgres_controls/README.md suite limitations; database.md Retention and restore",
+      "limit": "Product RPO/RTO, fullapplication restore/revocation/lease recovery are later product contracts; do not infer that all must be implemented inside3.3 now."
+    },
+    {
+      "id": "replacement_rehearsals",
+      "state": "not_executed",
+      "required": "Bounded synthetic state/export/replay/contract replacement checks remain assigned to OpenSpec4.2; profile switching or lock entry replacement is not proof.",
+      "source": "OpenSpec tasks.md:31; maintenance-02/migration/REPORT.md finalparagraph",
+      "limit": "Separate4.2 ownership; do not absorb its full acceptance silently into3.3."
+    },
+    {
+      "id": "acceptance_coverage_mapping",
+      "state": "needed_before_3.3_checkbox",
+      "required": "A reviewed obligation-to-receipt/disposition map is missing from assessed latest state. Explicitly allocate remaining PostgreSQL RLS/auth/TLS/recovery/integration obligations to3.3,3.4,4.2 or later producttask with existing authority. PGDG16 contract lists them as remaining beforeadoption but does not provide an exhaustive task-level split.",
+      "source": "PGDG16-CONTRACT.md:37-55; OpenSpec tasks.md:25-31,41-42; dependencyqualification spec Completion preserves traceability and gates"
+    }
+  ],
+  "can_3_3_complete_with_incompatible_mode": {
+    "principle": "A qualification task is not necessarily a requirement that every upstream mode succeeds. The contract explicitly retains adverse hypotheses and intended behaviorfailures. A completed measured incompatibility finding, supported-mode restriction and reviewed disposition may be a legitimate qualification output without pretending a pass or waiving a product requirement.",
+    "current_answer": "Do not mark3.3 complete now, nor automatically after a hypothetical fifthpass. Directasyncflat disposition and remaining boundary mapping/observed contracts are still open in saved state. Index13 explicitly conditions OpenSpec3.3 completion on later observed evidence and disposition of findings.",
+    "not_a_waiver": "Rejecting or leaving an optional candidate mode unqualified can preserve requirements; silently deleting a required mode/test or approving use of a broken mode would change acceptance. No reviewed mapping currently establishes that all remaining mandatory PostgreSQL obligations are complete.",
+    "overall_adoption": "RG-P0-DEPS adoption separately requires exactartifacts/licenses/security/maintenance and othercompatibility gates. Task3.3 characterization completion would never clear2.2 orwholedependency acceptance.",
+    "sources": [
+      "Index13 proposed-contract.md:17,23",
+      "PGDG16-CONTRACT.md:33,55,59,61",
+      "OpenSpec tasks.md:5,7,25,41,42"
+    ]
+  },
+  "genuinely_unblocked_next_unit": {
+    "task": "Bounded OpenSpec3.4 exact LangGraph shared-checkpoint NUL-validation reconciliation",
+    "reason": "Maintenance02 frameworks REPORT.md:13 explicitly requires exactcomposition/existingnegative-test reconciliation. Selected sharedcheckpoint4.3.2 is already in the verified Namespace11/12 closure; both retained namespacefixtures already include nul_label. Read-only source/hash/evidence matching requires no model, newpackage, server, network/socket exception or owner decision.",
+    "actions": [
+      "Bind exactselected sharedcheckpoint4.3.2 source and wheel/snapshot to installed store/base namespacevalidator; inspect and cite NULguard without importingcandidate.",
+      "Map SQLite3.1.2/Postgres3.1.3 public operations and their imports to sharedvalidation; reconcile frozen fixture nul_label assertions and percase rawreceipts for sync/async.",
+      "Keep store namespace coverage distinct from checkpoint saver identifiers/core/APIpackage validators; define only any actually missing cases for subsequent permitted behavioraltest.",
+      "Retain reviewed receipts and a precise remaining3.4 matrix for MCP/DSPy/Singer/Graphiti; do not tickwhole3.4 from onecomponent."
+    ],
+    "known_local_anchors": [
+      "evaluation/dependencies/test_sqlite_namespace.py:30",
+      "evaluation/dependencies/test_postgres_namespace.py:71",
+      "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py:1336-1338",
+      "docs/phase0/execution/maintenance-02/frameworks/REPORT.md:13"
+    ],
+    "limits": "This is concrete unblocked reconciliation work, not a claim all future runtime checks can execute. It does not retry DiskCache serialized-key or OScontainment hostdenials."
+  },
+  "execution": "Read-only repository/source inspection and scratch JSON creation only; no candidate imports/native/server tests; no hypothetical results credited."
+}
