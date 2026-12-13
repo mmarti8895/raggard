@@ -1,0 +1,46 @@
+{
+  "id": "RG-P0-PG-HISTORY-10",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-RESTORE-09"
+  ],
+  "status": "complete",
+  "scope": [
+    "Separate clean evaluation-only launcher for six unchanged historical provenance tests"
+  ],
+  "non_goals": [
+    "PostgreSQL executable/server launch",
+    "Changes to qualifier, original tests, pins, CVE disposition or acceptance",
+    "Paid calls or publication"
+  ],
+  "ownership": "Worker owns scratch implementation only; lead owns repository integration; reviewers read-only",
+  "acceptance_criteria": [
+    "Frozen source/host identities checked before import",
+    "Every child independently verifies Python and native inputs before activation",
+    "Negative dependency/native loading and all unapproved process attempts fail even if caught",
+    "Positive native library identity and SONAME reuse verified; executable launch denied",
+    "All six unchanged cases pass with retained inputs/process/socket inventory unchanged",
+    "Independent review and actual commands retained"
+  ],
+  "verification_commands": [
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_historical_tests.py",
+    "Reviewed full historical_tests.py --output run after review"
+  ],
+  "completion_evidence": [
+    "integrated-synthetic-tests.json",
+    "reviewer/review.json",
+    "run.json",
+    "cases.json",
+    "raw-manifest.json",
+    "nested-manifest.json",
+    "reviewer/live-audit.json",
+    "REPORT.md"
+  ]
+}

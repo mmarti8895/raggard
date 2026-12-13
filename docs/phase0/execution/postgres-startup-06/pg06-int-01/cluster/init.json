@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=2990",
+    "--fsize=268435456",
+    "--",
+    "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/initdb",
+    "-D",
+    "/tmp/raggard-resume-05/pg-lab/pg06-int-01/cluster/data",
+    "-L",
+    "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/share/postgresql/16",
+    "--no-locale",
+    "--encoding=UTF8",
+    "--auth-local=trust",
+    "--auth-host=reject",
+    "--username=raggard_eval",
+    "--data-checksums",
+    "--no-clean"
+  ],
+  "environment": {
+    "LANG": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu",
+    "PATH": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin:/usr/bin:/bin"
+  },
+  "exit_code": 0,
+  "output_limited": false,
+  "seconds": 0.893,
+  "stderr": "init.stderr",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "init.stdout",
+  "stdout_sha256": "2bc7cc05491cf91e1f304c3325551c8ddeb589a8dcd384773e8efd2c3edb7c11",
+  "timed_out": false
+}

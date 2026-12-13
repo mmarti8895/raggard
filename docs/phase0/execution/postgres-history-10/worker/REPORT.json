@@ -1,0 +1,38 @@
+{
+  "status": "implemented_in_scratch_pending_independent_review_and_real_execution",
+  "ownership": "Only /tmp/raggard-pg-history-10; no repository edits",
+  "data_shape": "ExecutionGuard holds fixed phase, activation state, approved tempfile outputs, allowed event records and sticky violations. Immutable tuples bind cases and archive paths.",
+  "source_hashes": {
+    "historical_tests.py": "864465fc9436b8de0e026f7ac0011c654c35e16d8f488e994404f882f7b4932f",
+    "test_historical_tests.py": "5419dff9f416696338ad11e3b0029fe10fec879d04482c4401cd9c3750e27405"
+  },
+  "commands": [
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-history-10/implementation/test_historical_tests.py",
+      "run": "red",
+      "exit_code": 1,
+      "result": "9 tests; four intended allowed-template errors against deny-all stub"
+    },
+    {
+      "command": "same command",
+      "run": "green-03",
+      "exit_code": 0,
+      "result": "11 tests passed"
+    }
+  ],
+  "scope": "Synthetic guard and frozen-file tests only. One actual isolated audit hook blocks os.system before marker creation and remains fatal after the exception is caught. No original provenance method, driver import, historical CDLL or server executed.",
+  "integration_command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/historical_tests.py --output /tmp/raggard-pg-history-10/live-01",
+  "prerequisites": [
+    "Lead integration and independent review",
+    "All exact historical archives/tree/approved alias restored",
+    "Original psycopg and pool wheels restored under /tmp/raggard-resume-02/artifacts/wheels",
+    "Current exact candidate native/Python snapshot remains valid"
+  ],
+  "limits": [
+    "Audit guard is defense in depth, not OS sandbox",
+    "Host tools and descendants are trusted; Python audit cannot observe host tool descendants",
+    "Concurrent same-user mutation excluded by existing contract",
+    "Positive direct child case is implementation entry for parent orchestration; supported full run is --output, which sequences all negatives before positive",
+    "Full candidate native verification remains an additional read-only prerequisite to authenticate the three-wheel Python fixture"
+  ]
+}

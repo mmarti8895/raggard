@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "link_checks": [
+    {
+      "source": "docs/phase0/execution/postgres-profile-03/REPORT.md",
+      "target": "independent-review.md",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-profile-03/REPORT.md",
+      "target": "download-attempt-01.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-profile-03/REPORT.md",
+      "target": "driver-inputs.lock",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-profile-03/REPORT.md",
+      "target": "installed-wheel-verification.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-profile-03/REPORT.md",
+      "target": "python-environment-snapshot.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-profile-03/REPORT.md",
+      "target": "loader-source.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-profile-03/REPORT.md",
+      "target": "library-discovery.json",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-profile-03/REPORT.md",
+      "target": "../../../../evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md",
+      "exists": true
+    },
+    {
+      "source": "docs/phase0/execution/postgres-profile-03/REPORT.md",
+      "target": "ALIAS-PROPOSAL.md",
+      "exists": true
+    }
+  ],
+  "historical_bindings_unchanged": 6,
+  "head": "8fb3a038d7b00dc6f3b0f6d8d651eb4f4f499411",
+  "openspec_complete": 4,
+  "openspec_total": 17,
+  "runtime_qualification": "not_run"
+}

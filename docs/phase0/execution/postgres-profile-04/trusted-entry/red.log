@@ -1,0 +1,142 @@
+test_alias_wrong_target_file_missing_and_extra_rejected (__main__.CandidateArtifacts.test_alias_wrong_target_file_missing_and_extra_rejected) ... ok
+test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) ... 
+  test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='python._pth') ... FAIL
+  test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='bin/python._pth') ... FAIL
+  test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='bin/python3.12._pth') ... FAIL
+  test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='bin/sitecustomize.py') ... FAIL
+  test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='bin/usercustomize.pyc') ... FAIL
+test_exact_reviewed_artifacts_reach_preflight_without_import (__main__.CandidateArtifacts.test_exact_reviewed_artifacts_reach_preflight_without_import) ... ok
+test_extra_python_code_bytecode_and_mode_rejected (__main__.CandidateArtifacts.test_extra_python_code_bytecode_and_mode_rejected) ... ok
+test_forged_manifest_fails_even_when_self_consistent (__main__.CandidateArtifacts.test_forged_manifest_fails_even_when_self_consistent) ... ok
+test_native_changed_bytes_mode_setid_and_type_rejected (__main__.CandidateArtifacts.test_native_changed_bytes_mode_setid_and_type_rejected) ... ok
+test_native_symlink_ancestor_rejected (__main__.CandidateArtifacts.test_native_symlink_ancestor_rejected) ... ok
+test_python_symlink_ancestor_and_interpreter_substitution_rejected (__main__.CandidateArtifacts.test_python_symlink_ancestor_and_interpreter_substitution_rejected) ... ok
+test_supported_host_entry_ignores_and_rejects_environment_startup_overrides (__main__.CandidateArtifacts.test_supported_host_entry_ignores_and_rejects_environment_startup_overrides) ... FAIL
+test_wheel_installed_module_typing_extension_and_hook_tamper_rejected (__main__.CandidateArtifacts.test_wheel_installed_module_typing_extension_and_hook_tamper_rejected) ... ok
+test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter (__main__.CandidateSelection.test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter) ... 
+  test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter (__main__.CandidateSelection.test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter) (executable='/tmp/raggard-pg-profile-03/venv/bin/python') ... FAIL
+test_candidate_requires_exact_environment_and_startup_flags (__main__.CandidateSelection.test_candidate_requires_exact_environment_and_startup_flags) ... ok
+test_child_and_interruption_use_the_trusted_host_entry (__main__.CandidateSelection.test_child_and_interruption_use_the_trusted_host_entry) ... ERROR
+test_cli_requires_known_explicit_profile (__main__.CandidateSelection.test_cli_requires_known_explicit_profile) ... ok
+test_direct_child_cannot_bypass_provenance (__main__.CandidateSelection.test_direct_child_cannot_bypass_provenance) ... ok
+test_direct_child_rejects_forged_manifest_before_dependency_import (__main__.CandidateSelection.test_direct_child_rejects_forged_manifest_before_dependency_import) ... ok
+test_interruption_rejects_wrong_entry_before_spawning_or_writing (__main__.CandidateSelection.test_interruption_rejects_wrong_entry_before_spawning_or_writing) ... FAIL
+test_real_preflight_cli_succeeds_without_loading_packages (__main__.CandidateSelection.test_real_preflight_cli_succeeds_without_loading_packages) ... FAIL
+test_registry_is_closed_and_frozen (__main__.CandidateSelection.test_registry_is_closed_and_frozen) ... ok
+test_runtime_identity_checks_both_version_and_loaded_path (__main__.CandidateSelection.test_runtime_identity_checks_both_version_and_loaded_path) ... ok
+test_unrelated_child_socket_rejected_before_activation (__main__.CandidateSelection.test_unrelated_child_socket_rejected_before_activation) ... ok
+test_wrong_loader_path_and_preloaded_site_hook_fail_before_import (__main__.CandidateSelection.test_wrong_loader_path_and_preloaded_site_hook_fail_before_import) ... FAIL
+
+======================================================================
+ERROR: test_child_and_interruption_use_the_trusted_host_entry (__main__.CandidateSelection.test_child_and_interruption_use_the_trusted_host_entry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 112, in test_child_and_interruption_use_the_trusted_host_entry
+    self.assertEqual(pg.profile_command(inputs), expected)
+                     ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'candidate_qualification' has no attribute 'profile_command'
+
+======================================================================
+FAIL: test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='python._pth')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 294, in test_each_environment_startup_override_is_rejected
+    with self.subTest(relative=relative), self.assertRaisesRegex(ValueError, "startup override"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='bin/python._pth')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 294, in test_each_environment_startup_override_is_rejected
+    with self.subTest(relative=relative), self.assertRaisesRegex(ValueError, "startup override"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='bin/python3.12._pth')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 294, in test_each_environment_startup_override_is_rejected
+    with self.subTest(relative=relative), self.assertRaisesRegex(ValueError, "startup override"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='bin/sitecustomize.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 294, in test_each_environment_startup_override_is_rejected
+    with self.subTest(relative=relative), self.assertRaisesRegex(ValueError, "startup override"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_each_environment_startup_override_is_rejected (__main__.CandidateArtifacts.test_each_environment_startup_override_is_rejected) (relative='bin/usercustomize.pyc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 294, in test_each_environment_startup_override_is_rejected
+    with self.subTest(relative=relative), self.assertRaisesRegex(ValueError, "startup override"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_supported_host_entry_ignores_and_rejects_environment_startup_overrides (__main__.CandidateArtifacts.test_supported_host_entry_ignores_and_rejects_environment_startup_overrides)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 277, in test_supported_host_entry_ignores_and_rejects_environment_startup_overrides
+    self.assertNotEqual(result.returncode, 0, result.stdout)
+AssertionError: 0 == 0 : verified
+
+
+======================================================================
+FAIL: test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter (__main__.CandidateSelection.test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter) (executable='/tmp/raggard-pg-profile-03/venv/bin/python')
+----------------------------------------------------------------------
+ValueError: Candidate loader path is not the exact bound library directory
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 71, in test_candidate_rejects_each_missing_startup_flag_and_wrong_interpreter
+    with self.assertRaisesRegex(ValueError, "startup"):
+AssertionError: "startup" does not match "Candidate loader path is not the exact bound library directory"
+
+======================================================================
+FAIL: test_interruption_rejects_wrong_entry_before_spawning_or_writing (__main__.CandidateSelection.test_interruption_rejects_wrong_entry_before_spawning_or_writing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 134, in test_interruption_rejects_wrong_entry_before_spawning_or_writing
+    interruption.run(args)
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_interruption.py", line 17, in run
+    directory.mkdir(mode=0o700, parents=True, exist_ok=False)
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+AssertionError: unexpected evidence write
+
+======================================================================
+FAIL: test_real_preflight_cli_succeeds_without_loading_packages (__main__.CandidateSelection.test_real_preflight_cli_succeeds_without_loading_packages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 105, in test_real_preflight_cli_succeeds_without_loading_packages
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 2 != 0 : Preflight rejected: Candidate startup requires the bound interpreter with -I -B -S
+
+
+======================================================================
+FAIL: test_wrong_loader_path_and_preloaded_site_hook_fail_before_import (__main__.CandidateSelection.test_wrong_loader_path_and_preloaded_site_hook_fail_before_import)
+----------------------------------------------------------------------
+ValueError: Candidate startup requires the bound interpreter with -I -B -S
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 81, in test_wrong_loader_path_and_preloaded_site_hook_fail_before_import
+    with self.assertRaisesRegex(ValueError, "loader path"):
+AssertionError: "loader path" does not match "Candidate startup requires the bound interpreter with -I -B -S"
+
+----------------------------------------------------------------------
+Ran 22 tests in 48.592s
+
+FAILED (failures=10, errors=1)

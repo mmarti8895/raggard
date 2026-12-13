@@ -1,0 +1,33 @@
+{
+  "task": "RG-P0-PG-PROFILE-04",
+  "unit": "trusted-system-interpreter",
+  "red": {
+    "command": "/usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py",
+    "tests": 22,
+    "failures": 10,
+    "errors": 1,
+    "log": "red.log"
+  },
+  "green": {
+    "command": "/usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py",
+    "tests": 25,
+    "result": "PASS",
+    "log": "green.log"
+  },
+  "observation_oracles": {
+    "command": "/usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_qualify.py ObservationOracles",
+    "tests": 13,
+    "result": "PASS"
+  },
+  "historical_full_suite": {
+    "command": "/usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_qualify.py",
+    "tests": 19,
+    "passed": 13,
+    "errors": 6,
+    "result": "BLOCKED_MISSING_HISTORICAL_INPUTS",
+    "log": "oracles.log"
+  },
+  "scope": "No live PostgreSQL execution in these receipts. Source hashes matched at lead integration.",
+  "top_level_test_environment": "Inherited tool shell environment; not captured. No explicit assignments, env -i or -O. Test-created subprocess environments are explicit in test source.",
+  "later_documentation_change": "README execution-blocked notice was added after frozen test/review hashes; executable source unchanged."
+}

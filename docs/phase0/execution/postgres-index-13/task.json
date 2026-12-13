@@ -1,0 +1,37 @@
+{
+  "id": "RG-P0-PG-INDEX-13",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024",
+    "FR-04",
+    "FR-08"
+  ],
+  "dependencies": [
+    "RG-P0-PG-NAMESPACE-12"
+  ],
+  "status": "in_progress",
+  "scope": [
+    "Read-only exact selected adapter source correspondence for index setup issue",
+    "Prepare bounded synthetic index contract and identify exact pgvector candidate provenance"
+  ],
+  "non_goals": [
+    "No native execution, installation, source build, dependency upgrade or modification of existing exact-tree profiles",
+    "No product implementation, paid calls or performance/security acceptance"
+  ],
+  "ownership": "Read-only specialist investigates with scratch-only evidence; lead owns repository persistence.",
+  "acceptance_criteria": [
+    "Concrete index fixture and source correspondence are independently reviewed",
+    "Exact extension artifact availability and provenance identified or blocker recorded without implying artifact acceptance",
+    "Original native and Python profiles preserved"
+  ],
+  "verification_commands": [
+    "Read/hash retained selected adapter and candidate inventories",
+    "Primary-source lookups for exact recorded candidate if needed",
+    "Independent review and planning/OpenSpec validation"
+  ],
+  "completion_evidence": []
+}

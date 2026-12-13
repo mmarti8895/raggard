@@ -1,0 +1,2 @@
+Command: rg --files --hidden --no-ignore /tmp /var/cache/apt/archives .local 2>/dev/null | rg "(postgresql(-client)?-16|libpq5).*\.deb$"
+Observed only the three16.16 archives at .local/postgresql-16.16/archives and their three copies at /tmp/raggard-pg-local-01/packages. No16.15 filename found within these searched roots. Other user/system locations were not searched.

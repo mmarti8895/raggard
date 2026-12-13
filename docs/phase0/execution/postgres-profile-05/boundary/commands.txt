@@ -1,0 +1,26 @@
+Working directory for every command: /home/mars/Desktop/projects/raggard
+Every top-level test used an explicitly empty environment with only PATH=/usr/bin:/bin and LANG=C.UTF-8. No -O, no candidate loader path, no inherited environment variables.
+
+Initial red (19 tests, 5 failures):
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py CandidateSelection CleanLoaderFixture > /tmp/raggard-clean-loader-05/red.log 2>&1
+
+Expanded red (19 tests, 10 failures):
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py CandidateSelection CleanLoaderFixture > /tmp/raggard-clean-loader-05/red-final.log 2>&1
+
+Focused green (19 tests passed):
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py CandidateSelection CleanLoaderFixture > /tmp/raggard-clean-loader-05/green-focused.log 2>&1
+
+Full green (31 tests passed):
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py > /tmp/raggard-clean-loader-05/green-all.log 2>&1
+
+Observation oracles (13 tests passed):
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_qualify.py ObservationOracles > /tmp/raggard-clean-loader-05/oracles-green.log 2>&1
+
+Full historical suite (19 tests, 13 passed and 6 prerequisite errors):
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_qualify.py > /tmp/raggard-clean-loader-05/historical-full.log 2>&1
+
+git diff --check > /tmp/raggard-clean-loader-05/diff-check.log
+
+Syntax and AST preservation were checked with /usr/bin/python3.12 -I -B -S under the same clean env, via a heredoc ast.parse script. Its observed output is syntax-and-preservation.log.
+
+Fixture subprocess argv and explicit environments are retained in test_candidate.red.py and final/test_candidate.py. The marker constructor was compiled with /usr/bin/cc -shared -fPIC -Wl,-soname,libz.so.1 SOURCE -o OUTPUT. Its explicit positive control used the pinned host with -I -B -S and ctypes.CDLL(absolute fixture path), under the clean environment. No unsafe interpreter startup with the injected library directory was attempted.

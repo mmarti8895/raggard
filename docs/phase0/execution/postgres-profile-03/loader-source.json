@@ -1,0 +1,8 @@
+{
+  "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+  "member": "psycopg/pq/misc.py",
+  "member_sha256": "7feab07068b7853ae6f7890bfd2100c598fc9e7e42edb2571d2c413339a805f0",
+  "start_line": 53,
+  "excerpt": "def find_libpq_full_path() -> str | None:\n    if sys.platform == \"win32\":\n        if (libname := ctypes.util.find_library(\"libpq.dll\")) is None:\n            return None\n        libname = str(Path(libname).resolve())\n    elif sys.platform == \"darwin\":\n        libname = ctypes.util.find_library(\"libpq.dylib\")\n        # (hopefully) temporary hack: libpq not in a standard place\n        # https://github.com/orgs/Homebrew/discussions/3595\n        # If pg_config is available and agrees, let's use its indications.\n        if not libname:\n            try:\n                import subprocess as sp\n\n                libdir = sp.check_output([\"pg_config\", \"--libdir\"]).strip().decode()\n                if not os.path.exists(libname := os.path.join(libdir, \"libpq.dylib\")):\n                    libname = None\n            except Exception as ex:\n                logger.debug(\"couldn't use pg_config to find libpq: %s\", ex)\n\n    else:\n        libname = ctypes.util.find_library(\"pq\")\n\n    return libname\n\n",
+  "inspected_without_import": true
+}

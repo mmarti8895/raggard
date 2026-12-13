@@ -1,0 +1,122 @@
+test_capture_retains_literal_output_and_marks_overflow (__main__.ObservationOracles.test_capture_retains_literal_output_and_marks_overflow) ... ok
+test_marker_leak_and_reset_control (__main__.ObservationOracles.test_marker_leak_and_reset_control) ... ok
+test_marker_requires_successful_write_and_phase_order (__main__.ObservationOracles.test_marker_requires_successful_write_and_phase_order) ... ok
+test_missing_prepared_samples_are_setup_failure (__main__.ObservationOracles.test_missing_prepared_samples_are_setup_failure) ... ok
+test_pool_close_and_leaked_worker_control (__main__.ObservationOracles.test_pool_close_and_leaked_worker_control) ... ok
+test_pool_failed_reuse_is_behavior_failure (__main__.ObservationOracles.test_pool_failed_reuse_is_behavior_failure) ... ok
+test_pool_missing_cancellation_barrier_is_setup_failure (__main__.ObservationOracles.test_pool_missing_cancellation_barrier_is_setup_failure) ... ok
+test_prepared_growth_and_bounded_control (__main__.ObservationOracles.test_prepared_growth_and_bounded_control) ... ok
+test_replacement_connection_does_not_prove_reset (__main__.ObservationOracles.test_replacement_connection_does_not_prove_reset) ... ok
+test_stalled_connect_rejects_unrelated_exit_and_accepts_managed_control (__main__.ObservationOracles.test_stalled_connect_rejects_unrelated_exit_and_accepts_managed_control) ... ok
+test_stalled_connect_requires_handshake_and_cancellation_evidence (__main__.ObservationOracles.test_stalled_connect_requires_handshake_and_cancellation_evidence) ... ok
+test_suite_rejects_missing_duplicate_and_relabelled_controls (__main__.ObservationOracles.test_suite_rejects_missing_duplicate_and_relabelled_controls) ... ok
+test_wrong_iterations_or_negative_counts_are_setup_failure (__main__.ObservationOracles.test_wrong_iterations_or_negative_counts_are_setup_failure) ... ok
+test_changed_native_members_fail_before_candidate_execution (__main__.ProvenanceBoundary.test_changed_native_members_fail_before_candidate_execution) ... ERROR
+test_extra_native_fifo_is_rejected_and_directories_are_permitted (__main__.ProvenanceBoundary.test_extra_native_fifo_is_rejected_and_directories_are_permitted) ... ERROR
+test_extra_python_fifo_is_rejected (__main__.ProvenanceBoundary.test_extra_python_fifo_is_rejected) ... ERROR
+test_retained_profile_reaches_initdb_sentinel (__main__.ProvenanceBoundary.test_retained_profile_reaches_initdb_sentinel) ... ERROR
+test_self_consistent_forged_manifest_cannot_reach_native_execution (__main__.ProvenanceBoundary.test_self_consistent_forged_manifest_cannot_reach_native_execution) ... ERROR
+test_unpinned_wheel_and_extra_loader_file_are_rejected (__main__.ProvenanceBoundary.test_unpinned_wheel_and_extra_loader_file_are_rejected) ... ERROR
+
+======================================================================
+ERROR: test_changed_native_members_fail_before_candidate_execution (__main__.ProvenanceBoundary.test_changed_native_members_fail_before_candidate_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py", line 139, in test_changed_native_members_fail_before_candidate_execution
+    directory, native = self.cloned_native_profile()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py", line 106, in cloned_native_profile
+    shutil.copytree("/tmp/raggard-resume-02/native-root", native, symlinks=True)
+  File "/usr/lib/python3.12/shutil.py", line 598, in copytree
+    with os.scandir(src) as itr:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raggard-resume-02/native-root'
+
+======================================================================
+ERROR: test_extra_native_fifo_is_rejected_and_directories_are_permitted (__main__.ProvenanceBoundary.test_extra_native_fifo_is_rejected_and_directories_are_permitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py", line 114, in test_extra_native_fifo_is_rejected_and_directories_are_permitted
+    directory, native = self.cloned_native_profile()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py", line 106, in cloned_native_profile
+    shutil.copytree("/tmp/raggard-resume-02/native-root", native, symlinks=True)
+  File "/usr/lib/python3.12/shutil.py", line 598, in copytree
+    with os.scandir(src) as itr:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raggard-resume-02/native-root'
+
+======================================================================
+ERROR: test_extra_python_fifo_is_rejected (__main__.ProvenanceBoundary.test_extra_python_fifo_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 397, in from_name
+    return next(cls.discover(name=name))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py", line 125, in test_extra_python_fifo_is_rejected
+    distribution = original_distribution("psycopg")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 862, in distribution
+    return Distribution.from_name(distribution_name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 399, in from_name
+    raise PackageNotFoundError(name)
+importlib.metadata.PackageNotFoundError: No package metadata was found for psycopg
+
+======================================================================
+ERROR: test_retained_profile_reaches_initdb_sentinel (__main__.ProvenanceBoundary.test_retained_profile_reaches_initdb_sentinel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py", line 205, in test_retained_profile_reaches_initdb_sentinel
+    self.assertEqual(pg.qualify(args), 2)
+                     ^^^^^^^^^^^^^^^^
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/qualify.py", line 778, in qualify
+    root = args.native_root.resolve(strict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1242, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 432, in realpath
+  File "<frozen posixpath>", line 476, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raggard-resume-02'
+
+======================================================================
+ERROR: test_self_consistent_forged_manifest_cannot_reach_native_execution (__main__.ProvenanceBoundary.test_self_consistent_forged_manifest_cannot_reach_native_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py", line 191, in test_self_consistent_forged_manifest_cannot_reach_native_execution
+    code = pg.qualify(args)
+           ^^^^^^^^^^^^^^^^
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/qualify.py", line 778, in qualify
+    root = args.native_root.resolve(strict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1242, in resolve
+    s = self._flavour.realpath(self, strict=strict)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 432, in realpath
+  File "<frozen posixpath>", line 476, in _joinrealpath
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raggard-resume-02'
+
+======================================================================
+ERROR: test_unpinned_wheel_and_extra_loader_file_are_rejected (__main__.ProvenanceBoundary.test_unpinned_wheel_and_extra_loader_file_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py", line 163, in test_unpinned_wheel_and_extra_loader_file_are_rejected
+    directory, native = self.cloned_native_profile()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_qualify.py", line 106, in cloned_native_profile
+    shutil.copytree("/tmp/raggard-resume-02/native-root", native, symlinks=True)
+  File "/usr/lib/python3.12/shutil.py", line 598, in copytree
+    with os.scandir(src) as itr:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/raggard-resume-02/native-root'
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.058s
+
+FAILED (errors=6)

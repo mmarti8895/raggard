@@ -1,0 +1,13 @@
+Working directory: /home/mars/Desktop/projects/raggard
+
+Synthetic ordered-event/timeout fixture:
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-startup-06/supervise.py fixture fixture-01
+
+Default sandbox, real verification-only diagnostic:
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-startup-06/supervise.py verify default-01
+
+Both outer commands exited0. Each result.json records the actual supervised child argv/environment/limits, qualifier/probe/supervisor hashes, duration, output hashes and exit status. The fixture child timed out as intended at3.035s, exit-15. Assertions confirmed ordered probe-start/fixture-ready events and nondecreasing elapsed time. Fixture assertions appear in supervise.py and completion in the tool transcript; fixture_checks was added to the returned record after result.json was written.
+
+The production verifier body is loaded unchanged. Diagnostic wrappers add before/after timestamps to selected calls and return their unchanged results. strict_bytes/checked_member wrappers aggregate inclusive call time, with progress every128 strict_bytes calls. These nested durations overlap and must not be added together. Instrumentation adds Python calls, time reads and flushed stderr writes. Its overhead has not been separately measured. The probe timeline begins after importing time; the supervisor3s deadline includes process creation and all interpreter startup.
+
+No candidate imports, CDLL calls, socket binds, PostgreSQL processes, installations, network access or repository modifications occurred. Existing verified input files were only read. No source guards or artifact bytes were replaced.

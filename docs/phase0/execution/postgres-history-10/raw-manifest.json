@@ -1,0 +1,135 @@
+[
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/summary.json",
+    "retained": "raw/summary.json.gz",
+    "raw_bytes": 4612,
+    "raw_sha256": "9bb3cb350d26c9fe12196cc640ffa3742cad6312662d9a2ae81012738c8f12b7",
+    "gzip_sha256": "f9b7e7489b12ffb54f5c5f84569a58bd8a7cdfac6958b6e1eff28a08d34991de"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_changed_native_members_fail_before_candidate_execution.json",
+    "retained": "raw/test_changed_native_members_fail_before_candidate_execution.json.gz",
+    "raw_bytes": 1951988,
+    "raw_sha256": "33fe8750c86fe50a1cc747ff2d509f93b9573e5f7bf15586975aa72ec5a917bb",
+    "gzip_sha256": "bda3035926daab9a9f57f5fd205700cb34d376fe1dde1236bb0d806846b99069"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_changed_native_members_fail_before_candidate_execution.stderr",
+    "retained": "raw/test_changed_native_members_fail_before_candidate_execution.stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_changed_native_members_fail_before_candidate_execution.stdout",
+    "retained": "raw/test_changed_native_members_fail_before_candidate_execution.stdout.gz",
+    "raw_bytes": 685,
+    "raw_sha256": "cae3b1cd24c9870a7ceef337bde232014d532c37edc65f7b897ac306da11ce59",
+    "gzip_sha256": "427f7a447cb38e9174609386bb6c386c13c1012591a08cd4136b01370581e800"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_extra_native_fifo_is_rejected_and_directories_are_permitted.json",
+    "retained": "raw/test_extra_native_fifo_is_rejected_and_directories_are_permitted.json.gz",
+    "raw_bytes": 1950934,
+    "raw_sha256": "32ce618722352687ffdda44687478be64173381c0cece5729d862becc84c90a9",
+    "gzip_sha256": "5dda35a587c5eeef516896fcdf56c2cb8b9a07b99b05c19d36a936b88bbabe82"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_extra_native_fifo_is_rejected_and_directories_are_permitted.stderr",
+    "retained": "raw/test_extra_native_fifo_is_rejected_and_directories_are_permitted.stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_extra_native_fifo_is_rejected_and_directories_are_permitted.stdout",
+    "retained": "raw/test_extra_native_fifo_is_rejected_and_directories_are_permitted.stdout.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_extra_python_fifo_is_rejected.json",
+    "retained": "raw/test_extra_python_fifo_is_rejected.json.gz",
+    "raw_bytes": 1949740,
+    "raw_sha256": "7a3e55c3983e6c3614d061deb96d96a00fd42ddf59478d33dc6220efdac4b2ed",
+    "gzip_sha256": "49fa33a8054016ba1b1cff529995d30062f6e9841a4734a928c1433050f278a6"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_extra_python_fifo_is_rejected.stderr",
+    "retained": "raw/test_extra_python_fifo_is_rejected.stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_extra_python_fifo_is_rejected.stdout",
+    "retained": "raw/test_extra_python_fifo_is_rejected.stdout.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_retained_profile_reaches_initdb_sentinel.json",
+    "retained": "raw/test_retained_profile_reaches_initdb_sentinel.json.gz",
+    "raw_bytes": 1954575,
+    "raw_sha256": "9995708127552cfb5829a78f41a8671813a0977593d412844a7d64fb631536f3",
+    "gzip_sha256": "239ceca8d8a853395127276888047736574c91437a6f0bfc3f8825a668e38e91"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_retained_profile_reaches_initdb_sentinel.stderr",
+    "retained": "raw/test_retained_profile_reaches_initdb_sentinel.stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_retained_profile_reaches_initdb_sentinel.stdout",
+    "retained": "raw/test_retained_profile_reaches_initdb_sentinel.stdout.gz",
+    "raw_bytes": 135,
+    "raw_sha256": "7f695208666f8396c7e54552660e98e0c3edb4399c672a2eeee9211c493adc53",
+    "gzip_sha256": "76939af09656fcbdca5d7e1f3a3f1b09e7d1080527d4ee69d2f96e765997c10c"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_self_consistent_forged_manifest_cannot_reach_native_execution.json",
+    "retained": "raw/test_self_consistent_forged_manifest_cannot_reach_native_execution.json.gz",
+    "raw_bytes": 1948732,
+    "raw_sha256": "5c3bc2461ce9c383ad7d02fbb950af6ddb2586480a925af2c900429ddfb6ccab",
+    "gzip_sha256": "0168f296888f6177e932fedbd205ae7ee27592e1f15aac268601150e627d5bd6"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_self_consistent_forged_manifest_cannot_reach_native_execution.stderr",
+    "retained": "raw/test_self_consistent_forged_manifest_cannot_reach_native_execution.stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_self_consistent_forged_manifest_cannot_reach_native_execution.stdout",
+    "retained": "raw/test_self_consistent_forged_manifest_cannot_reach_native_execution.stdout.gz",
+    "raw_bytes": 135,
+    "raw_sha256": "3063fbdda29f98f170002a4d2eff0faeffd15eb09b3d93577f65370d4ab30392",
+    "gzip_sha256": "48b4a144c71c0cc1ad3d094985114a2e6d6493e359fe76fcfa2f204be4a0e402"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_unpinned_wheel_and_extra_loader_file_are_rejected.json",
+    "retained": "raw/test_unpinned_wheel_and_extra_loader_file_are_rejected.json.gz",
+    "raw_bytes": 1950904,
+    "raw_sha256": "37d8237e3955838f5e87c1ec10429a966973ec28bb09a0afd33bff996cf5f662",
+    "gzip_sha256": "7e50a53f198d213cdb8522515f029b0838a5499380e9ad85de8785aadcebcb47"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_unpinned_wheel_and_extra_loader_file_are_rejected.stderr",
+    "retained": "raw/test_unpinned_wheel_and_extra_loader_file_are_rejected.stderr.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+  },
+  {
+    "source": "/tmp/raggard-pg-history-10/live-01/test_unpinned_wheel_and_extra_loader_file_are_rejected.stdout",
+    "retained": "raw/test_unpinned_wheel_and_extra_loader_file_are_rejected.stdout.gz",
+    "raw_bytes": 0,
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+  }
+]

@@ -1,0 +1,13 @@
+2026-12-13 14:23:29.492 EST [1498547] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg24.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-13 14:23:29.493 EST [1498547] LOG:  listening on Unix socket "/tmp/raggard-resume-05/pg-lab/pg06-int-01/cluster/socket/.s.PGSQL.55433"
+2026-12-13 14:23:29.500 EST [1498555] LOG:  database system was shut down at 2026-12-13 14:23:29 EST
+2026-12-13 14:23:29.509 EST [1498547] LOG:  database system is ready to accept connections
+2026-12-13 14:23:29.596 EST [1498561] LOG:  could not send data to client: Broken pipe
+2026-12-13 14:23:29.596 EST [1498561] FATAL:  connection to client lost
+2026-12-13 14:23:29.598 EST [1498547] LOG:  received fast shutdown request
+2026-12-13 14:23:29.599 EST [1498547] LOG:  aborting any active transactions
+2026-12-13 14:23:29.601 EST [1498547] LOG:  background worker "logical replication launcher" (PID 1498558) exited with exit code 1
+2026-12-13 14:23:29.601 EST [1498553] LOG:  shutting down
+2026-12-13 14:23:29.602 EST [1498553] LOG:  checkpoint starting: shutdown immediate
+2026-12-13 14:23:29.610 EST [1498553] LOG:  checkpoint complete: wrote 3 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.009 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/17558B0, redo lsn=0/17558B0
+2026-12-13 14:23:29.614 EST [1498547] LOG:  database system is shut down

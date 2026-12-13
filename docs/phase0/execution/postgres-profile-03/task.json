@@ -1,0 +1,78 @@
+{
+  "id": "RG-P0-PG-PROFILE-03",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-GATE-ARCH",
+    "RG-P0-PG-CANDIDATE-02"
+  ],
+  "status": "blocked",
+  "scope": [
+    "Restore exact locked Python inputs",
+    "Implement explicitly selected candidate profile with behavioral TDD",
+    "Independent review and affected regressions if prerequisites pass"
+  ],
+  "non_goals": [
+    "Clear16.15 disposition",
+    "Complete all driver/index/RLS contracts",
+    "Promote production baseline",
+    "Install different versions, paid calls, push, merge or deploy"
+  ],
+  "ownership": "Lead owns restoration/evidence/status; a single code worker will own postgres_controls after design; read-only specialists share checkout",
+  "acceptance_criteria": [
+    "Exact input provenance before import/execution",
+    "Historical guards retained",
+    "Candidate profile fails closed on bad identity/provenance",
+    "Relevant behavioral and cleanup checks observed",
+    "Independent review resolved and state persisted"
+  ],
+  "verification_commands": [
+    "Exact recorded download argv in download-attempt-01.json",
+    "Exact venv/install/pip-check/discovery commands in commands.json",
+    "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+    "python3 -I -B scripts/verify_planning.py --self-test",
+    "git diff --check"
+  ],
+  "completion_evidence": [
+    "python-selection.json",
+    "download-attempt-01.json",
+    "wheel-inspection.json",
+    "driver-inputs.lock",
+    "venv.log",
+    "install.log",
+    "pip-check.log",
+    "installed-wheel-verification.json",
+    "python-environment-snapshot.json",
+    "loader-source.json",
+    "library-discovery.json",
+    "ALIAS-PROPOSAL.md",
+    "REPORT.md",
+    "independent-review.md",
+    "planning.log",
+    "openspec-validation.log"
+  ],
+  "blocker": "Exact psycopg Linux library lookup returns null with the current alias-free candidate tree. A concrete reviewed manifest/contract amendment is required before creating an alias or importing the driver.",
+  "completed_units": [
+    "Exact three-wheel restoration",
+    "Offline isolated installation",
+    "Installed substantive member comparison",
+    "Exact loader source inspection and discovery observation"
+  ],
+  "openspec_progress": {
+    "complete": 4,
+    "total": 17,
+    "completed_this_session": 0
+  },
+  "candidate_profile_implemented": false,
+  "independent_review": {
+    "verdict": "PASS_partial_restoration_only",
+    "evidence": "independent-review.md",
+    "proposal": "Sound direction; concrete amended manifest and contract required before application"
+  }
+}

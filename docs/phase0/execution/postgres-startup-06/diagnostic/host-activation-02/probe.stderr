@@ -1,0 +1,49 @@
+{"elapsed": 0.008911, "event": "start", "stage": "probe"}
+{"elapsed": 0.00897, "event": "start", "stage": "module"}
+{"elapsed": 0.087831, "event": "complete", "stage": "module"}
+{"elapsed": 0.0879, "event": "start", "stage": "verify_profile"}
+{"elapsed": 0.087915, "event": "start", "stage": "candidate_manifest"}
+{"counts": {"strict_bytes": {"calls": 2, "inclusive_seconds": 0.0003768519964069128}}, "elapsed": 0.088496, "event": "complete", "stage": "candidate_manifest"}
+{"elapsed": 0.088641, "event": "start", "stage": "candidate_snapshot"}
+{"counts": {"strict_bytes": {"calls": 4, "inclusive_seconds": 0.010017696993600111}}, "elapsed": 0.099475, "event": "complete", "stage": "candidate_snapshot"}
+{"elapsed": 0.099684, "event": "start", "stage": "verify_candidate_artifacts"}
+{"elapsed": 0.099708, "event": "start", "stage": "candidate_manifest"}
+{"counts": {"strict_bytes": {"calls": 6, "inclusive_seconds": 0.010362116998294368}}, "elapsed": 0.100288, "event": "complete", "stage": "candidate_manifest"}
+{"argv": ["/usr/bin/dpkg-deb", "--fsys-tarfile", "/tmp/raggard-pg-local-01/packages/postgresql-16.deb"], "counts": {"strict_bytes": {"calls": 6, "inclusive_seconds": 0.010362116998294368}}, "elapsed": 0.123393, "event": "start", "stage": "subprocess"}
+{"counts": {"strict_bytes": {"calls": 6, "inclusive_seconds": 0.010362116998294368}}, "elapsed": 0.796417, "event": "complete", "returncode": 0, "stage": "subprocess"}
+{"argv": ["/usr/bin/dpkg-deb", "--fsys-tarfile", "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb"], "counts": {"strict_bytes": {"calls": 6, "inclusive_seconds": 0.010362116998294368}}, "elapsed": 1.361679, "event": "start", "stage": "subprocess"}
+{"counts": {"strict_bytes": {"calls": 6, "inclusive_seconds": 0.010362116998294368}}, "elapsed": 1.535864, "event": "complete", "returncode": 0, "stage": "subprocess"}
+{"argv": ["/usr/bin/dpkg-deb", "--fsys-tarfile", "/tmp/raggard-pg-local-01/packages/libpq5.deb"], "counts": {"strict_bytes": {"calls": 6, "inclusive_seconds": 0.010362116998294368}}, "elapsed": 1.685827, "event": "start", "stage": "subprocess"}
+{"counts": {"strict_bytes": {"calls": 6, "inclusive_seconds": 0.010362116998294368}}, "elapsed": 1.710866, "event": "complete", "returncode": 0, "stage": "subprocess"}
+{"elapsed": 1.734935, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 1, "inclusive_seconds": 0.00015527299547102302}, "strict_bytes": {"calls": 6, "inclusive_seconds": 0.010362116998294368}}, "elapsed": 1.933581, "event": "complete", "stage": "tree_members"}
+{"elapsed": 1.973527, "event": "start", "stage": "candidate_snapshot"}
+{"counts": {"checked_member": {"calls": 1, "inclusive_seconds": 0.00015527299547102302}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.016881426992767956}}, "elapsed": 1.980326, "event": "complete", "stage": "candidate_snapshot"}
+{"elapsed": 1.980365, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 2, "inclusive_seconds": 0.00021643899526679888}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.016881426992767956}}, "elapsed": 1.989094, "event": "complete", "stage": "tree_members"}
+{"elapsed": 2.027508, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 3, "inclusive_seconds": 0.0002997170013259165}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.016881426992767956}}, "elapsed": 2.038093, "event": "complete", "stage": "tree_members"}
+{"elapsed": 2.044136, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4, "inclusive_seconds": 0.0004032720025861636}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.016881426992767956}}, "elapsed": 2.044619, "event": "complete", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4, "inclusive_seconds": 0.0004032720025861636}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.016881426992767956}}, "elapsed": 2.067334, "event": "complete", "stage": "verify_candidate_artifacts"}
+{"counts": {"checked_member": {"calls": 4, "inclusive_seconds": 0.0004032720025861636}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.016881426992767956}}, "elapsed": 2.067393, "event": "complete", "native_members": 1945, "stage": "verify_profile"}
+{"elapsed": 2.067414, "event": "start", "stage": "activation_instrumentation"}
+{"elapsed": 2.067768, "event": "complete", "stage": "activation_instrumentation"}
+{"elapsed": 2.067792, "event": "start", "stage": "activate_profile"}
+{"elapsed": 2.067846, "event": "start", "name": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16", "stage": "CDLL"}
+{"elapsed": 2.082148, "event": "complete", "name": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16", "stage": "CDLL"}
+{"elapsed": 2.147344, "event": "start", "name": "pq", "stage": "find_library"}
+{"elapsed": 2.224476, "event": "complete", "name": "pq", "result": "libpq.so.5", "stage": "find_library"}
+{"elapsed": 2.224541, "event": "start", "name": "libpq.so.5", "stage": "CDLL"}
+{"elapsed": 2.224633, "event": "complete", "name": "libpq.so.5", "stage": "CDLL"}
+{"elapsed": 2.224704, "event": "start", "name": "c", "stage": "find_library"}
+{"elapsed": 2.229106, "event": "complete", "name": "c", "result": "libc.so.6", "stage": "find_library"}
+{"elapsed": 2.229147, "event": "start", "name": "libc.so.6", "stage": "CDLL"}
+{"elapsed": 2.229228, "event": "complete", "name": "libc.so.6", "stage": "CDLL"}
+{"elapsed": 2.383787, "event": "complete", "stage": "activate_profile"}
+{"elapsed": 2.383831, "event": "start", "stage": "psycopg_import"}
+{"elapsed": 2.383844, "event": "complete", "stage": "psycopg_import"}
+{"elapsed": 2.383853, "event": "start", "stage": "pool_import"}
+{"elapsed": 2.407165, "event": "complete", "stage": "pool_import"}
+{"elapsed": 2.407256, "event": "start", "stage": "client_identity"}
+{"elapsed": 2.409165, "event": "complete", "stage": "client_identity"}

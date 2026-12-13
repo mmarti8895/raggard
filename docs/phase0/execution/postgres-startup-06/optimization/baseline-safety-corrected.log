@@ -1,0 +1,10 @@
+test_distinct_roots_unseen_siblings_and_unsafe_names (__main__.ArtifactPathBoundaries.test_distinct_roots_unseen_siblings_and_unsafe_names) ... ok
+test_leaf_mutations_and_restoration_after_success (__main__.ArtifactPathBoundaries.test_leaf_mutations_and_restoration_after_success) ... ok
+test_successful_verification_does_not_trust_changed_ancestors_on_next_call (__main__.CandidateArtifacts.test_successful_verification_does_not_trust_changed_ancestors_on_next_call) ... ok
+test_failed_verification_does_not_trust_changed_input_on_next_call (__main__.CandidateArtifacts.test_failed_verification_does_not_trust_changed_input_on_next_call) ... ok
+test_symlink_above_artifact_root_rejected_after_valid_verification (__main__.CandidateArtifacts.test_symlink_above_artifact_root_rejected_after_valid_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 42.186s
+
+OK

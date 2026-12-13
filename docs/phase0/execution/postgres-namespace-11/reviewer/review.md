@@ -1,0 +1,11 @@
+# Namespace11 prerequisite review
+
+PASS for the bounded data-only prerequisite evidence. No concrete source or evidence findings remain before implementation of the reviewed candidate entry.
+
+An independent verifier, verify.py, re-derived the selected closure with a fixed-point traversal using only the pre-existing trusted host packaging 24.0. It checked the original selection and lock hashes, all 71 metadata identities/digests, active markers, propagated extras and version constraints. The result exactly matches the 38-wheel closure. Every retained wheel matches its original hash and length.
+
+The verifier independently checked wheel RECORD membership and hashes, installed wheel bytes, Requires-Dist and Requires-Python correspondence, the jsonpointer script transformation, generated installed RECORD consistency and all 1,992 observed snapshot members. There are 1,566 unchanged installed wheel payload files and one transformed script whose body is unchanged. Source scripts match the hashes in their receipts. The six original qualifier/test/manifest baseline hashes remain unchanged. verification.json records the observed counts and snapshot digest.
+
+The report correctly distinguishes generated RECORD consistency from authority for extra code. Entrypoint target declarations do not prove generated bodies safe. Bootstrap files, .pth, environment bin scripts and the transformed jsonpointer script remain non-executable under the proposed policy. Exact snapshot binding plus pinned clean host -I -B -S entry, only the verified site path, runtime rejection of _virtualenv/sitecustomize/usercustomize imports and rejection of extra or changed members are implementation requirements, not already observed controls. The mode-0666 virtualenv .lock is recorded data and must not confer executable authority.
+
+This review does not accept native extension behavior, loader closure, namespace assertions, licensing, advisory disposition or dependency adoption. Host interpreter, standard library and inspected host packaging remain trusted; concurrent same-user mutation is outside the recorded snapshot contract. No selected package import, native dependency load, installation or namespace/server execution occurred. No repository files were edited.

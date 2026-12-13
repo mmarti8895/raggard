@@ -62,3 +62,43 @@ CORE-009/011/012 and HUB-024 receive [sqlite-provenance-05](../phase0/execution/
 ## RG-REVIEW-UI-01 — December 13, 2026
 
 [Evidence](../phase0/execution/review-ui-01/REPORT.md): CORE-009/CORE-011 evaluation guardrails hardened (bounded/pinned wheel inspection and bounded OAuth worker cancellation). RIH-01/SCN-01/WF-03 are illustrated only in a disposable synthetic UI; no production acceptance. 19 wheel + 62 OAuth + seven memory tests pass; planning retains all 170 requirements. Independent review and desktop/mobile browser evidence retained. OpenSpec 4/17 and RG-GATE-IMPLEMENT unchanged.
+
+## RG-OPSX-DEPS-RECHECK-03
+
+[Current advisory evidence](../phase0/execution/openspec-apply-03/REPORT.md) updates CORE-009/011/012 and HUB-024 qualification context. Noble fixed-version boundary is now known; exact retained-binary applicability remains unresolved. No requirement or OpenSpec task is completed. 4/17 unchanged.
+
+## RG-P0-PG-CANDIDATE-02
+
+CORE-009, CORE-011, CORE-012 and HUB-024 receive bounded candidate-preparation evidence in [the report](../phase0/execution/postgres-candidate-02/REPORT.md). Exact retained PGDG16.16 archives and installed inventory verify;13 existing oracle regressions pass. Separate manifest and evaluation contract preserve historical guards and require explicit profiles, missing exact Python inputs and affected behavioral regressions. No runtime qualification, requirement completion or OpenSpec checkbox is credited.
+
+## RG-P0-PG-PROFILE-03
+
+CORE-009, CORE-011, CORE-012 and HUB-024 receive partial [input restoration evidence](../phase0/execution/postgres-profile-03/REPORT.md). Three locked wheels verify and install offline;113 substantive members match. The exact loader lookup returns null, so a proposed linker-alias amendment and independent review precede further implementation. No OpenSpec item or dependency acceptance completed.
+
+## RG-P0-PG-PROFILE-04
+
+CORE-009, CORE-011, CORE-012 and HUB-024 receive partial [candidate-profile and trusted-entry evidence](../phase0/execution/postgres-profile-04/REPORT.md).25 candidate tests and13 observation oracles pass after a retained failing-before run. Six historical provenance cases error on missing inputs. Independent security review identifies an unresolved native-loader startup boundary;live database and signal checks remain unexecuted. No requirement or OpenSpec acceptance is credited.
+
+## RG-P0-PG-PROFILE-05
+
+CORE-009, CORE-011, CORE-012 and HUB-024 receive partial [clean-loader and live evidence](../phase0/execution/postgres-profile-05/REPORT.md). Independent31 candidate and13 oracle tests pass. Live11/13 expected observations match and owned shutdown passes;both stalled children time out without events at3s. Signal regressions and six historical provenance cases remain pending. No requirement, dependency or OpenSpec acceptance is credited.
+
+## RG-P0-PG-STARTUP-06 and RG-P0-PG-HISTORY-07
+
+CORE-009, CORE-011, CORE-012 and HUB-024 receive [startup correction and candidate execution evidence](../phase0/execution/postgres-startup-06/REPORT.md).37candidate tests,13oracles,13 live classifications and both signal cleanup checks pass. Independent review preserves all gates. Historical sixcase regression coverage remains blocked after [three observedHEAD404 responses](../phase0/execution/postgres-history-07/REPORT.md). No requirement or OpenSpec checkbox is promoted;4/17 remains.
+
+## RG-P0-PG-RECOVERY-08
+
+CORE-009, CORE-011, CORE-012 and HUB-024 receive [exact historical archive recovery evidence](../phase0/execution/postgres-recovery-08/REPORT.md). All three original hashes and lengths match official snapshot downloads. This resolves source availability recorded in History07, but restoration failed on an overstrict internal-symlink guard. Correction and clean historical launcher designs are reviewed, not implemented. Historical six-case coverage remains pending; no CVE clearance, requirement acceptance or OpenSpec checkbox promotion. Progress remains 4/17.
+
+## RG-P0-PG-RESTORE-09 and RG-P0-PG-HISTORY-10
+
+CORE-009, CORE-011, CORE-012 and HUB-024 receive [verified restoration](../phase0/execution/postgres-restore-09/REPORT.md) and [clean historical provenance regression](../phase0/execution/postgres-history-10/REPORT.md) evidence. Twenty restoration tests, eleven launcher tests and six unchanged historical cases pass. Independent source review, actual restoration verification and receipt audit pass. No broader requirement acceptance or CVE clearance; OpenSpec remains 4/17.
+
+## RG-P0-PG-NAMESPACE-11
+
+CORE-009/011/012 and HUB-024 receive [authenticated namespace closure and installed-member evidence](../phase0/execution/postgres-namespace-11/REPORT.md). All38 wheels and1992 environment members pass independent data verification. Generated-file policy is reviewed for implementation; runtime/native namespace behavior remains unexecuted. No acceptance checkbox or requirement is promoted.
+
+## RG-P0-PG-NAMESPACE-12 — verified namespace execution
+
+CORE-009, CORE-011, CORE-012 and HUB-024 receive additional partial qualification evidence: 18 synthetic controls, 128 unchanged sync/async namespace cases and128 matching schemas, exact 160016 server/client identities, and both startup signal cleanup checks. Independent review and actual receipt/fixture/host-state audit pass. [Report](../phase0/execution/postgres-namespace-12/REPORT.md). Signals were sent before matrix output; mutation-phase interruption remains unverified. No index/RLS/encryption/replacement, advisory or whole-dependency acceptance. OpenSpec task3.3 remains pending and total 4/17 unchanged.

@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-13T20:00:33.226352+00:00",
+  "status": "PASS",
+  "scope": "Read-only verification; trusted dpkg-deb decoded archives as data; no extraction/promotion/dependency imports/native library/server execution",
+  "restored": {
+    "member_count": 1580,
+    "binding_sha256": "9991978d2f5ac486a48320123fa0c7af91dcc82d167dae9679eec0ae15084693"
+  },
+  "base_member_count": 1579,
+  "partial_native": {
+    "member_count": 4,
+    "binding_sha256": "7fa3bf8c2a3492098b335adfba30310368c28d26111c71a649b9bec2ab59ebef"
+  },
+  "partial_inventory_matches_pause_receipt": true,
+  "partial_archives_verified": [
+    "libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+    "postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+  ],
+  "wheels": [
+    {
+      "name": "psycopg-3.3.9-py3-none-any.whl",
+      "bytes": 219041,
+      "sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+    },
+    {
+      "name": "psycopg_pool-3.3.3-py3-none-any.whl",
+      "bytes": 40304,
+      "sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37"
+    }
+  ],
+  "baseline_unchanged": {
+    "evaluation/dependencies/postgres_controls/qualify.py": true,
+    "evaluation/dependencies/postgres_controls/test_qualify.py": true,
+    "evaluation/dependencies/postgres_controls/test_candidate.py": true,
+    "evaluation/dependencies/postgres_controls/test_interruption.py": true,
+    "docs/phase0/execution/resume-02/native-artifacts.json": true,
+    "eval/manifests/postgresql-pgdg16-alias.json": true
+  },
+  "staging_absent": true
+}

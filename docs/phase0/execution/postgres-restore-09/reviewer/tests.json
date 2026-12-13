@@ -1,0 +1,25 @@
+{
+  "observed_utc": "2026-12-13T19:58:43.036334+00:00",
+  "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "evaluation/dependencies/postgres_controls/test_restore_history.py"
+  ],
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "exit_code": 0,
+  "before": {
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/restore_history.py": "5fdc5e9af22d5b0d9392aa59bd0ecf347ce69ad72c1b98787e7d68793c3bedc1",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_restore_history.py": "d8c8cfdef030cf2ac0a104b1ebbc2df700f7c3301b58c19cc4de4a97c41f83fb"
+  },
+  "after": {
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/restore_history.py": "5fdc5e9af22d5b0d9392aa59bd0ecf347ce69ad72c1b98787e7d68793c3bedc1",
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_restore_history.py": "d8c8cfdef030cf2ac0a104b1ebbc2df700f7c3301b58c19cc4de4a97c41f83fb"
+  },
+  "unchanged": true,
+  "scope": "Synthetic tests only. No retained archive extraction, PostgreSQL executable or dependency library execution."
+}

@@ -1,0 +1,80 @@
+{
+  "id": "RG-P0-PG-PROFILE-05",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-GATE-ARCH",
+    "RG-P0-PG-PROFILE-04 reviewed correction proposal"
+  ],
+  "authorization": {
+    "owner_reply": "revision looks good",
+    "proposal": "docs/phase0/execution/postgres-profile-04/NATIVE-LOADER-PROPOSAL.md",
+    "sha256": "f13d6899922cf3a84dfd092dad1ab96117568247f084b89a7e48b726eac0ca6a"
+  },
+  "status": "blocked",
+  "scope": [
+    "Clean native-loader entry for candidate parent, child and interruption runs",
+    "Behavioral negative and exact-tree positive verification",
+    "Independent review before bounded live driver/pool and signal checks"
+  ],
+  "non_goals": [
+    "Dependency adoption",
+    "Historical16.15 security clearance",
+    "Production implementation",
+    "Paid evaluation",
+    "Push, merge, deployment or publication"
+  ],
+  "ownership": "One code worker owns postgres_controls runner/tests/README. Lead owns contract and evidence before/after worker. Reviewers are read-only.",
+  "acceptance_criteria": [
+    "No candidate native path at supported Python startup",
+    "All candidate inputs verified before native loading and Python package activation",
+    "No unverified internal-stage bypass",
+    "Exact libpq mappings and server identity retained",
+    "Thirteen expected observations and both signal cleanup checks recorded without relaxed limits",
+    "Independent review, regressions and traceability recorded"
+  ],
+  "verification_commands": [
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_candidate.py",
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_qualify.py ObservationOracles",
+    "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+    "python3 -I -B scripts/verify_planning.py --self-test",
+    "git diff --check"
+  ],
+  "completion_evidence": [
+    "design.md",
+    "boundary/result.md",
+    "boundary/commands.txt",
+    "boundary/red-final.log",
+    "boundary/green-all.log",
+    "boundary/final-source.sha256",
+    "REPORT.md",
+    "independent-review.md",
+    "live-verification.json",
+    "candidate-profile05-live-01/evidence.json",
+    "candidate-profile05-live-02/evidence.json",
+    "NEXT.md"
+  ],
+  "completed_units": [
+    "Clean-loader contract and independent design comparison",
+    "Behavioral TDD and explicit verified-state implementation",
+    "31 candidate tests and13 observation oracles passed",
+    "Independent security31-test and13-oracle reruns passed",
+    "Live first11 expected outcomes and owned PostgreSQL shutdown observed"
+  ],
+  "blockers": [
+    "Both stalled-child cases timed out without events at unchanged3-second limit; startup phase attribution unmeasured",
+    "Signal regressions deferred at error pause",
+    "Six historical provenance regressions lack exact inputs"
+  ],
+  "openspec_progress": {
+    "complete": 4,
+    "total": 17,
+    "completed_this_session": 0
+  }
+}

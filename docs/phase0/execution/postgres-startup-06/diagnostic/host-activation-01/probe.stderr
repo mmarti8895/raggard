@@ -1,0 +1,65 @@
+{"elapsed": 0.014161, "event": "start", "stage": "probe"}
+{"elapsed": 0.014217, "event": "start", "stage": "module"}
+{"elapsed": 0.137273, "event": "complete", "stage": "module"}
+{"elapsed": 0.137393, "event": "start", "stage": "verify_profile"}
+{"elapsed": 0.137429, "event": "start", "stage": "candidate_manifest"}
+{"counts": {"checked_member": {"calls": 2, "inclusive_seconds": 0.0002512339924578555}, "strict_bytes": {"calls": 2, "inclusive_seconds": 0.0004984410043107346}}, "elapsed": 0.138245, "event": "complete", "stage": "candidate_manifest"}
+{"elapsed": 0.138496, "event": "start", "stage": "candidate_snapshot"}
+{"counts": {"checked_member": {"calls": 4, "inclusive_seconds": 0.0004614409917849116}, "strict_bytes": {"calls": 4, "inclusive_seconds": 0.022087205012212507}}, "elapsed": 0.161413, "event": "complete", "stage": "candidate_snapshot"}
+{"elapsed": 0.161707, "event": "start", "stage": "verify_candidate_artifacts"}
+{"elapsed": 0.16174, "event": "start", "stage": "candidate_manifest"}
+{"counts": {"checked_member": {"calls": 6, "inclusive_seconds": 0.0006471009910455905}, "strict_bytes": {"calls": 6, "inclusive_seconds": 0.022433920021285303}}, "elapsed": 0.162321, "event": "complete", "stage": "candidate_manifest"}
+{"argv": ["/usr/bin/dpkg-deb", "--fsys-tarfile", "/tmp/raggard-pg-local-01/packages/postgresql-16.deb"], "counts": {"checked_member": {"calls": 8, "inclusive_seconds": 0.0008051909899222665}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.052790143017773516}}, "elapsed": 0.194827, "event": "start", "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 8, "inclusive_seconds": 0.0008051909899222665}, "strict_bytes": {"calls": 8, "inclusive_seconds": 0.052790143017773516}}, "elapsed": 0.890711, "event": "complete", "returncode": 0, "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 279, "inclusive_seconds": 0.035577767965151}, "strict_bytes": {"calls": 128, "inclusive_seconds": 0.11500682698533637}}, "elapsed": 0.993589, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 558, "inclusive_seconds": 0.0726716930148541}, "strict_bytes": {"calls": 256, "inclusive_seconds": 0.14292382301937323}}, "elapsed": 1.052336, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 826, "inclusive_seconds": 0.11005949301033979}, "strict_bytes": {"calls": 384, "inclusive_seconds": 0.1730793640599586}}, "elapsed": 1.112607, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 1084, "inclusive_seconds": 0.14914581795892445}, "strict_bytes": {"calls": 512, "inclusive_seconds": 0.2085515000289888}}, "elapsed": 1.179595, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 1356, "inclusive_seconds": 0.19379686990578193}, "strict_bytes": {"calls": 640, "inclusive_seconds": 0.2498614349970012}}, "elapsed": 1.25771, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 1631, "inclusive_seconds": 0.23086989986768458}, "strict_bytes": {"calls": 768, "inclusive_seconds": 0.2835704159588204}}, "elapsed": 1.322504, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 1890, "inclusive_seconds": 0.27007224187400425}, "strict_bytes": {"calls": 896, "inclusive_seconds": 0.3216321269646869}}, "elapsed": 1.392302, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 2167, "inclusive_seconds": 0.31325451681914274}, "strict_bytes": {"calls": 1024, "inclusive_seconds": 0.3648424159764545}}, "elapsed": 1.47553, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 2448, "inclusive_seconds": 0.3454710817313753}, "strict_bytes": {"calls": 1152, "inclusive_seconds": 0.40549254797952017}}, "elapsed": 1.549376, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 2726, "inclusive_seconds": 0.3783087886913563}, "strict_bytes": {"calls": 1280, "inclusive_seconds": 0.44952617696253583}}, "elapsed": 1.629127, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 2988, "inclusive_seconds": 0.4134228316761437}, "strict_bytes": {"calls": 1408, "inclusive_seconds": 0.477364015961939}}, "elapsed": 1.685779, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 3247, "inclusive_seconds": 0.4434121216763742}, "strict_bytes": {"calls": 1536, "inclusive_seconds": 0.5014523099598591}}, "elapsed": 1.734315, "event": "progress", "stage": "strict_bytes"}
+{"argv": ["/usr/bin/dpkg-deb", "--fsys-tarfile", "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb"], "counts": {"checked_member": {"calls": 3310, "inclusive_seconds": 0.4502085177227855}, "strict_bytes": {"calls": 1567, "inclusive_seconds": 0.5085500339700957}}, "elapsed": 1.749072, "event": "start", "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 3310, "inclusive_seconds": 0.4502085177227855}, "strict_bytes": {"calls": 1567, "inclusive_seconds": 0.5085500339700957}}, "elapsed": 1.898917, "event": "complete", "returncode": 0, "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 3544, "inclusive_seconds": 0.4765812137266039}, "strict_bytes": {"calls": 1664, "inclusive_seconds": 0.5740314849826973}}, "elapsed": 1.998892, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 3831, "inclusive_seconds": 0.5122178696692572}, "strict_bytes": {"calls": 1792, "inclusive_seconds": 0.6038876299571712}}, "elapsed": 2.061117, "event": "progress", "stage": "strict_bytes"}
+{"counts": {"checked_member": {"calls": 4087, "inclusive_seconds": 0.54612239569542}, "strict_bytes": {"calls": 1920, "inclusive_seconds": 0.6293431250087451}}, "elapsed": 2.112532, "event": "progress", "stage": "strict_bytes"}
+{"argv": ["/usr/bin/dpkg-deb", "--fsys-tarfile", "/tmp/raggard-pg-local-01/packages/libpq5.deb"], "counts": {"checked_member": {"calls": 4106, "inclusive_seconds": 0.5489428836735897}, "strict_bytes": {"calls": 1930, "inclusive_seconds": 0.6321550360225956}}, "elapsed": 2.117501, "event": "start", "stage": "subprocess"}
+{"counts": {"checked_member": {"calls": 4106, "inclusive_seconds": 0.5489428836735897}, "strict_bytes": {"calls": 1930, "inclusive_seconds": 0.6321550360225956}}, "elapsed": 2.142907, "event": "complete", "returncode": 0, "stage": "subprocess"}
+{"elapsed": 2.166275, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4196, "inclusive_seconds": 0.5606293106466183}, "strict_bytes": {"calls": 1952, "inclusive_seconds": 0.6398256650281837}}, "elapsed": 2.398274, "event": "complete", "stage": "tree_members"}
+{"elapsed": 2.446981, "event": "start", "stage": "candidate_snapshot"}
+{"counts": {"checked_member": {"calls": 4199, "inclusive_seconds": 0.5608886616464588}, "strict_bytes": {"calls": 1955, "inclusive_seconds": 0.6807056940306211}}, "elapsed": 2.48654, "event": "complete", "stage": "candidate_snapshot"}
+{"elapsed": 2.486621, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4200, "inclusive_seconds": 0.5609893616492627}, "strict_bytes": {"calls": 1955, "inclusive_seconds": 0.6807056940306211}}, "elapsed": 2.496299, "event": "complete", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4387, "inclusive_seconds": 0.5735361316328635}, "strict_bytes": {"calls": 2048, "inclusive_seconds": 0.6932801930306596}}, "elapsed": 2.521625, "event": "progress", "stage": "strict_bytes"}
+{"elapsed": 2.530193, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4456, "inclusive_seconds": 0.5778459506545914}, "strict_bytes": {"calls": 2082, "inclusive_seconds": 0.6975944340156275}}, "elapsed": 2.537698, "event": "complete", "stage": "tree_members"}
+{"elapsed": 2.540949, "event": "start", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4459, "inclusive_seconds": 0.5779823986595147}, "strict_bytes": {"calls": 2083, "inclusive_seconds": 0.6976952540208003}}, "elapsed": 2.541198, "event": "complete", "stage": "tree_members"}
+{"counts": {"checked_member": {"calls": 4581, "inclusive_seconds": 0.5867576176169678}, "strict_bytes": {"calls": 2086, "inclusive_seconds": 0.699681424011942}}, "elapsed": 2.563563, "event": "complete", "stage": "verify_candidate_artifacts"}
+{"counts": {"checked_member": {"calls": 4581, "inclusive_seconds": 0.5867576176169678}, "strict_bytes": {"calls": 2086, "inclusive_seconds": 0.699681424011942}}, "elapsed": 2.563615, "event": "complete", "native_members": 1945, "stage": "verify_profile"}
+{"elapsed": 2.563633, "event": "start", "stage": "activation_instrumentation"}
+{"elapsed": 2.56424, "event": "complete", "stage": "activation_instrumentation"}
+{"elapsed": 2.564262, "event": "start", "stage": "activate_profile"}
+{"elapsed": 2.564327, "event": "start", "name": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16", "stage": "CDLL"}
+{"elapsed": 2.571484, "event": "complete", "name": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16", "stage": "CDLL"}
+{"elapsed": 2.627211, "event": "start", "name": "pq", "stage": "find_library"}
+{"elapsed": 2.727072, "event": "complete", "name": "pq", "result": "libpq.so.5", "stage": "find_library"}
+{"elapsed": 2.727132, "event": "start", "name": "libpq.so.5", "stage": "CDLL"}
+{"elapsed": 2.727213, "event": "complete", "name": "libpq.so.5", "stage": "CDLL"}
+{"elapsed": 2.727282, "event": "start", "name": "c", "stage": "find_library"}
+{"elapsed": 2.730622, "event": "complete", "name": "c", "result": "libc.so.6", "stage": "find_library"}
+{"elapsed": 2.730664, "event": "start", "name": "libc.so.6", "stage": "CDLL"}
+{"elapsed": 2.730745, "event": "complete", "name": "libc.so.6", "stage": "CDLL"}
+{"elapsed": 2.869811, "event": "complete", "stage": "activate_profile"}
+{"elapsed": 2.869851, "event": "start", "stage": "psycopg_import"}
+{"elapsed": 2.869865, "event": "complete", "stage": "psycopg_import"}
+{"elapsed": 2.869875, "event": "start", "stage": "pool_import"}
+{"elapsed": 2.89168, "event": "complete", "stage": "pool_import"}
+{"elapsed": 2.891719, "event": "start", "stage": "client_identity"}
+{"elapsed": 2.893009, "event": "complete", "stage": "client_identity"}

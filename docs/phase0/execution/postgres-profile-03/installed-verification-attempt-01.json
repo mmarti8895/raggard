@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "error": "Installed member differs: psycopg-3.3.9.dist-info/RECORD",
+  "cause": "The initial comparison included the installer-rewritten RECORD file. Substantive wheel members require byte equality; RECORD is separately retained by hash."
+}

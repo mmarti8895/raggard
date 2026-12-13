@@ -1,0 +1,149 @@
+{
+  "scope": "Local development instrumented diagnostics, no qualification or reference benchmark result",
+  "runs": [
+    {
+      "name": "fixture-01",
+      "execution_context": "workspace sandbox",
+      "seconds": 3.035,
+      "child_exit_code": -15,
+      "timed_out": true,
+      "output_limited": false,
+      "stages": [],
+      "stdout": ""
+    },
+    {
+      "name": "default-01",
+      "execution_context": "workspace sandbox",
+      "seconds": 2.326,
+      "child_exit_code": 0,
+      "timed_out": false,
+      "output_limited": false,
+      "stages": [
+        {
+          "stage": "module",
+          "event": "start",
+          "elapsed": 0.007215
+        },
+        {
+          "stage": "module",
+          "event": "complete",
+          "elapsed": 0.08063
+        },
+        {
+          "stage": "verify_profile",
+          "event": "start",
+          "elapsed": 0.080699
+        },
+        {
+          "stage": "verify_profile",
+          "event": "complete",
+          "elapsed": 2.29508
+        }
+      ],
+      "stdout": "{\"profile\": \"pgdg16-alias\", \"candidate_packages_loaded\": false, \"verification_only\": true}\n"
+    },
+    {
+      "name": "host-01",
+      "execution_context": "normal require_escalated approval, granted",
+      "seconds": 2.023,
+      "child_exit_code": 0,
+      "timed_out": false,
+      "output_limited": false,
+      "stages": [
+        {
+          "stage": "module",
+          "event": "start",
+          "elapsed": 0.008311
+        },
+        {
+          "stage": "module",
+          "event": "complete",
+          "elapsed": 0.087914
+        },
+        {
+          "stage": "verify_profile",
+          "event": "start",
+          "elapsed": 0.087987
+        },
+        {
+          "stage": "verify_profile",
+          "event": "complete",
+          "elapsed": 1.990795
+        }
+      ],
+      "stdout": "{\"profile\": \"pgdg16-alias\", \"candidate_packages_loaded\": false, \"verification_only\": true}\n"
+    },
+    {
+      "name": "host-activation-01",
+      "execution_context": "normal require_escalated approval, granted",
+      "seconds": 2.941,
+      "child_exit_code": 0,
+      "timed_out": false,
+      "output_limited": false,
+      "stages": [
+        {
+          "stage": "module",
+          "event": "start",
+          "elapsed": 0.014217
+        },
+        {
+          "stage": "module",
+          "event": "complete",
+          "elapsed": 0.137273
+        },
+        {
+          "stage": "verify_profile",
+          "event": "start",
+          "elapsed": 0.137393
+        },
+        {
+          "stage": "verify_profile",
+          "event": "complete",
+          "elapsed": 2.563615
+        },
+        {
+          "stage": "activate_profile",
+          "event": "start",
+          "elapsed": 2.564262
+        },
+        {
+          "stage": "activate_profile",
+          "event": "complete",
+          "elapsed": 2.869811
+        },
+        {
+          "stage": "pool_import",
+          "event": "start",
+          "elapsed": 2.869875
+        },
+        {
+          "stage": "pool_import",
+          "event": "complete",
+          "elapsed": 2.89168
+        },
+        {
+          "stage": "client_identity",
+          "event": "start",
+          "elapsed": 2.891719
+        },
+        {
+          "stage": "client_identity",
+          "event": "complete",
+          "elapsed": 2.893009
+        }
+      ],
+      "stdout": "{\"profile\": \"pgdg16-alias\", \"libpq\": 160016, \"implementation\": \"python\", \"loaded\": [\"/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16\"], \"packages\": {\"psycopg\": \"3.3.9\", \"psycopg-pool\": \"3.3.3\"}, \"retained_handle\": true, \"stopped_before_socket\": true}\n"
+    },
+    {
+      "name": "host-activation-02",
+      "execution_context": "normal require_escalated approval, granted",
+      "seconds": 2.468,
+      "child_exit_code": 0,
+      "timed_out": false,
+      "output_limited": false,
+      "qualifier_sha256": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+      "stdout": "{\"profile\": \"pgdg16-alias\", \"libpq\": 160016, \"implementation\": \"python\", \"loaded\": [\"/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16\"], \"packages\": {\"psycopg\": \"3.3.9\", \"psycopg-pool\": \"3.3.3\"}, \"retained_handle\": true, \"stopped_before_socket\": true}\n"
+    }
+  ],
+  "comparison_limitations": "Individual instrumented local runs; host load and wrapper coverage differ. No statistical speedup, reference benchmark or guaranteed deadline margin claim."
+}
