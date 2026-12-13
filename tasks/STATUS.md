@@ -113,3 +113,69 @@ Final independent review passed the new provenance and containment-scope evidenc
 RG-REVIEW-UI-01 reviews existing evaluation tools and prepares a disposable synthetic interface preview. [The task](../docs/phase0/execution/review-ui-01/task.json) records scope and ownership. Lead owns repository integration; independent code/security reviewers are read-only, and UI/OAuth workers own separate temporary directories. No production frontend exists in this checkout. This work does not complete OpenSpec tasks, change the $0 evaluation cap, or open RG-GATE-IMPLEMENT.
 
 RG-REVIEW-UI-01 is complete within its bounded scope. [Review and demonstration evidence](../docs/phase0/execution/review-ui-01/REPORT.md) records three evaluation-tool fixes, a prototype focus fix, 19 wheel tests, 62 OAuth tests, seven memory tests and verified desktop/mobile interactions. Independent review found no remaining scoped blocker. The synthetic preview is retained for design discussion; no production UI acceptance, OpenSpec progress or phase gate changed.
+
+## OpenSpec apply recheck, December 13
+
+[Apply-03](../docs/phase0/execution/openspec-apply-03/REPORT.md) observes Ubuntu's December9 update to a fixed Noble16.16 boundary. It supersedes the old Needs evaluation tracker observation, but the retained Pop mirror16.15 artifact still lacks official build/fix provenance. Task2.2 stays pending; progress stays4/17. Apply pauses at this blocker under the current instruction. Preparing/reviewing the separately installed16.16 qualification manifest remains authorized independent engineering; no additional installation approval is needed and no baseline is automatically promoted.
+
+## PostgreSQL 16.16 candidate preparation, December 13
+
+RG-P0-PG-CANDIDATE-02 is complete for preparation only after independent review. It supplies the separate PGDG16.16 manifest and evaluation contract. Lead owned all edits; native specialists inventoried and independently reviewed the preparation. Three authenticated archives, 1,942 regular files and two symlinks match retained records. Thirteen existing oracle tests pass. The exact Python environment and wheel directory remain missing. The contract also requires locked LangGraph dependencies and an owned-socket path adaptation for namespace checks. No executable guard changed, candidate profile ran or baseline was promoted. OpenSpec remains4/17 and RG-P0-DEPS remains blocked. [Evidence](../docs/phase0/execution/postgres-candidate-02/REPORT.md) records checks, limitations and the next implementation unit.
+
+## PostgreSQL candidate profile execution, December 13
+
+RG-P0-PG-PROFILE-03 restored three exact locked wheels and an isolated Python3.12 environment. Offline installation, pip check and113 substantive installed-member comparisons pass. Exact psycopg source uses ctypes library discovery, which returns null with the candidate library directory. The reviewed contract requires an explicit amendment before adding a linker-name alias. [Proposal and evidence](../docs/phase0/execution/postgres-profile-03/REPORT.md) are persisted. Implementation paused under the OpenSpec design-issue rule;no alias, driver import, server startup or candidate-profile code change occurred. OpenSpec remains4/17. Namespace closure still needs35 additional exact wheels.
+
+## Approved PostgreSQL alias and profile, December 13
+
+RG-P0-PG-PROFILE-04 is blocked after independent security review. The approved alias exists and the candidate Python entry now enforces the pinned host interpreter with -I -B -S before verified path activation.25 candidate tests and13 observation oracles pass. Six historical provenance tests cannot run with missing inputs. The documented candidate LD_LIBRARY_PATH reaches the host dynamic loader before native verification. Live database and signal runs were not started. [Evidence and proposed clean-loader correction](../docs/phase0/execution/postgres-profile-04/REPORT.md) record this critical finding. No security waiver, OpenSpec completion or baseline promotion occurred. Progress remains4/17.
+
+## Approved clean-loader continuation, December 13
+
+RG-P0-PG-PROFILE-05 applies the owner-approved native-loader correction. The lead records the contract before one worker changes the coupled runner and tests. Independent reviewers remain read-only. No live candidate run proceeds before the startup boundary passes review. [Task state](../docs/phase0/execution/postgres-profile-05/task.json) retains authorization and acceptance criteria. OpenSpec remains4/17.
+
+## Clean-loader correction and live result, December 13
+
+RG-P0-PG-PROFILE-05 implements the approved clean-loader boundary.31 candidate tests and13 oracles pass in both worker and independent security runs. The normal sandbox denied the private socket; the same bounded command then used granted execution permission. Eleven live outcomes match expectations. Both stalled children time out at the unchanged3-second deadline without events, so the suite remains setup_failure. Owned shutdown passes. Signal tests were not run after the error pause. Six historical provenance cases still lack inputs. [Evidence and next investigation](../docs/phase0/execution/postgres-profile-05/REPORT.md) are persisted. No OpenSpec item completed;4/17 remains.
+
+## Active startup diagnosis, December 13
+
+RG-P0-PG-STARTUP-06 resumes task3.3 with a throwaway, verification-only stage diagnostic under the unchanged3-second deadline. Production/evaluation runner source remains frozen initially. Lead owns evidence; native worker owns temporary instrumentation; static review is read-only. [Task](../docs/phase0/execution/postgres-startup-06/task.json). OpenSpec remains4/17.
+
+## Startup correction verified and historical source blocker, December 13
+
+RG-P0-PG-STARTUP-06 completes its bounded correction and candidate execution scope.37candidate tests and13oracles pass;fresh independent review passes six added regressions plus eight synthetic checks. All13 live expected classifications and both143/130 signal-cleanup cases pass with original limits and no fallback. [Evidence](../docs/phase0/execution/postgres-startup-06/REPORT.md). Task3.3 remains broader and incomplete.
+
+The next restoration task RG-P0-PG-HISTORY-07 observesHTTP404 to HEAD for allthree pinned16.15 archiveURLs. No alternate bytes were substituted. The historical positive sentinel test also requires reviewed clean verification-before-libpq loading. [Source receipts and handoff](../docs/phase0/execution/postgres-history-07/REPORT.md). Apply pauses at this external-source blocker. Namespace preparation remains independent;no claim that all engineering is exhausted. OpenSpec stays4/17.
+
+## Active exact historical recovery, December 13
+
+RG-P0-PG-RECOVERY-08 resumes task3.3 after the recorded-source404s. Lead checks local caches and integrates evidence. Native specialists research archival sources and a safe historical test entry in parallel, read-only. Only hash-identical artifacts are eligible. [Task](../docs/phase0/execution/postgres-recovery-08/task.json). OpenSpec remains4/17.
+
+## Exact archive recovery and extraction pause, December 13
+
+RG-P0-PG-RECOVERY-08 recovered all three original 16.15 archives from the official Ubuntu snapshot; exact original lengths and hashes pass. This resolves the current archive-availability blocker. Data-only extraction stopped on an overstrict rejection of internal parent-relative documentation links. Partial restoration is preserved. Native read-only review supports the recorded containment correction and separate clean historical test launcher; neither is implemented. No historical library/server executed and no historical regression reran. [Evidence and next steps](../docs/phase0/execution/postgres-recovery-08/REPORT.md). Apply pauses on this error as instructed. OpenSpec remains 4/17; no broader task or phase acceptance.
+
+## Active historical archive restoration, December 13
+
+RG-P0-PG-RESTORE-09 implements the reviewed Recovery08 extraction correction. A single native worker owns new restore_history.py and test_restore_history.py plus the task/plan; lead remains read-only until code freeze. Independent review precedes real archive extraction. No historical library/server execution is included. [Task](../docs/phase0/execution/postgres-restore-09/task.json). OpenSpec remains 4/17.
+
+## Historical restoration verified; clean test entry in review
+
+RG-P0-PG-RESTORE-09 completed its data-only scope. Twenty synthetic tests and independent actual-tree verification pass. All original archives, 1,579 members plus alias and two wheels are restored; partial recovery preserved. [Evidence](../docs/phase0/execution/postgres-restore-09/REPORT.md). RG-P0-PG-HISTORY-10 now owns the separate historical test launcher. Lead integrates scratch-only worker code; native security review precedes actual library loading. No historical regression has run in this unit yet. OpenSpec remains 4/17.
+
+RG-P0-PG-NAMESPACE-11 begins exact metadata/closure preparation while the successful History10 raw receipts undergo independent audit. Lead owns repository evidence; specialist analysis is read-only with temporary receipts. The existing three-wheel environment and all historical pins remain unchanged. No namespace server or selected dependency execution is authorized by this prerequisite check.
+
+## Historical provenance verified, December 13
+
+RG-P0-PG-HISTORY-10 completes its bounded scope. Eleven synthetic guard tests and all six unchanged historical cases pass. Independent code/security review and actual receipt audit pass. The positive case loads exact historical libpq160015 and reuses its SONAME handle; no PostgreSQL executable starts. All 4,028 input entries and empty process/socket inventories remain unchanged. [Evidence](../docs/phase0/execution/postgres-history-10/REPORT.md). Original qualifier/test sources and manifests remain frozen. Namespace11 continues metadata and retained-artifact preparation; no OpenSpec checkbox completes, and progress remains 4/17.
+
+RG-P0-PG-NAMESPACE-12 begins scratch-only implementation of the independently selected separate namespace entry and boundary tests. Lead remains sole repository writer. Namespace11 prerequisite review and code/security review must pass before any selected dependency/native/server execution. Original qualifier, historical launcher, namespace test bodies and existing manifests remain unchanged.
+
+Namespace11 completes its bounded data and design preparation after independent review. All38 retained wheel identities and1992 installed members match, including1566 original payload files. The separate namespace profile and inert generated-file policy are prepared; enforcement is Namespace12 work. [Evidence](../docs/phase0/execution/postgres-namespace-11/REPORT.md). No installation, dependency import or server run occurred during preparation. OpenSpec remains4/17.
+
+RG-P0-PG-INDEX-13 begins read-only source, artifact and bounded contract preparation while Namespace12 actual receipts undergo independent audit. The existing native/Python profiles remain frozen. No index execution, extension installation or production implementation is included.
+
+## Namespace qualification verified, December 13
+
+RG-P0-PG-NAMESPACE-12 completes its bounded scope after independent code/security and actual receipt review. Eighteen synthetic tests and all 128 unchanged namespace cases pass, with128 matching schemas. SIGTERM143 andSIGINT130 startup-interruption checks pass with no forced kill or fallback; both signal runs occurred before matrix output, so mutation-phase interruption is unverified. Exact sources, 38 wheels and 1,992 snapshot members remain unchanged; an independent host scan finds no owned process/socket/PID file. [Evidence](../docs/phase0/execution/postgres-namespace-12/REPORT.md). OpenSpec remains 4/17; task 3.3, dependency acceptance and downstream gates remain open. Index13 continues separate read-only contract/artifact preparation.

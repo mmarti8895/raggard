@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/prlimit",
+    "--as=1073741824",
+    "--cpu=60",
+    "--nofile=256",
+    "--nproc=67",
+    "--fsize=268435456",
+    "--",
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/tmp/raggard-pg-startup-06/probe.py",
+    "fixture"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "exit_code": -15,
+  "timed_out": true,
+  "output_limited": false,
+  "seconds": 3.035,
+  "stdout": "probe.stdout",
+  "stderr": "probe.stderr",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "4a5385235cfbd70ab21aadb1f57809d266753aa77280beb86946c93ce2612642",
+  "qualifier_sha256": "04bba25c8be4a8b24b04134f72e28bc60bf0927f7971f2edf5473953418227fd",
+  "probe_sha256": "69f858eba1eadf22fbf0f4ef5fec283e23d08fa9146ec22e3d419cc3f0d08e55",
+  "supervisor_sha256": "7dbc13da68ef6d045a11292a44410a10451472cc53e94fb3a09c374083a4876e",
+  "diagnostic_mode": "fixture",
+  "user_threads_observed": 3,
+  "scope": "Diagnostic only; unchanged3-second total child deadline; no activation, driver import, socket or database"
+}

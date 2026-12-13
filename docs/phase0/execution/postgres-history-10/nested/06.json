@@ -1,0 +1,129 @@
+{
+  "argv": [
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/historical_tests.py",
+    "--repository",
+    "/home/mars/Desktop/projects/raggard",
+    "--case",
+    "test_retained_profile_reaches_initdb_sentinel",
+    "--receipt",
+    "/tmp/raggard-pg-history-10/live-01/test_retained_profile_reaches_initdb_sentinel.json"
+  ],
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "command_output_bytes_per_stream": 65536,
+    "cpu_seconds": 60,
+    "file_bytes": 268435456,
+    "live_cases_seconds": 45,
+    "lock_timeout_ms": 2000,
+    "max_connections": 8,
+    "nproc": 68,
+    "open_files": 256,
+    "stalled_child_seconds": 3,
+    "statement_timeout_ms": 5000,
+    "user_threads_observed": 4
+  },
+  "cases": [],
+  "commands": [],
+  "dependency_acceptance": "withheld",
+  "error": {
+    "message": "test sentinel stopped before candidate execution",
+    "type": "RuntimeError"
+  },
+  "identity": {
+    "implementation": "python",
+    "libpq": 160015,
+    "libpq_sha256": "b4ba0da9e51354cf40a599e787f0942c98fc268cf29b51806c62770d8f2a2a71",
+    "loaded_libpq": [
+      "/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "postgres_sha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "python_executable": "/usr/bin/python3.12"
+  },
+  "limitations": [
+    "Synthetic session markers are not RLS or authorization.",
+    "No namespace, pgvector, checkpoint durability or performance acceptance.",
+    "Resource limits are evaluation bounds, not OS isolation proof."
+  ],
+  "profile": "historical16.15",
+  "provenance": {
+    "archive_reader": {
+      "path": "/usr/bin/dpkg-deb",
+      "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+    },
+    "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+    "native_artifacts": [
+      {
+        "archive": "/tmp/raggard-resume-02/native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+        "bytes": 151262,
+        "extract_exit_code": 0,
+        "package": "libpq5",
+        "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+        "stderr": "",
+        "stdout": "",
+        "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+        "version": "16.15-0ubuntu0.24.04.1"
+      },
+      {
+        "archive": "/tmp/raggard-resume-02/native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+        "bytes": 15610426,
+        "extract_exit_code": 0,
+        "package": "postgresql-16",
+        "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+        "stderr": "",
+        "stdout": "",
+        "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+        "version": "16.15-0ubuntu0.24.04.1"
+      },
+      {
+        "archive": "/tmp/raggard-resume-02/native-archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+        "bytes": 1301302,
+        "extract_exit_code": 0,
+        "package": "postgresql-client-16",
+        "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+        "stderr": "",
+        "stdout": "",
+        "url": "https://apt.pop-os.org/ubuntu/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+        "version": "16.15-0ubuntu0.24.04.1"
+      }
+    ],
+    "native_binding_sha256": "763516c68930eb9dac7c3097bee92a6feba6293def5fcc7913fba2b6f7e77208",
+    "native_manifest_sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9",
+    "native_member_count": 1579,
+    "python_packages": [
+      {
+        "name": "psycopg",
+        "verified_package_files": 85,
+        "version": "3.3.9",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg-3.3.9-py3-none-any.whl",
+        "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+      },
+      {
+        "name": "psycopg-pool",
+        "verified_package_files": 16,
+        "version": "3.3.3",
+        "wheel": "/tmp/raggard-resume-02/artifacts/wheels/psycopg_pool-3.3.3-py3-none-any.whl",
+        "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37"
+      }
+    ]
+  },
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "script_sha256": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+  "shutdown": {
+    "owned_process_absent": true,
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "started_utc": "2026-12-13T20:02:31.727030+00:00",
+  "status": "setup_failure",
+  "task_id": "RG-P0-DEPS-PG-05"
+}

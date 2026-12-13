@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "manifest_sha256": "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337",
+  "contract_sha256": "b8deaf5932df520d18ef2c751d9c89bbc2865c3c2c412cdd73c17de6391e149d",
+  "path": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so",
+  "target": "libpq.so.5",
+  "resolved": "/home/mars/Desktop/projects/raggard/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16",
+  "creation": "exclusive os.symlink; no existing entry replaced",
+  "original_inventory_unchanged": {
+    "path": "docs/phase0/execution/postgres-local-01/installed-files.json",
+    "sha256": "ad5711cd0c57d08d30b992bd3c37f337aa17fcd1a6911f26497bc21b21e7c021"
+  },
+  "independent_review": "pg_alias_revision_review PASS before creation",
+  "production_acceptance": false
+}

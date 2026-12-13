@@ -1,0 +1,135 @@
+--- /tmp/raggard-pg-startup-06/optimization/before/test_candidate.py	2026-12-13 14:15:54.167480002 -0500
++++ evaluation/dependencies/postgres_controls/test_candidate.py	2026-12-13 14:17:57.177611745 -0500
+@@ -2,6 +2,7 @@
+ 
+ from contextlib import contextmanager
+ import builtins
++import hashlib
+ import importlib.util
+ import json
+ import os
+@@ -425,6 +426,35 @@
+             with self.assertRaises(ValueError):
+                 self.verify()
+ 
++    def test_successful_verification_does_not_trust_changed_ancestors_on_next_call(self):
++        for directory in (self.native / "usr/share", self.environment / "lib", self.wheels):
++            with self.subTest(directory=directory):
++                self.assertEqual(self.verify()["native_member_count"], 1945)
++                with self.changed(directory, lambda path, saved: path.symlink_to(saved)):
++                    with self.assertRaises(ValueError):
++                        self.verify()
++                self.assertEqual(self.verify()["native_member_count"], 1945)
++
++    def test_failed_verification_does_not_trust_changed_input_on_next_call(self):
++        alias = self.native / "usr/lib/x86_64-linux-gnu/libpq.so"
++        with self.changed(alias, lambda path, saved: path.write_bytes(b"wrong alias")):
++            with self.assertRaises(ValueError):
++                self.verify()
++        member = self.site / "typing_extensions.py"
++        with self.changed(member, lambda path, saved: path.write_bytes(b"changed after rejected invocation")):
++            with self.assertRaisesRegex(ValueError, "hash mismatch"):
++                self.verify()
++        self.assertEqual(self.verify()["python_file_count"], 127)
++
++    def test_symlink_above_artifact_root_rejected_after_valid_verification(self):
++        self.assertEqual(self.verify()["native_member_count"], 1945)
++        with tempfile.TemporaryDirectory(prefix="candidate-parent-link-") as directory:
++            linked_parent = Path(directory) / "parent"
++            linked_parent.symlink_to(self.directory)
++            with self.assertRaisesRegex(ValueError, "Symlink ancestor"):
++                pg.verify_candidate_artifacts(linked_parent / self.native.name, self.wheels, self.environment, MANIFEST)
++        self.assertEqual(self.verify()["native_member_count"], 1945)
++
+     def test_python_symlink_ancestor_and_interpreter_substitution_rejected(self):
+         for member in (self.site / "psycopg", self.environment / "bin/python"):
+             with self.subTest(member=member), self.changed(member, lambda p, old: p.symlink_to(old)):
+@@ -499,5 +529,88 @@
+             member.chmod(mode)
+ 
+ 
++class ArtifactPathBoundaries(unittest.TestCase):
++    def test_reused_reader_checks_new_paths_and_rechecks_leaf_state(self):
++        reader = pg._ArtifactReader()
++        with tempfile.TemporaryDirectory(prefix="artifact-reader-") as directory:
++            root = Path(directory)
++            (root / "first/same").mkdir(parents=True)
++            (root / "second").mkdir()
++            path = root / "first/same/value"
++            path.write_bytes(b"valid")
++            path.chmod(0o600)
++            expected = hashlib.sha256(b"valid").hexdigest()
++            self.assertEqual(reader.read(path, expected, 5, 0o600), b"valid")
++            (root / "second/same").symlink_to(root / "first/same")
++            with self.assertRaisesRegex(ValueError, "Symlink ancestor"):
++                reader.read(root / "second/same/value", expected, 5, 0o600)
++            (root / "first/unseen").symlink_to(root / "first/same")
++            with self.assertRaisesRegex(ValueError, "Symlink ancestor"):
++                reader.read(root / "first/unseen/value", expected, 5, 0o600)
++            for name in ("", ".", "..", "../same/value", "/absolute"):
++                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Unsafe artifact member"):
++                    reader.member(root / "first", name)
++            path.write_bytes(b"wrong")
++            with self.assertRaisesRegex(ValueError, "hash mismatch"):
++                reader.read(path, expected, 5, 0o600)
++            path.write_bytes(b"valid")
++            with self.assertRaisesRegex(ValueError, "bounded regular file"):
++                reader.read(path, expected, 4, 0o600)
++            path.chmod(0o644)
++            with self.assertRaisesRegex(ValueError, "mode mismatch"):
++                reader.read(path, expected, 5, 0o600)
++            path.unlink()
++            os.mkfifo(path, 0o600)
++            with self.assertRaisesRegex(ValueError, "safe regular file"):
++                reader.read(path, expected, 5, 0o600)
++            path.unlink()
++            path.write_bytes(b"valid")
++            path.chmod(0o600)
++            self.assertEqual(reader.read(path, expected, 5, 0o600), b"valid")
++
++    def test_distinct_roots_unseen_siblings_and_unsafe_names(self):
++        with tempfile.TemporaryDirectory(prefix="artifact-paths-") as directory:
++            root = Path(directory)
++            first, second = root / "first", root / "second"
++            (first / "same").mkdir(parents=True)
++            second.mkdir()
++            (first / "same/value").write_bytes(b"valid")
++            expected = hashlib.sha256(b"valid").hexdigest()
++            self.assertEqual(pg.strict_bytes(first / "same/value", expected, 5), b"valid")
++            (second / "same").symlink_to(first / "same")
++            with self.assertRaisesRegex(ValueError, "Symlink ancestor"):
++                pg.strict_bytes(second / "same/value", expected, 5)
++            (first / "unseen").symlink_to(first / "same")
++            with self.assertRaisesRegex(ValueError, "Symlink ancestor"):
++                pg.strict_bytes(first / "unseen/value", expected, 5)
++            for name in ("", ".", "..", "../same/value", "/absolute"):
++                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Unsafe artifact member"):
++                    pg.checked_member(first, name)
++            self.assertEqual(pg.strict_bytes(first / "same/value", expected, 5), b"valid")
++
++    def test_leaf_mutations_and_restoration_after_success(self):
++        with tempfile.TemporaryDirectory(prefix="artifact-leaves-") as directory:
++            path = Path(directory) / "value"
++            path.write_bytes(b"valid")
++            path.chmod(0o600)
++            expected = hashlib.sha256(b"valid").hexdigest()
++            self.assertEqual(pg.strict_bytes(path, expected, 5, 0o600), b"valid")
++            path.write_bytes(b"wrong")
++            with self.assertRaisesRegex(ValueError, "hash mismatch"):
++                pg.strict_bytes(path, expected, 5, 0o600)
++            path.write_bytes(b"valid")
++            path.chmod(0o644)
++            with self.assertRaisesRegex(ValueError, "mode mismatch"):
++                pg.strict_bytes(path, expected, 5, 0o600)
++            path.unlink()
++            os.mkfifo(path, 0o600)
++            with self.assertRaisesRegex(ValueError, "safe regular file"):
++                pg.strict_bytes(path, expected, 5, 0o600)
++            path.unlink()
++            path.write_bytes(b"valid")
++            path.chmod(0o600)
++            self.assertEqual(pg.strict_bytes(path, expected, 5, 0o600), b"valid")
++
++
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)

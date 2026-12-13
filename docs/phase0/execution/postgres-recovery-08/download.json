@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-13T19:35:21.882278+00:00",
+  "manifest_sha256": "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9",
+  "results": [
+    {
+      "package": "libpq5",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261205T000000Z/pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "expected_bytes": 151262,
+      "expected_sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+      "status": 200,
+      "bytes": 151262,
+      "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+      "verified": true,
+      "path": "/tmp/raggard-pg-recovery-08/archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb"
+    },
+    {
+      "package": "postgresql-16",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261205T000000Z/pool/main/p/postgresql-16/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "expected_bytes": 15610426,
+      "expected_sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+      "status": 200,
+      "bytes": 15610426,
+      "sha256": "d60ae76fb862cd4cca7bfdcdcdcc271c5e1d75f6b7915305ce2d962735a4b666",
+      "verified": true,
+      "path": "/tmp/raggard-pg-recovery-08/archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+    },
+    {
+      "package": "postgresql-client-16",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261205T000000Z/pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "expected_bytes": 1301302,
+      "expected_sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+      "status": 200,
+      "bytes": 1301302,
+      "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+      "verified": true,
+      "path": "/tmp/raggard-pg-recovery-08/archives/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb"
+    }
+  ],
+  "scope": "Download and exact size/hash verification only. No extraction or native execution."
+}

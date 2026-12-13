@@ -1,0 +1,116 @@
+{
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "bytes": 6740,
+      "sha256": "c67f870b7486dfd140c4e298ed34ad7d2dcf10d7fa61ef792c100846e40d2ae9"
+    },
+    {
+      "path": "assess.py",
+      "bytes": 9087,
+      "sha256": "8abd89ddfa1c5eeec23e0f890dce05e5c27b25b3374d56b1e12f3d92caaf45a1"
+    },
+    {
+      "path": "assessment.json",
+      "bytes": 99394,
+      "sha256": "40d083d3243f6a2016679fc75fbfd7cbb709747527c840f4c2705975f1168618"
+    },
+    {
+      "path": "closure.json",
+      "bytes": 20306,
+      "sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7"
+    },
+    {
+      "path": "design.md",
+      "bytes": 3133,
+      "sha256": "976e619158d2a08d51f60765d8890f19123c8948a919d297762f6f8facb2930e"
+    },
+    {
+      "path": "inspect_installed.py",
+      "bytes": 12803,
+      "sha256": "065b6e0ce8017ae8a94ee492d79692eec874307d9dcb9709469dbbf7b9a29851"
+    },
+    {
+      "path": "installed-snapshot.json",
+      "bytes": 801168,
+      "sha256": "a27f362c48b1cca3ce14130ddbe5271570e0417972f863b45567b116887987e2"
+    },
+    {
+      "path": "repo-search.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "repo-search.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reviewer/review.md",
+      "bytes": 2260,
+      "sha256": "ea0a47b3640964c64c1dd902dd09d79c80dd8370d3bd83ca22808cd67fed2a53"
+    },
+    {
+      "path": "reviewer/verification.json",
+      "bytes": 1561,
+      "sha256": "8b55439a388e58f1e90214e4e8c6c682719b1825dfe83a6a3877d9b5e80f32aa"
+    },
+    {
+      "path": "reviewer/verify.py",
+      "bytes": 9587,
+      "sha256": "023140c4c7720c1a7872c17f64b218fa56e13f9e55f47a8e21ac078280ecdeeb"
+    },
+    {
+      "path": "task.json",
+      "bytes": 1364,
+      "sha256": "bfaaa2278798320101fc1857fdd5a333e689d1e3b112e483fd45c135029fe97c"
+    },
+    {
+      "path": "wheel-search.stderr",
+      "bytes": 1534,
+      "sha256": "a0da66b71f347b6e0c15d6ed71f099c7d702afff9eb18f32ab104a3c53228f0e"
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "eval/manifests/postgresql-namespace-candidate.json",
+      "sha256": "2287c1b7c544e49680564565ad5ab2a08128ba58922d9ab8f630cea98248e686"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/historical_tests.py",
+      "sha256": "864465fc9436b8de0e026f7ac0011c654c35e16d8f488e994404f882f7b4932f"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/qualify.py",
+      "sha256": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/restore_history.py",
+      "sha256": "5fdc5e9af22d5b0d9392aa59bd0ecf347ce69ad72c1b98787e7d68793c3bedc1"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_candidate.py",
+      "sha256": "cad3232a75b488f2829a19478d5919fbacb1ff58b8cafe54d18b869ed341a924"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_historical_tests.py",
+      "sha256": "5419dff9f416696338ad11e3b0029fe10fec879d04482c4401cd9c3750e27405"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_interruption.py",
+      "sha256": "03ceedba9fcad550b42427c2927dd9d4d67840ffcd81a85b1b573f052b3641a4"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_qualify.py",
+      "sha256": "410bcc34d551ba9f48aaea331ee226de49ff9e2bbe385302cc51c795da2b44db"
+    },
+    {
+      "path": "evaluation/dependencies/postgres_controls/test_restore_history.py",
+      "sha256": "be02eff0cc8cde3ed1b55949358838b627e5de42ac502a21b5777211b50fc8e2"
+    },
+    {
+      "path": "evaluation/dependencies/test_postgres_namespace.py",
+      "sha256": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9"
+    }
+  ]
+}

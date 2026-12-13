@@ -1,0 +1,46 @@
+{
+  "id": "RG-P0-PG-RESTORE-09",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-RECOVERY-08"
+  ],
+  "status": "complete",
+  "scope": [
+    "Implement reviewed data-only historical archive restoration correction",
+    "Verify synthetic containment cases before lead-run exact artifact restoration"
+  ],
+  "non_goals": [
+    "Historical test launcher or driver/native/server execution",
+    "Changing historical pins, CVE disposition, production or phase acceptance",
+    "Downloads, upgrades, pushes, merges, deployment or publishing"
+  ],
+  "ownership": "restore_worker exclusively owns restore_history.py, test_restore_history.py, this task/plan and active STATUS entry; lead integrates after freeze; reviewers read-only",
+  "acceptance_criteria": [
+    "All three original archive hashes and sizes checked before decoding",
+    "Combined member/link inventory rejects escapes, cycles, unsupported types, unsafe ancestors and conflicts",
+    "Safe internal parent-relative and dangling documentation links preserved",
+    "Exclusive staging, exact content/type/link verification, approved alias and preservation before non-overwriting promotion",
+    "Actual test commands and results retained; no broader acceptance inferred"
+  ],
+  "verification_commands": [
+    "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S evaluation/dependencies/postgres_controls/test_restore_history.py",
+    "Lead-reviewed exact restoration CLI after independent review"
+  ],
+  "completion_evidence": [
+    "worker/red.log",
+    "worker/green-final.log",
+    "baseline.json",
+    "restoration.json",
+    "wheels.json",
+    "reviewer/actual-restoration.json",
+    "reviewer/review.md",
+    "REPORT.md"
+  ]
+}

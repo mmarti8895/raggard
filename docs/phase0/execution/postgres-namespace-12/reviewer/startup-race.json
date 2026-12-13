@@ -1,0 +1,16 @@
+{
+  "finding": "Early-start interruption falsely reports owned_process_absent when no binding or pidfile exists",
+  "scope": "Synthetic lifecycle simulation using unchanged qualify control flow. No selected dependency/native/server execution.",
+  "exit_code": 143,
+  "status": "interrupted",
+  "shutdown": {
+    "pidfile_absent": true,
+    "postgres_socket_absent": true,
+    "owned_process_absent": true,
+    "forced_kill_absent": true
+  },
+  "simulated_detached_postmaster_pid": 3,
+  "simulated_detached_postmaster_alive_at_cleanup_acceptance": true,
+  "original_evidence": "/tmp/raggard-resume-02/pgdg16-namespace-review-start-race-2/evidence.json",
+  "synthetic_process_exited": true
+}

@@ -1,0 +1,105 @@
+{
+  "changeName": "rg-p0-deps",
+  "changeDir": "/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": "/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/proposal.md",
+    "specs": "/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/specs/**/*.md",
+    "design": "/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/design.md",
+    "tasks": "/home/mars/Desktop/projects/raggard/openspec/changes/rg-p0-deps/tasks.md"
+  },
+  "progress": {
+    "total": 17,
+    "complete": 4,
+    "remaining": 13
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Reconcile the current Git state, architecture approval, canonical RG-P0-DEPS record and resume-05 source/evidence hashes. Record preserved historical results, later intentional edits and missing temporary inputs without rerunning unchanged experiments.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "2.1 Produce the remaining asset coverage matrix from existing inventories. Identify exact native, vendored, runtime, model and image artifacts, missing inputs and bounded follow-up ownership. Preserve the reviewed 71-component Python SBOM as partial coverage.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.2 Resolve the retained PostgreSQL server's CVE-2026-6460 disposition using authoritative exact-version evidence or reviewed fix-to-binary provenance. Leave this item pending if that evidence remains unavailable. Do not upgrade or choose a replacement implicitly.",
+      "done": false
+    },
+    {
+      "id": "4",
+      "description": "2.3 Resolve sqlite-vec wheel notice and distribution obligations for the exact retained artifact with independent license review. Retain source correspondence separately from artifact acceptance.",
+      "done": false
+    },
+    {
+      "id": "5",
+      "description": "2.4 Resolve the selected native-library notice and advisory gaps from the matrix, including unsupported derivative builds and missing optional LLVM identity where applicable. Keep binary applicability, source conflicts and unmeasured runtime linkage explicit.",
+      "done": false
+    },
+    {
+      "id": "6",
+      "description": "2.5 For candidate runtime, model and image assets identified in 2.1, complete their exact license, notice, SBOM and advisory evidence before 5.1 freezes the selection. Record additional bounded tasks for any uncovered asset before claiming closure.",
+      "done": false
+    },
+    {
+      "id": "7",
+      "description": "3.1 Review the remaining DiskCache caller-reachability and containment gaps against the recorded host rejection. Define an executable, permitted qualification scope without retrying blocked work through another tool. Retain disabled caching and recursion while unresolved.",
+      "done": false
+    },
+    {
+      "id": "8",
+      "description": "3.2 After the required execution environment is available, verify the accepted worker isolation and resource controls with permitted and denied behavioral cases, independent review and cleanup evidence. Leave this item pending if a required control cannot be satisfied.",
+      "done": false
+    },
+    {
+      "id": "9",
+      "description": "3.3 Define and execute the remaining exact PostgreSQL driver, pool and index contract cases with verified inputs. Reuse valid namespace, reset, cancellation and preparation receipts. Record new behavior tests, findings, resolutions and relevant regressions.",
+      "done": false
+    },
+    {
+      "id": "10",
+      "description": "3.4 Reconcile MCP audience verification, DSPy provenance, Singer/jsonschema compatibility, LangGraph checkpoint versions and Graphiti isolation against prior evidence. Retain passing checks, isolate unresolved selected paths, and verify only the missing or changed cases before acceptance.",
+      "done": false
+    },
+    {
+      "id": "11",
+      "description": "4.1 Update the selected candidates' maintenance and issue-response evidence using dated primary sources. Record abandonment and migration risks separately from popularity or commit counts.",
+      "done": true
+    },
+    {
+      "id": "12",
+      "description": "4.2 Verify outstanding replacement and portability contracts for the selected dependencies using bounded synthetic fixtures. Document failures and migration costs before the acceptance review.",
+      "done": false
+    },
+    {
+      "id": "13",
+      "description": "5.1 Freeze permitted model, embedding, runtime and common-corpus identities only after their artifact and policy checks. Obtain actual Raggard billing confirmation before any new sign-in or model prompt. Keep paid evaluation at $0 and reconcile the stopped, revoked OAuth attempt before defining the next test.",
+      "done": false
+    },
+    {
+      "id": "14",
+      "description": "5.2 Record a qualifying reference host and approved connection method, or an explicitly approved protocol revision. Keep all current-host measurements labeled local development evidence.",
+      "done": false
+    },
+    {
+      "id": "15",
+      "description": "5.3 Record the admin budget UI and stored/transmitted-data encryption intake against existing requirements. Identify the reviewed contract or approval work needed before production without editing approved requirements silently.",
+      "done": true
+    },
+    {
+      "id": "16",
+      "description": "6.1 Obtain independent review of complete selected-artifact coverage, security dispositions, licenses, compatibility and replacement evidence. Resolve findings and run the affected regression checks. Keep this item pending while any required acceptance evidence remains missing.",
+      "done": false
+    },
+    {
+      "id": "17",
+      "description": "6.2 Update the canonical backlog, STATUS, traceability and decision trail with exact results and review evidence. Reconcile this checklist, validate OpenSpec and planning consistency, and report whether RG-P0-DEPS acceptance actually passes. Do not start downstream tasks or open RG-GATE-IMPLEMENT on artifact completeness alone.",
+      "done": false
+    }
+  ],
+  "state": "ready",
+  "instruction": "Read context files, work through pending tasks, mark complete as you go.\nPause if you hit blockers or need clarification."
+}

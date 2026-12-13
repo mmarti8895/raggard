@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-12-13T19:37:34.686064+00:00",
+  "archive_members": [
+    {
+      "archive": "libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "member": "./usr/lib/x86_64-linux-gnu/libpq.so.5",
+      "kind": "symlink",
+      "target": "libpq.so.5.16",
+      "mode": "0o777"
+    },
+    {
+      "archive": "postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "member": "./usr/share/doc/postgresql-16/README.Debian.gz",
+      "kind": "symlink",
+      "target": "../postgresql-common/README.Debian.gz",
+      "mode": "0o777"
+    },
+    {
+      "archive": "postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+      "member": "./usr/share/doc/postgresql-16/changelog.Debian.gz",
+      "kind": "symlink",
+      "target": "../postgresql-client-16/changelog.Debian.gz",
+      "mode": "0o777"
+    }
+  ],
+  "current_non_directory_members": [
+    "native-archives/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+    "native-archives/postgresql-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+    "native-root/usr/share/doc/libpq5/copyright",
+    "native-root/usr/share/doc/libpq5/changelog.Debian.gz",
+    "native-root/usr/lib/x86_64-linux-gnu/libpq.so.5.16",
+    "native-root/usr/lib/x86_64-linux-gnu/libpq.so.5"
+  ],
+  "scope": "Read-only diagnosis of failed extraction assertion. No files extracted or dependencies loaded."
+}

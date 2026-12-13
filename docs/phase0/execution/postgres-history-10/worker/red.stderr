@@ -1,0 +1,58 @@
+test_actual_audit_hook_keeps_caught_violation_fatal_without_execution (__main__.GuardBehavior.test_actual_audit_hook_keeps_caught_violation_fatal_without_execution) ... ok
+test_all_exact_archive_reads_permitted (__main__.GuardBehavior.test_all_exact_archive_reads_permitted) ... ERROR
+test_altered_templates_aliases_wrappers_and_environment_denied (__main__.GuardBehavior.test_altered_templates_aliases_wrappers_and_environment_denied) ... ok
+test_direct_process_routes_denied (__main__.GuardBehavior.test_direct_process_routes_denied) ... ok
+test_discovery_and_sentinel_templates_permitted_only_after_verification (__main__.GuardBehavior.test_discovery_and_sentinel_templates_permitted_only_after_verification) ... ERROR
+test_gcc_output_must_be_observed_exclusive_tempfile (__main__.GuardBehavior.test_gcc_output_must_be_observed_exclusive_tempfile) ... ERROR
+test_malformed_audit_arguments_fail_closed (__main__.GuardBehavior.test_malformed_audit_arguments_fail_closed) ... ok
+test_negative_dependencies_and_libraries_denied (__main__.GuardBehavior.test_negative_dependencies_and_libraries_denied) ... ok
+test_positive_exact_library_and_host_libc_only_after_activation (__main__.GuardBehavior.test_positive_exact_library_and_host_libc_only_after_activation) ... ERROR
+
+======================================================================
+ERROR: test_all_exact_archive_reads_permitted (__main__.GuardBehavior.test_all_exact_archive_reads_permitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-history-10/implementation/test_historical_tests.py", line 27, in test_all_exact_archive_reads_permitted
+    self.event(g, ['/usr/bin/dpkg-deb', '--fsys-tarfile', archive], h.ARCHIVE_ENV)
+  File "/tmp/raggard-pg-history-10/implementation/test_historical_tests.py", line 22, in event
+    guard('subprocess.Popen', (executable or argv[0], argv, cwd, env))
+  File "/tmp/raggard-pg-history-10/implementation/historical_tests.py", line 18, in __call__
+    raise GuardViolation(event)
+historical_tests.GuardViolation: subprocess.Popen
+
+======================================================================
+ERROR: test_discovery_and_sentinel_templates_permitted_only_after_verification (__main__.GuardBehavior.test_discovery_and_sentinel_templates_permitted_only_after_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-history-10/implementation/test_historical_tests.py", line 43, in test_discovery_and_sentinel_templates_permitted_only_after_verification
+    self.event(g, ['/sbin/ldconfig', '-p'], {'LC_ALL': 'C', 'LANG': 'C'})
+  File "/tmp/raggard-pg-history-10/implementation/test_historical_tests.py", line 22, in event
+    guard('subprocess.Popen', (executable or argv[0], argv, cwd, env))
+  File "/tmp/raggard-pg-history-10/implementation/historical_tests.py", line 18, in __call__
+    raise GuardViolation(event)
+historical_tests.GuardViolation: subprocess.Popen
+
+======================================================================
+ERROR: test_gcc_output_must_be_observed_exclusive_tempfile (__main__.GuardBehavior.test_gcc_output_must_be_observed_exclusive_tempfile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-history-10/implementation/test_historical_tests.py", line 60, in test_gcc_output_must_be_observed_exclusive_tempfile
+    g('tempfile.mkstemp', (output,))
+  File "/tmp/raggard-pg-history-10/implementation/historical_tests.py", line 18, in __call__
+    raise GuardViolation(event)
+historical_tests.GuardViolation: tempfile.mkstemp
+
+======================================================================
+ERROR: test_positive_exact_library_and_host_libc_only_after_activation (__main__.GuardBehavior.test_positive_exact_library_and_host_libc_only_after_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-history-10/implementation/test_historical_tests.py", line 114, in test_positive_exact_library_and_host_libc_only_after_activation
+    g('ctypes.dlopen', (name,))
+  File "/tmp/raggard-pg-history-10/implementation/historical_tests.py", line 18, in __call__
+    raise GuardViolation(event)
+historical_tests.GuardViolation: ctypes.dlopen
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.030s
+
+FAILED (errors=4)

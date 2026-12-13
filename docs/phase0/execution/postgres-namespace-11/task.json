@@ -1,0 +1,43 @@
+{
+  "id": "RG-P0-PG-NAMESPACE-11",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-HISTORY-10"
+  ],
+  "status": "complete",
+  "scope": [
+    "Authenticate selected wheel metadata and derive exact Linux CPython 3.12 namespace closure",
+    "Inventory retained exact artifacts and identify prerequisites for candidate namespace contract"
+  ],
+  "non_goals": [
+    "Unreviewed namespace execution",
+    "Change three-wheel profile or historical expected cases",
+    "Dependency adoption, new models, paid calls or publication"
+  ],
+  "ownership": "Lead owns repository evidence; native explorer owns read-only analysis and temporary receipts",
+  "acceptance_criteria": [
+    "Referenced hashes match preserved selection and lock",
+    "Markers and extras explicitly evaluated for target environment",
+    "Selected versions and artifact hashes match lock",
+    "Missing inputs and contract work recorded without acceptance claims"
+  ],
+  "verification_commands": [
+    "Recorded read-only metadata closure and artifact inventory script"
+  ],
+  "completion_evidence": [
+    "assessment.json",
+    "closure.json",
+    "installed-snapshot.json",
+    "reviewer/review.md",
+    "reviewer/verification.json",
+    "design.md",
+    "REPORT.md"
+  ]
+}

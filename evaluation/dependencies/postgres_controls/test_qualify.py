@@ -150,7 +150,7 @@ class ProvenanceBoundary(unittest.TestCase):
                 original = path.read_bytes()
                 path.write_bytes(bytes([original[0] ^ 1]) + original[1:])
                 try:
-                    args = SimpleNamespace(native_root=native, native_manifest=manifest, evidence_dir=directory / f"evidence-{index}")
+                    args = SimpleNamespace(profile="historical16.15", native_root=native, native_manifest=manifest, evidence_dir=directory / f"evidence-{index}")
                     with patch.object(pg, "process", sentinel):
                         self.assertEqual(pg.qualify(args), 2)
                     report = json.loads((args.evidence_dir / "evidence.json").read_text())
@@ -181,7 +181,7 @@ class ProvenanceBoundary(unittest.TestCase):
                    for name in ("libpq5", "postgresql-16", "postgresql-client-16")]
         manifest = directory / "manifest.json"
         manifest.write_text(json.dumps({"records": records}))
-        args = SimpleNamespace(native_root=Path("/tmp/raggard-resume-02/native-root"), native_manifest=manifest,
+        args = SimpleNamespace(profile="historical16.15", native_root=Path("/tmp/raggard-resume-02/native-root"), native_manifest=manifest,
                                evidence_dir=directory / "evidence")
         reached = []
         def sentinel(command, env, output, name, timeout):
@@ -194,7 +194,7 @@ class ProvenanceBoundary(unittest.TestCase):
 
     def test_retained_profile_reaches_initdb_sentinel(self):
         directory = Path(tempfile.mkdtemp(prefix="identity-positive-", dir="/tmp/raggard-resume-05/pg-lab"))
-        args = SimpleNamespace(native_root=Path("/tmp/raggard-resume-02/native-root"),
+        args = SimpleNamespace(profile="historical16.15", native_root=Path("/tmp/raggard-resume-02/native-root"),
                                native_manifest=Path(__file__).resolve().parents[3] / "docs/phase0/execution/resume-02/native-artifacts.json",
                                evidence_dir=directory / "evidence")
         reached = []

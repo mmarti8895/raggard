@@ -1,0 +1,50 @@
+test_cleanup_requires_observed_child_and_server_with_no_fallback (__main__.InterruptionAcceptance.test_cleanup_requires_observed_child_and_server_with_no_fallback) ... ok
+test_bootstrap_import_guard_is_sticky (__main__.NamespaceBoundary.test_bootstrap_import_guard_is_sticky) ... ok
+test_changed_missing_extra_and_fifo_snapshot_members_fail (__main__.NamespaceBoundary.test_changed_missing_extra_and_fifo_snapshot_members_fail) ... ok
+test_exact_snapshot_includes_inert_lock_and_literal_link (__main__.NamespaceBoundary.test_exact_snapshot_includes_inert_lock_and_literal_link) ... ok
+test_result_requires_all_128_cases_and_schemas (__main__.NamespaceBoundary.test_result_requires_all_128_cases_and_schemas) ... ok
+test_run_paths_cannot_escape_or_use_other_socket_contract (__main__.NamespaceBoundary.test_run_paths_cannot_escape_or_use_other_socket_contract) ... ok
+test_snapshot_cannot_grant_unbound_wheel_bytes (__main__.NamespaceBoundary.test_snapshot_cannot_grant_unbound_wheel_bytes) ... ok
+test_snapshot_symlink_ancestor_rejected (__main__.NamespaceBoundary.test_snapshot_symlink_ancestor_rejected) ... ok
+test_wheel_body_and_script_mapping_match_without_execution (__main__.NamespaceBoundary.test_wheel_body_and_script_mapping_match_without_execution) ... ok
+test_clean_interruption_keeps_signal_exit_after_observed_teardown (__main__.ParentCleanupAcceptance.test_clean_interruption_keeps_signal_exit_after_observed_teardown) ... ok
+test_interrupted_parent_fails_cleanup_error_after_attempting_server_stop (__main__.ParentCleanupAcceptance.test_interrupted_parent_fails_cleanup_error_after_attempting_server_stop) ... FAIL
+test_interrupted_parent_requires_matrix_group_absence (__main__.ParentCleanupAcceptance.test_interrupted_parent_requires_matrix_group_absence) ... FAIL
+test_ignored_termination_forces_kill_and_cannot_pass_cleanup (__main__.SupervisorBehavior.test_ignored_termination_forces_kill_and_cannot_pass_cleanup) ... ERROR
+test_interruption_retains_signal_and_termination_receipt (__main__.SupervisorBehavior.test_interruption_retains_signal_and_termination_receipt) ... ok
+test_output_overflow_fails_with_bounded_receipt (__main__.SupervisorBehavior.test_output_overflow_fails_with_bounded_receipt) ... ok
+test_startup_reconciliation_stops_only_exact_owned_data_process (__main__.SupervisorBehavior.test_startup_reconciliation_stops_only_exact_owned_data_process) ... ok
+test_success_retains_output_and_no_escalation (__main__.SupervisorBehavior.test_success_retains_output_and_no_escalation) ... ok
+test_timeout_is_recorded_and_owned_child_exits (__main__.SupervisorBehavior.test_timeout_is_recorded_and_owned_child_exits) ... ok
+
+======================================================================
+ERROR: test_ignored_termination_forces_kill_and_cannot_pass_cleanup (__main__.SupervisorBehavior.test_ignored_termination_forces_kill_and_cannot_pass_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 244, in test_ignored_termination_forces_kill_and_cannot_pass_cleanup
+    with self.assertRaises(RuntimeError):n.successful_command(result)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/raggard-pg-namespace-12/implementation/namespace.py", line 358, in successful_command
+    raise RunInterrupted(receipt['interruption_signal'])
+namespace_entry.RunInterrupted: Interrupted by signal 15
+
+======================================================================
+FAIL: test_interrupted_parent_fails_cleanup_error_after_attempting_server_stop (__main__.ParentCleanupAcceptance.test_interrupted_parent_fails_cleanup_error_after_attempting_server_stop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 180, in test_interrupted_parent_fails_cleanup_error_after_attempting_server_stop
+    self.assertEqual(code,2)
+AssertionError: 143 != 2
+
+======================================================================
+FAIL: test_interrupted_parent_requires_matrix_group_absence (__main__.ParentCleanupAcceptance.test_interrupted_parent_requires_matrix_group_absence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-namespace-12/implementation/test_namespace.py", line 188, in test_interrupted_parent_requires_matrix_group_absence
+    self.assertEqual(code,2)
+AssertionError: 143 != 2
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.394s
+
+FAILED (failures=2, errors=1)

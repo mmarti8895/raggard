@@ -1,0 +1,50 @@
+{
+  "id": "RG-P0-PG-RECOVERY-08",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-HISTORY-07"
+  ],
+  "status": "blocked",
+  "scope": [
+    "Search local caches and alternate archival sources for hash-identical 16.15 artifacts",
+    "Verify exact sizes/hashes before data-only restoration",
+    "Design/review clean historical test entry before any driver/native loading"
+  ],
+  "non_goals": [
+    "Change historical pins or clear the CVE finding",
+    "Production/server execution",
+    "Execute maintainer scripts",
+    "Paid evaluation or publishing"
+  ],
+  "ownership": "Lead owns evidence/recovery integration. Native source researcher and security designer are read-only.",
+  "acceptance_criteria": [
+    "Recovered bytes match every historical hash and size",
+    "No native or package code loaded before verification",
+    "Historical tests count only actual reviewed executions",
+    "Unresolved sources and design requirements remain explicit"
+  ],
+  "verification_commands": [
+    "Compare recorded SHA-256 digests and byte lengths",
+    "OpenSpec strict validation and planning self-tests"
+  ],
+  "completion_evidence": [
+    "download.json",
+    "extraction-pause.json",
+    "REPORT.md",
+    "design.md",
+    "review.md",
+    "final-checks.json",
+    "post-review-checks.json"
+  ],
+  "blockers": [
+    "Temporary extractor rejects legitimate internal parent-relative documentation links; correction designed but not implemented under the user error-pause rule",
+    "Complete restoration and reviewed historical test launcher remain pending; no historical regression rerun"
+  ]
+}

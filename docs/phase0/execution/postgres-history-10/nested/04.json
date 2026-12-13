@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/historical_tests.py",
+    "--repository",
+    "/home/mars/Desktop/projects/raggard",
+    "--case",
+    "test_changed_native_members_fail_before_candidate_execution",
+    "--receipt",
+    "/tmp/raggard-pg-history-10/live-01/test_changed_native_members_fail_before_candidate_execution.json"
+  ],
+  "cases": [],
+  "commands": [],
+  "dependency_acceptance": "withheld",
+  "error": {
+    "message": "Trusted artifact hash mismatch: /tmp/raggard-resume-05/pg-lab/identity-mutation-cjolg2x7/native-root/usr/share/postgresql/16/postgres.bki",
+    "type": "ValueError"
+  },
+  "limitations": [
+    "Synthetic session markers are not RLS or authorization.",
+    "No namespace, pgvector, checkpoint durability or performance acceptance.",
+    "Resource limits are evaluation bounds, not OS isolation proof."
+  ],
+  "profile": "historical16.15",
+  "requirement_refs": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "script_sha256": "2762092f95a7f2e122a8431fff59b07afe265eecc685de96f1449f06f8415e65",
+  "shutdown": {
+    "owned_process_absent": true,
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "started_utc": "2026-12-13T20:02:17.437541+00:00",
+  "status": "setup_failure",
+  "task_id": "RG-P0-DEPS-PG-05"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "not_a_finding",
+  "scope": "Reviewer synthetic exception probe only, no native execution",
+  "observation": "During review worker added cleanup signal masking and finally-persisted process receipts. The probe injected RunInterrupted directly into group_exists, bypassing actual signal masking, and its missing-receipt assertion failed. This is not a reproduction of an OS signal on current source.",
+  "command_exit_code": 1,
+  "synthetic_child_cleanup": "Reviewer finally sent SIGKILL to its owned inert child and reaped it.",
+  "next": "Run final frozen synthetic suite; preserve original valid startup-race finding and verify its correction."
+}

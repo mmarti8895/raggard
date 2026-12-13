@@ -1,0 +1,10 @@
+SELF-TEST PASS: rejected missing requirement
+SELF-TEST PASS: rejected priority downgrade
+SELF-TEST PASS: rejected cycle
+SELF-TEST PASS: rejected unknown requirement
+SELF-TEST PASS: rejected false completion
+SELF-TEST PASS: rejected false verification
+SELF-TEST PASS: rejected invalid status
+SELF-TEST PASS: rejected approval gate bypass
+PASS: 170 requirements, 42 tasks, complete mapping, ordered acyclic dependencies, preserved PRDs, required artifacts and exact RTM
+This checker does not execute product tests or empirical dependency/platform gates.

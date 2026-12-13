@@ -1,0 +1,36 @@
+test_distinct_roots_unseen_siblings_and_unsafe_names (__main__.ArtifactPathBoundaries.test_distinct_roots_unseen_siblings_and_unsafe_names) ... ok
+test_leaf_mutations_and_restoration_after_success (__main__.ArtifactPathBoundaries.test_leaf_mutations_and_restoration_after_success) ... ok
+test_successful_verification_does_not_trust_changed_ancestors_on_next_call (__main__.CandidateArtifacts.test_successful_verification_does_not_trust_changed_ancestors_on_next_call) ... 
+  test_successful_verification_does_not_trust_changed_ancestors_on_next_call (__main__.CandidateArtifacts.test_successful_verification_does_not_trust_changed_ancestors_on_next_call) (directory=PosixPath('/tmp/candidate-provenance-3jtfm5dy/native/usr/share')) ... FAIL
+  test_successful_verification_does_not_trust_changed_ancestors_on_next_call (__main__.CandidateArtifacts.test_successful_verification_does_not_trust_changed_ancestors_on_next_call) (directory=PosixPath('/tmp/candidate-provenance-3jtfm5dy/wheels')) ... FAIL
+test_failed_verification_does_not_trust_changed_input_on_next_call (__main__.CandidateArtifacts.test_failed_verification_does_not_trust_changed_input_on_next_call) ... ok
+test_symlink_above_artifact_root_rejected_after_valid_verification (__main__.CandidateArtifacts.test_symlink_above_artifact_root_rejected_after_valid_verification) ... ok
+
+======================================================================
+FAIL: test_successful_verification_does_not_trust_changed_ancestors_on_next_call (__main__.CandidateArtifacts.test_successful_verification_does_not_trust_changed_ancestors_on_next_call) (directory=PosixPath('/tmp/candidate-provenance-3jtfm5dy/native/usr/share'))
+----------------------------------------------------------------------
+ValueError: Native directory type or mode mismatch: usr/share
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 434, in test_successful_verification_does_not_trust_changed_ancestors_on_next_call
+    with self.assertRaisesRegex(ValueError, "Symlink ancestor"):
+AssertionError: "Symlink ancestor" does not match "Native directory type or mode mismatch: usr/share"
+
+======================================================================
+FAIL: test_successful_verification_does_not_trust_changed_ancestors_on_next_call (__main__.CandidateArtifacts.test_successful_verification_does_not_trust_changed_ancestors_on_next_call) (directory=PosixPath('/tmp/candidate-provenance-3jtfm5dy/wheels'))
+----------------------------------------------------------------------
+ValueError: Artifact root must be a directory
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls/test_candidate.py", line 434, in test_successful_verification_does_not_trust_changed_ancestors_on_next_call
+    with self.assertRaisesRegex(ValueError, "Symlink ancestor"):
+AssertionError: "Symlink ancestor" does not match "Artifact root must be a directory"
+
+----------------------------------------------------------------------
+Ran 5 tests in 24.606s
+
+FAILED (failures=2)

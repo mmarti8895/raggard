@@ -1,0 +1,20 @@
+UNCHANGED verify_inputs
+UNCHANGED verified_bytes
+UNCHANGED Profile
+UNCHANGED ProfileInputs
+UNCHANGED VerifiedProfile
+UNCHANGED verify_profile
+UNCHANGED activate_profile
+UNCHANGED check_suite
+UNCHANGED process
+UNCHANGED prepared_cases
+UNCHANGED pool_cases
+UNCHANGED stalled_child
+UNCHANGED qualify
+UNCHANGED main
+UNCHANGED NATIVE_MANIFEST_SHA
+UNCHANGED CANDIDATE_LOCK_SHA
+UNCHANGED PROFILES
+UNCHANGED EXPECTED_CASES
+SYNTAX PASS qualify.py
+SYNTAX PASS test_candidate.py

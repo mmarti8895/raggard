@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import ctypes
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 import hashlib
@@ -21,6 +22,7 @@ import sys
 import tarfile
 import threading
 import time
+from types import MappingProxyType
 import zipfile
 
 
@@ -35,6 +37,62 @@ EXPECTED_CASES = {
 
 NATIVE_MANIFEST_SHA = "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9"
 CANDIDATE_LOCK_SHA = "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b"
+
+
+@dataclass(frozen=True)
+class Profile:
+    name: str
+    manifest_sha256: str
+    server_version: int
+    libpq_version: int
+    python_flags: tuple[str, ...]
+
+
+PROFILES = MappingProxyType({
+    "historical16.15": Profile("historical16.15", NATIVE_MANIFEST_SHA, 160015, 160015, ("-I", "-B")),
+    "pgdg16-alias": Profile("pgdg16-alias", "6318454b6030614ac5b79cb2644df8ec3b134e5f601e7df3d9f3484159ac6337",
+                            160016, 160016, ("-I", "-B", "-S")),
+})
+
+
+@dataclass(frozen=True)
+class ProfileInputs:
+    profile: str
+    native_root: Path
+    native_manifest: Path
+    wheel_directory: Path | None = None
+    python_environment: Path | None = None
+
+    def arguments(self) -> list[str]:
+        arguments = ["--profile", self.profile, "--native-root", str(self.native_root),
+                     "--native-manifest", str(self.native_manifest)]
+        if self.wheel_directory is not None:
+            arguments += ["--wheel-directory", str(self.wheel_directory)]
+        if self.python_environment is not None:
+            arguments += ["--python-environment", str(self.python_environment)]
+        return arguments
+
+
+@dataclass(frozen=True)
+class VerifiedProfile:
+    inputs: ProfileInputs
+    provenance: dict
+
+
+def native_environment(verified: VerifiedProfile) -> dict[str, str]:
+    if not isinstance(verified, VerifiedProfile):
+        raise TypeError("Native environment requires VerifiedProfile")
+    root = verified.inputs.native_root.resolve(strict=True)
+    return {"PATH": f"{root / 'usr/lib/postgresql/16/bin'}:/usr/bin:/bin", "LANG": "C.UTF-8",
+            "LD_LIBRARY_PATH": str(root / "usr/lib/x86_64-linux-gnu")}
+
+
+def python_process_environment(verified: VerifiedProfile) -> dict[str, str]:
+    if not isinstance(verified, VerifiedProfile):
+        raise TypeError("Python environment requires VerifiedProfile")
+    if verified.inputs.profile == "pgdg16-alias":
+        return {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8"}
+    return native_environment(verified)
 
 
 class QualificationInterrupted(BaseException):
@@ -211,6 +269,285 @@ def verify_inputs(native_root: Path, native_manifest: Path) -> dict:
                                            "wheel": str(wheel_path), "wheel_sha256": wheel_hash,
                                            "verified_package_files": len(package_paths)})
     return result
+
+
+class _ArtifactReader:
+    def __init__(self):
+        self._ancestors: set[Path] = set()
+
+    def member(self, root: Path, name: str) -> Path:
+        relative = PurePosixPath(name)
+        if relative.is_absolute() or ".." in relative.parts or not relative.parts:
+            raise ValueError("Unsafe artifact member")
+        path = root / relative
+        for ancestor in (root, *path.parents):
+            if ancestor in self._ancestors:
+                continue
+            mode = ancestor.lstat().st_mode
+            if stat.S_ISLNK(mode):
+                raise ValueError(f"Symlink ancestor is forbidden: {ancestor}")
+            if not stat.S_ISDIR(mode):
+                raise ValueError(f"Artifact ancestor must be a directory: {ancestor}")
+            self._ancestors.add(ancestor)
+        return path
+
+    def read(self, path: Path, expected: str, limit: int, mode: int | None = None) -> bytes:
+        self.member(path.parent, path.name)
+        observed = path.lstat()
+        if not stat.S_ISREG(observed.st_mode) or observed.st_mode & 0o6000:
+            raise ValueError(f"Artifact is not a safe regular file: {path}")
+        if mode is not None and stat.S_IMODE(observed.st_mode) != mode:
+            raise ValueError(f"Artifact mode mismatch: {path}")
+        return verified_bytes(path, expected, limit)
+
+
+def checked_member(root: Path, name: str) -> Path:
+    return _ArtifactReader().member(root, name)
+
+
+def strict_bytes(path: Path, expected: str, limit: int, mode: int | None = None) -> bytes:
+    return _ArtifactReader().read(path, expected, limit, mode)
+
+
+def tree_members(root: Path) -> set[str]:
+    checked_member(root.parent, root.name)
+    if not stat.S_ISDIR(root.lstat().st_mode):
+        raise ValueError("Artifact root must be a directory")
+    result = set()
+    for path in root.rglob("*"):
+        mode = path.lstat().st_mode
+        if mode & 0o6000:
+            raise ValueError(f"Set-id artifact member: {path}")
+        if not stat.S_ISDIR(mode):
+            result.add(path.relative_to(root).as_posix())
+    return result
+
+
+def candidate_manifest(path: Path) -> dict:
+    raw = strict_bytes(path, PROFILES["pgdg16-alias"].manifest_sha256, 128 * 1024)
+    manifest = json.loads(raw)
+    repository = Path(__file__).resolve().parents[3]
+    base_reference = manifest["base_preparation"]
+    base = json.loads(strict_bytes(repository / base_reference["path"], base_reference["sha256"], 128 * 1024))
+    if (manifest["profile"] != "pgdg16-alias" or manifest["packages"] != base["packages"]
+            or manifest["installed_base_files"] != base["installation"]["files"]
+            or manifest["server_version_num"] != 160016 or manifest["libpq_version_num"] != 160016
+            or manifest["expected_non_directory_members"] != 1945
+            or manifest["extra_members"] != [{"path": "usr/lib/x86_64-linux-gnu/libpq.so", "symlink": "libpq.so.5"}]):
+        raise ValueError("Unsupported candidate profile contract")
+    return manifest
+
+
+def candidate_snapshot(manifest: dict) -> dict:
+    repository = Path(__file__).resolve().parents[3]
+    reference = manifest["python"]["environment_snapshot"]
+    snapshot = json.loads(strict_bytes(repository / reference["path"], reference["sha256"], 128 * 1024))
+    strict_bytes(Path(snapshot["interpreter_path"]), snapshot["interpreter_sha256"], 32 * 1024 * 1024, 0o755)
+    return snapshot
+
+
+def profile_command(inputs: ProfileInputs, executable: Path | None = None) -> list[str]:
+    profile = PROFILES[inputs.profile]
+    selected = str(executable) if executable is not None else sys.executable
+    if inputs.profile == "pgdg16-alias":
+        manifest = candidate_manifest(inputs.native_manifest)
+        python = manifest["python"]
+        environment = Path(python["executable"]).parent.parent
+        repository = Path(__file__).resolve().parents[3]
+        if (inputs.native_root != repository / manifest["native_root"]
+                or inputs.wheel_directory != Path(python["wheel_directory"])
+                or inputs.python_environment != environment):
+            raise ValueError("Candidate native, wheel or environment path is not the exact bound lexical path")
+        snapshot = candidate_snapshot(manifest)
+        selected = snapshot["interpreter_path"]
+        if (not sys.flags.isolated or not sys.flags.no_site or not sys.flags.dont_write_bytecode
+                or sys.executable != selected or list(sys.version_info[:2]) != python["major_minor"]
+                or executable is not None and str(executable) != selected):
+            raise ValueError("Candidate startup requires the trusted host interpreter with -I -B -S")
+    return [selected, *profile.python_flags, str(Path(__file__).resolve()), *inputs.arguments()]
+
+
+def verify_candidate_artifacts(native_root: Path, wheels: Path, environment: Path, native_manifest: Path) -> dict:
+    """Authenticate bytes without importing packages; roots may be isolated fixture copies."""
+    reader = _ArtifactReader()
+    manifest = candidate_manifest(native_manifest)
+    repository = Path(__file__).resolve().parents[3]
+    inventory_reference = manifest["installed_base_files"]
+    inventory = json.loads(reader.read(repository / inventory_reference["path"], inventory_reference["sha256"], 1024 * 1024))
+    expected_inventory = {item["path"]: item for item in inventory}
+    members, directories = {}, {}
+    for record in manifest["packages"]:
+        archive = Path(record["archive_path"])
+        raw = reader.read(archive, record["sha256"], 32 * 1024 * 1024)
+        if len(raw) != record["bytes"]:
+            raise ValueError("Native archive size mismatch")
+        decoded = subprocess.run(["/usr/bin/dpkg-deb", "--fsys-tarfile", str(archive)],
+                                 env={"PATH": "/usr/bin:/bin", "LANG": "C"},
+                                 capture_output=True, check=True, timeout=10).stdout
+        with tarfile.open(fileobj=io.BytesIO(decoded)) as package:
+            for member in package:
+                relative = PurePosixPath(member.name)
+                if member.name in (".", "./") and member.isdir():
+                    continue
+                path = reader.member(native_root, member.name)
+                key = relative.as_posix()
+                if member.mode & 0o6000:
+                    raise ValueError("Set-id archive member")
+                if member.isdir():
+                    if not stat.S_ISDIR(path.lstat().st_mode) or stat.S_IMODE(path.lstat().st_mode) != member.mode:
+                        raise ValueError(f"Native directory type or mode mismatch: {key}")
+                    directories[key] = member.mode
+                    continue
+                if member.issym():
+                    if (not path.is_symlink() or os.readlink(path) != member.linkname
+                            or stat.S_IMODE(path.lstat().st_mode) != member.mode
+                            or not path.resolve().is_relative_to(native_root.resolve())):
+                        raise ValueError(f"Native symlink mismatch or escape: {key}")
+                    binding = {"path": key, "symlink": member.linkname}
+                elif member.isfile():
+                    expected = hashlib.sha256(package.extractfile(member).read()).hexdigest()
+                    installed = reader.read(path, expected, 64 * 1024 * 1024, member.mode)
+                    if len(installed) != member.size:
+                        raise ValueError(f"Native file size mismatch: {key}")
+                    binding = {"path": key, "sha256": expected}
+                else:
+                    raise ValueError("Unsupported native archive member type")
+                if key in members and members[key] != binding:
+                    raise ValueError("Conflicting native archive members")
+                members[key] = binding
+    if len(members) != 1944 or members != expected_inventory:
+        raise ValueError("Native archives differ from pinned base inventory")
+    alias_name = "usr/lib/x86_64-linux-gnu/libpq.so"
+    alias = reader.member(native_root, alias_name)
+    if not alias.is_symlink() or os.readlink(alias) != "libpq.so.5" or stat.S_IMODE(alias.lstat().st_mode) != 0o777:
+        raise ValueError("Unexpected libpq linker-name alias")
+    if alias.resolve(strict=True) != native_root / manifest["libpq_relative_path"]:
+        raise ValueError("Alias does not resolve to the candidate libpq")
+    if tree_members(native_root) != set(members) | {alias_name}:
+        raise ValueError("Unbound native members")
+    actual_directories = {p.relative_to(native_root).as_posix() for p in native_root.rglob("*") if stat.S_ISDIR(p.lstat().st_mode)}
+    if actual_directories != set(directories):
+        raise ValueError("Unbound native directories")
+
+    python = manifest["python"]
+    lock_reference = python["candidate_lock"]
+    if lock_reference["sha256"] != CANDIDATE_LOCK_SHA:
+        raise ValueError("Candidate lock identity mismatch")
+    lock = reader.read(repository / lock_reference["path"], CANDIDATE_LOCK_SHA, 1024 * 1024).decode().replace("\\\n", " ")
+    snapshot_reference = python["environment_snapshot"]
+    snapshot = candidate_snapshot(manifest)
+    for member in tree_members(environment):
+        name = PurePosixPath(member).name
+        if name.endswith("._pth") or name.startswith(("sitecustomize.", "usercustomize.")):
+            raise ValueError(f"Environment startup override is forbidden: {member}")
+    site_relative = Path(python["site_packages"]).relative_to(snapshot["environment"])
+    site = reader.member(environment, site_relative.as_posix())
+    expected_site = set()
+    for record in snapshot["files"]:
+        path = reader.member(environment, record["path"])
+        raw = reader.read(path, record["sha256"], 2 * 1024 * 1024, 0o664)
+        if len(raw) != record["bytes"]:
+            raise ValueError("Installed Python file size mismatch")
+        expected_site.add(path.relative_to(site).as_posix())
+    if len(expected_site) != 127 or tree_members(site) != expected_site:
+        raise ValueError("Unbound installed Python files")
+    expected_site_directories = {str(parent) for name in expected_site for parent in PurePosixPath(name).parents if str(parent) != "."}
+    actual_site_directories = {p.relative_to(site).as_posix() for p in site.rglob("*") if stat.S_ISDIR(p.lstat().st_mode)}
+    if actual_site_directories != expected_site_directories:
+        raise ValueError("Unbound installed Python directories")
+    config = snapshot["pyvenv_config"].encode()
+    reader.read(environment / "pyvenv.cfg", hashlib.sha256(config).hexdigest(), 4096, 0o664)
+    executable = reader.member(environment, "bin/python")
+    if not executable.is_symlink() or os.readlink(executable) != "/usr/bin/python3":
+        raise ValueError("Unexpected environment interpreter link")
+    if executable.resolve(strict=True) != Path(snapshot["interpreter_path"]):
+        raise ValueError("Unexpected environment interpreter target")
+    expected_wheels = {record["filename"] for record in python["packages"]}
+    if tree_members(wheels) != expected_wheels:
+        raise ValueError("Unbound wheel directory members")
+    python_packages = []
+    for record in python["packages"]:
+        entries = [line for line in lock.splitlines() if line.startswith(f"{record['name']}=={record['version']} ")]
+        if len(entries) != 1 or record["sha256"] not in re.findall(r"--hash=sha256:([0-9a-f]{64})", entries[0]):
+            raise ValueError("Wheel is outside the trusted lock")
+        wheel = reader.member(wheels, record["filename"])
+        raw = reader.read(wheel, record["sha256"], 2 * 1024 * 1024, 0o664)
+        if len(raw) != record["bytes"]:
+            raise ValueError("Wheel size mismatch")
+        matched = set()
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            for member in archive.infolist():
+                path = reader.member(site, member.filename)
+                if member.is_dir():
+                    continue
+                if member.filename.endswith(".dist-info/RECORD"):
+                    continue
+                if member.filename not in expected_site or path.read_bytes() != archive.read(member):
+                    raise ValueError(f"Installed Python member differs from wheel: {member.filename}")
+                matched.add(member.filename)
+        if not matched:
+            raise ValueError("Empty candidate wheel")
+        python_packages.append({"name": record["name"], "version": record["version"], "wheel_sha256": record["sha256"],
+                                "verified_wheel_members": len(matched)})
+    return {"profile": "pgdg16-alias", "native_manifest_sha256": PROFILES["pgdg16-alias"].manifest_sha256,
+            "base_manifest_sha256": manifest["base_preparation"]["sha256"], "candidate_lock_sha256": CANDIDATE_LOCK_SHA,
+            "environment_snapshot_sha256": snapshot_reference["sha256"], "native_member_count": 1945,
+            "native_artifacts": manifest["packages"], "python_file_count": len(expected_site), "python_packages": python_packages,
+            "archive_reader": {"path": "/usr/bin/dpkg-deb", "sha256": digest(Path("/usr/bin/dpkg-deb"))}}
+
+
+def verify_profile(inputs: ProfileInputs) -> VerifiedProfile:
+    if inputs.profile not in PROFILES:
+        raise ValueError("Unknown explicit profile")
+    if inputs.profile == "historical16.15":
+        if inputs.wheel_directory is not None or inputs.python_environment is not None:
+            raise ValueError("Historical profile does not accept candidate environment inputs")
+        return VerifiedProfile(inputs, verify_inputs(inputs.native_root, inputs.native_manifest))
+    profile_command(inputs)
+    if any(name in sys.modules for name in ("psycopg", "psycopg_pool", "typing_extensions", "_virtualenv", "sitecustomize", "usercustomize")):
+        raise ValueError("Candidate dependency or site hooks loaded before provenance")
+    controls = [name for name in os.environ if name.startswith(("LD_", "DYLD_"))
+                or name in ("GLIBC_TUNABLES", "GCONV_PATH", "LOCPATH", "LIBPATH", "SHLIB_PATH")]
+    if controls:
+        raise ValueError(f"Candidate startup requires a clean native loader environment: {sorted(controls)}")
+    provenance = verify_candidate_artifacts(inputs.native_root, inputs.wheel_directory, inputs.python_environment, inputs.native_manifest)
+    return VerifiedProfile(inputs, provenance)
+
+
+def activate_profile(verified: VerifiedProfile) -> ctypes.CDLL | None:
+    if not isinstance(verified, VerifiedProfile):
+        raise TypeError("Activation requires VerifiedProfile")
+    inputs = verified.inputs
+    os.environ["PSYCOPG_IMPL"] = "python"
+    if inputs.profile == "pgdg16-alias":
+        library = inputs.native_root / "usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+        handle = ctypes.CDLL(str(library))
+        sys.path.append(str(inputs.python_environment / "lib/python3.12/site-packages"))
+        previous = os.environ.get("LD_LIBRARY_PATH")
+        try:
+            os.environ["LD_LIBRARY_PATH"] = str(library.parent)
+            import psycopg
+        finally:
+            if previous is None:
+                os.environ.pop("LD_LIBRARY_PATH", None)
+            else:
+                os.environ["LD_LIBRARY_PATH"] = previous
+        return handle
+    return None
+
+
+def check_client_identity(profile: Profile, packages: dict, version: int, implementation: str,
+                          loaded_paths: list[str], expected_library: Path) -> None:
+    if (packages != {"psycopg": "3.3.9", "psycopg-pool": "3.3.3"}
+            or version != profile.libpq_version or implementation != "python"):
+        raise ValueError("Wrong driver, pool or libpq implementation")
+    if loaded_paths != [str(expected_library)]:
+        raise ValueError("The process did not load the retained libpq")
+
+
+def check_server_identity(profile: Profile, identity: tuple) -> None:
+    if identity != (str(profile.server_version), None, "raggard_eval"):
+        raise ValueError("Wrong server identity or TCP connection")
 
 
 def process(command: list[str], env: dict, directory: Path, name: str, timeout: float) -> dict:
@@ -413,12 +750,20 @@ async def pool_cases(dsn: str):
                             "samples": [asdict(s) for s in samples]}
 
 
-def stalled_child(socket_directory: Path, managed: bool) -> int:
-    from psycopg_pool import AsyncConnectionPool
-
+def stalled_child(socket_directory: Path, managed: bool, inputs: ProfileInputs) -> int:
+    verified = verify_profile(inputs)
     socket_directory = socket_directory.resolve()
     if not socket_directory.is_relative_to(Path("/tmp/raggard-resume-05/pg-lab")):
         raise ValueError("Silent peer must use the owned synthetic pg-lab root")
+    libpq_handle = activate_profile(verified)
+    import psycopg
+    from psycopg_pool import AsyncConnectionPool
+
+    loaded = sorted({line.split()[-1] for line in Path("/proc/self/maps").read_text().splitlines() if "libpq.so" in line})
+    check_client_identity(PROFILES[inputs.profile],
+                          {name: importlib.metadata.version(name) for name in ("psycopg", "psycopg-pool")},
+                          psycopg.pq.version(), psycopg.pq.__impl__, loaded,
+                          inputs.native_root / "usr/lib/x86_64-linux-gnu/libpq.so.5.16")
     socket_directory.mkdir(mode=0o700)
     listener = socket.socket(socket.AF_UNIX)
     listener.bind(str(socket_directory / ".s.PGSQL.55434"))
@@ -483,6 +828,10 @@ def stalled_child(socket_directory: Path, managed: bool) -> int:
 
 
 def qualify(args) -> int:
+    inputs = ProfileInputs(args.profile, args.native_root, args.native_manifest,
+                           getattr(args, "wheel_directory", None), getattr(args, "python_environment", None))
+    profile = PROFILES[inputs.profile]
+    verified = verify_profile(inputs) if inputs.profile == "pgdg16-alias" else None
     directory = args.evidence_dir.resolve()
     if not directory.is_relative_to(Path("/tmp/raggard-resume-05/pg-lab")):
         raise ValueError("Evidence must use the owned synthetic pg-lab root")
@@ -490,8 +839,8 @@ def qualify(args) -> int:
     root = args.native_root.resolve(strict=True)
     binary = root / "usr/lib/postgresql/16/bin"
     library = root / "usr/lib/x86_64-linux-gnu"
-    env = {"PATH": f"{binary}:/usr/bin:/bin", "LANG": "C.UTF-8", "LD_LIBRARY_PATH": str(library)}
     report = {"task_id": "RG-P0-DEPS-PG-05", "requirement_refs": ["CORE-009", "CORE-011", "CORE-012", "HUB-024"],
+              "profile": profile.name,
               "started_utc": datetime.now(timezone.utc).isoformat(), "argv": sys.argv,
               "script_sha256": digest(Path(__file__)), "cases": [], "commands": [],
               "dependency_acceptance": "withheld", "status": "setup_failure",
@@ -505,19 +854,21 @@ def qualify(args) -> int:
     started = False
     previous_handlers = {signum: signal.signal(signum, interrupt_qualification) for signum in (signal.SIGTERM, signal.SIGINT)}
     try:
-        report["provenance"] = verify_inputs(root, args.native_manifest)
+        if verified is None:
+            verified = verify_profile(inputs)
+        report["provenance"] = verified.provenance
+        env = native_environment(verified)
         write_json(directory / "evidence.json", report)
+        libpq_handle = activate_profile(verified)
         import psycopg
         from psycopg.conninfo import make_conninfo
         versions = {name: importlib.metadata.version(name) for name in ("psycopg", "psycopg-pool")}
-        if versions != {"psycopg": "3.3.9", "psycopg-pool": "3.3.3"} or psycopg.pq.version() != 160015 or psycopg.pq.__impl__ != "python":
-            raise ValueError("Wrong driver, pool or libpq implementation")
         report["identity"] = {"packages": versions, "libpq": psycopg.pq.version(), "implementation": psycopg.pq.__impl__,
                               "python": sys.version, "python_executable": sys.executable,
                               "postgres_sha256": digest(binary / "postgres"), "libpq_sha256": digest(library / "libpq.so.5.16")}
         report["identity"]["loaded_libpq"] = sorted({line.split()[-1] for line in Path("/proc/self/maps").read_text().splitlines() if "libpq.so" in line})
-        if report["identity"]["loaded_libpq"] != [str(library / "libpq.so.5.16")]:
-            raise ValueError("The process did not load the retained libpq")
+        check_client_identity(profile, versions, psycopg.pq.version(), psycopg.pq.__impl__,
+                              report["identity"]["loaded_libpq"], library / "libpq.so.5.16")
         thread_counts = subprocess.run(["ps", "-u", str(os.getuid()), "-L", "--no-headers"], capture_output=True, check=True).stdout.splitlines()
         nproc = len(thread_counts) + 64
         limits = ["prlimit", "--as=1073741824", "--cpu=60", "--nofile=256", f"--nproc={nproc}", "--fsize=268435456", "--"]
@@ -543,8 +894,7 @@ def qualify(args) -> int:
                            application_name="raggard_pg05_synthetic")
         with psycopg.connect(dsn, autocommit=True) as conn:
             identity = conn.execute("SELECT current_setting('server_version_num'), inet_server_addr(), current_user").fetchone()
-            if identity != ("160015", None, "raggard_eval"):
-                raise ValueError("Wrong server identity or TCP connection")
+            check_server_identity(profile, identity)
             report["identity"]["server"] = identity
         for case in prepared_cases(dsn):
             report["cases"].append(case)
@@ -556,8 +906,8 @@ def qualify(args) -> int:
         asyncio.run(asyncio.wait_for(collect_pools(), timeout=45))
         for managed in (False, True):
             name = "stalled-managed" if managed else "stalled-unclosed"
-            record = process(limits + [sys.executable, "-I", "-B", str(Path(__file__).resolve()), "--stalled-child", str(directory / name),
-                                       *( ["--managed"] if managed else [])], env, directory, name, 3)
+            record = process(limits + profile_command(inputs) + ["--stalled-child", str(directory / name),
+                                       *( ["--managed"] if managed else [])], python_process_environment(verified), directory, name, 3)
             report["commands"].append(record)
             events = [json.loads(line) for line in (directory / record["stdout"]).read_text().splitlines()]
             status = check_stalled_connect(events, record["timed_out"], record["exit_code"])
@@ -603,20 +953,44 @@ def qualify(args) -> int:
     return {"expected_observations": 0, "unexpected_observation": 1}.get(report["status"], 2)
 
 
-if __name__ == "__main__":
+def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", required=True, choices=tuple(PROFILES))
     parser.add_argument("--native-root", type=Path)
     parser.add_argument("--native-manifest", type=Path)
+    parser.add_argument("--wheel-directory", type=Path)
+    parser.add_argument("--python-environment", type=Path)
     parser.add_argument("--evidence-dir", type=Path)
     parser.add_argument("--stalled-child", type=Path)
     parser.add_argument("--managed", action="store_true")
-    args = parser.parse_args()
-    if args.stalled_child:
-        raise SystemExit(stalled_child(args.stalled_child, args.managed))
-    if not all((args.native_root, args.native_manifest, args.evidence_dir)):
-        parser.error("native root, manifest and new evidence directory are required")
+    parser.add_argument("--preflight-only", action="store_true")
+    args = parser.parse_args(argv)
+    if not all((args.native_root, args.native_manifest)):
+        parser.error("native root and manifest are required for every route")
+    if args.profile == "pgdg16-alias" and not all((args.wheel_directory, args.python_environment)):
+        parser.error("candidate wheel directory and Python environment are required")
+    if sum((bool(args.stalled_child), args.preflight_only, bool(args.evidence_dir))) != 1:
+        parser.error("select exactly one of stalled child, preflight-only or a new evidence directory")
+    inputs = ProfileInputs(args.profile, args.native_root, args.native_manifest, args.wheel_directory, args.python_environment)
     resource.setrlimit(resource.RLIMIT_FSIZE, (268435456, 268435456))
     resource.setrlimit(resource.RLIMIT_CPU, (60, 60))
     resource.setrlimit(resource.RLIMIT_AS, (1073741824, 1073741824))
     resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
-    raise SystemExit(qualify(args))
+    if args.preflight_only:
+        try:
+            print(json.dumps(verify_profile(inputs).provenance, sort_keys=True))
+            return 0
+        except (ValueError, OSError) as exc:
+            print(f"Preflight rejected: {exc}", file=sys.stderr)
+            return 2
+    try:
+        if args.stalled_child:
+            return stalled_child(args.stalled_child, args.managed, inputs)
+        return qualify(args)
+    except (ValueError, OSError) as exc:
+        print(f"Qualification rejected: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

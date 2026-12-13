@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "reviewer": "native comments_review",
+  "source_hashes": {
+    "namespace.py": "49a13b44a7faac17392b0480fe533ee33a82e79da635927bfada3d5278260080",
+    "test_namespace_interruption.py": "a30912f6a64ab7d5c61305e337016aa4a2e2cfada6c00045627586d77650bdeb",
+    "test_namespace.py": "960ca70f83cbd1d9e87a865f5329cb1dc937488082c16a3be51742dd806cb8b2"
+  },
+  "findings": [],
+  "recommended_deletions": 0,
+  "retained": "Two module docstrings consumed by argparse; shebang strings are script data.",
+  "execution": "No code executed; read-only review."
+}

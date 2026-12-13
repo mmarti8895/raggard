@@ -1,0 +1,66 @@
+{
+  "id": "RG-P0-PG-CANDIDATE-02",
+  "status": "complete_preparation_only",
+  "parent": "RG-P0-DEPS",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-GATE-ARCH",
+    "RG-P0-PG-LOCAL-01"
+  ],
+  "authorization": "Owner selected preparation and independent review of the installed 16.16 qualification manifest and contract changes.",
+  "scope": [
+    "Separate candidate manifest",
+    "Evaluation-only qualification contract and regression matrix",
+    "Read-only retained input verification",
+    "Independent review and persistent status"
+  ],
+  "non_goals": [
+    "Modify executable qualifier or historical manifests",
+    "Baseline promotion or dependency acceptance",
+    "Install, upgrade, start database, model calls, push or deployment"
+  ],
+  "owned_paths": [
+    "eval/manifests/postgresql-pgdg16-candidate.json",
+    "evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md",
+    "docs/phase0/execution/postgres-candidate-02",
+    "docs/adr/0008-postgresql-local-evaluation.md",
+    "tasks/STATUS.md",
+    "tasks/backlog.yaml",
+    "docs/traceability/execution-evidence.md",
+    "docs/phase0/decisions.tsv",
+    "evaluation/dependencies/postgres_controls/README.md"
+  ],
+  "acceptance_criteria": [
+    "Exact package and installed file identities bound to prior authenticated evidence",
+    "Old guards unchanged; candidate explicitly not runnable",
+    "Missing prerequisites and required affected regressions documented",
+    "Independent findings resolved",
+    "Planning, OpenSpec and diff checks pass"
+  ],
+  "verification_commands": [
+    "See verification-command.sh and verification logs",
+    "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+    "python3 -I -B scripts/verify_planning.py --self-test",
+    "git diff --check"
+  ],
+  "completion_evidence": [
+    "REPORT.md",
+    "independent-review.md",
+    "input-verification.log",
+    "oracle-regression.log",
+    "planning.log",
+    "openspec-validation.log"
+  ],
+  "openspec_progress": {
+    "complete": 4,
+    "total": 17,
+    "new_completions": 0
+  },
+  "implementation_changes": false,
+  "baseline_promoted": false
+}

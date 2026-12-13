@@ -1,0 +1,17 @@
+test_bootstrap_import_guard_is_sticky (__main__.NamespaceBoundary.test_bootstrap_import_guard_is_sticky) ... ok
+test_changed_missing_extra_and_fifo_snapshot_members_fail (__main__.NamespaceBoundary.test_changed_missing_extra_and_fifo_snapshot_members_fail) ... ok
+test_exact_snapshot_includes_inert_lock_and_literal_link (__main__.NamespaceBoundary.test_exact_snapshot_includes_inert_lock_and_literal_link) ... ok
+test_result_requires_all_128_cases_and_schemas (__main__.NamespaceBoundary.test_result_requires_all_128_cases_and_schemas) ... ok
+test_run_paths_cannot_escape_or_use_other_socket_contract (__main__.NamespaceBoundary.test_run_paths_cannot_escape_or_use_other_socket_contract) ... ok
+test_snapshot_cannot_grant_unbound_wheel_bytes (__main__.NamespaceBoundary.test_snapshot_cannot_grant_unbound_wheel_bytes) ... ok
+test_snapshot_symlink_ancestor_rejected (__main__.NamespaceBoundary.test_snapshot_symlink_ancestor_rejected) ... ok
+test_wheel_body_and_script_mapping_match_without_execution (__main__.NamespaceBoundary.test_wheel_body_and_script_mapping_match_without_execution) ... ok
+test_interruption_retains_signal_and_termination_receipt (__main__.SupervisorBehavior.test_interruption_retains_signal_and_termination_receipt) ... ok
+test_output_overflow_fails_with_bounded_receipt (__main__.SupervisorBehavior.test_output_overflow_fails_with_bounded_receipt) ... ok
+test_success_retains_output_and_no_escalation (__main__.SupervisorBehavior.test_success_retains_output_and_no_escalation) ... ok
+test_timeout_is_recorded_and_owned_child_exits (__main__.SupervisorBehavior.test_timeout_is_recorded_and_owned_child_exits) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.202s
+
+OK

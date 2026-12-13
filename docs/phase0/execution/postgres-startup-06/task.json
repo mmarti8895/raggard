@@ -1,0 +1,74 @@
+{
+  "id": "RG-P0-PG-STARTUP-06",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "dependencies": [
+    "RG-P0-PG-PROFILE-05"
+  ],
+  "authorization": "User resumed opsx apply after bounded startup diagnostic recommendation. No timeout or contract relaxation authorized.",
+  "status": "complete",
+  "scope": [
+    "Measure full unchanged provenance under3-second child deadline",
+    "Distinguish verification stages before driver import or socket creation",
+    "Identify any smallest semantics-preserving correction only after measured evidence and review",
+    "Candidate-only invocation-local ancestor-check deduplication after measured stage attribution"
+  ],
+  "non_goals": [
+    "Timeout increase or deadline reset",
+    "Skip provenance",
+    "Driver imports in initial diagnostic",
+    "Database startup in initial diagnostic",
+    "Dependency adoption or historical clearance",
+    "Paid evaluations, pushes, merges, deployment or publication"
+  ],
+  "ownership": "One native worker owns qualify.py and test_candidate.py; lead writes evidence before/after source freeze. Native reviewers are read-only.",
+  "acceptance_criteria": [
+    "Stage measurements reflect actual calls under clean pinned host",
+    "All resource bounds and3-second total deadline retained",
+    "Source hashes, commands, raw observations and limitations persisted",
+    "Independent review before claiming diagnosis or correction"
+  ],
+  "verification_commands": [
+    "sha256sum -c docs/phase0/execution/postgres-profile-05/boundary/final-source.sha256",
+    "OPENSPEC_TELEMETRY=0 openspec validate rg-p0-deps --strict",
+    "python3 -I -B scripts/verify_planning.py --self-test"
+  ],
+  "completion_evidence": [
+    "design.md",
+    "measurements.json",
+    "review.md",
+    "optimization/commands.txt",
+    "optimization/final-source.sha256",
+    "REPORT.md",
+    "live-verification.json",
+    "pg06-live-01/evidence.json",
+    "pg06-term-01/result.json",
+    "pg06-int-01/result.json"
+  ],
+  "completed_units": [
+    "Bounded verification-only and activation diagnostics",
+    "Reviewed optimization design",
+    "37 candidate and13 oracle tests passed after focused optimization",
+    "Fresh independent implementation review and six regression/eight synthetic checks passed",
+    "Post-review activation diagnostic completed2.468s",
+    "All13 live expected classifications observed",
+    "SIGTERM/SIGINT cleanup passed with exits143/130 and no fallback"
+  ],
+  "completion_scope": "Bounded startup correction, diagnostics and candidate live/signal checks only; RG-P0-DEPS and OpenSpec3.3 remain incomplete.",
+  "remaining_requirements": [
+    "Exact historical provenance inputs",
+    "Namespace/index and broader integration acceptance",
+    "Full security/license/replacement acceptance"
+  ],
+  "openspec_progress": {
+    "complete": 4,
+    "total": 17,
+    "completed_this_session": 0
+  }
+}

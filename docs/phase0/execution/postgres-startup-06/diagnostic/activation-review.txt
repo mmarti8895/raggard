@@ -1,0 +1,10 @@
+Activation mode is prepared but not executed by the diagnostic worker. Independent review and lead execution remain pending.
+
+Files: probe-activation.py, supervise-activation.py. The original probe.py and supervise.py remain unchanged, as do their fixture/default receipts. Syntax parsing passed for both new files.
+
+Mode activate runs unchanged verify_profile completely, then imports stdlib ctypes.util for timing instrumentation, wraps ctypes.CDLL.__init__ and ctypes.util.find_library around their original calls, invokes unchanged activate_profile and retains its returned handle. It imports psycopg and psycopg_pool, then uses the same versions/mapped-path/version/implementation check as stalled_child. It stops before any socket directory or listener creation. No source or return value is replaced with a surrogate. Timing wrappers add overhead. The diagnostic is not a qualification pass and cannot replace the original suite.
+
+Proposed command after review:
+env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-startup-06/supervise-activation.py activate host-activation-01
+
+It retains the existing process supervisor,3-second total child deadline,1GiB address limit,CPU60,256 file descriptors,user threads+64 process limit,256MiB file limit,65536-byte stream caps and clean PATH/LANG-only child environment. No private-socket permission is needed because the diagnostic stops before sockets.
