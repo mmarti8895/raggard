@@ -389,12 +389,13 @@
         "docs/phase0/execution/postgres-probe-17/PROPOSED-CONTRACT.md",
         "docs/phase0/execution/postgres-probe-17/REPORT.md",
         "docs/phase0/execution/postgres-credentials-18/task.json",
-        "docs/phase0/execution/postgres-asyncflat-21/REPORT.md"
+        "docs/phase0/execution/postgres-asyncflat-21/REPORT.md",
+        "docs/phase0/execution/sqlite-installable-07/REPORT.md"
       ],
       "remaining_work": [
-        "Restore managed terminal execution, finish AsyncFlat21 final full-suite and exact-input preflight/normal/signals verification, then independently audit receipts. Preserve direct async-flat finding and all controls. Budget20 approval remains applied; no repeat approval needed. Continue remaining RLS/auth/transport/checkpoint/replacement contracts after this bounded verification.",
+        "On the pinned Linux host, finish AsyncFlat21 final full-suite and exact-input preflight/normal/signals verification, then independently audit receipts. Preserve direct async-flat finding and all controls. Budget20 approval remains applied; no repeat approval needed. Continue remaining RLS/auth/transport/checkpoint/replacement contracts after this bounded verification.",
         "Resolve CVE-2026-6460 for the retained PostgreSQL server with authoritative exact-version disposition or verified fix/source/build-to-binary provenance. No replacement, upgrade or risk acceptance is implied.",
-        "Complete native/vendored/container/model/runtime license, SBOM, notice and advisory closure. The 71-wheel inventory is collected evidence, not dependency approval.",
+        "For the owner-selected installable software scope, resolve sqlite-vec generated-output rights, historical generator identity, native contents, license choice and actual recipient notice delivery with independent review. Complete native/vendored/container/model/runtime license, SBOM, notice and advisory closure. The 71-wheel inventory is collected evidence, not dependency approval.",
         "Resolve DiskCache advisory reachability beyond the tested response-cache paths, OS containment and runtime assets. Recursion and product caching remain disabled; no waiver.",
         "Qualify remaining exact driver/pool/index and integration paths. PostgreSQL namespace red/green and seven DSPy response-cache/serializer scenarios now have measured evidence.",
         "Freeze a permitted no-cost model/embedding configuration and common fixtures for the platform/runtime trials; paid evaluation spending is explicitly $0.",

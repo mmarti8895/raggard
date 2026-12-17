@@ -253,3 +253,7 @@ The additive fifth fixture is integrated. Independent review reproduced a silent
 Supports RG-P0-PLAN traceability checks using local Python and Codex CLI. Run `python -I -B scripts/sandbox.py` from Windows PowerShell as described in [README](../README.md). The read-only sandbox ran the planning checker with Python 3.10.11 against disposable LF copies. All 170 requirements and 42 tasks passed validation, and all eight negative cases were rejected. The original checkout remains unchanged by the checker.
 
 Both launcher tests passed. Coverage.py 7.18.0 reported 100% statement and branch coverage with `coverage run --branch --include="scripts/*sandbox.py" -m unittest scripts.test_sandbox` and `coverage report -m --fail-under=100`. This verifies the launcher and planning workflow only. Worker containment, Phase 0 acceptance and AsyncFlat21 remain open.
+
+## RG-P0-DEPS-SQLITE-INSTALLABLE-07, December 17
+
+The owner selected installable software for task 2.3. The [notice checkout checks](../docs/phase0/execution/sqlite-installable-07/REPORT.md) passed under both Git line-ending modes and caught missing and changed files. Generated-output rights, generator identity, native content, license selection and recipient delivery still need evidence. No distribution approval was granted. Task 2.2 lacks an updated Ubuntu disposition. For 3.3 the four AsyncFlat21 Git blobs match the receipt, but Windows lacks the pinned Linux environment. OpenSpec remains 4/17. Paid spending remains $0.
