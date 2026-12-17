@@ -257,3 +257,7 @@ Both launcher tests passed. Coverage.py 7.18.0 reported 100% statement and branc
 ## RG-P0-DEPS-SQLITE-INSTALLABLE-07, December 17
 
 The owner selected installable software for task 2.3. The [notice checkout checks](../docs/phase0/execution/sqlite-installable-07/REPORT.md) passed under both Git line-ending modes and caught missing and changed files. Generated-output rights, generator identity, native content, license selection and recipient delivery still need evidence. No distribution approval was granted. Task 2.2 lacks an updated Ubuntu disposition. For 3.3 the four AsyncFlat21 Git blobs match the receipt, but Windows lacks the pinned Linux environment. OpenSpec remains 4/17. Paid spending remains $0.
+
+## RG-P0-DEPS-SINGER-08, December 17
+
+The [five resolver checks](../docs/phase0/execution/singer-resolution-08/REPORT.md) confirmed separate Singer 6.9.0 wheel availability and jsonschema compatibility blockers. Keep Singer outside the DSPy 3.5.0 environment. No connector was selected, built or executed. OpenSpec task 3.4 remains pending at 4/17 overall.

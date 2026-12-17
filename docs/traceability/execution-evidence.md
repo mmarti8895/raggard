@@ -138,3 +138,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain an additive fifth public-API quali
 ## RG-P0-DEPS-SQLITE-INSTALLABLE-07
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [installable software scope and checkout evidence](../phase0/execution/sqlite-installable-07/REPORT.md) for OpenSpec 2.3. The proposed notices survive Git checkout. Actual installer delivery and license coverage remain unverified. No product acceptance or OpenSpec task completion follows.
+
+## RG-P0-DEPS-SINGER-08, December 17
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [a new resolver receipt](../phase0/execution/singer-resolution-08/REPORT.md) for OpenSpec 3.4. It establishes two independent resolution failures. Runtime compatibility, connector qualification and dependency acceptance remain open.
