@@ -13,7 +13,7 @@ Task 1.1 precedes all other work. Sections 2 through 5 can proceed independently
 ## 2. Close exact artifact and advisory gaps
 
 - [x] 2.1 Produce the remaining asset coverage matrix from existing inventories. Identify exact native, vendored, runtime, model and image artifacts, missing inputs and bounded follow-up ownership. Preserve the reviewed 71-component Python SBOM as partial coverage.
-- [ ] 2.2 Resolve the retained PostgreSQL server's CVE-2026-6460 disposition using authoritative exact-version evidence or reviewed fix-to-binary provenance. Leave this item pending if that evidence remains unavailable. Do not upgrade or choose a replacement implicitly.
+- [x] 2.2 Resolve the retained PostgreSQL server's CVE-2026-6460 disposition using authoritative exact-version evidence or reviewed fix-to-binary provenance. Leave this item pending if that evidence remains unavailable. Do not upgrade or choose a replacement implicitly.
 - [ ] 2.3 Resolve sqlite-vec wheel notice and distribution obligations for the exact retained artifact with independent license review. Retain source correspondence separately from artifact acceptance.
 - [ ] 2.4 Resolve the selected native-library notice and advisory gaps from the matrix, including unsupported derivative builds and missing optional LLVM identity where applicable. Keep binary applicability, source conflicts and unmeasured runtime linkage explicit.
 - [ ] 2.5 For candidate runtime, model and image assets identified in 2.1, complete their exact license, notice, SBOM and advisory evidence before 5.1 freezes the selection. Record additional bounded tasks for any uncovered asset before claiming closure.

@@ -2,6 +2,10 @@
 
 # Run PostgreSQL driver and pool controls
 
+**CVE-2026-6460** affects the retained Ubuntu 16.15 server. Use only the pinned PGDG 16.16 candidate for live evaluation. The qualifier rejects historical live runs and checks the server digest before both initialization and startup. Historical preflight and the dedicated provenance harness remain available. Use a clean LF checkout on the pinned Linux host. Earlier live results predate these guards.
+
+Run the offline admission and source-pin tests from the repository root with `python -B -m unittest evaluation.dependencies.postgres_controls.test_server_policy`. See the [signed package evidence](../../../docs/phase0/execution/postgres-cve-22/REPORT.md).
+
 The [approved clean-loader revision](../../../docs/phase0/execution/postgres-profile-05/design.md) verifies candidate inputs before native loading. Boundary tests cover clean preflight, exact libpq loading, SONAME reuse, and rejected runtime-soname fixtures. The subsequent [startup correction and execution evidence](../../../docs/phase0/execution/postgres-startup-06/REPORT.md) records independent review, all13 expected live classifications and both signal cleanup passes. Broader dependency acceptance remains pending.
 
 The explicit `pgdg16-alias` profile evaluates the retained PostgreSQL and libpq 16.16 candidate. Read the [alias contract](PGDG16-ALIAS-CONTRACT.md) for its pinned inputs and scope. Run these commands from the repository root. They require the existing native tree, package archives, wheels, and Python environment. Missing inputs fail closed and do not trigger installation.

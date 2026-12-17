@@ -76,26 +76,9 @@ The classifier records one denied, exact-source urllib3 IPv6 capability probe pe
 
 ## PostgreSQL namespace controls
 
-The actual run used PostgreSQL/libpq 16.15 from three exact Ubuntu archives, psycopg 3.3.9's Python implementation, checkpoint 4.3.2, and store adapters 3.1.1/3.1.3. Native archives were extracted under `/tmp/raggard-resume-02/native-root` using `dpkg-deb --extract`; no system installation or maintainer script ran. [Native artifact records](../../docs/phase0/execution/resume-02/native-artifacts.json) contain exact HTTPS URLs, lengths and SHA-256 values. Verify all three before extracting. Full native dependency, license and advisory closure remains outstanding.
+The historical Ubuntu 16.15 server is affected by CVE-2026-6460. Do not recreate or launch that cluster. Use the [patched candidate instructions](postgres_controls/README.md) for live tests. The [original archive identities](../../docs/phase0/execution/resume-02/native-artifacts.json) and [shutdown receipt](../../docs/phase0/execution/resume-02/postgres-stop-retry.json) remain historical evidence.
 
-Use a fresh directory under `/tmp/raggard-resume-02` because the fixture restricts its socket to this evaluation root. With `native-root` holding those extracted files, the native library search path is `native-root/usr/lib/x86_64-linux-gnu`; add a local `libpq.so -> libpq.so.5` symlink there if ctypes cannot discover the library. Keep `LD_LIBRARY_PATH` limited to this extracted directory. The [init record](../../docs/phase0/execution/resume-02/postgres-init.json) preserves the exact `initdb` command and result. It uses UTF-8, data checksums, local trust for synthetic fixtures and rejects host authentication. Do not use these authentication settings for product data.
-
-The [start record](../../docs/phase0/execution/resume-02/postgres-start-final.json) preserves the exact server options and bounded process environment. It listens only on a private 0700 Unix socket directory, never TCP. CPU, address-space, file, descriptor, connection and statement limits are finite. The recorded process-count limit is specific to this desktop user's thread baseline; it is not a production containment profile. Do not blindly reuse that baseline on another host.
-
-After recreating that synthetic server, the fixed adapter command is:
-
-```sh
-env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
-  LD_LIBRARY_PATH=/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu \
-  /tmp/raggard-candidate-reproduction/bin/python -I -B \
-  evaluation/dependencies/test_postgres_namespace.py \
-  --socket-directory /tmp/raggard-resume-02/pgsocket --port 55432 \
-  --database postgres --user raggard_eval --expected-store-version 3.1.3
-```
-
-For the old control, retrieve the exact `langgraph-checkpoint-postgres` 3.1.1 wheel named in the retained registry metadata and require SHA-256 `6e353aecd8150de144fef8e51a49076f58b7d6830d4cf51392b7ad4d79832ba7`. Extract only its `langgraph/` and matching `.dist-info/` members to a separate temporary `control-site`; reject absolute or traversal paths. Add `--control-site` with that directory and change `--expected-store-version` to `3.1.1`. Keep every other dependency and assertion identical. The expected old result is 128 tests, 62 assertion failures and no errors/skips; the fixed result is 128 passing tests. Setup failures do not count.
-
-The fixture retains unique synthetic schemas and closes its connections. Stop only the owned evaluation server with `pg_ctl -D /tmp/raggard-resume-02/pgdata -m fast -w -t 10 stop`, using the same execution context as startup. The observed server was stopped successfully; [the stop record](../../docs/phase0/execution/resume-02/postgres-stop-retry.json) confirms its PID file and socket were absent. No pooled workload, vector index, checkpoint durability, RLS, tenant authorization or reference benchmark is qualified by these namespace tests.
+The old adapter 3.1.1 had 62 assertion failures in 128 cases. Adapter 3.1.3 passed all 128. Those results concern namespace behavior only. They do not establish server security, tenant authorization or checkpoint durability.
 
 ## Evidence locations and execution context
 

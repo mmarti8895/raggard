@@ -1,5 +1,11 @@
 # Raggard execution status
 
+## December 17, 2026. PostgreSQL server disposition
+
+[RG-P0-PG-CVE-22](../docs/phase0/execution/postgres-cve-22/REPORT.md) supersedes earlier advisory notes. The signed Ubuntu index identifies the exact historical 16.15 server as affected by CVE-2026-6460. Live evaluation now rejects it and requires the existing PGDG 16.16 profile. OpenSpec 2.2 is resolved by rejection. Progress is 5/17. The Linux native suites, task 3.3, overall dependency acceptance and downstream gates remain pending.
+
+## Historical execution notes
+
 Updated 2026-12-05 America/New_York / UTC. Current phase: **Phase 0 empirical qualification — blocked, not complete.** Architecture approval remains recorded in [the approval record](../docs/phase0/execution/architecture-approval.json). RG-P0-DEPS has additional partial observed evidence. RG-P0-PLATFORM and RG-P0-RUNTIME are dependency-blocked; RG-GATE-IMPLEMENT remains closed.
 
 ## Current owner decisions

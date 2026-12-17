@@ -65,6 +65,10 @@ The next steps are to finish that evaluation, compare candidate platforms and wo
 
 There is no application quick-start command yet. Technical contributors can follow the [development instructions](AGENTS.md) and [evaluation guide](evaluation/dependencies/README.md). The latest completed work, blockers and resume order are kept in [tasks/STATUS.md](tasks/STATUS.md).
 
+## PostgreSQL evaluation
+
+The retained Ubuntu PostgreSQL 16.15 server is affected by CVE-2026-6460. Do not start it. Live evaluation requires the [pinned PGDG 16.16 profile](evaluation/dependencies/postgres_controls/README.md). The [package review](docs/phase0/execution/postgres-cve-22/REPORT.md) covers this CVE only.
+
 ## Run the planning sandbox on Windows
 
 From the repository root in a regular PowerShell window with Python and the Codex CLI (`codex.cmd`) on PATH, run

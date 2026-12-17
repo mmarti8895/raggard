@@ -16,7 +16,7 @@ import sys
 import time
 
 ENTRY=Path(__file__).with_name('index.py').absolute()
-ENTRY_SHA256 = 'dbfbe6f88b5b912b9579c9f9d7d5ca7ea898a5f39746b762c2d9759df2ce951b'
+ENTRY_SHA256 = '636fb133b51d604f3d91242f0d6296ebfdbbb116fbf1641d2a54272a5aeecb5b'
 REQUIRED_TRUE=('signal_sent','owned_process_absent','matrix_child_absent','pidfile_absent','socket_absent',
                'child_termination_recorded','child_group_absent','parent_cleanup_passed','child_verified',
                'extension_loaded','parent_group_absent')

@@ -146,3 +146,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [a new resolver receipt](../phase0
 ## RG-P0-DEPS-DSPY-METADATA-09 and RG-P0-DEPS-LM15-09, December 17
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [static DSPy vendor evidence](../phase0/execution/dspy-metadata-09/REPORT.md) for OpenSpec 3.4. Independent reviews verified the metadata and code comparisons. Runtime isolation, dependency acceptance and downstream gates remain open.
+
+## RG-P0-PG-CVE-22
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [exact signed package evidence and server admission checks](../phase0/execution/postgres-cve-22/REPORT.md). OpenSpec 2.2 resolves CVE-2026-6460 for the retained server by rejecting it. The 16.16 evaluation candidate remains subject to Linux regression and dependency acceptance.

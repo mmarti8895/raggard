@@ -2,7 +2,7 @@
 
 Read `AGENTS.md`, the approved architecture/contracts, `tasks/STATUS.md` and `docs/phase0/execution/resume-05/REPORT.md` before running experiments. These are evaluation commands. Passing their expected observations does not approve a dependency or implement a product requirement.
 
-Reuse the unchanged candidate lock, retained wheels and native archives described in [RESUME-02](RESUME-02.md). No dependency upgrade is required. Every new output directory must be fresh. Keep the existing historical evidence and manifests.
+Keep the [historical 16.15 archives](RESUME-02.md) for provenance only. Follow the [PostgreSQL controls](postgres_controls/README.md) for the isolated historical verifier and the separate 16.16 live profile. Every new output directory must be fresh. Keep the existing historical evidence and manifests.
 
 ## Verified tools
 
@@ -17,10 +17,7 @@ Run the behavioral verifier regressions without starting a server or making a pr
 ```sh
 python3 -I -B -O evaluation/dependencies/native_notices/test_inventory.py
 
-env -i PATH=/usr/bin:/bin LANG=C.UTF-8 \
-  LD_LIBRARY_PATH=/tmp/raggard-resume-02/native-root/usr/lib/x86_64-linux-gnu \
-  /tmp/raggard-resume-02/candidate-venv/bin/python -I -B -O \
-  evaluation/dependencies/postgres_controls/test_qualify.py
+python -B -m unittest evaluation.dependencies.postgres_controls.test_server_policy
 
 python3 -I -B -O evaluation/dependencies/cache_containment/test_qualification.py
 ```
