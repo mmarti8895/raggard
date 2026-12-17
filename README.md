@@ -65,6 +65,20 @@ The next steps are to finish that evaluation, compare candidate platforms and wo
 
 There is no application quick-start command yet. Technical contributors can follow the [development instructions](AGENTS.md) and [evaluation guide](evaluation/dependencies/README.md). The latest completed work, blockers and resume order are kept in [tasks/STATUS.md](tasks/STATUS.md).
 
+## Run the planning sandbox on Windows
+
+From the repository root in a regular PowerShell window with Python and the Codex CLI (`codex.cmd`) on PATH, run
+
+```powershell
+python -I -B scripts/sandbox.py
+```
+
+The launcher copies only the planning inputs and checker to a temporary directory, restores LF line endings there for manifest checks, and runs the checker with Codex's Windows read-only policy. It removes the copy on exit. The expected result is eight rejected mutations and a final PASS. Windows can reject nested sandbox launches with `CreateRestrictedToken failed: 87`. Use a regular terminal outside the existing sandbox in that case.
+
+Use this for trusted project checks only. The copy does not restrict what host files the process can read. The 60-second timeout applies to the launcher and may leave child processes running. Production worker isolation and dependency experiments remain separate.
+
+Run the launcher's unit tests with `python -B -m unittest scripts.test_sandbox`.
+
 ## Explore the project
 
 | Document | What it explains |

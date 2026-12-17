@@ -247,3 +247,9 @@ This supplies the successful normal and SIGINT evidence previously missing for t
 ## AsyncFlat21 implementation reviewed; native verification blocked, December 13
 
 The additive fifth fixture is integrated. Independent review reproduced a silent no-op close false pass and prompted public closed-state checks before handoff and positive classification. Synthetic tests pass within the non-socket subset; final full-suite and native qualification remain unverified. The managed terminal now fails before process creation, including pwd. This is an execution-service error, not an approval denial. Only repository persistence and inert synthetic checks used the secondary tool; no selected dependency/native/server execution occurred. [Resume instructions](../docs/phase0/execution/postgres-asyncflat-21/RESUME.md) preserve exact revisions, review and pending commands. OpenSpec remains4/17; no downstream gate opened; paid spending$0.
+
+## RG-P0-PLAN-WIN-01 Windows planning sandbox, December 17
+
+Supports RG-P0-PLAN traceability checks using local Python and Codex CLI. Run `python -I -B scripts/sandbox.py` from Windows PowerShell as described in [README](../README.md). The read-only sandbox ran the planning checker with Python 3.10.11 against disposable LF copies. All 170 requirements and 42 tasks passed validation, and all eight negative cases were rejected. The original checkout remains unchanged by the checker.
+
+Both launcher tests passed. Coverage.py 7.18.0 reported 100% statement and branch coverage with `coverage run --branch --include="scripts/*sandbox.py" -m unittest scripts.test_sandbox` and `coverage report -m --fail-under=100`. This verifies the launcher and planning workflow only. Worker containment, Phase 0 acceptance and AsyncFlat21 remain open.
