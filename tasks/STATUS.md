@@ -261,3 +261,7 @@ The owner selected installable software for task 2.3. The [notice checkout check
 ## RG-P0-DEPS-SINGER-08, December 17
 
 The [five resolver checks](../docs/phase0/execution/singer-resolution-08/REPORT.md) confirmed separate Singer 6.9.0 wheel availability and jsonschema compatibility blockers. Keep Singer outside the DSPy 3.5.0 environment. No connector was selected, built or executed. OpenSpec task 3.4 remains pending at 4/17 overall.
+
+## RG-P0-DEPS-DSPY-METADATA-09 and RG-P0-DEPS-LM15-09, December 17
+
+Both declared DSPy 3.5.0 vendor assets now have [static comparisons](../docs/phase0/execution/dspy-metadata-09/REPORT.md). The LiteLLM snapshot and license match. All 81 lm15 files and its license match the pinned fork after the 12 declared patches. Build provenance, complete coverage, runtime controls and other compatibility checks remain open. OpenSpec 3.4 stays pending, 4/17 overall. No paid calls or adoption.
