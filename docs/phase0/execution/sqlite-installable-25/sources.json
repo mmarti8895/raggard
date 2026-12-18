@@ -1,0 +1,60 @@
+{
+  "unit": "RG-P0-DEPS-SQLITE-INSTALLABLE-25",
+  "date": "2026-12-18",
+  "base": "571bc7025b32022328025fc2d88853c9fd96502a",
+  "wheel_sha256": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786",
+  "sources": [
+    {
+      "name": "faiss.h",
+      "url": "https://raw.githubusercontent.com/facebookresearch/faiss/77e2e79cd0a680adc343b9840dd865da724c579e/faiss/utils/hamming_distance/common.h",
+      "bytes": 1762,
+      "sha256": "730980b3cad33842fc3aa1b352340df2c376a8f3b1e06d797e307579779d4699"
+    },
+    {
+      "name": "faiss-license",
+      "url": "https://raw.githubusercontent.com/facebookresearch/faiss/77e2e79cd0a680adc343b9840dd865da724c579e/LICENSE",
+      "bytes": 1086,
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "name": "sqlite-json.c",
+      "url": "https://raw.githubusercontent.com/sqlite/sqlite/a509a90958ddb234d1785ed7801880ccb18b497e/src/json.c",
+      "bytes": 167154,
+      "sha256": "995882881325883cffbf2cadcd6c07274fd4df613ab924287925764d87c18eda"
+    },
+    {
+      "name": "ngtcp2.c",
+      "url": "https://raw.githubusercontent.com/ngtcp2/ngtcp2/b64f1e77b5e0d880b93d31f474147fae4a1d17cc/lib/ngtcp2_ringbuf.c",
+      "bytes": 3348,
+      "sha256": "3a42a8f9127b557c3934f01befddf54764e1f787c9da95bf327cd7ee93c02aa8"
+    },
+    {
+      "name": "Makefile",
+      "url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/Makefile",
+      "bytes": 8856,
+      "sha256": "1e5e1449726d9854454fb84a3930404b57c7f3993a4b0d1f4bd09f9db3f2c7e6",
+      "git_blob": "1ebdbed4dd16d1d694b91fb634e7ee15ee6ba8f2"
+    },
+    {
+      "name": "sqlite-vec.c",
+      "url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.c",
+      "bytes": 320026,
+      "sha256": "ba081a47fa02eadc3cf6b16c314b695b84081269349aac722b4efa338fe8fd85",
+      "git_blob": "de3176f9ca28a273c5086f1cc995ebf4e3c04c22"
+    },
+    {
+      "name": "sqlite-vec.h.tmpl",
+      "url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/sqlite-vec.h.tmpl",
+      "bytes": 831,
+      "sha256": "259d7a7f7f4b2ada97def925c4d249856a62f073514dbe4aef838ecb284a2a25",
+      "git_blob": "f49f62f6552b45ac612d236af96979aaba5bac8c"
+    },
+    {
+      "name": "release.yaml",
+      "url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/.github/workflows/release.yaml",
+      "bytes": 13116,
+      "sha256": "320a01023f7a0547ed8baa7a6bb1ae3e5e537f24e788045dd11ed40ad0354121",
+      "git_blob": "277ae9e6dda7369fd5794bfc9c0ed87a2fe0ff61"
+    }
+  ]
+}

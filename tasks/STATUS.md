@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. sqlite-vec installable software
+
+[RG-P0-DEPS-SQLITE-INSTALLABLE-25](../docs/phase0/execution/sqlite-installable-25/REPORT.md) records an independent recommendation to hold redistribution. Two native tables matched cited sources. The four proposed notice files passed offline staging. Generated-output rights, native inventory, build provenance, licensing and packaging decisions and actual installer verification remain open. Task 2.3 stays unchecked at 5/17 overall.
+
 ## December 18, 2026. DSPy cache coverage
 
 [RG-P0-DEPS-CACHE-24](../docs/phase0/execution/cache-24/REPORT.md) binds all 268 DSPy Python members to historical LM test evidence. Embedding and ColBERT decorators, memory file operations and interpreter storage remain unqualified. Task 3.1 stays open. Product caching and recursion remain disabled. Progress remains 5/17.

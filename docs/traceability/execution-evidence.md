@@ -158,3 +158,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [LLVM archive and JIT module evide
 ## RG-P0-DEPS-CACHE-24
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain a [DSPy cache caller inventory](../phase0/execution/cache-24/REPORT.md) for 3.1. Static source checks distinguish the historical LM controls from untested callers. The host rejection and containment gates remain in effect.
+
+## RG-P0-DEPS-SQLITE-INSTALLABLE-25
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [native table comparisons and notice checks](../phase0/execution/sqlite-installable-25/REPORT.md). Independent review recommends holding redistribution. The offline staging check leaves OpenSpec 2.3 and actual installer acceptance open.
