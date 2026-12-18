@@ -174,3 +174,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [PostgreSQL-only selection evidenc
 ## RG-P0-PG-WSL-28
 
 CORE-009, CORE-011, CORE-012, HUB-024, FR-04 and FR-08 gain [offline regression and preflight evidence](../phase0/execution/postgres-wsl-28/REPORT.md). The synthetic index suite passed. The native profile rejected the interpreter. No live behavior is credited toward 3.3.
+
+## RG-P0-PG-WSL-29
+
+CORE-009, CORE-011, CORE-012, HUB-024, FR-04 and FR-08 gain [separate WSL2 profile and live observations](../phase0/execution/postgres-wsl-29/REPORT.md). The five-case index suite reproduced the direct async-flat finding. The alternate lifecycle passed locally. All six interruption checks passed. Task 3.3 remains open.

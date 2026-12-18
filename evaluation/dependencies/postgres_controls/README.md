@@ -1,4 +1,4 @@
-> Current verified run (December 13, 2026): [Budget20](../../../docs/phase0/execution/postgres-budget-20/REPORT.md) implements the owner-approved five-second limit for the candidate managed child only. All 173 regression tests, three preflights, six historical provenance cases, all 13 expected live observations and both signal-cleanup checks pass. Unclosed and historical child modes remain at three seconds. Broader dependency acceptance remains pending.
+> December 18, 2026. [WSL2 profile](WSL.md) and [live results](../../../docs/phase0/execution/postgres-wsl-29/REPORT.md) cover the five-case index matrix, namespace and driver checks. The original Linux profile below remains separate. Both retain [Budget20](../../../docs/phase0/execution/postgres-budget-20/REPORT.md).
 
 # Run PostgreSQL driver and pool controls
 
