@@ -396,7 +396,8 @@
         "docs/phase0/execution/postgres-cve-22/REPORT.md",
         "docs/phase0/execution/llvm-23/REPORT.md",
         "docs/phase0/execution/cache-24/REPORT.md",
-        "docs/phase0/execution/sqlite-installable-25/REPORT.md"
+        "docs/phase0/execution/sqlite-installable-25/REPORT.md",
+        "docs/phase0/execution/sqlite-provenance-26/REPORT.md"
       ],
       "remaining_work": [
         "On the pinned Linux host, finish AsyncFlat21 final full-suite and exact-input preflight/normal/signals verification, then independently audit receipts. Preserve direct async-flat finding and all controls. Budget20 approval remains applied; no repeat approval needed. Continue remaining RLS/auth/transport/checkpoint/replacement contracts after this bounded verification.",

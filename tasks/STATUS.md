@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. sqlite-vec provenance
+
+[RG-P0-DEPS-SQLITE-PROVENANCE-26](../docs/phase0/execution/sqlite-provenance-26/REPORT.md) records the generator owner's licensing statement and a verified npm attestation for an archive containing identical native bytes. The Python wheel remains outside the signed subject. The distribution hold and task 2.3 remain open at 5/17.
+
 ## December 18, 2026. sqlite-vec installable software
 
 [RG-P0-DEPS-SQLITE-INSTALLABLE-25](../docs/phase0/execution/sqlite-installable-25/REPORT.md) records an independent recommendation to hold redistribution. Two native tables matched cited sources. The four proposed notice files passed offline staging. Generated-output rights, native inventory, build provenance, licensing and packaging decisions and actual installer verification remain open. Task 2.3 stays unchecked at 5/17 overall.

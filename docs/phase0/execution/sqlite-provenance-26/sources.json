@@ -1,0 +1,87 @@
+{
+  "task": "RG-P0-DEPS-SQLITE-PROVENANCE-26",
+  "date": "2026-12-18",
+  "base": "3705d6114d62417eea42e08a8646250751d793e6",
+  "inputs": {
+    "issue18": {
+      "url": "https://api.github.com/repos/asg017/sqlite-dist/issues/18",
+      "bytes": 2822,
+      "sha256": "65b123ab0e8672a850ac1f8d941ec28cb9ff9fcf7b1f3990d2788fc800b8e733"
+    },
+    "comments": {
+      "url": "https://api.github.com/repos/asg017/sqlite-dist/issues/18/comments",
+      "bytes": 3337,
+      "sha256": "0dea6210dc55ab79cd04be80955d45372711ac3a089a570bf89a8f169d8abab8"
+    },
+    "gentree": {
+      "url": "https://api.github.com/repos/asg017/sqlite-dist/git/trees/main?recursive=1",
+      "bytes": 14588,
+      "sha256": "89ada0dafb531fecd0c47cf0e62cd9a3a25bba8f0a24de856dd5e710dfb7afb8"
+    },
+    "src.zip": {
+      "url": "https://codeload.github.com/asg017/sqlite-dist/zip/1eed44c38fadf03dd16d9c6e30ec3fafb149a5fc",
+      "bytes": 73257,
+      "sha256": "d6bdbba496c50150989bbf7d28bb9df8bf359a137480760d8a3b322e9468d1a0"
+    },
+    "release": {
+      "url": "https://api.github.com/repos/asg017/sqlite-dist/releases/tags/0.0.1-alpha.22",
+      "bytes": 29039,
+      "sha256": "42396ae507e0aaa2a78fba0834cceadfa616d3a1e291f00e9be056dc1346ecfa"
+    },
+    "genruns": {
+      "url": "https://api.github.com/repos/asg017/sqlite-dist/actions/runs?head_sha=1eed44c38fadf03dd16d9c6e30ec3fafb149a5fc",
+      "bytes": 23606,
+      "sha256": "3059e772f82842aa3f099d89ae414a01becd83cc52670ee872ccedf72f4ca255"
+    },
+    "vendor": {
+      "url": "https://raw.githubusercontent.com/asg017/sqlite-vec/e9f598abfa0c06b328d8fe5da9c3760cce74be10/scripts/vendor.sh",
+      "bytes": 261,
+      "sha256": "bfd69d7d06b4122eb215d425e208c5e880856f95f29efdeca0665837ff0e777f"
+    },
+    "runs": {
+      "url": "https://api.github.com/repos/asg017/sqlite-vec/actions/runs?head_sha=e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+      "bytes": 35326,
+      "sha256": "db918a08c7d0d2f6d6901e80fb6a456f17dec40e56086b573c9c663f934dd303"
+    },
+    "jobs": {
+      "url": "https://api.github.com/repos/asg017/sqlite-vec/actions/runs/23786847732/jobs",
+      "bytes": 15426,
+      "sha256": "46ac2d0625698e04b726cc2e3d29fe4fe8db618e415e4e6350ec0ae34a71a570"
+    },
+    "artifacts": {
+      "url": "https://api.github.com/repos/asg017/sqlite-vec/actions/runs/23786847732/artifacts",
+      "bytes": 32,
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"
+    },
+    "npm": {
+      "url": "https://registry.npmjs.org/sqlite-vec-linux-x64/0.1.9",
+      "bytes": 1905,
+      "sha256": "e59e49ddb4fb132d775bcc63ec7013459a981c5c2b8038be7dd58878f441db85"
+    },
+    "npm.tgz": {
+      "url": "https://registry.npmjs.org/sqlite-vec-linux-x64/-/sqlite-vec-linux-x64-0.1.9.tgz",
+      "bytes": 61837,
+      "sha256": "d75c33662b3ce690d122a5f4285a3acf2f6ba288c46331a7b1fad593b6da2908"
+    },
+    "sig": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/sqlite-vec-linux-x64@0.1.9",
+      "bytes": 13945,
+      "sha256": "921375afabeb1950a686bbc16dc5bdae55a7100a495a6d0279ef031567f09959"
+    }
+  },
+  "http_404": [
+    "https://api.github.com/repos/asg017/sqlite-dist/license",
+    "https://api.github.com/repos/asg017/sqlite-dist/attestations/sha256:94ebfee5cab7ee22ed993e1e92e3b13124da6c713093c3479d33ff864957f654",
+    "https://api.github.com/repos/asg017/sqlite-vec/attestations/sha256:1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786"
+  ],
+  "owner_statement": {
+    "html_url": "https://github.com/asg017/sqlite-dist/issues/18#issuecomment-5971278159",
+    "created_at": "2026-10-03T16:51:49Z",
+    "author_association": "OWNER",
+    "body": "ooops sorry - MIT and Apache 2.0 dual license, I'll update the repo shortly"
+  },
+  "generator_commit": "1eed44c38fadf03dd16d9c6e30ec3fafb149a5fc",
+  "release_commit": "e9f598abfa0c06b328d8fe5da9c3760cce74be10",
+  "wheel_sha256": "1515727990b49e79bcaf75fdee2ffc7d461f8b66905013231251f1c8938e7786",
+  "vec0_sha256": "5923730861b86c707cca5602b5f91092f9e52a46706dbc6e269fd4bb9c4498e8"
+}

@@ -162,3 +162,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain a [DSPy cache caller inventory](..
 ## RG-P0-DEPS-SQLITE-INSTALLABLE-25
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [native table comparisons and notice checks](../phase0/execution/sqlite-installable-25/REPORT.md). Independent review recommends holding redistribution. The offline staging check leaves OpenSpec 2.3 and actual installer acceptance open.
+
+## RG-P0-DEPS-SQLITE-PROVENANCE-26
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [generator licensing and signed sibling package evidence](../phase0/execution/sqlite-provenance-26/REPORT.md). Task 2.3 still requires generated-output scope, native closure, build records, owner review and recipient verification.
