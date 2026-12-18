@@ -177,4 +177,6 @@ CORE-009, CORE-011, CORE-012, HUB-024, FR-04 and FR-08 gain [offline regression 
 
 ## RG-P0-PG-WSL-29
 
+Follow-up [RG-P0-PG-DISPOSITIONS-30](../phase0/execution/postgres-dispositions-30/REPORT.md) maps the driver controls and separates direct and experimental index results with offline regression coverage. No additional live run or dependency acceptance.
+
 CORE-009, CORE-011, CORE-012, HUB-024, FR-04 and FR-08 gain [separate WSL2 profile and live observations](../phase0/execution/postgres-wsl-29/REPORT.md). The five-case index suite reproduced the direct async-flat finding. The alternate lifecycle passed locally. All six interruption checks passed. Task 3.3 remains open.

@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. PostgreSQL case review
+
+[Dispositions-30](../docs/phase0/execution/postgres-dispositions-30/REPORT.md) maps four driver failures to tested controls. Three direct index cases passed. Direct async flat remains excluded and the separate handoff is experimental. Task 3.3 remains open at 6/17.
+
 ## December 18, 2026. Dedicated WSL2 profile
 
 [WSL-29](../docs/phase0/execution/postgres-wsl-29/REPORT.md) supersedes the local preflight blocker below with a separate verified profile. All three preflights passed. Live observations matched 13 driver cases, 128 namespace cases and six interruption checks. Four index cases passed. Direct async flat setup still fails. OpenSpec 3.3 remains pending at 6/17.
