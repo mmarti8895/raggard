@@ -2,6 +2,8 @@
 
 # Run PostgreSQL driver and pool controls
 
+The [checkpoint recovery fixture](../../../docs/phase0/execution/postgres-checkpoint-39/REPORT.md) verifies owner-scoped reads after reconnect and rollback. Run its offline checks with `python -B -m unittest evaluation.dependencies.postgres_controls.test_checkpoint_cases`.
+
 The [scoped role fixture](../../../docs/phase0/execution/postgres-roles-38/REPORT.md) adds five checkouts in a disposable WSL copy. Run its offline regression with `python -B -m unittest evaluation.dependencies.postgres_controls.test_role_cases`. The fixture assumes trusted role selection.
 
 **CVE-2026-6460** affects the retained Ubuntu 16.15 server. Use only the pinned PGDG 16.16 candidate for live evaluation. The qualifier rejects historical live runs and checks the server digest before both initialization and startup. Historical preflight and the dedicated provenance harness remain available. Use a clean LF checkout on the pinned Linux host. Earlier live results predate these guards.

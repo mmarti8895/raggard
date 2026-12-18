@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. PostgreSQL checkpoint recovery
+
+[Checkpoint-39](../docs/phase0/execution/postgres-checkpoint-39/REPORT.md) verified two owners recovered committed state after reconnect. Rolled-back and foreign rows were absent from all three tables for each reader. Task 3.3 remains open for caller authorization, authentication and encrypted transport. Progress remains 6/17.
+
 ## December 18, 2026. Pooled role visibility
 
 [Roles-38](../docs/phase0/execution/postgres-roles-38/REPORT.md) observed five checkouts on one backend. Both scoped reads returned the intended row. Unscoped reads returned none before role selection and after commit and rollback. Task 3.3 remains open for authorization, authentication, encrypted transport and checkpoint recovery. Progress remains 6/17.
