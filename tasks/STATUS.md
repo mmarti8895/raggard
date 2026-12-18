@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Native source correspondence
+
+[Native-36](../docs/phase0/execution/native-36/REPORT.md) matches 44 Ubuntu and PGDG package records to 36 source versions and 120 verified files. Task 2.4 remains open for wheel build evidence, advisory applicability and final bundle delivery checks. Progress remains 6/17.
+
 ## December 18, 2026. Bundled source notices
 
 [Native-35](../docs/phase0/execution/native-35/REPORT.md) reproduces 414 source notice paths with 128 distinct contents. Task 2.4 awaits exact linked build records, final payload and corresponding-source review, and advisory dispositions. Progress remains 6/17.

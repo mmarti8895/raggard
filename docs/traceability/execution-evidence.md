@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-36](../phase0/execution/native-36/REPORT.md). Signed indexes and verified source files cover the Ubuntu and PGDG packages in the isolated profile. Distribution acceptance remains pending.
+
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-35](../phase0/execution/native-35/REPORT.md). The source notice supplement and rejection tests provide partial evidence for task 2.4.
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-34](../phase0/execution/native-34/REPORT.md). Task 2.4 has isolated PostgreSQL regression results and a bundled notice manifest. Retain the direct async-flat finding and the distribution hold.
