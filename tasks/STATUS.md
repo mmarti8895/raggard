@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Native dependency review
+
+[Native-33](../docs/phase0/execution/native-33/REPORT.md) verifies the current static native inventory and stages 18 replacement archives separately from historical LLVM 17. The corrected wheel notice count is 74 files. No installation or activation occurred. Task 2.4 remains pending on derivative provenance, binary applicability, distribution obligations and runtime evidence. Progress remains 6/17.
+
 ## December 18, 2026. Active Python inventory
 
 [Inventory-32](../docs/phase0/execution/postgres-inventory-32/REPORT.md) verifies 60 wheels and 121 dependency edges. Native and vendored review and exact runtime, image and model inputs remain open. OpenSpec rg-p0-deps stays at 6/17.

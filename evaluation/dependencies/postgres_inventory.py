@@ -42,6 +42,8 @@ def inspect(directory, name, version, digest, filename):
         check_metadata(meta, name, version)
         properties["requires-python"] = meta["Requires-Python"]
         for entry in wheel.infolist():
+            if entry.is_dir():
+                continue
             path = entry.filename
             with wheel.open(entry) as stream:
                 head = stream.read(4)

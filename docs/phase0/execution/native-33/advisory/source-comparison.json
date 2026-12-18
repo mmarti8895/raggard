@@ -1,0 +1,858 @@
+[
+  {
+    "source": "glibc",
+    "cve": "CVE-2016-20013",
+    "status": "Ignored",
+    "url": "https://ubuntu.com/security/CVE-2016-20013",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-100290",
+    "status": "Fixed in 2.39-0ubuntu8.13",
+    "url": "https://ubuntu.com/security/CVE-2026-100290",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-115819",
+    "status": "Fixed in 2.39-0ubuntu8.13",
+    "url": "https://ubuntu.com/security/CVE-2026-115819",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-121757",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-121757",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-121758",
+    "status": "Fixed in 2.39-0ubuntu8.13",
+    "url": "https://ubuntu.com/security/CVE-2026-121758",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-124024",
+    "status": "Fixed in 2.39-0ubuntu8.13",
+    "url": "https://ubuntu.com/security/CVE-2026-124024",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-126765",
+    "status": "Fixed in 2.39-0ubuntu8.13",
+    "url": "https://ubuntu.com/security/CVE-2026-126765",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-18374",
+    "status": "Fixed in 2.39-0ubuntu8.12",
+    "url": "https://ubuntu.com/security/CVE-2026-18374",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-84243",
+    "status": "Fixed in 2.39-0ubuntu8.12",
+    "url": "https://ubuntu.com/security/CVE-2026-84243",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-8674",
+    "status": "Fixed in 2.39-0ubuntu8.12",
+    "url": "https://ubuntu.com/security/CVE-2026-8674",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-86805",
+    "status": "Fixed in 2.39-0ubuntu8.12",
+    "url": "https://ubuntu.com/security/CVE-2026-86805",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-95818",
+    "status": "Fixed in 2.39-0ubuntu8.12",
+    "url": "https://ubuntu.com/security/CVE-2026-95818",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-97399",
+    "status": "Fixed in 2.39-0ubuntu8.12",
+    "url": "https://ubuntu.com/security/CVE-2026-97399",
+    "current": "2.39-0ubuntu8.8",
+    "proposed": "2.39-0ubuntu8.13",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "icu",
+    "cve": "CVE-2025-5222",
+    "status": "Fixed in 74.2-1ubuntu3.2",
+    "url": "https://ubuntu.com/security/CVE-2025-5222",
+    "current": "74.2-1ubuntu3.1",
+    "proposed": "74.2-1ubuntu3.3",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "icu",
+    "cve": "CVE-2026-137326",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-137326",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-107364",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-107364",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-107708",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-107708",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-107778",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-107778",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-107884",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-107884",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112314",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112314",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112315",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112315",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112316",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112316",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112317",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112317",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112318",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112318",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112319",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112319",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112320",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112320",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112321",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112321",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112322",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112322",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112323",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-112323",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-118380",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-118380",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-119079",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-119079",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-71199",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-71199",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-71200",
+    "status": "Fixed in 1.20.1-6ubuntu2.12",
+    "url": "https://ubuntu.com/security/CVE-2026-71200",
+    "current": "1.20.1-6ubuntu2.8",
+    "proposed": "1.20.1-6ubuntu2.12",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-11979",
+    "status": "Ignored see notes",
+    "url": "https://ubuntu.com/security/CVE-2026-11979",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137067",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-137067",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137068",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-137068",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137069",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-137069",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137072",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-137072",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137073",
+    "status": "Needs evaluation",
+    "url": "https://ubuntu.com/security/CVE-2026-137073",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137074",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-137074",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137075",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-137075",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137082",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-137082",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "libxslt",
+    "cve": "CVE-2025-10911",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2025-10911",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "libxslt",
+    "cve": "CVE-2025-11731",
+    "status": "Vulnerable work in progress in 1.1.39-0exp1ubuntu0.24.04.4~surge1",
+    "url": "https://ubuntu.com/security/CVE-2025-11731",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "libxslt",
+    "cve": "CVE-2025-7425",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2025-7425",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "libzstd",
+    "cve": "CVE-2026-124851",
+    "status": "Fixed in 1.5.5+dfsg2-2ubuntu0.1",
+    "url": "https://ubuntu.com/security/CVE-2026-124851",
+    "current": "1.5.5+dfsg2-2build1.1",
+    "proposed": "1.5.5+dfsg2-2ubuntu0.1",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-107493",
+    "status": "Fixed in 3.0.13-0ubuntu3.18",
+    "url": "https://ubuntu.com/security/CVE-2026-107493",
+    "current": "3.0.13-0ubuntu3.15",
+    "proposed": "3.0.13-0ubuntu3.18",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-107496",
+    "status": "Fixed in 3.0.13-0ubuntu3.18",
+    "url": "https://ubuntu.com/security/CVE-2026-107496",
+    "current": "3.0.13-0ubuntu3.15",
+    "proposed": "3.0.13-0ubuntu3.18",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-120665",
+    "status": "Not affected",
+    "url": "https://ubuntu.com/security/CVE-2026-120665",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-120666",
+    "status": "Vulnerable work in progress in 3.0.13-0ubuntu3.19~surge1",
+    "url": "https://ubuntu.com/security/CVE-2026-120666",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-121481",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-121481",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-121482",
+    "status": "Fixed in 3.0.13-0ubuntu3.18",
+    "url": "https://ubuntu.com/security/CVE-2026-121482",
+    "current": "3.0.13-0ubuntu3.15",
+    "proposed": "3.0.13-0ubuntu3.18",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-35190",
+    "status": "Not affected",
+    "url": "https://ubuntu.com/security/CVE-2026-35190",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-84785",
+    "status": "Not affected",
+    "url": "https://ubuntu.com/security/CVE-2026-84785",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-84786",
+    "status": "Fixed in 3.0.13-0ubuntu3.18",
+    "url": "https://ubuntu.com/security/CVE-2026-84786",
+    "current": "3.0.13-0ubuntu3.15",
+    "proposed": "3.0.13-0ubuntu3.18",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-88822",
+    "status": "Not affected",
+    "url": "https://ubuntu.com/security/CVE-2026-88822",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-95690",
+    "status": "Vulnerable, fix deferred",
+    "url": "https://ubuntu.com/security/CVE-2026-95690",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "pam",
+    "cve": "CVE-2024-10041",
+    "status": "Ignored",
+    "url": "https://ubuntu.com/security/CVE-2024-10041",
+    "comparison": "no fixed-version comparison"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116303",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116303",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116304",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116304",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116306",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116306",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116307",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116307",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116308",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/notices/USN-9533-1",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116309",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116309",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116310",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116310",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116311",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116311",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116312",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116312",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116313",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116313",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116314",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116314",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116315",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116315",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116316",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116316",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116317",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116317",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116318",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116318",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116319",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116319",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116320",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116320",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116321",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116321",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116322",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116322",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116323",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116323",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116325",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116325",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116326",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116326",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116327",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116327",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116328",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116328",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116329",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/notices/USN-9533-1",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116330",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116330",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116331",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116331",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116332",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116332",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116333",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116333",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116335",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116335",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116336",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-116336",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120139",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120139",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120141",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120141",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120142",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120142",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120143",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120143",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120144",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120144",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120145",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/notices/USN-9533-1",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120146",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120146",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120147",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120147",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120148",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120148",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120149",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120149",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120150",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120150",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120151",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120151",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120152",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120152",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120153",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120153",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120154",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-120154",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-14661",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-14661",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-16237",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-16237",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-16240",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-16240",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-18447",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-18447",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-6460",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-6460",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-6467",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1",
+    "url": "https://ubuntu.com/security/CVE-2026-6467",
+    "comparison": "different distribution or inactive"
+  },
+  {
+    "source": "util-linux",
+    "cve": "CVE-2026-76642",
+    "status": "Fixed in 2.39.3-9ubuntu6.7",
+    "url": "https://ubuntu.com/security/CVE-2026-76642",
+    "current": "2.39.3-9ubuntu6.6",
+    "proposed": "2.39.3-9ubuntu6.7",
+    "comparison": "only replacement meets source version"
+  },
+  {
+    "source": "util-linux",
+    "cve": "CVE-2026-78410",
+    "status": "Ignored changes too intrusive",
+    "url": "https://ubuntu.com/security/CVE-2026-78410",
+    "comparison": "no fixed-version comparison"
+  }
+]

@@ -24,6 +24,8 @@ For task 3.3 prefer the direct async HNSW case under [ADR 0010](../../../docs/ad
 
 ### Preserve the canonical task system
 
+On December 18 the owner authorized isolated preparation and verification of replacement Ubuntu archives for task 2.4. Keep the installed versions and all active qualification inputs unchanged. [Native-33](../../../docs/phase0/execution/native-33/REPORT.md) records the approved scope.
+
 Use this OpenSpec checklist as a view of RG-P0-DEPS. Keep tasks/backlog.yaml, tasks/STATUS.md and the traceability ledger authoritative. A checked OpenSpec artifact means the document exists, not that dependency acceptance passed. Replacing the approved task graph would discard its gates and evidence links.
 
 ### Reuse the approved methodology
@@ -36,7 +38,7 @@ For new evaluation code, define the data and contracts, assess affected componen
 
 ### Preserve unresolved security decisions
 
-The exact PostgreSQL CVE-2026-6460 disposition remains unresolved in [disposition evidence](../../../docs/phase0/execution/resume-05/native-disposition-06/REPORT.md). Missing patch-name strings do not prove patch absence. A shared source package does not prove the same vulnerability affects each binary. Require authoritative disposition or reviewed fix-to-artifact provenance before closure.
+The [initial disposition](../../../docs/phase0/execution/resume-05/native-disposition-06/REPORT.md) was unresolved. [CVE-22](../../../docs/phase0/execution/postgres-cve-22/REPORT.md) subsequently established that the retained Ubuntu PostgreSQL 16.15 server is affected by CVE-2026-6460. Keep it rejected. A shared source package does not prove the same vulnerability affects each binary. Require authoritative disposition or reviewed fix-to-artifact provenance before closure.
 
 DiskCache reachability and production containment remain unqualified. The [serialized-key host rejection](../../../docs/phase0/execution/resume-05/cache-keys-host-block.json) prohibits treating that unexecuted experiment as passed. Do not route the rejected work through another tool. Keep optional recursion and product caching disabled until their existing gates pass.
 

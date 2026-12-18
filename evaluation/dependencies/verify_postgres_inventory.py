@@ -1,5 +1,6 @@
 """Replay the frozen PostgreSQL Python inventory against a private wheel directory."""
 
+import hashlib
 import json
 import os
 import unittest
@@ -41,8 +42,21 @@ class WheelInventory(unittest.TestCase):
                 "pydantic",
             },
         )
-        frozen = inventory.HISTORY.parents[1] / "postgres-inventory-32/python.cdx.json"
-        self.assertEqual(self.bom, json.loads(frozen.read_bytes()))
+        execution = inventory.HISTORY.parents[1]
+        original = (execution / "postgres-inventory-32/python.cdx.json").read_bytes()
+        self.assertEqual(
+            hashlib.sha256(original.replace(b"\r\n", b"\n")).hexdigest(),
+            "70950d5f580ce6e2f77db318e5622df93378a2d17ceb206f9067914e644662ae",
+        )
+        corrected = json.loads(original)
+        for c in corrected["components"]:
+            c["properties"] = [
+                p for p in c["properties"] if not p["name"].endswith("/")
+            ]
+        self.assertEqual(self.bom, corrected)
+        self.assertEqual(
+            self.bom, json.loads((execution / "native-33/python.cdx.json").read_bytes())
+        )
 
     def test_changed_wheel_rejected_before_inspection(self):
         with (
@@ -63,7 +77,7 @@ class WheelInventory(unittest.TestCase):
 
     def test_member_inventory(self):
         for kind, files, wheels in [
-            ("notice", 81, 60),
+            ("notice", 74, 60),
             ("elf", 14, 12),
             ("sbom", 7, 6),
         ]:
