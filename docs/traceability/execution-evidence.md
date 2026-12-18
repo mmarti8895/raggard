@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Roles-38](../phase0/execution/postgres-roles-38/REPORT.md). The synthetic read policy and transaction-local role checks provide partial task 3.3 evidence under trusted role selection.
+
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-37](../phase0/execution/native-37/REPORT.md). The offline replay verifies 16 publication signatures and rejects 32 altered inputs. Linked build provenance remains open.
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-36](../phase0/execution/native-36/REPORT.md). Signed indexes and verified source files cover the Ubuntu and PGDG packages in the isolated profile. Distribution acceptance remains pending.

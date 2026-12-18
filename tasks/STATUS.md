@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Pooled role visibility
+
+[Roles-38](../docs/phase0/execution/postgres-roles-38/REPORT.md) observed five checkouts on one backend. Both scoped reads returned the intended row. Unscoped reads returned none before role selection and after commit and rollback. Task 3.3 remains open for authorization, authentication, encrypted transport and checkpoint recovery. Progress remains 6/17.
+
 ## December 18, 2026. Native wheel publication signatures
 
 [Native-37](../docs/phase0/execution/native-37/REPORT.md) verifies eight wheel and source publication pairs. Four pairs returned HTTP 404. Task 2.4 remains open for linked build evidence, advisory dispositions and bundle delivery. Progress remains 6/17.
