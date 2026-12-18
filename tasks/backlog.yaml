@@ -404,11 +404,12 @@
         "docs/phase0/execution/postgres-dispositions-30/REPORT.md",
         "docs/adr/0010-async-hnsw.md",
         "docs/phase0/execution/postgres-inventory-32/REPORT.md",
-        "docs/phase0/execution/native-33/REPORT.md"
+        "docs/phase0/execution/native-33/REPORT.md",
+        "docs/phase0/execution/native-34/REPORT.md"
       ],
       "remaining_work": [
         "WSL-29 passed preflight and independently reviewed PGDG 16.16 live and signal checks under the separate approved profile. Keep 16.15 excluded. Prefer async HNSW per ADR 0010. Retain the direct async-flat finding and verify RLS, authentication, transport, checkpoint recovery and replacement contracts. Preserve all controls and Budget20 approval.",
-        "Keep SQLite and sqlite-vec excluded per ADR 0009. Native-33 binds the OpenSSL notice and seven Rust source trees. Resolve derivative provenance, binary applicability and distribution review. The 18 staged Ubuntu replacements have no activation approval or runtime qualification. Complete vendored, container, model and runtime coverage. Preserve the historical sqlite-vec hold and isolated DSPy comparison.",
+        "Keep SQLite and sqlite-vec excluded per ADR 0009 and Pop provenance historical. Native-34 tested the staged Ubuntu replacements in isolation only. Resolve binary applicability, vendored build provenance and source and notice obligations for bundled wheels, PostgreSQL, pgvector and supporting libraries. Complete container, model and remaining runtime coverage. Preserve the historical sqlite-vec hold and isolated DSPy comparison.",
         "Resolve DiskCache advisory reachability beyond the tested response-cache paths, OS containment and runtime assets. Recursion and product caching remain disabled; no waiver.",
         "Qualify remaining exact driver/pool/index and integration paths. PostgreSQL namespace red/green and seven DSPy response-cache/serializer scenarios now have measured evidence.",
         "Freeze a permitted no-cost model/embedding configuration and common fixtures for the platform/runtime trials; paid evaluation spending is explicitly $0.",

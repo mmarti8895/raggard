@@ -22,9 +22,15 @@ The owner selected PostgreSQL instead of SQLite. [ADR 0009](../../../docs/adr/00
 
 For task 3.3 prefer the direct async HNSW case under [ADR 0010](../../../docs/adr/0010-async-hnsw.md). Preserve all five cases and the direct flat failure. This selection grants no performance or production approval.
 
-### Preserve the canonical task system
+### Isolated native qualification
 
 On December 18 the owner authorized isolated preparation and verification of replacement Ubuntu archives for task 2.4. Keep the installed versions and all active qualification inputs unchanged. [Native-33](../../../docs/phase0/execution/native-33/REPORT.md) records the approved scope.
+
+The owner subsequently authorized PostgreSQL and regression tests in a separate temporary runtime using the verified replacements. Preserve the installed packages and WSL-29 inputs. Exclude superseded Pop binaries from the active Ubuntu profile and retain their unresolved provenance in the historical record. This decision grants no installation or distribution approval.
+
+Review the owner's intended installer as a bundle of Python wheels, PostgreSQL, pgvector and supporting libraries. Account for redistribution of each component.
+
+### Preserve the canonical task system
 
 Use this OpenSpec checklist as a view of RG-P0-DEPS. Keep tasks/backlog.yaml, tasks/STATUS.md and the traceability ledger authoritative. A checked OpenSpec artifact means the document exists, not that dependency acceptance passed. Replacing the approved task graph would discard its gates and evidence links.
 

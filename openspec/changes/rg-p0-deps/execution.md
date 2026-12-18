@@ -6,7 +6,7 @@ The [local Nexus workspace](../../../nexus/README.md) is an executable consumer 
 
 | Task | First deliverable and dependency | Observable completion evidence |
 |---|---|---|
-| 2.4 | Resume from [Native-33](../../../docs/phase0/execution/native-33/REPORT.md). Preserve the host and 18 isolated replacement archives as distinct profiles. | Resolve historical Pop evidence, outstanding binary dispositions, runtime linkage and distribution obligations. Do not activate the replacements without separate approval. |
+| 2.4 | Resume from [Native-34](../../../docs/phase0/execution/native-34/REPORT.md). Preserve the host and temporary runtime as distinct profiles. Pop is historical only. | Resolve outstanding binary dispositions, vendored build evidence and bundled redistribution obligations. No host changes or release authorized. |
 | 2.5 | From 2.1, enumerate runtime, model and image bytes before selecting an inference environment. | Each selected digest has provenance, notices, SBOM and applicability review. Open a bounded task per uncovered asset. |
 | 3.1 | Trace remaining DSPy cache callers from the retained host rejection. Define permitted isolation checks. | Reviewer identifies which paths remain reachable. Keep caching and recursion disabled. Never retry a denied operation using another tool. |
 | 3.2 | After 3.1 and a permitted execution environment, test isolation with synthetic allowed and denied cases. | Independent review verifies limits, denial behavior and cleanup on success, failure and cancellation. |

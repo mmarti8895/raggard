@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Isolated native runtime
+
+[Native-34](../docs/phase0/execution/native-34/REPORT.md) verified 49 library loads, including 26 temporary replacements. PostgreSQL mapped 41 inventoried libraries. The bundled notice review covers 104 component records. Pop is historical only. Task 2.4 remains open for advisory applicability, linked build evidence and redistribution obligations. Progress remains 6/17.
+
 ## December 18, 2026. Native dependency review
 
 [Native-33](../docs/phase0/execution/native-33/REPORT.md) verifies the current static native inventory and stages 18 replacement archives separately from historical LLVM 17. The corrected wheel notice count is 74 files. No installation or activation occurred. Task 2.4 remains pending on derivative provenance, binary applicability, distribution obligations and runtime evidence. Progress remains 6/17.
