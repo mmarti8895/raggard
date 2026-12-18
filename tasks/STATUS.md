@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. DSPy cache coverage
+
+[RG-P0-DEPS-CACHE-24](../docs/phase0/execution/cache-24/REPORT.md) binds all 268 DSPy Python members to historical LM test evidence. Embedding and ColBERT decorators, memory file operations and interpreter storage remain unqualified. Task 3.1 stays open. Product caching and recursion remain disabled. Progress remains 5/17.
+
 ## December 17, 2026. Optional PostgreSQL JIT
 
 [RG-P0-LLVM-23](../docs/phase0/execution/llvm-23/REPORT.md) verifies a signed LLVM 19 archive matching the PGDG 16.16 module's declared dependency. Historical LLVM 17 remains unidentified. JIT stays off. Task 2.4 remains open pending native notice, advisory and host evidence. Progress remains 5/17.

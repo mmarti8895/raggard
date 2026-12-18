@@ -154,3 +154,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [exact signed package evidence and
 ## RG-P0-LLVM-23
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [LLVM archive and JIT module evidence](../phase0/execution/llvm-23/REPORT.md) for 2.4. The archive matches the recorded version and PGDG module request. Host linkage and license and advisory acceptance remain open.
+
+## RG-P0-DEPS-CACHE-24
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain a [DSPy cache caller inventory](../phase0/execution/cache-24/REPORT.md) for 3.1. Static source checks distinguish the historical LM controls from untested callers. The host rejection and containment gates remain in effect.
