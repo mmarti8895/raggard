@@ -67,6 +67,8 @@ There is no application quick-start command yet. Technical contributors can foll
 
 ## PostgreSQL evaluation
 
+Prefer [HNSW for asynchronous pgvector evaluation](docs/adr/0010-async-hnsw.md). Direct async flat setup fails on the pinned adapter. The evaluation profile has no automatic fallback.
+
 For the local Ubuntu 24.04 WSL2 host, use the [WSL qualification guide](evaluation/dependencies/postgres_controls/WSL.md). The [live results](docs/phase0/execution/postgres-wsl-29/REPORT.md) include a direct async flat-index setup failure.
 
 Raggard uses PostgreSQL for application storage and checkpoints. Use the [PostgreSQL-only evaluation profile](evaluation/dependencies/README.md) for dependency checks. SQLite and sqlite-vec are excluded. The [selection decision](docs/adr/0009-postgresql-only.md) keeps DSPy comparison work separate.

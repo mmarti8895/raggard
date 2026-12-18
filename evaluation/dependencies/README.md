@@ -2,6 +2,12 @@
 
 ## Active PostgreSQL profile
 
+[postgres-index.json](postgres-index.json) selects `async_hnsw` for asynchronous vector evaluation. It records the preferred case in the existing five-case matrix. The harness still runs all five. Keep the direct flat failure visible and the separate sync bootstrap experimental. To check the selection against the lock, fixture and retained WSL results without a server, run from the repo root
+
+```sh
+python -B -m unittest evaluation.dependencies.postgres_controls.test_dispositions
+```
+
 Use [postgres.in](postgres.in) and [postgres.lock](postgres.lock) for the Ubuntu 24.04 x86_64 CPython 3.12 evaluation. From the repo root, stage the pinned wheels in a new temporary directory. This does not start a server.
 
 ```sh

@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Async index selection
+
+[ADR 0010](../docs/adr/0010-async-hnsw.md) selects direct async HNSW for evaluation. The full matrix remains in place. Task 3.3 stays open at 6/17 pending the remaining PostgreSQL contracts.
+
 ## December 18, 2026. PostgreSQL case review
 
 [Dispositions-30](../docs/phase0/execution/postgres-dispositions-30/REPORT.md) maps four driver failures to tested controls. Three direct index cases passed. Direct async flat remains excluded and the separate handoff is experimental. Task 3.3 remains open at 6/17.

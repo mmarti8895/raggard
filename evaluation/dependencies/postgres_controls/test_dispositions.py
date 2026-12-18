@@ -5,6 +5,8 @@ import json
 import unittest
 from pathlib import Path
 
+from evaluation.dependencies import test_postgres_index as fixture
+
 ROOT = Path(__file__).resolve().parents[3]
 EXECUTION = ROOT / "docs/phase0/execution"
 WSL = EXECUTION / "postgres-wsl-29"
@@ -25,6 +27,11 @@ class Dispositions(unittest.TestCase):
             "files"
         ]
         prefix = "evaluation/dependencies/postgres_controls/"
+        fixture_path = "evaluation/dependencies/test_postgres_index.py"
+        source = (ROOT / fixture_path).read_bytes().replace(b"\r\n", b"\n")
+        self.assertEqual(
+            hashlib.sha256(source).hexdigest(), files[fixture_path]["output"]
+        )
         for name, script, digest in [
             ("driver", "qualify.py", self.driver["script_sha256"]),
             ("index", "index.py", self.index["entry_observed_sha256"]),
@@ -42,6 +49,34 @@ class Dispositions(unittest.TestCase):
         self.assertEqual(self.driver["dependency_acceptance"], "withheld")
         self.assertEqual(self.index["dependency_acceptance"], "withheld")
         self.assertEqual(self.index["functional_index_acceptance"], "withheld")
+
+    def test_preferred_async_index(self):
+        profile = json.loads(
+            (ROOT / "evaluation/dependencies/postgres-index.json").read_bytes()
+        )
+        case = profile["preferred_async_case"]
+        self.assertEqual(case, "async_hnsw")
+        self.assertIn(case, self.mapping["direct_positive"])
+        self.assertEqual(
+            self.runs["index_cases"][case + ".case.json"]["classification"], "positive"
+        )
+        self.assertEqual(
+            profile["adapter_version"],
+            self.index["client"]["packages"]["langgraph-checkpoint-postgres"],
+        )
+        lock = (ROOT / "evaluation/dependencies/postgres.lock").read_text("utf-8")
+        self.assertIn(
+            f"langgraph-checkpoint-postgres=={profile['adapter_version']} "
+            "--hash=sha256:050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4",
+            lock.splitlines(),
+        )
+        self.assertCountEqual(
+            fixture.CASES, [c["case"] for c in self.index["matrix_result"]["cases"]]
+        )
+        config = fixture.configuration(case.split("_")[1], [])
+        self.assertEqual(profile["ann_index_config"], config["ann_index_config"])
+        self.assertEqual(profile["distance_type"], config["distance_type"])
+        self.assertEqual(profile["fallbacks"], [])
 
     def test_driver_controls(self):
         cases = {c["id"]: c for c in self.driver["cases"]}
