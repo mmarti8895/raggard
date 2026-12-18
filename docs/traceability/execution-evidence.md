@@ -166,3 +166,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [native table comparisons and noti
 ## RG-P0-DEPS-SQLITE-PROVENANCE-26
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [generator licensing and signed sibling package evidence](../phase0/execution/sqlite-provenance-26/REPORT.md). Task 2.3 still requires generated-output scope, native closure, build records, owner review and recipient verification.
+
+## RG-P0-DEPS-PG-ONLY-27
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [PostgreSQL-only selection evidence](../phase0/execution/postgres-only-27/REPORT.md). This supersedes the preceding 2.3 distribution objective. All 60 selected wheels exclude SQLite storage dependencies. The historical wheel remains on hold.

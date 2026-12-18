@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. PostgreSQL-only storage
+
+[ADR 0009](../docs/adr/0009-postgresql-only.md) supersedes the sqlite-vec distribution work below. [Verification](../docs/phase0/execution/postgres-only-27/REPORT.md) confirmed 60 retained pins and 20 offline PostgreSQL tests. Task 2.3 closed by exclusion, with no license clearance. Progress is 6/17. Keep DSPy evaluation separate. Live PostgreSQL qualification and overall dependency acceptance remain pending.
+
 ## December 18, 2026. sqlite-vec provenance
 
 [RG-P0-DEPS-SQLITE-PROVENANCE-26](../docs/phase0/execution/sqlite-provenance-26/REPORT.md) records the generator owner's licensing statement and a verified npm attestation for an archive containing identical native bytes. The Python wheel remains outside the signed subject. The distribution hold and task 2.3 remain open at 5/17.

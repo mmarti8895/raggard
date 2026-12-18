@@ -14,6 +14,10 @@ Production implementation, platform comparisons, runtime adoption, security waiv
 
 ## Decisions
 
+### PostgreSQL-only storage selection, December 18, 2026
+
+The owner selected PostgreSQL instead of SQLite. [ADR 0009](../../../docs/adr/0009-postgresql-only.md) supersedes 2.3's original objective of resolving sqlite-vec distribution obligations for a selected wheel. Verify exclusion of the SQLite adapter and its dependencies from the active lock and retain independent evidence. The historical redistribution hold remains in force. Keep the required DSPy comparison separate and retain its safety gates. The historical 71-component inventory is not the current profile.
+
 ### Preserve the canonical task system
 
 Use this OpenSpec checklist as a view of RG-P0-DEPS. Keep tasks/backlog.yaml, tasks/STATUS.md and the traceability ledger authoritative. A checked OpenSpec artifact means the document exists, not that dependency acceptance passed. Replacing the approved task graph would discard its gates and evidence links.
