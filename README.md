@@ -4,7 +4,17 @@ Raggard is a project to help AI assistants find and use the right information fr
 
 Think of it as a research assistant that knows where to look, checks what it is allowed to read, and shows its work.
 
-**Current status: early development and evaluation.** This repository contains the project plans, design decisions, evaluation tools and test evidence. It does not yet contain a finished application ready to install and use. The capabilities described below are planned; see [current progress and blockers](tasks/STATUS.md) for verified results.
+## Run Raggard Nexus
+
+With Node.js 24 or later, run this command from the repository root.
+
+```sh
+node nexus/start.mjs
+```
+
+Open [Raggard Nexus](http://127.0.0.1:8766). Try a suggested question or add a text file. Inspect the source passages, edit the pipeline and compare runs. The local evaluation uses keyword-ranked extracts. It requires no account, package installation or external model. Reloading clears your work.
+
+See the [workspace guide and tests](nexus/README.md) and [current progress and blockers](tasks/STATUS.md). The production platform described below is still in development.
 
 ## Why build Raggard?
 

@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Runnable local Nexus evaluation
+
+Run `node nexus/start.mjs`. The [verification record](../openspec/changes/nexus-workspace/verification.md) covers client-side extraction, Studio, knowledge exploration and execution history. [Remaining dependency tasks](../openspec/changes/rg-p0-deps/execution.md) retain their production gates. RG-P0-UI and RG-GATE-IMPLEMENT remain pending.
+
 ## December 18, 2026. Async index selection
 
 [ADR 0010](../docs/adr/0010-async-hnsw.md) selects direct async HNSW for evaluation. The full matrix remains in place. Task 3.3 stays open at 6/17 pending the remaining PostgreSQL contracts.

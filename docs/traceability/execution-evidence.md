@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+[Nexus local evaluation](../../openspec/changes/nexus-workspace/verification.md) covers the local source, workflow, evidence and trace interactions for future RG-P0-UI integration. It grants no product acceptance.
+
 This ledger supplements the generated RTM and canonical requirements records. No product acceptance status changes from `specified_not_implemented`. Partial upstream experiments do not fulfill integrated product requirements.
 
 | Requirement | Task | Evidence contributed | Acceptance remaining |

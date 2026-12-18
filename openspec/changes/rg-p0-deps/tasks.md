@@ -1,6 +1,6 @@
 ## Execution rules
 
-This checklist covers remaining RG-P0-DEPS work. Historical passing experiments remain in the linked design references and are not new completions. All items start pending. Preparation of these documents does not execute the items.
+Use the [Poteto execution guide](execution.md) for prerequisites, deliverables and verification by task ID. Preserve historical observations and the existing acceptance rules. The [runnable Nexus change](../nexus-workspace/tasks.md) has separate tests and grants no dependency approval.
 
 Every item inherits CORE-009, CORE-011, CORE-012 and HUB-024. Record owned files, prerequisites, acceptance checks, exact commands, outcomes and independent review in repository evidence. Split newly discovered work into bounded tasks before implementation. Do not check an acceptance item merely because a blocker report was written.
 
@@ -22,7 +22,7 @@ Task 1.1 precedes all other work. Sections 2 through 5 can proceed independently
 
 - [ ] 3.1 Review the remaining DiskCache caller-reachability and containment gaps against the recorded host rejection. Define an executable, permitted qualification scope without retrying blocked work through another tool. Retain disabled caching and recursion while unresolved.
 - [ ] 3.2 After the required execution environment is available, verify the accepted worker isolation and resource controls with permitted and denied behavioral cases, independent review and cleanup evidence. Leave this item pending if a required control cannot be satisfied.
-- [ ] 3.3 Define and execute the remaining exact PostgreSQL driver, pool and index contract cases with verified inputs. Reuse valid namespace, reset, cancellation and preparation receipts. Record new behavior tests, findings, resolutions and relevant regressions.
+- [ ] 3.3 Verify the remaining PostgreSQL driver, pool and index contracts against pinned inputs. Reuse valid namespace, reset, cancellation and preparation receipts. Preserve all five index cases under ADR 0010. Define reviewed fixtures for scoped role reuse, authentication, encrypted transport and checkpoint recovery. Record each result, finding, resolution and regression before acceptance.
 - [ ] 3.4 Reconcile MCP audience verification, DSPy provenance, Singer/jsonschema compatibility, LangGraph checkpoint versions and Graphiti isolation against prior evidence. Retain passing checks, isolate unresolved selected paths, and verify only the missing or changed cases before acceptance.
 
 ## 4. Complete dependency governance

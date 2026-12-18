@@ -1,0 +1,198 @@
+export const limits = Object.freeze({
+  documents: 20,
+  characters: 100000,
+  sentences: 1000,
+  question: 500,
+  nodes: 12,
+  limit: 20,
+});
+
+export function initialGraph() {
+  return {
+    nodes: [
+      {
+        id: "source",
+        type: "source",
+        label: "Documents",
+        x: 0,
+        y: 0,
+        limit: 20,
+      },
+      { id: "search", type: "search", label: "Search", x: 252, y: 0, limit: 5 },
+      { id: "answer", type: "answer", label: "Answer", x: 504, y: 0, limit: 3 },
+    ],
+    edges: [
+      { from: "source", to: "search" },
+      { from: "search", to: "answer" },
+    ],
+  };
+}
+
+const present = (value) => typeof value === "string" && value.trim().length > 0;
+
+function ordered({ nodes, edges }) {
+  const path = [];
+  let current = nodes.find((n) => n.type === "source");
+  while (current && !path.includes(current)) {
+    path.push(current);
+    const next = edges.find((e) => e?.from === current.id);
+    current = nodes.find((n) => n.id === next?.to);
+  }
+  return path;
+}
+
+export function validate(graph) {
+  if (
+    !Array.isArray(graph?.nodes) ||
+    !Array.isArray(graph.edges) ||
+    graph.nodes.length < 3 ||
+    graph.nodes.length > limits.nodes
+  )
+    return "Use 3 to 12 nodes, including a source, search and answer.";
+  const { nodes, edges } = graph;
+  for (const node of nodes) {
+    if (!present(node?.id) || !present(node.label))
+      return "Give each node an ID and a name.";
+    if (
+      !Number.isInteger(node.limit) ||
+      node.limit < 1 ||
+      node.limit > limits.limit
+    )
+      return "Set each limit to a whole number from 1 to 20.";
+  }
+  if (new Set(nodes.map((n) => n.id)).size !== nodes.length)
+    return "Use unique node IDs.";
+  if (
+    edges.length !== nodes.length - 1 ||
+    ordered(graph).length !== nodes.length
+  )
+    return "Connect every node in one path starting at a source, without loops or branches.";
+  const types = ordered(graph).map((n) => n.type);
+  if (
+    types[1] !== "search" ||
+    types.at(-1) !== "answer" ||
+    types.slice(2, -1).some((t) => t !== "filter")
+  )
+    return "Connect source to search, then optional filters, then answer.";
+  return "";
+}
+
+const stop = new Set(
+  "a an and are at be did do does for from how in is it of on or that the to was were what when where which who why with".split(
+    " ",
+  ),
+);
+
+function terms(text) {
+  return Array.from(
+    text
+      .normalize("NFC")
+      .toLowerCase()
+      .matchAll(/[\p{L}\p{M}\p{N}]+/gu),
+    (m) => m[0],
+  ).filter((t) => !stop.has(t));
+}
+
+function passages(docs, limit) {
+  if (!Array.isArray(docs) || !docs.length || docs.length > limits.documents)
+    throw Error("Add between 1 and 20 documents.");
+  const names = new Set();
+  let size = 0;
+  for (const doc of docs) {
+    if (!present(doc?.name) || !present(doc.text))
+      throw Error("Give each document a name and text.");
+    if (names.has(doc.name.trim()))
+      throw Error("Give each document a unique name.");
+    names.add(doc.name.trim());
+    size += doc.text.length;
+  }
+  if (size > limits.characters)
+    throw Error("Reduce document text to 100,000 characters in total.");
+  const rows = docs.slice(0, limit).flatMap(({ name, text }) =>
+    text
+      .split(/\n|(?<=[.!?。！？])\s+/u)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((text) => ({ name, text })),
+  );
+  if (rows.length > limits.sentences)
+    throw Error("Reduce the source selection to 1,000 sentences.");
+  return rows;
+}
+
+function rank(rows, query) {
+  const frequency = new Map();
+  const indexed = rows.map((row) => {
+    const words = terms(row.text);
+    const counts = new Map();
+    for (const word of words) {
+      if (query.has(word)) counts.set(word, (counts.get(word) ?? 0) + 1);
+    }
+    for (const word of counts.keys())
+      frequency.set(word, (frequency.get(word) ?? 0) + 1);
+    return { row, counts, length: words.length };
+  });
+  const average =
+    indexed.reduce((sum, item) => sum + item.length, 0) / rows.length;
+  return indexed
+    .map(({ row, counts, length }) => {
+      let score = 0;
+      for (const [word, count] of counts) {
+        const hits = frequency.get(word);
+        const idf = Math.log1p((rows.length - hits + 0.5) / (hits + 0.5));
+        score +=
+          (idf * count * 2.2) /
+          (count + 1.2 * (0.25 + (0.75 * length) / average));
+      }
+      const reason = score
+        ? "Matched " + [...counts.keys()].join(", ")
+        : "No matching terms";
+      return { ...row, score, selected: score > 0, reason };
+    })
+    .sort((a, b) => b.score - a.score);
+}
+
+export function run(graph, docs, question) {
+  const started = performance.now();
+  const error = validate(graph);
+  if (error) throw Error(error);
+  if (!present(question) || question.length > limits.question)
+    throw Error("Ask a question of up to 500 characters.");
+  const query = new Set(terms(question));
+  if (!query.size)
+    throw Error("Include a subject or keyword in your question.");
+
+  let evidence, answer, output;
+  const steps = ordered(graph).map(({ id, label, type, limit }) => {
+    const start = performance.now();
+    let input = output;
+    if (type === "source") {
+      evidence = passages(docs, limit);
+      input = docs
+        .slice(0, limit)
+        .map((d) => d.name)
+        .join(", ");
+      output = evidence.length + " sentences";
+    } else {
+      if (type === "search") {
+        input += " · " + question;
+        evidence = rank(evidence, query);
+      }
+      const matches = evidence.filter((e) => e.selected);
+      for (const excluded of matches.slice(limit)) {
+        excluded.selected = false;
+        excluded.reason = label + " kept only the top " + limit;
+      }
+      output = Math.min(matches.length, limit) + " excerpts";
+      if (type === "answer") {
+        answer = matches
+          .slice(0, limit)
+          .map((e) => e.text)
+          .join("\n");
+        output = answer || "No matches";
+      }
+    }
+    return { id, label, input, output, ms: performance.now() - start };
+  });
+  return { question, answer, evidence, steps, ms: performance.now() - started };
+}

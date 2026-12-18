@@ -1,0 +1,471 @@
+import { initialGraph, run, validate } from "./engine.mjs";
+import { mountStudio } from "./studio.mjs";
+import { mountExplore } from "./explore.mjs";
+
+export function mountWorkspace() {
+  const $ = (id) => document.getElementById(id);
+  const escape = (value) =>
+    String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll('"', "&quot;");
+  const paths = {
+    ask: "M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z M20 2v5m-2.5-2.5h5",
+    studio: "M3 4h6v6H3z M15 14h6v6h-6z M9 7h7q2 0 2 2v5M6 10v5q0 2 2 2h7",
+    knowledge:
+      "M12 7a3 3 0 1 0-.01 0 M5 20a3 3 0 1 0-.01 0 M19 20a3 3 0 1 0-.01 0 M10 7l-4 7m8-7 4 7M8 17h8",
+    runs: "M2 12h5l4-9 3 18 3-9h5",
+    find: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",
+    file: "M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5",
+    add: "M12 5v14M5 12h14",
+    send: "M12 20V4M5 11l7-7 7 7",
+    left: "M3 4h18v16H3zM9 4v16",
+    right: "M3 4h18v16H3zM15 4v16",
+    bottom: "M3 4h18v16H3zM3 14h18",
+    close: "M6 6l12 12M6 18 18 6",
+    moon: "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z",
+
+    help: "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2l-2 2m0 3v.4",
+    arrow: "M6 18 18 6M7 6h11v11",
+    next: "M9 6l6 6-6 6",
+    chat: "M4 4h16v13H9l-5 4Z",
+    lock: "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3",
+    layers: "M2 7l10-5 10 5-10 5z M2 12l10 5 10-5M2 17l10 5 10-5",
+    new: "M14 4H4v16h16V10M10 14l1-4 8-8 3 3-8 8z",
+  };
+  const icon = (k) =>
+    `<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
+  const logo = `<svg aria-hidden="true" viewBox="0 0 54 54" class="nx-logo"><path fill="#9878ff" d="M3 15 27 2l24 13-24 13z"/><path fill="#7147eb" d="m3 15 19 10v26L3 40z"/><path fill="#5329ca" d="m27 28 24-13-9 19-15 8z"/><path fill="#8964ff" d="m27 42 15-8 9 5-24 13z"/></svg>`;
+  const btn = (a, k, text = "", title = text, cl = "") =>
+    `<button class="nx-btn ${cl}" data-action="${a}" title="${escape(title)}" aria-label="${escape(title)}">${icon(k)}${escape(text)}</button>`;
+  const pages = {
+    ask: "Ask Raggard",
+    studio: "Context Studio",
+    knowledge: "Knowledge",
+    runs: "Executions",
+  };
+  const guide = [
+    {
+      name: "Getting started.md",
+      text: "Raggard Nexus lets you ask questions about local text and inspect the passages behind an answer. Add a source by pasting text or choosing a UTF-8 Markdown or plain text file. Select the sources you want to search in the Sources panel. Ask a question using words from those documents. The local engine ranks matching passages and returns extracts with source names. It cannot generate new facts or consult the web.",
+    },
+    {
+      name: "Context workflows.md",
+      text: "Context Studio connects typed steps into a pipeline. The source node chooses documents in their listed order. The search node ranks passages against your question. Add a filter between search and answer to narrow the number of passages. The answer node limits the final excerpts. Open Executions to inspect step inputs, outputs and timing. Knowledge links your question to evidence and its sources.",
+    },
+    {
+      name: "Data privacy.md",
+      text: "Your documents and questions stay in this browser tab. The local workspace sends no documents to a remote model or service. Reloading the page clears source changes, questions and execution history. Layout and theme preferences are saved in browser storage when available. Deselect a source to exclude it from future searches. Existing answers remain in memory until reload.",
+    },
+  ];
+  let docs = guide.map((d) => ({ ...d, enabled: true })),
+    graph = initialGraph(),
+    runs = [],
+    selected = null,
+    view = "ask",
+    draft = "",
+    cleanup;
+  const modal = $("modal"),
+    main = $("main"),
+    mobile = matchMedia("(max-width: 900px)");
+  let timer;
+  function notify(text) {
+    $("notice").textContent = text;
+    clearTimeout(timer);
+    timer = setTimeout(() => ($("notice").textContent = ""), 4200);
+  }
+  const prefs = {
+    dark: false,
+    collapsed: false,
+    hidden: false,
+    bottom: false,
+    width: 294,
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem("nexus.layout") || "{}");
+    for (const k of Object.keys(prefs))
+      if (typeof saved[k] === typeof prefs[k]) prefs[k] = saved[k];
+  } catch {
+    notify("Preferences unavailable. Changes last for this tab.");
+  }
+  function layout(save = true) {
+    const b = document.body.classList;
+    for (const k of ["dark", "collapsed", "hidden", "bottom"])
+      b.toggle("nx-" + k, prefs[k]);
+    document.body.style.setProperty(
+      "--side",
+      Math.min(460, Math.max(248, prefs.width)) + "px",
+    );
+    $("diagnostics").hidden = !prefs.bottom;
+    if (save)
+      try {
+        localStorage.setItem("nexus.layout", JSON.stringify(prefs));
+      } catch {
+        notify("Storage denied. Preferences last for this tab.");
+      }
+  }
+  layout(false);
+  function dialog(title, html) {
+    modal.innerHTML = `<div class="nx-row"><h2 id="dialogTitle">${escape(title)}</h2>${btn("close", "close", "", "Close dialog")}</div>${html}`;
+    if (!modal.open) modal.showModal();
+    modal.querySelector("input:not([type=file]),textarea")?.focus();
+  }
+  function navigate(page) {
+    if (location.hash === "#" + page) render();
+    else location.hash = page;
+  }
+  function rail() {
+    $("brand").innerHTML =
+      logo +
+      "<strong>Raggard</strong>" +
+      btn("rail", "left", "", "Toggle navigation");
+    $("search").innerHTML =
+      `<button class="nx-btn" data-action="palette" title="Search commands and sources">${icon("find")}<span>Search</span><kbd>Ctrl K</kbd></button>`;
+    $("links").innerHTML = Object.entries(pages)
+      .map(
+        ([id, label]) =>
+          `<a href="#${id}" title="${label}" ${view === id ? 'aria-current="page"' : ""}>${icon(id)}<span>${label}</span></a>`,
+      )
+      .join("");
+    $("recent").innerHTML = runs.length
+      ? "<h3>Recent questions</h3>" +
+        runs
+          .map(
+            (r, i) =>
+              `<button class="nx-btn" data-action="recent:${i}">${icon("chat")}<span>${escape(r.question)}</span></button>`,
+          )
+          .join("")
+      : "";
+    $("utilities").innerHTML =
+      btn("dark", "moon", prefs.dark ? "Light theme" : "Dark theme") +
+      btn("help", "help", "Help & shortcuts") +
+      `<div class="nx-local"><b>R</b><span>Local workspace<small>Private session</small></span></div>`;
+    $("bar").innerHTML =
+      btn("rail", "left", "", "Toggle navigation", "nx-open") +
+      `<span class="nx-crumb">Workspace ${icon("next")}</span><strong>${pages[view]}</strong><div class="nx-spacer"></div><span class="nx-status"><i></i>Local</span>` +
+      btn("bottom", "bottom", "", "Toggle diagnostics") +
+      (view === "ask"
+        ? btn("sources", "right", "", "Toggle sources") +
+          btn("new", "new", "New question", "New question", "nx-new")
+        : "");
+  }
+  function sourcePanel() {
+    const panel = $("sources");
+    panel.hidden = view !== "ask";
+    if (panel.hidden) return;
+    panel.innerHTML = `<div id="resize" role="separator" tabindex="0" aria-label="Resize sources" aria-orientation="vertical" aria-valuemin="248" aria-valuemax="460" aria-valuenow="${prefs.width}"></div>
+ <div class="nx-row"><h2>${icon("layers")} Sources <small>${docs.length}</small></h2>${btn("sources", "close", "", "Close sources")}</div>
+ ${btn("add", "add", "Add source", "Add source", "nx-add")}
+ <div class="nx-row"><h3>In context</h3><button data-action="all" class="nx-link" ${docs.length ? "" : "hidden"}>${docs.every((d) => d.enabled) ? "Deselect all" : "Select all"}</button></div>
+ <div class="nx-docs">${docs.map((d, i) => `<div class="nx-source"><button data-action="doc:${i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${d.text.length.toLocaleString()} characters</small></span></button><input type="checkbox" data-doc="${i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`).join("") || "<p>Add a document to get started.</p>"}</div>
+ <div class="nx-foot">${icon("lock")}<span>Sources stay in this tab.<br>Reload to clear your session.</span></div>`;
+    const grip = $("resize");
+    function width(n) {
+      prefs.width = Math.max(248, Math.min(460, n));
+      grip.setAttribute("aria-valuenow", prefs.width);
+      layout();
+    }
+    grip.onpointerdown = (e) => grip.setPointerCapture(e.pointerId);
+    grip.onpointermove = (e) => {
+      if (grip.hasPointerCapture(e.pointerId)) width(innerWidth - e.clientX);
+    };
+    grip.onkeydown = (e) => {
+      if (["ArrowLeft", "ArrowRight"].includes(e.key))
+        width(prefs.width + (e.key === "ArrowLeft" ? 16 : -16));
+    };
+  }
+  const prompts = [
+    "How do I add a source?",
+    "How does a context pipeline work?",
+    "Where do my documents stay?",
+  ];
+  function wave() {
+    return (
+      '<svg class="nx-wave" aria-hidden="true" viewBox="0 0 740 160" preserveAspectRatio="none">' +
+      Array.from(
+        { length: 34 },
+        (_, i) =>
+          `<path d="M0 ${90 + i} C140 ${170 - i * 3} 180 ${-22 + i * 4} 320 ${85 + i} S535 ${20 - i} 595 ${61 + i * 1.8} S680 ${140 - i * 3} 740 ${71 + i}" />`,
+      ).join("") +
+      "</svg>"
+    );
+  }
+  function composer() {
+    const count = docs.filter((d) => d.enabled).length;
+    return `<form id="askForm"><textarea id="question" maxlength="500" rows="2" aria-label="Ask a question" placeholder="Ask a question about your sources…">${escape(draft)}</textarea><div class="nx-compose">${btn("add", "add", "", "Add source")}${btn("sources", "layers", count + (count === 1 ? " source" : " sources"), "Choose sources", "nx-count")}<div class="nx-spacer"></div>${btn("pipeline", "studio", "Pipeline", "Inspect pipeline", "nx-pipe")}<button type="submit" class="nx-send" title="Ask (Enter)" aria-label="Ask">${icon("send")}</button></div></form><p role="alert" id="askError"></p>`;
+  }
+  function answer(r) {
+    return `<article class="nx-answer"><h1>${escape(r.question)}</h1><h2>${logo} Raggard <small>Extractive answer</small></h2>${
+      r.evidence
+        .filter((e) => e.selected)
+        .map(
+          (e, i) =>
+            `<p>${escape(e.text)}</p>${btn("cite:" + i, "file", e.name)}`,
+        )
+        .join("") ||
+      "<p>No matching passages. Try words from a selected source.</p>"
+    }<div class="nx-actions">${btn("knowledge", "knowledge", "Explore evidence")}${btn("runs", "runs", "View executions")}</div></article>`;
+  }
+  function ask() {
+    main.innerHTML = `<div class="nx-ask ${selected ? "answered" : ""}"><div class="nx-inner">${selected ? answer(selected) : `<div class="nx-hero">${wave()}${logo}<h1>Ask Raggard</h1><p>Find answers grounded in your sources.</p></div>`}${composer()}${selected ? "" : `<div class="nx-prompts"><h3>Try asking</h3>${prompts.map((p, i) => `<button type="button" data-action="prompt:${i}">${icon(["file", "studio", "lock"][i])}${p}${icon("arrow")}</button>`).join("")}</div>`}</div></div>`;
+    const q = $("question");
+    q.oninput = () => (draft = q.value);
+    q.onkeydown = (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        submit();
+      }
+    };
+    $("askForm").onsubmit = (e) => {
+      e.preventDefault();
+      submit();
+    };
+    for (const b of $("askForm").querySelectorAll("[data-action]"))
+      b.type = "button";
+  }
+  function submit() {
+    try {
+      if (!docs.some((d) => d.enabled))
+        throw Error("Select a source or add a document before asking.");
+      const result = run(
+        graph,
+        docs.filter((d) => d.enabled),
+        $("question").value.trim(),
+      );
+      result.graph = JSON.stringify(graph);
+      runs = [result, ...runs].slice(0, 20);
+      selected = result;
+      draft = "";
+      render();
+      $("question").focus();
+      notify(result.answer ? "Answer ready" : "No matching passages");
+    } catch (error) {
+      $("askError").textContent = error.message;
+      $("question").focus();
+    }
+  }
+  function diagnostics() {
+    const r = selected || runs[0];
+    $("diagnostics").innerHTML =
+      `<div class="nx-row"><h2>Diagnostics</h2>${btn("bottom", "close", "", "Close diagnostics")}</div><p>Local extraction · Model disconnected · ${escape(validate(graph) || "Pipeline valid")}</p>${r ? r.steps.map((s) => `<span>${escape(s.label)} · ${s.ms.toFixed(2)} ms</span>`).join("") : "No execution recorded."}`;
+  }
+  function render() {
+    cleanup?.();
+    cleanup = null;
+    document.body.classList.remove("show-nav", "show-docs");
+    view = Object.hasOwn(pages, location.hash.slice(1))
+      ? location.hash.slice(1)
+      : "ask";
+    document.title = pages[view] + " | Raggard Nexus";
+    rail();
+    sourcePanel();
+    diagnostics();
+    main.replaceChildren();
+    if (view === "ask") ask();
+    else if (view === "studio")
+      cleanup = mountStudio(
+        main,
+        graph,
+        runs.find((r) => r.graph === JSON.stringify(graph)) || null,
+        (g) => {
+          graph = g;
+          diagnostics();
+        },
+        () => action("new"),
+      );
+    else mountExplore(main, view, runs, Math.max(0, runs.indexOf(selected)));
+  }
+  function addSource() {
+    dialog(
+      "Add source",
+      `<p>Paste text or choose a plain text or Markdown file. Only use documents you can share on this device.</p>
+ <label>Choose file<input type="file" id="file" accept=".md,.txt,text/plain,text/markdown"></label>
+ <label>Source name<input id="name" maxlength="120" placeholder="Project notes"></label>
+ <label>Text<textarea id="body" rows="7" maxlength="100000"></textarea></label>
+ <p id="feedback" role="alert"></p>${btn("save", "add", "Add to context", "Add to context", "primary")}`,
+    );
+    const file = $("file"),
+      feedback = $("feedback"),
+      name = $("name"),
+      body = $("body"),
+      save = modal.querySelector("[data-action=save]");
+    file.onchange = async () => {
+      const f = file.files[0];
+      if (!f) return;
+      save.disabled = true;
+      feedback.textContent = "Reading file…";
+      try {
+        if (f.size > 400000 || !/[.](txt|md)$/i.test(f.name))
+          throw Error("Choose a .txt or .md file under 400 KB.");
+        const text = new TextDecoder("utf-8", { fatal: true }).decode(
+          await f.arrayBuffer(),
+        );
+        name.value = f.name.slice(0, 120);
+        body.value = text;
+        feedback.textContent = "";
+      } catch (e) {
+        feedback.textContent =
+          e.name === "NotAllowedError"
+            ? "Permission denied. Paste the text instead."
+            : "Cannot read this file. Choose UTF-8 .txt or .md under 400 KB.";
+      } finally {
+        save.disabled = false;
+      }
+    };
+  }
+  function saveSource() {
+    const name = $("name").value.trim(),
+      text = $("body").value.trim();
+    let error = "";
+    if (!name || !text) error = "Enter a name and source text.";
+    else if (docs.some((d) => d.name === name))
+      error = "Choose a unique source name.";
+    else
+      try {
+        run(initialGraph(), [...docs, { name, text }], "validation");
+      } catch (e) {
+        error = e.message;
+      }
+    if (error) {
+      $("feedback").textContent = error;
+      return;
+    }
+    docs.push({ name, text, enabled: true });
+    modal.close();
+    render();
+    notify("Source added to context");
+  }
+  function palette() {
+    dialog(
+      "Search workspace",
+      '<input id="query" aria-label="Search workspace" placeholder="Find a page, source or question"><div id="results"></div>',
+    );
+    const items = [
+      ...Object.entries(pages).map(([id, name]) => [id, id, name]),
+      ["add", "add", "Add source"],
+      ["dark", "moon", "Toggle theme"],
+      ...docs.map((d, i) => ["doc:" + i, "file", d.name]),
+      ...runs.map((r, i) => ["recent:" + i, "chat", r.question]),
+    ];
+    const q = $("query");
+    q.oninput = () => {
+      $("results").innerHTML =
+        items
+          .filter((x) => x[2].toLowerCase().includes(q.value.toLowerCase()))
+          .map((x) => btn(...x))
+          .join("") || "<p>No matches</p>";
+    };
+    q.onkeydown = (e) => {
+      if (e.key === "Enter") $("results").querySelector("button")?.click();
+    };
+    q.oninput();
+    q.focus();
+  }
+  function action(command) {
+    const [a, index] = command.split(":");
+    if (a === "save") return saveSource();
+    modal.close();
+    if (Object.hasOwn(pages, a)) return navigate(a);
+    if (a === "rail" || a === "sources") {
+      if (mobile.matches) {
+        const opened = document.body.classList.toggle(
+          a === "rail" ? "show-nav" : "show-docs",
+        );
+        document.body.classList.remove(a === "rail" ? "show-docs" : "show-nav");
+        if (opened) $(a).querySelector("button").focus();
+        else
+          $("bar")
+            .querySelector("[data-action=" + a + "]")
+            .focus();
+      } else {
+        const key = a === "rail" ? "collapsed" : "hidden";
+        prefs[key] = !prefs[key];
+        layout();
+      }
+    } else if (a === "dark" || a === "bottom") {
+      prefs[a] = !prefs[a];
+      layout();
+      rail();
+    } else if (a === "new" || a === "recent") {
+      selected = a === "new" ? null : runs[index];
+      draft = "";
+      navigate("ask");
+    } else if (a === "palette") palette();
+    else if (a === "help")
+      dialog(
+        "Workspace guide",
+        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Answers are extracted from your selected documents by keyword ranking. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 characters and 1,000 sentences per session. Only the latest 20 executions are retained in memory. Reload to clear.</p>",
+      );
+    else if (a === "add") addSource();
+    else if (a === "doc") {
+      const d = docs[index];
+      dialog(
+        d.name,
+        "<pre>" +
+          escape(d.text) +
+          "</pre>" +
+          btn("remove:" + index, "close", "Remove from sources") +
+          "<p>Earlier executions keep their evidence until reload.</p>",
+      );
+    } else if (a === "remove") {
+      docs.splice(Number(index), 1);
+      render();
+    } else if (a === "cite") {
+      const e = selected.evidence.filter((e) => e.selected)[index];
+      dialog(
+        e.name,
+        "<pre>" + escape(e.text) + "</pre><p>" + escape(e.reason) + "</p>",
+      );
+    } else if (a === "all") {
+      const enabled = !docs.every((d) => d.enabled);
+      docs.forEach((d) => (d.enabled = enabled));
+      sourcePanel();
+      ask();
+    } else if (a === "pipeline")
+      dialog(
+        "Active pipeline",
+        "<p>" +
+          escape(
+            validate(graph) || graph.nodes.map((n) => n.label).join(" · "),
+          ) +
+          "</p>" +
+          btn("studio", "studio", "Open Context Studio"),
+      );
+    else if (a === "prompt") {
+      $("question").value = prompts[index];
+      submit();
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest("[data-action]");
+    if (button) action(button.dataset.action);
+    if (e.target.closest("#links a"))
+      document.body.classList.remove("show-nav");
+  });
+  $("sources").onchange = (e) => {
+    docs[e.target.dataset.doc].enabled = e.target.checked;
+    ask();
+    $("sources").querySelector("[data-action=all]").textContent = docs.every(
+      (d) => d.enabled,
+    )
+      ? "Deselect all"
+      : "Select all";
+  };
+  window.addEventListener("hashchange", render);
+  document.querySelector(".skip").onclick = (e) => {
+    e.preventDefault();
+    main.focus();
+  };
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      palette();
+    }
+    if (e.key === "Escape" && !modal.open) {
+      if (document.body.classList.contains("show-nav")) action("rail");
+      if (document.body.classList.contains("show-docs")) action("sources");
+    }
+  });
+  render();
+}
+mountWorkspace();
