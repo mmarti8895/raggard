@@ -398,10 +398,11 @@
         "docs/phase0/execution/cache-24/REPORT.md",
         "docs/phase0/execution/sqlite-installable-25/REPORT.md",
         "docs/phase0/execution/sqlite-provenance-26/REPORT.md",
-        "docs/phase0/execution/postgres-only-27/REPORT.md"
+        "docs/phase0/execution/postgres-only-27/REPORT.md",
+        "docs/phase0/execution/postgres-wsl-28/REPORT.md"
       ],
       "remaining_work": [
-        "On the pinned Linux host, finish AsyncFlat21 final full-suite and exact-input preflight/normal/signals verification, then independently audit receipts. Preserve direct async-flat finding and all controls. Budget20 approval remains applied; no repeat approval needed. Continue remaining RLS/auth/transport/checkpoint/replacement contracts after this bounded verification.",
+        "WSL-28 passed all 62 current synthetic index tests locally. Both preflights rejected the interpreter digest. Verify on the pinned Linux host or a separately reviewed profile before normal and signal runs, then independently audit receipts. Preserve the direct async-flat finding, all controls and Budget20 approval. Continue remaining RLS/auth/transport/checkpoint/replacement contracts after this bounded verification.",
         "Reverify the PGDG 16.16 candidate on the pinned Linux host after the CVE-2026-6460 launch guard and dependent source-pin updates. Keep the affected 16.15 server excluded.",
         "Keep SQLite and sqlite-vec excluded per ADR 0009. Complete current PostgreSQL profile SBOM, native, vendored, container, model and runtime license, notice and advisory coverage. Preserve historical sqlite-vec redistribution hold and isolated DSPy comparison.",
         "Resolve DiskCache advisory reachability beyond the tested response-cache paths, OS containment and runtime assets. Recursion and product caching remain disabled; no waiver.",

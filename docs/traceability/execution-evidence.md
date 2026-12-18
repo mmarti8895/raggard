@@ -170,3 +170,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [generator licensing and signed si
 ## RG-P0-DEPS-PG-ONLY-27
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [PostgreSQL-only selection evidence](../phase0/execution/postgres-only-27/REPORT.md). This supersedes the preceding 2.3 distribution objective. All 60 selected wheels exclude SQLite storage dependencies. The historical wheel remains on hold.
+
+## RG-P0-PG-WSL-28
+
+CORE-009, CORE-011, CORE-012, HUB-024, FR-04 and FR-08 gain [offline regression and preflight evidence](../phase0/execution/postgres-wsl-28/REPORT.md). The synthetic index suite passed. The native profile rejected the interpreter. No live behavior is credited toward 3.3.

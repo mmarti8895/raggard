@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. PostgreSQL Linux preflight
+
+[WSL-28](../docs/phase0/execution/postgres-wsl-28/REPORT.md) passed 116 offline tests including the 62-test index suite. Both native preflights rejected WSL's interpreter digest. The live matrix and signal checks remain blocked. OpenSpec 3.3 stays pending at 6/17.
+
 ## December 18, 2026. PostgreSQL-only storage
 
 [ADR 0009](../docs/adr/0009-postgresql-only.md) supersedes the sqlite-vec distribution work below. [Verification](../docs/phase0/execution/postgres-only-27/REPORT.md) confirmed 60 retained pins and 20 offline PostgreSQL tests. Task 2.3 closed by exclusion, with no license clearance. Progress is 6/17. Keep DSPy evaluation separate. Live PostgreSQL qualification and overall dependency acceptance remain pending.
