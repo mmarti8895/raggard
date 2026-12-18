@@ -405,7 +405,8 @@
         "docs/adr/0010-async-hnsw.md",
         "docs/phase0/execution/postgres-inventory-32/REPORT.md",
         "docs/phase0/execution/native-33/REPORT.md",
-        "docs/phase0/execution/native-34/REPORT.md"
+        "docs/phase0/execution/native-34/REPORT.md",
+        "docs/phase0/execution/native-35/REPORT.md"
       ],
       "remaining_work": [
         "WSL-29 passed preflight and independently reviewed PGDG 16.16 live and signal checks under the separate approved profile. Keep 16.15 excluded. Prefer async HNSW per ADR 0010. Retain the direct async-flat finding and verify RLS, authentication, transport, checkpoint recovery and replacement contracts. Preserve all controls and Budget20 approval.",

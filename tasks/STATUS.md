@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Bundled source notices
+
+[Native-35](../docs/phase0/execution/native-35/REPORT.md) reproduces 414 source notice paths with 128 distinct contents. Task 2.4 awaits exact linked build records, final payload and corresponding-source review, and advisory dispositions. Progress remains 6/17.
+
 ## December 18, 2026. Isolated native runtime
 
 [Native-34](../docs/phase0/execution/native-34/REPORT.md) verified 49 library loads, including 26 temporary replacements. PostgreSQL mapped 41 inventoried libraries. The bundled notice review covers 104 component records. Pop is historical only. Task 2.4 remains open for advisory applicability, linked build evidence and redistribution obligations. Progress remains 6/17.

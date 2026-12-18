@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-35](../phase0/execution/native-35/REPORT.md). The source notice supplement and rejection tests provide partial evidence for task 2.4.
+
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-34](../phase0/execution/native-34/REPORT.md). Task 2.4 has isolated PostgreSQL regression results and a bundled notice manifest. Retain the direct async-flat finding and the distribution hold.
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-33](../phase0/execution/native-33/REPORT.md). The corrected SBOM, current host inventory, published source dispositions and isolated archive verification are static evidence for task 2.4.
