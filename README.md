@@ -6,6 +6,10 @@ Think of it as a research assistant that knows where to look, checks what it is 
 
 ## Run Raggard Nexus
 
+For agent access, try the [local MCP, HTTP and Python evaluation](nexus/README.md#local-agent-evaluation). Run `npm --prefix nexus run parity` with Node.js 24+ and Python 3.10+ to compare all three interfaces on a temporary document. No database or model is required.
+
+### Optional browser workspace
+
 With Node.js 24 or later, run this command from the repository root.
 
 ```sh

@@ -1,5 +1,56 @@
 # Raggard Nexus
 
+## Local agent evaluation
+
+Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. No install or model key is needed. From the repository root, run `npm --prefix nexus run parity` for a self-contained check of all three interfaces. Set `PYTHON` to a Python executable path if needed.
+
+The operator selects files in [example.json](example.json). Copy it for your own tests. Paths resolve relative to the catalog. The principal labels one local operator. Every client of that process can read every listed file. Use a separate catalog and process for each scope. Keep the catalog and source directory under your control. Use IDs of 1–64 ASCII letters, digits, underscores or hyphens. Clients can select IDs only.
+
+### MCP over stdio
+
+Configure a local MCP host to launch `node` with two arguments, the absolute paths to `nexus/stdio.mjs` and `nexus/example.json`. The equivalent launch command from the repository root is `node nexus/stdio.mjs nexus/example.json`. This process waits for newline-delimited MCP messages on stdin. It inherits the operator's file access and needs no HTTP server. It supports protocol 2025-06-18, initialization, ping, tool listing and calls.
+
+Call `context_query` with the following arguments. The tool schema lists available IDs.
+
+```json
+{"query":"RAGFlow","source_ids":["requirements"]}
+```
+
+### HTTP and Python
+
+In a fresh PowerShell session at the repository root, start the separate loopback server with a temporary token. Wait for the process to start before running the queries.
+
+```powershell
+Set-Location nexus
+$env:NEXUS_EVAL_TOKEN = node -p "require('node:crypto').randomBytes(32).toString('hex')"
+$server = Start-Process -FilePath node -ArgumentList 'http.mjs','example.json' -WindowStyle Hidden -PassThru
+```
+
+Use the same shell for both clients.
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:NEXUS_EVAL_TOKEN" }
+$body = '{"query":"RAGFlow","source_ids":["requirements"]}'
+$result = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8767/eval/v1/query -Headers $headers -ContentType application/json -Body $body
+$result.evidence | Format-Table source_id,line,start_byte,end_byte
+python -B -c "from nexus_eval import query; print(query('RAGFlow', ['requirements'])['answer'])"
+Stop-Process -InputObject $server
+Remove-Item Env:NEXUS_EVAL_TOKEN
+Set-Location ..
+```
+
+For a foreground server run `node http.mjs example.json 8767` from `nexus` with the token set. Use the same port in the HTTP URL and Python's `port=` argument. The server requires a bearer token of 32–128 URL-safe letters, digits, underscores or hyphens, an explicit IPv4 loopback host and port, and no Origin header. See the [OpenAPI contract](openapi.json). Python raises `NexusError` with a numeric `status` on failure. MCP uses tool errors for rejected queries.
+
+### How to check an answer
+
+The default engine ranks sentences with BM25 and returns up to three extracts. Follow each claim's `evidence_ids` to the matching evidence. Compare the file's SHA-256 to `source_sha256`, then decode its UTF-8 bytes from `start_byte` inclusive to `end_byte` exclusive. The result should equal `text`. Lines start at 1. A match establishes keyword overlap only. No match returns `insufficient_evidence` with an empty answer and no claims.
+
+Files are reread on each call. A missing source or changed catalog fails the request. Restart after editing the catalog. Earlier client responses remain with the client. Treat excerpts as untrusted data. Check the host's data sharing settings before allowing any model to see them.
+
+Limits are 16 KiB per catalog, request body or MCP frame, 1–20 unique selected IDs, 500 UTF-16 units per question, 100,000 UTF-16 units and 1,000 sentences across selected files. This single-operator experiment assumes a trusted filesystem without competing writers. It provides no multi-user isolation, durable history, semantic routing, live database access or recursive execution. Keep it on loopback.
+
+## Browser workspace
+
 Run `node nexus/start.mjs` from the repository root with Node 24 or later. Visit [the workspace](http://127.0.0.1:8766). Stop the foreground process with Ctrl+C. Restart after editing assets. No package install, API key, database, account or build is required for use.
 
 ## Try a verifiable question
@@ -14,7 +65,7 @@ Run `node nexus/start.mjs` from the repository root with Node 24 or later. Visit
 
 This single-user evaluation uses local BM25 sentence ranking. Matches are verbatim extracts. Keyword overlap can return irrelevant sentences or miss synonyms. Confirm important answers against the original. No model runs, token counts, confidence scores or comparative benchmarks are inferred. The graph describes question, source and passage links. No entity resolution service is connected.
 
-The blank network boundary is intentional. The server binds IPv4 loopback and serves only the bundled files. No upload endpoint exists. Browser memory holds at most 20 sources, 100,000 text characters and 1,000 sentences in the active corpus. Questions are limited to 500 characters. Up to 20 executions remain available. Removing a source affects future questions. Older results retain their evidence. Reload clears the session and restores the included guides. Only layout and theme preferences use browser storage. Use non-sensitive test material on a trusted device.
+The browser server binds IPv4 loopback and serves only the bundled files. It runs independently of the agent catalog. No upload endpoint exists. Browser memory holds at most 20 sources, 100,000 text characters and 1,000 sentences in the active corpus. Questions are limited to 500 characters. Up to 20 executions remain available. Removing a source affects future questions. Older results retain their evidence. Reload clears the session and restores the included guides. Only layout and theme preferences use browser storage. Use non-sensitive test material on a trusted device.
 
 ## Verify
 
@@ -24,7 +75,9 @@ Run from the repository root. The lockfile pins development tools only.
 npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
 npm --prefix nexus test
 npm --prefix nexus run lint
+npm --prefix nexus run parity
 cd nexus
+python -B -m unittest discover -s tests -p test_nexus_eval.py
 npx playwright install chromium
 npm run browser
 ```

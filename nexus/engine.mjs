@@ -108,13 +108,18 @@ function passages(docs, limit) {
   }
   if (size > limits.characters)
     throw Error("Reduce document text to 100,000 characters in total.");
-  const rows = docs.slice(0, limit).flatMap(({ name, text }) =>
-    text
+  const rows = docs.slice(0, limit).flatMap(({ name, text }) => {
+    let cursor = 0;
+    return text
       .split(/\n|(?<=[.!?。！？])\s+/u)
       .map((s) => s.trim())
       .filter(Boolean)
-      .map((text) => ({ name, text })),
-  );
+      .map((excerpt) => {
+        const start = text.indexOf(excerpt, cursor);
+        cursor = start + excerpt.length;
+        return { name, text: excerpt, start };
+      });
+  });
   if (rows.length > limits.sentences)
     throw Error("Reduce the source selection to 1,000 sentences.");
   return rows;

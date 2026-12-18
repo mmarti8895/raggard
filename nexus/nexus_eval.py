@@ -1,0 +1,67 @@
+"""Read-only Python adapter for the loopback Nexus evaluation server."""
+
+import json
+import os
+import re
+from contextlib import closing
+from http.client import HTTPConnection, HTTPException
+from typing import Any
+
+_MAX_RESPONSE = 4 * 1024 * 1024
+
+
+class NexusError(Exception):
+    """HTTP status or equivalent validation code. Transport failures use 0."""
+
+    def __init__(self, message: str, status: int = 0):
+        self.status = status
+        super().__init__(message)
+
+
+def query(query: str, source_ids: list[str], *, port: int = 8767) -> dict[str, Any]:
+    """Query selected sources using NEXUS_EVAL_TOKEN and return the result envelope."""
+    token = os.environ.get("NEXUS_EVAL_TOKEN", "")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", token):
+        raise NexusError("Set a valid NEXUS_EVAL_TOKEN.")
+    if type(port) is not int or not 1 <= port <= 65535:
+        raise NexusError("Choose a port between 1 and 65535.")
+
+    # Even fully escaped, 500 code points and 20 ASCII IDs fit in 16 KiB.
+    if (
+        type(query) is not str
+        or not 1 <= len(query) <= 500
+        or type(source_ids) is not list
+        or not 1 <= len(source_ids) <= 20
+        or any(
+            type(item) is not str or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", item)
+            for item in source_ids
+        )
+    ):
+        raise NexusError("Invalid question or source selection.", 422)
+    body = json.dumps({"query": query, "source_ids": source_ids}).encode("utf-8")
+    headers = {
+        "Host": f"127.0.0.1:{port}",
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {token}",
+    }
+    try:
+        with closing(HTTPConnection("127.0.0.1", port, timeout=5)) as client:
+            client.request("POST", "/eval/v1/query", body=body, headers=headers)
+            with closing(client.getresponse()) as response:
+                if response.status != 200:
+                    raise NexusError(
+                        f"Nexus returned HTTP {response.status}.", response.status
+                    )
+                data = response.read(_MAX_RESPONSE + 1)
+    except (HTTPException, OSError):
+        raise NexusError("Could not reach the local Nexus server.") from None
+
+    if len(data) > _MAX_RESPONSE:
+        raise NexusError("Nexus response exceeds 4 MiB.")
+    try:
+        result = json.loads(data.decode("utf-8"))
+    except (ValueError, RecursionError):
+        raise NexusError("Nexus returned invalid JSON.") from None
+    if not isinstance(result, dict):
+        raise NexusError("Expected a Nexus result object.")
+    return result

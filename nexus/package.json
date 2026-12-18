@@ -6,7 +6,8 @@
     "start": "node start.mjs",
     "test": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.mjs",
     "browser": "node tests/browser.mjs",
-    "lint": "prettier --check *.mjs *.css *.html tests/*.mjs"
+    "parity": "node tests/parity.mjs",
+    "lint": "prettier --check *.mjs agents/*.mjs *.css *.html tests/*.mjs"
   },
   "devDependencies": {
     "axe-core": "4.10.3",

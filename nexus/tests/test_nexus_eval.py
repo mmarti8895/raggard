@@ -1,0 +1,124 @@
+"""Contract checks for the local Nexus Python adapter."""
+
+import json
+import os
+import unittest
+from http.client import BadStatusLine
+from unittest.mock import patch
+
+from nexus_eval import NexusError, query
+
+TOKEN = "synthetic-nexus-token_" * 2
+MAX_RESPONSE = 4 * 1024 * 1024
+
+
+class QueryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        env = patch.dict(os.environ, {"NEXUS_EVAL_TOKEN": TOKEN})
+        env.start()
+        self.addCleanup(env.stop)
+        transport = patch("nexus_eval.HTTPConnection", autospec=True)
+        self.connection = transport.start()
+        self.addCleanup(transport.stop)
+        self.client = self.connection.return_value
+        self.response = self.client.getresponse.return_value
+        self.response.status = 200
+
+    def test_exact_request_and_result(self) -> None:
+        result = {"status": "complete", "answer": "Café", "evidence": [{"line": 2}]}
+        self.response.read.return_value = json.dumps(result).encode()
+        self.assertEqual(query("Café?", ["guide"]), result)
+        self.connection.assert_called_once_with("127.0.0.1", 8767, timeout=5)
+        self.response.close.assert_called_once_with()
+        self.client.request.assert_called_once()
+        args, kwargs = self.client.request.call_args
+        self.assertEqual(args, ("POST", "/eval/v1/query"))
+        self.assertEqual(
+            json.loads(kwargs["body"]), {"query": "Café?", "source_ids": ["guide"]}
+        )
+        self.assertEqual(
+            kwargs["headers"],
+            {
+                "Host": "127.0.0.1:8767",
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {TOKEN}",
+            },
+        )
+        self.response.read.assert_called_once_with(MAX_RESPONSE + 1)
+        self.client.close.assert_called_once_with()
+
+    def test_limit_is_inclusive_and_port_is_configurable(self) -> None:
+        self.response.read.return_value = b"{}" + b" " * (MAX_RESPONSE - 2)
+        self.assertEqual(query("Question?", ["file"], port=12345), {})
+        self.connection.assert_called_once_with("127.0.0.1", 12345, timeout=5)
+
+    def test_default_http_port_retains_explicit_host(self) -> None:
+        self.response.read.return_value = b"{}"
+        query("Question?", ["file"], port=80)
+        headers = self.client.request.call_args.kwargs["headers"]
+        self.assertEqual(headers["Host"], "127.0.0.1:80")
+
+    def test_invalid_sizes_never_encode_or_connect(self) -> None:
+        with patch("nexus_eval.json.dumps") as encode:
+            for question, ids in [
+                ("x" * 501, ["file"]),
+                ("x", ["file"] * 21),
+                ("x", []),
+                ("x", ["x" * 65]),
+                ("x", ["\U0001f30d" * 64] * 20),
+            ]:
+                with self.assertRaises(NexusError) as error:
+                    query(question, ids)
+                self.assertEqual(error.exception.status, 422)
+            encode.assert_not_called()
+        self.connection.assert_not_called()
+
+    def test_missing_and_invalid_tokens_make_no_request(self) -> None:
+        for token in ("", "x" * 31, "x" * 129, TOKEN + "\n", TOKEN + " "):
+            os.environ["NEXUS_EVAL_TOKEN"] = token
+            with self.assertRaises(NexusError) as error:
+                query("Question?", ["file"])
+            self.assertEqual(error.exception.status, 0)
+            self.assertNotIn(TOKEN, str(error.exception))
+        del os.environ["NEXUS_EVAL_TOKEN"]
+        with self.assertRaises(NexusError):
+            query("Question?", ["file"])
+        self.connection.assert_not_called()
+
+    def test_invalid_ports_make_no_request(self) -> None:
+        for port in (True, 0, -1, 65536):
+            with self.assertRaises(NexusError):
+                query("Question?", ["file"], port=port)
+        self.connection.assert_not_called()
+
+    def test_http_failures_hide_body_and_never_redirect(self) -> None:
+        self.response.read.return_value = json.dumps({"error": TOKEN}).encode()
+        for status in (301, 401, 404, 422, 503):
+            self.response.status = status
+            self.client.reset_mock()
+            with self.assertRaises(NexusError) as error:
+                query("Question?", ["file"])
+            self.assertEqual(error.exception.status, status)
+            self.assertNotIn(TOKEN, str(error.exception))
+            self.response.close.assert_called_once_with()
+            self.client.request.assert_called_once()
+            self.client.close.assert_called_once_with()
+
+    def test_connection_failures_close_without_exposing_details(self) -> None:
+        for failure in (TimeoutError(TOKEN), BadStatusLine(TOKEN)):
+            self.client.reset_mock()
+            self.client.getresponse.side_effect = failure
+            with self.assertRaises(NexusError) as error:
+                query("Question?", ["file"])
+            self.assertEqual(error.exception.status, 0)
+            self.assertNotIn(TOKEN, str(error.exception))
+            self.client.close.assert_called_once_with()
+
+    def test_invalid_responses(self) -> None:
+        for body in (b"{}" + b" " * MAX_RESPONSE, b"[]", b"invalid", b"\xff"):
+            self.client.reset_mock()
+            self.response.read.return_value = body
+            with self.assertRaises(NexusError) as error:
+                query("Question?", ["file"])
+            self.assertEqual(error.exception.status, 0)
+            self.client.close.assert_called_once_with()

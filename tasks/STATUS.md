@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Nexus agent evaluation
+
+RG-EVAL-NEXUS-AGENTS verified [local query parity](../openspec/changes/nexus-agent-eval/verification.md) over MCP stdio, HTTP and Python. The read-only prototype uses the existing lexical engine and operator-selected files. No production or Phase 0 gate changes.
+
 ## December 18, 2026. PostgreSQL checkpoint recovery
 
 [Checkpoint-39](../docs/phase0/execution/postgres-checkpoint-39/REPORT.md) verified two owners recovered committed state after reconnect. Rolled-back and foreign rows were absent from all three tables for each reader. Task 3.3 remains open for caller authorization, authentication and encrypted transport. Progress remains 6/17.

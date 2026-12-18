@@ -1,0 +1,165 @@
+﻿import test from "node:test";
+import assert from "node:assert/strict";
+import { Readable, Writable } from "node:stream";
+import { serveStdio } from "../agents/mcp.mjs";
+
+const request = (id, method, params) => ({
+  jsonrpc: "2.0",
+  id,
+  method,
+  params,
+});
+const initialize = request(0, "initialize", {
+  protocolVersion: "2025-06-18",
+  capabilities: {},
+  clientInfo: { name: "fixture", version: "1" },
+});
+const ready = request(undefined, "notifications/initialized");
+const args = { query: "What is café?", source_ids: ["manual"] };
+const call = request("q", "tools/call", {
+  name: "context_query",
+  arguments: args,
+});
+const line = (object) => JSON.stringify(object) + "\n";
+
+async function session(input, query, highWaterMark = 65536) {
+  const replies = [];
+  const output = new Writable({
+    highWaterMark,
+    write(chunk, encoding, done) {
+      assert.equal(chunk.at(-1), 10);
+      replies.push(JSON.parse(chunk));
+      queueMicrotask(done);
+    },
+  });
+  await serveStdio(query, ["manual", "notes"], Readable.from(input), output);
+  return replies;
+}
+
+test("stdio advertises one read-only query and returns identical structured and text evidence", async () => {
+  const result = { status: "complete", answer: "A café.\nNext sentence." };
+  const seen = [];
+  const stream = Buffer.from(
+    [initialize, ready, request(1, "tools/list"), call, request(3, "ping")]
+      .map(line)
+      .join(""),
+  );
+  const cut = stream.indexOf("é") + 1;
+  const replies = await session(
+    [stream.subarray(0, cut), stream.subarray(cut)],
+    (input) => {
+      seen.push(input);
+      return result;
+    },
+    1,
+  );
+  assert.deepEqual(seen, [args]);
+  assert.deepEqual(
+    replies.map((r) => r.id),
+    [0, 1, "q", 3],
+  );
+  assert.equal(replies[0].result.protocolVersion, "2025-06-18");
+  assert.deepEqual(replies[0].result.capabilities, { tools: {} });
+  assert.equal(replies[1].result.tools.length, 1);
+  const [tool] = replies[1].result.tools;
+  assert.equal(tool.name, "context_query");
+  assert.equal(tool.annotations.readOnlyHint, true);
+  assert.equal(tool.inputSchema.additionalProperties, false);
+  assert.deepEqual(tool.inputSchema.required, ["query", "source_ids"]);
+  assert.equal(tool.inputSchema.properties.query.maxLength, 500);
+  assert.deepEqual(tool.inputSchema.properties.source_ids, {
+    type: "array",
+    minItems: 1,
+    maxItems: 20,
+    uniqueItems: true,
+    items: { type: "string", enum: ["manual", "notes"] },
+  });
+  assert.deepEqual(replies[2].result.structuredContent, result);
+  assert.deepEqual(replies[2].result.content, [
+    { type: "text", text: JSON.stringify(result) },
+  ]);
+  assert.deepEqual(replies[3], { jsonrpc: "2.0", id: 3, result: {} });
+});
+
+test("negotiates supported version, enforces initialization, and ignores notifications", async () => {
+  const messages = [
+    ready,
+    call,
+    request(1, "initialize"),
+    request(2, "initialize", { protocolVersion: 3 }),
+    request(3, "initialize", {
+      ...initialize.params,
+      protocolVersion: "unknown",
+    }),
+    call,
+    ready,
+    initialize,
+    request(undefined, "tools/call", call.params),
+    request(undefined, "notifications/cancelled"),
+    request(4, "missing"),
+    request(5, "tools/call"),
+    request(6, "tools/call", { name: "write" }),
+    request(7, "tools/call", { name: "context_query" }),
+  ];
+  const responses = await session(messages.map(line), assert.fail);
+  assert.deepEqual(
+    responses.map((r) => r.id),
+    ["q", 1, 2, 3, "q", 0, 4, 5, 6, 7],
+  );
+  assert.equal(responses[3].result.protocolVersion, "2025-06-18");
+  assert.deepEqual(
+    responses.filter((r) => r.error).map((r) => r.error.code),
+    [-32002, -32602, -32602, -32002, -32600, -32601, -32602, -32602, -32602],
+  );
+});
+
+test("rejects malformed and oversize records, then resumes after newline", async () => {
+  const [first, ...rest] = await session(
+    [
+      " ".repeat(16384),
+      "x".repeat(4096),
+      "\n",
+      "{\n",
+      Buffer.from([255, 10]),
+      line(null),
+      line({ jsonrpc: "1.0" }),
+      line({ jsonrpc: "2.0" }),
+      line(request({}, "ping")),
+      line(request(null, "ping")),
+      line(request(8, "ping")).replace("\n", "\r\n"),
+    ],
+    assert.fail,
+  );
+  assert.equal(first.error.code, -32600);
+  assert.deepEqual(
+    rest.slice(0, -1).map((r) => [r.id, r.error.code]),
+    [
+      [null, -32700],
+      [null, -32700],
+      [null, -32600],
+      [null, -32600],
+      [null, -32600],
+      [null, -32600],
+      [null, -32600],
+    ],
+  );
+  assert.deepEqual(rest.at(-1), { jsonrpc: "2.0", id: 8, result: {} });
+});
+
+test("tool errors expose safe query failures only", async () => {
+  const failures = [
+    Object.assign(Error("Select a source."), { status: 422 }),
+    Object.assign(Error("private path"), { status: 500 }),
+    Error("private data"),
+  ];
+  const replies = await session(
+    [initialize, ready, call, call, call].map(line),
+    () => {
+      throw failures.shift();
+    },
+  );
+  assert.equal(replies.length, 4);
+  for (const r of replies.slice(1)) assert.equal(r.result.isError, true);
+  assert.equal(replies[1].result.content[0].text, "Select a source.");
+  assert.doesNotMatch(JSON.stringify(replies), /private/);
+});
