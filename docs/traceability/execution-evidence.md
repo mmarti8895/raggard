@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-37](../phase0/execution/native-37/REPORT.md). The offline replay verifies 16 publication signatures and rejects 32 altered inputs. Linked build provenance remains open.
+
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-36](../phase0/execution/native-36/REPORT.md). Signed indexes and verified source files cover the Ubuntu and PGDG packages in the isolated profile. Distribution acceptance remains pending.
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-35](../phase0/execution/native-35/REPORT.md). The source notice supplement and rejection tests provide partial evidence for task 2.4.

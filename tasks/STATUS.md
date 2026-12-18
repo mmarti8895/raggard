@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Native wheel publication signatures
+
+[Native-37](../docs/phase0/execution/native-37/REPORT.md) verifies eight wheel and source publication pairs. Four pairs returned HTTP 404. Task 2.4 remains open for linked build evidence, advisory dispositions and bundle delivery. Progress remains 6/17.
+
 ## December 18, 2026. Native source correspondence
 
 [Native-36](../docs/phase0/execution/native-36/REPORT.md) matches 44 Ubuntu and PGDG package records to 36 source versions and 120 verified files. Task 2.4 remains open for wheel build evidence, advisory applicability and final bundle delivery checks. Progress remains 6/17.

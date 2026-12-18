@@ -1,0 +1,238 @@
+{
+  "cffi": {
+    "sdist": "cffi-2.1.1.tar.gz",
+    "sdist_http_status": 404,
+    "sdist_sha256": "dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be",
+    "sdist_url": "https://pypi.org/integrity/cffi/2.1.1/cffi-2.1.1.tar.gz/provenance",
+    "wheel": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "wheel_http_status": 404,
+    "wheel_sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+  },
+  "charset-normalizer": {
+    "publisher": {
+      "repository": "jawah/charset_normalizer",
+      "workflow": "cd.yml"
+    },
+    "sdist": "charset_normalizer-3.5.3.tar.gz",
+    "sdist_sha256": "a250888753faa289e2997962fbb17c4960cbdb58575533ca6fceee68c224bdff",
+    "sdist_url": "https://pypi.org/integrity/charset-normalizer/3.5.3/charset_normalizer-3.5.3.tar.gz/provenance",
+    "sdist_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "ba6c59e1b7ed1ab28ffa4c48e288f510aaa05e0c7e277b1e63f934051752d891",
+      "ref": "refs/tags/3.5.3",
+      "revision": "0b45fe26ec06006533c4b038fe239a01957e9d71",
+      "workflow_uri": "https://github.com/jawah/charset_normalizer/.github/workflows/cd.yml@refs/tags/3.5.3"
+    },
+    "wheel": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "wheel_sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6",
+    "wheel_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "3a5445dd7e80a7d47d65f6543496ca122442923c92085bdc6f18be1c9b2c3987",
+      "ref": "refs/tags/3.5.3",
+      "revision": "0b45fe26ec06006533c4b038fe239a01957e9d71",
+      "workflow_uri": "https://github.com/jawah/charset_normalizer/.github/workflows/cd.yml@refs/tags/3.5.3"
+    }
+  },
+  "cryptography": {
+    "publisher": {
+      "repository": "pyca/cryptography",
+      "workflow": "pypi-publish.yml"
+    },
+    "sdist": "cryptography-51.0.1.tar.gz",
+    "sdist_sha256": "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483",
+    "sdist_url": "https://pypi.org/integrity/cryptography/51.0.1/cryptography-51.0.1.tar.gz/provenance",
+    "sdist_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "63ed2e8cc3b127866674a925f90de2aa6d95f7ea359eca8ccefbe1c8e15aa11b",
+      "ref": "refs/heads/main",
+      "revision": "7004813b5d1f573103c5357128c6443fbf49e861",
+      "workflow_uri": "https://github.com/pyca/cryptography/.github/workflows/pypi-publish.yml@refs/heads/main"
+    },
+    "wheel": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+    "wheel_sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54",
+    "wheel_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "4f59b730a2c5852408eac730dabac79b94f1ad7ab1b08fd1497cd0f2d5819ee2",
+      "ref": "refs/heads/main",
+      "revision": "7004813b5d1f573103c5357128c6443fbf49e861",
+      "workflow_uri": "https://github.com/pyca/cryptography/.github/workflows/pypi-publish.yml@refs/heads/main"
+    }
+  },
+  "orjson": {
+    "publisher": {
+      "repository": "ijl/orjson",
+      "workflow": "artifact.yaml"
+    },
+    "sdist": "orjson-3.13.0.tar.gz",
+    "sdist_sha256": "d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f",
+    "sdist_url": "https://pypi.org/integrity/orjson/3.13.0/orjson-3.13.0.tar.gz/provenance",
+    "sdist_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "0f661ba23ea0ab063ab97493f3e53582044a4cc15a3986860f352f2e341763f3",
+      "ref": "refs/tags/3.13.0",
+      "revision": "bd00937c5c46ab20eb5d7fe1cfc034b906c4578f",
+      "workflow_uri": "https://github.com/ijl/orjson/.github/workflows/artifact.yaml@refs/tags/3.13.0"
+    },
+    "wheel": "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "wheel_sha256": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641",
+    "wheel_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "e89641cdacaffde1acc2d8d6c2875b1efcc5457f3fe4912527286316b2a6dda4",
+      "ref": "refs/tags/3.13.0",
+      "revision": "bd00937c5c46ab20eb5d7fe1cfc034b906c4578f",
+      "workflow_uri": "https://github.com/ijl/orjson/.github/workflows/artifact.yaml@refs/tags/3.13.0"
+    }
+  },
+  "ormsgpack": {
+    "publisher": {
+      "repository": "ormsgpack/ormsgpack",
+      "workflow": "release.yml"
+    },
+    "sdist": "ormsgpack-1.13.1.tar.gz",
+    "sdist_sha256": "803143ae0ab68e55baa14967595332e5c372b7f27f1ddf1b5b115329b17ccc41",
+    "sdist_url": "https://pypi.org/integrity/ormsgpack/1.13.1/ormsgpack-1.13.1.tar.gz/provenance",
+    "sdist_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "5a46b80bdb9e6e1094b794524742b132974d9dbbd825d94e21d788ae441ca2ff",
+      "ref": "refs/tags/1.13.1",
+      "revision": "696df52d0811e5d72355e48518af49092b2120b6",
+      "workflow_uri": "https://github.com/ormsgpack/ormsgpack/.github/workflows/release.yml@refs/tags/1.13.1"
+    },
+    "wheel": "ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "wheel_sha256": "f817950f3c268af028bcd764a7d9c7c9743f358d00f34ea0962a9dbfee3b3889",
+    "wheel_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "673a1f27facb3049a64ebe85a015be0e50cdd52ddeb2a155633264b93c9636db",
+      "ref": "refs/tags/1.13.1",
+      "revision": "696df52d0811e5d72355e48518af49092b2120b6",
+      "workflow_uri": "https://github.com/ormsgpack/ormsgpack/.github/workflows/release.yml@refs/tags/1.13.1"
+    }
+  },
+  "pydantic-core": {
+    "sdist": "pydantic_core-2.50.5.tar.gz",
+    "sdist_http_status": 404,
+    "sdist_sha256": "1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d",
+    "sdist_url": "https://pypi.org/integrity/pydantic-core/2.50.5/pydantic_core-2.50.5.tar.gz/provenance",
+    "wheel": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "wheel_http_status": 404,
+    "wheel_sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d"
+  },
+  "pyyaml": {
+    "sdist": "pyyaml-6.0.4.tar.gz",
+    "sdist_http_status": 404,
+    "sdist_sha256": "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a",
+    "sdist_url": "https://pypi.org/integrity/pyyaml/6.0.4/pyyaml-6.0.4.tar.gz/provenance",
+    "wheel": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "wheel_http_status": 404,
+    "wheel_sha256": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0"
+  },
+  "rpds-py": {
+    "publisher": {
+      "repository": "crate-py/rpds",
+      "workflow": "CI.yml"
+    },
+    "sdist": "rpds_py-2026.9.1.tar.gz",
+    "sdist_sha256": "4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12",
+    "sdist_url": "https://pypi.org/integrity/rpds-py/2026.9.1/rpds_py-2026.9.1.tar.gz/provenance",
+    "sdist_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "dfd3ebfd66f2145fa000df68c65fbe78cda8eb41a6d2aa826d282813ddcb0134",
+      "ref": "refs/tags/v2026.9.1",
+      "revision": "fc7a1853152f23ee056c07fc97bb2a63557553ed",
+      "workflow_uri": "https://github.com/crate-py/rpds/.github/workflows/CI.yml@refs/tags/v2026.9.1"
+    },
+    "wheel": "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "wheel_sha256": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab",
+    "wheel_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "a1d7404743e9dbc3bb35cda8921cfc69128d24440d2d24146f998e45a1dbed0b",
+      "ref": "refs/tags/v2026.9.1",
+      "revision": "fc7a1853152f23ee056c07fc97bb2a63557553ed",
+      "workflow_uri": "https://github.com/crate-py/rpds/.github/workflows/CI.yml@refs/tags/v2026.9.1"
+    }
+  },
+  "uuid-utils": {
+    "publisher": {
+      "repository": "aminalaee/uuid-utils",
+      "workflow": "ci.yml"
+    },
+    "sdist": "uuid_utils-0.20.0.tar.gz",
+    "sdist_sha256": "754182d6fddcf2fca3ee4c9172c8f36a8b1ea42c0a17528c51cfeb2233afdfc1",
+    "sdist_url": "https://pypi.org/integrity/uuid-utils/0.20.0/uuid_utils-0.20.0.tar.gz/provenance",
+    "sdist_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "d3904a728a6c059567682e637cc20bc7542c980eb2bb99bbb9c2b31fbff4621c",
+      "ref": "refs/tags/0.20.0",
+      "revision": "23d85d6e26cb2a68e095a17a6cdc9d7f48cdf34f",
+      "workflow_uri": "https://github.com/aminalaee/uuid-utils/.github/workflows/ci.yml@refs/tags/0.20.0"
+    },
+    "wheel": "uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "wheel_sha256": "ffa0842a682f65b565befbfcf792b7b029edfb3cffaeb8dc382c458f49980591",
+    "wheel_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "0edc13e2f8e14c4dff36048206f1a988ac55dcf29df73ce489961657711e7950",
+      "ref": "refs/tags/0.20.0",
+      "revision": "23d85d6e26cb2a68e095a17a6cdc9d7f48cdf34f",
+      "workflow_uri": "https://github.com/aminalaee/uuid-utils/.github/workflows/ci.yml@refs/tags/0.20.0"
+    }
+  },
+  "websockets": {
+    "publisher": {
+      "repository": "python-websockets/websockets",
+      "workflow": "release.yml"
+    },
+    "sdist": "websockets-17.4.tar.gz",
+    "sdist_sha256": "09d3939b70df0c8ad2da145ebd50978bccaee1d565e838b0e7921a34d38571eb",
+    "sdist_url": "https://pypi.org/integrity/websockets/17.4/websockets-17.4.tar.gz/provenance",
+    "sdist_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "6d1f7c5dd1e564bf5ebd91b4c8e7c218f89e5b001460fbff3a3536632a80c7f9",
+      "ref": "refs/tags/17.4",
+      "revision": "625a59ed613ac60e60d577dd64b8641d59ecb2b1",
+      "workflow_uri": "https://github.com/python-websockets/websockets/.github/workflows/release.yml@refs/tags/17.4"
+    },
+    "wheel": "websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "wheel_sha256": "9ae1429ee9e52b139167ed0169757806a27ed7307e942e8c62037a9184e9843b",
+    "wheel_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "dddf0124646c8415b413fb9425926b285d37cb9ad5bcb0cb83c33d5f590f7741",
+      "ref": "refs/tags/17.4",
+      "revision": "625a59ed613ac60e60d577dd64b8641d59ecb2b1",
+      "workflow_uri": "https://github.com/python-websockets/websockets/.github/workflows/release.yml@refs/tags/17.4"
+    }
+  },
+  "xxhash": {
+    "publisher": {
+      "repository": "ifduyue/python-xxhash",
+      "workflow": "build.yml"
+    },
+    "sdist": "xxhash-4.1.0.tar.gz",
+    "sdist_sha256": "c9b288e4c1f5dae54417bc8a05e6f6daf505783d916b4783f4dd2f2e7d5db486",
+    "sdist_url": "https://pypi.org/integrity/xxhash/4.1.0/xxhash-4.1.0.tar.gz/provenance",
+    "sdist_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "07883d72cf3f076a35974e6759818115b6961bddf0017c28384a7e2031683eeb",
+      "ref": "refs/tags/v4.1.0",
+      "revision": "fee71df086d9a065ec648b1b47ae8a5ae8b4c5a0",
+      "workflow_uri": "https://github.com/ifduyue/python-xxhash/.github/workflows/build.yml@refs/tags/v4.1.0"
+    },
+    "wheel": "xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "wheel_sha256": "34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac",
+    "wheel_verification": {
+      "predicate": "https://docs.pypi.org/attestations/publish/v1",
+      "provenance_sha256": "2e6941ae49f2c56d4b6bb55c3a0621590e9e374ac88191edcff9baaddc3c21d1",
+      "ref": "refs/tags/v4.1.0",
+      "revision": "fee71df086d9a065ec648b1b47ae8a5ae8b4c5a0",
+      "workflow_uri": "https://github.com/ifduyue/python-xxhash/.github/workflows/build.yml@refs/tags/v4.1.0"
+    }
+  },
+  "zstandard": {
+    "sdist": "zstandard-0.26.0.tar.gz",
+    "sdist_http_status": 404,
+    "sdist_sha256": "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471",
+    "sdist_url": "https://pypi.org/integrity/zstandard/0.26.0/zstandard-0.26.0.tar.gz/provenance",
+    "wheel": "zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "wheel_http_status": 404,
+    "wheel_sha256": "9ee8f2c780ebbb80bc8e801f27a75d47a9472a278fc2135cca7cec4656e53b34"
+  }
+}
