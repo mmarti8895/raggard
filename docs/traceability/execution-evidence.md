@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Inventory-32](../phase0/execution/postgres-inventory-32/REPORT.md). The current CycloneDX graph covers Python wheels. Embedded inventory gaps remain under RG-P0-DEPS 2.4 and 2.5.
+
 [Nexus local evaluation](../../openspec/changes/nexus-workspace/verification.md) covers the local source, workflow, evidence and trace interactions for future RG-P0-UI integration. It grants no product acceptance.
 
 This ledger supplements the generated RTM and canonical requirements records. No product acceptance status changes from `specified_not_implemented`. Partial upstream experiments do not fulfill integrated product requirements.

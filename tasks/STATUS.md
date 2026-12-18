@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Active Python inventory
+
+[Inventory-32](../docs/phase0/execution/postgres-inventory-32/REPORT.md) verifies 60 wheels and 121 dependency edges. Native and vendored review and exact runtime, image and model inputs remain open. OpenSpec rg-p0-deps stays at 6/17.
+
 ## December 18, 2026. Runnable local Nexus evaluation
 
 Run `node nexus/start.mjs`. The [verification record](../openspec/changes/nexus-workspace/verification.md) covers client-side extraction, Studio, knowledge exploration and execution history. [Remaining dependency tasks](../openspec/changes/rg-p0-deps/execution.md) retain their production gates. RG-P0-UI and RG-GATE-IMPLEMENT remain pending.
