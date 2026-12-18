@@ -150,3 +150,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [static DSPy vendor evidence](../p
 ## RG-P0-PG-CVE-22
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [exact signed package evidence and server admission checks](../phase0/execution/postgres-cve-22/REPORT.md). OpenSpec 2.2 resolves CVE-2026-6460 for the retained server by rejecting it. The 16.16 evaluation candidate remains subject to Linux regression and dependency acceptance.
+
+## RG-P0-LLVM-23
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [LLVM archive and JIT module evidence](../phase0/execution/llvm-23/REPORT.md) for 2.4. The archive matches the recorded version and PGDG module request. Host linkage and license and advisory acceptance remain open.

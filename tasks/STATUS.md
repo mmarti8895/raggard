@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 17, 2026. Optional PostgreSQL JIT
+
+[RG-P0-LLVM-23](../docs/phase0/execution/llvm-23/REPORT.md) verifies a signed LLVM 19 archive matching the PGDG 16.16 module's declared dependency. Historical LLVM 17 remains unidentified. JIT stays off. Task 2.4 remains open pending native notice, advisory and host evidence. Progress remains 5/17.
+
 ## December 17, 2026. PostgreSQL server disposition
 
 [RG-P0-PG-CVE-22](../docs/phase0/execution/postgres-cve-22/REPORT.md) supersedes earlier advisory notes. The signed Ubuntu index identifies the exact historical 16.15 server as affected by CVE-2026-6460. Live evaluation now rejects it and requires the existing PGDG 16.16 profile. OpenSpec 2.2 is resolved by rejection. Progress is 5/17. The Linux native suites, task 3.3, overall dependency acceptance and downstream gates remain pending.
