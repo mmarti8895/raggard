@@ -29,6 +29,76 @@ function fixture(t) {
 
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 
+test("malformed versioned counts fall back on read and cannot be reused", (t) => {
+  const { out, commit, write, args } = fixture(t);
+  const {
+    sources: [{ id }],
+  } = write(commit("Launch now."));
+  const grant = json(out);
+  const snapshot = json(out + ".keywords");
+  for (const counts of [
+    {},
+    { 0: {} },
+    { 0: [["launch", 0]] },
+    { 0: [["launch"]] },
+    { 0: [["bad word", 2]] },
+    {
+      0: [
+        ["tea", 1],
+        ["tea", 1],
+      ],
+    },
+    { 0: [["tea", 100001]] },
+  ]) {
+    snapshot.records[id].counts = counts;
+    const bytes = JSON.stringify(snapshot);
+    writeFileSync(out + ".keywords", bytes);
+    writeFileSync(
+      out,
+      JSON.stringify({ ...grant, keywordIndex: digest(bytes) }),
+    );
+    assert.equal(
+      openCatalog(out).query({ query: "launch", source_ids: [id] }).answer,
+      "Launch now.",
+    );
+    assert.throws(() => onboard([...args, "--reuse", out]), /reuse/);
+  }
+  delete grant.sources[id];
+  grant.sources.another = json(out).sources[id];
+  writeFileSync(
+    out,
+    JSON.stringify({
+      ...grant,
+      keywordIndex: digest(readFileSync(out + ".keywords")),
+    }),
+  );
+  assert.equal(
+    openCatalog(out).query({ query: "launch", source_ids: ["another"] }).answer,
+    "Launch now.",
+  );
+});
+
+test("expiry after Git finishes prevents publishing even a reuse-only build", (t) => {
+  const { out, commit, write, dir } = fixture(t);
+  const pin = commit("timing");
+  const previous = join(dir, "previous.json");
+  write(pin, previous);
+  const run = childProcess.execFileSync;
+  let now = 0;
+  let last = "blob";
+  t.mock.method(performance, "now", () => now);
+  t.mock.method(childProcess, "execFileSync", (cmd, args, opts) => {
+    const result = run(cmd, args, opts);
+    if (args.includes(last)) now += 61000;
+    return result;
+  });
+  assert.throws(() => write(pin), /deadline/);
+  last = "ls-tree";
+  assert.throws(() => write(pin, out, "--reuse", previous), /deadline/);
+  assert.equal(existsSync(out), false);
+  assert.equal(existsSync(out + ".keywords"), false);
+});
+
 test("keyword search uses verified counts while evidence and authority come from live inputs", (t) => {
   const { stage, commit, out, write, dir } = fixture(t);
   stage("src/hidden.md", "Orchid private.");

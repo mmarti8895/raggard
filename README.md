@@ -6,18 +6,71 @@ Think of it as a research assistant that knows where to look, checks what it is 
 
 ## Run Raggard Nexus
 
-For agent access, try the [local MCP, HTTP and Python evaluation](nexus/README.md#local-agent-evaluation). With Node.js 24+, Python 3.10+ and Git, run the following from the repository root to compare all three interfaces against a temporary document and a local repository.
+Nexus searches files you approve and shows the lines that support each result. It runs on your computer without a model, database or cloud account. The current version returns excerpts. Check the original before relying on an answer.
+
+### Run your first search
+
+Use Node.js 24 or newer from the repository root. Install the locked packages once. The example searches the project's requirements for RAGFlow. Each result shows a file label, a line number and a short preview. Open [PRD.md](PRD.md) at that line to check it.
 
 ```sh
 npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
-npm --prefix nexus run parity
+node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs'; const result=openCatalog('nexus/example.json').query({query:'RAGFlow',source_ids:['requirements']}); console.table(result.evidence.map(({source_id,line,text})=>({source_id,line,text:text.slice(0,72)})))"
 ```
 
-To [create a catalog from a repository](nexus/README.md#create-a-catalog-from-a-repository), preview an approved directory at the current Git commit. This example lists source IDs and paths without writing a file.
+A **catalog** is a list of files a client may read. The example uses [a small catalog](nexus/example.json) that reads the latest files on disk. A **pinned catalog** reads a particular Git commit, so a later edit can't silently change the answer.
 
-```sh
-node nexus/onboard.mjs --repo . --include nexus/agents --exclude nexus/agents/http.mjs
+### Choose how to use Nexus
+
+| Component | What it does | How to run it from the repository root |
+| --- | --- | --- |
+| Browser | Try searches and inspect passages visually. It has its own temporary files. | `node nexus/start.mjs` then open [localhost](http://127.0.0.1:8766). |
+| Git onboarding | Review files to share with an agent. This preview writes nothing. | `node nexus/onboard.mjs --repo . --include nexus/agents --exclude nexus/agents/http.mjs` |
+| MCP | Lets a compatible coding assistant call the `context_query` tool. The process waits for messages from the client. | `node nexus/stdio.mjs nexus/example.json` or [configure a host](nexus/README.md#mcp-over-stdio). |
+| HTTP | Runs a private local search endpoint for scripts and applications. | [Set a temporary token](nexus/README.md#http-and-python), then run `node nexus/http.mjs nexus/example.json 8767` from the root with that token. |
+| Python | Sends a question to the running HTTP server. | In a shell with the same token, run `python -B -c "from nexus.nexus_eval import query; print(query('RAGFlow', ['requirements'])['answer'])"`. |
+| Integration check | Creates temporary files and compares the answers from MCP, HTTP and Python. It stops its servers when finished. | `npm --prefix nexus run parity` with Git and Python 3.10+ installed. |
+
+### Index a larger Git project
+
+An **index** saves word counts so Nexus can reuse work when files stay the same. Git still supplies the text you see. Use a trusted local checkout and a private folder. The index can reveal words in your files. Only use material approved for indexing.
+
+In PowerShell, preview the committed files under `nexus`. Review the list before continuing. Replace `.` with a checkout root and `nexus` with a folder inside it to try another project.
+
+```powershell
+$scope = @('--repo', '.', '--include', 'nexus', '--indexed')
+$preview = node nexus/onboard.mjs @scope | ConvertFrom-Json
+$preview.commit
+$preview.sources | Format-Table id, path
+$preview.index
 ```
+
+Write a new catalog and its companion `.keywords` file. The example then searches only the Git reader for the word `deadline`. It prints the original text, file path and line numbers. No server needs to be running.
+
+```powershell
+$catalog = Join-Path $HOME 'nexus-v1.json'
+node nexus/onboard.mjs @scope --commit $preview.commit --output $catalog
+$id = ($preview.sources | Where-Object path -eq 'nexus/agents/git.mjs').id
+node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs'; const result=openCatalog(process.argv[1]).query({query:'deadline',source_ids:[process.argv[2]]}); for(const hit of result.evidence) console.log(hit.git.path,hit.line,hit.text)" "$catalog" "$id"
+```
+
+After a new commit, preview the changes and review the paths again. `built` counts new or changed files, `reused` counts unchanged files, and `removed` counts files that left the selection. With no changes, expect zero builds.
+
+```powershell
+$next = node nexus/onboard.mjs @scope --reuse $catalog | ConvertFrom-Json
+$next.sources | Format-Table id, path
+$next.index
+```
+
+After review, write to a fresh path and point your client at that catalog.
+
+```powershell
+$updated = Join-Path $HOME 'nexus-v2.json'
+node nexus/onboard.mjs @scope --reuse $catalog --commit $next.commit --output $updated
+```
+
+An indexed catalog can hold up to **128 Git files**. Each query still names **1–20 source IDs**. Creating another catalog leaves previous grants active. **To revoke access, stop clients and withdraw the active catalog first.** See [refresh and revocation](nexus/README.md#refresh-and-revocation) for the exact steps and limits.
+
+### Find definitions and exact phrases
 
 [Navigate JavaScript and Python](nexus/README.md#navigate-code) to find named declarations, direct calls or other name reads in approved Git files. For example, the navigation catalog can locate both the definition of `planSearch` and the line where the engine calls it. No database or model is required.
 

@@ -37,16 +37,7 @@ function openSource(base, entry) {
 
 function optionalIndex(path, config) {
   try {
-    const snapshot = readSnapshot(path, config);
-    return new Map(
-      Object.entries(snapshot.records).filter(([id, record]) => {
-        const entry = config.sources[id];
-        return (
-          entry?.repository === snapshot.repository &&
-          entry.path === record.path
-        );
-      }),
-    );
+    return readSnapshot(path, config).records;
   } catch {
     return new Map();
   }

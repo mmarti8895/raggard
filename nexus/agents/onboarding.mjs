@@ -181,6 +181,8 @@ export function onboard(args) {
   } else {
     for (const [name, entry] of Object.entries(grants)) load(name, entry);
   }
+  if (performance.now() >= deadline)
+    throw Error("Validation deadline expired. Narrow --include.");
   if (opts.output) {
     try {
       createCatalog(opts.output, config, snapshot);

@@ -68,6 +68,22 @@ Start MCP with `node nexus/stdio.mjs $catalog`. For HTTP and Python use the same
 - Git discovery and validation share a 15-second budget. Each Git command has a three-second and 400,000-byte output cap. Select 1–20 files fitting a 16 KiB catalog. Each must be nonblank UTF-8 without NUL bytes and fit the engine's individual limits. A query must also fit the combined 100,000-character and 1,000-passage lexical limits. Narrow the scope if validation fails.
 - The output directory must already exist and support hard links. The command links the completed file into place and refuses to replace an existing path. It never activates a catalog. Use a separate process per scope and restart to change grants.
 
+### Refresh and revocation
+
+Follow the [indexed Git walkthrough](../README.md#index-a-larger-git-project) for a complete first run. Add `--indexed` to both preview and write to explicitly allow storing keyword counts for approved Git files. The default onboarding limits above still apply without that flag.
+
+| Option or file | Purpose |
+| --- | --- |
+| `--indexed` | Allows 1–128 pinned Git files, a 128 KiB grant, a 16 MiB index and 60 seconds for validation. Each Git command and each client request retain their existing limits. |
+| `--reuse <previous-catalog>` | Reuses counts for unchanged file IDs, paths and Git objects under the same principal and checkout. Requires `--indexed`. Omit it for a clean rebuild. |
+| `<catalog>.keywords` | Private word counts and hashes, loaded when the server opens the catalog. Keep the file beside its catalog. Protect both like the source files. |
+
+Clients use the same MCP or HTTP command with the new catalog path. In Python, pass the new ID in the list of sources. The server checks the selected files against Git and ranks only the requested passages. It can still search if the companion file is missing or damaged. Explicit reuse of an invalid index fails. Rebuild with a fresh output name and omit `--reuse`.
+
+**Revoke before refreshing.** Stop each server using the old grant or move the active catalog away from its configured path. An open reader rejects queries once the grant changes or disappears. Move the companion file with it if you plan to reuse unchanged entries from the withdrawn pair in a private directory. Never leave a second server using an older grant. A deletion in a later Git commit alone cannot revoke a historical pin.
+
+Preview the new commit and exclusions, then write a new pair. Removed and excluded files leave the new index. If no approved files remain, keep the grant withdrawn. Restart with the reviewed catalog. Retire old copies under your retention policy. Nexus never deletes previous snapshots for you.
+
 ### Query a file at a Git commit
 
 Use [example-git.json](example-git.json) instead of `example.json` in either launch command above. The example pins this repository's engine to commit `12a5e91dc3f34b56d7917c6049dd7ce832b67e6b`. It requires that commit in a trusted local checkout. Start MCP from the repository root with `node nexus/stdio.mjs nexus/example-git.json`, or run the HTTP server with the same catalog and a fresh token.
