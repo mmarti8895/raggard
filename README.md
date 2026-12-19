@@ -68,7 +68,25 @@ $updated = Join-Path $HOME 'nexus-v2.json'
 node nexus/onboard.mjs @scope --reuse $catalog --commit $next.commit --output $updated
 ```
 
-An indexed catalog can hold up to **128 Git files**. Each query still names **1–20 source IDs**. Creating another catalog leaves previous grants active. **To revoke access, stop clients and withdraw the active catalog first.** See [refresh and revocation](nexus/README.md#refresh-and-revocation) for the exact steps and limits.
+Creating another catalog leaves previous grants active. **To revoke access, stop clients and withdraw the active catalog first.** See [refresh and revocation](nexus/README.md#refresh-and-revocation) for the exact steps and limits.
+
+### Search without picking files
+
+If you know the topic but don't know where to look, use `scope: "repository"`. Nexus ranks passages across **up to 128 approved Git files** and checks the top three against the original commit. It only searches files in the indexed catalog. Uncommitted edits and excluded files stay outside the search.
+
+With the `$catalog` you created above, run this from the project root. Look for the file path, line number and matching text.
+
+```powershell
+node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs'; const r=openCatalog(process.argv[1]).query({query:'deadline',scope:'repository'}); console.log(r.status); for(const hit of r.evidence) console.log(hit.git.path,hit.line,hit.text)" "$catalog"
+```
+
+To ask the same question from an agent, start MCP with `node nexus/stdio.mjs "$catalog"` and call `context_query` with the following arguments. The local HTTP endpoint accepts the same JSON.
+
+```json
+{"query":"deadline","scope":"repository"}
+```
+
+For an exact phrase, identifier or function definition, select **1–20 source IDs** instead. Use one selector per request. See [repository search from MCP, HTTP and Python](nexus/README.md#search-the-indexed-repository) for examples and troubleshooting.
 
 ### Find definitions and exact phrases
 

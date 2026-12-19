@@ -186,6 +186,13 @@ test("malformed versioned counts fall back on read and cannot be reused", (t) =>
       ],
     },
     { 0: [["tea", 100001]] },
+    {
+      0: [
+        ["launch", 1],
+        ["now", 1],
+      ],
+      "00": [["other", 1]],
+    },
   ]) {
     snapshot.records[id].counts = counts;
     const bytes = JSON.stringify(snapshot);
@@ -193,6 +200,10 @@ test("malformed versioned counts fall back on read and cannot be reused", (t) =>
     writeFileSync(
       out,
       JSON.stringify({ ...grant, keywordIndex: digest(bytes) }),
+    );
+    assert.throws(
+      () => openCatalog(out).query({ query: "launch", scope: "repository" }),
+      { status: 404 },
     );
     assert.equal(
       openCatalog(out).query({ query: "launch", source_ids: [id] }).answer,

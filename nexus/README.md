@@ -4,7 +4,7 @@
 
 Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. Set `PYTHON` to a trusted Python executable path if needed. Follow [Verify](#verify) to install the locked dependencies and run the three-interface parity check.
 
-The operator selects files in [example.json](example.json). Copy it for your own tests. Paths resolve relative to the catalog. The principal labels one local operator. Every client of that process can read every listed file. Use a separate catalog and process for each scope. Keep the catalog and source directory under your control. Use IDs of 1–64 ASCII letters, digits, underscores or hyphens. Clients can select IDs only.
+The operator selects files in [example.json](example.json). Copy it for your own tests. Paths resolve relative to the catalog. The principal labels one local operator. Every client of that process can read every listed file. Use a separate catalog and process for each scope. Keep the catalog and source directory under your control. Use IDs of 1–64 ASCII letters, digits, underscores or hyphens. Clients select IDs or explicitly request keyword search over an indexed Git catalog.
 
 ### MCP over stdio
 
@@ -78,11 +78,33 @@ Follow the [indexed Git walkthrough](../README.md#index-a-larger-git-project) fo
 | `--reuse <previous-catalog>` | Reuses counts for unchanged file IDs, paths and Git objects under the same principal and checkout. Requires `--indexed`. Omit it for a clean rebuild. |
 | `<catalog>.keywords` | Private word counts and hashes, loaded when the server opens the catalog. Keep the file beside its catalog. Protect both like the source files. |
 
-Clients use the same MCP or HTTP command with the new catalog path. In Python, pass the new ID in the list of sources. The server checks the selected files against Git and ranks only the requested passages. It can still search if the companion file is missing or damaged. Explicit reuse of an invalid index fails. Rebuild with a fresh output name and omit `--reuse`.
+Clients use the same MCP or HTTP command with the new catalog path. For ID-based queries the server checks the selected files against Git and can still search if the companion file is missing or damaged. Repository-wide search and explicit reuse require a valid index. Rebuild with a fresh output name and omit `--reuse` if necessary.
 
 **Revoke before refreshing.** Stop each server using the old grant or move the active catalog away from its configured path. An open reader rejects queries once the grant changes or disappears. Move the companion file with it if you plan to reuse unchanged entries from the withdrawn pair in a private directory. Never leave a second server using an older grant. A deletion in a later Git commit alone cannot revoke a historical pin.
 
 Preview the new commit and exclusions, then write a new pair. Removed and excluded files leave the new index. If no approved files remain, keep the grant withdrawn. Restart with the reviewed catalog. Retire old copies under your retention policy. Nexus never deletes previous snapshots for you.
+
+### Search the indexed repository
+
+First [build an indexed catalog](../README.md#index-a-larger-git-project). Use its absolute path in place of `example.json` in your server command. The sample file-only catalog supports ID selection. The repository option needs an indexed Git catalog.
+
+For **MCP**, run `node nexus/stdio.mjs "$catalog"` from the repository root. Call `context_query` with `{"query":"deadline","scope":"repository"}`. A server with an incomplete index omits the repository option from the advertised schema.
+
+For **HTTP and Python**, follow [HTTP and Python](#http-and-python) with the indexed catalog. From inside `nexus`, in the same PowerShell session with the server running and the token set, run these before stopping it.
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:NEXUS_EVAL_TOKEN" }
+$body = '{"query":"deadline","scope":"repository"}'
+$result = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8767/eval/v1/query -Headers $headers -ContentType application/json -Body $body -TimeoutSec 10
+$result.evidence | Select-Object @{Name='File';Expression={$_.git.path}},line,text
+python -B -c "from nexus_eval import query; print(query('deadline', scope='repository')['answer'])"
+```
+
+The keyword ranker compares all approved passages together. Repeated terms and the rarity of a term across passages affect its weight. Ties follow catalog order, then position within a file. The server checks every granted file's identity against the pinned commit and reads the original text of the winning files. Results include up to three passages with paths, commit IDs, lines, hashes and byte ranges. A valid search with no matches returns `insufficient_evidence`.
+
+- Send only `query` and `scope`. Underscores separate keywords. For exact syntax or code navigation omit `scope` and provide `source_ids`. Missing selectors, mixed modes and unsupported requests return 422.
+- Missing or stale index coverage and withdrawn files block the whole repository search with 404. Rebuild from an approved commit and restart. The server loads the index at startup. To revoke access, withdraw the active catalog.
+- The four-second budget includes Git checks. The winning files together must fit 100,000 characters and 1,000 passages. If a selection exceeds those limits, narrow the catalog or choose specific files.
 
 ### Query a file at a Git commit
 
@@ -113,7 +135,7 @@ To grant another file, copy the sample and edit its three fields. Keep the catal
 | `commit` | Full 40- or 64-digit hexadecimal commit ID from `git rev-parse HEAD` in the approved checkout. |
 | `path` | File path from the repository root with forward slashes. Select one regular UTF-8 text file per source ID. |
 
-Clients select only the source IDs. Plain file entries and pinned entries can share a catalog. A Git citation includes `git.commit` and `git.path`. Only a whole-identifier match includes `git.symbol`. A textual hit can be a declaration, use or comment.
+For ID-based queries, plain file entries and pinned entries can share a catalog. A Git citation includes `git.commit` and `git.path`. Only a whole-identifier match includes `git.symbol`. A textual hit can be a declaration, use or comment.
 
 Moving the branch, deleting a working file or editing it leaves the pin unchanged. To advance or revoke a pin, edit the catalog and restart the process. A changed catalog blocks queries until restart. Missing Git objects, symlink or submodule entries and invalid text fail the entire selection. Nexus reads raw objects without checkout, replacement refs, lazy fetches or LFS downloads. An LFS pointer is plain text. Git reads run synchronously, with up to three seconds per command and a shared four-second read budget per query. Use a trusted Git installation and repository, including its metadata.
 

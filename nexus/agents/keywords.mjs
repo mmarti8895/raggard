@@ -33,7 +33,8 @@ function validCounts(counts) {
   if (!object(counts) || !Object.keys(counts).length) return false;
   let total = 0;
   for (const [start, words] of Object.entries(counts)) {
-    if (!/^\d{1,5}$/.test(start) || !Array.isArray(words)) return false;
+    if (!/^(?:0|[1-9]\d{0,4})$/.test(start) || !Array.isArray(words))
+      return false;
     const seen = new Set();
     for (const pair of words) {
       if (!Array.isArray(pair) || pair.length !== 2) return false;
