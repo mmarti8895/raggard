@@ -47,6 +47,22 @@ class QueryTests(unittest.TestCase):
         self.response.read.assert_called_once_with(MAX_RESPONSE + 1)
         self.client.close.assert_called_once_with()
 
+    def test_navigation_is_optional_and_passes_supported_roles(self) -> None:
+        self.response.read.return_value = b'{"route":"code_navigation"}'
+        for role in ("definition", "call", "reference"):
+            result = query("findItem", ["code"], navigation=role)
+            self.assertEqual(result["route"], "code_navigation")
+            body = json.loads(self.client.request.call_args.kwargs["body"])
+            self.assertEqual(
+                body, {"query": "findItem", "source_ids": ["code"], "navigation": role}
+            )
+
+    def test_invalid_navigation_makes_no_request(self) -> None:
+        with self.assertRaises(NexusError) as error:
+            query("findItem", ["code"], navigation="unknown")
+        self.assertEqual(error.exception.status, 422)
+        self.connection.assert_not_called()
+
     def test_limit_is_inclusive_and_port_is_configurable(self) -> None:
         self.response.read.return_value = b"{}" + b" " * (MAX_RESPONSE - 2)
         self.assertEqual(query("Question?", ["file"], port=12345), {})

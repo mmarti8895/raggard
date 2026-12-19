@@ -6,7 +6,14 @@ Think of it as a research assistant that knows where to look, checks what it is 
 
 ## Run Raggard Nexus
 
-For agent access, try the [local MCP, HTTP and Python evaluation](nexus/README.md#local-agent-evaluation). Run `npm --prefix nexus run parity` with Node.js 24+, Python 3.10+ and Git to compare all three interfaces on a temporary document and a local repository. No database or model is required.
+For agent access, try the [local MCP, HTTP and Python evaluation](nexus/README.md#local-agent-evaluation). With Node.js 24+, Python 3.10+ and Git, run the following from the repository root to compare all three interfaces against a temporary document and a local repository.
+
+```sh
+npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
+npm --prefix nexus run parity
+```
+
+[Navigate JavaScript and Python](nexus/README.md#navigate-code) to find named declarations, direct calls or other name reads in approved Git files. For example, the navigation catalog can locate both the definition of `planSearch` and the line where the engine calls it. No database or model is required.
 
 Try a [case-sensitive lookup](nexus/README.md#choose-a-search) with the sample catalog. This query finds the declaration of `initialGraph` in the current engine and returns the original passage with a file digest and byte range.
 

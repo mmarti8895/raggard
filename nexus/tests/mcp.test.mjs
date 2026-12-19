@@ -70,6 +70,12 @@ test("stdio advertises one read-only query and returns identical structured and 
   assert.equal(tool.inputSchema.additionalProperties, false);
   assert.deepEqual(tool.inputSchema.required, ["query", "source_ids"]);
   assert.equal(tool.inputSchema.properties.query.maxLength, 500);
+  assert.deepEqual(tool.inputSchema.properties.navigation.enum, [
+    "definition",
+    "call",
+    "reference",
+  ]);
+  assert.match(tool.description, /pinned/i);
   assert.deepEqual(tool.inputSchema.properties.source_ids, {
     type: "array",
     minItems: 1,

@@ -2,7 +2,7 @@
 
 ## Local agent evaluation
 
-Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. From the repository root, run `npm --prefix nexus run parity` for a self-contained check of all three interfaces. Set `PYTHON` to a Python executable path if needed.
+Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. Set `PYTHON` to a trusted Python executable path if needed. Follow [Verify](#verify) to install the locked dependencies and run the three-interface parity check.
 
 The operator selects files in [example.json](example.json). Copy it for your own tests. Paths resolve relative to the catalog. The principal labels one local operator. Every client of that process can read every listed file. Use a separate catalog and process for each scope. Keep the catalog and source directory under your control. Use IDs of 1–64 ASCII letters, digits, underscores or hyphens. Clients can select IDs only.
 
@@ -74,6 +74,44 @@ Clients select only the source IDs. Plain file entries and pinned entries can sh
 
 Moving the branch, deleting a working file or editing it leaves the pin unchanged. To advance or revoke a pin, edit the catalog and restart the process. A changed catalog blocks queries until restart. Missing Git objects, symlink or submodule entries and invalid text fail the entire selection. Nexus reads raw objects without checkout, replacement refs, lazy fetches or LFS downloads. An LFS pointer is plain text. Git reads run synchronously, with up to three seconds per command and a shared four-second read budget per query. Use a trusted Git installation and repository, including its metadata.
 
+### Navigate code
+
+Use [example-navigation.json](example-navigation.json) with a checkout containing commit `1f7d3aa8f1c1e3a54e2cd30ad22974752e176ca2`. It grants the engine and Python client as separate sources. Install the locked JavaScript parser from the repository root and launch the MCP server.
+
+```sh
+npm --prefix nexus ci --omit=dev --ignore-scripts --no-audit --no-fund
+node nexus/stdio.mjs nexus/example-navigation.json
+```
+
+For HTTP and Python, start the [loopback server](#http-and-python) with `example-navigation.json` in place of `example.json`. Send a bare, case-sensitive identifier without backticks to `context_query` or `POST /eval/v1/query`.
+
+```json
+{"query":"planSearch","source_ids":["engine"],"navigation":"call"}
+```
+
+| Navigation | Meaning | Sample result |
+| --- | --- | --- |
+| `definition` | Named function or class declaration, including async functions | `planSearch` on engine line 96 |
+| `call` | A call with a bare name as its callee | `planSearch` on engine line 205 |
+| `reference` | Other bare-name reads, such as a callback passed as a value | No other `planSearch` reads in this snapshot |
+
+From the `nexus` directory, try both languages in the same Python session.
+
+```python
+from nexus_eval import query
+
+for name, source in [("planSearch", "engine"), ("NexusError", "client")]:
+    result = query(name, [source], navigation="definition")
+    for hit in result["evidence"]:
+        print(hit["git"]["path"], hit["line"], hit["git"]["role"], hit["text"])
+```
+
+Expect the engine declaration at line 96 and the Python class at line 13. A navigation result uses `route: "code_navigation"` and includes `git.symbol` and `git.role` on each citation. It preserves up to three distinct matching lines in selection and line order, including indentation. A warning indicates truncation. No match yields `insufficient_evidence`. Omit `navigation` to use lexical search.
+
+Navigation accepts only pinned `.js`, `.mjs`, `.cjs` and `.py` files with LF or CRLF lines. Python navigation needs Python 3.10+ on the server. The parent passes selected text to bounded parser processes under the same four-second budget as Git reads. No source is executed. Invalid selection, syntax or an unavailable parser fails the entire request without a keyword fallback. Use the syntax supported by the installed runtimes.
+
+These are syntactic roles. Comments, string content and member names do not count. A call like `obj.render()` is outside the direct-call category. Variable assignments, including arrow functions, are outside the declaration category. Identical names can refer to different bindings. No imports, aliases or types are resolved.
+
 ### Choose a search
 
 Use the same question in the browser, MCP, HTTP or Python. The engine chooses one lexical strategy for the entire question before applying any result limits.
@@ -105,7 +143,7 @@ The default graph returns up to three extracts. Follow each claim's `evidence_id
 
 Files are reread on each call. A missing source or changed catalog fails the request. Restart after editing the catalog. Earlier client responses remain with the client. Treat excerpts as untrusted data. Check the host's data sharing settings before allowing any model to see them.
 
-Limits are 16 KiB per catalog, request body or MCP frame, 1–20 unique selected IDs, 500 UTF-16 units per question, 100,000 UTF-16 units and 1,000 sentences across selected files. This single-operator experiment assumes a trusted filesystem without competing writers. It provides no multi-user isolation, durable history, semantic routing, live database access or recursive execution. Keep it on loopback.
+Limits are 16 KiB per catalog, request body or MCP frame, 1–20 unique selected IDs, 500 UTF-16 units per question and 100,000 UTF-16 units across selected files. Lexical search also limits the corpus to 1,000 sentences. This single-operator experiment assumes a trusted filesystem without competing writers. It provides no multi-user isolation, durable history, semantic routing, live database access or recursive execution. Keep it on loopback.
 
 ## Browser workspace
 
@@ -127,7 +165,7 @@ The browser server binds IPv4 loopback and serves only the bundled files. It run
 
 ## Verify
 
-Run from the repository root. The lockfile pins development tools only.
+Run from the repository root. The lockfile pins Acorn for JavaScript navigation and the development tools. The browser and ordinary lexical searches require no package installation.
 
 ```sh
 npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
@@ -135,7 +173,7 @@ npm --prefix nexus test
 npm --prefix nexus run lint
 npm --prefix nexus run parity
 cd nexus
-python -B -m unittest discover -s tests -p test_nexus_eval.py
+python -B -m unittest discover -s tests -p "test_*.py"
 npx playwright install chromium
 npm run browser
 ```

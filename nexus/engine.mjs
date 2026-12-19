@@ -93,16 +93,16 @@ function terms(text) {
   ).filter((t) => !stop.has(t));
 }
 
+export const isSymbol = (value) =>
+  /^[$_\p{ID_Start}][$\p{ID_Continue}\u200c\u200d]*$/u.test(value);
+
 function planSearch(text) {
   const phrase = /^"([^"]+)"$/u.exec(text);
   if (phrase && present(phrase[1])) return { kind: "phrase", value: phrase[1] };
 
   const marked = /^`([^`]+)`$/u.exec(text);
   const symbol = marked ? marked[1] : text;
-  if (
-    /^[$_\p{ID_Start}][$\p{ID_Continue}\u200c\u200d]*$/u.test(symbol) &&
-    (marked || symbol.includes("_"))
-  )
+  if (isSymbol(symbol) && (marked || symbol.includes("_")))
     return { kind: "identifier", value: symbol };
 
   const keywords = new Set(terms(text));

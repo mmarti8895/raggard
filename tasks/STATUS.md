@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. Nexus code navigation
+
+RG-EVAL-NEXUS-NAV verified [local syntax navigation](../openspec/changes/nexus-code-navigation/verification.md) for named declarations, direct calls and other bare-name reads in pinned JavaScript and Python files. The three clients agreed on 25 scenarios. Production gates remain unchanged.
+
 ## December 19, 2026. Nexus repository lookup
 
 RG-EVAL-NEXUS-GIT verified [commit-pinned lookup](../openspec/changes/nexus-repository-lookup/verification.md) through MCP, HTTP and Python. An approved file retained its original bytes after the branch advanced and the checkout changed. A mixed selection with a missing commit returned no partial results. Production gates remain closed.

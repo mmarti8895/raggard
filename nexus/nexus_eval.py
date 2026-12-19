@@ -18,8 +18,14 @@ class NexusError(Exception):
         super().__init__(message)
 
 
-def query(query: str, source_ids: list[str], *, port: int = 8767) -> dict[str, Any]:
-    """Query selected sources using NEXUS_EVAL_TOKEN and return the result envelope."""
+def query(
+    query: str,
+    source_ids: list[str],
+    *,
+    port: int = 8767,
+    navigation: str | None = None,
+) -> dict[str, Any]:
+    """Search selected sources or navigate a bare identifier in pinned Git files."""
     token = os.environ.get("NEXUS_EVAL_TOKEN", "")
     if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", token):
         raise NexusError("Set a valid NEXUS_EVAL_TOKEN.")
@@ -38,7 +44,16 @@ def query(query: str, source_ids: list[str], *, port: int = 8767) -> dict[str, A
         )
     ):
         raise NexusError("Invalid question or source selection.", 422)
-    body = json.dumps({"query": query, "source_ids": source_ids}).encode("utf-8")
+    request = {"query": query, "source_ids": source_ids}
+    if navigation is not None:
+        if type(navigation) is not str or navigation not in (
+            "definition",
+            "call",
+            "reference",
+        ):
+            raise NexusError("Invalid navigation role.", 422)
+        request["navigation"] = navigation
+    body = json.dumps(request).encode("utf-8")
     headers = {
         "Host": f"127.0.0.1:{port}",
         "Content-Type": "application/json",

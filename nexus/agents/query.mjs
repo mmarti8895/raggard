@@ -7,8 +7,9 @@ import fs, {
   statSync,
 } from "node:fs";
 import { resolve, dirname } from "node:path";
-import { initialGraph, limits, run } from "../engine.mjs";
+import { initialGraph, isSymbol, limits, run } from "../engine.mjs";
 import { openGitFile } from "./git.mjs";
+import { navigate, roles } from "./navigation.mjs";
 
 const identifier = (value) =>
   typeof value === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(value);
@@ -76,11 +77,21 @@ export function openCatalog(path) {
   function query(body) {
     if (
       !object(body) ||
-      Object.keys(body).length !== 2 ||
+      Object.keys(body).some(
+        (key) => !["query", "source_ids", "navigation"].includes(key),
+      ) ||
       typeof body.query !== "string" ||
       !Array.isArray(body.source_ids)
     )
-      throw invalid("Expected query and source_ids only.");
+      throw invalid("Expected query, source_ids and optional navigation.");
+    const navigation = Object.hasOwn(body, "navigation");
+    if (
+      navigation &&
+      (!roles.includes(body.navigation) ||
+        body.query.length > limits.question ||
+        !isSymbol(body.query))
+    )
+      throw invalid("Provide a bare identifier and a valid navigation role.");
     const ids = body.source_ids;
     if (
       !ids.length ||
@@ -96,21 +107,28 @@ export function openCatalog(path) {
       for (const name of ids) {
         const source = catalog.get(name);
         if (!source) throw unavailable();
-        sources.set(name, { name, text: source.load(deadline) });
+        sources.set(name, {
+          name,
+          text: source.load(deadline),
+          git: source.git,
+        });
       }
     } catch {
       throw unavailable();
     }
     let result;
     try {
-      result = run(initialGraph(), [...sources.values()], body.query);
+      const docs = [...sources.values()];
+      result = navigation
+        ? navigate(docs, body.query, body.navigation, deadline)
+        : run(initialGraph(), docs, body.query);
     } catch (error) {
       throw invalid(error.message);
     }
     const evidence = result.evidence
       .filter((row) => row.selected)
       .map(({ name, text, start, reason }, index) => {
-        const source = sources.get(name).text;
+        const { text: source, git } = sources.get(name);
         const before = source.slice(0, start);
         const offset = Buffer.byteLength(before);
         const citation = {
@@ -123,10 +141,10 @@ export function openCatalog(path) {
           text,
           reason,
         };
-        const { git } = catalog.get(name);
         if (git) {
           citation.git = { ...git };
           if (result.symbol) citation.git.symbol = result.symbol;
+          if (navigation) citation.git.role = body.navigation;
         }
         return citation;
       });
@@ -134,15 +152,16 @@ export function openCatalog(path) {
       result.strategy === "bm25" ? "keyword" : "exact " + result.strategy;
     return {
       schema_version: "nexus-eval/1",
-      route: "lexical",
+      route: navigation ? "code_navigation" : "lexical",
       status: evidence.length ? "complete" : "insufficient_evidence",
       answer: result.answer,
       claims: evidence.map(({ id, text }) => ({ text, evidence_ids: [id] })),
       evidence,
       warnings: [
-        evidence.length
-          ? `Verbatim ${matchType} matches. Relevance and factual accuracy are unverified.`
-          : `No ${matchType} match in the selected sources.`,
+        result.warning ??
+          (evidence.length
+            ? `Verbatim ${matchType} matches. Relevance and factual accuracy are unverified.`
+            : `No ${matchType} match in the selected sources.`),
       ],
     };
   }

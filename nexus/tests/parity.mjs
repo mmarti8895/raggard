@@ -15,6 +15,18 @@ try {
   const repo = repository(dir);
   const original =
     "// Résumé\r\nexport function selectFiles() { return 1; }\r\n";
+  const programs = {
+    js: {
+      path: "src/navigate.mjs",
+      text: "// café: loadItem()\r\nfunction loadItem() {}\r\nloadItem();\r\nconst value = loadItem;",
+    },
+    py: {
+      path: "src/navigate.py",
+      text: "# café: loadItem()\r\ndef loadItem(): pass\r\nloadItem()\r\nvalue = loadItem",
+    },
+  };
+  for (const file of Object.values(programs)) repo.stage(file.path, file.text);
+  repo.stage("bad.py", "loadItem()\nif : # private detail");
   const pin = repo.commit(original);
   const text = [
     "Résumé.",
@@ -34,6 +46,9 @@ try {
         plan: "plan.md",
         code: pin,
         missing: { ...pin, commit: "0".repeat(40) },
+        js: { ...pin, path: programs.js.path },
+        py: { ...pin, path: programs.py.path },
+        bad: { ...pin, path: "bad.py" },
       },
     }),
   );
@@ -50,6 +65,7 @@ try {
     signal: AbortSignal.timeout(8000),
   });
   assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/eval\/v1\/query$/);
+  for (const file of Object.values(programs)) repo.stage(file.path, "");
   const next = repo.commit("export function selectFiles() { return 2; }");
   repo.edit("export function selectFiles() { return 3; }");
   assert.notEqual(pin.commit, next.commit);
@@ -70,11 +86,37 @@ try {
     { query: '"return 2"', source_ids: ["code"], line: null },
     { query: '"return 3"', source_ids: ["code"], line: null },
     { query: "`selectFiles`", line: 5 },
+    ...Object.keys(programs).flatMap((id) => [
+      {
+        query: "loadItem",
+        source_ids: [id],
+        navigation: "definition",
+        line: 2,
+      },
+      { query: "loadItem", source_ids: [id], navigation: "call", line: 3 },
+      { query: "loadItem", source_ids: [id], navigation: "reference", line: 4 },
+      { query: "value", source_ids: [id], navigation: "call", line: null },
+    ]),
+    {
+      query: "loadItem",
+      source_ids: ["js", "bad"],
+      navigation: "call",
+      status: 422,
+    },
+    {
+      query: "loadItem",
+      source_ids: ["plan"],
+      navigation: "call",
+      status: 422,
+    },
   ];
-  const requests = cases.map(({ query, source_ids = ["plan"] }) => ({
-    query,
-    source_ids,
-  }));
+  const requests = cases.map(
+    ({ query, source_ids = ["plan"], navigation }) => ({
+      query,
+      source_ids,
+      navigation,
+    }),
+  );
   const responses = [];
   for (const [index, input] of requests.entries()) {
     const response = await fetch(url, {
@@ -91,8 +133,13 @@ try {
     const body = await response.json();
     if (status === 404)
       assert.deepEqual(body, { error: "Source unavailable." });
+    if (status === 422) {
+      assert.deepEqual(Object.keys(body), ["error"]);
+      assert.doesNotMatch(body.error, /private detail|Traceback|checkout/);
+    }
     responses.push({ status, body });
     if (status !== 200) continue;
+    assert.equal(body.route, input.navigation ? "code_navigation" : "lexical");
     if (line === null) {
       assert.equal(body.status, "insufficient_evidence");
       assert.equal(body.answer, "");
@@ -101,8 +148,8 @@ try {
       continue;
     }
     assert.equal(body.status, "complete");
-    const pinned = input.source_ids[0] === "code";
-    const source = pinned ? original : text;
+    const [id] = input.source_ids;
+    const source = programs[id]?.text ?? (id === "code" ? original : text);
     assert.equal(body.answer, source.split("\r\n")[line - 1]);
     assert.equal(body.evidence.length, 1);
     const [citation] = body.evidence;
@@ -110,9 +157,16 @@ try {
     assert.deepEqual(body.claims, [
       { text: body.answer, evidence_ids: [citation.id] },
     ]);
-    if (pinned) {
-      const expected = { commit: pin.commit, path: pin.path };
+    if (id !== "plan") {
+      const expected = {
+        commit: pin.commit,
+        path: programs[id]?.path ?? pin.path,
+      };
       if (input.query === "`selectFiles`") expected.symbol = "selectFiles";
+      if (input.navigation) {
+        expected.symbol = input.query;
+        expected.role = input.navigation;
+      }
       assert.deepEqual(citation.git, expected);
     } else {
       assert.equal(Object.hasOwn(citation, "git"), false);
@@ -163,7 +217,7 @@ try {
   );
   assert.deepEqual(
     mcp[1].result.tools[0].inputSchema.properties.source_ids.items.enum,
-    ["plan", "code", "missing"],
+    ["plan", "code", "missing", "js", "py", "bad"],
   );
   const python = execFileSync(
     process.env.PYTHON || "python",
@@ -200,7 +254,7 @@ for request in json.load(sys.stdin):
     }
   }
   console.log(
-    `HTTP, MCP stdio and Python agree on ${requests.length} keyword, exact, source selection and pinned Git cases.`,
+    `HTTP, MCP stdio and Python agree on ${requests.length} lexical, source selection, pinned Git and code navigation cases.`,
   );
 } finally {
   lines?.close();
