@@ -6,6 +6,8 @@ Think of it as a research assistant that knows where to look, checks what it is 
 
 The [context workspace PRD](docs/requirements/context-workspace/PRD.md) describes proposed repository and folder import, local and hosted models, chat with citations, token budgets and privacy controls. See the [live import design trial](docs/requirements/context-workspace/evidence/README.md) for the current limit and a tested alternative.
 
+The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) starts with importing a README, searching it and checking a citation. It lists ten proposed OpenSpec changes, the checks for each and which work can proceed without a model. The commands below run today's Nexus.
+
 ## Run Raggard Nexus
 
 Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.

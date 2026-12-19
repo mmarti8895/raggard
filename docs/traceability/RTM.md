@@ -180,14 +180,14 @@ Every future acceptance command is `uv run pytest <test_path>` from the requirem
 | HUB-208 | P0 | docs/requirements/resource-integration/PRD.md:302 | AT-HUB-208 | RG-P0-PLAN, RG-P0-OPERATIONS, RG-P0-ACCEPTANCE |
 | HUB-209 | P0 | docs/requirements/resource-integration/PRD.md:302 | AT-HUB-209 | RG-P0-PLAN, RG-P0-OPERATIONS, RG-P0-ACCEPTANCE |
 | HUB-028 | P0 | docs/requirements/resource-integration/PRD.md:302 | AT-HUB-028 | RG-P0-PLAN, RG-P0-SECURITY-REGRESSION, RG-P0-ACCEPTANCE, RG-P0-RELEASE |
-| CW-01 | P1 | docs/requirements/context-workspace/PRD.md:24 | AT-CW-01 | RG-CW-SOURCES |
-| CW-02 | P1 | docs/requirements/context-workspace/PRD.md:25 | AT-CW-02 | RG-CW-PACKING |
-| CW-03 | P1 | docs/requirements/context-workspace/PRD.md:26 | AT-CW-03 | RG-CW-MODELS |
-| CW-04 | P1 | docs/requirements/context-workspace/PRD.md:27 | AT-CW-04 | RG-CW-POLICY |
-| CW-05 | P1 | docs/requirements/context-workspace/PRD.md:28 | AT-CW-05 | RG-CW-BUDGET |
-| CW-06 | P1 | docs/requirements/context-workspace/PRD.md:29 | AT-CW-06 | RG-CW-RETRIEVAL |
-| CW-07 | P1 | docs/requirements/context-workspace/PRD.md:30 | AT-CW-07 | RG-CW-CHAT |
-| CW-08 | P1 | docs/requirements/context-workspace/PRD.md:31 | AT-CW-08 | RG-CW-REVIEW, RG-CW-CHAT |
+| CW-01 | P1 | docs/requirements/context-workspace/PRD.md:24 | AT-CW-01 | RG-CW-SOURCES, RG-EVAL-CW-SOURCES, RG-EVAL-CW-JOURNEY |
+| CW-02 | P1 | docs/requirements/context-workspace/PRD.md:25 | AT-CW-02 | RG-CW-PACKING, RG-EVAL-CW-IMPORT, RG-EVAL-CW-PACKING, RG-EVAL-CW-BUDGET, RG-EVAL-CW-JOURNEY |
+| CW-03 | P1 | docs/requirements/context-workspace/PRD.md:26 | AT-CW-03 | RG-CW-MODELS, RG-EVAL-CW-MODELS, RG-EVAL-CW-CHAT, RG-EVAL-CW-JOURNEY |
+| CW-04 | P1 | docs/requirements/context-workspace/PRD.md:27 | AT-CW-04 | RG-CW-POLICY, RG-EVAL-CW-PRIVACY, RG-EVAL-CW-BRIDGE, RG-EVAL-CW-SOURCES, RG-EVAL-CW-MODELS, RG-EVAL-CW-JOURNEY |
+| CW-05 | P1 | docs/requirements/context-workspace/PRD.md:28 | AT-CW-05 | RG-CW-BUDGET, RG-EVAL-CW-BUDGET, RG-EVAL-CW-CHAT, RG-EVAL-CW-JOURNEY |
+| CW-06 | P1 | docs/requirements/context-workspace/PRD.md:29 | AT-CW-06 | RG-CW-RETRIEVAL, RG-EVAL-CW-RETRIEVAL, RG-EVAL-CW-BRIDGE, RG-EVAL-CW-SOURCES, RG-EVAL-CW-CHAT, RG-EVAL-CW-JOURNEY |
+| CW-07 | P1 | docs/requirements/context-workspace/PRD.md:30 | AT-CW-07 | RG-CW-CHAT, RG-EVAL-CW-CHAT, RG-EVAL-CW-JOURNEY |
+| CW-08 | P1 | docs/requirements/context-workspace/PRD.md:31 | AT-CW-08 | RG-CW-REVIEW, RG-CW-CHAT, RG-EVAL-CW-IMPORT, RG-EVAL-CW-PRIVACY, RG-EVAL-CW-PACKING, RG-EVAL-CW-RETRIEVAL, RG-EVAL-CW-BRIDGE, RG-EVAL-CW-SOURCES, RG-EVAL-CW-MODELS, RG-EVAL-CW-BUDGET, RG-EVAL-CW-CHAT, RG-EVAL-CW-JOURNEY |
 
 ## Acceptance specifications
 

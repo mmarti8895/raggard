@@ -135,6 +135,8 @@ A first-time reviewer must be able to connect a permitted source, understand wha
 
 ## Delivery order
 
+The [local evaluation roadmap](ROADMAP.md) can run in parallel using approved Nexus fixtures. The table below governs production delivery and full acceptance.
+
 | Start after | Work | Demonstrate before advancing |
 |---|---|---|
 | Existing release gates for production | RG-CW-REVIEW → RG-CW-POLICY | Repeatable live review and enforced privacy defaults |

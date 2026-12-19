@@ -204,6 +204,40 @@
       "RG-P0-INTERFACES",
       "RG-P0-MEMORY",
       "RG-CW-RETRIEVAL"
+    ],
+    "RG-EVAL-CW-IMPORT": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-EVAL-CW-PRIVACY": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-EVAL-CW-PACKING": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-EVAL-CW-RETRIEVAL": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-EVAL-CW-BRIDGE": [
+      "RG-EVAL-CW-PRIVACY"
+    ],
+    "RG-EVAL-CW-SOURCES": [
+      "RG-EVAL-CW-BRIDGE"
+    ],
+    "RG-EVAL-CW-MODELS": [
+      "RG-EVAL-CW-BRIDGE"
+    ],
+    "RG-EVAL-CW-BUDGET": [
+      "RG-EVAL-CW-PACKING"
+    ],
+    "RG-EVAL-CW-CHAT": [
+      "RG-EVAL-CW-IMPORT",
+      "RG-EVAL-CW-RETRIEVAL",
+      "RG-EVAL-CW-MODELS",
+      "RG-EVAL-CW-BUDGET"
+    ],
+    "RG-EVAL-CW-JOURNEY": [
+      "RG-EVAL-CW-CHAT",
+      "RG-EVAL-CW-SOURCES"
     ]
   }
 }
