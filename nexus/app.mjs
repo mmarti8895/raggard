@@ -1,4 +1,10 @@
-import { initialGraph, run, validate } from "./engine.mjs";
+import {
+  initialGraph,
+  limits,
+  run,
+  selectionSize,
+  validate,
+} from "./engine.mjs";
 import { mountStudio } from "./studio.mjs";
 import { mountExplore } from "./explore.mjs";
 
@@ -157,7 +163,7 @@ export function mountWorkspace() {
  <div class="nx-row"><h2>${icon("layers")} Sources <small>${docs.length}</small></h2>${btn("sources", "close", "", "Close sources")}</div>
  ${btn("add", "add", "Add source", "Add source", "nx-add")}
  <div class="nx-row"><h3>In context</h3><button data-action="all" class="nx-link" ${docs.length ? "" : "hidden"}>${docs.every((d) => d.enabled) ? "Deselect all" : "Select all"}</button></div>
- <div class="nx-docs">${docs.map((d, i) => `<div class="nx-source"><button data-action="doc:${i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${d.text.length.toLocaleString()} characters</small></span></button><input type="checkbox" data-doc="${i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`).join("") || "<p>Add a document to get started.</p>"}</div>
+ <div class="nx-docs">${docs.map((d, i) => `<div class="nx-source"><button data-action="doc:${i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${[...d.text.replace(/\p{White_Space}/gu, "")].length.toLocaleString()} non-space characters</small></span></button><input type="checkbox" data-doc="${i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`).join("") || "<p>Add a document to get started.</p>"}</div>
  <div class="nx-foot">${icon("lock")}<span>Sources stay in this tab.<br>Reload to clear your session.</span></div>`;
     const grip = $("resize");
     function width(n) {
@@ -280,10 +286,16 @@ export function mountWorkspace() {
   function addSource() {
     dialog(
       "Add source",
-      `<p>Paste text or choose a plain text or Markdown file. Only use documents you can share on this device.</p>
+      `<p>Choose a Markdown or text file, or paste text. It stays in this tab.</p>
  <label>Choose file<input type="file" id="file" accept=".md,.txt,text/plain,text/markdown"></label>
  <label>Source name<input id="name" maxlength="120" placeholder="Project notes"></label>
- <label>Text<textarea id="body" rows="7" maxlength="100000"></textarea></label>
+ <label>Source preview<textarea id="body" rows="7" spellcheck="false" aria-describedby="contentCount feedback"></textarea></label>
+ <section id="meter" aria-label="Import preview" role="status" aria-atomic="true">
+ <div><strong>Selected after adding</strong><strong id="used"></strong></div>
+ <progress id="capacity" aria-label="Selected passages" max="${limits.sentences}"></progress>
+ <div><span id="contentCount"></span><span id="remaining"></span></div>
+ <div class="nx-model"><strong>Model tokens</strong><span>Unavailable · No model connected</span></div>
+ </section>
  <p id="feedback" role="alert"></p>${btn("save", "add", "Add to context", "Add to context", "primary")}`,
     );
     const file = $("file"),
@@ -291,20 +303,80 @@ export function mountWorkspace() {
       name = $("name"),
       body = $("body"),
       save = modal.querySelector("[data-action=save]");
+    let original;
+    function draftSource() {
+      return {
+        name: name.value.trim(),
+        text: original ?? body.value,
+        enabled: true,
+      };
+    }
+    function preview() {
+      const candidate = draftSource();
+      feedback.textContent = "";
+      $("capacity").hidden = true;
+      $("used").textContent = "";
+      $("remaining").textContent = "";
+      if (candidate.text.length > limits.characters) {
+        $("contentCount").textContent = "Source too large";
+        feedback.textContent =
+          "Shorten the draft to 100,000 UTF-16 units or fewer.";
+        return;
+      }
+      const count = [...candidate.text.replace(/\p{White_Space}/gu, "")].length;
+      $("contentCount").textContent =
+        count.toLocaleString("en-US") + " non-space characters";
+      if (!candidate.name || !candidate.text.trim()) return;
+      try {
+        const used = selectionSize([...docs, candidate]);
+        $("capacity").hidden = false;
+        $("capacity").value = used;
+        $("used").textContent =
+          used.toLocaleString("en-US") + " / 1,000 passages";
+        $("remaining").textContent = limits.sentences - used + " passages left";
+        return candidate;
+      } catch (e) {
+        feedback.textContent = e.message;
+      }
+    }
+    name.oninput = preview;
+    body.oninput = () => {
+      original = undefined;
+      preview();
+    };
+    preview();
+    save.onclick = (event) => {
+      event.stopPropagation();
+      const candidate = preview();
+      if (!candidate) {
+        if (!feedback.textContent)
+          feedback.textContent = "Enter a name and source text.";
+        return;
+      }
+      docs.push(candidate);
+      modal.close();
+      render();
+      notify("Source added to context");
+    };
     file.onchange = async () => {
       const f = file.files[0];
       if (!f) return;
       save.disabled = true;
+      file.disabled = true;
+      body.readOnly = name.readOnly = true;
       feedback.textContent = "Reading file…";
       try {
         if (f.size > 400000 || !/[.](txt|md)$/i.test(f.name))
           throw Error("Choose a .txt or .md file under 400 KB.");
-        const text = new TextDecoder("utf-8", { fatal: true }).decode(
-          await f.arrayBuffer(),
-        );
+        const text = new TextDecoder("utf-8", {
+          fatal: true,
+          ignoreBOM: true,
+        }).decode(await f.arrayBuffer());
+        if (!file.isConnected) return;
         name.value = f.name.slice(0, 120);
+        original = text;
         body.value = text;
-        feedback.textContent = "";
+        preview();
       } catch (e) {
         feedback.textContent =
           e.name === "NotAllowedError"
@@ -312,30 +384,23 @@ export function mountWorkspace() {
             : "Cannot read this file. Choose UTF-8 .txt or .md under 400 KB.";
       } finally {
         save.disabled = false;
+        file.disabled = false;
+        body.readOnly = name.readOnly = false;
       }
     };
   }
-  function saveSource() {
-    const name = $("name").value.trim(),
-      text = $("body").value.trim();
-    let error = "";
-    if (!name || !text) error = "Enter a name and source text.";
-    else if (docs.some((d) => d.name === name))
-      error = "Choose a unique source name.";
-    else
-      try {
-        run(initialGraph(), [...docs, { name, text }], "validation");
-      } catch (e) {
-        error = e.message;
-      }
-    if (error) {
-      $("feedback").textContent = error;
-      return;
+  function selectSources(enabled, index) {
+    const next = docs.map((d, i) =>
+      index === undefined || i === index ? { ...d, enabled } : d,
+    );
+    try {
+      selectionSize(next);
+      docs = next;
+      return true;
+    } catch (e) {
+      notify(e.message);
+      return false;
     }
-    docs.push({ name, text, enabled: true });
-    modal.close();
-    render();
-    notify("Source added to context");
   }
   function palette() {
     dialog(
@@ -365,7 +430,6 @@ export function mountWorkspace() {
   }
   function action(command) {
     const [a, index] = command.split(":");
-    if (a === "save") return saveSource();
     modal.close();
     if (Object.hasOwn(pages, a)) return navigate(a);
     if (a === "rail" || a === "sources") {
@@ -396,19 +460,18 @@ export function mountWorkspace() {
     else if (a === "help")
       dialog(
         "Workspace guide",
-        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 characters and 1,000 sentences per session. Only the latest 20 executions are retained in memory. Reload to clear.</p>",
+        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 UTF-16 units per tab and 1,000 passages selected. Only the latest 20 executions are retained in memory. Reload to clear.</p>",
       );
     else if (a === "add") addSource();
     else if (a === "doc") {
       const d = docs[index];
       dialog(
         d.name,
-        "<pre>" +
-          escape(d.text) +
-          "</pre>" +
+        "<pre></pre>" +
           btn("remove:" + index, "close", "Remove from sources") +
           "<p>Earlier executions keep their evidence until reload.</p>",
       );
+      modal.querySelector("pre").textContent = d.text;
     } else if (a === "remove") {
       docs.splice(Number(index), 1);
       render();
@@ -420,7 +483,7 @@ export function mountWorkspace() {
       );
     } else if (a === "all") {
       const enabled = !docs.every((d) => d.enabled);
-      docs.forEach((d) => (d.enabled = enabled));
+      if (!selectSources(enabled)) return;
       sourcePanel();
       ask();
     } else if (a === "pipeline")
@@ -445,7 +508,10 @@ export function mountWorkspace() {
       document.body.classList.remove("show-nav");
   });
   $("sources").onchange = (e) => {
-    docs[e.target.dataset.doc].enabled = e.target.checked;
+    if (!selectSources(e.target.checked, Number(e.target.dataset.doc))) {
+      e.target.checked = false;
+      return;
+    }
     ask();
     $("sources").querySelector("[data-action=all]").textContent = docs.every(
       (d) => d.enabled,

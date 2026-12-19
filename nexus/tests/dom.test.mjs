@@ -187,6 +187,119 @@ test("local documents, selection, commands, navigation and storage", async (t) =
   act("dark");
   assert.match($("#notice").textContent, /denied/);
 });
+
+const sample = "  avdmanager create avd Pixel7\n" + "line\n".repeat(599);
+function paste(name, text) {
+  act("add");
+  input("#name", name);
+  input("#body", text);
+  act("save");
+}
+test("admission and individual and bulk reselection use enabled passages", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("all");
+  paste("archive.md", sample);
+  click('[data-doc="3"]');
+  paste("readme.md", sample);
+  assert.equal($("#modal").open, false);
+  click('[data-doc="3"]');
+  assert.equal($('[data-doc="3"]').checked, false);
+  assert.match($("#notice").textContent, /1,000 passages/);
+  act("all");
+  assert.equal(document.querySelectorAll("[data-doc]:checked").length, 1);
+  assert.ok($('[data-doc="4"]').checked);
+  click('[data-doc="4"]');
+  click('[data-doc="3"]');
+  assert.ok($('[data-doc="3"]').checked);
+});
+test("save preserves indentation and preview counts only content code points", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("all");
+  const original = "\n  A\t🌱\u0085\u00a0 \n";
+  paste("code.md", original);
+  act("doc:3");
+  assert.equal($("#modal pre").textContent, original);
+  act("close");
+  act("add");
+  input("#body", original);
+  assert.equal($("#contentCount").textContent, "2 non-space characters");
+});
+test("finishing a file read cannot replace a newer draft", async () => {
+  await setup();
+  act("add");
+  const file = $("#file");
+  Object.defineProperty(file, "files", {
+    value: [
+      {
+        name: "older.md",
+        arrayBuffer: async () => new TextEncoder().encode("old"),
+      },
+    ],
+  });
+  const pending = file.onchange();
+  assert.ok($("#body").readOnly && $("#name").readOnly);
+  act("close");
+  act("add");
+  input("#body", "new");
+  await pending;
+  assert.equal($("#body").value, "new");
+  assert.equal($("#name").value, "");
+});
+test("overflow retains the draft and names the required recovery", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("all");
+  const big = "x\n".repeat(1001);
+  paste("big.md", big);
+  assert.match($("#feedback").textContent, /1,000 passages.*shorten/i);
+  assert.equal($("#body").value, big);
+  assert.equal($("#name").value, "big.md");
+  input("#body", "x".repeat(100001));
+  assert.match($("#feedback").textContent, /100,000/);
+  input("#body", "x\n".repeat(1000));
+  assert.equal($("#capacity").value, 1000);
+  act("save");
+  assert.equal($("#modal").open, false);
+});
+test("disabled files count toward total tab storage", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("all");
+  paste("large.md", "x".repeat(60000));
+  click('[data-doc="3"]');
+  paste("also.md", "x".repeat(40000));
+  assert.match($("#feedback").textContent, /100,000.*remove/i);
+  act("close");
+  for (let i = 0; i < 16; i++) paste(String(i), "a");
+  paste("21", "a");
+  assert.match($("#feedback").textContent, /20.*remove/i);
+});
+test("an unedited file retains its CRLF and a manual edit replaces the original", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  for (const edited of [false, true]) {
+    act("add");
+    const file = $("#file"),
+      original = "\uFEFF  line\r\n  next\r\n";
+    Object.defineProperty(file, "files", {
+      value: [
+        {
+          name: String(edited) + ".md",
+          arrayBuffer: async () => new TextEncoder().encode(original),
+        },
+      ],
+    });
+    await file.onchange();
+    if (edited) input("#body", "  edited");
+    act("save");
+    act(edited ? "doc:4" : "doc:3");
+    assert.equal($("#modal pre").textContent, edited ? "  edited" : original);
+    act("close");
+  }
+});
+
 test("compose by keyboard and pointer, review a real run and validate before reuse", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   await setup();

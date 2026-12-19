@@ -158,6 +158,43 @@ try {
       /brief|harbor|kestrel/i,
     );
     await inspect("dark");
+    const openSources = async () => {
+      if (width <= 900) await p.locator("#bar [data-action=sources]").click();
+    };
+    await openSources();
+    await button("all").click();
+    const load = async (name, text) => {
+      await button("add").click();
+      await p.setInputFiles("#file", {
+        name,
+        mimeType: "text/markdown",
+        buffer: Buffer.from(text),
+      });
+      await p.locator("#modal [data-action=save]:enabled").waitFor();
+      assert.equal(await p.inputValue("#name"), name);
+    };
+    await load("Archive.md", "Archived note\n".repeat(600));
+    await button("save").click();
+    await openSources();
+    await p.getByLabel("Include Archive.md").uncheck();
+    const command = '  avdmanager create avd -n Pixel7 -k "android-34"';
+    const readme = command + "\n" + "Device checklist\n".repeat(599);
+    await load("README.md", readme);
+    await p.fill("#body", "row\n".repeat(1001));
+    await button("save").click();
+    assert.match(await p.innerText("#feedback"), /1,000 passages/);
+    await p.fill("#body", readme);
+    assert.equal(await p.innerText("#remaining"), "400 passages left");
+    await press("Tab");
+    assert.ok(await p.locator("[data-action=save]:focus").isVisible());
+    await inspect("capacity");
+    await press("Enter");
+    await p.fill("#question", "How do I create a Pixel7 emulator?");
+    await press("Enter");
+    assert.equal(await p.innerText(".nx-answer p"), command.trim());
+    await button("cite:0").click();
+    assert.equal(await p.innerText("#modal pre"), command.trim());
+    await press("Escape");
     assert.deepEqual(errors, []);
     await p.close();
     console.log(device + " passed");

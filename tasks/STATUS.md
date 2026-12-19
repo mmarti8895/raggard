@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. Local implementation
+
+Started from 0a6b2b6. Codex owns RG-EVAL-CW-IMPORT and integration. Isolated worktrees own PRIVACY, PACKING and RETRIEVAL for their listed Nexus modules and tests. The execution request approves the local roadmap within existing boundaries. API, model, credential and schema decisions remain separate.
+
 ## December 19, 2026. Local workspace scheduling
 
 The [roadmap](../docs/requirements/context-workspace/ROADMAP.md) adds ten proposed evaluation changes with 40 unchecked OpenSpec tasks. Import, privacy, packing and retrieval have their architecture prerequisite satisfied. They remain planned pending scope confirmation. The other six depend on local results. Start with `nexus-cw-import`. Keep the existing production tasks and gates in force. This is a planning handoff, with no new runtime or production approval.
