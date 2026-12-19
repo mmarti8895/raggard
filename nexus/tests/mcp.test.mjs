@@ -22,7 +22,7 @@ const call = request("q", "tools/call", {
 });
 const line = (object) => JSON.stringify(object) + "\n";
 
-async function session(input, query, highWaterMark = 65536) {
+async function session(input, query, highWaterMark = 65536, current) {
   const replies = [];
   const output = new Writable({
     highWaterMark,
@@ -32,9 +32,23 @@ async function session(input, query, highWaterMark = 65536) {
       queueMicrotask(done);
     },
   });
-  await serveStdio(query, ["manual", "notes"], Readable.from(input), output);
+  await serveStdio(
+    query,
+    ["manual", "notes"],
+    Readable.from(input),
+    output,
+    current,
+  );
   return replies;
 }
+
+test("a revoked catalog stops advertising its source IDs", async () => {
+  const frame = Buffer.from(
+    [initialize, ready, request(1, "tools/list")].map(line).join(""),
+  );
+  const replies = await session([frame], assert.fail, 65536, () => false);
+  assert.deepEqual(replies[1].result.tools, []);
+});
 
 test("stdio advertises one read-only query and returns identical structured and text evidence", async () => {
   const result = { status: "complete", answer: "A café.\nNext sentence." };

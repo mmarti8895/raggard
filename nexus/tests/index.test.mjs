@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { repository } from "./repository.mjs";
 import { onboard, catalogPlan } from "../agents/onboarding.mjs";
+import { openCatalog } from "../agents/query.mjs";
 import { digest, encodeSnapshot, indexedLimits } from "../agents/keywords.mjs";
 
 function fixture(t) {
@@ -27,6 +28,109 @@ function fixture(t) {
 }
 
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
+
+test("keyword search uses verified counts while evidence and authority come from live inputs", (t) => {
+  const { stage, commit, out, write, dir } = fixture(t);
+  stage("src/hidden.md", "Orchid private.");
+  const pin = commit("Résumé.\r\nOrchid orchid moss!\r\nOther.");
+  const preview = write(pin);
+  const id = preview.sources.find((s) => s.path === pin.path).id;
+  const body = { query: "orchid", source_ids: [id] };
+  const plain = join(dir, "plain.json");
+  const grant = json(out);
+  writeFileSync(
+    plain,
+    JSON.stringify({ principal: grant.principal, sources: grant.sources }),
+  );
+  const expected = openCatalog(plain).query(body);
+  const catalog = openCatalog(out);
+  const spy = t.mock.method(String.prototype, "normalize");
+  assert.deepEqual(catalog.query(body), expected);
+  assert.deepEqual(
+    spy.mock.calls.map((c) => String(c.this)),
+    ["orchid"],
+  );
+  spy.mock.restore();
+  assert.equal(expected.evidence[0].line, 2);
+  assert.equal(expected.evidence.length, 1);
+  const file = out + ".keywords";
+  writeFileSync(file, "corrupt");
+  assert.deepEqual(openCatalog(out).query(body), expected);
+  rmSync(file);
+  assert.deepEqual(openCatalog(out).query(body), expected);
+  const current = commit("No orchids.\nDaffodil.");
+  grant.sources[id].commit = current.commit;
+  writeFileSync(out, JSON.stringify(grant));
+  assert.throws(() => catalog.query(body), { status: 404 });
+  assert.equal(
+    openCatalog(out).query({ ...body, query: "Daffodil" }).answer,
+    "Daffodil.",
+  );
+  rmSync(out);
+  assert.throws(() => catalog.query(body), { status: 404 });
+});
+
+test("stale terms, missing Git objects and mid-read revocation never supply evidence", (t) => {
+  const { commit, write, out } = fixture(t);
+  const pin = commit("Before.");
+  const {
+    sources: [{ id }],
+  } = write(pin);
+  const grant = json(out);
+  const body = { query: "after", source_ids: [id] };
+  const change = (rev) => {
+    grant.sources[id].commit = rev;
+    writeFileSync(out, JSON.stringify(grant));
+    return openCatalog(out);
+  };
+  const updated = commit("After.");
+  const current = change(updated.commit);
+  assert.equal(current.query(body).answer, "After.");
+  assert.throws(() => change("0".repeat(40)).query(body), { status: 404 });
+  const active = change(pin.commit);
+  const run = childProcess.execFileSync;
+  t.mock.method(childProcess, "execFileSync", (cmd, args, opts) => {
+    const result = run(cmd, args, opts);
+    if (args.includes("blob")) writeFileSync(out, "{}");
+    return result;
+  });
+  assert.throws(() => active.query({ ...body, query: "before" }), {
+    status: 404,
+  });
+});
+
+test("only indexed Git catalogs get the larger grant budget", (t) => {
+  const { out, commit, write, stage } = fixture(t);
+  const text = "z".repeat(51000);
+  stage("src/large.txt", text);
+  const { sources } = write(commit(text));
+  const ids = sources.map((s) => s.id);
+  const { query } = openCatalog(out);
+  assert.throws(() => query({ query: "z", source_ids: ids }), { status: 422 });
+  const grant = json(out);
+  for (const bad of [
+    { ...grant, keywordIndex: "bad" },
+    { ...grant, sources: { doc: "grant.json" } },
+    { ...grant, extra: true },
+    {
+      ...grant,
+      sources: Object.fromEntries(
+        Array.from({ length: 129 }, (_, i) => [i, grant.sources[ids[0]]]),
+      ),
+    },
+  ]) {
+    writeFileSync(out, JSON.stringify(bad));
+    assert.throws(() => openCatalog(out));
+  }
+  writeFileSync(
+    out,
+    " ".repeat(16385) +
+      JSON.stringify({ principal: "me", sources: grant.sources }),
+  );
+  assert.throws(() => openCatalog(out));
+  writeFileSync(out, " ".repeat(indexedLimits.catalogBytes + 1));
+  assert.throws(() => openCatalog(out), /size/);
+});
 
 test("refresh reuses unchanged Git blobs and forgets deleted and excluded terms", (t) => {
   const { stage, git, commit, args, write, out, dir } = fixture(t);

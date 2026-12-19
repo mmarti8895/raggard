@@ -1,6 +1,5 @@
-import { createHash } from "node:crypto";
 import { realpathSync, statSync } from "node:fs";
-import { read } from "./keywords.mjs";
+import { read, readSnapshot, indexedLimits, digest } from "./keywords.mjs";
 import { resolve, dirname } from "node:path";
 import { initialGraph, isSymbol, limits, run } from "../engine.mjs";
 import { openGitFile } from "./git.mjs";
@@ -36,23 +35,56 @@ function openSource(base, entry) {
   };
 }
 
+function optionalIndex(path, config) {
+  try {
+    const snapshot = readSnapshot(path, config);
+    return new Map(
+      Object.entries(snapshot.records).filter(([id, record]) => {
+        const entry = config.sources[id];
+        return (
+          entry?.repository === snapshot.repository &&
+          entry.path === record.path
+        );
+      }),
+    );
+  } catch {
+    return new Map();
+  }
+}
+
 export function openCatalog(path) {
-  const original = read(path, catalogBytes);
+  const original = read(path, indexedLimits.catalogBytes);
   const config = JSON.parse(original);
+  const indexed = object(config) && Object.hasOwn(config, "keywordIndex");
   if (
     !object(config) ||
     !identifier(config.principal) ||
     !object(config.sources) ||
-    Object.keys(config).length !== 2
+    Object.keys(config).length !== (indexed ? 3 : 2) ||
+    (indexed
+      ? typeof config.keywordIndex !== "string" ||
+        !/^[a-f0-9]{64}$/.test(config.keywordIndex)
+      : Buffer.byteLength(original) > catalogBytes)
   )
     throw Error("Expected a principal and sources.");
   const entries = Object.entries(config.sources);
-  if (!entries.length || entries.length > limits.documents)
-    throw Error("Configure 1 to 20 sources.");
+  const maxFiles = indexed ? indexedLimits.files : limits.documents;
+  if (!entries.length || entries.length > maxFiles)
+    throw Error("Configure 1 to " + maxFiles + " sources.");
   const catalog = new Map();
   for (const [id, entry] of entries) {
     if (!identifier(id)) throw Error("Invalid source ID.");
+    if (indexed && !object(entry))
+      throw Error("Indexing requires pinned Git sources.");
     catalog.set(id, openSource(dirname(path), entry));
+  }
+  const index = indexed ? optionalIndex(path, config) : new Map();
+  function current() {
+    try {
+      return read(path, indexedLimits.catalogBytes) === original;
+    } catch {
+      return false;
+    }
   }
 
   function query(body) {
@@ -83,14 +115,20 @@ export function openCatalog(path) {
       throw invalid("Select 1 to 20 unique source IDs.");
     const sources = new Map();
     const deadline = performance.now() + 4000;
+    if (!current()) throw unavailable();
+    const counts = new Map();
     try {
-      if (read(path, catalogBytes) !== original) throw unavailable();
       for (const name of ids) {
         const source = catalog.get(name);
         if (!source) throw unavailable();
+        const text = source.load(deadline);
+        const sha256 = digest(text);
+        const cached = index.get(name);
+        if (cached?.sha256 === sha256) counts.set(name, cached.counts);
         sources.set(name, {
           name,
-          text: source.load(deadline),
+          text,
+          sha256,
           git: source.git,
         });
       }
@@ -102,20 +140,25 @@ export function openCatalog(path) {
       const docs = [...sources.values()];
       result = navigation
         ? navigate(docs, body.query, body.navigation, deadline)
-        : run(initialGraph(), docs, body.query);
+        : run(
+            initialGraph(),
+            docs,
+            body.query,
+            ({ name, start }) => counts.get(name)?.[start],
+          );
     } catch (error) {
       throw invalid(error.message);
     }
     const evidence = result.evidence
       .filter((row) => row.selected)
       .map(({ name, text, start, reason }, index) => {
-        const { text: source, git } = sources.get(name);
+        const { text: source, git, sha256 } = sources.get(name);
         const before = source.slice(0, start);
         const offset = Buffer.byteLength(before);
         const citation = {
           id: "e" + (index + 1),
           source_id: name,
-          source_sha256: createHash("sha256").update(source).digest("hex"),
+          source_sha256: sha256,
           line: before.split("\n").length,
           start_byte: offset,
           end_byte: offset + Buffer.byteLength(text),
@@ -131,6 +174,7 @@ export function openCatalog(path) {
       });
     const matchType =
       result.strategy === "bm25" ? "keyword" : "exact " + result.strategy;
+    if (!current()) throw unavailable();
     return {
       schema_version: "nexus-eval/1",
       route: navigation ? "code_navigation" : "lexical",
@@ -146,5 +190,5 @@ export function openCatalog(path) {
       ],
     };
   }
-  return { sourceIds: [...catalog.keys()], query };
+  return { sourceIds: [...catalog.keys()], query, current };
 }

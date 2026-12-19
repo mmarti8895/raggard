@@ -38,7 +38,7 @@ function failure(id, code, message) {
   return { jsonrpc: "2.0", id, error: { code, message } };
 }
 
-function session(query, tool) {
+function session(query, tool, current) {
   let phase = "new";
   return (request) => {
     if (request?.jsonrpc !== "2.0" || typeof request.method !== "string")
@@ -68,7 +68,8 @@ function session(query, tool) {
       });
     }
     if (phase !== "ready") return failure(id, -32002, "Not initialized");
-    if (method === "tools/list") return reply({ tools: [tool] });
+    if (method === "tools/list")
+      return reply({ tools: current?.() === false ? [] : [tool] });
     if (method !== "tools/call") return failure(id, -32601, "Method not found");
     if (
       params?.name !== tool.name ||
@@ -109,8 +110,8 @@ function decode(frame, handle) {
   return handle(request);
 }
 
-export async function serveStdio(query, sourceIds, input, output) {
-  const handle = session(query, contextQuery(sourceIds));
+export async function serveStdio(query, sourceIds, input, output, current) {
+  const handle = session(query, contextQuery(sourceIds), current);
   const frame = Buffer.alloc(16 * 1024);
   let used = 0;
   for await (const chunk of input) {

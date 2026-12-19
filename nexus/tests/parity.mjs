@@ -176,6 +176,46 @@ try {
       { query: "loadItem", source_ids: [ids[0], excluded.id], status: 404 },
     ],
   });
+
+  const indexed = join(dir, "indexed.json");
+  const files = new Map();
+  for (let i = 0; i < 21; i++) {
+    const file = "docs/guide-" + i + ".md";
+    const body = "Résumé.\r\n" + (i === 20 ? "Orchid blooms." : "Other guide.");
+    repo.stage(file, body);
+    files.set(file, { path: file, text: body });
+  }
+  const latest = repo.commit("Different version.");
+  const selection = onboard(
+    "--indexed",
+    "--repo",
+    repo.root,
+    "--include",
+    "docs",
+    "--commit",
+    latest.commit,
+    "--output",
+    indexed,
+  );
+  const all = selection.sources.map((s) => s.id);
+  assert.equal(all.length, 21);
+  const target = selection.sources.find(
+    (s) => s.path === "docs/guide-20.md",
+  ).id;
+  await verify(indexed, {
+    pin: latest,
+    ids: all,
+    programs: Object.fromEntries(
+      selection.sources.map((s) => [s.id, files.get(s.path)]),
+    ),
+    cases: [
+      { query: "orchid", source_ids: [target], line: 2 },
+      { query: "orchid", source_ids: [all[0]], line: null },
+      { query: '"Orchid blooms"', source_ids: [target], line: 2 },
+      { query: "orchid", source_ids: all, status: 422 },
+      { query: "orchid", source_ids: [target, ids[0]], status: 404 },
+    ],
+  });
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
