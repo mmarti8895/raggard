@@ -5,6 +5,14 @@ import {
   selectionSize,
   validate,
 } from "./engine.mjs";
+import {
+  InspectionError,
+  defaults,
+  inspectName,
+  inspectSource,
+  project,
+  redact,
+} from "./policy.mjs";
 import { mountStudio } from "./studio.mjs";
 import { mountExplore } from "./explore.mjs";
 
@@ -61,9 +69,12 @@ export function mountWorkspace() {
     },
     {
       name: "Data privacy.md",
-      text: "Your documents and questions stay in this browser tab. The local workspace sends no documents to a remote model or service. Reloading the page clears source changes, questions and execution history. Layout and theme preferences are saved in browser storage when available. Deselect a source to exclude it from future searches. Existing answers remain in memory until reload.",
+      text: "Your documents and questions stay in this browser tab. The local workspace sends no documents to a remote model or service. Reloading the page clears source changes, questions and execution history. Layout and theme preferences are saved in browser storage when available. Deselect a source to exclude it from future searches. Removing a source or saving privacy settings clears earlier results.",
     },
   ];
+  let policy = defaults,
+    revision = 1,
+    changed = "Session defaults";
   let docs = guide.map((d) => ({ ...d, enabled: true })),
     graph = initialGraph(),
     runs = [],
@@ -143,6 +154,7 @@ export function mountWorkspace() {
           .join("")
       : "";
     $("utilities").innerHTML =
+      btn("privacy", "lock", "Settings", "Settings · Context privacy") +
       btn("dark", "moon", prefs.dark ? "Light theme" : "Dark theme") +
       btn("help", "help", "Help & shortcuts") +
       `<div class="nx-local"><b>R</b><span>Local workspace<small>Private session</small></span></div>`;
@@ -237,8 +249,8 @@ export function mountWorkspace() {
         throw Error("Select a source or add a document before asking.");
       const result = run(
         graph,
-        docs.filter((d) => d.enabled),
-        $("question").value.trim(),
+        docs.filter((d) => d.enabled).map((d) => inspectSource(d, policy)),
+        redact($("question").value.trim(), policy.personal),
       );
       result.graph = JSON.stringify(graph);
       runs = [result, ...runs].slice(0, 20);
@@ -283,6 +295,72 @@ export function mountWorkspace() {
       );
     else mountExplore(main, view, runs, Math.max(0, runs.indexOf(selected)));
   }
+  function invalidate() {
+    runs = [];
+    selected = null;
+    draft = "";
+    modal.close();
+    modal.replaceChildren();
+    $("sources").replaceChildren();
+    render();
+  }
+
+  function updatePolicy(next) {
+    policy = next;
+    revision++;
+    changed = "Local operator · " + new Date().toLocaleString();
+    const result = project(docs, policy);
+    docs = result.accepted;
+    invalidate();
+    notify(
+      result.failed
+        ? "Inspection failed. Re-add plain text to retry."
+        : "Privacy updated. Cleared earlier results.",
+    );
+    if (mobile.matches) main.focus();
+    else $("utilities").querySelector("[data-action=privacy]").focus();
+  }
+
+  function privacy() {
+    const option = (id, title, enabled = true, locked = false) =>
+      `<label class="nx-rule"><input id="${id}" type="checkbox" ${enabled ? "checked" : ""} ${locked ? "disabled" : ""}>${title}${locked ? "<small>Locked</small>" : ""}</label>`;
+    dialog(
+      "Context privacy",
+      `
+      <p>Workspace rules apply to every source in this tab. Local mode locks the required protections.</p>
+      <div class="nx-privacy">
+        ${option("generated", "Ignore generated files and dependencies", policy.generated)}
+        ${option("keys", "Ignore private configuration and keys", true, true)}
+        ${option("tokens", "Mask credentials and tokens", true, true)}
+        ${option("personal", "Mask email addresses", policy.personal)}
+        ${option("device", "Keep context on this device", true, true)}
+      </div>
+      <section class="nx-impact" aria-label="Preview changes">
+        <strong>Preview changes</strong>
+        <div role="status" id="impact"></div>
+        <small>Saving clears past results. To restore excluded or masked text, change the rule and import again.</small>
+      </section>
+      <p class="nx-revision">Revision ${revision} · ${escape(changed)}</p>
+      ${btn("applyPrivacy", "lock", "Save settings", "Save settings", "primary")}
+    `,
+    );
+    const choices = () => ({
+      generated: $("generated").checked,
+      personal: $("personal").checked,
+    });
+    function preview() {
+      const { accepted, excluded, failed } = project(docs, choices());
+      const masked = accepted.filter((d) =>
+        /\[(?:email|credential)\]/.test(d.text),
+      ).length;
+      $("impact").textContent =
+        `${accepted.length} kept · ${excluded} excluded · ${masked} masked · ${failed} failed. Masks use [credential] and [email].`;
+    }
+    $("generated").onchange = $("personal").onchange = preview;
+    preview();
+    modal.querySelector('[data-action="applyPrivacy"]').onclick = () =>
+      updatePolicy(choices());
+  }
   function addSource() {
     dialog(
       "Add source",
@@ -306,28 +384,32 @@ export function mountWorkspace() {
     let original;
     function draftSource() {
       return {
+        generated: name.dataset.generated === "true",
         name: name.value.trim(),
         text: original ?? body.value,
         enabled: true,
       };
     }
     function preview() {
-      const candidate = draftSource();
+      const draft = draftSource();
       feedback.textContent = "";
       $("capacity").hidden = true;
       $("used").textContent = "";
       $("remaining").textContent = "";
-      if (candidate.text.length > limits.characters) {
+      if (draft.text.length > limits.characters) {
         $("contentCount").textContent = "Source too large";
         feedback.textContent =
           "Shorten the draft to 100,000 UTF-16 units or fewer.";
         return;
       }
-      const count = [...candidate.text.replace(/\p{White_Space}/gu, "")].length;
-      $("contentCount").textContent =
-        count.toLocaleString("en-US") + " non-space characters";
-      if (!candidate.name || !candidate.text.trim()) return;
+      $("contentCount").textContent = "";
       try {
+        const candidate = inspectSource(draft, policy);
+        const count = [...candidate.text.replace(/\p{White_Space}/gu, "")]
+          .length;
+        $("contentCount").textContent =
+          count.toLocaleString("en-US") + " non-space characters";
+        if (!candidate.name || !candidate.text.trim()) return;
         const used = selectionSize([...docs, candidate]);
         $("capacity").hidden = false;
         $("capacity").value = used;
@@ -355,12 +437,14 @@ export function mountWorkspace() {
       }
       docs.push(candidate);
       modal.close();
+      modal.replaceChildren();
       render();
       notify("Source added to context");
     };
     file.onchange = async () => {
       const f = file.files[0];
       if (!f) return;
+      file.value = "";
       save.disabled = true;
       file.disabled = true;
       body.readOnly = name.readOnly = true;
@@ -368,20 +452,25 @@ export function mountWorkspace() {
       try {
         if (f.size > 400000 || !/[.](txt|md)$/i.test(f.name))
           throw Error("Choose a .txt or .md file under 400 KB.");
+        const generated = inspectName(f.name, policy);
         const text = new TextDecoder("utf-8", {
           fatal: true,
           ignoreBOM: true,
         }).decode(await f.arrayBuffer());
-        if (!file.isConnected) return;
+        if (!modal.open || !file.isConnected) return;
+        const safe = redact(text, policy.personal);
         name.value = f.name.slice(0, 120);
-        original = text;
-        body.value = text;
+        original = safe;
+        body.value = safe;
+        name.dataset.generated = String(generated);
         preview();
       } catch (e) {
         feedback.textContent =
-          e.name === "NotAllowedError"
-            ? "Permission denied. Paste the text instead."
-            : "Cannot read this file. Choose UTF-8 .txt or .md under 400 KB.";
+          e instanceof InspectionError
+            ? e.message
+            : e.name === "NotAllowedError"
+              ? "Permission denied. Paste the text instead."
+              : "Cannot read this file. Choose UTF-8 .txt or .md under 400 KB.";
       } finally {
         save.disabled = false;
         file.disabled = false;
@@ -411,6 +500,7 @@ export function mountWorkspace() {
       ...Object.entries(pages).map(([id, name]) => [id, id, name]),
       ["add", "add", "Add source"],
       ["dark", "moon", "Toggle theme"],
+      ["privacy", "lock", "Settings · Context privacy"],
       ...docs.map((d, i) => ["doc:" + i, "file", d.name]),
       ...runs.map((r, i) => ["recent:" + i, "chat", r.question]),
     ];
@@ -457,6 +547,7 @@ export function mountWorkspace() {
       draft = "";
       navigate("ask");
     } else if (a === "palette") palette();
+    else if (a === "privacy") privacy();
     else if (a === "help")
       dialog(
         "Workspace guide",
@@ -469,12 +560,19 @@ export function mountWorkspace() {
         d.name,
         "<pre></pre>" +
           btn("remove:" + index, "close", "Remove from sources") +
-          "<p>Earlier executions keep their evidence until reload.</p>",
+          "<p>Removing this source clears all earlier results in this tab.</p>" +
+          (policy.personal || d.personal
+            ? "<p>Inherited protection · Email masking on</p>"
+            : btn("mask:" + index, "lock", "Mask emails in this source")),
       );
       modal.querySelector("pre").textContent = d.text;
+    } else if (a === "mask") {
+      docs[index].personal = true;
+      updatePolicy(policy);
     } else if (a === "remove") {
       docs.splice(Number(index), 1);
-      render();
+      invalidate();
+      notify("Source removed. Cleared earlier results.");
     } else if (a === "cite") {
       const e = selected.evidence.filter((e) => e.selected)[index];
       dialog(

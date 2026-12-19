@@ -403,3 +403,172 @@ test("the workspace explains exact matches and misses", async (t) => {
   assert.match($(".nx-answer small").textContent, /exact identifier/i);
   assert.match($(".nx-answer p").textContent, /No matching/);
 });
+
+test("exclude private paths before reading, redact permitted documents and hide invalid inputs", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("add");
+  const f = $("#file");
+  let reads = 0;
+  async function load(name, text) {
+    const file = {
+      name,
+      arrayBuffer: () => {
+        reads++;
+        return new TextEncoder().encode(text);
+      },
+    };
+    Object.defineProperty(f, "files", { value: [file], configurable: true });
+    await f.onchange();
+  }
+  await load(".env.local.md", "blocked");
+  assert.equal(reads, 0);
+  assert.match($("#feedback").textContent, /excluded/i);
+  await load("bad.md", "cannot\0inspect");
+  assert.match($("#feedback").textContent, /inspect/i);
+  await load(
+    "report.md",
+    "Oriole token=example-mock-credential\nteam@example.test",
+  );
+  assert.equal($("#body").value, "Oriole [credential]\n[email]");
+  act("save");
+  input("#question", "Oriole");
+  click(".nx-send");
+  act("cite:0");
+  assert.match($("#modal pre").textContent, /\[credential\]/);
+  assert.doesNotMatch(
+    document.body.innerHTML,
+    /example-mock-credential|team@example/,
+  );
+  act("close");
+  act("add");
+  input("#name", "node_modules/test.md");
+  input("#body", "private");
+  act("save");
+  assert.match($("#feedback").textContent, /excluded/i);
+});
+
+test("withdrawal purges old answers and hidden source views but ordinary deselection does not", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("add");
+  input("#name", "Archive");
+  input("#body", "Oriole roadmap.");
+  act("save");
+  input("#question", "Oriole");
+  click(".nx-send");
+  click('[data-doc="3"]');
+  assert.match($(".nx-answer").textContent, /Oriole/);
+  act("doc:3");
+  act("remove:3");
+  assert.doesNotMatch(document.body.innerHTML, /Oriole|Archive/);
+  page("runs");
+  assert.match($("#main").textContent, /No runs yet/);
+  page("ask");
+  act("prompt:0");
+  assert.ok($(".nx-answer p"));
+});
+
+test("locked defaults and stricter controls invalidate past evidence", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("privacy");
+  for (const rule of ["keys", "tokens", "device"]) {
+    const control = $("#" + rule);
+    assert.ok(control.checked && control.disabled);
+    control.checked = false;
+  }
+  click("#personal");
+  click("#generated");
+  act("applyPrivacy");
+  act("add");
+  input("#name", "dist/test.md");
+  input("#body", "Oriole team@example.test");
+  act("save");
+  input("#question", "Oriole");
+  click(".nx-send");
+  assert.match($(".nx-answer").textContent, /team@example/);
+  act("privacy");
+  click("#generated");
+  click("#personal");
+  assert.match($("#impact").textContent, /1 excluded/);
+  assert.doesNotMatch(
+    $("#impact").textContent,
+    /Oriole|team@example|dist\/test/,
+  );
+  act("applyPrivacy");
+  assert.doesNotMatch(
+    document.body.innerHTML,
+    /Oriole|team@example|dist\/test/,
+  );
+  act("privacy");
+  assert.match($("#modal").textContent, /Revision 3/);
+});
+
+test("pending file reads never repopulate a dismissed or replaced dialog", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  for (const replace of [false, true]) {
+    act("add");
+    const f = $("#file");
+    const pending = Promise.withResolvers();
+    Object.defineProperty(f, "files", {
+      value: [{ name: "late.md", arrayBuffer: () => pending.promise }],
+    });
+    const read = f.onchange();
+    act("close");
+    if (replace) act("add");
+    pending.resolve(new TextEncoder().encode("Oriole"));
+    await read;
+    assert.equal($("#body").value, "");
+    if (replace) act("close");
+  }
+});
+
+test("source masking survives workspace relaxation and a new import after exclusion", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  act("add");
+  input("#name", "Oriole");
+  input("#body", "desk@example.test");
+  act("save");
+  act("doc:3");
+  assert.equal($("#modal pre").textContent, "desk@example.test");
+  small = true;
+  act("mask:3");
+  assert.equal(document.activeElement, $("#main"));
+  small = false;
+  act("doc:3");
+  assert.equal($("#modal pre").textContent, "[email]");
+  assert.ok(!$('[data-action="mask:3"]'));
+  act("close");
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  act("doc:3");
+  assert.equal($("#modal pre").textContent, "[email]");
+});
+
+test("tightening fails closed when a masked projection would exceed limits", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  act("add");
+  input("#name", "Large source");
+  input("#body", "a@b.co ".repeat(13000));
+  act("save");
+  act("privacy");
+  click("#personal");
+  assert.match($("#impact").textContent, /1 failed/);
+  act("applyPrivacy");
+  assert.match($("#notice").textContent, /Inspection failed/);
+  assert.equal(document.querySelectorAll("[data-doc]").length, 3);
+});

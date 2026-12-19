@@ -827,3 +827,50 @@ kbd {
     animation: none !important;
   }
 }
+
+#modal .nx-privacy {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#modal label.nx-rule {
+  display: flex;
+  gap: 10px;
+  padding: 11px;
+  align-items: center;
+  font-weight: 500;
+}
+.nx-rule + .nx-rule {
+  border-top: 1px solid var(--line);
+}
+#modal .nx-rule input {
+  margin: 0;
+  width: 17px;
+  flex: none;
+}
+.nx-rule small {
+  white-space: nowrap;
+  margin-left: auto;
+  background: var(--panel);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.nx-impact {
+  background: var(--soft);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.nx-impact strong {
+  color: var(--accent);
+}
+.nx-impact div {
+  margin: 4px 0;
+}
+.nx-impact small,
+#modal .nx-revision {
+  font-size: 12px;
+}
