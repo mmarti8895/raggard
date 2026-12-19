@@ -1,5 +1,11 @@
 # Raggard execution status
 
+## December 19, 2026. PostgreSQL caller authorization
+
+RG-P0-PG-CALLERS-40 started at 17:20 EST on 3dec264. Codex owns the new caller fixture and tests in evaluation/dependencies/postgres_controls, docs/phase0/execution/postgres-callers-40 and the matching traceability entries. This bounded part of RG-P0-DEPS 3.3 follows 1.1, Native-34 and Roles-38 for CORE-009, CORE-011, CORE-012 and HUB-024. Check synthetic caller grants before checkout, dispatch and release on the disposable private socket. Require scoped results and cleared roles after commit and rollback. Preserve the pinned driver, installed packages and all authentication and transport gates.
+
+[Callers-40](../docs/phase0/execution/postgres-callers-40/REPORT.md) passed eight live cases, 33 offline tests and independent receipt review. Approval for an authenticated transport fixture is still needed before changing authentication or network boundaries. Task 3.3 stays open at 6/17. The local workspace remains at 20/40 pending bridge approval.
+
 ## December 19, 2026. Local implementation
 
 Verified import, privacy, packing and retrieval at f7e1260 and the [turn budget](../openspec/changes/nexus-cw-budget/verification.md) at 8c5d154. Five local components have independent review and live evidence. OpenSpec progress is 20 of 40 tasks. Production gates remain unchanged.

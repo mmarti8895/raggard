@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Synthetic caller grants on PostgreSQL 16.16
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Callers-40](../phase0/execution/postgres-callers-40/REPORT.md). Eight cases on one backend distinguish denial before checkout, withdrawal before role selection and withholding results after grant replacement. The trusted synthetic identities leave authentication and transport open under RG-P0-DEPS 3.3.
+
 ## Local turn budget at 8c5d154
 
 CW-05, CW-02 and CW-08 have [offline and arithmetic evidence](../../openspec/changes/nexus-cw-budget/verification.md). The unit suite passed 127 tests with 100% reported coverage. A real browser imported the pinned workspace PRD, searched 266 passages and opened the expected exact citation on all three viewports. Token arithmetic used a labelled test counter. Model usage and connected delivery remain unverified.

@@ -214,6 +214,8 @@ There is no application quick-start command yet. Technical contributors can foll
 
 ## PostgreSQL evaluation
 
+Run `python -B -m unittest evaluation.dependencies.postgres_controls.test_caller_cases` from the repository root to check who can read each sample row and what happens when access is withdrawn mid-query. This command checks the fixture and the [recorded PostgreSQL run](docs/phase0/execution/postgres-callers-40/REPORT.md) offline. The live run used synthetic identities in a disposable database.
+
 Prefer [HNSW for asynchronous pgvector evaluation](docs/adr/0010-async-hnsw.md). Direct async flat setup fails on the pinned adapter. The evaluation profile has no automatic fallback.
 
 For the local Ubuntu 24.04 WSL2 host, use the [WSL qualification guide](evaluation/dependencies/postgres_controls/WSL.md). The [live results](docs/phase0/execution/postgres-wsl-29/REPORT.md) include a direct async flat-index setup failure.
