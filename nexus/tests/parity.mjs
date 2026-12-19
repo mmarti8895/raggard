@@ -226,8 +226,57 @@ try {
       { query: "orchid", scope: "repository", navigation: "call", status: 422 },
       { query: "orchid", scope: "all", status: 422 },
       { query: '"Orchid blooms"', scope: "repository", status: 422 },
+      {
+        query: "orchid",
+        scope: "repository",
+        mode: "hybrid",
+        fallback: true,
+        expectedId: target,
+        line: 2,
+      },
+      { query: "orchid", source_ids: [target], mode: "hybrid", status: 422 },
+      { query: "orchid", scope: "repository", mode: "invalid", status: 422 },
     ],
   });
+  if (process.argv.includes("--semantic")) {
+    const path = "manual/guide.md";
+    const text = "Lunar eclipse\r\nVehicle repairs";
+    repo.stage(path, text);
+    const pin = repo.commit("Automobile repair outside the grant.");
+    const catalog = join(dir, "semantic.json");
+    const plan = onboard(
+      "--repo",
+      repo.root,
+      "--include",
+      path,
+      "--commit",
+      pin.commit,
+      "--indexed",
+      "--semantic",
+      "--output",
+      catalog,
+    );
+    const id = plan.sources[0].id;
+    const base = { query: "automobile repair", scope: "repository" };
+    await verify(catalog, {
+      pin,
+      ids: [id],
+      programs: { [id]: { text, path } },
+      cases: [
+        { ...base, line: null },
+        { ...base, mode: "hybrid", line: 2, expectedId: id },
+        { ...base, mode: "hybrid", query: "physician", line: null },
+        {
+          ...base,
+          mode: "hybrid",
+          query: "x".repeat(128),
+          line: null,
+          fallback: true,
+        },
+        { ...base, mode: "hybrid", query: "vehicle", line: 2, expectedId: id },
+      ],
+    });
+  }
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
@@ -248,11 +297,13 @@ async function compare({
     ({
       query,
       scope,
+      mode,
       source_ids = scope ? undefined : ["plan"],
       navigation,
     }) => ({
       query,
       scope,
+      mode,
       source_ids,
       navigation,
     }),
@@ -279,7 +330,12 @@ async function compare({
     }
     responses.push({ status, body });
     if (status !== 200) continue;
-    assert.equal(body.route, input.navigation ? "code_navigation" : "lexical");
+    const hybrid = input.mode === "hybrid" && !cases[index].fallback;
+    assert.equal(
+      body.route,
+      input.navigation ? "code_navigation" : hybrid ? "hybrid" : "lexical",
+    );
+    if (cases[index].fallback) assert.match(body.warnings[0], /keyword search/);
     if (line === null) {
       assert.equal(body.status, "insufficient_evidence");
       assert.equal(body.answer, "");
@@ -293,6 +349,8 @@ async function compare({
     assert.equal(body.answer, source.split("\r\n")[line - 1]);
     assert.equal(body.evidence.length, 1);
     const [citation] = body.evidence;
+    assert.equal(citation.text, body.answer);
+    if (hybrid) assert.match(citation.reason, /cosine .*RRF/);
     assert.equal(citation.source_id, id);
     assert.deepEqual(body.claims, [
       { text: body.answer, evidence_ids: [citation.id] },
@@ -398,6 +456,6 @@ for request in json.load(sys.stdin):
     }
   }
   console.log(
-    `HTTP, MCP stdio and Python agree on ${requests.length} lexical, source selection, pinned Git and code navigation cases.`,
+    `HTTP, MCP stdio and Python agree on ${requests.length} cases for ${cases.some((c) => c.mode) ? "repository search including hybrid mode" : "source selection and retrieval"}.`,
   );
 }

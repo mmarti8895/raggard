@@ -140,11 +140,17 @@
         "required": ["query"],
         "oneOf": [{ "required": ["source_ids"] }, { "required": ["scope"] }],
         "not": { "required": ["scope", "navigation"] },
+        "dependentRequired": { "mode": ["scope"] },
         "properties": {
+          "mode": {
+            "type": "string",
+            "const": "hybrid",
+            "description": "Repository scope only. Combine BM25 and local embedding similarity. If semantic data or inference is unavailable, the response uses the lexical route with a warning. Omit for keyword search."
+          },
           "scope": {
             "type": "string",
             "const": "repository",
-            "description": "Search all approved indexed Git passages with BM25 keywords. Send only query and scope. Underscores separate terms. Exact phrases, backtick identifiers and navigation require source_ids instead."
+            "description": "Search all approved indexed Git passages. Send query and scope with optional hybrid mode. Underscores separate terms. Exact phrases, backtick identifiers and navigation require source_ids instead."
           },
           "query": {
             "type": "string",
@@ -196,7 +202,7 @@
             "const": "nexus-eval/1"
           },
           "route": {
-            "enum": ["lexical", "code_navigation"]
+            "enum": ["lexical", "code_navigation", "hybrid"]
           },
           "status": {
             "enum": ["complete", "insufficient_evidence"]
@@ -321,7 +327,8 @@
             "type": "string"
           },
           "reason": {
-            "type": "string"
+            "type": "string",
+            "description": "Hybrid evidence reports BM25 rank, cosine similarity, semantic rank and reciprocal rank fusion score. A dash indicates an absent rank or unavailable similarity."
           }
         }
       },

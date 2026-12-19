@@ -76,7 +76,8 @@ Follow the [indexed Git walkthrough](../README.md#index-a-larger-git-project) fo
 | --- | --- |
 | `--indexed` | Allows 1–128 pinned Git files, a 128 KiB grant, a 16 MiB index and 60 seconds for validation. Each Git command and each client request retain their existing limits. |
 | `--reuse <previous-catalog>` | Reuses counts for unchanged file IDs, paths and Git objects under the same principal and checkout. Requires `--indexed`. Omit it for a clean rebuild. |
-| `<catalog>.keywords` | Private word counts and hashes, loaded when the server opens the catalog. Keep the file beside its catalog. Protect both like the source files. |
+| `--semantic` | With `--indexed`, add a local vector per passage. Requires model setup. |
+| `<catalog>.keywords` | Private word counts, hashes and optional vectors, loaded when the server opens the catalog. Keep the file beside its catalog. Protect both like the source files. |
 
 Clients use the same MCP or HTTP command with the new catalog path. For ID-based queries the server checks the selected files against Git and can still search if the companion file is missing or damaged. Repository-wide search and explicit reuse require a valid index. Rebuild with a fresh output name and omit `--reuse` if necessary.
 
@@ -102,9 +103,37 @@ python -B -c "from nexus_eval import query; print(query('deadline', scope='repos
 
 The keyword ranker compares all approved passages together. Repeated terms and the rarity of a term across passages affect its weight. Ties follow catalog order, then position within a file. The server checks every granted file's identity against the pinned commit and reads the original text of the winning files. Results include up to three passages with paths, commit IDs, lines, hashes and byte ranges. A valid search with no matches returns `insufficient_evidence`.
 
-- Send only `query` and `scope`. Underscores separate keywords. For exact syntax or code navigation omit `scope` and provide `source_ids`. Missing selectors, mixed modes and unsupported requests return 422.
+- Send `query` and `scope` for keywords. Optionally add `mode: "hybrid"`. Underscores separate keywords. For exact syntax or code navigation omit `scope` and `mode` and provide `source_ids`. Missing selectors, mixed modes and unsupported requests return 422.
 - Missing or stale index coverage and withdrawn files block the whole repository search with 404. Rebuild from an approved commit and restart. The server loads the index at startup. To revoke access, withdraw the active catalog.
 - The four-second budget includes Git checks. The winning files together must fit 100,000 characters and 1,000 passages. If a selection exceeds those limits, narrow the catalog or choose specific files.
+
+### Local hybrid search
+
+Follow [Search by meaning](../README.md#search-by-meaning) to create `$semanticCatalog`. Setup pins [potion-base-8M](../docs/adr/0012-nexus-local-embeddings.md) in `Raggard/models/potion-base-8M/<revision>` under `LOCALAPPDATA` or `~/.cache`. It verifies each file and skips valid downloads. Move a damaged cache directory aside and rerun setup. Run setup as the account that launches Nexus. Only model setup needs internet access after package installation.
+
+**MCP** — From the repository root, launch `node nexus/stdio.mjs "$semanticCatalog"`. Call `context_query` with `{"query":"deadline","scope":"repository","mode":"hybrid"}`.
+
+**HTTP and Python** — From the repository root, use this PowerShell session with a free port 8767. Wait for the server to start before sending the requests.
+
+```powershell
+$env:NEXUS_EVAL_TOKEN = node -p "require('node:crypto').randomBytes(32).toString('hex')"
+$server = Start-Process node -ArgumentList 'nexus/http.mjs',('"' + $semanticCatalog + '"'),'8767' -WindowStyle Hidden -PassThru
+```
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:NEXUS_EVAL_TOKEN" }
+$body = '{"query":"deadline","scope":"repository","mode":"hybrid"}'
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8767/eval/v1/query -Headers $headers -ContentType application/json -Body $body -TimeoutSec 6
+python -B -c "from nexus.nexus_eval import query; print(query('deadline', scope='repository', mode='hybrid'))"
+Stop-Process -InputObject $server
+Remove-Item Env:NEXUS_EVAL_TOKEN
+```
+
+The `hybrid` route combines keyword ranks with vector similarity. The model reads the first 4,096 UTF-16 units per passage. Cosine similarity of 0.50 or higher earns a semantic rank. Each rank contributes `1 / (60 + rank)` to the combined score. A dash in `reason` means a rank or similarity was unavailable. Scores order passages and do not measure factual accuracy.
+
+If the model, compatible vectors or a usable query embedding are missing, the route is `lexical` and a warning explains the fallback. A damaged snapshot or revoked catalog still blocks repository search. Restart after restoring the model or replacing a catalog.
+
+Vectors can reveal sensitive information. They share the 16 MiB snapshot limit with word counts. Narrow `--include` if necessary. Follow [refresh and revocation](#refresh-and-revocation) and keep `--semantic` on each refresh to reuse compatible vectors. Omit it when rebuilding to drop vectors. Retire old copies separately.
 
 ### Query a file at a Git commit
 
@@ -208,7 +237,7 @@ The default graph returns up to three extracts. Follow each claim's `evidence_id
 
 Files are reread on each call. A missing source or changed catalog fails the request. Restart after editing the catalog. Earlier client responses remain with the client. Treat excerpts as untrusted data. Check the host's data sharing settings before allowing any model to see them.
 
-Limits are 16 KiB per catalog, request body or MCP frame, 1–20 unique selected IDs, 500 UTF-16 units per question and 100,000 UTF-16 units across selected files. Lexical search also limits the corpus to 1,000 sentences. This single-operator experiment assumes a trusted filesystem without competing writers. It provides no multi-user isolation, durable history, semantic routing, live database access or recursive execution. Keep it on loopback.
+Catalog limits are 16 KiB by default and 128 KiB with indexing. Each request body or MCP frame is limited to 16 KiB. Questions allow 500 UTF-16 units. Select 1–20 unique IDs or use indexed repository scope. Materialized search results are limited to 100,000 UTF-16 units and 1,000 passages across the files read. This single-operator experiment assumes a trusted filesystem without competing writers. It provides no multi-user isolation, durable history, automatic semantic routing, live database access or recursive execution. Keep it on loopback.
 
 ## Browser workspace
 
@@ -230,7 +259,7 @@ The browser server binds IPv4 loopback and serves only the bundled files. It run
 
 ## Verify
 
-Run from the repository root. The lockfile pins Acorn for JavaScript navigation and the development tools. The browser and ordinary lexical searches require no package installation.
+Run from the repository root. The lockfile pins Acorn for JavaScript navigation, the local tokenizer and the development tools. The browser and ordinary lexical searches require no package installation. After model setup, add `-- --semantic` to the parity command to exercise real embeddings.
 
 ```sh
 npm --prefix nexus ci --ignore-scripts --no-audit --no-fund

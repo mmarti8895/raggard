@@ -58,6 +58,7 @@ test("repository keyword scope is advertised only for indexed Git grants and agr
     (await session([frame], assert.fail, 65536, () => true, enabled))[1].result
       .tools[0];
   assert.equal((await list(false)).inputSchema.properties.scope, undefined);
+  assert.equal((await list(false)).inputSchema.properties.mode, undefined);
   const tool = await list(true);
   const schema = tool.inputSchema;
   const api = JSON.parse(
@@ -71,7 +72,10 @@ test("repository keyword scope is advertised only for indexed Git grants and agr
   ]);
   assert.deepEqual(schema.not, { required: ["scope", "navigation"] });
   assert.equal(schema.properties.scope.const, "repository");
-  for (const key of ["required", "oneOf", "not"])
+  assert.equal(schema.properties.mode.const, "hybrid");
+  assert.equal(api.properties.mode.const, "hybrid");
+  assert.deepEqual(schema.dependentRequired, { mode: ["scope"] });
+  for (const key of ["required", "oneOf", "not", "dependentRequired"])
     assert.deepEqual(schema[key], api[key]);
   assert.equal(api.properties.scope.const, "repository");
 });

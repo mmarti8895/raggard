@@ -25,8 +25,9 @@ def query(
     port: int = 8767,
     navigation: str | None = None,
     scope: str | None = None,
+    mode: str | None = None,
 ) -> dict[str, Any]:
-    """Select source IDs, or set scope="repository" for indexed Git keywords."""
+    """Select IDs or use repository scope for keywords and optional hybrid ranking."""
     token = os.environ.get("NEXUS_EVAL_TOKEN", "")
     if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", token):
         raise NexusError("Set a valid NEXUS_EVAL_TOKEN.")
@@ -37,9 +38,15 @@ def query(
     if type(query) is not str or not 1 <= len(query) <= 500:
         raise NexusError("Invalid question or source selection.", 422)
     request: dict[str, Any] = {"query": query}
+    if mode is not None:
+        if scope != "repository" or mode != "hybrid":
+            raise NexusError("Hybrid mode requires repository scope.", 422)
+        request["mode"] = mode
     if scope is not None:
         if scope != "repository" or source_ids is not None or navigation is not None:
-            raise NexusError("Use repository scope with only a keyword query.", 422)
+            raise NexusError(
+                "Repository scope excludes source IDs and navigation.", 422
+            )
         request["scope"] = scope
     elif (
         type(source_ids) is not list

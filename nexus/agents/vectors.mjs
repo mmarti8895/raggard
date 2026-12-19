@@ -23,7 +23,8 @@ function unpack(encoded) {
   const vector = new Float32Array(dimensions);
   for (let i = 0; i < dimensions; i++) vector[i] = bytes.readFloatLE(i * 4);
   const norm = Math.hypot(...vector);
-  if (norm !== 0 && !(Math.abs(norm - 1) < 0.00001))
+  if (norm === 0) return null;
+  if (!Number.isFinite(norm) || Math.abs(norm - 1) >= 0.00001)
     throw Error("Invalid embedding norm.");
   return vector;
 }
@@ -54,12 +55,16 @@ export function reusable(record, semantic) {
 export function openVectors(index) {
   const bySource = new Map();
   for (const [name, record] of index) bySource.set(name, vectors(record));
+  if (![...bySource.values()].some((rows) => rows.values().some(Boolean)))
+    throw Error("No usable passage embeddings.");
   const encode = potion.load();
   return (text) => {
     const query = encode(text);
+    if (!query.some(Boolean)) return undefined;
     return (rows, hits) =>
       fuseRanks(rows, hits, ({ name, start }) => {
         const vector = bySource.get(name).get(start);
+        if (!vector) return undefined;
         let score = 0;
         for (let i = 0; i < dimensions; i++) score += query[i] * vector[i];
         return Math.min(1, Math.max(-1, score));

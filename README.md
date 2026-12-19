@@ -6,7 +6,7 @@ Think of it as a research assistant that knows where to look, checks what it is 
 
 ## Run Raggard Nexus
 
-Nexus searches files you approve and shows the lines that support each result. It runs on your computer without a model, database or cloud account. The current version returns excerpts. Check the original before relying on an answer.
+Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.
 
 ### Run your first search
 
@@ -87,6 +87,35 @@ To ask the same question from an agent, start MCP with `node nexus/stdio.mjs "$c
 ```
 
 For an exact phrase, identifier or function definition, select **1–20 source IDs** instead. Use one selector per request. See [repository search from MCP, HTTP and Python](nexus/README.md#search-the-indexed-repository) for examples and troubleshooting.
+
+### Search by meaning
+
+Hybrid search looks for related wording alongside exact words. For example, the included test finds “Vehicle repairs” when you ask for “automobile repair”. It returns original passages you can check. The small English model can miss matches or suggest unrelated passages.
+
+After installing the locked packages above, run these commands from the repository root. Setup downloads about 31 MB from Hugging Face and verifies the files. Searches run locally. The optional test uses Git and Python 3.10+ to compare all three interfaces.
+
+```powershell
+node nexus/setup-model.mjs
+npm --prefix nexus run parity -- --semantic
+```
+
+To try your own search, preview the committed files first. Only include files approved for both keyword and vector indexing.
+
+```powershell
+$semanticScope = @('--repo', '.', '--include', 'nexus/agents', '--indexed', '--semantic')
+$plan = node nexus/onboard.mjs @semanticScope | ConvertFrom-Json
+$plan.sources | Format-Table id, path
+```
+
+After reviewing the list, save to a new private path. Keep both generated files outside Git. This example prints the route, warnings and source lines without starting a server.
+
+```powershell
+$semanticCatalog = Join-Path $HOME 'nexus-semantic-v1.json'
+node nexus/onboard.mjs @semanticScope --commit $plan.commit --output $semanticCatalog
+node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs'; const r=openCatalog(process.argv[1]).query({query:'deadline',scope:'repository',mode:'hybrid'}); console.log(r.route,r.warnings); for(const hit of r.evidence) console.log(hit.git.path,hit.line,hit.text,hit.reason)" "$semanticCatalog"
+```
+
+Look for `hybrid`. If you see `lexical`, check the warning. Omit `mode` for regular keyword search. See [hybrid search in MCP, HTTP and Python](nexus/README.md#local-hybrid-search) for client commands, storage and refresh instructions.
 
 ### Find definitions and exact phrases
 

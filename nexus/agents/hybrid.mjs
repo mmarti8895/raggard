@@ -19,7 +19,7 @@ export function fuseRanks(rows, lexicalHits, similarity) {
     .filter((item) => item.bm25 || item.semantic)
     .map(({ row, bm25, cosine, semantic }) => {
       const score = reciprocal(bm25) + reciprocal(semantic);
-      const reason = `BM25 rank ${bm25 ?? "-"}, cosine ${cosine.toFixed(4)} rank ${semantic ?? "-"}, RRF ${score.toFixed(6)}`;
+      const reason = `BM25 rank ${bm25 ?? "-"}, cosine ${cosine?.toFixed(4) ?? "-"} rank ${semantic ?? "-"}, RRF ${score.toFixed(6)}`;
       return { ...row, selected: true, reason, score };
     })
     .sort((a, b) => b.score - a.score);

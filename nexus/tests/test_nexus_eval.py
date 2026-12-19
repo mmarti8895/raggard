@@ -55,6 +55,20 @@ class QueryTests(unittest.TestCase):
             {"query": "orchid", "scope": "repository"},
         )
 
+    def test_hybrid_is_explicit_and_repository_only(self) -> None:
+        self.response.read.return_value = b'{"route":"hybrid"}'
+        for mode, scope in [("hybrid", None), ("unknown", "repository")]:
+            with self.assertRaises(NexusError) as error:
+                query("vehicle", scope=scope, mode=mode)
+            self.assertEqual(error.exception.status, 422)
+        self.connection.assert_not_called()
+        result = query("vehicle", scope="repository", mode="hybrid")
+        self.assertEqual(result["route"], "hybrid")
+        self.assertEqual(
+            json.loads(self.client.request.call_args.kwargs["body"]),
+            {"query": "vehicle", "scope": "repository", "mode": "hybrid"},
+        )
+
     def test_invalid_scope_cannot_broaden_a_selection(self) -> None:
         cases: list[tuple[str | None, list[str] | None, str | None]] = [
             (None, None, None),

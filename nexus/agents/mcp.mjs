@@ -34,10 +34,12 @@ function contextQuery(sourceIds, repository) {
   };
   if (repository) {
     tool.description +=
-      ' For keyword search across the approved indexed Git catalog, send only query and scope "repository". Underscores separate keywords in this mode.';
+      ' For keyword search across the approved indexed Git catalog, send query and scope "repository". Underscores separate keywords. Add mode "hybrid" for local semantic ranking. Check route and warnings for keyword fallback.';
     const schema = tool.inputSchema;
     schema.required = ["query"];
     schema.properties.scope = { type: "string", const: "repository" };
+    schema.properties.mode = { type: "string", const: "hybrid" };
+    schema.dependentRequired = { mode: ["scope"] };
     schema.oneOf = [{ required: ["source_ids"] }, { required: ["scope"] }];
     schema.not = { required: ["scope", "navigation"] };
   }

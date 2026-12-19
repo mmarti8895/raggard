@@ -36,7 +36,8 @@ const hybrid = { query: "automobile", scope: "repository", mode: "hybrid" };
 function installFake(t) {
   const load = t.mock.method(potion, "load", () => (text) => {
     const vector = new Float32Array(256);
-    if (text !== "???") vector[/car|automobile/i.test(text) ? 0 : 1] = 1;
+    if (!text.startsWith("unrecognized"))
+      vector[/car|automobile/i.test(text) ? 0 : 1] = 1;
     return vector;
   });
   return load;
@@ -50,7 +51,7 @@ test("hybrid returns pinned bytes without lexical overlap and respects withdrawa
     /--indexed/,
   );
   stage("src/hidden.md", "automobile");
-  const pin = commit("Résumé.\nCar repairs.\n???");
+  const pin = commit("Résumé.\nCar repairs.\nunrecognized passage");
   write(pin, out, "--semantic", "--exclude", "src/hidden.md");
   const { query } = openCatalog(out);
   assert.equal(
@@ -66,6 +67,14 @@ test("hybrid returns pinned bytes without lexical overlap and respects withdrawa
   assert.equal(result.evidence[0].start_byte, Buffer.byteLength("Résumé.\n"));
   assert.equal(result.evidence[0].git.commit, pin.commit);
   assert.equal(query(hybrid).answer, result.answer);
+  const unknown = query({ ...hybrid, query: "unrecognized" });
+  assert.equal(unknown.route, "lexical");
+  assert.match(unknown.warnings[0], /keyword search/);
+  const missing = query({ ...hybrid, query: "passage" });
+  assert.match(
+    missing.evidence.find((hit) => hit.line === 3).reason,
+    /cosine - rank -/,
+  );
   assert.equal(load.mock.callCount(), 2);
   for (const request of [
     { ...hybrid, mode: "other" },
@@ -104,6 +113,7 @@ test("model failure or incompatible vectors falls back only on a valid keyword i
     { vectors: { 0: null } },
     { vectors: { 0: "bad" } },
     { vectors: { 0: Buffer.alloc(1024, 255).toString("base64") } },
+    { vectors: { 0: Buffer.alloc(1024, 1).toString("base64") } },
   ]) {
     const snapshot = structuredClone(original);
     Object.assign(snapshot.records[id], patch);
@@ -149,6 +159,16 @@ test("reuse binds embeddings to model, grant selection, indexing mode and Git bl
   );
   assert.equal(build(changed, 4).built, 2);
   assert.ok(!readFileSync(out + "4.keywords", "utf8").includes("vectors"));
+});
+
+test("a catalog without any usable passage vectors reports lexical fallback", (t) => {
+  const { out, write, commit } = fixture(t);
+  installFake(t);
+  write(commit("unrecognized automobile"), out, "--semantic");
+  const result = openCatalog(out).query(hybrid);
+  assert.equal(result.answer, "unrecognized automobile");
+  assert.equal(result.route, "lexical");
+  assert.match(result.warnings[0], /keyword search/);
 });
 
 test("repository results verify only winning blobs, preserve global order and cite pinned bytes", (t) => {
