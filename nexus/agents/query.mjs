@@ -14,6 +14,7 @@ import {
 import { openGitFile, verifyGitIndex } from "./git.mjs";
 import { read, readSnapshot, indexedLimits, digest } from "./keywords.mjs";
 import { navigate, roles } from "./navigation.mjs";
+import { openVectors } from "./vectors.mjs";
 
 export const catalogBytes = 16384;
 export const identifier = (value) =>
@@ -57,12 +58,19 @@ function selection(body, indexed) {
   if (!object(body) || typeof body.query !== "string")
     throw invalid("Expected a query and source selection.");
   if (Object.hasOwn(body, "scope")) {
-    if (body.scope !== "repository" || Object.keys(body).length !== 2)
-      throw invalid("Use scope repository with only a keyword query.");
+    const hybrid = Object.hasOwn(body, "mode");
+    if (
+      body.scope !== "repository" ||
+      (hybrid && body.mode !== "hybrid") ||
+      Object.keys(body).length !== (hybrid ? 3 : 2)
+    )
+      throw invalid(
+        "Use scope repository with a keyword query and optional hybrid mode.",
+      );
     if (!indexed)
       throw invalid("Repository search requires an indexed Git catalog.");
     try {
-      return { keywords: repositoryKeywords(body.query) };
+      return { keywords: repositoryKeywords(body.query), hybrid };
     } catch (error) {
       throw invalid(error.message);
     }
@@ -139,6 +147,7 @@ export function openCatalog(path) {
     catalog.set(id, openSource(dirname(path), entry));
   }
   const index = indexed ? optionalIndex(path, config) : new Map();
+  let vectors;
   function current() {
     try {
       return read(path, indexedLimits.catalogBytes) === original;
@@ -148,16 +157,25 @@ export function openCatalog(path) {
   }
 
   function query(body) {
-    const { ids, navigation, keywords } = selection(body, indexed);
+    const { ids, navigation, keywords, hybrid } = selection(body, indexed);
     const sources = new Map();
     const deadline = performance.now() + 4000;
     if (!current()) throw unavailable();
     const counts = new Map();
-    let matches;
+    let matches, fuse;
     try {
       if (keywords) {
         verifyGitIndex(dirname(path), config.sources, index, deadline);
-        matches = rankRepository(catalog.keys(), index, keywords);
+        if (hybrid) {
+          try {
+            vectors ??= openVectors(index);
+            fuse = vectors(body.query);
+          } catch {
+            // Only optional inference can degrade. Git and evidence checks stay mandatory.
+            fuse = undefined;
+          }
+        }
+        matches = rankRepository(catalog.keys(), index, keywords, fuse);
       }
       const selected = ids ?? new Set(matches.map((row) => row.name));
       for (const name of selected) {
@@ -218,22 +236,30 @@ export function openCatalog(path) {
         }
         return citation;
       });
-    const matchType =
-      result.strategy === "bm25" ? "keyword" : "exact " + result.strategy;
+    const matchType = fuse
+      ? "hybrid"
+      : result.strategy === "bm25"
+        ? "keyword"
+        : "exact " + result.strategy;
+    const fallback =
+      hybrid && !fuse
+        ? "Semantic search unavailable. Used keyword search. "
+        : "";
     if (!current() || (keywords && performance.now() >= deadline))
       throw unavailable();
     return {
       schema_version: "nexus-eval/1",
-      route: navigation ? "code_navigation" : "lexical",
+      route: navigation ? "code_navigation" : fuse ? "hybrid" : "lexical",
       status: evidence.length ? "complete" : "insufficient_evidence",
       answer: result.answer,
       claims: evidence.map(({ id, text }) => ({ text, evidence_ids: [id] })),
       evidence,
       warnings: [
         result.warning ??
-          (evidence.length
-            ? `Verbatim ${matchType} matches. Relevance and factual accuracy are unverified.`
-            : `No ${matchType} match in the selected sources.`),
+          fallback +
+            (evidence.length
+              ? `Verbatim ${matchType} matches. Relevance and factual accuracy are unverified.`
+              : `No ${matchType} match in the selected sources.`),
       ],
     };
   }

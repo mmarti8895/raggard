@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
 import fs, { openSync, closeSync, fstatSync } from "node:fs";
 import { keywordCounts, limits } from "../engine.mjs";
+import { potion } from "./potion.mjs";
+import { embedRows, reusable } from "./vectors.mjs";
 
 export const indexedLimits = Object.freeze({
   files: 128,
@@ -100,10 +102,14 @@ function previousRecords(path, principal, repository) {
   }
 }
 
+function checkSize(size) {
+  if (size > indexedLimits.indexBytes)
+    throw Error("Keyword index exceeds 16 MiB. Narrow --include.");
+}
+
 export function encodeSnapshot(snapshot) {
   const bytes = JSON.stringify(snapshot) + "\n";
-  if (Buffer.byteLength(bytes) > indexedLimits.indexBytes)
-    throw Error("Keyword index exceeds 16 MiB. Narrow --include.");
+  checkSize(Buffer.byteLength(bytes));
   return bytes;
 }
 
@@ -111,15 +117,21 @@ export function buildSnapshot(tree, grants, opts, load) {
   const { principal, reuse } = opts;
   const { repository, entries } = tree;
   const previous = previousRecords(reuse, principal, repository);
+  const encode = opts.semantic ? potion.load() : null;
   const blobs = new Map(entries.map((e) => [e.path, e.objectId]));
   const records = Object.create(null);
+  let builtBytes = 0;
   let built = 0,
     reused = 0;
   for (const [id, entry] of Object.entries(grants)) {
     const { path } = entry;
     const objectId = blobs.get(path);
     const old = previous.get(id);
-    if (old?.objectId === objectId && old.path === path) {
+    if (
+      old?.objectId === objectId &&
+      old.path === path &&
+      reusable(old, opts.semantic)
+    ) {
       records[id] = old;
       reused++;
       continue;
@@ -129,6 +141,11 @@ export function buildSnapshot(tree, grants, opts, load) {
       rows.map((row) => [row.start, keywordCounts(row.text)]),
     );
     records[id] = { path, objectId, sha256: digest(text), counts };
+    if (encode) {
+      Object.assign(records[id], embedRows(rows, encode));
+      builtBytes += Buffer.byteLength(JSON.stringify(records[id]));
+      checkSize(builtBytes);
+    }
     built++;
   }
   const removed = [...previous.keys()].filter(

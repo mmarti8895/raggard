@@ -19,7 +19,7 @@ import {
 import { catalogBytes, identifier } from "./query.mjs";
 
 const usage =
-  "Use --repo <checkout> --include <path> [--exclude <path>] [--principal <id>] [--indexed [--reuse <catalog>]] [--commit <full-id> [--output <new-file>]]. Repeat only --include and --exclude.";
+  "Use --repo <checkout> --include <path> [--exclude <path>] [--principal <id>] [--indexed [--semantic] [--reuse <catalog>]] [--commit <full-id> [--output <new-file>]]. Repeat only --include and --exclude.";
 const single = { type: "string" };
 const paths = { type: "string", multiple: true, default: [] };
 
@@ -36,6 +36,7 @@ function options(args) {
         commit: single,
         output: single,
         indexed: { type: "boolean" },
+        semantic: { type: "boolean" },
         reuse: single,
         principal: { ...single, default: "local-reader" },
       },
@@ -53,6 +54,7 @@ function options(args) {
     !repo ||
     !include.length ||
     !identifier(principal) ||
+    (parsed.values.semantic && !indexed) ||
     (reuse !== undefined && (!indexed || !validLocalPath(reuse))) ||
     (output !== undefined && (!commit || !validLocalPath(output))) ||
     [...include, ...exclude].some(

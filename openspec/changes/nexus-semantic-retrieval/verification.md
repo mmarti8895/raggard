@@ -5,3 +5,7 @@ Scope and acceptance are defined by the proposal and scenarios. Base 1e42587. Pl
 ## Task 1.1
 
 Node 24.14.0 ran `node --experimental-test-coverage --test tests/potion.test.mjs tests/engine.test.mjs tests/hybrid.test.mjs` in nexus. 19 passed with 100% lines, branches and functions. Setup downloaded into an empty cache and verified a warm cache. The pinned model scored automobile repair against Vehicle repairs at 0.824 and against Lunar eclipse at 0.108. The 0.50 floor is an evaluation choice. Prettier passed and `npm audit --omit=dev` reported zero advisories. See ADR 0012.
+
+## Task 1.2
+
+Three new Git regressions failed before implementation and now pass, covering opt-in, semantic-only citation bytes, reuse across refresh and mode changes, revocation, missing assets, malformed vectors and invalid base digest. `npm --prefix nexus test` passed 93/93 with 100% lines, branches and functions. Lint, strict change validation and diff checks passed.

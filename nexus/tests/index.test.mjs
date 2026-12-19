@@ -12,6 +12,7 @@ import childProcess from "node:child_process";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { repository } from "./repository.mjs";
+import { potion } from "../agents/potion.mjs";
 import { onboard, catalogPlan } from "../agents/onboarding.mjs";
 import { openCatalog } from "../agents/query.mjs";
 import { digest, encodeSnapshot, indexedLimits } from "../agents/keywords.mjs";
@@ -30,6 +31,125 @@ function fixture(t) {
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 
 const repositoryRequest = { scope: "repository", query: "orchid" };
+
+const hybrid = { query: "automobile", scope: "repository", mode: "hybrid" };
+function installFake(t) {
+  const load = t.mock.method(potion, "load", () => (text) => {
+    const vector = new Float32Array(256);
+    if (text !== "???") vector[/car|automobile/i.test(text) ? 0 : 1] = 1;
+    return vector;
+  });
+  return load;
+}
+
+test("hybrid returns pinned bytes without lexical overlap and respects withdrawal", (t) => {
+  const { out, stage, commit, write, args } = fixture(t);
+  const load = installFake(t);
+  assert.throws(
+    () => onboard([...args.slice(0, -1), "--semantic"]),
+    /--indexed/,
+  );
+  stage("src/hidden.md", "automobile");
+  const pin = commit("Résumé.\nCar repairs.\n???");
+  write(pin, out, "--semantic", "--exclude", "src/hidden.md");
+  const { query } = openCatalog(out);
+  assert.equal(
+    query({ ...repositoryRequest, query: "automobile" }).status,
+    "insufficient_evidence",
+  );
+  assert.equal(load.mock.callCount(), 1);
+  const result = query(hybrid);
+  assert.equal(result.route, "hybrid");
+  assert.equal(result.answer, "Car repairs.");
+  assert.match(result.warnings[0], /unverified/);
+  assert.match(result.evidence[0].reason, /cosine 1.0000.*RRF/);
+  assert.equal(result.evidence[0].start_byte, Buffer.byteLength("Résumé.\n"));
+  assert.equal(result.evidence[0].git.commit, pin.commit);
+  assert.equal(query(hybrid).answer, result.answer);
+  assert.equal(load.mock.callCount(), 2);
+  for (const request of [
+    { ...hybrid, mode: "other" },
+    { ...hybrid, navigation: "call" },
+    { ...hybrid, source_ids: ["x"] },
+    { query: "a", mode: "hybrid", source_ids: ["x"] },
+  ]) {
+    assert.throws(() => query(request), { status: 422 });
+  }
+  rmSync(out);
+  assert.throws(() => query(hybrid), { status: 404 });
+});
+
+test("model failure or incompatible vectors falls back only on a valid keyword index", (t) => {
+  const { out, commit, write } = fixture(t);
+  const load = installFake(t);
+  const pin = commit("Automobile.");
+  const { sources } = write(pin, out, "--semantic");
+  const grant = json(out);
+  const file = out + ".keywords";
+  const original = json(file);
+  const id = sources[0].id;
+  function fallback() {
+    const result = openCatalog(out).query(hybrid);
+    assert.equal(result.route, "lexical");
+    assert.match(result.warnings[0], /keyword search/);
+    assert.equal(result.answer, "Automobile.");
+  }
+  load.mock.mockImplementationOnce(() => {
+    throw Error("missing");
+  });
+  fallback();
+  for (const patch of [
+    { model: "stale" },
+    { vectors: {} },
+    { vectors: { 0: null } },
+    { vectors: { 0: "bad" } },
+    { vectors: { 0: Buffer.alloc(1024, 255).toString("base64") } },
+  ]) {
+    const snapshot = structuredClone(original);
+    Object.assign(snapshot.records[id], patch);
+    const bytes = JSON.stringify(snapshot);
+    writeFileSync(file, bytes);
+    writeFileSync(
+      out,
+      JSON.stringify({ ...grant, keywordIndex: digest(bytes) }),
+    );
+    fallback();
+  }
+  writeFileSync(file, "{}");
+  assert.throws(() => openCatalog(out).query(hybrid), { status: 404 });
+});
+
+test("reuse binds embeddings to model, grant selection, indexing mode and Git blob", (t) => {
+  const { out, commit, write, stage } = fixture(t);
+  const load = installFake(t);
+  stage("src/b.md", "Car.");
+  const pin = commit("Orchid.");
+  write(pin);
+  assert.match(openCatalog(out).query(hybrid).warnings[0], /keyword search/);
+  assert.equal(load.mock.callCount(), 0);
+  load.mock.mockImplementationOnce(() => {
+    throw Error("missing");
+  });
+  assert.throws(() => write(pin, out + "1", "--semantic"), /missing/);
+  assert.ok(!existsSync(out + "1"));
+  const build = (pin, n, ...extra) =>
+    write(pin, out + n, "--reuse", out + (n === 1 ? "" : n - 1), ...extra)
+      .index;
+  assert.equal(build(pin, 1, "--semantic").built, 2);
+  assert.equal(build(pin, 2, "--semantic").reused, 2);
+  const changed = commit("New text.");
+  assert.deepEqual(build(changed, 3, "--semantic", "--exclude", "src/b.md"), {
+    built: 1,
+    reused: 0,
+    removed: 1,
+  });
+  assert.equal(
+    openCatalog(out + "3").query(hybrid).status,
+    "insufficient_evidence",
+  );
+  assert.equal(build(changed, 4).built, 2);
+  assert.ok(!readFileSync(out + "4.keywords", "utf8").includes("vectors"));
+});
 
 test("repository results verify only winning blobs, preserve global order and cite pinned bytes", (t) => {
   const { out, stage, commit, write } = fixture(t);
@@ -67,7 +187,7 @@ test("repository results verify only winning blobs, preserve global order and ci
   );
 });
 
-test("repository scope is explicit, keyword only and limited to indexed Git catalogs", (t) => {
+test("repository scope is explicit and limited to indexed Git catalogs", (t) => {
   const { out, commit, write } = fixture(t);
   write(commit("Orchid."));
   const { query } = openCatalog(out);
