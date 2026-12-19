@@ -26,10 +26,10 @@ const deadline = () => performance.now() + 5000;
 test("literal scopes use pinned Git metadata across branch and checkout changes", (t) => {
   const { commit, edit, stage, git, root } = fixture(t);
   const parent = commit("old");
-  stage("src/café.js", "é", "100755");
-  stage("src/link", "target", "120000");
+  const script = stage("src/café.js", "é", "100755");
+  const link = stage("src/link", "target", "120000");
   stage("src-other/b.js", "");
-  stage("[a].py", Buffer.from([0xff]));
+  const binary = stage("[a].py", Buffer.from([0xff]));
   stage("a.py", "");
   git([
     "update-index",
@@ -51,11 +51,16 @@ test("literal scopes use pinned Git metadata across branch and checkout changes"
     repository: realpathSync(root),
     commit: pin,
     entries: [
-      { path: "[a].py", regular: true, size: 1 },
-      { path: "module", regular: false, size: 0 },
-      { path: "src/café.js", regular: true, size: 2 },
-      { path: "src/link", regular: false, size: 6 },
-      { path: "src/sample file.js", regular: true, size: 3 },
+      { path: "[a].py", regular: true, size: 1, objectId: binary },
+      { path: "module", regular: false, size: 0, objectId: parent.commit },
+      { path: "src/café.js", regular: true, size: 2, objectId: script },
+      { path: "src/link", regular: false, size: 6, objectId: link },
+      {
+        path: "src/sample file.js",
+        regular: true,
+        size: 3,
+        objectId: git(["rev-parse", pin + ":src/sample file.js"]),
+      },
     ],
   });
   const next = commit("changed");
@@ -68,6 +73,14 @@ test("literal scopes use pinned Git metadata across branch and checkout changes"
   const all = listGitTree(root, undefined, ["."], deadline());
   assert.equal(all.commit, next.commit);
   assert.equal(all.entries.length, 7);
+  assert.equal(
+    all.entries.find((e) => e.path === "src/café.js").objectId,
+    script,
+  );
+  assert.notEqual(
+    all.entries.find((e) => e.path === next.path).objectId,
+    preview.entries.at(-1).objectId,
+  );
   assert.deepEqual(listGitTree(root, pin, ["missing"], deadline()).entries, []);
 });
 

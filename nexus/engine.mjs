@@ -93,6 +93,14 @@ function terms(text) {
   ).filter((t) => !stop.has(t));
 }
 
+export function keywordCounts(text) {
+  const counts = new Map();
+  for (const word of terms(text)) {
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+  }
+  return [...counts];
+}
+
 export const isSymbol = (value) =>
   /^[$_\p{ID_Start}][$\p{ID_Continue}\u200c\u200d]*$/u.test(value);
 
@@ -150,8 +158,8 @@ export function passages(docs, limit) {
   return rows;
 }
 
-function rank(rows, plan) {
-  if (plan.kind === "bm25") return rankKeywords(rows, plan.keywords);
+function rank(rows, plan, lookup) {
+  if (plan.kind === "bm25") return rankKeywords(rows, plan.keywords, lookup);
   return rows.map((row) => {
     const selected =
       plan.kind === "identifier"
@@ -164,17 +172,19 @@ function rank(rows, plan) {
   });
 }
 
-function rankKeywords(rows, query) {
+function rankKeywords(rows, query, lookup) {
   const frequency = new Map();
   const indexed = rows.map((row) => {
-    const words = terms(row.text);
+    const words = lookup?.(row) ?? keywordCounts(row.text);
     const counts = new Map();
-    for (const word of words) {
-      if (query.has(word)) counts.set(word, (counts.get(word) ?? 0) + 1);
-    }
-    for (const word of counts.keys())
+    let length = 0;
+    for (const [word, count] of words) {
+      length += count;
+      if (!query.has(word)) continue;
+      counts.set(word, count);
       frequency.set(word, (frequency.get(word) ?? 0) + 1);
-    return { row, counts, length: words.length };
+    }
+    return { row, counts, length };
   });
   const average =
     indexed.reduce((sum, item) => sum + item.length, 0) / rows.length;
@@ -196,7 +206,7 @@ function rankKeywords(rows, query) {
     .sort((a, b) => b.score - a.score);
 }
 
-export function run(graph, docs, question) {
+export function run(graph, docs, question, lookup) {
   const started = performance.now();
   const error = validate(graph);
   if (error) throw Error(error);
@@ -218,7 +228,7 @@ export function run(graph, docs, question) {
     } else {
       if (type === "search") {
         input += " · " + question;
-        evidence = rank(evidence, plan);
+        evidence = rank(evidence, plan, lookup);
       }
       const matches = evidence.filter((e) => e.selected);
       for (const excluded of matches.slice(limit)) {

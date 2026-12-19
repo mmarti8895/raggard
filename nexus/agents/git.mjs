@@ -87,7 +87,12 @@ function treeEntry(record, idLength) {
     !validGitPath(path)
   )
     throw Error("Invalid Git tree metadata.");
-  return { path, regular: mode === "100644" || mode === "100755", size };
+  return {
+    path,
+    regular: mode === "100644" || mode === "100755",
+    size,
+    objectId: id,
+  };
 }
 
 export function listGitTree(repository, commit, includes, deadline) {

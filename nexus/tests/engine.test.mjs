@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { initialGraph, run, validate } from "../engine.mjs";
+import { initialGraph, run, validate, keywordCounts } from "../engine.mjs";
 
 const docs = [
   { name: "Log", text: "The launch slipped. Revised launch is Friday!\nSnow." },
@@ -33,6 +33,53 @@ test("Unicode, term repetition, blank lines and absent evidence", () => {
   const absent = run(initialGraph(), data, "what is space?");
   assert.equal(absent.answer, "");
   assert.ok(absent.evidence.every((e) => !e.selected && e.reason && !e.score));
+});
+
+test("keyword counts preserve first occurrence, normalization and repeats", () => {
+  assert.deepEqual(keywordCounts("CAFÉ and cold cafe\u0301, cold 42"), [
+    ["café", 2],
+    ["cold", 2],
+    ["42", 1],
+  ]);
+  assert.deepEqual(keywordCounts("the ☁"), []);
+});
+
+test("indexed and uncached passages share selected-set scores, ties and reasons", () => {
+  const text = "Café tea café milk.\nTea.";
+  const data = [
+    { name: "one", text },
+    { name: "two", text },
+    { name: "excluded", text: "Milk." },
+  ];
+  const graph = initialGraph();
+  graph.nodes[0].limit = 2;
+  const seen = [];
+  const lookup = (row) => {
+    seen.push([row.name, row.start]);
+    if (row.name === "one") return keywordCounts(row.text);
+  };
+  const indexed = run(graph, data, "tea café", lookup);
+  const ordinary = run(graph, data.slice(0, 2), "tea café");
+  assert.deepEqual(seen, [
+    ["one", 0],
+    ["one", 20],
+    ["two", 0],
+    ["two", 20],
+  ]);
+  assert.deepEqual(indexed.evidence, ordinary.evidence);
+  assert.equal(indexed.answer, ordinary.answer);
+  assert.equal(indexed.evidence[0].reason, "Matched café, tea");
+  assert.deepEqual(
+    indexed.evidence.slice(0, 2).map((row) => row.name),
+    ["one", "two"],
+  );
+  assert.equal(run(graph, data, "tea", () => []).answer, "");
+  for (const exact of ['"Café tea"', "`tea`"]) {
+    assert.deepEqual(
+      run(graph, data, exact, assert.fail).evidence,
+      run(graph, data, exact).evidence,
+    );
+  }
 });
 
 test("limits narrow but never restore earlier exclusions", () => {
