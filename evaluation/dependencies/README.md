@@ -8,16 +8,26 @@
 python -B -m unittest evaluation.dependencies.postgres_controls.test_dispositions
 ```
 
-Use [postgres.in](postgres.in) and [postgres.lock](postgres.lock) for the Ubuntu 24.04 x86_64 CPython 3.12 evaluation. From the repo root, stage the pinned wheels in a new temporary directory. This does not start a server.
+Use [postgres.in](postgres.in) and [postgres.lock](postgres.lock) for the Ubuntu 24.04 x86_64 CPython 3.12 evaluation. From the repo root, verify the six direct requirements and all 60 wheel pins against the [Native-33 inventory](../../docs/phase0/execution/native-33/python.cdx.json). The check runs offline and prints the verified requirements. Stop if it fails. Changes to the inventory digest require a new dependency review.
 
 ```sh
+python -I -B evaluation/dependencies/verified_profile.py
+python -B -m unittest evaluation.dependencies.test_verified_profile
+```
+
+To stage the verified wheels in a fresh directory, run this block in a POSIX shell. It passes only the verified output to uv. Add `--dry-run` to `uv pip install` to check the selection without installing packages.
+
+```sh
+pins=$(python -I -B evaluation/dependencies/verified_profile.py) || exit 1
 stage=$(mktemp -d) || exit 1
-uv pip install --target "$stage" --python-platform x86_64-manylinux_2_39 --python-version 3.12 --require-hashes --no-python-downloads --only-binary :all: --keyring-provider disabled -r evaluation/dependencies/postgres.lock
+printf '%s\n' "$pins" | uv pip install --target "$stage" --python-platform x86_64-manylinux_2_39 --python-version 3.12 --require-hashes --no-python-downloads --only-binary :all: --keyring-provider disabled -r -
 ```
 
 Expect 60 distributions. [ADR 0009](../../docs/adr/0009-postgresql-only.md) excludes the SQLite adapter and separates DSPy. The [driver controls](postgres_controls/README.md) still require their own exact native and Python inputs. Do not substitute this profile for those fixtures.
 
 ## Historical experiments
+
+[Dependabot alert #1](https://github.com/mmarti8895/raggard/security/dependabot/1) identifies DiskCache 5.6.3 in the [historical 71-package inventory](../../docs/phase0/execution/resume-05/sbom/README.md). Keep that directory as evidence only. Do not run `uv sync` there or install its DSPy stack. The [advisory](https://github.com/advisories/GHSA-w8v5-vhqr-4h9v) lists no patched version at review time. The active profile excludes both packages. This check does not qualify caching, recursion or a future DSPy release.
 
 The SQLite and mixed dependency instructions below and in the resume guides describe earlier experiments only. Do not use them to provision current environments.
 
