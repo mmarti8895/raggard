@@ -93,6 +93,31 @@ function terms(text) {
   ).filter((t) => !stop.has(t));
 }
 
+function planSearch(text) {
+  const phrase = /^"([^"]+)"$/u.exec(text);
+  if (phrase && present(phrase[1])) return { kind: "phrase", value: phrase[1] };
+
+  const marked = /^`([^`]+)`$/u.exec(text);
+  const symbol = marked ? marked[1] : text;
+  if (
+    /^[$_\p{ID_Start}][$\p{ID_Continue}\u200c\u200d]*$/u.test(symbol) &&
+    (marked || symbol.includes("_"))
+  )
+    return { kind: "identifier", value: symbol };
+
+  const keywords = new Set(terms(text));
+  if (!keywords.size)
+    throw Error("Include a subject or keyword in your question.");
+  return { kind: "bm25", keywords };
+}
+
+function containsIdentifier(text, symbol) {
+  for (const [token] of text.matchAll(/[$\p{ID_Continue}\u200c\u200d]+/gu)) {
+    if (token === symbol) return true;
+  }
+  return false;
+}
+
 function passages(docs, limit) {
   if (!Array.isArray(docs) || !docs.length || docs.length > limits.documents)
     throw Error("Add between 1 and 20 documents.");
@@ -125,7 +150,21 @@ function passages(docs, limit) {
   return rows;
 }
 
-function rank(rows, query) {
+function rank(rows, plan) {
+  if (plan.kind === "bm25") return rankKeywords(rows, plan.keywords);
+  return rows.map((row) => {
+    const selected =
+      plan.kind === "identifier"
+        ? containsIdentifier(row.text, plan.value)
+        : row.text.includes(plan.value);
+    const reason = selected
+      ? "Exact " + plan.kind + " match"
+      : "No exact " + plan.kind + " match";
+    return { ...row, selected, reason, score: Number(selected) };
+  });
+}
+
+function rankKeywords(rows, query) {
   const frequency = new Map();
   const indexed = rows.map((row) => {
     const words = terms(row.text);
@@ -163,9 +202,7 @@ export function run(graph, docs, question) {
   if (error) throw Error(error);
   if (!present(question) || question.length > limits.question)
     throw Error("Ask a question of up to 500 characters.");
-  const query = new Set(terms(question));
-  if (!query.size)
-    throw Error("Include a subject or keyword in your question.");
+  const plan = planSearch(question.trim());
 
   let evidence, answer, output;
   const steps = ordered(graph).map(({ id, label, type, limit }) => {
@@ -181,7 +218,7 @@ export function run(graph, docs, question) {
     } else {
       if (type === "search") {
         input += " · " + question;
-        evidence = rank(evidence, query);
+        evidence = rank(evidence, plan);
       }
       const matches = evidence.filter((e) => e.selected);
       for (const excluded of matches.slice(limit)) {
@@ -199,5 +236,12 @@ export function run(graph, docs, question) {
     }
     return { id, label, input, output, ms: performance.now() - start };
   });
-  return { question, answer, evidence, steps, ms: performance.now() - started };
+  return {
+    question,
+    strategy: plan.kind,
+    answer,
+    evidence,
+    steps,
+    ms: performance.now() - started,
+  };
 }

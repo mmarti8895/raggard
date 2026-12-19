@@ -63,6 +63,104 @@ test("limits narrow but never restore earlier exclusions", () => {
   assert.match(result.evidence[3].reason, /Search/i);
 });
 
+test("bare identifiers reject near matches before limits and never relax on a miss", () => {
+  const first = "source_ids_v2 uses source_ids.";
+  const text = [
+    "source and ids",
+    "SOURCE_IDS",
+    "old_source_ids",
+    "source_ids2",
+    "$source_ids",
+    "source_ids$",
+    "雪source_ids",
+    "source_ids\u0301",
+    "source_ids\u200c",
+    "\u200dsource_ids",
+    "𐐀source_ids",
+    first,
+    "Use source_ids!",
+    "Again source_ids!",
+  ].join("\n");
+  const data = [
+    { name: "api", text },
+    { name: "other", text: "source_ids" },
+  ];
+  const graph = initialGraph();
+  graph.nodes[0].limit = 1;
+  graph.nodes[1].limit = 2;
+  graph.nodes[2].limit = 1;
+  const result = run(graph, data, " source_ids ");
+  assert.equal(result.answer, first);
+  assert.equal(result.strategy, "identifier");
+  const hits = result.evidence.filter((e) => e.score === 1);
+  assert.deepEqual(
+    hits.map((e) => e.text),
+    [first, "Use source_ids!", "Again source_ids!"],
+  );
+  assert.equal(hits[0].start, text.indexOf(first));
+  assert.match(hits[0].reason, /exact identifier/i);
+  assert.match(hits[1].reason, /Answer/);
+  assert.match(hits[2].reason, /Search/);
+  const miss = run(graph, data, "missing_ids");
+  assert.equal(miss.answer, "");
+  assert.ok(miss.evidence.every((e) => !e.selected && e.score === 0));
+});
+
+test("underscore identifiers without letters do not match ordinary numbers", () => {
+  const data = [{ name: "code", text: "Code 123.\n_123\n$_123\n__" }];
+  for (const question of ["_123", "$_123", "__"]) {
+    assert.equal(run(initialGraph(), data, question).answer, question);
+  }
+});
+
+test("explicit symbols include stop words, dollar signs and Unicode names", () => {
+  const data = [
+    { name: "code", text: "forEach(() => $run());\nfor (item of 变量_1) {}" },
+  ];
+  for (const question of ["`for`", "变量_1"]) {
+    assert.equal(
+      run(initialGraph(), data, question).answer,
+      "for (item of 变量_1) {}",
+    );
+  }
+  assert.equal(
+    run(initialGraph(), data, "`$run`").answer,
+    "forEach(() => $run());",
+  );
+  assert.equal(run(initialGraph(), data, "`run`").answer, "");
+});
+
+test("quoted phrases preserve stop words, case and literal punctuation within a passage", () => {
+  const data = [
+    {
+      name: "prose",
+      text: "On the way. on the way.\nabc_123\n.*[x]\nA cute\ncat",
+    },
+  ];
+  const result = run(initialGraph(), data, ' "on the" ');
+  assert.equal(result.answer, "on the way.");
+  assert.equal(result.strategy, "phrase");
+  assert.match(result.evidence.find((e) => e.selected).reason, /exact phrase/i);
+  assert.equal(run(initialGraph(), data, '".*[x]"').answer, ".*[x]");
+  assert.equal(run(initialGraph(), data, '"bc_1"').answer, "abc_123");
+  assert.equal(run(initialGraph(), data, '"cute cat"').answer, "");
+  assert.throws(() => run(initialGraph(), data, '"   "'));
+});
+
+test("ordinary names, mixed prose and ambiguous tokens retain BM25", () => {
+  const data = [{ name: "prose", text: "ragflow includes ids and 123." }];
+  for (const question of [
+    "RAGFlow",
+    "Find source_ids",
+    "123_ids",
+    '"ragflow" and "ids"',
+  ]) {
+    const result = run(initialGraph(), data, question);
+    assert.equal(result.answer, data[0].text);
+    assert.equal(result.strategy, "bm25");
+  }
+});
+
 test("invalid graphs stop before execution", () => {
   const reject = (mutate) => {
     const graph = initialGraph();
