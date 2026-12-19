@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+FR-03, FR-04, FR-05, FR-08 and FR-09 gain [explicit repository keyword search evidence](../../openspec/changes/nexus-repository-search/verification.md). The shared reader verifies granted Git identities before ranking all indexed passages and checks winning evidence against the originals. This local lexical evaluation leaves production authorization, vector blending and production routing open.
+
 FR-02, FR-03, FR-04, FR-08 and FR-09 gain [local incremental indexing evidence](../../openspec/changes/nexus-incremental-indexing/verification.md). The operator can reuse verified per-file keyword counts across Git pins and omit withdrawn paths. Active catalog checks apply before source loading and before evidence release. This covers the local Git evaluation. Production sync, tenant authorization, vector retrieval and automated deletion remain open.
 
 FR-01, FR-07, FR-08 and RIH-01 gain [local repository onboarding evidence](../../openspec/changes/nexus-repository-onboarding/verification.md). An operator previews an explicit scope and creates a private pinned catalog. MCP, HTTP and Python agree on the original evidence and reject excluded IDs after branch movement. Production registration and tenant authorization remain separate requirements.

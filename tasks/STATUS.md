@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. Nexus repository search
+
+RG-EVAL-NEXUS-SEARCH adds [explicit repository-wide keyword search](../README.md#search-without-picking-files). MCP, HTTP and Python accept `scope: "repository"` on an approved indexed Git catalog. The [verification record](../openspec/changes/nexus-repository-search/verification.md) covers the 21st source, Git integrity, revocation and a 40-file checkout. Exact matches and syntax navigation still require file IDs. Production prerequisites remain open.
+
 ## December 19, 2026. Nexus incremental indexing
 
 RG-EVAL-NEXUS-INDEX adds [persistent keyword counts for pinned Git files](../openspec/changes/nexus-incremental-indexing/verification.md). The [operator walkthrough](../README.md#index-a-larger-git-project) built 40 entries, queried one source and reused all 40 on a repeat run. Indexed catalogs allow up to 128 Git files. Queries still require 1–20 explicit IDs. Withdraw active grants before refreshing revoked sources. Release prerequisites remain open.
