@@ -150,6 +150,10 @@ pre {
   max-height: 12em;
   overflow: auto;
 }
+article:has(#citation) > pre,
+article:has(#citation) > button {
+  display: none;
+}
 #citation {
   border-top: 1px solid #deddeb;
   margin-top: 20px;

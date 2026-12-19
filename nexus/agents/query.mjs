@@ -284,6 +284,7 @@ export function openCatalog(path) {
     };
   }
   return {
+    grantDigest: digest(original),
     sourceIds: [...catalog.keys()],
     query,
     current,

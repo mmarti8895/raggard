@@ -1,5 +1,17 @@
 # Raggard Nexus
 
+## Connected workspace
+
+Follow the [PowerShell walkthrough](../README.md#search-a-git-snapshot-in-the-browser) or run `node nexus/connect.mjs <catalog>` with one reviewed, indexed Git snapshot. Use a trusted single-user machine, an interactive terminal without logging and a private local directory. Never paste an agent token. The static UI and agent service keep their own launch commands.
+
+Before listening, the launcher checks up to 128 files and rejects the whole grant if a path is excluded or a file would require masking. This preserves exact byte offsets. The built-in patterns miss some sensitive data. Review source files yourself. For a startup failure check the pin, index and Git availability, narrow the selection, exclude sensitive files and create a fresh grant. The launch check has a 60-second Git budget.
+
+The [browser API](workspace-openapi.json) takes one keyword search at a time, with a 4 KiB body, 500-character question and up to three excerpts. Only the latest search's citations can be checked. A check runs the query again. Stop cancels a pending lookup. Retry after an interruption. Each lookup has five seconds including the engine's four-second Git budget. A slow or unavailable index can cause an unavailable response.
+
+To withdraw permission stop the process or withdraw its catalog. The server checks the original catalog at request time and before release. An observed withdrawal ends the session. Already delivered text cannot be recalled. Close the page and stop the server when finished. Reloading loses the in-memory session protection and requires restarting the launcher. A new process generates a new code and port. Keep both catalog files private.
+
+Run `node nexus/tests/bridge-browser.mjs` from the repository root after installing Chromium per [Verify](#verify). It checks a pinned architecture document, expiry, withdrawal and cancellation in a temporary workspace. Screenshots go under the working directory's `screenshots/bridge`. Run from `nexus` with `node tests/bridge-browser.mjs` to use the ignored screenshots folder.
+
 ## Local agent evaluation
 
 Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. Set `PYTHON` to a trusted Python executable path if needed. Follow [Verify](#verify) to install the locked dependencies and run the three-interface parity check.
