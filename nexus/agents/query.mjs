@@ -1,11 +1,6 @@
 import { createHash } from "node:crypto";
-import fs, {
-  openSync,
-  closeSync,
-  fstatSync,
-  realpathSync,
-  statSync,
-} from "node:fs";
+import { realpathSync, statSync } from "node:fs";
+import { read } from "./keywords.mjs";
 import { resolve, dirname } from "node:path";
 import { initialGraph, isSymbol, limits, run } from "../engine.mjs";
 import { openGitFile } from "./git.mjs";
@@ -19,21 +14,6 @@ const object = (value) =>
 const invalid = (message) => Object.assign(new Error(message), { status: 422 });
 const unavailable = () =>
   Object.assign(new Error("Source unavailable."), { status: 404 });
-
-function read(path, maxBytes) {
-  const fd = openSync(path, "r");
-  try {
-    const info = fstatSync(fd);
-    if (!info.isFile() || info.size > maxBytes) throw unavailable();
-    const bytes = Buffer.alloc(info.size);
-    if (fs.readSync(fd, bytes) !== bytes.length) throw unavailable();
-    return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
-      bytes,
-    );
-  } finally {
-    closeSync(fd);
-  }
-}
 
 function openSource(base, entry) {
   if (object(entry)) {

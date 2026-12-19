@@ -1,5 +1,12 @@
 import { createHash } from "node:crypto";
-import { linkSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  linkSync,
+  mkdtempSync,
+  rmSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { buildSnapshot, digest, indexedLimits } from "./keywords.mjs";
 import { dirname, join, posix } from "node:path";
 import { parseArgs } from "node:util";
 import { limits, passages } from "../engine.mjs";
@@ -12,7 +19,7 @@ import {
 import { catalogBytes, identifier } from "./query.mjs";
 
 const usage =
-  "Use --repo <checkout> --include <path> [--exclude <path>] [--principal <id>] [--commit <full-id> [--output <new-file>]]. Repeat only --include and --exclude.";
+  "Use --repo <checkout> --include <path> [--exclude <path>] [--principal <id>] [--indexed [--reuse <catalog>]] [--commit <full-id> [--output <new-file>]]. Repeat only --include and --exclude.";
 const single = { type: "string" };
 const paths = { type: "string", multiple: true, default: [] };
 
@@ -28,13 +35,16 @@ function options(args) {
         exclude: paths,
         commit: single,
         output: single,
+        indexed: { type: "boolean" },
+        reuse: single,
         principal: { ...single, default: "local-reader" },
       },
     });
   } catch {
     throw Error(usage);
   }
-  const { repo, include, exclude, principal, output, commit } = parsed.values;
+  const { repo, include, exclude, principal, output, commit, indexed, reuse } =
+    parsed.values;
   const names = parsed.tokens
     .map((t) => t.name)
     .filter((name) => name !== "include" && name !== "exclude");
@@ -43,6 +53,7 @@ function options(args) {
     !repo ||
     !include.length ||
     !identifier(principal) ||
+    (reuse !== undefined && (!indexed || !validLocalPath(reuse))) ||
     (output !== undefined && (!commit || !validLocalPath(output))) ||
     [...include, ...exclude].some(
       (p) => (p !== "." && !validGitPath(p)) || /[?*]/.test(p),
@@ -69,7 +80,7 @@ function sourceId(path) {
 
 export function catalogPlan(
   { repository, commit, entries },
-  { include, exclude, principal },
+  { include, exclude, principal, indexed },
 ) {
   for (const scope of [...include, ...exclude]) {
     if (!entries.some(({ path }) => inside(path, scope)))
@@ -97,28 +108,41 @@ export function catalogPlan(
   }
   if (!sources.length)
     throw Error("No eligible files. Check --include and --exclude.");
-  if (sources.length > limits.documents)
+  const maxFiles = indexed ? indexedLimits.files : limits.documents;
+  if (sources.length > maxFiles)
     throw Error(
       "Selected " +
         sources.length +
         " files. Narrow --include or add --exclude to select at most " +
-        limits.documents +
+        maxFiles +
         ".",
     );
-  const json = JSON.stringify({ principal, sources: grants }) + "\n";
-  if (Buffer.byteLength(json) > catalogBytes)
+  const config = { principal, sources: grants };
+  const maxBytes = indexed ? indexedLimits.catalogBytes : catalogBytes;
+  if (indexed) config.keywordIndex = "0".repeat(64);
+  if (Buffer.byteLength(JSON.stringify(config)) + 1 > maxBytes)
     throw Error(
-      "Narrow the selection. Catalog exceeds " + catalogBytes + " bytes.",
+      "Narrow the selection. Catalog exceeds " + maxBytes + " bytes.",
     );
-  return { commit, principal, sources, skipped, grants, json };
+  return { commit, principal, sources, skipped, grants };
 }
 
-function createCatalog(output, json) {
+function createCatalog(output, config, snapshot) {
   const dir = mkdtempSync(join(dirname(output), ".nexus-"));
   try {
     const file = join(dir, "catalog");
-    writeFileSync(file, json, { mode: 0o600, flag: "wx" });
-    linkSync(file, output);
+    const flags = { mode: 0o600, flag: "wx" };
+    writeFileSync(file, JSON.stringify(config) + "\n", flags);
+    if (snapshot) {
+      writeFileSync(file + ".keywords", snapshot, flags);
+      linkSync(file + ".keywords", output + ".keywords");
+    }
+    try {
+      linkSync(file, output);
+    } catch (error) {
+      if (snapshot) unlinkSync(output + ".keywords");
+      throw error;
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -126,7 +150,7 @@ function createCatalog(output, json) {
 
 export function onboard(args) {
   const opts = options(args);
-  const deadline = performance.now() + 15000;
+  const deadline = performance.now() + (opts.indexed ? 60000 : 15000);
   let tree;
   try {
     tree = listGitTree(opts.repo, opts.commit, opts.include, deadline);
@@ -135,11 +159,11 @@ export function onboard(args) {
       "Git discovery failed. Check the local checkout, full commit ID and scope, or narrow --include.",
     );
   }
-  const { grants, json, ...preview } = catalogPlan(tree, opts);
-  for (const [name, entry] of Object.entries(grants)) {
+  const { grants, ...preview } = catalogPlan(tree, opts);
+  function load(name, entry) {
     try {
       const text = openGitFile(tree.repository, entry)(deadline);
-      passages([{ name, text }], 1);
+      return { text, rows: passages([{ name, text }], 1) };
     } catch {
       throw Error(
         "Unreadable or invalid Git text, or read limit exceeded. Check the file or use --exclude " +
@@ -147,9 +171,19 @@ export function onboard(args) {
       );
     }
   }
+  const config = { principal: opts.principal, sources: grants };
+  let snapshot;
+  if (opts.indexed) {
+    const result = buildSnapshot(tree, grants, opts, load);
+    snapshot = result.bytes;
+    config.keywordIndex = digest(snapshot);
+    preview.index = result.summary;
+  } else {
+    for (const [name, entry] of Object.entries(grants)) load(name, entry);
+  }
   if (opts.output) {
     try {
-      createCatalog(opts.output, json);
+      createCatalog(opts.output, config, snapshot);
     } catch {
       throw Error(
         "Could not create --output. Choose a new path in a writable private directory with hard link support.",
