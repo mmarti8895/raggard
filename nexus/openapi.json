@@ -233,6 +233,27 @@
           }
         }
       },
+      "GitLocation": {
+        "type": "object",
+        "description": "Operator-approved file at a full Git commit. The path is relative to the repository root.",
+        "additionalProperties": false,
+        "required": ["commit", "path"],
+        "properties": {
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Present only for whole-identifier matches. A match may be a declaration, use or text mention."
+          }
+        }
+      },
       "Evidence": {
         "type": "object",
         "additionalProperties": false,
@@ -257,6 +278,9 @@
           "source_sha256": {
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
+          },
+          "git": {
+            "$ref": "#/components/schemas/GitLocation"
           },
           "line": {
             "type": "integer",

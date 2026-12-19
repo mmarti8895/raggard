@@ -2,7 +2,7 @@
 
 ## Local agent evaluation
 
-Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. No install or model key is needed. From the repository root, run `npm --prefix nexus run parity` for a self-contained check of all three interfaces. Set `PYTHON` to a Python executable path if needed.
+Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. From the repository root, run `npm --prefix nexus run parity` for a self-contained check of all three interfaces. Set `PYTHON` to a Python executable path if needed.
 
 The operator selects files in [example.json](example.json). Copy it for your own tests. Paths resolve relative to the catalog. The principal labels one local operator. Every client of that process can read every listed file. Use a separate catalog and process for each scope. Keep the catalog and source directory under your control. Use IDs of 1–64 ASCII letters, digits, underscores or hyphens. Clients can select IDs only.
 
@@ -40,6 +40,39 @@ Set-Location ..
 ```
 
 For a foreground server run `node http.mjs example.json 8767` from `nexus` with the token set. Use the same port in the HTTP URL and Python's `port=` argument. The server requires a bearer token of 32–128 URL-safe letters, digits, underscores or hyphens, an explicit IPv4 loopback host and port, and no Origin header. See the [OpenAPI contract](openapi.json). Python raises `NexusError` with a numeric `status` on failure. MCP uses tool errors for rejected queries.
+
+### Query a file at a Git commit
+
+Use [example-git.json](example-git.json) instead of `example.json` in either launch command above. The example pins this repository's engine to commit `12a5e91dc3f34b56d7917c6049dd7ce832b67e6b`. It requires that commit in a trusted local checkout. Start MCP from the repository root with `node nexus/stdio.mjs nexus/example-git.json`, or run the HTTP server with the same catalog and a fresh token.
+
+Send this request to `context_query` or `POST /eval/v1/query`.
+
+```json
+{"query":"`initialGraph`","source_ids":["pinned-engine"]}
+```
+
+The Python equivalent prints the first citation. Run it from `nexus` with the Git example HTTP server running and the same token.
+
+```python
+from nexus_eval import query
+
+hit = query("`initialGraph`", ["pinned-engine"])["evidence"][0]
+print(hit["git"], hit["line"], hit["text"])
+```
+
+Expect `export function initialGraph() {` on line 10 of `nexus/engine.mjs`. Verify it independently with `git cat-file blob 12a5e91dc3f34b56d7917c6049dd7ce832b67e6b:nexus/engine.mjs`. The digest and byte range refer to the unmodified blob, including its original line endings.
+
+To grant another file, copy the sample and edit its three fields. Keep the catalog private and use non-sensitive data.
+
+| Field | Operator setting |
+| --- | --- |
+| `repository` | Local checkout root, absolute or relative to the catalog. Use a checkout with a real `.git` directory. Linked worktrees and bare repositories are unsupported. |
+| `commit` | Full 40- or 64-digit hexadecimal commit ID from `git rev-parse HEAD` in the approved checkout. |
+| `path` | File path from the repository root with forward slashes. Select one regular UTF-8 text file per source ID. |
+
+Clients select only the source IDs. Plain file entries and pinned entries can share a catalog. A Git citation includes `git.commit` and `git.path`. Only a whole-identifier match includes `git.symbol`. A textual hit can be a declaration, use or comment.
+
+Moving the branch, deleting a working file or editing it leaves the pin unchanged. To advance or revoke a pin, edit the catalog and restart the process. A changed catalog blocks queries until restart. Missing Git objects, symlink or submodule entries and invalid text fail the entire selection. Nexus reads raw objects without checkout, replacement refs, lazy fetches or LFS downloads. An LFS pointer is plain text. Git reads run synchronously, with up to three seconds per command and a shared four-second read budget per query. Use a trusted Git installation and repository, including its metadata.
 
 ### Choose a search
 

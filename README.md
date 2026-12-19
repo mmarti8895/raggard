@@ -6,13 +6,15 @@ Think of it as a research assistant that knows where to look, checks what it is 
 
 ## Run Raggard Nexus
 
-For agent access, try the [local MCP, HTTP and Python evaluation](nexus/README.md#local-agent-evaluation). Run `npm --prefix nexus run parity` with Node.js 24+ and Python 3.10+ to compare all three interfaces on a temporary document. No database or model is required.
+For agent access, try the [local MCP, HTTP and Python evaluation](nexus/README.md#local-agent-evaluation). Run `npm --prefix nexus run parity` with Node.js 24+, Python 3.10+ and Git to compare all three interfaces on a temporary document and a local repository. No database or model is required.
 
 Try a [case-sensitive lookup](nexus/README.md#choose-a-search) with the sample catalog. This query finds the declaration of `initialGraph` in the current engine and returns the original passage with a file digest and byte range.
 
 ```json
 {"query":"`initialGraph`","source_ids":["engine"]}
 ```
+
+To reproduce a lookup after the branch changes, use the [commit-pinned Git example](nexus/README.md#query-a-file-at-a-git-commit). The operator grants individual files at specific commits. Each Git citation identifies the commit, relative path and original source bytes.
 
 ### Optional browser workspace
 

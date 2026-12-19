@@ -8,6 +8,7 @@ import fs, {
 } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { initialGraph, limits, run } from "../engine.mjs";
+import { openGitFile } from "./git.mjs";
 
 const identifier = (value) =>
   typeof value === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(value);
@@ -32,6 +33,27 @@ function read(path, maxBytes) {
   }
 }
 
+function openSource(base, entry) {
+  if (object(entry)) {
+    const load = openGitFile(base, entry);
+    return {
+      load,
+      git: { commit: entry.commit.toLowerCase(), path: entry.path },
+    };
+  }
+  if (typeof entry !== "string" || !entry.trim())
+    throw Error("Invalid source path.");
+  const location = resolve(base, entry);
+  if (!statSync(location).isFile()) throw Error("Expected a regular file.");
+  const target = realpathSync(location);
+  return {
+    load() {
+      if (realpathSync(location) !== target) throw unavailable();
+      return read(target, limits.characters * 4);
+    },
+  };
+}
+
 export function openCatalog(path) {
   const original = read(path, 16384);
   const config = JSON.parse(original);
@@ -45,13 +67,10 @@ export function openCatalog(path) {
   const entries = Object.entries(config.sources);
   if (!entries.length || entries.length > limits.documents)
     throw Error("Configure 1 to 20 sources.");
-  const paths = new Map();
-  for (const [id, file] of entries) {
-    if (!identifier(id) || typeof file !== "string" || !file.trim())
-      throw Error("Invalid source ID or path.");
-    const location = resolve(dirname(path), file);
-    if (!statSync(location).isFile()) throw Error("Expected a regular file.");
-    paths.set(id, { location, target: realpathSync(location) });
+  const catalog = new Map();
+  for (const [id, entry] of entries) {
+    if (!identifier(id)) throw Error("Invalid source ID.");
+    catalog.set(id, openSource(dirname(path), entry));
   }
 
   function query(body) {
@@ -71,14 +90,13 @@ export function openCatalog(path) {
     )
       throw invalid("Select 1 to 20 unique source IDs.");
     const sources = new Map();
+    const deadline = performance.now() + 4000;
     try {
       if (read(path, 16384) !== original) throw unavailable();
       for (const name of ids) {
-        const source = paths.get(name);
-        if (!source || realpathSync(source.location) !== source.target)
-          throw unavailable();
-        const text = read(source.target, limits.characters * 4);
-        sources.set(name, { name, text });
+        const source = catalog.get(name);
+        if (!source) throw unavailable();
+        sources.set(name, { name, text: source.load(deadline) });
       }
     } catch {
       throw unavailable();
@@ -95,7 +113,7 @@ export function openCatalog(path) {
         const source = sources.get(name).text;
         const before = source.slice(0, start);
         const offset = Buffer.byteLength(before);
-        return {
+        const citation = {
           id: "e" + (index + 1),
           source_id: name,
           source_sha256: createHash("sha256").update(source).digest("hex"),
@@ -105,6 +123,12 @@ export function openCatalog(path) {
           text,
           reason,
         };
+        const { git } = catalog.get(name);
+        if (git) {
+          citation.git = { ...git };
+          if (result.symbol) citation.git.symbol = result.symbol;
+        }
+        return citation;
       });
     const matchType =
       result.strategy === "bm25" ? "keyword" : "exact " + result.strategy;
@@ -122,5 +146,5 @@ export function openCatalog(path) {
       ],
     };
   }
-  return { sourceIds: [...paths.keys()], query };
+  return { sourceIds: [...catalog.keys()], query };
 }

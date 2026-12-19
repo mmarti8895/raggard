@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+FR-01, FR-07, FR-08, FR-09 and CORE-101 gain [local Git evidence](../../openspec/changes/nexus-repository-lookup/verification.md). The same pin returned the original symbol and bytes after the branch advanced. This evaluation covers explicitly approved files and lexical matches. Production connector and code navigation acceptance remain open.
+
 FR-04, FR-05, FR-08 and FR-09 gain [local exact lookup evidence](../../openspec/changes/nexus-exact-lookup/verification.md). The prototype chooses whole-symbol, literal phrase or BM25 search within selected files. Production routing, hybrid search and authorization acceptance remain open.
 
 FR-09 and SCN-07 gain [local Nexus query evidence](../../openspec/changes/nexus-agent-eval/verification.md). One tool returned equivalent extracts and denials over MCP, HTTP and Python. Production identity, catalog and acceptance checks remain open.

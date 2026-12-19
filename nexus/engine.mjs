@@ -239,6 +239,7 @@ export function run(graph, docs, question) {
   return {
     question,
     strategy: plan.kind,
+    symbol: plan.kind === "identifier" ? plan.value : undefined,
     answer,
     evidence,
     steps,

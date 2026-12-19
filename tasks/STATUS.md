@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. Nexus repository lookup
+
+RG-EVAL-NEXUS-GIT verified [commit-pinned lookup](../openspec/changes/nexus-repository-lookup/verification.md) through MCP, HTTP and Python. An approved file retained its original bytes after the branch advanced and the checkout changed. A mixed selection with a missing commit returned no partial results. Production gates remain closed.
+
 ## December 18, 2026. Nexus exact lookup
 
 RG-EVAL-NEXUS-EXACT verified [local exact search](../openspec/changes/nexus-exact-lookup/verification.md) through MCP, HTTP, Python and the browser. The sample query `missing_ids` now returns no evidence. Ordinary RAGFlow keyword results are unchanged. Production gate states are unchanged.

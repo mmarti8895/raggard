@@ -6,47 +6,70 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { repository } from "./repository.mjs";
 
 const dir = mkdtempSync(join(tmpdir(), "nexus-parity-"));
-const path = join(dir, "sources.json");
-const text = [
-  "Résumé.",
-  "Launch on Friday.",
-  "Source and IDs.",
-  "old_source_ids = 1",
-  "const source_ids = selectFiles();",
-  "forEach(item)",
-  "for (const item of items) {}",
-].join("\r\n");
-writeFileSync(join(dir, "plan.md"), text);
-writeFileSync(
-  path,
-  JSON.stringify({ principal: "reader", sources: { plan: "plan.md" } }),
-);
-const token = randomBytes(32).toString("hex");
-const env = { ...process.env, NEXUS_EVAL_TOKEN: token };
-const server = spawn(process.execPath, ["http.mjs", path, "0"], {
-  env,
-  stdio: ["ignore", "pipe", "inherit"],
-  timeout: 30000,
-});
-const exited = once(server, "exit");
-const lines = createInterface({ input: server.stdout });
+let lines, server, exited;
 try {
+  const path = join(dir, "sources.json");
+  const repo = repository(dir);
+  const original =
+    "// Résumé\r\nexport function selectFiles() { return 1; }\r\n";
+  const pin = repo.commit(original);
+  const text = [
+    "Résumé.",
+    "Launch on Friday.",
+    "Source and IDs.",
+    "old_source_ids = 1",
+    "const source_ids = selectFiles();",
+    "forEach(item)",
+    "for (const item of items) {}",
+  ].join("\r\n");
+  writeFileSync(join(dir, "plan.md"), text);
+  writeFileSync(
+    path,
+    JSON.stringify({
+      principal: "reader",
+      sources: {
+        plan: "plan.md",
+        code: pin,
+        missing: { ...pin, commit: "0".repeat(40) },
+      },
+    }),
+  );
+  const token = randomBytes(32).toString("hex");
+  const env = { ...process.env, NEXUS_EVAL_TOKEN: token };
+  server = spawn(process.execPath, ["http.mjs", path, "0"], {
+    env,
+    stdio: ["ignore", "pipe", "inherit"],
+    timeout: 30000,
+  });
+  exited = once(server, "exit");
+  lines = createInterface({ input: server.stdout });
   const [url] = await once(lines, "line", {
     signal: AbortSignal.timeout(8000),
   });
   assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/eval\/v1\/query$/);
+  const next = repo.commit("export function selectFiles() { return 2; }");
+  repo.edit("export function selectFiles() { return 3; }");
+  assert.notEqual(pin.commit, next.commit);
+  assert.equal(repo.git(["rev-parse", "HEAD"]), next.commit);
   const cases = [
     { query: "launch", line: 2 },
     { query: "penguin", line: null },
     { query: "launch", source_ids: ["hidden"], status: 404 },
+    { query: "launch", source_ids: ["plan", "missing"], status: 404 },
     { query: "launch", source_ids: [], status: 422 },
     { query: "source_ids", line: 5 },
     { query: "missing_ids", line: null },
     { query: "`for`", line: 7 },
     { query: '"on Friday"', line: 2 },
     { query: '"on friday"', line: null },
+    { query: "`selectFiles`", source_ids: ["code"], line: 2 },
+    { query: '"return 1"', source_ids: ["code"], line: 2 },
+    { query: '"return 2"', source_ids: ["code"], line: null },
+    { query: '"return 3"', source_ids: ["code"], line: null },
+    { query: "`selectFiles`", line: 5 },
   ];
   const requests = cases.map(({ query, source_ids = ["plan"] }) => ({
     query,
@@ -66,6 +89,8 @@ try {
     const { status = 200, line } = cases[index];
     assert.equal(response.status, status, input.query);
     const body = await response.json();
+    if (status === 404)
+      assert.deepEqual(body, { error: "Source unavailable." });
     responses.push({ status, body });
     if (status !== 200) continue;
     if (line === null) {
@@ -76,16 +101,29 @@ try {
       continue;
     }
     assert.equal(body.status, "complete");
-    assert.equal(body.answer, text.split("\r\n")[line - 1]);
+    const pinned = input.source_ids[0] === "code";
+    const source = pinned ? original : text;
+    assert.equal(body.answer, source.split("\r\n")[line - 1]);
     assert.equal(body.evidence.length, 1);
     const [citation] = body.evidence;
+    assert.equal(citation.source_id, input.source_ids[0]);
+    assert.deepEqual(body.claims, [
+      { text: body.answer, evidence_ids: [citation.id] },
+    ]);
+    if (pinned) {
+      const expected = { commit: pin.commit, path: pin.path };
+      if (input.query === "`selectFiles`") expected.symbol = "selectFiles";
+      assert.deepEqual(citation.git, expected);
+    } else {
+      assert.equal(Object.hasOwn(citation, "git"), false);
+    }
     assert.equal(citation.line, line);
     assert.equal(
       citation.source_sha256,
-      createHash("sha256").update(text).digest("hex"),
+      createHash("sha256").update(source).digest("hex"),
     );
     assert.equal(
-      Buffer.from(text)
+      Buffer.from(source)
         .subarray(citation.start_byte, citation.end_byte)
         .toString(),
       body.answer,
@@ -125,7 +163,7 @@ try {
   );
   assert.deepEqual(
     mcp[1].result.tools[0].inputSchema.properties.source_ids.items.enum,
-    ["plan"],
+    ["plan", "code", "missing"],
   );
   const python = execFileSync(
     process.env.PYTHON || "python",
@@ -156,16 +194,17 @@ for request in json.load(sys.stdin):
       assert.deepEqual(python[i], body);
     } else {
       assert.equal(result.isError, true);
-      assert.equal(result.content[0].text, body.error);
+      assert.deepEqual(result.content, [{ type: "text", text: body.error }]);
+      assert.equal(result.structuredContent, undefined);
       assert.equal(python[i], status);
     }
   }
   console.log(
-    `HTTP, MCP stdio and Python agree on ${requests.length} keyword, exact and source selection cases.`,
+    `HTTP, MCP stdio and Python agree on ${requests.length} keyword, exact, source selection and pinned Git cases.`,
   );
 } finally {
-  lines.close();
-  server.kill();
+  lines?.close();
+  server?.kill();
   await exited;
   rmSync(dir, { recursive: true, force: true });
 }

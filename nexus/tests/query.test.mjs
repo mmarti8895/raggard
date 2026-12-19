@@ -6,6 +6,7 @@ import { mkdtempSync, rmSync, writeFileSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { openCatalog } from "../agents/query.mjs";
+import { repository } from "./repository.mjs";
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "nexus-"));
@@ -20,7 +21,7 @@ function fixture(t) {
     sources: { guide: "guide.txt", other: "other.txt" },
   };
   writeFileSync(path, JSON.stringify(config));
-  return { path, file, text, config };
+  return { root, path, file, text, config };
 }
 
 const request = { query: "launch", source_ids: ["guide"] };
@@ -149,6 +150,96 @@ test("validation and revocation never fall back to all sources", (t) => {
   delete config.sources.guide;
   writeFileSync(path, JSON.stringify(config));
   assert.throws(() => query(request), { status: 404 });
+});
+
+test("a live source cannot be redirected after the catalog opens", (t) => {
+  const { root, path, config } = fixture(t);
+  const folder = join(root, "docs");
+  const moved = join(root, "moved");
+  fs.mkdirSync(folder);
+  writeFileSync(join(folder, "guide.txt"), "Launch Friday.");
+  config.sources.guide = "docs/guide.txt";
+  writeFileSync(path, JSON.stringify(config));
+  const { query } = openCatalog(path);
+  assert.equal(query(request).answer, "Launch Friday.");
+  fs.renameSync(folder, moved);
+  fs.symlinkSync(moved, folder, "junction");
+  assert.throws(() => query(request), { status: 404 });
+});
+
+test("mixed selections preserve Git provenance and live file semantics", (t) => {
+  const { root, path, file } = fixture(t);
+  const { commit, edit } = repository(root);
+  const original = "\ufeffRésumé.\r\nconst before = getValue();\r\n";
+  const pin = commit(original);
+  const sources = { code: pin, guide: "guide.txt" };
+  writeFileSync(path, JSON.stringify({ principal: "reader", sources }));
+  const { query, sourceIds } = openCatalog(path);
+  assert.deepEqual(sourceIds, ["code", "guide"]);
+  commit("const after = getValue();");
+  edit("getValue(local)");
+  writeFileSync(file, "getValue(live)");
+  const lookup = { query: " `getValue` ", source_ids: ["code", "guide"] };
+  const result = query(lookup);
+  const [code, live] = result.evidence;
+  assert.equal(result.answer, "const before = getValue();\ngetValue(live)");
+  assert.equal(code.source_id, "code");
+  const location = { commit: pin.commit, path: pin.path };
+  assert.deepEqual(code.git, { ...location, symbol: "getValue" });
+  assert.equal(
+    code.source_sha256,
+    createHash("sha256").update(original).digest("hex"),
+  );
+  assert.equal(code.line, 2);
+  assert.equal(
+    Buffer.from(original).subarray(code.start_byte, code.end_byte).toString(),
+    code.text,
+  );
+  assert.deepEqual(result.claims[0], {
+    text: code.text,
+    evidence_ids: [code.id],
+  });
+  assert.equal(Object.hasOwn(live, "git"), false);
+  assert.doesNotMatch(JSON.stringify(result), /checkout|Uncommitted/);
+  for (const question of ["before", '"const before"']) {
+    const hit = query({ query: question, source_ids: ["code"] });
+    assert.deepEqual(hit.evidence[0].git, location);
+  }
+  writeFileSync(file, "A new live version.");
+  assert.equal(query(lookup).answer, code.text);
+  writeFileSync(
+    path,
+    JSON.stringify({ principal: "reader", sources: { guide: "guide.txt" } }),
+  );
+  assert.throws(() => query(lookup), {
+    status: 404,
+    message: "Source unavailable.",
+  });
+});
+
+test("Git object failures never expose partial results or permit caller overrides", (t) => {
+  const { root, path, config } = fixture(t);
+  const { commit, edit } = repository(root);
+  const pin = commit("Launch Friday.");
+  edit("Launch from the working tree.");
+  config.sources.unavailable = { ...pin, commit: "0".repeat(40) };
+  writeFileSync(path, JSON.stringify(config));
+  const { query } = openCatalog(path);
+  assert.equal(query(request).status, "complete");
+  for (const override of [
+    { path: pin.path },
+    { commit: pin.commit },
+    { repository: pin.repository },
+  ]) {
+    assert.throws(() => query({ ...request, ...override }), { status: 422 });
+  }
+  assert.throws(
+    () => query({ ...request, source_ids: ["guide", "unavailable"] }),
+    {
+      status: 404,
+      message: "Source unavailable.",
+    },
+  );
 });
 
 test("invalid operator configuration prevents startup", (t) => {
