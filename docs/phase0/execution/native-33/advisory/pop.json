@@ -1,0 +1,55 @@
+[
+  {
+    "binary": "libsystemd0:amd64",
+    "url": "https://apt.pop-os.org/release/dists/noble/main/binary-amd64/Packages.gz",
+    "observed_utc": "2026-12-18T20:14:00.256594+00:00",
+    "status": 200,
+    "sha256": "8afa8c7d4c590bde6a219c2dc3f00e875d3fcce7d494865fcd35e6224e121c2a",
+    "published_versions": [
+      "255.4-1ubuntu8.19pop0~1795122377~24.04~262549a"
+    ]
+  },
+  {
+    "binary": "libsystemd0:amd64",
+    "url": "https://apt.pop-os.org/release/pool/noble/systemd/85b507378b7965e669ca8ccc01508c985f79fdd1/libsystemd0_255.4-1ubuntu8.15pop0~1778766128~24.04~85b5073_amd64.deb",
+    "observed_utc": "2026-12-18T20:14:00.426593+00:00",
+    "status": 404
+  },
+  {
+    "binary": "libsystemd0:amd64",
+    "url": "https://apt-origin.pop-os.org/release/pool/noble/systemd/85b507378b7965e669ca8ccc01508c985f79fdd1/libsystemd0_255.4-1ubuntu8.15pop0~1778766128~24.04~85b5073_amd64.deb",
+    "observed_utc": "2026-12-18T20:14:00.548595+00:00",
+    "status": 404
+  },
+  {
+    "binary": "libsystemd0:i386",
+    "url": "https://apt.pop-os.org/release/dists/noble/main/binary-i386/Packages.gz",
+    "observed_utc": "2026-12-18T20:14:00.777592+00:00",
+    "status": 200,
+    "sha256": "d79820d8fc1d5ea3c4a70facb9e2f6ce85f6f3041b15abd5f0303847220f942a",
+    "published_versions": [
+      "255.4-1ubuntu8.19pop0~1795122377~24.04~262549a"
+    ]
+  },
+  {
+    "binary": "libsystemd0:i386",
+    "url": "https://apt.pop-os.org/release/pool/noble/systemd/85b507378b7965e669ca8ccc01508c985f79fdd1/libsystemd0_255.4-1ubuntu8.15pop0~1778766128~24.04~85b5073_i386.deb",
+    "observed_utc": "2026-12-18T20:14:00.987593+00:00",
+    "status": 404
+  },
+  {
+    "binary": "libsystemd0:i386",
+    "url": "https://apt-origin.pop-os.org/release/pool/noble/systemd/85b507378b7965e669ca8ccc01508c985f79fdd1/libsystemd0_255.4-1ubuntu8.15pop0~1778766128~24.04~85b5073_i386.deb",
+    "observed_utc": "2026-12-18T20:14:01.094592+00:00",
+    "status": 404
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pop-os/systemd/85b507378b7965e669ca8ccc01508c985f79fdd1/debian/changelog",
+    "observed_utc": "2026-12-18T20:14:01.446635+00:00",
+    "sha256": "f9be13f874dd4c6f45bf4efeee5f61386ae380ce2a02935fc8d6f7f84ae47a7a",
+    "headers": [
+      "systemd (255.4-1ubuntu8.15pop0) noble; urgency=medium",
+      "systemd (255.4-1ubuntu8.15) noble; urgency=medium"
+    ]
+  }
+]

@@ -102,7 +102,7 @@ def run(args) -> int:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence-dir", type=Path, required=True)
-    parser.add_argument("--profile", required=True, choices=("historical16.15", "pgdg16-alias"))
+    parser.add_argument("--profile", required=True, choices=("pgdg16-alias",))
     parser.add_argument("--signal", required=True, choices=("SIGTERM", "SIGINT"))
     parser.add_argument("--native-root", type=Path, required=True)
     parser.add_argument("--native-manifest", type=Path, required=True)

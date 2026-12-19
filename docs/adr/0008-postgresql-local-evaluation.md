@@ -14,6 +14,10 @@ Alternatives considered were the cached Ubuntu 16.15 candidate, a newer major re
 
 The previous 16.15 evidence is immutable historical evidence. Its unresolved finding is neither waived nor cleared. Existing driver/pool qualification tools remain pinned to that baseline and must not have their guards bypassed. Adopting 16.16 for the complete qualification suite requires a reviewed manifest/contract change and affected behavioral regressions. No production requirement, security exception, reference benchmark or downstream gate is accepted here.
 
+## December 17 security disposition
+
+[Signed Ubuntu evidence](../phase0/execution/postgres-cve-22/REPORT.md) resolves the earlier uncertainty. The retained 16.15 server is affected by CVE-2026-6460 and rejected for live use. Preserve its historical provenance records. Only the existing PGDG 16.16 evaluation profile can start a server. Production adoption remains unapproved. Earlier status statements below describe the original decisions.
+
 ## Qualification preparation
 
 On December 13, the owner selected preparation and independent review of the installed candidate's manifest and contract. The [separate manifest](../../eval/manifests/postgresql-pgdg16-candidate.json) and [evaluation contract](../../evaluation/dependencies/postgres_controls/PGDG16-CONTRACT.md) record that work. [Preparation evidence](../phase0/execution/postgres-candidate-02/REPORT.md) distinguishes input verification from future runtime qualification.

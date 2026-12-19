@@ -1,0 +1,101 @@
+{
+  "candidates": {
+    "libllvm19": [
+      {
+        "Filename": "pool/main/l/llvm-toolchain-19/libllvm19_19.1.1-1ubuntu1~24.04.2_amd64.deb",
+        "Package": "libllvm19",
+        "SHA256": "a62f1074eb7aecf10e00fed9c7c967dc6c801fae444a40b8007e246320f5ee15",
+        "Size": "28737618",
+        "Version": "1:19.1.1-1ubuntu1~24.04.2",
+        "release": "archive.ubuntu.com_ubuntu_dists_noble-updates_InRelease"
+      },
+      {
+        "Filename": "pool/main/l/llvm-toolchain-19/libllvm19_19.1.1-1ubuntu1~24.04.2_amd64.deb",
+        "Package": "libllvm19",
+        "SHA256": "a62f1074eb7aecf10e00fed9c7c967dc6c801fae444a40b8007e246320f5ee15",
+        "Size": "28737618",
+        "Version": "1:19.1.1-1ubuntu1~24.04.2",
+        "release": "security.ubuntu.com_ubuntu_dists_noble-security_InRelease"
+      }
+    ],
+    "libxslt1.1": [
+      {
+        "Filename": "pool/main/libx/libxslt/libxslt1.1_1.1.39-0exp1ubuntu0.24.04.3_amd64.deb",
+        "Package": "libxslt1.1",
+        "SHA256": "e716daf96ea2526cab92e5cc4708739d5f2f4b89fb76782dfda7f49283eeeb40",
+        "Size": "167806",
+        "Version": "1.1.39-0exp1ubuntu0.24.04.3",
+        "release": "archive.ubuntu.com_ubuntu_dists_noble-updates_InRelease"
+      },
+      {
+        "Filename": "pool/main/libx/libxslt/libxslt1.1_1.1.39-0exp1build1_amd64.deb",
+        "Package": "libxslt1.1",
+        "SHA256": "152684a8e830291d02999bbc7f35b807d365e4aa52ff921db625bb6b04c3b229",
+        "Size": "167138",
+        "Version": "1.1.39-0exp1build1",
+        "release": "archive.ubuntu.com_ubuntu_dists_noble_InRelease"
+      },
+      {
+        "Filename": "pool/main/libx/libxslt/libxslt1.1_1.1.39-0exp1ubuntu0.24.04.3_amd64.deb",
+        "Package": "libxslt1.1",
+        "SHA256": "e716daf96ea2526cab92e5cc4708739d5f2f4b89fb76782dfda7f49283eeeb40",
+        "Size": "167806",
+        "Version": "1.1.39-0exp1ubuntu0.24.04.3",
+        "release": "security.ubuntu.com_ubuntu_dists_noble-security_InRelease"
+      }
+    ]
+  },
+  "not_installed_archive_inspection": {
+    "libllvm19": {
+      "needed": [
+        "libffi.so.8",
+        "libedit.so.2",
+        "libm.so.6",
+        "libz.so.1",
+        "libzstd.so.1",
+        "libxml2.so.2",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-x86-64.so.2"
+      ],
+      "notice": "./usr/share/doc/libllvm19/copyright",
+      "notice_sha256": "4c22cf66ddd6dfae2ac4e034342f93a9c96581d5e88c7bb700a125a71cf66cd7",
+      "object_sha256": "7e016cffd3eb077fa338b8ec08a7ab500e43c7460223d4b1f5c6b1bf10274b24",
+      "path": "./usr/lib/x86_64-linux-gnu/libLLVM.so.19.1",
+      "sha256": "a62f1074eb7aecf10e00fed9c7c967dc6c801fae444a40b8007e246320f5ee15",
+      "soname": "libLLVM.so.19.1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20260908T000000Z/pool/main/l/llvm-toolchain-19/libllvm19_19.1.1-1ubuntu1~24.04.2_amd64.deb",
+      "version": "1:19.1.1-1ubuntu1~24.04.2"
+    },
+    "libxslt1.1": {
+      "needed": [
+        "libxml2.so.2",
+        "libm.so.6",
+        "libc.so.6"
+      ],
+      "notice": "./usr/share/doc/libxslt1.1/copyright",
+      "notice_sha256": "4b82c8dd6e55001a5921bea1d6db20be5c51e5976d892e870324026c23f37b6f",
+      "object_sha256": "a4215f8406b17cad8aade7c5cccb65b62328e49879f4b1c735a69ae4a133a0fe",
+      "path": "./usr/lib/x86_64-linux-gnu/libxslt.so.1.1.39",
+      "sha256": "e716daf96ea2526cab92e5cc4708739d5f2f4b89fb76782dfda7f49283eeeb40",
+      "soname": "libxslt.so.1",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20260908T000000Z/pool/main/libx/libxslt/libxslt1.1_1.1.39-0exp1ubuntu0.24.04.3_amd64.deb",
+      "version": "1.1.39-0exp1ubuntu0.24.04.3"
+    }
+  },
+  "signed_indexes": {
+    "archive.ubuntu.com_ubuntu_dists_noble-updates_InRelease": {
+      "index_sha256": "5056d00235b3f08ab58e6417f47515b4f99e64310fbb905c7024348e97c13a4b",
+      "release_sha256": "c3f6cc57599a3388914a0bf5a9756819a11df78163cec824f7b62b32e4735ec8"
+    },
+    "archive.ubuntu.com_ubuntu_dists_noble_InRelease": {
+      "index_sha256": "8f6f71ae839c8cba390a7643fcbbdacddb0bc7d12c1583a2dd80a1f8443a30e5",
+      "release_sha256": "cdb2f31d809f589719a53c6ad15f255b27569c4059542ada282aaa21b8e164b0"
+    },
+    "security.ubuntu.com_ubuntu_dists_noble-security_InRelease": {
+      "index_sha256": "6831baebacf2d63f948ceb02f500fab237f9b6ab3240cc514c7a714ede206eae",
+      "release_sha256": "0519e512541571afbd502b729416e60fa7c46b76a2ef9bb603660709a8d3db6b"
+    }
+  }
+}

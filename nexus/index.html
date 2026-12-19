@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Raggard Nexus</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/app.css" />
+    <link rel="stylesheet" href="/studio.css" />
+    <link rel="stylesheet" href="/explore.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <div id="shell">
+      <aside id="rail" aria-label="Workspace navigation">
+        <div id="brand"></div>
+        <div id="search"></div>
+        <nav id="links" aria-label="Workspace"></nav>
+        <div id="recent"></div>
+        <div id="utilities"></div>
+      </aside>
+      <div id="work">
+        <header id="bar"></header>
+        <div id="stage">
+          <main id="main" tabindex="-1">Loading Raggard Nexus…</main>
+          <aside id="sources" aria-label="Sources"></aside>
+        </div>
+        <section hidden id="diagnostics" aria-label="Diagnostics"></section>
+      </div>
+    </div>
+    <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+    <div id="notice" role="status"></div>
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>

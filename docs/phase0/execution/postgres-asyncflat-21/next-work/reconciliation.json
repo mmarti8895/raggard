@@ -1,0 +1,105 @@
+{
+  "task": "RG-P0-DEPS-CHECKPOINT-22",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "scope": "Read-only source/wheel/snapshot and historical receipt mapping; no imports/server/network/repository edits",
+  "result": "No new namespace behavior work needed: COMPAT04 already established selected composition and24NULpasses peradapter. Fresh equality checks corroborate existing proof; do not count as new behavioral completion.",
+  "prior_evidence": [
+    "docs/phase0/execution/compatibility-04/REPORT.md",
+    "docs/phase0/execution/compatibility-04/independent-review.md",
+    "docs/phase0/execution/compatibility-04/reconciliation.json"
+  ],
+  "distinct_current_fact": "Selected retained sharedcheckpoint4.3.2 namespaceguard source and public PostgresSaver/AsyncPostgresSaver sources match exact lockedwheel bytes and Namespace11 installedsnapshot. This binds proposed saver fixture source, not recovery functionality.",
+  "sources": [
+    {
+      "package": "langgraph-checkpoint",
+      "version": "4.3.2",
+      "wheel": "/tmp/raggard-pg-namespace-04/wheels/langgraph_checkpoint-4.3.2-py3-none-any.whl",
+      "wheel_sha256": "60e02eb2c2eefc4c22fb1549f1c90b85ce9617377604596c5f34fbd6af0bd6e9",
+      "source": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/store/base/__init__.py",
+      "source_sha256": "b44aef2b8aa293fdf6c9dac2bc003ab6108da7127e4a45e3611cb619997b1b8c",
+      "snapshot_sha256": "b44aef2b8aa293fdf6c9dac2bc003ab6108da7127e4a45e3611cb619997b1b8c",
+      "wheel_member": "langgraph/store/base/__init__.py",
+      "wheel_installed_snapshot_equal": true
+    },
+    {
+      "package": "langgraph-checkpoint",
+      "version": "4.3.2",
+      "wheel": "/tmp/raggard-pg-namespace-04/wheels/langgraph_checkpoint-4.3.2-py3-none-any.whl",
+      "wheel_sha256": "60e02eb2c2eefc4c22fb1549f1c90b85ce9617377604596c5f34fbd6af0bd6e9",
+      "source": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/checkpoint/base/__init__.py",
+      "source_sha256": "e1b412fb541b47cf9ab0657f5c160c955c71ce929d8ac786f0bcc94d356481e9",
+      "snapshot_sha256": "e1b412fb541b47cf9ab0657f5c160c955c71ce929d8ac786f0bcc94d356481e9",
+      "wheel_member": "langgraph/checkpoint/base/__init__.py",
+      "wheel_installed_snapshot_equal": true
+    },
+    {
+      "package": "langgraph-checkpoint-postgres",
+      "version": "3.1.3",
+      "wheel": "/tmp/raggard-pg-namespace-04/wheels/langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+      "wheel_sha256": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4",
+      "source": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/checkpoint/postgres/__init__.py",
+      "source_sha256": "d1701a76ca1df8a400fca6bcaa6a792a34f9745f41273543aa61bc687008d94f",
+      "snapshot_sha256": "d1701a76ca1df8a400fca6bcaa6a792a34f9745f41273543aa61bc687008d94f",
+      "wheel_member": "langgraph/checkpoint/postgres/__init__.py",
+      "wheel_installed_snapshot_equal": true
+    },
+    {
+      "package": "langgraph-checkpoint-postgres",
+      "version": "3.1.3",
+      "wheel": "/tmp/raggard-pg-namespace-04/wheels/langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+      "wheel_sha256": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4",
+      "source": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/checkpoint/postgres/aio.py",
+      "source_sha256": "0496238140f8ed99c9b2358dd93eef7f1692cbfa800a36e291821d9dc2645f72",
+      "snapshot_sha256": "0496238140f8ed99c9b2358dd93eef7f1692cbfa800a36e291821d9dc2645f72",
+      "wheel_member": "langgraph/checkpoint/postgres/aio.py",
+      "wheel_installed_snapshot_equal": true
+    },
+    {
+      "package": "langgraph-checkpoint-postgres",
+      "version": "3.1.3",
+      "wheel": "/tmp/raggard-pg-namespace-04/wheels/langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl",
+      "wheel_sha256": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4",
+      "source": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/checkpoint/postgres/base.py",
+      "source_sha256": "b56dbf515665d96a3f79ea26ab217f8d9a3d63973f50ff3afaa499805430b190",
+      "snapshot_sha256": "b56dbf515665d96a3f79ea26ab217f8d9a3d63973f50ff3afaa499805430b190",
+      "wheel_member": "langgraph/checkpoint/postgres/base.py",
+      "wheel_installed_snapshot_equal": true
+    }
+  ],
+  "fixtures": {
+    "evaluation/dependencies/test_sqlite_namespace.py": "a3c3e20fbf31a228ae548e5ef56c62cbdaff1e085964371473d7e6fd0faa55e4",
+    "evaluation/dependencies/test_postgres_namespace.py": "742033e43acffc0a3083b752888a9eb85641f8a60f9436a95e6284d22be017c9"
+  },
+  "logs": [
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/dependency-results/store-tests/red-full.log",
+      "sha256": "7f0f4b1c7ea6c33dbbdf3abf45f2682e3786125ca972033c8b30d40d0a0c850e"
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/dependency-results/store-tests/green-full.log",
+      "sha256": "6f5969d277980d0c196d6ba507b09590aa4cf305eeeed6fdcedb1fbb980868bf"
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/dependency-results/postgres-tests/red-full.log",
+      "sha256": "c5f2e3d475e7eef07f854d6326181799de3826a5a3c47e8a5daaf0c019086b07"
+    },
+    {
+      "path": "/home/mars/Desktop/projects/raggard/docs/phase0/dependency-results/postgres-tests/green-full.log",
+      "sha256": "7fa360c801ba954660c13bcd59113be56a1adeab83107f1a11b8e2e04d99bb39"
+    }
+  ],
+  "named_nul_green_counts": {
+    "sqlite": 24,
+    "postgres": 24
+  },
+  "source_guard": "langgraph/store/base/__init__.py:1336-1338 rejects NUL namespace labels; this is Store namespace validation, not checkpoint saver replay authorization",
+  "missing_boundary": "Real selected PostgresSaver/AsyncPostgresSaver checkpoint persistence and reconstruction after connection/process replacement; consumedbudget integrity, crashatomicity and realruntime replay remain unproven",
+  "behavioral_runs": 0,
+  "task3_4_complete": false,
+  "dependency_acceptance": false
+}

@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/home/raggard/pg29/evaluation/dependencies/postgres_controls/qualify.py",
+    "--profile",
+    "pgdg16-alias",
+    "--native-root",
+    "/home/raggard/pg29/.local/postgresql-16.16/root",
+    "--native-manifest",
+    "eval/manifests/postgresql-pgdg16-alias.json",
+    "--wheel-directory",
+    "/tmp/raggard-pg-profile-03/wheels",
+    "--python-environment",
+    "/tmp/raggard-pg-profile-03/venv",
+    "--evidence-dir",
+    "/tmp/raggard-resume-05/pg-lab/driver29-sigterm/cluster"
+  ],
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "script_sha256": "35f0cf5029b96f54d3addc93303946e71033e7035e999da60a7fddc1d7284934",
+  "profile": "pgdg16-alias",
+  "trigger": "SIGTERM after a completed prepared case",
+  "signal_number": 15,
+  "signal_sent": true,
+  "cases_before_signal": 1,
+  "owned_pid": 2148,
+  "exit_code": 143,
+  "pidfile_after_exit": false,
+  "socket_after_exit": false,
+  "owned_process_after_exit": false,
+  "reported_status": "interrupted",
+  "reported_shutdown": {
+    "owned_process_absent": true,
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "passed": true,
+  "final_pidfile_absent": true,
+  "final_socket_absent": true
+}

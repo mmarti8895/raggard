@@ -1,0 +1,206 @@
+{
+  "local_crates": [
+    {
+      "files": {
+        "src/rust/cryptography-cffi/Cargo.toml": "e533932e1d882f258105f50601013c18888a44a56e3fbd8153a01b07ac5970be",
+        "src/rust/cryptography-cffi/build.rs": "e33c897d9e8df498b5a7817d094ec2ef2d7972ff32be81f05f61e21f83326bd4",
+        "src/rust/cryptography-cffi/src/lib.rs": "79e5d42d8e808a23056f14d8f8c8339544b9b766377e11a45dfa74f566e2ef33"
+      },
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "manifest_sha256": "ea901589b62a24c3de6560f0007b801c0b21c0ad924f03922d2f4c1fbfd325d1",
+      "name": "cryptography-cffi",
+      "version": "0.51.1"
+    },
+    {
+      "files": {
+        "src/rust/cryptography-crypto/Cargo.toml": "5d3499ad8c4e564a789453bcd721782250435735e94407d8de061dc7fc57b32d",
+        "src/rust/cryptography-crypto/src/constant_time.rs": "331ed3b261b095a2504cf3d61205cddba560a785d2a7ddedf8626f4ea8d5e9b3",
+        "src/rust/cryptography-crypto/src/encoding.rs": "bd5e8e86afb4b66f1bc5314eb48f116e2c2320ddef2d7b9bec92d9a6ce655157",
+        "src/rust/cryptography-crypto/src/lib.rs": "29334d6551d4dd11aae6b3de400a918c836e4b0af3f589d0c8010f9e2a26c55b",
+        "src/rust/cryptography-crypto/src/pbkdf1.rs": "d1d975b7dcd43409c656d399576e576d37cbf6efebc254f9fc1557affb1c8638",
+        "src/rust/cryptography-crypto/src/pkcs12.rs": "99122b1266f671d41979262b89ec93310446559a52777ecff3e38a0cf0fd7328"
+      },
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "manifest_sha256": "fe3326ec9e73ed0e8500d56501b3d6d500a8a412875a13ccfd7a3546c0ce8676",
+      "name": "cryptography-crypto",
+      "version": "0.51.1"
+    },
+    {
+      "files": {
+        "src/rust/cryptography-keepalive/Cargo.toml": "abe27146fda8c55a9ff3758bbcf34527b7fa42c677d7166d746cc9e541d37732",
+        "src/rust/cryptography-keepalive/src/lib.rs": "dbea95a50acff1356e170afa4ebb10875879e50a31c04ebd00eb60a2e706021a"
+      },
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "manifest_sha256": "48ad5be4bd3ef033f9f53a3d50a095b8137ad29c316fdd0c3e2de1258c85794e",
+      "name": "cryptography-keepalive",
+      "version": "0.51.1"
+    },
+    {
+      "files": {
+        "src/rust/cryptography-key-parsing/Cargo.toml": "69904d1b1a7383a415924e379c496303f15e87bcb7a45a94512a43887b71480b",
+        "src/rust/cryptography-key-parsing/build.rs": "382ff3adfda5056fa57f59e38f85a733cb3836dc2e0ee70350009ab56219fb9f",
+        "src/rust/cryptography-key-parsing/src/dsa.rs": "72547076e3a26c42f0e1ed2db6b88cb543beb84a04b2945f3733d159ccce01e4",
+        "src/rust/cryptography-key-parsing/src/ec.rs": "238139b7088cd2bc3cccd3e094d76b477b28813ae5fe12c7421240a71c7fe15e",
+        "src/rust/cryptography-key-parsing/src/lib.rs": "13f6f9e9f37a3405187e60a643577e2f27ded79f8f2584777f8c4a2f41224afc",
+        "src/rust/cryptography-key-parsing/src/pbe.rs": "3a92215960889a708e1548a116334bc55627be0dc27e2823b9a640d5a2426787",
+        "src/rust/cryptography-key-parsing/src/pem.rs": "b3c3c4e66180a42c6e1500e4a639f63bb43c9df6ff09e82b08ea36c56bfe7b08",
+        "src/rust/cryptography-key-parsing/src/pkcs8.rs": "7935ebec25e01fdbf0ca67b0fbef5df65d077a88ee032c3c6097b2d68372c79b",
+        "src/rust/cryptography-key-parsing/src/rsa.rs": "ff01023ce4751fcfacf67929b3bae115dee8153aed636be799fc007a3bfaadc9",
+        "src/rust/cryptography-key-parsing/src/spki.rs": "8a5fea81cfe630f9e527f34125f6bab068e536ce96a6e692020e1b5e458c156b",
+        "src/rust/cryptography-key-parsing/src/utils.rs": "dfc661a32a54a23bc6b118689fd44d5dc6ae7c6dc526ca1d34ffaedccbc14ca4"
+      },
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "manifest_sha256": "1d5c567a9c235f2d26e869abfc40ef6dfadc1ab713bd0a3e0413f5a356be8d66",
+      "name": "cryptography-key-parsing",
+      "version": "0.51.1"
+    },
+    {
+      "files": {
+        "src/rust/cryptography-openssl/Cargo.toml": "3109ef1f8a226c07e5728ac5a9475893a721694529d7d4dba4ef241bfb237399",
+        "src/rust/cryptography-openssl/build.rs": "252c0711ddd4bc2f63785b2d918971812200c57f9988a553fb4b233ff1f8ce36",
+        "src/rust/cryptography-openssl/src/aead.rs": "7d0a063f12bce5cfbd957b459a2612ae21acf9b2cbf4ddc430e8d4910021fde1",
+        "src/rust/cryptography-openssl/src/cmac.rs": "4f5da27bc0ca2590363e9e069b9cfe7689e7568b9163ee3e5dc8f30c8286d40a",
+        "src/rust/cryptography-openssl/src/fips.rs": "c6065c5d80c6b30cad917d81cbb4e529c402ec453b87952d2e340be4e811c647",
+        "src/rust/cryptography-openssl/src/hmac.rs": "dae83f490811f76d533936cfaf240a76af6691ca93efef3d4aa05f68a2593384",
+        "src/rust/cryptography-openssl/src/lib.rs": "87e9c1cc93ab7733106755b063fe96e59f669f152d7b200783920f624a287a5d",
+        "src/rust/cryptography-openssl/src/mldsa.rs": "bbdc0c2c2fe6a587659145de778b98c16af9a13d500dc8e86df3fb8f1838f247",
+        "src/rust/cryptography-openssl/src/mlkem.rs": "116156677b221a8fd61fec6dd6503d0049613776de3eab800752b7b7b5e64562",
+        "src/rust/cryptography-openssl/src/poly1305.rs": "0f4f10b4c02b437a9cdab5a79e08c381428b290232703e5019ca8c35f42609ee",
+        "src/rust/cryptography-openssl/src/rand.rs": "3b53ffb5297ac7dc2abd885fdcce1ebd6b286b6adda1770af1acd690191edf6e",
+        "src/rust/cryptography-openssl/src/utils.rs": "7cdf586c06e7a8a13f455f1e3532dad45d4655d245c74bafd80271507623e7df"
+      },
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "manifest_sha256": "31371b10cf2315c31fabfbd13cd341847d48ea599b14e02dab28136ec47f73a7",
+      "name": "cryptography-openssl",
+      "version": "0.51.1"
+    },
+    {
+      "files": {
+        "src/rust/cryptography-x509/Cargo.toml": "70252c64c92650285f8f6effac3cfc0a9ecc65c4af047ff33ae828e8ed1efb87",
+        "src/rust/cryptography-x509/src/certificate.rs": "d369833f51f23c1be3ef6a1f1834fbe9dc4a213744bf495e12ce4536d99d2aab",
+        "src/rust/cryptography-x509/src/common.rs": "c38a0b9b585d1dbd12f37d2a0ea2bd3aab277fcbef5bbbc7a2df571b16f620e2",
+        "src/rust/cryptography-x509/src/crl.rs": "8af707a8d59ecc14a221a5144c061033f7faaac8eedfa59896c78a794bf269db",
+        "src/rust/cryptography-x509/src/csr.rs": "0f781f2d393ceecf487ed81b677d2e4c304e03a58122096af19ab3881fa5531c",
+        "src/rust/cryptography-x509/src/ec_constants.rs": "68a6281167174ea7dfaa2cdd61cc311253260b4962cc30305899eb625466b7fe",
+        "src/rust/cryptography-x509/src/extensions.rs": "9cd773ba7845f8db672700af1d1602fc3c62178d2b29f7dafcdaf381daa34737",
+        "src/rust/cryptography-x509/src/lib.rs": "ca713be3b378f382dd95e7e4f4e57f01dac25d143806aa543cd2e7aa41340ae7",
+        "src/rust/cryptography-x509/src/name.rs": "5d7ae98f2077ce892ce0742b772c1b7ed90fdc428ca5b2aea29da395c8c8a4d6",
+        "src/rust/cryptography-x509/src/ocsp_req.rs": "ecaf391cb6ac4e66c28226f01979384dd908122c5a6660b11bebd8d8467ea358",
+        "src/rust/cryptography-x509/src/ocsp_resp.rs": "e768ac8a3ccdde14dbbd858665b1562992c54f00e6bebe0e5c9956ce3c85bdbc",
+        "src/rust/cryptography-x509/src/oid.rs": "110cd12c314a3238def7b5583519516daa0b01491cbfc6c89738d5da1d9b28ff",
+        "src/rust/cryptography-x509/src/pkcs12.rs": "f9ae79a4e992ed394003b669754654572f3634afd95925b6682c93b993837938",
+        "src/rust/cryptography-x509/src/pkcs7.rs": "cea6da0c6d41afec82b3efe7ff9d7b0c001e0278bb60e9b397d9edd47d4401b8",
+        "src/rust/cryptography-x509/src/pkcs8.rs": "569edc0193eaec4511a675261468425ec8c163eed85f0b5fcf4381de066c07cb"
+      },
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "manifest_sha256": "afb0b18b4486b0766f1edad8b751772554bc52085601ff69a6618174ae029c5a",
+      "name": "cryptography-x509",
+      "version": "0.51.1"
+    },
+    {
+      "files": {
+        "src/rust/cryptography-x509-verification/Cargo.toml": "a3e20dcc02bc1ac52bdcd8f0b919b04b23d4d6dec03e1d487a16b387b511af3e",
+        "src/rust/cryptography-x509-verification/src/certificate.rs": "a957d1b4bfa5579075205a28b3208b27d9d08b90d8abfe1111fb042c9ee44412",
+        "src/rust/cryptography-x509-verification/src/lib.rs": "b3058aca8aa51d85c1d51cbd208dbb68881d8c4421719abcc3801d2a7d86a22d",
+        "src/rust/cryptography-x509-verification/src/ops.rs": "31531cbf2c54b383a25b874eace50499dc8589b293076148edfd844f54c0ec26",
+        "src/rust/cryptography-x509-verification/src/policy/extension.rs": "9e8b84f27594cdcada355f624a5361fd6b1c13e54cf032be41344d238670148d",
+        "src/rust/cryptography-x509-verification/src/policy/mod.rs": "61f75eef11d8b79a787332f4a15f0ea58d5f893ae274b7e265506b5d16004665",
+        "src/rust/cryptography-x509-verification/src/trust_store.rs": "f462a1baee0621e2d778500e7b7781b603f01c1d0b63fa0f59f474e6bf0a745d",
+        "src/rust/cryptography-x509-verification/src/types.rs": "2d68682b24a18a906943d59578f89910b6f91a894d497d0d0fd39ed3b1c6e563"
+      },
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "manifest_sha256": "f93c7c7512f5cb73d06263049b473966f88c2ece42d7a32fde1f9089df9c39dc",
+      "name": "cryptography-x509-verification",
+      "version": "0.51.1"
+    }
+  ],
+  "observed_date": "2026-12-18",
+  "openssl": {
+    "advisory_sha256": "2d4a154ab6c976c18cb8047d2c4d40669d33ad03a5e86482933cf55b73a682c2",
+    "advisory_url": "https://openssl-library.org/news/vulnerabilities-4.1/",
+    "affected_ranges": {
+      "CVE-2026-107493": "from 4.1.0 before 4.1.1",
+      "CVE-2026-107494": "from 4.1.0 before 4.1.1",
+      "CVE-2026-107496": "from 4.1.0 before 4.1.1",
+      "CVE-2026-120665": "from 4.1.0 before 4.1.1",
+      "CVE-2026-120666": "from 4.1.0 before 4.1.1",
+      "CVE-2026-120667": "from 4.1.0 before 4.1.1",
+      "CVE-2026-121482": "from 4.1.0 before 4.1.1",
+      "CVE-2026-123780": "from 4.1.0 before 4.1.1",
+      "CVE-2026-124709": "from 4.1.0 before 4.1.1",
+      "CVE-2026-35190": "from 4.1.0 before 4.1.1",
+      "CVE-2026-84785": "from 4.1.0 before 4.1.1",
+      "CVE-2026-84786": "from 4.1.0 before 4.1.1",
+      "CVE-2026-88822": "from 4.1.0 before 4.1.1",
+      "CVE-2026-88823": "from 4.1.0 before 4.1.1",
+      "CVE-2026-95691": "from 4.1.0 before 4.1.1",
+      "CVE-2026-95692": "from 4.1.0 before 4.1.1"
+    },
+    "build_flags": "no-zlib no-shared no-module no-comp no-apps no-docs no-sm2-precomp no-atexit enable-ec_nistp_64_gcc_128",
+    "license": "Apache-2.0",
+    "license_bytes": 10175,
+    "license_file": "LICENSE.txt",
+    "license_sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+    "root_NOTICE_present": false,
+    "source_sha256": "cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62",
+    "source_url": "https://github.com/openssl/openssl/releases/download/openssl-4.1.1/openssl-4.1.1.tar.gz",
+    "version_sha256": "6a9cc500762b75752cedbf5a1f226b73dd7520da9f3b3f990d720377b4e92f98",
+    "wheel_license_apache_prefix_match": true
+  },
+  "publication_records_unverified_signatures": [
+    {
+      "publisher": {
+        "environment": null,
+        "kind": "GitHub",
+        "repository": "pyca/cryptography",
+        "workflow": "pypi-publish.yml"
+      },
+      "response_sha256": "4f59b730a2c5852408eac730dabac79b94f1ad7ab1b08fd1497cd0f2d5819ee2",
+      "subject": [
+        {
+          "digest": {
+            "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54"
+          },
+          "name": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl"
+        }
+      ],
+      "url": "https://pypi.org/integrity/cryptography/51.0.1/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl/provenance"
+    },
+    {
+      "publisher": {
+        "environment": null,
+        "kind": "GitHub",
+        "repository": "pyca/cryptography",
+        "workflow": "pypi-publish.yml"
+      },
+      "response_sha256": "63ed2e8cc3b127866674a925f90de2aa6d95f7ea359eca8ccefbe1c8e15aa11b",
+      "subject": [
+        {
+          "digest": {
+            "sha256": "1f763c5bcb70bd3edcf94ba085ea576de3e1f8ca77703b7c06838a67762d7483"
+          },
+          "name": "cryptography-51.0.1.tar.gz"
+        }
+      ],
+      "url": "https://pypi.org/integrity/cryptography/51.0.1/cryptography-51.0.1.tar.gz/provenance"
+    }
+  ],
+  "scope": "static source correspondence only",
+  "shared_files_sha256": {
+    "Cargo.lock": "a88e4acb862ce365fc3053e6cad4aa4f238c3cea01d61e584f5466f2d70cbd99",
+    "Cargo.toml": "14da4a25939583f6442aa6c46237b00d9d00dc47104c0ac114b976999b337556",
+    "LICENSE": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb",
+    "LICENSE.APACHE": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+    "LICENSE.BSD": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb",
+    "src/rust/Cargo.toml": "255631745bb2f077f26cf7cdbfa9ee831f96ed0c013e9fa0dce3e78af43abc54"
+  },
+  "source_url": "https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz",
+  "tag_archive_comment": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+  "tag_sha256": "3fe395796769dbccd432fd17ef95c6771e2c089776359e21ade55243a85170d0",
+  "tag_url": "https://codeload.github.com/pyca/cryptography/tar.gz/refs/tags/51.0.1",
+  "wheel_member_sha256": {
+    "_rust.abi3.so": "a4293d463889c7d16c69908e36d32a3ee2c983cfe76eb24ff207bdf9a1a3d424",
+    "cryptography-rust.cyclonedx.json": "4dacfffde867539e38f842d173ba0c2a23cbd31dd38d9c5b05fe2841f25eb37f",
+    "sbom.json": "ab945da31f1bf46a8207c8293b1d7f088759228ba482bfc5ce36ca72dd56e552"
+  }
+}

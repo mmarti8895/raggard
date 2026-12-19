@@ -1,5 +1,39 @@
 # Execution evidence by requirement
 
+FR-03, FR-04, FR-05, FR-08 and FR-09 gain [Nexus local hybrid search evidence](../../openspec/changes/nexus-semantic-retrieval/verification.md). Approved Git passages are ranked by keyword and local vector similarity, then combined by reciprocal rank fusion before the evidence cap. The pinned model found a paraphrase across all three clients. Production qualification, automatic routing and comparative retrieval benchmarks remain open.
+
+FR-03, FR-04, FR-05, FR-08 and FR-09 gain [explicit repository keyword search evidence](../../openspec/changes/nexus-repository-search/verification.md). The shared reader verifies granted Git identities before ranking all indexed passages and checks winning evidence against the originals. This local lexical evaluation leaves production authorization, vector blending and production routing open.
+
+FR-02, FR-03, FR-04, FR-08 and FR-09 gain [local incremental indexing evidence](../../openspec/changes/nexus-incremental-indexing/verification.md). The operator can reuse verified per-file keyword counts across Git pins and omit withdrawn paths. Active catalog checks apply before source loading and before evidence release. This covers the local Git evaluation. Production sync, tenant authorization, vector retrieval and automated deletion remain open.
+
+FR-01, FR-07, FR-08 and RIH-01 gain [local repository onboarding evidence](../../openspec/changes/nexus-repository-onboarding/verification.md). An operator previews an explicit scope and creates a private pinned catalog. MCP, HTTP and Python agree on the original evidence and reject excluded IDs after branch movement. Production registration and tenant authorization remain separate requirements.
+
+FR-07, FR-08, FR-09 and CORE-101 gain [local syntax navigation evidence](../../openspec/changes/nexus-code-navigation/verification.md). JavaScript and Python name roles returned commit-pinned source lines through MCP, HTTP and Python. Cross-scope binding resolution and production authorization remain unverified.
+
+FR-01, FR-07, FR-08, FR-09 and CORE-101 gain [local Git evidence](../../openspec/changes/nexus-repository-lookup/verification.md). The same pin returned the original symbol and bytes after the branch advanced. This evaluation covers explicitly approved files and lexical matches. Production connector and code navigation acceptance remain open.
+
+FR-04, FR-05, FR-08 and FR-09 gain [local exact lookup evidence](../../openspec/changes/nexus-exact-lookup/verification.md). The prototype chooses whole-symbol, literal phrase or BM25 search within selected files. Production routing, hybrid search and authorization acceptance remain open.
+
+FR-09 and SCN-07 gain [local Nexus query evidence](../../openspec/changes/nexus-agent-eval/verification.md). One tool returned equivalent extracts and denials over MCP, HTTP and Python. Production identity, catalog and acceptance checks remain open.
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Checkpoint-39](../phase0/execution/postgres-checkpoint-39/REPORT.md). Task 3.3 has live reconnect and rollback evidence for synthetic owners. Broader recovery and transport guarantees remain unverified.
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Roles-38](../phase0/execution/postgres-roles-38/REPORT.md). The synthetic read policy and transaction-local role checks provide partial task 3.3 evidence under trusted role selection.
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-37](../phase0/execution/native-37/REPORT.md). The offline replay verifies 16 publication signatures and rejects 32 altered inputs. Linked build provenance remains open.
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-36](../phase0/execution/native-36/REPORT.md). Signed indexes and verified source files cover the Ubuntu and PGDG packages in the isolated profile. Distribution acceptance remains pending.
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-35](../phase0/execution/native-35/REPORT.md). The source notice supplement and rejection tests provide partial evidence for task 2.4.
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-34](../phase0/execution/native-34/REPORT.md). Task 2.4 has isolated PostgreSQL regression results and a bundled notice manifest. Retain the direct async-flat finding and the distribution hold.
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-33](../phase0/execution/native-33/REPORT.md). The corrected SBOM, current host inventory, published source dispositions and isolated archive verification are static evidence for task 2.4.
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Inventory-32](../phase0/execution/postgres-inventory-32/REPORT.md). The current CycloneDX graph covers Python wheels. Embedded inventory gaps remain under RG-P0-DEPS 2.4 and 2.5.
+
+[Nexus local evaluation](../../openspec/changes/nexus-workspace/verification.md) covers the local source, workflow, evidence and trace interactions for future RG-P0-UI integration. It grants no product acceptance.
+
 This ledger supplements the generated RTM and canonical requirements records. No product acceptance status changes from `specified_not_implemented`. Partial upstream experiments do not fulfill integrated product requirements.
 
 | Requirement | Task | Evidence contributed | Acceptance remaining |
@@ -130,3 +164,55 @@ CORE-009/011/012 and HUB-024 receive [reviewed stage-timing evidence](../phase0/
 ## RG-P0-PG-BUDGET-20: approved allowance and fresh qualification evidence
 
 CORE-009/011/012 and HUB-024 receive [approved implementation and verification evidence](../phase0/execution/postgres-budget-20/REPORT.md). All 173 affected regressions, three preflights, six historical provenance cases, 13 expected candidate observations and both signal-cleanup checks pass. Actual managed allowance is five seconds; other profile/mode child budgets remain three. Timeout false passes are rejected at the caller with the original classifier preserved. Current credential-correction qualification succeeds under the approved amendment; original failed/diagnostic receipts remain preserved. This does not close full requirements, async-flat or OpenSpec3.3; progress remains4/17.
+
+## RG-P0-PG-ASYNCFLAT-21 — implementation with verification pending
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain an additive fifth public-API qualification fixture and synthetic handoff/cleanup evidence. It targets FR-04/FR-08 evaluation only, without implementing production requirements. Independent review corrected a silent no-op connection-close false pass. Native compatibility, final full-suite and interruption verification remain blocked by managed terminal process-launch failure. Original direct async-flat finding and all acceptance gates remain. [Report](../phase0/execution/postgres-asyncflat-21/REPORT.md). No OpenSpec checkbox changed.
+
+## RG-P0-DEPS-SQLITE-INSTALLABLE-07
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [installable software scope and checkout evidence](../phase0/execution/sqlite-installable-07/REPORT.md) for OpenSpec 2.3. The proposed notices survive Git checkout. Actual installer delivery and license coverage remain unverified. No product acceptance or OpenSpec task completion follows.
+
+## RG-P0-DEPS-SINGER-08, December 17
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [a new resolver receipt](../phase0/execution/singer-resolution-08/REPORT.md) for OpenSpec 3.4. It establishes two independent resolution failures. Runtime compatibility, connector qualification and dependency acceptance remain open.
+
+## RG-P0-DEPS-DSPY-METADATA-09 and RG-P0-DEPS-LM15-09, December 17
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [static DSPy vendor evidence](../phase0/execution/dspy-metadata-09/REPORT.md) for OpenSpec 3.4. Independent reviews verified the metadata and code comparisons. Runtime isolation, dependency acceptance and downstream gates remain open.
+
+## RG-P0-PG-CVE-22
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [exact signed package evidence and server admission checks](../phase0/execution/postgres-cve-22/REPORT.md). OpenSpec 2.2 resolves CVE-2026-6460 for the retained server by rejecting it. The 16.16 evaluation candidate remains subject to Linux regression and dependency acceptance.
+
+## RG-P0-LLVM-23
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [LLVM archive and JIT module evidence](../phase0/execution/llvm-23/REPORT.md) for 2.4. The archive matches the recorded version and PGDG module request. Host linkage and license and advisory acceptance remain open.
+
+## RG-P0-DEPS-CACHE-24
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain a [DSPy cache caller inventory](../phase0/execution/cache-24/REPORT.md) for 3.1. Static source checks distinguish the historical LM controls from untested callers. The host rejection and containment gates remain in effect.
+
+## RG-P0-DEPS-SQLITE-INSTALLABLE-25
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [native table comparisons and notice checks](../phase0/execution/sqlite-installable-25/REPORT.md). Independent review recommends holding redistribution. The offline staging check leaves OpenSpec 2.3 and actual installer acceptance open.
+
+## RG-P0-DEPS-SQLITE-PROVENANCE-26
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [generator licensing and signed sibling package evidence](../phase0/execution/sqlite-provenance-26/REPORT.md). Task 2.3 still requires generated-output scope, native closure, build records, owner review and recipient verification.
+
+## RG-P0-DEPS-PG-ONLY-27
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [PostgreSQL-only selection evidence](../phase0/execution/postgres-only-27/REPORT.md). This supersedes the preceding 2.3 distribution objective. All 60 selected wheels exclude SQLite storage dependencies. The historical wheel remains on hold.
+
+## RG-P0-PG-WSL-28
+
+CORE-009, CORE-011, CORE-012, HUB-024, FR-04 and FR-08 gain [offline regression and preflight evidence](../phase0/execution/postgres-wsl-28/REPORT.md). The synthetic index suite passed. The native profile rejected the interpreter. No live behavior is credited toward 3.3.
+
+## RG-P0-PG-WSL-29
+
+[RG-P0-PG-HNSW-31](../adr/0010-async-hnsw.md) records the preferred async case for task 3.3 and its regression checks against this profile.
+
+Follow-up [RG-P0-PG-DISPOSITIONS-30](../phase0/execution/postgres-dispositions-30/REPORT.md) maps the driver controls and separates direct and experimental index results with offline regression coverage. No additional live run or dependency acceptance.
+
+CORE-009, CORE-011, CORE-012, HUB-024, FR-04 and FR-08 gain [separate WSL2 profile and live observations](../phase0/execution/postgres-wsl-29/REPORT.md). The five-case index suite reproduced the direct async-flat finding. The alternate lifecycle passed locally. All six interruption checks passed. Task 3.3 remains open.

@@ -1,0 +1,347 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Raggard Nexus local evaluation",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8767"
+    }
+  ],
+  "paths": {
+    "/eval/v1/query": {
+      "post": {
+        "operationId": "contextQuery",
+        "summary": "Search selected files, search an indexed Git catalog or navigate pinned code",
+        "description": "Only for a trusted local operator. Send the IPv4 loopback Host including the port, no Origin header and at most 16 KiB of JSON.",
+        "security": [
+          {
+            "localToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Query"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ranked evidence or insufficient evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed UTF-8 or JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Bearer token missing or incorrect.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unexpected host or Origin header present.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown route, unavailable source, changed catalog or incomplete or stale repository index.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request exceeds 16 KiB.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Expected uncompressed UTF-8 JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid question, scope, mixed selectors, navigation role, unsupported catalog, parser failure or exceeded query limits.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected query failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "localToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Use the server's NEXUS_EVAL_TOKEN."
+      }
+    },
+    "schemas": {
+      "Query": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["query"],
+        "oneOf": [{ "required": ["source_ids"] }, { "required": ["scope"] }],
+        "not": { "required": ["scope", "navigation"] },
+        "dependentRequired": { "mode": ["scope"] },
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "hybrid",
+            "description": "Repository scope only. Combine BM25 and local embedding similarity. If semantic data or inference is unavailable, the response uses the lexical route with a warning. Omit for keyword search."
+          },
+          "scope": {
+            "type": "string",
+            "const": "repository",
+            "description": "Search all approved indexed Git passages. Send query and scope with optional hybrid mode. Underscores separate terms. Exact phrases, backtick identifiers and navigation require source_ids instead."
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "With source_ids, send a bare identifier for navigation. For exact search use an identifier containing an underscore, a backtick-wrapped identifier or a double-quoted literal. Repository scope and ordinary questions use BM25 keywords. The engine counts UTF-16 code units.",
+            "examples": [
+              "source_ids",
+              "`initialGraph`",
+              "\"on Friday\"",
+              "RAGFlow"
+            ]
+          },
+          "navigation": {
+            "$ref": "#/components/schemas/NavigationRole",
+            "description": "Select a syntactic role in pinned .js, .mjs, .cjs or .py files only. Omit for lexical search."
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          }
+        }
+      },
+      "NavigationRole": {
+        "type": "string",
+        "enum": ["definition", "call", "reference"],
+        "description": "Named function or class declaration, direct bare-name call or other bare-name read."
+      },
+      "Result": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema_version",
+          "route",
+          "status",
+          "answer",
+          "claims",
+          "evidence",
+          "warnings"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": "nexus-eval/1"
+          },
+          "route": {
+            "enum": ["lexical", "code_navigation", "hybrid"]
+          },
+          "status": {
+            "enum": ["complete", "insufficient_evidence"]
+          },
+          "answer": {
+            "type": "string",
+            "description": "Verbatim excerpts joined by newlines. Empty when no passage or source line matches."
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "minItems": 0,
+            "maxItems": 3
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "minItems": 0,
+            "maxItems": 3
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      },
+      "Claim": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "evidence_ids"],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        }
+      },
+      "GitLocation": {
+        "type": "object",
+        "description": "Operator-approved file at a full Git commit. The path is relative to the repository root.",
+        "additionalProperties": false,
+        "required": ["commit", "path"],
+        "properties": {
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Present for whole-identifier lexical matches and syntax navigation. A lexical hit can be a text mention."
+          },
+          "role": {
+            "$ref": "#/components/schemas/NavigationRole",
+            "description": "Only present on code_navigation evidence."
+          }
+        }
+      },
+      "Evidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source_id",
+          "source_sha256",
+          "line",
+          "start_byte",
+          "end_byte",
+          "text",
+          "reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "git": {
+            "$ref": "#/components/schemas/GitLocation"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "One-based line number counting LF separators."
+          },
+          "start_byte": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Inclusive UTF-8 byte offset from zero."
+          },
+          "end_byte": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Exclusive UTF-8 byte offset."
+          },
+          "text": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Hybrid evidence reports BM25 rank, cosine similarity, semantic rank and reciprocal rank fusion score. A dash indicates an absent rank or unavailable similarity."
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

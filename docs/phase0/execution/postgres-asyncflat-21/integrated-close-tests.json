@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "evaluation/dependencies/postgres_controls/test_index.py",
+    "PublicFlowChecks"
+  ],
+  "exit_code": 0,
+  "error": null,
+  "stdout": "",
+  "stderr": "test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) ... ok\ntest_entry_requires_all_five_without_waiving_original_finding (__main__.PublicFlowChecks.test_entry_requires_all_five_without_waiving_original_finding) ... ok\ntest_failed_sync_close_prevents_async_runtime_open (__main__.PublicFlowChecks.test_failed_sync_close_prevents_async_runtime_open) ... ok\ntest_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) ... ok\ntest_noop_close_cannot_open_runtime_or_record_positive (__main__.PublicFlowChecks.test_noop_close_cannot_open_runtime_or_record_positive) ... ok\ntest_original_four_outcomes_and_additive_fifth_public_lifecycle (__main__.PublicFlowChecks.test_original_four_outcomes_and_additive_fifth_public_lifecycle) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.041s\n\nOK\n"
+}

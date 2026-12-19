@@ -1,0 +1,12 @@
+{
+  "url": "https://github.com/langchain-ai/langgraph/issues/10015",
+  "observed_date": "2026-12-13",
+  "tool": "connected GitHub read-only search/fetch/comments",
+  "state_observed": "open",
+  "title": "AsyncPostgresStore.setup() raises \"Invalid index_type for pgvector: flat\" while PostgresStore.setup() works",
+  "reporter_environment_version": "3.2.1",
+  "selected_local_version": "3.1.3",
+  "reported_workaround": "Public synchronous schema setup followed by native async operations without async setup.",
+  "evidence_scope": "External contributor report, hypothesis only; selected local source independently examined. Not maintainer endorsement or a local pass.",
+  "comments": "Contributors report patches; no vendor patch or upgrade performed. Unrelated comment content ignored."
+}

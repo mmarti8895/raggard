@@ -1,0 +1,275 @@
+.nx-explore {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+  container: explorer / inline-size;
+}
+.nx-empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+.nx-empty a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.nx-explore h2,
+.nx-empty h2 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.35;
+}
+.nx-explore h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 22px 0 10px;
+  color: var(--muted);
+}
+.nx-tools,
+.nx-filters,
+.nx-pages,
+.nx-compare {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nx-tools {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.nx-filters {
+  flex: 2 1 360px;
+  justify-content: end;
+  min-width: 0;
+}
+.nx-filters:empty {
+  display: none;
+}
+.nx-tools select,
+.nx-tools input,
+.nx-pages button {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit;
+  padding: 6px 9px;
+  min-width: 0;
+  max-width: 100%;
+  height: 34px;
+}
+.nx-tools select {
+  flex: 1 1 100px;
+}
+.nx-tools select[name="compare"] {
+  max-width: 270px;
+}
+.nx-tools input {
+  flex: 2 1 170px;
+}
+.nx-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 29%);
+  flex: 1;
+  min-height: 0;
+  overflow-wrap: anywhere;
+}
+.nx-scroll,
+.nx-info {
+  overflow: auto;
+  padding: 20px;
+}
+.nx-info {
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+}
+.nx-info h3:first-child {
+  margin-top: 0;
+}
+.nx-explore p {
+  margin: 6px 0;
+  white-space: pre-wrap;
+}
+.nx-compare {
+  align-items: stretch;
+}
+.nx-summary {
+  flex: 1 1 170px;
+  min-width: 0;
+  padding: 0 14px;
+  border-left: 2px solid var(--accent);
+}
+.nx-summary strong {
+  display: block;
+  font-size: 15px;
+}
+.nx-summary span,
+.nx-pages,
+.nx-cluster small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.nx-steps {
+  display: grid;
+  gap: 4px;
+}
+.nx-steps button,
+.nx-cluster button {
+  padding: 11px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  display: grid;
+  background: var(--panel);
+  text-align: left;
+  color: inherit;
+}
+.nx-steps button {
+  grid-template-columns: minmax(0, 1fr) 35% 74px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.nx-steps span:last-child {
+  text-align: right;
+}
+.nx-track {
+  background: var(--line);
+  border-radius: 4px;
+  height: 7px;
+  position: relative;
+}
+.nx-track i {
+  background: var(--accent);
+  position: absolute;
+  height: 100%;
+  border-radius: inherit;
+}
+.nx-explore summary {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.nx-scroll > details:not(.nx-cluster) {
+  border-top: 1px solid var(--line);
+}
+.nx-map {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.nx-pages {
+  margin-bottom: 22px;
+}
+.nx-pages span {
+  margin-right: auto;
+}
+.nx-query,
+.nx-cluster summary {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-weight: 600;
+}
+.nx-query {
+  border-color: var(--accent);
+  width: fit-content;
+  font-size: 14px;
+}
+.nx-cluster {
+  margin-left: 15px;
+  padding: 14px 0 0 22px;
+  border-left: 1px solid var(--muted);
+  position: relative;
+}
+.nx-cluster::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 34px;
+  width: 22px;
+  border-bottom: 1px solid var(--muted);
+}
+.nx-cluster summary {
+  width: fit-content;
+}
+.nx-cluster > div {
+  margin-left: 14px;
+  padding-left: 32px;
+  border-left: 1px solid var(--muted);
+}
+.nx-cluster button {
+  position: relative;
+  width: 100%;
+  gap: 2px;
+  top: 5px;
+  margin-bottom: 4px;
+}
+.nx-cluster svg {
+  position: absolute;
+  width: 33px;
+  height: 40px;
+  left: -34px;
+  top: calc(50% - 20px);
+  color: var(--muted);
+}
+.nx-cluster button span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+}
+.nx-explore :is(summary, button:enabled):hover {
+  background: var(--hover);
+}
+.nx-explore button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.nx-explore button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+@container explorer (max-width: 680px) {
+  .nx-body {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .nx-info,
+  .nx-scroll {
+    flex: none;
+    overflow: visible;
+    padding: 14px;
+  }
+  .nx-info {
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .nx-tools {
+    padding: 8px;
+  }
+  .nx-tools input {
+    flex-basis: 100%;
+  }
+  .nx-tools select[name="compare"] {
+    max-width: 100%;
+  }
+  .nx-cluster {
+    padding-left: 12px;
+    margin-left: 6px;
+  }
+  .nx-cluster::before {
+    width: 12px;
+  }
+  .nx-cluster > div {
+    margin-left: 8px;
+  }
+  .nx-steps button {
+    grid-template-columns: minmax(0, 1fr) 22% 72px;
+  }
+}

@@ -1,5 +1,26 @@
 # Dependency qualification experiments
 
+## Active PostgreSQL profile
+
+[postgres-index.json](postgres-index.json) selects `async_hnsw` for asynchronous vector evaluation. It records the preferred case in the existing five-case matrix. The harness still runs all five. Keep the direct flat failure visible and the separate sync bootstrap experimental. To check the selection against the lock, fixture and retained WSL results without a server, run from the repo root
+
+```sh
+python -B -m unittest evaluation.dependencies.postgres_controls.test_dispositions
+```
+
+Use [postgres.in](postgres.in) and [postgres.lock](postgres.lock) for the Ubuntu 24.04 x86_64 CPython 3.12 evaluation. From the repo root, stage the pinned wheels in a new temporary directory. This does not start a server.
+
+```sh
+stage=$(mktemp -d) || exit 1
+uv pip install --target "$stage" --python-platform x86_64-manylinux_2_39 --python-version 3.12 --require-hashes --no-python-downloads --only-binary :all: --keyring-provider disabled -r evaluation/dependencies/postgres.lock
+```
+
+Expect 60 distributions. [ADR 0009](../../docs/adr/0009-postgresql-only.md) excludes the SQLite adapter and separates DSPy. The [driver controls](postgres_controls/README.md) still require their own exact native and Python inputs. Do not substitute this profile for those fixtures.
+
+## Historical experiments
+
+The SQLite and mixed dependency instructions below and in the resume guides describe earlier experiments only. Do not use them to provision current environments.
+
 These synthetic tests contribute to RG-P0-DEPS (CORE-009, CORE-011, CORE-012, HUB-024). They exercise actual installed upstream libraries. They do not implement Raggard or qualify its authentication, authorization, tenant isolation, sandbox or production deployment. The [second-run guide](RESUME-02.md) adds wheel integrity, real PostgreSQL namespace controls and DSPy cache experiments; it does not qualify the whole PostgreSQL store.
 
 The lead retained Python 3.12.3 test environments under `/tmp/raggard-execution/lead`. These directories are disposable. Reconstruct on a suitable Linux Python 3.12 host using the repository-owned hash locks below. Installation needs registry access and executes candidate libraries during tests; use a credential-free isolated evaluation environment. Do not sync these experimental locks into the application or global interpreter.

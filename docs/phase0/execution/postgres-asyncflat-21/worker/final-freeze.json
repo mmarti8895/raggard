@@ -1,0 +1,19 @@
+{
+  "task": "RG-P0-PG-ASYNCFLAT-21",
+  "status": "narrow_prewrite_test_review_frozen",
+  "files": {
+    "test_postgres_index.py": "3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e",
+    "postgres_controls/index.py": "dbfbe6f88b5b912b9579c9f9d7d5ca7ea898a5f39746b762c2d9759df2ce951b",
+    "postgres_controls/test_index.py": "95c03d04729736db9c43eba40efc5cb5ff612f0f47730ac9f7e7b5c7c9d43dea",
+    "postgres_controls/test_index_interruption.py": "feec9d0bc325d7f22eab7f1302f7c13c630ea448406676d2ac6416d9bb7e191d"
+  },
+  "report_sha256": "87e3569cac34e77ed901fd37e8c57a34d729f4b33ecb9bda9de5981a5918569e",
+  "logs": {
+    "closure-review-red.log": "4a922ceb5e7effb0c9592d3e52fd07d1a0a5682af421ee5321d866e0bd0804de",
+    "closure-review-green.log": "28b775277e067d1073c92927360776afe950b9d58528fe81bf18f71810ba6278",
+    "closure-review-full-green.log": "b2b7d94a0a7512e70cbf8da4ea98cf4ab08ecf787ff1af551e8deb35fb2f8e93",
+    "closure-review-nonsocket-green.log": "55adba53485aecaf1eb11a5a1150b33250aebf8941ef85a0bd4c2b723028798e",
+    "prewrite-review-green.log": "631c3597db655660e6512618f8f3a112ce536b0b7b9d5db7fb97e7f0ada65067"
+  },
+  "remaining": "Full 62-test suite needs approved local socket capability; native qualification remains lead-owned and unexecuted by worker"
+}

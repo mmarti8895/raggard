@@ -1,0 +1,281 @@
+# Raggard Nexus
+
+## Local agent evaluation
+
+Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. Set `PYTHON` to a trusted Python executable path if needed. Follow [Verify](#verify) to install the locked dependencies and run the three-interface parity check.
+
+The operator selects files in [example.json](example.json). Copy it for your own tests. Paths resolve relative to the catalog. The principal labels one local operator. Every client of that process can read every listed file. Use a separate catalog and process for each scope. Keep the catalog and source directory under your control. Use IDs of 1–64 ASCII letters, digits, underscores or hyphens. Clients select IDs or explicitly request keyword search over an indexed Git catalog.
+
+### MCP over stdio
+
+Configure a local MCP host to launch `node` with two arguments, the absolute paths to `nexus/stdio.mjs` and `nexus/example.json`. The equivalent launch command from the repository root is `node nexus/stdio.mjs nexus/example.json`. This process waits for newline-delimited MCP messages on stdin. It inherits the operator's file access and needs no HTTP server. It supports protocol 2025-06-18, initialization, ping, tool listing and calls.
+
+Call `context_query` with the following arguments. The tool schema lists available IDs.
+
+```json
+{"query":"RAGFlow","source_ids":["requirements"]}
+```
+
+### HTTP and Python
+
+In a fresh PowerShell session at the repository root, start the separate loopback server with a temporary token. Wait for the process to start before running the queries.
+
+```powershell
+Set-Location nexus
+$env:NEXUS_EVAL_TOKEN = node -p "require('node:crypto').randomBytes(32).toString('hex')"
+$server = Start-Process -FilePath node -ArgumentList 'http.mjs','example.json' -WindowStyle Hidden -PassThru
+```
+
+Use the same shell for both clients.
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:NEXUS_EVAL_TOKEN" }
+$body = '{"query":"RAGFlow","source_ids":["requirements"]}'
+$result = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8767/eval/v1/query -Headers $headers -ContentType application/json -Body $body
+$result.evidence | Format-Table source_id,line,start_byte,end_byte
+python -B -c "from nexus_eval import query; print(query('RAGFlow', ['requirements'])['answer'])"
+Stop-Process -InputObject $server
+Remove-Item Env:NEXUS_EVAL_TOKEN
+Set-Location ..
+```
+
+For a foreground server run `node http.mjs example.json 8767` from `nexus` with the token set. Use the same port in the HTTP URL and Python's `port=` argument. The server requires a bearer token of 32–128 URL-safe letters, digits, underscores or hyphens, an explicit IPv4 loopback host and port, and no Origin header. See the [OpenAPI contract](openapi.json). Python raises `NexusError` with a numeric `status` on failure. MCP uses tool errors for rejected queries.
+
+### Create a catalog from a repository
+
+Run this PowerShell example from the repository root. Use a trusted checkout with a real `.git` directory. Review the full commit and selected files before granting access. The preview validates committed text and prints metadata only.
+
+```powershell
+$scope = @('--repo', '.', '--include', 'nexus/agents', '--exclude', 'nexus/agents/http.mjs')
+$preview = node nexus/onboard.mjs @scope | ConvertFrom-Json
+$preview.commit
+$preview.sources | Format-Table id, path
+$preview.skipped
+```
+
+After review, keep the same scope and write a **new** catalog in a private local directory. The full commit keeps the selection stable if the branch advances. Compare the printed selection with the preview before starting a server.
+
+```powershell
+$catalog = Join-Path $HOME 'nexus-agents.json'
+node nexus/onboard.mjs @scope --commit $preview.commit --output $catalog
+```
+
+Start MCP with `node nexus/stdio.mjs $catalog`. For HTTP and Python use the same absolute catalog path in place of `example.json` in the HTTP launch instructions. Select an ID printed above in `source_ids`. For example, query `openGitFile` with navigation set to `definition` on the ID for `nexus/agents/git.mjs`. Clients cannot initiate discovery.
+
+- Repeat `--include` and `--exclude` with literal, case-sensitive repository-relative paths using forward slashes. A directory includes its descendants. Exclusions win. Each selector must match a tracked entry in scope. Use `--include .` alone to consider the root. Wildcards, absolute selectors and traversal are rejected.
+- Eligible regular files end in `.js`, `.mjs`, `.cjs`, `.py`, `.md` or `.txt`. Nexus skips hidden paths, symlinks, submodules and common generated or dependency directories such as `node_modules`, `vendor`, `dist`, `build`, `coverage`, `target`, `venv` and `__pycache__`. It also skips components named secret or credential, including plurals and extensions. **Review every grant for sensitive data.** Filename checks cannot detect secrets in source text.
+- The default principal is `local-reader`. Use `--principal <id>` on both runs to change the label. IDs use the filename and a digest of the exact relative path. They stay stable across edits. The catalog contains the absolute checkout location. Create a new catalog after a move or to refresh the pin.
+- Git discovery and validation share a 15-second budget. Each Git command has a three-second and 400,000-byte output cap. Select 1–20 files fitting a 16 KiB catalog. Each must be nonblank UTF-8 without NUL bytes and fit the engine's individual limits. A query must also fit the combined 100,000-character and 1,000-passage lexical limits. Narrow the scope if validation fails.
+- The output directory must already exist and support hard links. The command links the completed file into place and refuses to replace an existing path. It never activates a catalog. Use a separate process per scope and restart to change grants.
+
+### Refresh and revocation
+
+Follow the [indexed Git walkthrough](../README.md#index-a-larger-git-project) for a complete first run. Add `--indexed` to both preview and write to explicitly allow storing keyword counts for approved Git files. The default onboarding limits above still apply without that flag.
+
+| Option or file | Purpose |
+| --- | --- |
+| `--indexed` | Allows 1–128 pinned Git files, a 128 KiB grant, a 16 MiB index and 60 seconds for validation. Each Git command and each client request retain their existing limits. |
+| `--reuse <previous-catalog>` | Reuses counts for unchanged file IDs, paths and Git objects under the same principal and checkout. Requires `--indexed`. Omit it for a clean rebuild. |
+| `--semantic` | With `--indexed`, add a local vector per passage. Requires model setup. |
+| `<catalog>.keywords` | Private word counts, hashes and optional vectors, loaded when the server opens the catalog. Keep the file beside its catalog. Protect both like the source files. |
+
+Clients use the same MCP or HTTP command with the new catalog path. For ID-based queries the server checks the selected files against Git and can still search if the companion file is missing or damaged. Repository-wide search and explicit reuse require a valid index. Rebuild with a fresh output name and omit `--reuse` if necessary.
+
+**Revoke before refreshing.** Stop each server using the old grant or move the active catalog away from its configured path. An open reader rejects queries once the grant changes or disappears. Move the companion file with it if you plan to reuse unchanged entries from the withdrawn pair in a private directory. Never leave a second server using an older grant. A deletion in a later Git commit alone cannot revoke a historical pin.
+
+Preview the new commit and exclusions, then write a new pair. Removed and excluded files leave the new index. If no approved files remain, keep the grant withdrawn. Restart with the reviewed catalog. Retire old copies under your retention policy. Nexus never deletes previous snapshots for you.
+
+### Search the indexed repository
+
+First [build an indexed catalog](../README.md#index-a-larger-git-project). Use its absolute path in place of `example.json` in your server command. The sample file-only catalog supports ID selection. The repository option needs an indexed Git catalog.
+
+For **MCP**, run `node nexus/stdio.mjs "$catalog"` from the repository root. Call `context_query` with `{"query":"deadline","scope":"repository"}`. A server with an incomplete index omits the repository option from the advertised schema.
+
+For **HTTP and Python**, follow [HTTP and Python](#http-and-python) with the indexed catalog. From inside `nexus`, in the same PowerShell session with the server running and the token set, run these before stopping it.
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:NEXUS_EVAL_TOKEN" }
+$body = '{"query":"deadline","scope":"repository"}'
+$result = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8767/eval/v1/query -Headers $headers -ContentType application/json -Body $body -TimeoutSec 10
+$result.evidence | Select-Object @{Name='File';Expression={$_.git.path}},line,text
+python -B -c "from nexus_eval import query; print(query('deadline', scope='repository')['answer'])"
+```
+
+The keyword ranker compares all approved passages together. Repeated terms and the rarity of a term across passages affect its weight. Ties follow catalog order, then position within a file. The server checks every granted file's identity against the pinned commit and reads the original text of the winning files. Results include up to three passages with paths, commit IDs, lines, hashes and byte ranges. A valid search with no matches returns `insufficient_evidence`.
+
+- Send `query` and `scope` for keywords. Optionally add `mode: "hybrid"`. Underscores separate keywords. For exact syntax or code navigation omit `scope` and `mode` and provide `source_ids`. Missing selectors, mixed modes and unsupported requests return 422.
+- Missing or stale index coverage and withdrawn files block the whole repository search with 404. Rebuild from an approved commit and restart. The server loads the index at startup. To revoke access, withdraw the active catalog.
+- The four-second budget includes Git checks. The winning files together must fit 100,000 characters and 1,000 passages. If a selection exceeds those limits, narrow the catalog or choose specific files.
+
+### Local hybrid search
+
+Follow [Search by meaning](../README.md#search-by-meaning) to create `$semanticCatalog`. Setup pins [potion-base-8M](../docs/adr/0012-nexus-local-embeddings.md) in `Raggard/models/potion-base-8M/<revision>` under `LOCALAPPDATA` or `~/.cache`. It verifies each file and skips valid downloads. Move a damaged cache directory aside and rerun setup. Run setup as the account that launches Nexus. Only model setup needs internet access after package installation.
+
+**MCP** — From the repository root, launch `node nexus/stdio.mjs "$semanticCatalog"`. Call `context_query` with `{"query":"deadline","scope":"repository","mode":"hybrid"}`.
+
+**HTTP and Python** — From the repository root, use this PowerShell session with a free port 8767. Wait for the server to start before sending the requests.
+
+```powershell
+$env:NEXUS_EVAL_TOKEN = node -p "require('node:crypto').randomBytes(32).toString('hex')"
+$server = Start-Process node -ArgumentList 'nexus/http.mjs',('"' + $semanticCatalog + '"'),'8767' -WindowStyle Hidden -PassThru
+```
+
+```powershell
+$headers = @{ Authorization = "Bearer $env:NEXUS_EVAL_TOKEN" }
+$body = '{"query":"deadline","scope":"repository","mode":"hybrid"}'
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8767/eval/v1/query -Headers $headers -ContentType application/json -Body $body -TimeoutSec 6
+python -B -c "from nexus.nexus_eval import query; print(query('deadline', scope='repository', mode='hybrid'))"
+Stop-Process -InputObject $server
+Remove-Item Env:NEXUS_EVAL_TOKEN
+```
+
+The `hybrid` route combines keyword ranks with vector similarity. The model reads the first 4,096 UTF-16 units per passage. Cosine similarity of 0.50 or higher earns a semantic rank. Each rank contributes `1 / (60 + rank)` to the combined score. A dash in `reason` means a rank or similarity was unavailable. Scores order passages and do not measure factual accuracy.
+
+If the model, compatible vectors or a usable query embedding are missing, the route is `lexical` and a warning explains the fallback. A damaged snapshot or revoked catalog still blocks repository search. Restart after restoring the model or replacing a catalog.
+
+Vectors can reveal sensitive information. They share the 16 MiB snapshot limit with word counts. Narrow `--include` if necessary. Follow [refresh and revocation](#refresh-and-revocation) and keep `--semantic` on each refresh to reuse compatible vectors. Omit it when rebuilding to drop vectors. Retire old copies separately.
+
+### Query a file at a Git commit
+
+Use [example-git.json](example-git.json) instead of `example.json` in either launch command above. The example pins this repository's engine to commit `12a5e91dc3f34b56d7917c6049dd7ce832b67e6b`. It requires that commit in a trusted local checkout. Start MCP from the repository root with `node nexus/stdio.mjs nexus/example-git.json`, or run the HTTP server with the same catalog and a fresh token.
+
+Send this request to `context_query` or `POST /eval/v1/query`.
+
+```json
+{"query":"`initialGraph`","source_ids":["pinned-engine"]}
+```
+
+The Python equivalent prints the first citation. Run it from `nexus` with the Git example HTTP server running and the same token.
+
+```python
+from nexus_eval import query
+
+hit = query("`initialGraph`", ["pinned-engine"])["evidence"][0]
+print(hit["git"], hit["line"], hit["text"])
+```
+
+Expect `export function initialGraph() {` on line 10 of `nexus/engine.mjs`. Verify it independently with `git cat-file blob 12a5e91dc3f34b56d7917c6049dd7ce832b67e6b:nexus/engine.mjs`. The digest and byte range refer to the unmodified blob, including its original line endings.
+
+To grant another file, copy the sample and edit its three fields. Keep the catalog private and use non-sensitive data.
+
+| Field | Operator setting |
+| --- | --- |
+| `repository` | Local checkout root, absolute or relative to the catalog. Use a checkout with a real `.git` directory. Linked worktrees and bare repositories are unsupported. |
+| `commit` | Full 40- or 64-digit hexadecimal commit ID from `git rev-parse HEAD` in the approved checkout. |
+| `path` | File path from the repository root with forward slashes. Select one regular UTF-8 text file per source ID. |
+
+For ID-based queries, plain file entries and pinned entries can share a catalog. A Git citation includes `git.commit` and `git.path`. Only a whole-identifier match includes `git.symbol`. A textual hit can be a declaration, use or comment.
+
+Moving the branch, deleting a working file or editing it leaves the pin unchanged. To advance or revoke a pin, edit the catalog and restart the process. A changed catalog blocks queries until restart. Missing Git objects, symlink or submodule entries and invalid text fail the entire selection. Nexus reads raw objects without checkout, replacement refs, lazy fetches or LFS downloads. An LFS pointer is plain text. Git reads run synchronously, with up to three seconds per command and a shared four-second read budget per query. Use a trusted Git installation and repository, including its metadata.
+
+### Navigate code
+
+Use [example-navigation.json](example-navigation.json) with a checkout containing commit `1f7d3aa8f1c1e3a54e2cd30ad22974752e176ca2`. It grants the engine and Python client as separate sources. Install the locked JavaScript parser from the repository root and launch the MCP server.
+
+```sh
+npm --prefix nexus ci --omit=dev --ignore-scripts --no-audit --no-fund
+node nexus/stdio.mjs nexus/example-navigation.json
+```
+
+For HTTP and Python, start the [loopback server](#http-and-python) with `example-navigation.json` in place of `example.json`. Send a bare, case-sensitive identifier without backticks to `context_query` or `POST /eval/v1/query`.
+
+```json
+{"query":"planSearch","source_ids":["engine"],"navigation":"call"}
+```
+
+| Navigation | Meaning | Sample result |
+| --- | --- | --- |
+| `definition` | Named function or class declaration, including async functions | `planSearch` on engine line 96 |
+| `call` | A call with a bare name as its callee | `planSearch` on engine line 205 |
+| `reference` | Other bare-name reads, such as a callback passed as a value | No other `planSearch` reads in this snapshot |
+
+From the `nexus` directory, try both languages in the same Python session.
+
+```python
+from nexus_eval import query
+
+for name, source in [("planSearch", "engine"), ("NexusError", "client")]:
+    result = query(name, [source], navigation="definition")
+    for hit in result["evidence"]:
+        print(hit["git"]["path"], hit["line"], hit["git"]["role"], hit["text"])
+```
+
+Expect the engine declaration at line 96 and the Python class at line 13. A navigation result uses `route: "code_navigation"` and includes `git.symbol` and `git.role` on each citation. It preserves up to three distinct matching lines in selection and line order, including indentation. A warning indicates truncation. No match yields `insufficient_evidence`. Omit `navigation` to use lexical search.
+
+Navigation accepts only pinned `.js`, `.mjs`, `.cjs` and `.py` files with LF or CRLF lines. Python navigation needs Python 3.10+ on the server. The parent passes selected text to bounded parser processes under the same four-second budget as Git reads. No source is executed. Invalid selection, syntax or an unavailable parser fails the entire request without a keyword fallback. Use the syntax supported by the installed runtimes.
+
+These are syntactic roles. Comments, string content and member names do not count. A call like `obj.render()` is outside the direct-call category. Variable assignments, including arrow functions, are outside the declaration category. Identical names can refer to different bindings. No imports, aliases or types are resolved.
+
+### Choose a search
+
+Use the same question in the browser, MCP, HTTP or Python. The engine chooses one lexical strategy for the entire question before applying any result limits.
+
+| Question | Search | What qualifies |
+| --- | --- | --- |
+| `source_ids` | Exact identifier | The whole symbol, including case. This excludes `old_source_ids` and `source IDs`. |
+| `` `initialGraph` `` | Exact identifier | Backticks request a whole symbol, including ordinary names or stop words such as `for`. |
+| `"on Friday"` | Exact phrase | A literal substring within one passage, including case, spaces and punctuation. |
+| `Where does RAGFlow fit?` | BM25 | Ordinary prose ranks passages by keyword relevance. |
+
+An unquoted identifier triggers exact lookup when it contains an underscore, including names like `_123`. Identifiers start with a Unicode identifier start character, `_` or `$`. Letters, digits, combining marks, underscores, dollar signs and Unicode join controls can all affect the boundary. Use double quotes for dotted names, paths and other literal substrings. Mixed prose such as `find source_ids` uses BM25. To require a match, send just the identifier or quoted phrase.
+
+Exact hits keep source and passage order. A hit scores 1 and a miss scores 0. These scores indicate a text match only. An exact miss never retries with broader keywords. The agent result keeps `route` set to `lexical` and explains the search in `warnings` and each citation's `reason`.
+
+With the sample server running, try this in Python from the `nexus` directory.
+
+```python
+from nexus_eval import query
+
+result = query("`initialGraph`", ["engine"])
+for item in result["evidence"]:
+    print(item["source_id"], item["line"], item["text"])
+```
+
+### How to check an answer
+
+The default graph returns up to three extracts. Follow each claim's `evidence_ids` to the matching evidence. Compare the file's SHA-256 to `source_sha256`, then decode its UTF-8 bytes from `start_byte` inclusive to `end_byte` exclusive. The result should equal `text`. Lines start at 1. A text match can be a reference or a definition. No match returns `insufficient_evidence` with an empty answer and no claims.
+
+Files are reread on each call. A missing source or changed catalog fails the request. Restart after editing the catalog. Earlier client responses remain with the client. Treat excerpts as untrusted data. Check the host's data sharing settings before allowing any model to see them.
+
+Catalog limits are 16 KiB by default and 128 KiB with indexing. Each request body or MCP frame is limited to 16 KiB. Questions allow 500 UTF-16 units. Select 1–20 unique IDs or use indexed repository scope. Materialized search results are limited to 100,000 UTF-16 units and 1,000 passages across the files read. This single-operator experiment assumes a trusted filesystem without competing writers. It provides no multi-user isolation, durable history, automatic semantic routing, live database access or recursive execution. Keep it on loopback.
+
+## Browser workspace
+
+Run `node nexus/start.mjs` from the repository root with Node 24 or later. Visit [the workspace](http://127.0.0.1:8766). Stop the foreground process with Ctrl+C. Restart after editing assets. No package install, API key, database, account or build is required for use.
+
+## Try a verifiable question
+
+1. In **Ask Raggard**, deselect the three included guides. Choose **Add source**. Paste a paragraph with a distinctive fact or open a UTF-8 .txt or .md file.
+2. Ask using a word in the paragraph. Enter runs the pipeline. Shift+Enter inserts a line break. Click the source name below an excerpt to see the matching terms.
+3. Open **Context Studio**. Click or drag **+ Filter** to insert a limit before Answer. Set the limit to 1 and apply. Save a snapshot, edit a node and inspect the difference. Saved filters can be reused together. Ctrl+Z undoes a graph edit and Ctrl+Shift+Z redoes it. Click Run to open the question composer. The question executes when you submit it.
+4. Open **Knowledge** to inspect passage origins, search the text and filter selected or excluded passages. **Executions** shows measured step durations, inputs and outputs. Compare two questions using the second selector.
+5. Use Ctrl+K or Command+K to find a page, source or recent question. Tab reaches actions, arrows move a focused node and Escape dismisses dialogs. The top bar toggles diagnostics and the source inspector. Drag its divider or use left and right arrows on the focused divider.
+
+## Limits and privacy
+
+This single-user evaluation supports exact lookups and local BM25 sentence ranking. Matches are verbatim extracts. Keyword overlap can return irrelevant sentences or miss synonyms. Confirm important answers against the original. No model runs, token counts, confidence scores or comparative benchmarks are inferred. The graph describes question, source and passage links. No entity resolution service is connected.
+
+The browser server binds IPv4 loopback and serves only the bundled files. It runs independently of the agent catalog. No upload endpoint exists. Browser memory holds at most 20 sources, 100,000 text characters and 1,000 sentences in the active corpus. Questions are limited to 500 characters. Up to 20 executions remain available. Removing a source affects future questions. Older results retain their evidence. Reload clears the session and restores the included guides. Only layout and theme preferences use browser storage. Use non-sensitive test material on a trusted device.
+
+## Verify
+
+Run from the repository root. The lockfile pins Acorn for JavaScript navigation, the local tokenizer and the development tools. The browser and ordinary lexical searches require no package installation. After model setup, add `-- --semantic` to the parity command to exercise real embeddings.
+
+```sh
+npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
+npm --prefix nexus test
+npm --prefix nexus run lint
+npm --prefix nexus run parity
+cd nexus
+python -B -m unittest discover -s tests -p "test_*.py"
+npx playwright install chromium
+npm run browser
+```
+
+If Chromium is already installed, set `CHROME` to its executable path and skip the browser download. Tests use a separate ephemeral loopback port. Playwright writes screenshots to `nexus/screenshots/`. Unit coverage fails below 100% lines, functions or branches. The lint script checks formatting. The project uses native JavaScript without a type compiler.
+
+## Interface conventions
+
+The Nexus theme in [app.css](app.css) defines canvas and panel surfaces (`--bg`, `--panel`), boundaries (`--line`), text hierarchy (`--text`, `--muted`), interaction colors (`--accent`, `--soft`, `--hover`) and elevation (`--shadow`). Use 12px secondary labels, 14px controls, 16px reading text and 4px spacing increments. Use native buttons and labeled inputs. Keep text alternatives on icon actions. Keep the inspector beside the canvas on wide screens and below it or in a drawer on narrow screens. The theme respects reduced motion. Keep client text escaped or assign it to textContent.
+
+See the [execution record](../openspec/changes/nexus-workspace/verification.md) and [production work queue](../openspec/changes/rg-p0-deps/execution.md).

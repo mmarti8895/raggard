@@ -1,5 +1,117 @@
 # Raggard execution status
 
+## December 19, 2026. Nexus local semantic retrieval
+
+RG-EVAL-NEXUS-SEMANTIC adds [optional local hybrid search](../README.md#search-by-meaning) over private indexed Git catalogs. Operators opt into vectors and callers opt into hybrid ranking. The [verification record](../openspec/changes/nexus-semantic-retrieval/verification.md) covers model integrity, grant checks, keyword fallback and evidence parity. Retrieval quality across languages and representative workloads remains unmeasured.
+
+## December 19, 2026. Nexus repository search
+
+RG-EVAL-NEXUS-SEARCH adds [explicit repository-wide keyword search](../README.md#search-without-picking-files). MCP, HTTP and Python accept `scope: "repository"` on an approved indexed Git catalog. The [verification record](../openspec/changes/nexus-repository-search/verification.md) covers the 21st source, Git integrity, revocation and a 40-file checkout. Exact matches and syntax navigation still require file IDs. Production prerequisites remain open.
+
+## December 19, 2026. Nexus incremental indexing
+
+RG-EVAL-NEXUS-INDEX adds [persistent keyword counts for pinned Git files](../openspec/changes/nexus-incremental-indexing/verification.md). The [operator walkthrough](../README.md#index-a-larger-git-project) built 40 entries, queried one source and reused all 40 on a repeat run. Indexed catalogs allow up to 128 Git files. Queries still require 1–20 explicit IDs. Withdraw active grants before refreshing revoked sources. Release prerequisites remain open.
+
+## December 19, 2026. Nexus repository onboarding
+
+RG-EVAL-NEXUS-ONBOARD adds [operator-reviewed Git catalogs](../openspec/changes/nexus-repository-onboarding/verification.md). An explicit checkout and path selection produce a preview. A full commit and new output path create a grant for MCP, HTTP and Python. All three rejected excluded sources after branch movement.
+
+The owner opened the approval gate for production work and authorized pushes to this repository's working branch for the rest of the project. Release still depends on [empirical prerequisites](../openspec/changes/rg-p0-deps/tasks.md), including native notices, worker isolation and PostgreSQL qualification, and the [release checks](../DEFINITION_OF_DONE.md). No deployment or publication was performed.
+
+## December 19, 2026. Nexus code navigation
+
+RG-EVAL-NEXUS-NAV verified [local syntax navigation](../openspec/changes/nexus-code-navigation/verification.md) for named declarations, direct calls and other bare-name reads in pinned JavaScript and Python files. The three clients agreed on 25 scenarios. Production gates remain unchanged.
+
+## December 19, 2026. Nexus repository lookup
+
+RG-EVAL-NEXUS-GIT verified [commit-pinned lookup](../openspec/changes/nexus-repository-lookup/verification.md) through MCP, HTTP and Python. An approved file retained its original bytes after the branch advanced and the checkout changed. A mixed selection with a missing commit returned no partial results. Production gates remain closed.
+
+## December 18, 2026. Nexus exact lookup
+
+RG-EVAL-NEXUS-EXACT verified [local exact search](../openspec/changes/nexus-exact-lookup/verification.md) through MCP, HTTP, Python and the browser. The sample query `missing_ids` now returns no evidence. Ordinary RAGFlow keyword results are unchanged. Production gate states are unchanged.
+
+## December 18, 2026. Nexus agent evaluation
+
+RG-EVAL-NEXUS-AGENTS verified [local query parity](../openspec/changes/nexus-agent-eval/verification.md) over MCP stdio, HTTP and Python. The read-only prototype uses the existing lexical engine and operator-selected files. No production or Phase 0 gate changes.
+
+## December 18, 2026. PostgreSQL checkpoint recovery
+
+[Checkpoint-39](../docs/phase0/execution/postgres-checkpoint-39/REPORT.md) verified two owners recovered committed state after reconnect. Rolled-back and foreign rows were absent from all three tables for each reader. Task 3.3 remains open for caller authorization, authentication and encrypted transport. Progress remains 6/17.
+
+## December 18, 2026. Pooled role visibility
+
+[Roles-38](../docs/phase0/execution/postgres-roles-38/REPORT.md) observed five checkouts on one backend. Both scoped reads returned the intended row. Unscoped reads returned none before role selection and after commit and rollback. Task 3.3 remains open for authorization, authentication, encrypted transport and checkpoint recovery. Progress remains 6/17.
+
+## December 18, 2026. Native wheel publication signatures
+
+[Native-37](../docs/phase0/execution/native-37/REPORT.md) verifies eight wheel and source publication pairs. Four pairs returned HTTP 404. Task 2.4 remains open for linked build evidence, advisory dispositions and bundle delivery. Progress remains 6/17.
+
+## December 18, 2026. Native source correspondence
+
+[Native-36](../docs/phase0/execution/native-36/REPORT.md) matches 44 Ubuntu and PGDG package records to 36 source versions and 120 verified files. Task 2.4 remains open for wheel build evidence, advisory applicability and final bundle delivery checks. Progress remains 6/17.
+
+## December 18, 2026. Bundled source notices
+
+[Native-35](../docs/phase0/execution/native-35/REPORT.md) reproduces 414 source notice paths with 128 distinct contents. Task 2.4 awaits exact linked build records, final payload and corresponding-source review, and advisory dispositions. Progress remains 6/17.
+
+## December 18, 2026. Isolated native runtime
+
+[Native-34](../docs/phase0/execution/native-34/REPORT.md) verified 49 library loads, including 26 temporary replacements. PostgreSQL mapped 41 inventoried libraries. The bundled notice review covers 104 component records. Pop is historical only. Task 2.4 remains open for advisory applicability, linked build evidence and redistribution obligations. Progress remains 6/17.
+
+## December 18, 2026. Native dependency review
+
+[Native-33](../docs/phase0/execution/native-33/REPORT.md) verifies the current static native inventory and stages 18 replacement archives separately from historical LLVM 17. The corrected wheel notice count is 74 files. No installation or activation occurred. Task 2.4 remains pending on derivative provenance, binary applicability, distribution obligations and runtime evidence. Progress remains 6/17.
+
+## December 18, 2026. Active Python inventory
+
+[Inventory-32](../docs/phase0/execution/postgres-inventory-32/REPORT.md) verifies 60 wheels and 121 dependency edges. Native and vendored review and exact runtime, image and model inputs remain open. OpenSpec rg-p0-deps stays at 6/17.
+
+## December 18, 2026. Runnable local Nexus evaluation
+
+Run `node nexus/start.mjs`. The [verification record](../openspec/changes/nexus-workspace/verification.md) covers client-side extraction, Studio, knowledge exploration and execution history. [Remaining dependency tasks](../openspec/changes/rg-p0-deps/execution.md) retain their production gates. RG-P0-UI and RG-GATE-IMPLEMENT remain pending.
+
+## December 18, 2026. Async index selection
+
+[ADR 0010](../docs/adr/0010-async-hnsw.md) selects direct async HNSW for evaluation. The full matrix remains in place. Task 3.3 stays open at 6/17 pending the remaining PostgreSQL contracts.
+
+## December 18, 2026. PostgreSQL case review
+
+[Dispositions-30](../docs/phase0/execution/postgres-dispositions-30/REPORT.md) maps four driver failures to tested controls. Three direct index cases passed. Direct async flat remains excluded and the separate handoff is experimental. Task 3.3 remains open at 6/17.
+
+## December 18, 2026. Dedicated WSL2 profile
+
+[WSL-29](../docs/phase0/execution/postgres-wsl-29/REPORT.md) supersedes the local preflight blocker below with a separate verified profile. All three preflights passed. Live observations matched 13 driver cases, 128 namespace cases and six interruption checks. Four index cases passed. Direct async flat setup still fails. OpenSpec 3.3 remains pending at 6/17.
+
+## December 18, 2026. PostgreSQL Linux preflight
+
+[WSL-28](../docs/phase0/execution/postgres-wsl-28/REPORT.md) passed 116 offline tests including the 62-test index suite. Both native preflights rejected WSL's interpreter digest. The live matrix and signal checks remain blocked. OpenSpec 3.3 stays pending at 6/17.
+
+## December 18, 2026. PostgreSQL-only storage
+
+[ADR 0009](../docs/adr/0009-postgresql-only.md) supersedes the sqlite-vec distribution work below. [Verification](../docs/phase0/execution/postgres-only-27/REPORT.md) confirmed 60 retained pins and 20 offline PostgreSQL tests. Task 2.3 closed by exclusion, with no license clearance. Progress is 6/17. Keep DSPy evaluation separate. Live PostgreSQL qualification and overall dependency acceptance remain pending.
+
+## December 18, 2026. sqlite-vec provenance
+
+[RG-P0-DEPS-SQLITE-PROVENANCE-26](../docs/phase0/execution/sqlite-provenance-26/REPORT.md) records the generator owner's licensing statement and a verified npm attestation for an archive containing identical native bytes. The Python wheel remains outside the signed subject. The distribution hold and task 2.3 remain open at 5/17.
+
+## December 18, 2026. sqlite-vec installable software
+
+[RG-P0-DEPS-SQLITE-INSTALLABLE-25](../docs/phase0/execution/sqlite-installable-25/REPORT.md) records an independent recommendation to hold redistribution. Two native tables matched cited sources. The four proposed notice files passed offline staging. Generated-output rights, native inventory, build provenance, licensing and packaging decisions and actual installer verification remain open. Task 2.3 stays unchecked at 5/17 overall.
+
+## December 18, 2026. DSPy cache coverage
+
+[RG-P0-DEPS-CACHE-24](../docs/phase0/execution/cache-24/REPORT.md) binds all 268 DSPy Python members to historical LM test evidence. Embedding and ColBERT decorators, memory file operations and interpreter storage remain unqualified. Task 3.1 stays open. Product caching and recursion remain disabled. Progress remains 5/17.
+
+## December 17, 2026. Optional PostgreSQL JIT
+
+[RG-P0-LLVM-23](../docs/phase0/execution/llvm-23/REPORT.md) verifies a signed LLVM 19 archive matching the PGDG 16.16 module's declared dependency. Historical LLVM 17 remains unidentified. JIT stays off. Task 2.4 remains open pending native notice, advisory and host evidence. Progress remains 5/17.
+
+## December 17, 2026. PostgreSQL server disposition
+
+[RG-P0-PG-CVE-22](../docs/phase0/execution/postgres-cve-22/REPORT.md) supersedes earlier advisory notes. The signed Ubuntu index identifies the exact historical 16.15 server as affected by CVE-2026-6460. Live evaluation now rejects it and requires the existing PGDG 16.16 profile. OpenSpec 2.2 is resolved by rejection. Progress is 5/17. The Linux native suites, task 3.3, overall dependency acceptance and downstream gates remain pending.
+
+## Historical execution notes
+
 Updated 2026-12-05 America/New_York / UTC. Current phase: **Phase 0 empirical qualification — blocked, not complete.** Architecture approval remains recorded in [the approval record](../docs/phase0/execution/architecture-approval.json). RG-P0-DEPS has additional partial observed evidence. RG-P0-PLATFORM and RG-P0-RUNTIME are dependency-blocked; RG-GATE-IMPLEMENT remains closed.
 
 ## Current owner decisions
@@ -239,3 +351,29 @@ The owner approved [Timing19's exact proposal](../docs/phase0/execution/postgres
 [Budget20](../docs/phase0/execution/postgres-budget-20/REPORT.md) applies the owner-approved candidate managed-only five-second allowance and propagates all eight source pins. Unclosed and historical child modes remain three seconds. A caller check prevents a timed-out managed false pass while preserving original classifiers and existing failure outcomes. All 173 regressions, three preflights and six historical provenance cases pass. The fresh candidate suite matches all 13 expected observations; managed closes and propagates the synthetic error, exits0 untimed in3.153s. SIGTERM143/SIGINT130 cleanup passes without forced kill or fallback.
 
 This supplies the successful normal and SIGINT evidence previously missing for the credential correction under the approved budget. Credentials18 and Timing19 frozen files remain historical snapshots, not current blockers requiring repeat approval. Current state is Budget20; broader task3.3, async-flat and dependency acceptance remain pending. OpenSpec4/17; paid spending$0. No user-local commands were required.
+
+## Supplemental async-flat evaluation resumed, December 13
+
+[AsyncFlat21](../docs/phase0/execution/postgres-asyncflat-21/task.json) begins an additive fifth public-API experiment after independent source and scope review. It will test synchronous schema bootstrap followed by native asynchronous writes/search in the same owned schema. The original four cases, exact direct async-flat finding, selected versions and all controls remain. A compatibility result will not establish upstream endorsement or adoption. One scratch worker owns code/tests; lead integrates; independent security review precedes execution. OpenSpec remains4/17; paid spending$0.
+
+## AsyncFlat21 implementation reviewed; native verification blocked, December 13
+
+The additive fifth fixture is integrated. Independent review reproduced a silent no-op close false pass and prompted public closed-state checks before handoff and positive classification. Synthetic tests pass within the non-socket subset; final full-suite and native qualification remain unverified. The managed terminal now fails before process creation, including pwd. This is an execution-service error, not an approval denial. Only repository persistence and inert synthetic checks used the secondary tool; no selected dependency/native/server execution occurred. [Resume instructions](../docs/phase0/execution/postgres-asyncflat-21/RESUME.md) preserve exact revisions, review and pending commands. OpenSpec remains4/17; no downstream gate opened; paid spending$0.
+
+## RG-P0-PLAN-WIN-01 Windows planning sandbox, December 17
+
+Supports RG-P0-PLAN traceability checks using local Python and Codex CLI. Run `python -I -B scripts/sandbox.py` from Windows PowerShell as described in [README](../README.md). The read-only sandbox ran the planning checker with Python 3.10.11 against disposable LF copies. All 170 requirements and 42 tasks passed validation, and all eight negative cases were rejected. The original checkout remains unchanged by the checker.
+
+Both launcher tests passed. Coverage.py 7.18.0 reported 100% statement and branch coverage with `coverage run --branch --include="scripts/*sandbox.py" -m unittest scripts.test_sandbox` and `coverage report -m --fail-under=100`. This verifies the launcher and planning workflow only. Worker containment, Phase 0 acceptance and AsyncFlat21 remain open.
+
+## RG-P0-DEPS-SQLITE-INSTALLABLE-07, December 17
+
+The owner selected installable software for task 2.3. The [notice checkout checks](../docs/phase0/execution/sqlite-installable-07/REPORT.md) passed under both Git line-ending modes and caught missing and changed files. Generated-output rights, generator identity, native content, license selection and recipient delivery still need evidence. No distribution approval was granted. Task 2.2 lacks an updated Ubuntu disposition. For 3.3 the four AsyncFlat21 Git blobs match the receipt, but Windows lacks the pinned Linux environment. OpenSpec remains 4/17. Paid spending remains $0.
+
+## RG-P0-DEPS-SINGER-08, December 17
+
+The [five resolver checks](../docs/phase0/execution/singer-resolution-08/REPORT.md) confirmed separate Singer 6.9.0 wheel availability and jsonschema compatibility blockers. Keep Singer outside the DSPy 3.5.0 environment. No connector was selected, built or executed. OpenSpec task 3.4 remains pending at 4/17 overall.
+
+## RG-P0-DEPS-DSPY-METADATA-09 and RG-P0-DEPS-LM15-09, December 17
+
+Both declared DSPy 3.5.0 vendor assets now have [static comparisons](../docs/phase0/execution/dspy-metadata-09/REPORT.md). The LiteLLM snapshot and license match. All 81 lm15 files and its license match the pinned fork after the 12 declared patches. Build provenance, complete coverage, runtime controls and other compatibility checks remain open. OpenSpec 3.4 stays pending, 4/17 overall. No paid calls or adoption.

@@ -1,0 +1,443 @@
+{
+  "task": "RG-P0-PG-WSL-29",
+  "environment": {
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8"
+  },
+  "runs": {
+    "driver-live": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/qualify.py",
+        "--profile",
+        "pgdg16-alias",
+        "--native-root",
+        "/home/raggard/pg29/.local/postgresql-16.16/root",
+        "--native-manifest",
+        "eval/manifests/postgresql-pgdg16-alias.json",
+        "--wheel-directory",
+        "/tmp/raggard-pg-profile-03/wheels",
+        "--python-environment",
+        "/tmp/raggard-pg-profile-03/venv",
+        "--evidence-dir",
+        "/tmp/raggard-resume-05/pg-lab/pgdg16-wsl29"
+      ],
+      "exit_code": 0,
+      "seconds": 7.346,
+      "sha256": "fcc2b46455cf7503629979488737024811953745fce30d3464359a4d740f84c5"
+    },
+    "driver-pre": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/qualify.py",
+        "--profile",
+        "pgdg16-alias",
+        "--native-root",
+        "/home/raggard/pg29/.local/postgresql-16.16/root",
+        "--native-manifest",
+        "eval/manifests/postgresql-pgdg16-alias.json",
+        "--wheel-directory",
+        "/tmp/raggard-pg-profile-03/wheels",
+        "--python-environment",
+        "/tmp/raggard-pg-profile-03/venv",
+        "--preflight-only"
+      ],
+      "exit_code": 0,
+      "seconds": 1.395,
+      "sha256": "479b886a0fd95b87842ff2b2c7c298b656d38fa5d27872a27c9c95a28e3dbf4e",
+      "output": {
+        "archive_reader": {
+          "path": "/usr/bin/dpkg-deb",
+          "sha256": "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2"
+        },
+        "base_manifest_sha256": "5c79296af1fb5b0988232a61f7a5c4443edcad3d6f172fbbb676a97a059b516d",
+        "candidate_lock_sha256": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b",
+        "environment_snapshot_sha256": "f81bae270442a91ecd9ae401c0e4e043450b9b2ee0ab9d2ca7a3ebc1b4cb1af6",
+        "native_artifacts": [
+          {
+            "architecture": "amd64",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-16.deb",
+            "bytes": 16488268,
+            "component": "main",
+            "name": "postgresql-16",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "sha256": "5f5d9933de23e7501bb484c8ae6d3bbef787b1fa3692529055b90280443deffa",
+            "version": "16.16-1.pgdg24.04+1"
+          },
+          {
+            "architecture": "amd64",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/postgresql-client-16.deb",
+            "bytes": 1934304,
+            "component": "main",
+            "name": "postgresql-client-16",
+            "repository_path": "pool/main/p/postgresql-16/postgresql-client-16_16.16-1.pgdg24.04+1_amd64.deb",
+            "sha256": "58f55da2cb47892b233c15dd1837b3153ab29f448f5634829d08ed1834c1d805",
+            "version": "16.16-1.pgdg24.04+1"
+          },
+          {
+            "architecture": "amd64",
+            "archive_path": "/tmp/raggard-pg-local-01/packages/libpq5.deb",
+            "bytes": 232060,
+            "component": "16",
+            "name": "libpq5",
+            "repository_path": "pool/16/p/postgresql-16/libpq5_16.16-1.pgdg24.04+1_amd64.deb",
+            "sha256": "56663d1a026fe9f60a5b9fd0cc8a15f812b1d4beedaed6cbe1fca5c568982460",
+            "version": "16.16-1.pgdg24.04+1"
+          }
+        ],
+        "native_manifest_sha256": "dd4d1d83aed591b3ccd1164126fb215437e2d606c4c7a67e1c4c8418ae57f9b3",
+        "native_member_count": 1945,
+        "profile": "pgdg16-alias",
+        "python_file_count": 127,
+        "python_packages": [
+          {
+            "name": "psycopg",
+            "verified_wheel_members": 89,
+            "version": "3.3.9",
+            "wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+          },
+          {
+            "name": "psycopg-pool",
+            "verified_wheel_members": 20,
+            "version": "3.3.3",
+            "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37"
+          },
+          {
+            "name": "typing-extensions",
+            "verified_wheel_members": 4,
+            "version": "4.16.0",
+            "wheel_sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+          }
+        ]
+      }
+    },
+    "driver-sigint": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/test_interruption.py",
+        "--profile",
+        "pgdg16-alias",
+        "--native-root",
+        "/home/raggard/pg29/.local/postgresql-16.16/root",
+        "--native-manifest",
+        "eval/manifests/postgresql-pgdg16-alias.json",
+        "--wheel-directory",
+        "/tmp/raggard-pg-profile-03/wheels",
+        "--python-environment",
+        "/tmp/raggard-pg-profile-03/venv",
+        "--python-executable",
+        "/usr/bin/python3.12",
+        "--evidence-dir",
+        "/tmp/raggard-resume-05/pg-lab/driver29-sigint",
+        "--signal",
+        "SIGINT"
+      ],
+      "exit_code": 0,
+      "seconds": 3.68,
+      "sha256": "bc22f7bf51443e5d04ee7d6e0fc020064cf6ce08bbf18ac316e160e49ffce8e7"
+    },
+    "driver-sigterm": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/test_interruption.py",
+        "--profile",
+        "pgdg16-alias",
+        "--native-root",
+        "/home/raggard/pg29/.local/postgresql-16.16/root",
+        "--native-manifest",
+        "eval/manifests/postgresql-pgdg16-alias.json",
+        "--wheel-directory",
+        "/tmp/raggard-pg-profile-03/wheels",
+        "--python-environment",
+        "/tmp/raggard-pg-profile-03/venv",
+        "--python-executable",
+        "/usr/bin/python3.12",
+        "--evidence-dir",
+        "/tmp/raggard-resume-05/pg-lab/driver29-sigterm",
+        "--signal",
+        "SIGTERM"
+      ],
+      "exit_code": 0,
+      "seconds": 3.609,
+      "sha256": "17ec8ff46406059aa125a30f636253b59cc89a210731738f8c15f53dcaeca45b"
+    },
+    "index-live": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/index.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-live"
+      ],
+      "exit_code": 0,
+      "seconds": 9.45,
+      "sha256": "8d1ba691d8911418451687615cfca4be9cbf418d2d4707c1cbbeea72194a1516"
+    },
+    "index-pre": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/index.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-pre",
+        "--preflight-only"
+      ],
+      "exit_code": 0,
+      "seconds": 3.524,
+      "sha256": "d597a02c3288048b19b3ed4c7408af05863d953f69fb5c641d164a46d77b52fa",
+      "output": {
+        "status": "verified_inputs_only",
+        "tree_digest": "9ebaad03cdea8b90ff12abbe12332a67ae7db0dbf975fb4c616711325f9843f5",
+        "namespace": {
+          "selection_sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7",
+          "snapshot_sha256": "c0a3bc0c3b290c294f9d873d0dcde52e56ca2cd0258bc0497c22e5262ccf1b7d",
+          "wheel_count": 38,
+          "snapshot_members": 1992,
+          "wheel_payload_members": 1567,
+          "generated_bootstrap_execution": false
+        }
+      }
+    },
+    "index-tests": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/test_index.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.49,
+      "sha256": "e894e1f25c77d24bc98c68bf7f54c9105000a555755dda7f0b682f04dd8d8301",
+      "tests": 62
+    },
+    "namespace-live": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/namespace.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-namespace"
+      ],
+      "exit_code": 0,
+      "seconds": 8.75,
+      "sha256": "a128c664afc2b03b331f54390ead5b3365c684f2239c93b8b7061b1a1ba1931d"
+    },
+    "namespace-sigint": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/test_namespace_interruption.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-ns-sigint",
+        "--evidence",
+        "/tmp/raggard-pg-index-14/signal-ns29-sigint",
+        "--signal",
+        "SIGINT"
+      ],
+      "exit_code": 0,
+      "seconds": 4.794,
+      "sha256": "f0bd9de2d7ba800004ddda0ba5c9de69db654d9d36dfbc2870ee98e782f96eed"
+    },
+    "namespace-sigterm": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/test_namespace_interruption.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-ns-sigterm",
+        "--evidence",
+        "/tmp/raggard-pg-index-14/signal-ns29-sigterm",
+        "--signal",
+        "SIGTERM"
+      ],
+      "exit_code": 0,
+      "seconds": 4.822,
+      "sha256": "71e4cc9f125aacdf5a965226abd6d0806ed111e22f58df85878e4a8ed1f10343"
+    },
+    "namespace-tests": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/test_namespace.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.403,
+      "sha256": "b8fef43c857fb73e91d690bd3584b01897c836e3f7a58a5f36bf7dbab2194724",
+      "tests": 21
+    },
+    "ns-pre": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/namespace.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-nspre",
+        "--preflight-only"
+      ],
+      "exit_code": 0,
+      "seconds": 1.797,
+      "sha256": "7650c82634beb0ebfa404081c41dd5f00444eac0f3b0d6a9ee38bf9fb44a778f",
+      "output": {
+        "status": "verified_inputs_only",
+        "namespace": {
+          "selection_sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7",
+          "snapshot_sha256": "c0a3bc0c3b290c294f9d873d0dcde52e56ca2cd0258bc0497c22e5262ccf1b7d",
+          "wheel_count": 38,
+          "snapshot_members": 1992,
+          "wheel_payload_members": 1567,
+          "generated_bootstrap_execution": false
+        }
+      }
+    },
+    "prepare": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/prepare_index.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-prepare"
+      ],
+      "exit_code": 0,
+      "seconds": 8.668,
+      "sha256": "a2db86b5177beea1af13ba0e6e3e8c734a7f8fe02c13fb7a0b93dacb97182aa9",
+      "output": {
+        "candidate_activation": false,
+        "combined_root": "/tmp/raggard-pg-index-13/runtime-prefix",
+        "combined_tree_sha256": "9ebaad03cdea8b90ff12abbe12332a67ae7db0dbf975fb4c616711325f9843f5",
+        "extension_archive_sha256": "8db618ce0d3505fbe81edcbcb6518be0e113bb9ce4f569f934b0101bcba4bfc2",
+        "extension_inventory_sha256": "ec71657eca42d3b8fae0d27ec9f08ec589c1cbad16ee88c7b033dfa52d1e3531",
+        "run": "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-prepare",
+        "status": "prepared_and_verified_data_only"
+      }
+    },
+    "profile-tests": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/test_index_profile.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.183,
+      "sha256": "32b3afc17a6de0e96a6498a401cb31327cca4a074a781e39e552412dd75ddf9f",
+      "tests": 23
+    },
+    "sigint": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/test_index_interruption.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-sigint",
+        "--evidence",
+        "/tmp/raggard-pg-index-14/signal-wsl29-sigint",
+        "--signal",
+        "SIGINT"
+      ],
+      "exit_code": 0,
+      "seconds": 13.095,
+      "sha256": "bf9259a3956a4c6a252cfa059d595e45911eb53c6eacefba9b7939ecd39d7fbd"
+    },
+    "sigterm": {
+      "command": [
+        "/usr/bin/python3.12",
+        "-I",
+        "-B",
+        "-S",
+        "evaluation/dependencies/postgres_controls/test_index_interruption.py",
+        "--run",
+        "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-sigterm",
+        "--evidence",
+        "/tmp/raggard-pg-index-14/signal-wsl29-sigterm",
+        "--signal",
+        "SIGTERM"
+      ],
+      "exit_code": 0,
+      "seconds": 12.873,
+      "sha256": "9214ade6c1b6454ba498cd20413f1fddad2a529ce7a7706d1f6b4ff5051c08b9"
+    }
+  },
+  "observations": {
+    "index": "5119e7752618577f9791536e10928c7b67b7678b58c9df3dc197a4606850cda8",
+    "namespace": "8f529245e3956d0742f6abd8f1c6201fbef54973ea5c44960b87e9281a71b128",
+    "driver": "36b18d41ae010e21dc401a9f8288995e6e6c3832320f3579accba3ffcbc1ff17",
+    "index-sigint": "bf9259a3956a4c6a252cfa059d595e45911eb53c6eacefba9b7939ecd39d7fbd",
+    "namespace-sigint": "f0bd9de2d7ba800004ddda0ba5c9de69db654d9d36dfbc2870ee98e782f96eed",
+    "driver-sigint": "bc22f7bf51443e5d04ee7d6e0fc020064cf6ce08bbf18ac316e160e49ffce8e7",
+    "index-sigterm": "9214ade6c1b6454ba498cd20413f1fddad2a529ce7a7706d1f6b4ff5051c08b9",
+    "namespace-sigterm": "71e4cc9f125aacdf5a965226abd6d0806ed111e22f58df85878e4a8ed1f10343",
+    "driver-sigterm": "17ec8ff46406059aa125a30f636253b59cc89a210731738f8c15f53dcaeca45b"
+  },
+  "index_cases": {
+    "async_flat.case.json": {
+      "sha256": "07a5115f327bc11e44eb5bea9f185ed64440c9caf996a4f0d77dba836b407c1c",
+      "classification": "dependency_finding",
+      "exception": "Invalid index_type for pgvector: flat"
+    },
+    "async_flat_sync_bootstrap.case.json": {
+      "sha256": "2e54e38035d86aa21b701df14e61cd4fd8519e356772b4e405e84c519e24d64d",
+      "classification": "positive",
+      "connections_closed": true,
+      "lifecycle": [
+        "Connection.connect",
+        "PostgresStore.setup",
+        "Connection.close",
+        "AsyncConnection.connect",
+        "AsyncPostgresStore.aput:alpha",
+        "AsyncPostgresStore.aput:beta",
+        "AsyncPostgresStore.aput:gamma",
+        "AsyncPostgresStore.asearch",
+        "AsyncConnection.close"
+      ],
+      "upstream_support": "unverified"
+    },
+    "async_hnsw.case.json": {
+      "sha256": "1ab4e223d03ded5c17d61f5258d5b4a8a658eeb9a8226613570ec139b7454703",
+      "classification": "positive"
+    },
+    "extension-creation.case.json": {
+      "sha256": "80a6b8b77a474cbe22a6b4cc3c91bc40f1cdcb97edff0e3c111193f22503be89",
+      "classification": null
+    },
+    "sync_flat.case.json": {
+      "sha256": "1db4c33cda3704a5485c45ef0366ef0260e813f16264ddd3afa190d76f31dfb3",
+      "classification": "positive"
+    },
+    "sync_hnsw.case.json": {
+      "sha256": "004678b3284c8609e511d73f007058cc12a16d7625846e6b0e2b575880770ee8",
+      "classification": "positive"
+    }
+  }
+}

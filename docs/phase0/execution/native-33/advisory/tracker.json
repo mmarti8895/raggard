@@ -1,0 +1,874 @@
+[
+  {
+    "source": "glibc",
+    "cve": "CVE-2016-20013",
+    "url": "https://ubuntu.com/security/CVE-2016-20013",
+    "observed_utc": "2026-12-18T20:12:59.724036+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-100290",
+    "url": "https://ubuntu.com/security/CVE-2026-100290",
+    "observed_utc": "2026-12-18T20:12:59.725036+00:00",
+    "sha256": "e5da2ecb8a145c591d7f08254fa941715c03f1c1fc4b2f92b8f3c9515ed550c1",
+    "updated": "8 December 2026",
+    "status": "Fixed in 2.39-0ubuntu8.13"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-115819",
+    "url": "https://ubuntu.com/security/CVE-2026-115819",
+    "observed_utc": "2026-12-18T20:12:59.725036+00:00",
+    "sha256": "f1a3d6fee6c5fa9f82f1419a5ae4a3eae3845b965fc82d5577e637ebd45e628e",
+    "updated": "8 December 2026",
+    "status": "Fixed in 2.39-0ubuntu8.13"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-121757",
+    "url": "https://ubuntu.com/security/CVE-2026-121757",
+    "observed_utc": "2026-12-18T20:12:59.725036+00:00",
+    "sha256": "35477d20a16e51487902122c3ae148c13ae25e291dd91652b228ca65181d7c58",
+    "updated": "5 December 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-121758",
+    "url": "https://ubuntu.com/security/CVE-2026-121758",
+    "observed_utc": "2026-12-18T20:13:00.287048+00:00",
+    "sha256": "093aaee09222b8638a00db42d8bd32fffad2c0430e8d59362cddc7d70001e9a2",
+    "updated": "8 December 2026",
+    "status": "Fixed in 2.39-0ubuntu8.13"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-124024",
+    "url": "https://ubuntu.com/security/CVE-2026-124024",
+    "observed_utc": "2026-12-18T20:13:00.559048+00:00",
+    "sha256": "0682134e76edfbd3d6bc57236f3086b373199cddeb707aceffb06f7585763376",
+    "updated": "8 December 2026",
+    "status": "Fixed in 2.39-0ubuntu8.13"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-126765",
+    "url": "https://ubuntu.com/security/CVE-2026-126765",
+    "observed_utc": "2026-12-18T20:13:00.606046+00:00",
+    "sha256": "3fbdbd771b0d792dbbaae2e69fc994996d0dd6deb370c49b68ce868c74778629",
+    "updated": "8 December 2026",
+    "status": "Fixed in 2.39-0ubuntu8.13"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-18374",
+    "url": "https://ubuntu.com/security/CVE-2026-18374",
+    "observed_utc": "2026-12-18T20:13:00.813049+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-84243",
+    "url": "https://ubuntu.com/security/CVE-2026-84243",
+    "observed_utc": "2026-12-18T20:13:01.172048+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-8674",
+    "url": "https://ubuntu.com/security/CVE-2026-8674",
+    "observed_utc": "2026-12-18T20:13:01.599047+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-86805",
+    "url": "https://ubuntu.com/security/CVE-2026-86805",
+    "observed_utc": "2026-12-18T20:13:11.981347+00:00",
+    "sha256": "5af82ecf61d1aa398dc0239fcb1a47af052def0cfee201bffd5a3f8860ab325d",
+    "updated": "13 November 2026",
+    "status": "Fixed in 2.39-0ubuntu8.12"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-95818",
+    "url": "https://ubuntu.com/security/CVE-2026-95818",
+    "observed_utc": "2026-12-18T20:13:12.824122+00:00",
+    "sha256": "b98d6bc743e18a97dbdd9bae85afa9214cc8a2df6b0cf903c6356579e6854598",
+    "updated": "14 November 2026",
+    "status": "Fixed in 2.39-0ubuntu8.12"
+  },
+  {
+    "source": "glibc",
+    "cve": "CVE-2026-97399",
+    "url": "https://ubuntu.com/security/CVE-2026-97399",
+    "observed_utc": "2026-12-18T20:13:12.997021+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "icu",
+    "cve": "CVE-2025-5222",
+    "url": "https://ubuntu.com/security/CVE-2025-5222",
+    "observed_utc": "2026-12-18T20:13:13.386516+00:00",
+    "sha256": "c85a651b3836c61924d2d4314e0cf3c54f09792c0c14c6e4785af359a35b14b0",
+    "updated": "8 December 2026",
+    "status": "Fixed in 74.2-1ubuntu3.2"
+  },
+  {
+    "source": "icu",
+    "cve": "CVE-2026-137326",
+    "url": "https://ubuntu.com/security/CVE-2026-137326",
+    "observed_utc": "2026-12-18T20:13:13.810550+00:00",
+    "sha256": "c5e9ebe6e80712b02cd92ff29fdf83a088accddfac193186bf17ff57cd7e2554",
+    "updated": "2 December 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-107364",
+    "url": "https://ubuntu.com/security/CVE-2026-107364",
+    "observed_utc": "2026-12-18T20:13:13.845552+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-107708",
+    "url": "https://ubuntu.com/security/CVE-2026-107708",
+    "observed_utc": "2026-12-18T20:13:13.909551+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-107778",
+    "url": "https://ubuntu.com/security/CVE-2026-107778",
+    "observed_utc": "2026-12-18T20:13:14.905435+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-107884",
+    "url": "https://ubuntu.com/security/CVE-2026-107884",
+    "observed_utc": "2026-12-18T20:13:25.193600+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112314",
+    "url": "https://ubuntu.com/security/CVE-2026-112314",
+    "observed_utc": "2026-12-18T20:13:26.064600+00:00",
+    "sha256": "6c10b77e81065b03ab73d2636629a169830985ca9d8266f897a4c24181e59943",
+    "updated": "8 December 2026",
+    "status": "Fixed in 1.20.1-6ubuntu2.12"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112315",
+    "url": "https://ubuntu.com/security/CVE-2026-112315",
+    "observed_utc": "2026-12-18T20:13:26.110600+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112316",
+    "url": "https://ubuntu.com/security/CVE-2026-112316",
+    "observed_utc": "2026-12-18T20:13:27.092601+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112317",
+    "url": "https://ubuntu.com/security/CVE-2026-112317",
+    "observed_utc": "2026-12-18T20:13:28.194622+00:00",
+    "sha256": "190a96fe770ef80d2fb045945d5f5bad1087e87a2442c808c3ff0a15d4caf0d3",
+    "updated": "8 December 2026",
+    "status": "Fixed in 1.20.1-6ubuntu2.12"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112318",
+    "url": "https://ubuntu.com/security/CVE-2026-112318",
+    "observed_utc": "2026-12-18T20:13:29.043623+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112319",
+    "url": "https://ubuntu.com/security/CVE-2026-112319",
+    "observed_utc": "2026-12-18T20:13:37.383488+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112320",
+    "url": "https://ubuntu.com/security/CVE-2026-112320",
+    "observed_utc": "2026-12-18T20:13:38.315427+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112321",
+    "url": "https://ubuntu.com/security/CVE-2026-112321",
+    "observed_utc": "2026-12-18T20:13:39.296500+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112322",
+    "url": "https://ubuntu.com/security/CVE-2026-112322",
+    "observed_utc": "2026-12-18T20:13:41.270166+00:00",
+    "sha256": "e051be8e194f4ab18fd6a26558767c3e95362e289b561c4a12d376e404d46ff0",
+    "updated": "8 December 2026",
+    "status": "Fixed in 1.20.1-6ubuntu2.12"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-112323",
+    "url": "https://ubuntu.com/security/CVE-2026-112323",
+    "observed_utc": "2026-12-18T20:13:42.065996+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-118380",
+    "url": "https://ubuntu.com/security/CVE-2026-118380",
+    "observed_utc": "2026-12-18T20:13:49.580813+00:00",
+    "sha256": "aadd00dbe17d37894c82a04ade0755fba64bc0a08a1b38b32218a3ad8d386e7f",
+    "updated": "16 December 2026",
+    "status": "Fixed in 1.20.1-6ubuntu2.12"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-119079",
+    "url": "https://ubuntu.com/security/CVE-2026-119079",
+    "observed_utc": "2026-12-18T20:13:50.475814+00:00",
+    "sha256": "1f9384fb340b3b23eaa24a11ef06d390bf90768db4613fc878701e72ab297fdc",
+    "updated": "8 December 2026",
+    "status": "Fixed in 1.20.1-6ubuntu2.12"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-71199",
+    "url": "https://ubuntu.com/security/CVE-2026-71199",
+    "observed_utc": "2026-12-18T20:13:50.530813+00:00",
+    "sha256": "d0faf58709eaf5d504a068e7e5d14b9fccd5a7a47d53a035e6feb0bd7d1e577e",
+    "updated": "16 December 2026",
+    "status": "Fixed in 1.20.1-6ubuntu2.12"
+  },
+  {
+    "source": "krb5",
+    "cve": "CVE-2026-71200",
+    "url": "https://ubuntu.com/security/CVE-2026-71200",
+    "observed_utc": "2026-12-18T20:13:51.296813+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-11979",
+    "url": "https://ubuntu.com/security/CVE-2026-11979",
+    "observed_utc": "2026-12-18T20:13:51.416814+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137067",
+    "url": "https://ubuntu.com/security/CVE-2026-137067",
+    "observed_utc": "2026-12-18T20:13:51.495816+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137068",
+    "url": "https://ubuntu.com/security/CVE-2026-137068",
+    "observed_utc": "2026-12-18T20:13:54.270847+00:00",
+    "sha256": "18edc4b4ed6c1bff69b410b8aebf946c716df978bf7ab364051a590c1b7a7ce5",
+    "updated": "2 December 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137069",
+    "url": "https://ubuntu.com/security/CVE-2026-137069",
+    "observed_utc": "2026-12-18T20:14:00.556595+00:00",
+    "sha256": "7490a6cbad53f75f939dc20a16e3895285997a44cb6ed954929bc2725dd99a73",
+    "updated": "2 December 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137072",
+    "url": "https://ubuntu.com/security/CVE-2026-137072",
+    "observed_utc": "2026-12-18T20:14:03.496663+00:00",
+    "sha256": "ad06512192243fa1f94a847bf8324603d3e0fd026f42f48d0b44b16eda3f1662",
+    "updated": "2 December 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137073",
+    "url": "https://ubuntu.com/security/CVE-2026-137073",
+    "observed_utc": "2026-12-18T20:14:03.622033+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137074",
+    "url": "https://ubuntu.com/security/CVE-2026-137074",
+    "observed_utc": "2026-12-18T20:14:03.701033+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137075",
+    "url": "https://ubuntu.com/security/CVE-2026-137075",
+    "observed_utc": "2026-12-18T20:14:04.298030+00:00",
+    "sha256": "b09864511902bd3d02057607a7452da63e8a2d8304c41503ce55e65c660c118d",
+    "updated": "2 December 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "libxml2",
+    "cve": "CVE-2026-137082",
+    "url": "https://ubuntu.com/security/CVE-2026-137082",
+    "observed_utc": "2026-12-18T20:14:04.830034+00:00",
+    "sha256": "ea701bf59dbdc7233c5dc0e6bf1fc60ce5a7a6380c49a9b40798a14d87f45aa9",
+    "updated": "2 December 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "libxslt",
+    "cve": "CVE-2025-10911",
+    "url": "https://ubuntu.com/security/CVE-2025-10911",
+    "observed_utc": "2026-12-18T20:14:05.905118+00:00",
+    "sha256": "5e537e5b4ba73e4c961aa520cf9e6ae62dcf2f56740671dcd642a4140862f977",
+    "updated": "22 October 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "libxslt",
+    "cve": "CVE-2025-11731",
+    "url": "https://ubuntu.com/security/CVE-2025-11731",
+    "observed_utc": "2026-12-18T20:14:06.670116+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "libxslt",
+    "cve": "CVE-2025-7425",
+    "url": "https://ubuntu.com/security/CVE-2025-7425",
+    "observed_utc": "2026-12-18T20:14:10.017153+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "libzstd",
+    "cve": "CVE-2026-124851",
+    "url": "https://ubuntu.com/security/CVE-2026-124851",
+    "observed_utc": "2026-12-18T20:14:15.844660+00:00",
+    "sha256": "632040c8ddc925af53badd67f377eafe61cc2a035b017a9445d73fad44ed7891",
+    "updated": "8 December 2026",
+    "status": "Fixed in 1.5.5+dfsg2-2ubuntu0.1"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-107493",
+    "url": "https://ubuntu.com/security/CVE-2026-107493",
+    "observed_utc": "2026-12-18T20:14:15.907660+00:00",
+    "sha256": "6e95cde89595fcecfbe55567cb90994bf1a8a92542d132d087df3f10f17792fc",
+    "updated": "5 December 2026",
+    "status": "Fixed in 3.0.13-0ubuntu3.18"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-107496",
+    "url": "https://ubuntu.com/security/CVE-2026-107496",
+    "observed_utc": "2026-12-18T20:14:16.369662+00:00",
+    "sha256": "bb4bcdaaa0b164dc81afea518a319a174f81a433e0438999e80027582753d36e",
+    "updated": "4 December 2026",
+    "status": "Fixed in 3.0.13-0ubuntu3.18"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-120665",
+    "url": "https://ubuntu.com/security/CVE-2026-120665",
+    "observed_utc": "2026-12-18T20:14:16.474661+00:00",
+    "sha256": "50c6f8b48fe8303bb8e680d180b5c0ca26049fe234b951c5a8a940675241e922",
+    "updated": "9 December 2026",
+    "status": "Not affected"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-120666",
+    "url": "https://ubuntu.com/security/CVE-2026-120666",
+    "observed_utc": "2026-12-18T20:14:17.189661+00:00",
+    "sha256": "65f42b06e18b7921ad276c905a3b7fbdac704432e5ceaf9cc221a821700537ac",
+    "updated": "9 December 2026",
+    "status": "Vulnerable work in progress in 3.0.13-0ubuntu3.19~surge1"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-121481",
+    "url": "https://ubuntu.com/security/CVE-2026-121481",
+    "observed_utc": "2026-12-18T20:14:17.360661+00:00",
+    "sha256": "8738073cc609d86948b6855321e75a6a6aeca220ad1ced82054fc5cc262792d9",
+    "updated": "25 November 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-121482",
+    "url": "https://ubuntu.com/security/CVE-2026-121482",
+    "observed_utc": "2026-12-18T20:14:17.757661+00:00",
+    "sha256": "5e1b94d9d6eb4f8542e2fb87c639a79f21a5cf61b967f32112cb190f1303e3f3",
+    "updated": "5 December 2026",
+    "status": "Fixed in 3.0.13-0ubuntu3.18"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-35190",
+    "url": "https://ubuntu.com/security/CVE-2026-35190",
+    "observed_utc": "2026-12-18T20:14:17.911662+00:00",
+    "sha256": "f8adf3093625d20b164c4aa9f0d3d3fb2a79a3ed04cb95729866a43b33db1a15",
+    "updated": "18 November 2026",
+    "status": "Not affected"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-84785",
+    "url": "https://ubuntu.com/security/CVE-2026-84785",
+    "observed_utc": "2026-12-18T20:14:18.425660+00:00",
+    "sha256": "76a7e997dba9a8f57169904b089d024fe59d3a18262660905be3c7867da04bbd",
+    "updated": "9 December 2026",
+    "status": "Not affected"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-84786",
+    "url": "https://ubuntu.com/security/CVE-2026-84786",
+    "observed_utc": "2026-12-18T20:14:18.733660+00:00",
+    "sha256": "38f8e1d3aef7d52fe6979f242b4e46adaf6e7ed7a705a8c26f5d31687a649e35",
+    "updated": "9 December 2026",
+    "status": "Fixed in 3.0.13-0ubuntu3.18"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-88822",
+    "url": "https://ubuntu.com/security/CVE-2026-88822",
+    "observed_utc": "2026-12-18T20:14:18.865661+00:00",
+    "sha256": "63c1697e399e601050c9167ba03daa4cae59e1f7443ef0d3a0fd1cadef8ae525",
+    "updated": "18 November 2026",
+    "status": "Not affected"
+  },
+  {
+    "source": "openssl",
+    "cve": "CVE-2026-95690",
+    "url": "https://ubuntu.com/security/CVE-2026-95690",
+    "observed_utc": "2026-12-18T20:14:19.136661+00:00",
+    "sha256": "06cf822da47747b066d6cc0f245cb022db5457d523f3ad926c6b3739769d12ef",
+    "updated": "25 November 2026",
+    "status": "Vulnerable, fix deferred"
+  },
+  {
+    "source": "pam",
+    "cve": "CVE-2024-10041",
+    "url": "https://ubuntu.com/security/CVE-2024-10041",
+    "observed_utc": "2026-12-18T20:14:19.301662+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116303",
+    "url": "https://ubuntu.com/security/CVE-2026-116303",
+    "observed_utc": "2026-12-18T20:14:19.717661+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116304",
+    "url": "https://ubuntu.com/security/CVE-2026-116304",
+    "observed_utc": "2026-12-18T20:14:19.951661+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116306",
+    "url": "https://ubuntu.com/security/CVE-2026-116306",
+    "observed_utc": "2026-12-18T20:14:22.235134+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116307",
+    "url": "https://ubuntu.com/security/CVE-2026-116307",
+    "observed_utc": "2026-12-18T20:14:31.509257+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116308",
+    "url": "https://ubuntu.com/security/CVE-2026-116308",
+    "observed_utc": "2026-12-18T20:14:31.929260+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116309",
+    "url": "https://ubuntu.com/security/CVE-2026-116309",
+    "observed_utc": "2026-12-18T20:14:32.161258+00:00",
+    "sha256": "04373d6310c61dd21b60d4cf0c314a499c7a1605ebf5be64068ce80df10b3c9e",
+    "updated": "8 December 2026",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116310",
+    "url": "https://ubuntu.com/security/CVE-2026-116310",
+    "observed_utc": "2026-12-18T20:14:32.984257+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116311",
+    "url": "https://ubuntu.com/security/CVE-2026-116311",
+    "observed_utc": "2026-12-18T20:14:34.428288+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116312",
+    "url": "https://ubuntu.com/security/CVE-2026-116312",
+    "observed_utc": "2026-12-18T20:14:43.695582+00:00",
+    "sha256": "22895e48779a1472762a5e935ba85007465fb03c7a0b762a8b4c291442853e6a",
+    "updated": "8 December 2026",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116313",
+    "url": "https://ubuntu.com/security/CVE-2026-116313",
+    "observed_utc": "2026-12-18T20:14:44.131351+00:00",
+    "sha256": "9e18f1b56c153f243e5cda289c80a998c2708fca4d72802e07e505fc7caa0517",
+    "updated": "8 December 2026",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116314",
+    "url": "https://ubuntu.com/security/CVE-2026-116314",
+    "observed_utc": "2026-12-18T20:14:45.175354+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116315",
+    "url": "https://ubuntu.com/security/CVE-2026-116315",
+    "observed_utc": "2026-12-18T20:14:45.627354+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116316",
+    "url": "https://ubuntu.com/security/CVE-2026-116316",
+    "observed_utc": "2026-12-18T20:14:46.639952+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116317",
+    "url": "https://ubuntu.com/security/CVE-2026-116317",
+    "observed_utc": "2026-12-18T20:14:54.297980+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116318",
+    "url": "https://ubuntu.com/security/CVE-2026-116318",
+    "observed_utc": "2026-12-18T20:14:57.389360+00:00",
+    "sha256": "e77f5b60c2bac6c1d108005913a3b1cff5893765a9b9f3466affcc8867d0fcf0",
+    "updated": "8 December 2026",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116319",
+    "url": "https://ubuntu.com/security/CVE-2026-116319",
+    "observed_utc": "2026-12-18T20:14:57.839888+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116320",
+    "url": "https://ubuntu.com/security/CVE-2026-116320",
+    "observed_utc": "2026-12-18T20:14:58.841547+00:00",
+    "sha256": "bc01b645c2f25af3ded12da9147c6fbff2c791b546356692d1b9a9f80f1ea5a8",
+    "updated": "8 December 2026",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116321",
+    "url": "https://ubuntu.com/security/CVE-2026-116321",
+    "observed_utc": "2026-12-18T20:15:06.511186+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116322",
+    "url": "https://ubuntu.com/security/CVE-2026-116322",
+    "observed_utc": "2026-12-18T20:15:06.699187+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116323",
+    "url": "https://ubuntu.com/security/CVE-2026-116323",
+    "observed_utc": "2026-12-18T20:15:08.660187+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116325",
+    "url": "https://ubuntu.com/security/CVE-2026-116325",
+    "observed_utc": "2026-12-18T20:15:10.033187+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116326",
+    "url": "https://ubuntu.com/security/CVE-2026-116326",
+    "observed_utc": "2026-12-18T20:15:18.742739+00:00",
+    "sha256": "20b0e940654c40ff5e2f1a4dd617dc2925c048818e73272de37a0e70aa599f16",
+    "updated": "8 December 2026",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116327",
+    "url": "https://ubuntu.com/security/CVE-2026-116327",
+    "observed_utc": "2026-12-18T20:15:18.898819+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116328",
+    "url": "https://ubuntu.com/security/CVE-2026-116328",
+    "observed_utc": "2026-12-18T20:15:19.553812+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116329",
+    "url": "https://ubuntu.com/security/CVE-2026-116329",
+    "observed_utc": "2026-12-18T20:15:20.860665+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116330",
+    "url": "https://ubuntu.com/security/CVE-2026-116330",
+    "observed_utc": "2026-12-18T20:15:22.251125+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116331",
+    "url": "https://ubuntu.com/security/CVE-2026-116331",
+    "observed_utc": "2026-12-18T20:15:31.107638+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116332",
+    "url": "https://ubuntu.com/security/CVE-2026-116332",
+    "observed_utc": "2026-12-18T20:15:31.746637+00:00",
+    "sha256": "300149101d18862489795f1594cbc09989b07545f8fed6c3caa362e87a36ba57",
+    "updated": "8 December 2026",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116333",
+    "url": "https://ubuntu.com/security/CVE-2026-116333",
+    "observed_utc": "2026-12-18T20:15:32.586638+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116335",
+    "url": "https://ubuntu.com/security/CVE-2026-116335",
+    "observed_utc": "2026-12-18T20:15:33.070637+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-116336",
+    "url": "https://ubuntu.com/security/CVE-2026-116336",
+    "observed_utc": "2026-12-18T20:15:34.452640+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120139",
+    "url": "https://ubuntu.com/security/CVE-2026-120139",
+    "observed_utc": "2026-12-18T20:15:43.308113+00:00",
+    "sha256": "62f551510bd6d5eba8efa8514e488345601841ec07bcb9415489a65fb26168e3",
+    "updated": "8 December 2026",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120141",
+    "url": "https://ubuntu.com/security/CVE-2026-120141",
+    "observed_utc": "2026-12-18T20:15:44.142835+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120142",
+    "url": "https://ubuntu.com/security/CVE-2026-120142",
+    "observed_utc": "2026-12-18T20:15:44.791832+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120143",
+    "url": "https://ubuntu.com/security/CVE-2026-120143",
+    "observed_utc": "2026-12-18T20:15:45.275833+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120144",
+    "url": "https://ubuntu.com/security/CVE-2026-120144",
+    "observed_utc": "2026-12-18T20:15:46.665431+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120145",
+    "url": "https://ubuntu.com/security/CVE-2026-120145",
+    "observed_utc": "2026-12-18T20:15:56.362530+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120146",
+    "url": "https://ubuntu.com/security/CVE-2026-120146",
+    "observed_utc": "2026-12-18T20:15:56.999531+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120147",
+    "url": "https://ubuntu.com/security/CVE-2026-120147",
+    "observed_utc": "2026-12-18T20:15:57.500038+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120148",
+    "url": "https://ubuntu.com/security/CVE-2026-120148",
+    "observed_utc": "2026-12-18T20:15:58.859057+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120149",
+    "url": "https://ubuntu.com/security/CVE-2026-120149",
+    "observed_utc": "2026-12-18T20:16:08.569132+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120150",
+    "url": "https://ubuntu.com/security/CVE-2026-120150",
+    "observed_utc": "2026-12-18T20:16:09.207135+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120151",
+    "url": "https://ubuntu.com/security/CVE-2026-120151",
+    "observed_utc": "2026-12-18T20:16:09.722133+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120152",
+    "url": "https://ubuntu.com/security/CVE-2026-120152",
+    "observed_utc": "2026-12-18T20:16:11.046159+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120153",
+    "url": "https://ubuntu.com/security/CVE-2026-120153",
+    "observed_utc": "2026-12-18T20:16:20.812289+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-120154",
+    "url": "https://ubuntu.com/security/CVE-2026-120154",
+    "observed_utc": "2026-12-18T20:16:21.420289+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-14661",
+    "url": "https://ubuntu.com/security/CVE-2026-14661",
+    "observed_utc": "2026-12-18T20:16:21.933291+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-16237",
+    "url": "https://ubuntu.com/security/CVE-2026-16237",
+    "observed_utc": "2026-12-18T20:16:23.231291+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-16240",
+    "url": "https://ubuntu.com/security/CVE-2026-16240",
+    "observed_utc": "2026-12-18T20:16:33.004320+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-18447",
+    "url": "https://ubuntu.com/security/CVE-2026-18447",
+    "observed_utc": "2026-12-18T20:16:33.628323+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-6460",
+    "url": "https://ubuntu.com/security/CVE-2026-6460",
+    "observed_utc": "2026-12-18T20:16:34.143323+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  },
+  {
+    "source": "postgresql-16",
+    "cve": "CVE-2026-6467",
+    "url": "https://ubuntu.com/security/CVE-2026-6467",
+    "observed_utc": "2026-12-18T20:16:35.434321+00:00",
+    "sha256": "455b2cd72ddadfc7a91d81e14f634b33fa4df11180adbd2e90f7addb8ee14323",
+    "updated": "9 December 2026",
+    "status": "Fixed in 16.16-0ubuntu0.24.04.1"
+  },
+  {
+    "source": "util-linux",
+    "cve": "CVE-2026-76642",
+    "url": "https://ubuntu.com/security/CVE-2026-76642",
+    "observed_utc": "2026-12-18T20:16:36.308320+00:00",
+    "sha256": "e52c3fb32f0cccbab004cb783c3324dbe7195145db1afaca5177b618cb9acc18",
+    "updated": "9 December 2026",
+    "status": "Fixed in 2.39.3-9ubuntu6.7"
+  },
+  {
+    "source": "util-linux",
+    "cve": "CVE-2026-78410",
+    "url": "https://ubuntu.com/security/CVE-2026-78410",
+    "observed_utc": "2026-12-18T20:16:36.823323+00:00",
+    "gap": "TimeoutError The read operation timed out"
+  }
+]

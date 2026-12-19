@@ -1,0 +1,206 @@
+[
+  {
+    "wheel": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "url": "https://pypi.org/integrity/cffi/2.1.1/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance",
+    "http_status": 404
+  },
+  {
+    "wheel": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "url": "https://pypi.org/integrity/charset-normalizer/3.5.3/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl/provenance",
+    "http_status": 200,
+    "response_sha256": "3a5445dd7e80a7d47d65f6543496ca122442923c92085bdc6f18be1c9b2c3987",
+    "subjects": [
+      {
+        "name": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+        "digest": {
+          "sha256": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6"
+        }
+      }
+    ],
+    "publishers": [
+      {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "jawah/charset_normalizer",
+        "workflow": "cd.yml"
+      }
+    ],
+    "signature_verified": false
+  },
+  {
+    "wheel": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+    "url": "https://pypi.org/integrity/cryptography/51.0.1/cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl/provenance",
+    "http_status": 200,
+    "response_sha256": "4f59b730a2c5852408eac730dabac79b94f1ad7ab1b08fd1497cd0f2d5819ee2",
+    "subjects": [
+      {
+        "name": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+        "digest": {
+          "sha256": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54"
+        }
+      }
+    ],
+    "publishers": [
+      {
+        "environment": null,
+        "kind": "GitHub",
+        "repository": "pyca/cryptography",
+        "workflow": "pypi-publish.yml"
+      }
+    ],
+    "signature_verified": false
+  },
+  {
+    "wheel": "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "url": "https://pypi.org/integrity/orjson/3.13.0/orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl/provenance",
+    "http_status": 200,
+    "response_sha256": "e89641cdacaffde1acc2d8d6c2875b1efcc5457f3fe4912527286316b2a6dda4",
+    "subjects": [
+      {
+        "name": "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "digest": {
+          "sha256": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641"
+        }
+      }
+    ],
+    "publishers": [
+      {
+        "environment": null,
+        "kind": "GitHub",
+        "repository": "ijl/orjson",
+        "workflow": "artifact.yaml"
+      }
+    ],
+    "signature_verified": false
+  },
+  {
+    "wheel": "ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "url": "https://pypi.org/integrity/ormsgpack/1.13.1/ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance",
+    "http_status": 200,
+    "response_sha256": "673a1f27facb3049a64ebe85a015be0e50cdd52ddeb2a155633264b93c9636db",
+    "subjects": [
+      {
+        "name": "ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "digest": {
+          "sha256": "f817950f3c268af028bcd764a7d9c7c9743f358d00f34ea0962a9dbfee3b3889"
+        }
+      }
+    ],
+    "publishers": [
+      {
+        "environment": null,
+        "kind": "GitHub",
+        "repository": "ormsgpack/ormsgpack",
+        "workflow": "release.yml"
+      }
+    ],
+    "signature_verified": false
+  },
+  {
+    "wheel": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "url": "https://pypi.org/integrity/pydantic-core/2.50.5/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance",
+    "http_status": 404
+  },
+  {
+    "wheel": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "url": "https://pypi.org/integrity/pyyaml/6.0.4/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+    "http_status": 404
+  },
+  {
+    "wheel": "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "url": "https://pypi.org/integrity/rpds-py/2026.9.1/rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl/provenance",
+    "http_status": 200,
+    "response_sha256": "a1d7404743e9dbc3bb35cda8921cfc69128d24440d2d24146f998e45a1dbed0b",
+    "subjects": [
+      {
+        "name": "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "digest": {
+          "sha256": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab"
+        }
+      }
+    ],
+    "publishers": [
+      {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "crate-py/rpds",
+        "workflow": "CI.yml"
+      }
+    ],
+    "signature_verified": false
+  },
+  {
+    "wheel": "uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "url": "https://pypi.org/integrity/uuid-utils/0.20.0/uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance",
+    "http_status": 200,
+    "response_sha256": "0edc13e2f8e14c4dff36048206f1a988ac55dcf29df73ce489961657711e7950",
+    "subjects": [
+      {
+        "name": "uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "digest": {
+          "sha256": "ffa0842a682f65b565befbfcf792b7b029edfb3cffaeb8dc382c458f49980591"
+        }
+      }
+    ],
+    "publishers": [
+      {
+        "environment": null,
+        "kind": "GitHub",
+        "repository": "aminalaee/uuid-utils",
+        "workflow": "ci.yml"
+      }
+    ],
+    "signature_verified": false
+  },
+  {
+    "wheel": "websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "url": "https://pypi.org/integrity/websockets/17.4/websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl/provenance",
+    "http_status": 200,
+    "response_sha256": "dddf0124646c8415b413fb9425926b285d37cb9ad5bcb0cb83c33d5f590f7741",
+    "subjects": [
+      {
+        "name": "websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+        "digest": {
+          "sha256": "9ae1429ee9e52b139167ed0169757806a27ed7307e942e8c62037a9184e9843b"
+        }
+      }
+    ],
+    "publishers": [
+      {
+        "environment": null,
+        "kind": "GitHub",
+        "repository": "python-websockets/websockets",
+        "workflow": "release.yml"
+      }
+    ],
+    "signature_verified": false
+  },
+  {
+    "wheel": "xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "url": "https://pypi.org/integrity/xxhash/4.1.0/xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+    "http_status": 200,
+    "response_sha256": "2e6941ae49f2c56d4b6bb55c3a0621590e9e374ac88191edcff9baaddc3c21d1",
+    "subjects": [
+      {
+        "name": "xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "digest": {
+          "sha256": "34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac"
+        }
+      }
+    ],
+    "publishers": [
+      {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "ifduyue/python-xxhash",
+        "workflow": "build.yml"
+      }
+    ],
+    "signature_verified": false
+  },
+  {
+    "wheel": "zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "url": "https://pypi.org/integrity/zstandard/0.26.0/zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance",
+    "http_status": 404
+  }
+]

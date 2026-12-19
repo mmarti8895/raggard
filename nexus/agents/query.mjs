@@ -1,0 +1,272 @@
+import { realpathSync, statSync } from "node:fs";
+import { resolve, dirname } from "node:path";
+import { isDeepStrictEqual } from "node:util";
+import {
+  initialGraph,
+  isSymbol,
+  limits,
+  run,
+  rankRepository,
+  repositoryKeywords,
+  keywordCounts,
+  passages,
+} from "../engine.mjs";
+import { openGitFile, verifyGitIndex } from "./git.mjs";
+import { read, readSnapshot, indexedLimits, digest } from "./keywords.mjs";
+import { navigate, roles } from "./navigation.mjs";
+import { openVectors } from "./vectors.mjs";
+
+export const catalogBytes = 16384;
+export const identifier = (value) =>
+  typeof value === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(value);
+const object = (value) =>
+  value !== null && typeof value === "object" && !Array.isArray(value);
+const invalid = (message) => Object.assign(new Error(message), { status: 422 });
+const unavailable = () =>
+  Object.assign(new Error("Source unavailable."), { status: 404 });
+
+function openSource(base, entry) {
+  if (object(entry)) {
+    const load = openGitFile(base, entry);
+    return {
+      load,
+      git: { commit: entry.commit.toLowerCase(), path: entry.path },
+    };
+  }
+  if (typeof entry !== "string" || !entry.trim())
+    throw Error("Invalid source path.");
+  const location = resolve(base, entry);
+  if (!statSync(location).isFile()) throw Error("Expected a regular file.");
+  const target = realpathSync(location);
+  return {
+    load() {
+      if (realpathSync(location) !== target) throw unavailable();
+      return read(target, limits.characters * 4);
+    },
+  };
+}
+
+function optionalIndex(path, config) {
+  try {
+    return readSnapshot(path, config).records;
+  } catch {
+    return new Map();
+  }
+}
+
+function selection(body, indexed) {
+  if (!object(body) || typeof body.query !== "string")
+    throw invalid("Expected a query and source selection.");
+  if (Object.hasOwn(body, "scope")) {
+    const hybrid = Object.hasOwn(body, "mode");
+    if (
+      body.scope !== "repository" ||
+      (hybrid && body.mode !== "hybrid") ||
+      Object.keys(body).length !== (hybrid ? 3 : 2)
+    )
+      throw invalid(
+        "Use scope repository with a keyword query and optional hybrid mode.",
+      );
+    if (!indexed)
+      throw invalid("Repository search requires an indexed Git catalog.");
+    try {
+      return { keywords: repositoryKeywords(body.query), hybrid };
+    } catch (error) {
+      throw invalid(error.message);
+    }
+  }
+  const { source_ids: ids } = body;
+  if (
+    Object.keys(body).some(
+      (key) => !["query", "source_ids", "navigation"].includes(key),
+    ) ||
+    !Array.isArray(ids)
+  )
+    throw invalid("Expected query, source_ids and optional navigation.");
+  const navigation = Object.hasOwn(body, "navigation");
+  if (
+    navigation &&
+    (!roles.includes(body.navigation) ||
+      body.query.length > limits.question ||
+      !isSymbol(body.query))
+  )
+    throw invalid("Provide a bare identifier and a valid navigation role.");
+  if (
+    !ids.length ||
+    ids.length > limits.documents ||
+    !ids.every(identifier) ||
+    new Set(ids).size !== ids.length
+  )
+    throw invalid("Select 1 to 20 unique source IDs.");
+  return { ids, navigation };
+}
+
+function verifiedPassages(matches, docs, counts) {
+  const rows = matches.length ? passages(docs, limits.documents) : [];
+  const evidence = matches.map((match) => {
+    const { name, start } = match;
+    const row = rows.find((r) => r.name === name && r.start === start);
+    if (
+      !row ||
+      !isDeepStrictEqual(keywordCounts(row.text), counts.get(name)[start])
+    )
+      throw unavailable();
+    return { ...match, text: row.text };
+  });
+  return {
+    strategy: "bm25",
+    evidence,
+    answer: evidence.map((row) => row.text).join("\n"),
+  };
+}
+
+export function openCatalog(path) {
+  const original = read(path, indexedLimits.catalogBytes);
+  const config = JSON.parse(original);
+  const indexed = object(config) && Object.hasOwn(config, "keywordIndex");
+  if (
+    !object(config) ||
+    !identifier(config.principal) ||
+    !object(config.sources) ||
+    Object.keys(config).length !== (indexed ? 3 : 2) ||
+    (indexed
+      ? typeof config.keywordIndex !== "string" ||
+        !/^[a-f0-9]{64}$/.test(config.keywordIndex)
+      : Buffer.byteLength(original) > catalogBytes)
+  )
+    throw Error("Expected a principal and sources.");
+  const entries = Object.entries(config.sources);
+  const maxFiles = indexed ? indexedLimits.files : limits.documents;
+  if (!entries.length || entries.length > maxFiles)
+    throw Error("Configure 1 to " + maxFiles + " sources.");
+  const catalog = new Map();
+  for (const [id, entry] of entries) {
+    if (!identifier(id)) throw Error("Invalid source ID.");
+    if (indexed && !object(entry))
+      throw Error("Indexing requires pinned Git sources.");
+    catalog.set(id, openSource(dirname(path), entry));
+  }
+  const index = indexed ? optionalIndex(path, config) : new Map();
+  let vectors;
+  function current() {
+    try {
+      return read(path, indexedLimits.catalogBytes) === original;
+    } catch {
+      return false;
+    }
+  }
+
+  function query(body) {
+    const { ids, navigation, keywords, hybrid } = selection(body, indexed);
+    const sources = new Map();
+    const deadline = performance.now() + 4000;
+    if (!current()) throw unavailable();
+    const counts = new Map();
+    let matches, fuse;
+    try {
+      if (keywords) {
+        verifyGitIndex(dirname(path), config.sources, index, deadline);
+        if (hybrid) {
+          try {
+            vectors ??= openVectors(index);
+            fuse = vectors(body.query);
+          } catch {
+            // Only optional inference can degrade. Git and evidence checks stay mandatory.
+            fuse = undefined;
+          }
+        }
+        matches = rankRepository(catalog.keys(), index, keywords, fuse);
+      }
+      const selected = ids ?? new Set(matches.map((row) => row.name));
+      for (const name of selected) {
+        const source = catalog.get(name);
+        if (!source) throw unavailable();
+        const text = source.load(deadline);
+        const sha256 = digest(text);
+        const cached = index.get(name);
+        if (cached?.sha256 === sha256) counts.set(name, cached.counts);
+        else if (keywords) throw unavailable();
+        sources.set(name, {
+          name,
+          text,
+          sha256,
+          git: source.git,
+        });
+      }
+    } catch {
+      throw unavailable();
+    }
+    let result;
+    try {
+      const docs = [...sources.values()];
+      result = matches
+        ? verifiedPassages(matches, docs, counts)
+        : navigation
+          ? navigate(docs, body.query, body.navigation, deadline)
+          : run(
+              initialGraph(),
+              docs,
+              body.query,
+              ({ name, start }) => counts.get(name)?.[start],
+            );
+    } catch (error) {
+      if (error.status === 404) throw error;
+      throw invalid(error.message);
+    }
+    const evidence = result.evidence
+      .filter((row) => row.selected)
+      .map(({ name, text, start, reason }, index) => {
+        const { text: source, git, sha256 } = sources.get(name);
+        const before = source.slice(0, start);
+        const offset = Buffer.byteLength(before);
+        const citation = {
+          id: "e" + (index + 1),
+          source_id: name,
+          source_sha256: sha256,
+          line: before.split("\n").length,
+          start_byte: offset,
+          end_byte: offset + Buffer.byteLength(text),
+          text,
+          reason,
+        };
+        if (git) {
+          citation.git = { ...git };
+          if (result.symbol) citation.git.symbol = result.symbol;
+          if (navigation) citation.git.role = body.navigation;
+        }
+        return citation;
+      });
+    const matchType = fuse
+      ? "hybrid"
+      : result.strategy === "bm25"
+        ? "keyword"
+        : "exact " + result.strategy;
+    const fallback =
+      hybrid && !fuse
+        ? "Semantic search unavailable. Used keyword search. "
+        : "";
+    if (!current() || (keywords && performance.now() >= deadline))
+      throw unavailable();
+    return {
+      schema_version: "nexus-eval/1",
+      route: navigation ? "code_navigation" : fuse ? "hybrid" : "lexical",
+      status: evidence.length ? "complete" : "insufficient_evidence",
+      answer: result.answer,
+      claims: evidence.map(({ id, text }) => ({ text, evidence_ids: [id] })),
+      evidence,
+      warnings: [
+        result.warning ??
+          fallback +
+            (evidence.length
+              ? `Verbatim ${matchType} matches. Relevance and factual accuracy are unverified.`
+              : `No ${matchType} match in the selected sources.`),
+      ],
+    };
+  }
+  return {
+    sourceIds: [...catalog.keys()],
+    query,
+    current,
+    repository: indexed && index.size === catalog.size,
+  };
+}

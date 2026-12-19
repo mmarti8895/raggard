@@ -4,7 +4,142 @@ Raggard is a project to help AI assistants find and use the right information fr
 
 Think of it as a research assistant that knows where to look, checks what it is allowed to read, and shows its work.
 
-**Current status: early development and evaluation.** This repository contains the project plans, design decisions, evaluation tools and test evidence. It does not yet contain a finished application ready to install and use. The capabilities described below are planned; see [current progress and blockers](tasks/STATUS.md) for verified results.
+## Run Raggard Nexus
+
+Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.
+
+### Run your first search
+
+Use Node.js 24 or newer from the repository root. Install the locked packages once. The example searches the project's requirements for RAGFlow. Each result shows a file label, a line number and a short preview. Open [PRD.md](PRD.md) at that line to check it.
+
+```sh
+npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
+node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs'; const result=openCatalog('nexus/example.json').query({query:'RAGFlow',source_ids:['requirements']}); console.table(result.evidence.map(({source_id,line,text})=>({source_id,line,text:text.slice(0,72)})))"
+```
+
+A **catalog** is a list of files a client may read. The example uses [a small catalog](nexus/example.json) that reads the latest files on disk. A **pinned catalog** reads a particular Git commit, so a later edit can't silently change the answer.
+
+### Choose how to use Nexus
+
+| Component | What it does | How to run it from the repository root |
+| --- | --- | --- |
+| Browser | Try searches and inspect passages visually. It has its own temporary files. | `node nexus/start.mjs` then open [localhost](http://127.0.0.1:8766). |
+| Git onboarding | Review files to share with an agent. This preview writes nothing. | `node nexus/onboard.mjs --repo . --include nexus/agents --exclude nexus/agents/http.mjs` |
+| MCP | Lets a compatible coding assistant call the `context_query` tool. The process waits for messages from the client. | `node nexus/stdio.mjs nexus/example.json` or [configure a host](nexus/README.md#mcp-over-stdio). |
+| HTTP | Runs a private local search endpoint for scripts and applications. | [Set a temporary token](nexus/README.md#http-and-python), then run `node nexus/http.mjs nexus/example.json 8767` from the root with that token. |
+| Python | Sends a question to the running HTTP server. | In a shell with the same token, run `python -B -c "from nexus.nexus_eval import query; print(query('RAGFlow', ['requirements'])['answer'])"`. |
+| Integration check | Creates temporary files and compares the answers from MCP, HTTP and Python. It stops its servers when finished. | `npm --prefix nexus run parity` with Git and Python 3.10+ installed. |
+
+### Index a larger Git project
+
+An **index** saves word counts so Nexus can reuse work when files stay the same. Git still supplies the text you see. Use a trusted local checkout and a private folder. The index can reveal words in your files. Only use material approved for indexing.
+
+In PowerShell, preview the committed files under `nexus`. Review the list before continuing. Replace `.` with a checkout root and `nexus` with a folder inside it to try another project.
+
+```powershell
+$scope = @('--repo', '.', '--include', 'nexus', '--indexed')
+$preview = node nexus/onboard.mjs @scope | ConvertFrom-Json
+$preview.commit
+$preview.sources | Format-Table id, path
+$preview.index
+```
+
+Write a new catalog and its companion `.keywords` file. The example then searches only the Git reader for the word `deadline`. It prints the original text, file path and line numbers. No server needs to be running.
+
+```powershell
+$catalog = Join-Path $HOME 'nexus-v1.json'
+node nexus/onboard.mjs @scope --commit $preview.commit --output $catalog
+$id = ($preview.sources | Where-Object path -eq 'nexus/agents/git.mjs').id
+node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs'; const result=openCatalog(process.argv[1]).query({query:'deadline',source_ids:[process.argv[2]]}); for(const hit of result.evidence) console.log(hit.git.path,hit.line,hit.text)" "$catalog" "$id"
+```
+
+After a new commit, preview the changes and review the paths again. `built` counts new or changed files, `reused` counts unchanged files, and `removed` counts files that left the selection. With no changes, expect zero builds.
+
+```powershell
+$next = node nexus/onboard.mjs @scope --reuse $catalog | ConvertFrom-Json
+$next.sources | Format-Table id, path
+$next.index
+```
+
+After review, write to a fresh path and point your client at that catalog.
+
+```powershell
+$updated = Join-Path $HOME 'nexus-v2.json'
+node nexus/onboard.mjs @scope --reuse $catalog --commit $next.commit --output $updated
+```
+
+Creating another catalog leaves previous grants active. **To revoke access, stop clients and withdraw the active catalog first.** See [refresh and revocation](nexus/README.md#refresh-and-revocation) for the exact steps and limits.
+
+### Search without picking files
+
+If you know the topic but don't know where to look, use `scope: "repository"`. Nexus ranks passages across **up to 128 approved Git files** and checks the top three against the original commit. It only searches files in the indexed catalog. Uncommitted edits and excluded files stay outside the search.
+
+With the `$catalog` you created above, run this from the project root. Look for the file path, line number and matching text.
+
+```powershell
+node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs'; const r=openCatalog(process.argv[1]).query({query:'deadline',scope:'repository'}); console.log(r.status); for(const hit of r.evidence) console.log(hit.git.path,hit.line,hit.text)" "$catalog"
+```
+
+To ask the same question from an agent, start MCP with `node nexus/stdio.mjs "$catalog"` and call `context_query` with the following arguments. The local HTTP endpoint accepts the same JSON.
+
+```json
+{"query":"deadline","scope":"repository"}
+```
+
+For an exact phrase, identifier or function definition, select **1–20 source IDs** instead. Use one selector per request. See [repository search from MCP, HTTP and Python](nexus/README.md#search-the-indexed-repository) for examples and troubleshooting.
+
+### Search by meaning
+
+Hybrid search looks for related wording alongside exact words. For example, the included test finds “Vehicle repairs” when you ask for “automobile repair”. It returns original passages you can check. The small English model can miss matches or suggest unrelated passages.
+
+After installing the locked packages above, run these commands from the repository root. Setup downloads about 31 MB from Hugging Face and verifies the files. Searches run locally. The optional test uses Git and Python 3.10+ to compare all three interfaces.
+
+```powershell
+node nexus/setup-model.mjs
+npm --prefix nexus run parity -- --semantic
+```
+
+To try your own search, preview the committed files first. Only include files approved for both keyword and vector indexing.
+
+```powershell
+$semanticScope = @('--repo', '.', '--include', 'nexus/agents', '--indexed', '--semantic')
+$plan = node nexus/onboard.mjs @semanticScope | ConvertFrom-Json
+$plan.sources | Format-Table id, path
+```
+
+After reviewing the list, save to a new private path. Keep both generated files outside Git. This example prints the route, warnings and source lines without starting a server.
+
+```powershell
+$semanticCatalog = Join-Path $HOME 'nexus-semantic-v1.json'
+node nexus/onboard.mjs @semanticScope --commit $plan.commit --output $semanticCatalog
+node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs'; const r=openCatalog(process.argv[1]).query({query:'deadline',scope:'repository',mode:'hybrid'}); console.log(r.route,r.warnings); for(const hit of r.evidence) console.log(hit.git.path,hit.line,hit.text,hit.reason)" "$semanticCatalog"
+```
+
+Look for `hybrid`. If you see `lexical`, check the warning. Omit `mode` for regular keyword search. See [hybrid search in MCP, HTTP and Python](nexus/README.md#local-hybrid-search) for client commands, storage and refresh instructions.
+
+### Find definitions and exact phrases
+
+[Navigate JavaScript and Python](nexus/README.md#navigate-code) to find named declarations, direct calls or other name reads in approved Git files. For example, the navigation catalog can locate both the definition of `planSearch` and the line where the engine calls it. No database or model is required.
+
+Try a [case-sensitive lookup](nexus/README.md#choose-a-search) with the sample catalog. This query finds the declaration of `initialGraph` in the current engine and returns the original passage with a file digest and byte range.
+
+```json
+{"query":"`initialGraph`","source_ids":["engine"]}
+```
+
+To reproduce a lookup after the branch changes, use the [commit-pinned Git example](nexus/README.md#query-a-file-at-a-git-commit). The operator grants individual files at specific commits. Each Git citation identifies the commit, relative path and original source bytes.
+
+### Optional browser workspace
+
+With Node.js 24 or later, run this command from the repository root.
+
+```sh
+node nexus/start.mjs
+```
+
+Open [Raggard Nexus](http://127.0.0.1:8766). Try a suggested question or add a text file. Inspect the source passages, edit the pipeline and compare runs. The local evaluation uses keyword-ranked extracts. It requires no account, package installation or external model. Reloading clears your work.
+
+See the [workspace guide and tests](nexus/README.md) and [current progress and blockers](tasks/STATUS.md). The production platform described below is still in development.
 
 ## Why build Raggard?
 
@@ -64,6 +199,30 @@ The architecture direction is approved. Work is currently focused on evaluating 
 The next steps are to finish that evaluation, compare candidate platforms and workflow approaches, and obtain approval to begin production implementation. Development can then build up from a small working source-to-answer path to the connection manager, specialists and workflows.
 
 There is no application quick-start command yet. Technical contributors can follow the [development instructions](AGENTS.md) and [evaluation guide](evaluation/dependencies/README.md). The latest completed work, blockers and resume order are kept in [tasks/STATUS.md](tasks/STATUS.md).
+
+## PostgreSQL evaluation
+
+Prefer [HNSW for asynchronous pgvector evaluation](docs/adr/0010-async-hnsw.md). Direct async flat setup fails on the pinned adapter. The evaluation profile has no automatic fallback.
+
+For the local Ubuntu 24.04 WSL2 host, use the [WSL qualification guide](evaluation/dependencies/postgres_controls/WSL.md). The [live results](docs/phase0/execution/postgres-wsl-29/REPORT.md) include a direct async flat-index setup failure.
+
+Raggard uses PostgreSQL for application storage and checkpoints. Use the [PostgreSQL-only evaluation profile](evaluation/dependencies/README.md) for dependency checks. SQLite and sqlite-vec are excluded. The [selection decision](docs/adr/0009-postgresql-only.md) keeps DSPy comparison work separate.
+
+The retained Ubuntu PostgreSQL 16.15 server is affected by CVE-2026-6460. Do not start it. Live evaluation requires the [pinned PGDG 16.16 profile](evaluation/dependencies/postgres_controls/README.md). The [package review](docs/phase0/execution/postgres-cve-22/REPORT.md) covers this CVE only.
+
+## Run the planning sandbox on Windows
+
+From the repository root in a regular PowerShell window with Python and the Codex CLI (`codex.cmd`) on PATH, run
+
+```powershell
+python -I -B scripts/sandbox.py
+```
+
+The launcher copies only the planning inputs and checker to a temporary directory, restores LF line endings there for manifest checks, and runs the checker with Codex's Windows read-only policy. It removes the copy on exit. The expected result is eight rejected mutations and a final PASS. Windows can reject nested sandbox launches with `CreateRestrictedToken failed: 87`. Use a regular terminal outside the existing sandbox in that case.
+
+Use this for trusted project checks only. The copy does not restrict what host files the process can read. The 60-second timeout applies to the launcher and may leave child processes running. Production worker isolation and dependency experiments remain separate.
+
+Run the launcher's unit tests with `python -B -m unittest scripts.test_sandbox`.
 
 ## Explore the project
 

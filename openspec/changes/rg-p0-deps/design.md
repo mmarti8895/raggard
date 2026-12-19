@@ -14,6 +14,22 @@ Production implementation, platform comparisons, runtime adoption, security waiv
 
 ## Decisions
 
+### PostgreSQL-only storage selection, December 18, 2026
+
+The owner selected PostgreSQL instead of SQLite. [ADR 0009](../../../docs/adr/0009-postgresql-only.md) supersedes 2.3's original objective of resolving sqlite-vec distribution obligations for a selected wheel. Verify exclusion of the SQLite adapter and its dependencies from the active lock and retain independent evidence. The historical redistribution hold remains in force. Keep the required DSPy comparison separate and retain its safety gates. The historical 71-component inventory is not the current profile.
+
+### Asynchronous index selection, December 18, 2026
+
+For task 3.3 prefer the direct async HNSW case under [ADR 0010](../../../docs/adr/0010-async-hnsw.md). Preserve all five cases and the direct flat failure. This selection grants no performance or production approval.
+
+### Isolated native qualification
+
+On December 18 the owner authorized isolated preparation and verification of replacement Ubuntu archives for task 2.4. Keep the installed versions and all active qualification inputs unchanged. [Native-33](../../../docs/phase0/execution/native-33/REPORT.md) records the approved scope.
+
+The owner subsequently authorized PostgreSQL and regression tests in a separate temporary runtime using the verified replacements. Preserve the installed packages and WSL-29 inputs. Exclude superseded Pop binaries from the active Ubuntu profile and retain their unresolved provenance in the historical record. This decision grants no installation or distribution approval.
+
+Review the owner's intended installer as a bundle of Python wheels, PostgreSQL, pgvector and supporting libraries. Account for redistribution of each component.
+
 ### Preserve the canonical task system
 
 Use this OpenSpec checklist as a view of RG-P0-DEPS. Keep tasks/backlog.yaml, tasks/STATUS.md and the traceability ledger authoritative. A checked OpenSpec artifact means the document exists, not that dependency acceptance passed. Replacing the approved task graph would discard its gates and evidence links.
@@ -28,7 +44,7 @@ For new evaluation code, define the data and contracts, assess affected componen
 
 ### Preserve unresolved security decisions
 
-The exact PostgreSQL CVE-2026-6460 disposition remains unresolved in [disposition evidence](../../../docs/phase0/execution/resume-05/native-disposition-06/REPORT.md). Missing patch-name strings do not prove patch absence. A shared source package does not prove the same vulnerability affects each binary. Require authoritative disposition or reviewed fix-to-artifact provenance before closure.
+The [initial disposition](../../../docs/phase0/execution/resume-05/native-disposition-06/REPORT.md) was unresolved. [CVE-22](../../../docs/phase0/execution/postgres-cve-22/REPORT.md) subsequently established that the retained Ubuntu PostgreSQL 16.15 server is affected by CVE-2026-6460. Keep it rejected. A shared source package does not prove the same vulnerability affects each binary. Require authoritative disposition or reviewed fix-to-artifact provenance before closure.
 
 DiskCache reachability and production containment remain unqualified. The [serialized-key host rejection](../../../docs/phase0/execution/resume-05/cache-keys-host-block.json) prohibits treating that unexecuted experiment as passed. Do not route the rejected work through another tool. Keep optional recursion and product caching disabled until their existing gates pass.
 

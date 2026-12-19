@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/home/raggard/pg29/evaluation/dependencies/postgres_controls/namespace.py",
+    "--run",
+    "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-ns-sigterm"
+  ],
+  "entry_sha256": "b19271ff59c918fe9ce78959aab071d246c81d4136b9fb44ccf3349260efe60c",
+  "signal_number": 15,
+  "signal_sent": true,
+  "forced_kill": false,
+  "fallback_cleanup": false,
+  "passed": true,
+  "parent_pid": 2042,
+  "owned_postmaster": {
+    "pid": 2080,
+    "start_ticks": "36130",
+    "executable": "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/postgresql/16/bin/postgres",
+    "data": "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-ns-sigterm/data",
+    "socket": "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-ns-sigterm/socket",
+    "port": 55436
+  },
+  "matrix_child": {
+    "pid": 2088,
+    "start_ticks": "36140"
+  },
+  "exit_code": 143,
+  "parent_status": "interrupted",
+  "interruption_signal": 15,
+  "parent_cleanup_passed": true,
+  "child_termination_recorded": true,
+  "child_group_absent": true,
+  "owned_process_absent": true,
+  "matrix_child_absent": true,
+  "pidfile_absent": true,
+  "socket_absent": true
+}

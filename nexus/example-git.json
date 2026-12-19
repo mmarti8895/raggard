@@ -1,0 +1,10 @@
+{
+  "principal": "local-reader",
+  "sources": {
+    "pinned-engine": {
+      "repository": "..",
+      "commit": "12a5e91dc3f34b56d7917c6049dd7ce832b67e6b",
+      "path": "nexus/engine.mjs"
+    }
+  }
+}

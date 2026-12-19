@@ -17,7 +17,6 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).parent
-SOURCE_ROOT = ROOT if (ROOT/'index_profile.py').exists() else Path('/home/mars/Desktop/projects/raggard/evaluation/dependencies/postgres_controls')
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -27,9 +26,9 @@ def load(name, path):
     return module
 
 n = load('index_under_test', ROOT / 'index.py')
-FIXTURE_PATH=SOURCE_ROOT.parent/'test_postgres_index.py'
+FIXTURE_PATH=ROOT.parent/'test_postgres_index.py'
 f = load('index_fixture_under_test', FIXTURE_PATH)
-o = load('index_observer_under_test', SOURCE_ROOT / 'test_index_interruption.py')
+o = load('index_observer_under_test', ROOT / 'test_index_interruption.py')
 
 
 def state(kind='flat', adverse=False):
@@ -140,29 +139,44 @@ class FixtureChecks(unittest.TestCase):
 
 
 class PublicFlowChecks(unittest.TestCase):
-    def test_all_four_public_calls_continue_after_exact_async_finding(self):
-        events=[];saved=[];connections=[]
+    def exercise(self,fault=None):
+        events=[];saved=[];connections=[];schemas={}
+        prefix='rgidx_0123456789ab_';fifth=prefix+'async_flat_sync_bootstrap'
         class Conn:
-            def __init__(self):self.schema=None;self.writes=0;connections.append(self)
+            asynchronous=False
+            def __init__(self):
+                self.schema=None;self.writes=0;self.closed=False;self.pid=len(connections)+10;connections.append(self)
+                events.append(('connect',self.pid,self.asynchronous))
             @classmethod
             def connect(cls,*args,**kwargs):return cls()
-            def close(self):events.append(('close',self.schema))
+            def close(self):
+                if fault=='bootstrap_close' and self.schema==fifth and not self.asynchronous:raise ValueError('injected bootstrap close failure')
+                if self.schema==fifth and (fault=='bootstrap_noop_close' and not self.asynchronous or fault=='runtime_noop_close' and self.asynchronous):return
+                self.closed=True;events.append(('close',self.pid,self.schema))
         class AsyncConn(Conn):
+            asynchronous=True
             @classmethod
             async def connect(cls,*args,**kwargs):return cls()
-            async def close(self):events.append(('close',self.schema))
+            async def close(self):super().close()
         class Store:
-            def __init__(self,conn,*,index):self.conn=conn;self.index=index
-            def setup(self):events.append(('setup',self.conn.schema))
+            def __init__(self,conn,*,index):
+                self.conn=conn;self.index=index
+                events.append(('construct',conn.pid,conn.schema,type(self).__name__))
+            def setup(self):
+                events.append(('setup',self.conn.pid,self.conn.schema))
+                if fault=='bootstrap_setup' and self.conn.schema==fifth:raise ValueError('injected bootstrap setup failure')
+                schemas[self.conn.schema]['setup']=True
             def put(self,namespace,key,value):
-                self.assert_config();self.index['embed']([value['text']]);self.conn.writes+=1
-                events.append(('put',self.conn.schema,key))
+                self.assert_config();assert namespace==('synthetic','index13') and value=={'text':key}
+                if fault=='runtime_put' and self.conn.schema==fifth:raise ValueError('injected runtime put failure')
+                self.index['embed']([value['text']]);self.conn.writes+=1;schemas[self.conn.schema]['writes']+=1
+                events.append(('put',self.conn.pid,self.conn.schema,key))
             def assert_config(self):
                 assert self.index['dims']==3 and self.index['fields']==['text'] and self.index['distance_type']=='cosine'
-                assert self.index['ann_index_config']=={'kind':self.conn.schema.split('_')[-1],'vector_type':'vector'}
+                assert self.index['ann_index_config']=={'kind':self.conn.schema.removeprefix(prefix).split('_')[1],'vector_type':'vector'}
             def search(self,namespace,*,query,limit):
                 self.index['embed']([query]);assert limit==3
-                events.append(('search',self.conn.schema))
+                events.append(('search',self.conn.pid,self.conn.schema))
                 return [SimpleNamespace(key='alpha',namespace=('synthetic','index13'),value={'text':'alpha'},score=1.)]
         class AsyncStore(Store):
             async def setup(self):
@@ -175,24 +189,125 @@ class PublicFlowChecks(unittest.TestCase):
             def format(self,*args):return (self.value,args)
         async def query(conn,statement,params=None):
             if isinstance(statement,tuple):
-                if statement[0].startswith('CREATE SCHEMA'):conn.schema=statement[1][0]
+                if statement[0].startswith('CREATE SCHEMA'):
+                    schema=statement[1][0];assert schema not in schemas
+                    schemas[schema]={'setup':False,'writes':0}
+                    events.append(('create_schema',conn.pid,schema))
+                elif statement[0].startswith('SET search_path'):
+                    conn.schema=statement[1][0];assert conn.schema in schemas
                 return []
-            return [{'schema':conn.schema,'vector_oid':5,'expected_oid':5,'search_path':conn.schema+', rgidx_0123456789ab_ext'}]
+            events.append(('resolution',conn.pid,conn.schema))
+            result={'schema':conn.schema,'vector_oid':5,'expected_oid':5,'search_path':conn.schema+', '+prefix+'ext'}
+            if conn.schema==fifth and conn.asynchronous:
+                if fault=='schema':result['schema']='public'
+                if fault=='search_path':result['search_path']='public'
+                if fault=='vector_oid':result.update(vector_oid=9,expected_oid=9)
+            return [result]
         async def current_state(conn,schema,sql):
-            result=state(schema.split('_')[-1],conn.writes==0);old=result['schema'];result['schema']=schema
+            assert schemas[schema]['setup']
+            result=state(schema.removeprefix(prefix).split('_')[1],schemas[schema]['writes']==0);result['schema']=schema
             for row in result['tables']+result['indexes']:row['schema']=schema
+            if schema==fifth and conn.asynchronous:
+                if fault=='handoff_oid' or fault=='runtime_oid' and conn.writes:
+                    result['tables'][0]['oid']=999
+                if fault=='handoff_migration':result['vector_migrations']=[0,1,2]
+            events.append(('state',conn.pid,schema,schemas[schema]['writes']))
             return result
-        async def identity(*args):return {'process':{'pid':1,'start_ticks':'2','uid':os.getuid(),'ppid':3,'executable':'inert'}}
-        async def extension(*args):return {}
-        async def inventory(*args):return []
+        async def identity(conn,ctx,sql,stage):
+            events.append(('identity',conn.pid,conn.schema,stage))
+            pid=conn.pid
+            if conn.schema==fifth and stage.startswith('after'):
+                if fault=='bootstrap_backend' and not conn.asynchronous or fault=='runtime_backend' and conn.asynchronous:pid+=100
+            return {'process':{'pid':pid,'start_ticks':'2','uid':os.getuid(),'ppid':3,'executable':'inert'}}
+        async def extension(conn,ctx):
+            events.append(('extension',conn.pid,conn.schema))
+            return {'extension':{'oid':6 if fault=='extension' and conn.schema==fifth and conn.asynchronous else 5}}
+        async def inventory(conn,ctx,completed):
+            events.append(('inventory',conn.pid,tuple(completed)))
+            assert set(schemas)=={prefix+case for case in completed}
+            return [{'schema':schema,'name':table} for schema in schemas for table in f.TABLES]
         error={'type':'ValueError','message':'Invalid index_type for pgvector: flat','frames':[{'file':'/synthetic/site/langgraph/store/postgres/aio.py','line':285,'function':'setup','migration':2,'index_type':'flat'}]}
-        ctx={'prefix':'rgidx_0123456789ab_','extension_schema':'rgidx_0123456789ab_ext','site':'/synthetic/site','dsn':'inert','record':lambda name,value:saved.append(copy.deepcopy(value))}
+        ctx={'prefix':prefix,'extension_schema':prefix+'ext','site':'/synthetic/site','dsn':'inert','record':lambda name,value:saved.append(copy.deepcopy(value))}
+        caught=None;result=None
         with patch.object(f,'query',query),patch.object(f,'state_of',current_state),patch.object(f,'connection_identity',identity),patch.object(f,'check_extension',extension),patch.object(f,'inventory',inventory),patch.object(f,'error_record',return_value=error):
-            result=asyncio.run(f.cases(ctx,SimpleNamespace(Connection=Conn,AsyncConnection=AsyncConn),SimpleNamespace(SQL=SQL,Identifier=lambda x:x),None,Store,AsyncStore))
-        self.assertEqual([r['classification'] for r in result],['positive','positive','dependency_finding','positive'])
-        self.assertEqual([c.writes for c in connections],[3,3,0,3])
-        self.assertEqual(sum(e[0]=='close' for e in events),4)
-        self.assertEqual([r['case'] for r in result],list(f.CASES))
+            try:result=asyncio.run(f.cases(ctx,SimpleNamespace(Connection=Conn,AsyncConnection=AsyncConn),SimpleNamespace(SQL=SQL,Identifier=lambda x:x),None,Store,AsyncStore))
+            except ValueError as exc:caught=exc
+        return SimpleNamespace(result=result,error=caught,events=events,saved=saved,connections=connections,fifth=fifth)
+
+    def test_original_four_outcomes_and_additive_fifth_public_lifecycle(self):
+        observed=self.exercise();self.assertIsNone(observed.error)
+        expected=['sync_flat','sync_hnsw','async_flat','async_hnsw','async_flat_sync_bootstrap']
+        self.assertEqual([r['case'] for r in observed.result],expected)
+        self.assertEqual([r['classification'] for r in observed.result],['positive','positive','dependency_finding','positive','positive'])
+        self.assertEqual([c.writes for c in observed.connections],[3,3,0,3,0,3])
+        self.assertTrue(all(c.closed for c in observed.connections))
+        fifth=observed.result[-1];bootstrap,runtime=observed.connections[-2:]
+        self.assertFalse(bootstrap.asynchronous);self.assertTrue(runtime.asynchronous)
+        self.assertIs(fifth['bootstrap']['connection_closed'],True)
+        self.assertIs(fifth['connection_closed'],True)
+        events=observed.events
+        self.assertLess(events.index(('close',bootstrap.pid,observed.fifth)),events.index(('connect',runtime.pid,True)))
+        self.assertEqual([e for e in events if e[0]=='setup' and e[2]==observed.fifth],[('setup',bootstrap.pid,observed.fifth)])
+        for conn in (bootstrap,runtime):
+            self.assertEqual(sum(e[0]=='resolution' and e[1]==conn.pid for e in events),1)
+            self.assertEqual(sum(e[0]=='extension' and e[1]==conn.pid for e in events),1)
+            self.assertEqual(sum(e[0]=='identity' and e[1]==conn.pid for e in events),2)
+        self.assertEqual(fifth['bootstrap']['state'],fifth['setup_state'])
+        self.assertEqual(fifth['bootstrap']['state']['tables'],fifth['state']['tables'])
+        self.assertEqual(fifth['bootstrap']['state']['vector_migrations'],[0,1])
+        self.assertEqual(fifth['embedding_calls'],[['alpha'],['beta'],['gamma'],['query-nearest']])
+        self.assertEqual(len(fifth['inventory']),20)
+        self.assertEqual(fifth['setup_adapter'],'PostgresStore.setup')
+        self.assertEqual(fifth['runtime_adapter'],'AsyncPostgresStore.aput/asearch')
+        self.assertEqual(fifth['upstream_support'],'unverified')
+        self.assertIn('Upstream support unverified',fifth['lifecycle_caveat'])
+        self.assertEqual(fifth['lifecycle'],['Connection.connect','PostgresStore.setup','Connection.close','AsyncConnection.connect',
+                                           'AsyncPostgresStore.aput:alpha','AsyncPostgresStore.aput:beta','AsyncPostgresStore.aput:gamma',
+                                           'AsyncPostgresStore.asearch','AsyncConnection.close'])
+        self.assertEqual(observed.saved[-1]['lifecycle'],fifth['lifecycle'])
+
+    def test_handoff_mismatches_fail_closed_and_close_owned_connections(self):
+        for fault in ('schema','search_path','vector_oid','extension','handoff_oid','handoff_migration','runtime_oid'):
+            with self.subTest(fault=fault):
+                observed=self.exercise(fault)
+                self.assertIsInstance(observed.error,ValueError)
+                self.assertEqual(len(observed.connections),6)
+                if fault!='runtime_oid':self.assertEqual(observed.connections[-1].writes,0)
+                self.assertTrue(all(c.closed for c in observed.connections))
+                self.assertFalse(any(r.get('classification')=='positive' and r['case']=='async_flat_sync_bootstrap' for r in observed.saved))
+
+    def test_bootstrap_runtime_errors_and_backend_changes_close_connections(self):
+        for fault,count in [('bootstrap_setup',5),('bootstrap_backend',5),('runtime_put',6),('runtime_backend',6)]:
+            with self.subTest(fault=fault):
+                observed=self.exercise(fault)
+                self.assertIsInstance(observed.error,ValueError)
+                self.assertEqual(len(observed.connections),count)
+                self.assertTrue(all(c.closed for c in observed.connections))
+
+    def test_failed_sync_close_prevents_async_runtime_open(self):
+        observed=self.exercise('bootstrap_close')
+        self.assertIsInstance(observed.error,ValueError)
+        self.assertEqual(len(observed.connections),5)
+        self.assertFalse(observed.connections[-1].asynchronous)
+        self.assertFalse(observed.connections[-1].closed)
+        self.assertEqual(observed.connections[-1].writes,0)
+
+    def test_noop_close_cannot_open_runtime_or_record_positive(self):
+        for fault,count in [('bootstrap_noop_close',5),('runtime_noop_close',6)]:
+            with self.subTest(fault=fault):
+                observed=self.exercise(fault)
+                self.assertIsInstance(observed.error,ValueError)
+                self.assertEqual(len(observed.connections),count)
+                self.assertFalse(observed.connections[-1].closed)
+                self.assertFalse(any(r.get('classification')=='positive' and r['case']=='async_flat_sync_bootstrap' for r in observed.saved))
+
+    def test_entry_requires_all_five_without_waiving_original_finding(self):
+        names=['sync_flat','sync_hnsw','async_flat','async_hnsw','async_flat_sync_bootstrap']
+        cases=[{'case':name,'classification':'dependency_finding' if name=='async_flat' else 'positive'} for name in names]
+        good={'cases':cases,'extension_creation':{'passed':True}}
+        n.accept_observations(good)
+        for bad in (cases[:-1],cases[1:],list(reversed(cases)),[{**c,'classification':'positive'} for c in cases]):
+            with self.assertRaises(ValueError):n.accept_observations({**good,'cases':bad})
 
 class CredentialChecks(unittest.TestCase):
     def inert_context(self):
@@ -222,7 +337,7 @@ class CredentialChecks(unittest.TestCase):
     def test_actual_case_child_dsn_includes_nonempty_synthetic_password(self):
         run,proof,ns,expected=self.inert_context();captured=[];contexts=[]
         def make_conninfo(**kwargs):captured.append(kwargs);return 'inert synthetic DSN'
-        result={'cases':[{'case':case,'classification':'dependency_finding' if case=='async_flat' else 'positive'} for case in ('sync_flat','sync_hnsw','async_flat','async_hnsw')],
+        result={'cases':[{'case':case,'classification':'dependency_finding' if case=='async_flat' else 'positive'} for case in n.CASES],
                 'extension_creation':{'passed':True}}
         def fixture_run(context):contexts.append(context);return result
         with patch.dict(sys.modules,{'psycopg':SimpleNamespace(),'psycopg.conninfo':SimpleNamespace(make_conninfo=make_conninfo)}),patch.object(n,'verify_entry',return_value=(proof,ns,None)),patch.object(sys,'addaudithook'),patch.object(n,'activate_client',return_value=(None,SimpleNamespace(check=lambda:None),{})),patch.object(n,'server_identity',return_value=()),patch.object(n.CaseGuard,'initialize_probe'),patch.object(n,'checked_module',return_value=SimpleNamespace(run=fixture_run)):

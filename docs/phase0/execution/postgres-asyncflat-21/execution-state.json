@@ -1,0 +1,22 @@
+{
+  "task": "RG-P0-PG-ASYNCFLAT-21",
+  "status": "blocked_native_verification",
+  "managed_terminal": {
+    "status": "BLOCKED",
+    "observed_error": "Failed to create unified exec process: No such file or directory (os error 2)",
+    "attempts": [
+      "pwd using /bin/bash, login=false, explicit repository cwd",
+      "Repeated pwd after independent fallback checks; same launch failure"
+    ],
+    "classification": "Infrastructure process-launch failure, not an automatic approval rejection"
+  },
+  "fallback": {
+    "allowed_scope": "File persistence and inert standard-library synthetic checks, planning and diff validation",
+    "native_server_or_selected_dependency_execution": false
+  },
+  "native_preflight": "not_run",
+  "native_five_case_matrix": "not_run",
+  "native_signals": "not_run",
+  "full_final_suite": "blocked by socket construction permissions",
+  "paid_spend_usd": 0
+}

@@ -1,0 +1,11 @@
+--- baseline-source/test_index_interruption.py
++++ /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index_interruption.py
+@@ -16,7 +16,7 @@
+ import time
+ 
+ ENTRY=Path(__file__).with_name('index.py').absolute()
+-ENTRY_SHA256 = '1760dca953db113ba6d99ece5274d7e6ecb1c7d11545308d85f403e0e0fd35b2'
++ENTRY_SHA256 = 'dbfbe6f88b5b912b9579c9f9d7d5ca7ea898a5f39746b762c2d9759df2ce951b'
+ REQUIRED_TRUE=('signal_sent','owned_process_absent','matrix_child_absent','pidfile_absent','socket_absent',
+                'child_termination_recorded','child_group_absent','parent_cleanup_passed','child_verified',
+                'extension_loaded','parent_group_absent')

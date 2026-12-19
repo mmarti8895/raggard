@@ -1,0 +1,79 @@
+test_bootstrap_check_failure_cannot_skip_audit_or_guard_check (__main__.AuditPersistenceChecks.test_bootstrap_check_failure_cannot_skip_audit_or_guard_check) ... INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}, {"case": "async_flat_sync_bootstrap", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_diagnostic_write_failure_cannot_skip_guard_check (__main__.AuditPersistenceChecks.test_diagnostic_write_failure_cannot_skip_guard_check) ... INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}, {"case": "async_flat_sync_bootstrap", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_early_late_and_caught_failures_persist_separate_audit (__main__.AuditPersistenceChecks.test_early_late_and_caught_failures_persist_separate_audit) ... INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}, {"case": "async_flat_sync_bootstrap", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_failures_without_bind_attempt_still_persist_audit (__main__.AuditPersistenceChecks.test_failures_without_bind_attempt_still_persist_audit) ... ok
+test_addresses_are_classified_without_raw_addresses_or_ports (__main__.BindDiagnosticChecks.test_addresses_are_classified_without_raw_addresses_or_ports) ... ok
+test_bind_event_and_frame_caps_report_overflow (__main__.BindDiagnosticChecks.test_bind_event_and_frame_caps_report_overflow) ... ok
+test_hostile_arguments_never_invoke_properties_or_stringification (__main__.BindDiagnosticChecks.test_hostile_arguments_never_invoke_properties_or_stringification) ... ok
+test_known_source_frame_is_sanitized_and_unknown_filename_is_redacted (__main__.BindDiagnosticChecks.test_known_source_frame_is_sanitized_and_unknown_filename_is_redacted) ... ok
+test_real_audit_hook_denies_bind_without_creating_listener (__main__.BindDiagnosticChecks.test_real_audit_hook_denies_bind_without_creating_listener) ... ok
+test_recorder_failure_preserves_denial_and_sticky_violation (__main__.BindDiagnosticChecks.test_recorder_failure_preserves_denial_and_sticky_violation) ... ok
+test_socket_subclass_cannot_supply_a_fake_family_property (__main__.BindDiagnosticChecks.test_socket_subclass_cannot_supply_a_fake_family_property) ... ok
+test_backend_binding_rejects_pid_reuse_parent_executable_uid (__main__.BoundaryChecks.test_backend_binding_rejects_pid_reuse_parent_executable_uid) ... ok
+test_changed_source_rejected_before_import (__main__.BoundaryChecks.test_changed_source_rejected_before_import) ... ok
+test_checked_source_graph_finishes_before_activation (__main__.BoundaryChecks.test_checked_source_graph_finishes_before_activation) ... ok
+test_fixture_pin_failure_prevents_client_activation (__main__.BoundaryChecks.test_fixture_pin_failure_prevents_client_activation) ... ok
+test_guard_denials_remain_sticky (__main__.BoundaryChecks.test_guard_denials_remain_sticky) ... ok
+test_guard_exact_owned_unix_and_discovery_allowances (__main__.BoundaryChecks.test_guard_exact_owned_unix_and_discovery_allowances) ... ok
+test_library_map_exact_identity_and_no_jit (__main__.BoundaryChecks.test_library_map_exact_identity_and_no_jit) ... ok
+test_preflight_never_activates (__main__.BoundaryChecks.test_preflight_never_activates) ... ok
+test_proof_failure_never_activates_or_launches (__main__.BoundaryChecks.test_proof_failure_never_activates_or_launches) ... ok
+test_qualification_never_accepts_cleanup_or_partial_classifications (__main__.BoundaryChecks.test_qualification_never_accepts_cleanup_or_partial_classifications) ... ok
+test_signal_requires_verified_extension_loaded_and_clean_shutdown (__main__.BoundaryChecks.test_signal_requires_verified_extension_loaded_and_clean_shutdown) ... ok
+test_actual_case_child_dsn_includes_nonempty_synthetic_password (__main__.CredentialChecks.test_actual_case_child_dsn_includes_nonempty_synthetic_password) ... {"status": "verified_inputs_only", "tree_digest": "digest", "namespace": {}}
+INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}, {"case": "async_flat_sync_bootstrap", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_actual_server_connect_includes_nonempty_synthetic_password (__main__.CredentialChecks.test_actual_server_connect_includes_nonempty_synthetic_password) ... ok
+test_adverse_extracts_real_inert_traceback_and_locals (__main__.FixtureChecks.test_adverse_extracts_real_inert_traceback_and_locals) ... ok
+test_adverse_rejects_each_wrong_terminal_provenance_field (__main__.FixtureChecks.test_adverse_rejects_each_wrong_terminal_provenance_field) ... ok
+test_adverse_requires_exact_trace_and_observed_zero_state (__main__.FixtureChecks.test_adverse_requires_exact_trace_and_observed_zero_state) ... ok
+test_all_four_embeddings_match_independent_literal_oracle (__main__.FixtureChecks.test_all_four_embeddings_match_independent_literal_oracle) ... ok
+test_bad_hnsw_and_schema_fallback_rejected (__main__.FixtureChecks.test_bad_hnsw_and_schema_fallback_rejected) ... ok
+test_embed_is_local_bounded_and_fresh (__main__.FixtureChecks.test_embed_is_local_bounded_and_fresh) ... ok
+test_exact_positive_states (__main__.FixtureChecks.test_exact_positive_states) ... ok
+test_flat_rejects_ann_and_migration_two (__main__.FixtureChecks.test_flat_rejects_ann_and_migration_two) ... ok
+test_search_checks_full_value_namespace_finite_score (__main__.FixtureChecks.test_search_checks_full_value_namespace_finite_score) ... ok
+test_wrong_vectors_field_namespace_and_extra_rows_rejected (__main__.FixtureChecks.test_wrong_vectors_field_namespace_and_extra_rows_rejected) ... ok
+test_connection_identity_cannot_rebind_between_before_and_after (__main__.LifecycleChecks.test_connection_identity_cannot_rebind_between_before_and_after) ... ok
+test_early_interrupt_reconciles_without_pidfile (__main__.LifecycleChecks.test_early_interrupt_reconciles_without_pidfile) ... ok
+test_forced_kill_and_surviving_case_group_cannot_pass (__main__.LifecycleChecks.test_forced_kill_and_surviving_case_group_cannot_pass) ... ok
+test_positive_inert_lifecycle_reaches_and_cleans_child (__main__.LifecycleChecks.test_positive_inert_lifecycle_reaches_and_cleans_child) ... ok
+test_stop_error_still_reconciles_owned_processes_and_is_fatal (__main__.LifecycleChecks.test_stop_error_still_reconciles_owned_processes_and_is_fatal) ... ok
+test_capture_failure_or_event_overflow_reject (__main__.ProbeInitializerChecks.test_capture_failure_or_event_overflow_reject) ... ok
+test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt (__main__.ProbeInitializerChecks.test_case_flow_persists_initial_receipt_before_fixture_and_final_receipt) ... {"status": "interrupted", "evidence": "/tmp/tmp9_ar9rns/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmplg9mrcyh/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmpimz60sq2/run/evidence.json"}
+{"status": "observations_complete_with_dependency_finding", "evidence": "/tmp/tmp6qr0rh9x/run/evidence.json"}
+{"status": "setup_failure", "evidence": "/tmp/tmp4s_3thh5/run/evidence.json"}
+INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}, {"case": "async_flat_sync_bootstrap", "classification": "positive"}], "extension_creation": {"passed": true}}
+INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}, {"case": "async_flat_sync_bootstrap", "classification": "positive"}], "extension_creation": {"passed": true}}
+INDEX_RESULT_JSON {"cases": [{"case": "sync_flat", "classification": "positive"}, {"case": "sync_hnsw", "classification": "positive"}, {"case": "async_flat", "classification": "dependency_finding"}, {"case": "async_hnsw", "classification": "positive"}, {"case": "async_flat_sync_bootstrap", "classification": "positive"}], "extension_creation": {"passed": true}}
+ok
+test_changed_source_snapshot_extra_member_and_origin_reject (__main__.ProbeInitializerChecks.test_changed_source_snapshot_extra_member_and_origin_reject) ... ok
+test_closed_real_socket_cannot_qualify_as_actual_probe (__main__.ProbeInitializerChecks.test_closed_real_socket_cannot_qualify_as_actual_probe) ... ok
+test_expected_denial_keeps_raw_violation_and_explicit_receipt (__main__.ProbeInitializerChecks.test_expected_denial_keeps_raw_violation_and_explicit_receipt) ... ok
+test_external_transitive_module_origin_rejects (__main__.ProbeInitializerChecks.test_external_transitive_module_origin_rejects) ... ok
+test_failed_import_or_nonfalse_capability_reject (__main__.ProbeInitializerChecks.test_failed_import_or_nonfalse_capability_reject) ... ok
+test_incomplete_initializer_check_is_fatal (__main__.ProbeInitializerChecks.test_incomplete_initializer_check_is_fatal) ... ok
+test_late_or_other_forbidden_action_remains_fatal (__main__.ProbeInitializerChecks.test_late_or_other_forbidden_action_remains_fatal) ... ok
+test_missing_or_additional_probe_never_qualifies (__main__.ProbeInitializerChecks.test_missing_or_additional_probe_never_qualifies) ... ok
+test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim (__main__.ProbeInitializerChecks.test_outer_frame_truncation_is_explicit_and_not_a_provenance_claim) ... ok
+test_preloaded_target_parent_and_prior_violation_reject_before_import (__main__.ProbeInitializerChecks.test_preloaded_target_parent_and_prior_violation_reject_before_import) ... ok
+test_real_cpython_denial_and_persisted_raw_classification (__main__.ProbeInitializerChecks.test_real_cpython_denial_and_persisted_raw_classification) ... ok
+test_repeat_nesting_and_wrong_stage_poison_initializer (__main__.ProbeInitializerChecks.test_repeat_nesting_and_wrong_stage_poison_initializer) ... ok
+test_selected_site_transitive_module_source_change_rejects (__main__.ProbeInitializerChecks.test_selected_site_transitive_module_source_change_rejects) ... ok
+test_wrong_address_port_family_shape_and_socket_subclass_reject (__main__.ProbeInitializerChecks.test_wrong_address_port_family_shape_and_socket_subclass_reject) ... ok
+test_wrong_or_missing_required_frames_reject (__main__.ProbeInitializerChecks.test_wrong_or_missing_required_frames_reject) ... ok
+test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) ... ok
+test_entry_requires_all_five_without_waiving_original_finding (__main__.PublicFlowChecks.test_entry_requires_all_five_without_waiving_original_finding) ... ok
+test_failed_sync_close_prevents_async_runtime_open (__main__.PublicFlowChecks.test_failed_sync_close_prevents_async_runtime_open) ... ok
+test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) ... ok
+test_original_four_outcomes_and_additive_fifth_public_lifecycle (__main__.PublicFlowChecks.test_original_four_outcomes_and_additive_fifth_public_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 0.490s
+
+OK
