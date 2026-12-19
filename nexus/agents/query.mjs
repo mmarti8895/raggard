@@ -1,8 +1,18 @@
 import { realpathSync, statSync } from "node:fs";
-import { read, readSnapshot, indexedLimits, digest } from "./keywords.mjs";
 import { resolve, dirname } from "node:path";
-import { initialGraph, isSymbol, limits, run } from "../engine.mjs";
-import { openGitFile } from "./git.mjs";
+import { isDeepStrictEqual } from "node:util";
+import {
+  initialGraph,
+  isSymbol,
+  limits,
+  run,
+  rankRepository,
+  repositoryKeywords,
+  keywordCounts,
+  passages,
+} from "../engine.mjs";
+import { openGitFile, verifyGitIndex } from "./git.mjs";
+import { read, readSnapshot, indexedLimits, digest } from "./keywords.mjs";
 import { navigate, roles } from "./navigation.mjs";
 
 export const catalogBytes = 16384;
@@ -43,6 +53,65 @@ function optionalIndex(path, config) {
   }
 }
 
+function selection(body, indexed) {
+  if (!object(body) || typeof body.query !== "string")
+    throw invalid("Expected a query and source selection.");
+  if (Object.hasOwn(body, "scope")) {
+    if (body.scope !== "repository" || Object.keys(body).length !== 2)
+      throw invalid("Use scope repository with only a keyword query.");
+    if (!indexed)
+      throw invalid("Repository search requires an indexed Git catalog.");
+    try {
+      return { keywords: repositoryKeywords(body.query) };
+    } catch (error) {
+      throw invalid(error.message);
+    }
+  }
+  const { source_ids: ids } = body;
+  if (
+    Object.keys(body).some(
+      (key) => !["query", "source_ids", "navigation"].includes(key),
+    ) ||
+    !Array.isArray(ids)
+  )
+    throw invalid("Expected query, source_ids and optional navigation.");
+  const navigation = Object.hasOwn(body, "navigation");
+  if (
+    navigation &&
+    (!roles.includes(body.navigation) ||
+      body.query.length > limits.question ||
+      !isSymbol(body.query))
+  )
+    throw invalid("Provide a bare identifier and a valid navigation role.");
+  if (
+    !ids.length ||
+    ids.length > limits.documents ||
+    !ids.every(identifier) ||
+    new Set(ids).size !== ids.length
+  )
+    throw invalid("Select 1 to 20 unique source IDs.");
+  return { ids, navigation };
+}
+
+function verifiedPassages(matches, docs, counts) {
+  const rows = matches.length ? passages(docs, limits.documents) : [];
+  const evidence = matches.map((match) => {
+    const { name, start } = match;
+    const row = rows.find((r) => r.name === name && r.start === start);
+    if (
+      !row ||
+      !isDeepStrictEqual(keywordCounts(row.text), counts.get(name)[start])
+    )
+      throw unavailable();
+    return { ...match, text: row.text };
+  });
+  return {
+    strategy: "bm25",
+    evidence,
+    answer: evidence.map((row) => row.text).join("\n"),
+  };
+}
+
 export function openCatalog(path) {
   const original = read(path, indexedLimits.catalogBytes);
   const config = JSON.parse(original);
@@ -79,43 +148,26 @@ export function openCatalog(path) {
   }
 
   function query(body) {
-    if (
-      !object(body) ||
-      Object.keys(body).some(
-        (key) => !["query", "source_ids", "navigation"].includes(key),
-      ) ||
-      typeof body.query !== "string" ||
-      !Array.isArray(body.source_ids)
-    )
-      throw invalid("Expected query, source_ids and optional navigation.");
-    const navigation = Object.hasOwn(body, "navigation");
-    if (
-      navigation &&
-      (!roles.includes(body.navigation) ||
-        body.query.length > limits.question ||
-        !isSymbol(body.query))
-    )
-      throw invalid("Provide a bare identifier and a valid navigation role.");
-    const ids = body.source_ids;
-    if (
-      !ids.length ||
-      ids.length > limits.documents ||
-      !ids.every(identifier) ||
-      new Set(ids).size !== ids.length
-    )
-      throw invalid("Select 1 to 20 unique source IDs.");
+    const { ids, navigation, keywords } = selection(body, indexed);
     const sources = new Map();
     const deadline = performance.now() + 4000;
     if (!current()) throw unavailable();
     const counts = new Map();
+    let matches;
     try {
-      for (const name of ids) {
+      if (keywords) {
+        verifyGitIndex(dirname(path), config.sources, index, deadline);
+        matches = rankRepository(catalog.keys(), index, keywords);
+      }
+      const selected = ids ?? new Set(matches.map((row) => row.name));
+      for (const name of selected) {
         const source = catalog.get(name);
         if (!source) throw unavailable();
         const text = source.load(deadline);
         const sha256 = digest(text);
         const cached = index.get(name);
         if (cached?.sha256 === sha256) counts.set(name, cached.counts);
+        else if (keywords) throw unavailable();
         sources.set(name, {
           name,
           text,
@@ -129,15 +181,18 @@ export function openCatalog(path) {
     let result;
     try {
       const docs = [...sources.values()];
-      result = navigation
-        ? navigate(docs, body.query, body.navigation, deadline)
-        : run(
-            initialGraph(),
-            docs,
-            body.query,
-            ({ name, start }) => counts.get(name)?.[start],
-          );
+      result = matches
+        ? verifiedPassages(matches, docs, counts)
+        : navigation
+          ? navigate(docs, body.query, body.navigation, deadline)
+          : run(
+              initialGraph(),
+              docs,
+              body.query,
+              ({ name, start }) => counts.get(name)?.[start],
+            );
     } catch (error) {
+      if (error.status === 404) throw error;
       throw invalid(error.message);
     }
     const evidence = result.evidence
@@ -165,7 +220,8 @@ export function openCatalog(path) {
       });
     const matchType =
       result.strategy === "bm25" ? "keyword" : "exact " + result.strategy;
-    if (!current()) throw unavailable();
+    if (!current() || (keywords && performance.now() >= deadline))
+      throw unavailable();
     return {
       schema_version: "nexus-eval/1",
       route: navigation ? "code_navigation" : "lexical",

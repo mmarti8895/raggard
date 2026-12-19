@@ -29,6 +29,143 @@ function fixture(t) {
 
 const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 
+const repositoryRequest = { scope: "repository", query: "orchid" };
+
+test("repository results verify only winning blobs, preserve global order and cite pinned bytes", (t) => {
+  const { out, stage, commit, write } = fixture(t);
+  const text = "Résumé.\r\nOrchid blooms!\r\nOrchid again.";
+  stage("src/a.md", text);
+  stage("src/b.md", "Other.");
+  stage("src/hidden.md", "orchid orchid orchid orchid");
+  const pin = commit("Orchid orchid!");
+  const { sources } = write(pin, out, "--exclude", "src/hidden.md");
+  const { query } = openCatalog(out);
+  commit("edited");
+  const ordinary = query({
+    query: "orchid",
+    source_ids: sources.map((s) => s.id),
+  });
+  const spy = t.mock.method(childProcess, "execFileSync");
+  const result = query(repositoryRequest);
+  assert.deepEqual(result, ordinary);
+  assert.equal(result.answer, "Orchid orchid!\nOrchid blooms!\nOrchid again.");
+  assert.deepEqual(
+    result.evidence.map((e) => e.line),
+    [1, 2, 3],
+  );
+  assert.equal(result.evidence[1].start_byte, Buffer.byteLength("Résumé.\r\n"));
+  assert.equal(result.evidence[1].source_sha256, digest(text));
+  assert.equal(result.evidence[0].git.commit, pin.commit);
+  const miss = query({ ...repositoryRequest, query: "absent" });
+  assert.equal(miss.status, "insufficient_evidence");
+  assert.equal(miss.answer, "");
+  assert.deepEqual(miss.claims, []);
+  assert.deepEqual(miss.evidence, []);
+  assert.equal(
+    spy.mock.calls.filter((c) => c.arguments[1].includes("blob")).length,
+    2,
+  );
+});
+
+test("repository scope is explicit, keyword only and limited to indexed Git catalogs", (t) => {
+  const { out, commit, write } = fixture(t);
+  write(commit("Orchid."));
+  const { query } = openCatalog(out);
+  for (const request of [
+    { query: "orchid" },
+    { query: "orchid", scope: "all" },
+    { scope: "repository" },
+    { ...repositoryRequest, source_ids: [] },
+    { ...repositoryRequest, source_ids: ["x"] },
+    { ...repositoryRequest, navigation: "call" },
+    { ...repositoryRequest, principal: "other" },
+    { ...repositoryRequest, query: "the" },
+    { ...repositoryRequest, query: '"exact"' },
+    { ...repositoryRequest, query: "x".repeat(501) },
+  ])
+    assert.throws(() => query(request), { status: 422 });
+  const config = json(out);
+  delete config.keywordIndex;
+  writeFileSync(out, JSON.stringify(config));
+  assert.throws(() => openCatalog(out).query(repositoryRequest), {
+    status: 422,
+  });
+});
+
+test("missing, incomplete or mismatched snapshots cannot return a hit or a false miss", (t) => {
+  const { out, stage, commit, write } = fixture(t);
+  stage("src/b.md", "no match");
+  const { sources } = write(commit("Orchid."));
+  const grant = json(out);
+  const file = out + ".keywords";
+  const original = json(file);
+  const id = sources[1].id;
+  const bad = () =>
+    assert.throws(() => openCatalog(out).query(repositoryRequest), {
+      status: 404,
+      message: "Source unavailable.",
+    });
+  rmSync(file);
+  bad();
+  for (const patch of [
+    { sha256: "0".repeat(64) },
+    { counts: { 5: [["orchid", 1]] } },
+    { counts: { 0: [["orchid", 2]] } },
+  ]) {
+    const snapshot = structuredClone(original);
+    Object.assign(snapshot.records[id], patch);
+    const bytes = JSON.stringify(snapshot);
+    writeFileSync(file, bytes);
+    writeFileSync(
+      out,
+      JSON.stringify({ ...grant, keywordIndex: digest(bytes) }),
+    );
+    bad();
+  }
+  const bytes = JSON.stringify(original);
+  writeFileSync(file, bytes);
+  stage("src/b.md", "newly matching");
+  const later = commit("Orchid.");
+  for (const entry of Object.values(grant.sources)) entry.commit = later.commit;
+  writeFileSync(out, JSON.stringify({ ...grant, keywordIndex: digest(bytes) }));
+  bad();
+  assert.throws(
+    () => openCatalog(out).query({ ...repositoryRequest, query: "newly" }),
+    { status: 404 },
+  );
+});
+
+test("a mid-read withdrawal or deadline withholds all repository results", (t) => {
+  const { out, commit, write } = fixture(t);
+  write(commit("Orchid."));
+  const { query } = openCatalog(out);
+  let now = 0;
+  t.mock.method(performance, "now", () => now);
+  const run = childProcess.execFileSync;
+  let revoke = false;
+  t.mock.method(childProcess, "execFileSync", (cmd, args, opts) => {
+    const value = run(cmd, args, opts);
+    if (args.includes("blob")) {
+      if (revoke) rmSync(out);
+      else now += 4100;
+    }
+    return value;
+  });
+  assert.throws(() => query(repositoryRequest), { status: 404 });
+  revoke = true;
+  assert.throws(() => query(repositoryRequest), { status: 404 });
+});
+
+test("repository scope enforces combined materialization limits", (t) => {
+  const { out, stage, commit, write } = fixture(t);
+  const text = "Orchid " + "x".repeat(51000);
+  stage("src/b.md", text);
+  write(commit(text));
+  assert.throws(() => openCatalog(out).query(repositoryRequest), {
+    status: 422,
+  });
+});
+
 test("malformed versioned counts fall back on read and cannot be reused", (t) => {
   const { out, commit, write, args } = fixture(t);
   const {

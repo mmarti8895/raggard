@@ -11,3 +11,7 @@ The Git metadata batch and pure ranking tests run independently in separate work
 ## Task 1.1
 
 Both new suites first failed with missing exports. From nexus, `node --test --experimental-test-coverage --test-coverage-include=engine.mjs --test-coverage-include=agents/git.mjs tests/git.test.mjs tests/engine.test.mjs` passed 22/22 at 100% lines, branches and functions. Tests verified a single metadata-only batch, stale and incomplete grants, mixed pins, modes, malformed output, deadlines, global BM25 equivalence, Unicode and deterministic ties. Formatting and strict validation passed.
+
+## Task 1.2
+
+The first repository hit, stale-index and withdrawal tests failed against the ID-only reader. From nexus, `node --test --experimental-test-coverage --test-coverage-include=agents/query.mjs tests/index.test.mjs tests/query.test.mjs tests/navigation.test.mjs` passed 26/26 with 100% line, branch and function coverage in the reader. Only two winning blobs supplied three passages. Missing or changed objects, stale nonwinning metadata, changed digests, offsets and counts, mid-read withdrawal and expiry all withheld evidence. Ordinary ID queries and navigation passed. Strict validation passed.
