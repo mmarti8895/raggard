@@ -1,5 +1,13 @@
 # Raggard execution status
 
+## December 19, 2026. Connected workspace and isolated database checks
+
+At 18:11 EST on 749a11c the owner approved RG-EVAL-CW-BRIDGE for a separate loopback API with exact Host and Origin, expiring sessions and one read-only Git grant. Codex owns nexus, the bridge OpenSpec change, docs and shared task records. RG-EVAL-CW-PRIVACY is verified. Check denial, close and revoke, live citation access and the unchanged offline and agent surfaces.
+
+At 18:13 EST the frontend worker owns nexus/workspace.html, workspace.mjs, workspace.css and tests/workspace.test.mjs in a separate worktree for the same bridge claim.
+
+Separately approved RG-P0-PG-TLS-43 under RG-P0-DEPS 3.3 for disposable network-isolated loopback authentication and TLS checks using synthetic material only. The Codex database worker owns evaluation/dependencies/postgres_controls and docs/phase0/execution/postgres-tls-43 in a separate worktree. Preserve installed packages, existing WSL profile and production gates.
+
 ## December 19, 2026. Scoped cancellation on a pooled backend
 
 RG-P0-PG-CANCEL-42 started at 18:02 EST on 3ed9c5a. Codex owns the cancellation checks in evaluation/dependencies/postgres_controls, docs/phase0/execution/postgres-cancel-42 and related evidence links. This bounded part of RG-P0-DEPS 3.3 follows 1.1, Native-34, Roles-38 and Callers-40 for CORE-009, CORE-011, CORE-012 and HUB-024. Observe the scoped read blocked on the test table, cancel and require a clean unscoped checkout and a permitted sibling read on the same backend. Keep the private socket, pinned libraries and authorization design unchanged.
