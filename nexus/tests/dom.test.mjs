@@ -555,6 +555,35 @@ test("source masking survives workspace relaxation and a new import after exclus
   assert.equal($("#modal pre").textContent, "[email]");
 });
 
+test("offline turn coverage stays current without promising model capacity", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  assert.match($("#turn summary").textContent, /3 of 3/);
+  assert.match($("#turn").textContent, /Unknown.*No model/i);
+  act("all");
+  assert.match($("#turn").textContent, /0 of 3.*0 passages/);
+  paste("manual.md", "A harbour.\nBlue moon.");
+  assert.match($("#turn").textContent, /1 of 4.*2 passages/);
+  input("#question", "harbour");
+  assert.match($("#turn").textContent, /7 characters/);
+  click(".nx-send");
+  assert.match($(".nx-answer").textContent, /harbour/);
+  assert.match($("#turn").textContent, /0 characters/);
+  for (let i = 0; i < 4; i++) {
+    act("doc:0");
+    act("remove:0");
+  }
+  assert.match($("#turn").textContent, /0 of 0.*0 passages/);
+});
+test("a smaller pipeline limit distinguishes selected sources from searched ones", async () => {
+  await setup();
+  page("studio");
+  click(".st-source");
+  input(".st-config input[type=number]", "1");
+  click(".st-config form button");
+  page("ask");
+  assert.match($("#turn summary").textContent, /3 of 3 selected.*searching 1/i);
+});
 test("paste preview masks recognized data before saving", async () => {
   await setup();
   act("add");
@@ -564,6 +593,10 @@ test("paste preview masks recognized data before saving", async () => {
     new window.InputEvent("input", { inputType: "insertFromPaste" }),
   );
   assert.equal(body.value, "[credential]\n[email]");
+  input("#name", ".env.md");
+  input("#body", "DEMO_API_KEY=synthetic-fixture");
+  input("#name", "manual.md");
+  assert.equal(body.value, "[credential]");
   input("#body", "password=synthetic");
   body.dispatchEvent(new window.Event("change"));
   assert.equal(body.value, "[credential]");

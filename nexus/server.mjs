@@ -10,6 +10,8 @@ const assets = new Map(
     "/app.mjs",
     "/studio.mjs",
     "/engine.mjs",
+    "/budget.mjs",
+    "/packing.mjs",
     "/policy.mjs",
     "/explore.mjs",
   ].map((path) => {

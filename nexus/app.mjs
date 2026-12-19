@@ -14,6 +14,7 @@ import {
   redact,
 } from "./policy.mjs";
 import { mountStudio } from "./studio.mjs";
+import { planTurn } from "./budget.mjs";
 import { mountExplore } from "./explore.mjs";
 
 export function mountWorkspace() {
@@ -212,6 +213,18 @@ export function mountWorkspace() {
     const count = docs.filter((d) => d.enabled).length;
     return `<form id="askForm"><textarea id="question" maxlength="500" rows="2" aria-label="Ask a question" placeholder="Ask a question about your sources…">${escape(draft)}</textarea><div class="nx-compose">${btn("add", "add", "", "Add source")}${btn("sources", "layers", count + (count === 1 ? " source" : " sources"), "Choose sources", "nx-count")}<div class="nx-spacer"></div>${btn("pipeline", "studio", "Pipeline", "Inspect pipeline", "nx-pipe")}<button type="submit" class="nx-send" title="Ask (Enter)" aria-label="Ask">${icon("send")}</button></div></form><p role="alert" id="askError"></p>`;
   }
+  function turnPanel() {
+    const selected = docs.filter((d) => d.enabled);
+    const source = graph.nodes.find((node) => node.type === "source");
+    const active = selected.slice(0, source?.limit);
+    const size = active.length ? selectionSize(active) : 0;
+    const plan = planTurn(null);
+    return `<details id="turn">
+      <summary><strong>This turn</strong> <span>${selected.length} of ${docs.length} selected${active.length < selected.length ? " · searching " + active.length : ""} · ${size.toLocaleString("en-US")} passages</span></summary>
+      <div class="nx-turn-info"><div role="status"><strong>${plan.summary}</strong> · ${plan.detail}</div>
+      <div><span id="length"></span> characters in question · No persistent index</div></div>
+    </details>`;
+  }
   function answer(r) {
     const strategy =
       r.strategy === "bm25" ? "Keyword search" : "Exact " + r.strategy;
@@ -228,8 +241,13 @@ export function mountWorkspace() {
   }
   function ask() {
     main.innerHTML = `<div class="nx-ask ${selected ? "answered" : ""}"><div class="nx-inner">${selected ? answer(selected) : `<div class="nx-hero">${wave()}${logo}<h1>Ask Raggard</h1><p>Find answers grounded in your sources.</p></div>`}${composer()}${selected ? "" : `<div class="nx-prompts"><h3>Try asking</h3>${prompts.map((p, i) => `<button type="button" data-action="prompt:${i}">${icon(["file", "studio", "lock"][i])}${p}${icon("arrow")}</button>`).join("")}</div>`}</div></div>`;
+    $("askForm").insertAdjacentHTML("afterend", turnPanel());
     const q = $("question");
-    q.oninput = () => (draft = q.value);
+    q.oninput = () => {
+      draft = q.value;
+      $("length").textContent = [...draft].length;
+    };
+    q.oninput();
     q.onkeydown = (e) => {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
         e.preventDefault();
@@ -422,7 +440,7 @@ export function mountWorkspace() {
         feedback.textContent = e.message;
       }
     }
-    name.oninput = () => preview();
+    name.oninput = () => preview(true);
     body.onchange = () => preview(true);
     body.oninput = (event) => {
       original = undefined;

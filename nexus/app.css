@@ -480,6 +480,29 @@ kbd {
 #askForm:focus-within {
   border-color: var(--accent);
 }
+#turn {
+  margin: 10px 5px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+#turn summary {
+  cursor: pointer;
+  padding: 4px 0;
+  border-radius: 5px;
+}
+#turn strong {
+  color: var(--text);
+}
+#turn summary span {
+  margin-left: 6px;
+}
+#turn .nx-turn-info {
+  margin-top: 5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--panel);
+  line-height: 1.75;
+}
 #question {
   outline: none;
   border: 0;

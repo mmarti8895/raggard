@@ -73,6 +73,13 @@ try {
     release();
     await opening;
     await inspect("ask");
+    const budget = p.locator("#turn summary");
+    await budget.focus();
+    await press("Enter");
+    await p.locator("#turn[open]").waitFor();
+    assert.match(await p.innerText("#turn"), /Unknown.*No model/);
+    await inspect("budget");
+    await press("Enter");
     await view("runs");
     await p.getByText("No runs yet").waitFor();
     await view("ask");
@@ -163,6 +170,7 @@ try {
     };
     await openSources();
     await button("all").click();
+    assert.match(await budget.textContent(), /0 of 3.*0 passages/);
     const load = async (name, text) => {
       await button("add").click();
       await p.setInputFiles("#file", {
@@ -190,6 +198,7 @@ try {
     await inspect("capacity");
     await press("Enter");
     await p.fill("#question", "How do I create a Pixel7 emulator?");
+    assert.match(await budget.textContent(), /1 of 5.*600 passages/);
     await press("Enter");
     assert.equal(await p.innerText(".nx-answer p"), command.trim());
     await button("cite:0").click();
