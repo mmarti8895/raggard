@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. Nexus incremental indexing
+
+RG-EVAL-NEXUS-INDEX adds [persistent keyword counts for pinned Git files](../openspec/changes/nexus-incremental-indexing/verification.md). The [operator walkthrough](../README.md#index-a-larger-git-project) built 40 entries, queried one source and reused all 40 on a repeat run. Indexed catalogs allow up to 128 Git files. Queries still require 1–20 explicit IDs. Withdraw active grants before refreshing revoked sources. Release prerequisites remain open.
+
 ## December 19, 2026. Nexus repository onboarding
 
 RG-EVAL-NEXUS-ONBOARD adds [operator-reviewed Git catalogs](../openspec/changes/nexus-repository-onboarding/verification.md). An explicit checkout and path selection produce a preview. A full commit and new output path create a grant for MCP, HTTP and Python. All three rejected excluded sources after branch movement.
