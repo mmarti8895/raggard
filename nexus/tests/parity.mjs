@@ -4,7 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { repository } from "./repository.mjs";
 
@@ -39,6 +39,47 @@ async function verify(path, inputs, onReady) {
     lines.close();
     server.kill();
     await exited;
+  }
+}
+
+async function verifyWorkspace() {
+  const git = (...args) =>
+    execFileSync("git", args, { encoding: "utf8", timeout: 5000 });
+  const root = dirname(resolve(git("rev-parse", "--git-common-dir").trim()));
+  const commit = "cdd3c1a17984dd1655328ba09eb8929b6a2db2c1";
+  const source = Buffer.from(git("cat-file", "blob", commit + ":PRD.md"));
+  const include = ["PRD.md", "ARCHITECTURE.md", "README.md"];
+  const semantic = process.argv.includes("--semantic");
+  for (const size of [3, 17]) {
+    const path = join(dir, "workspace-" + size + ".json");
+    const { sources } = onboard(
+      "--repo",
+      root,
+      "--commit",
+      commit,
+      "--indexed",
+      ...(semantic ? ["--semantic"] : []),
+      ...include.flatMap((file) => ["--include", file]),
+      "--output",
+      path,
+    );
+    assert.equal(sources.length, size);
+    const target = sources.find((s) => s.path === "PRD.md").id;
+    const cases = [];
+    for (const query of [
+      "How does Raggard combine lexical and vector search?",
+      "reciprocal rank fusion",
+    ]) {
+      const base = {
+        query,
+        scope: "repository",
+        support: { target, commit, source },
+      };
+      cases.push(base, { ...base, mode: "hybrid", fallback: !semantic });
+    }
+    cases.push({ query: "qzxyunmatched", scope: "repository", line: null });
+    await verify(path, { ids: sources.map((s) => s.id), cases });
+    include.push("nexus/engine.mjs", "nexus/agents");
   }
 }
 
@@ -238,6 +279,7 @@ try {
       { query: "orchid", scope: "repository", mode: "invalid", status: 422 },
     ],
   });
+  if (process.argv.includes("--workspace")) await verifyWorkspace();
   if (process.argv.includes("--semantic")) {
     const path = "manual/guide.md";
     const text = "Lunar eclipse\r\nVehicle repairs";
@@ -344,6 +386,46 @@ async function compare({
       continue;
     }
     assert.equal(body.status, "complete");
+    const support = cases[index].support;
+    if (support) {
+      const { target, commit, source } = support;
+      const rank = body.evidence.findIndex(
+        (e) => e.source_id === target && e.line === 107,
+      );
+      assert.ok(
+        rank >= 0 && rank < 3 && body.evidence.length <= 3,
+        input.query,
+      );
+      const hit = body.evidence[rank];
+      assert.deepEqual(hit.git, { path: "PRD.md", commit });
+      assert.equal(
+        hit.source_sha256,
+        createHash("sha256").update(source).digest("hex"),
+      );
+      assert.equal(
+        source.subarray(hit.start_byte, hit.end_byte).toString(),
+        hit.text,
+      );
+      assert.equal(
+        hit.text,
+        source.toString().split("\n")[106].trim().replace(/ \|$/, ""),
+      );
+      assert.deepEqual(body.claims[rank], {
+        text: hit.text,
+        evidence_ids: [hit.id],
+      });
+      console.log(
+        "CW-06",
+        ids.length,
+        input.query,
+        body.route,
+        "FR-04 rank",
+        rank + 1,
+        "response bytes",
+        Buffer.byteLength(JSON.stringify(body)),
+      );
+      continue;
+    }
     const id = cases[index].expectedId ?? input.source_ids[0];
     const source = programs[id]?.text ?? (id === "code" ? original : text);
     assert.equal(body.answer, source.split("\r\n")[line - 1]);

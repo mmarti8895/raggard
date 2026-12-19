@@ -129,7 +129,11 @@ Stop-Process -InputObject $server
 Remove-Item Env:NEXUS_EVAL_TOKEN
 ```
 
-The `hybrid` route combines keyword ranks with vector similarity. The model reads the first 4,096 UTF-16 units per passage. Cosine similarity of 0.50 or higher earns a semantic rank. Each rank contributes `1 / (60 + rank)` to the combined score. A dash in `reason` means a rank or similarity was unavailable. Scores order passages and do not measure factual accuracy.
+The `hybrid` route combines keyword ranks with vector similarity. The model reads the first 4,096 UTF-16 units per passage. Cosine similarity of 0.50 or higher earns a semantic rank. Each rank contributes `1 / (60 + rank)` to the combined score. A dash in `reason` means a rank or similarity was unavailable. If a passage outside the first three matches more distinct query terms than any of them, and at least two terms, it takes the third slot. Ties retain rank order. The citation explains this adjustment. Scores do not measure factual accuracy.
+
+Both repository modes show each identical excerpt once. Nexus checks up to 1,000 ranked candidates in at most three source files under the existing request limits. Repeated text can therefore leave fewer than three results. Exact lookup and code navigation still use explicit IDs.
+
+Run `npm --prefix nexus run parity -- --workspace` from the project root to test support for two reference questions on three and 17 approved Git files at commit `cdd3c1a`. This requires that commit in a trusted local checkout. The test creates temporary local indexes and checks the cited line, digest, byte range and claim across HTTP, MCP and Python. After local model setup, add `--semantic` to test hybrid retrieval with real weights. Without it, the same command checks keyword fallback.
 
 If the model, compatible vectors or a usable query embedding are missing, the route is `lexical` and a warning explains the fallback. A damaged snapshot or revoked catalog still blocks repository search. Restart after restoring the model or replacing a catalog.
 

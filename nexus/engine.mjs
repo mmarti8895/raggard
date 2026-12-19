@@ -7,7 +7,7 @@ export const limits = Object.freeze({
   limit: 20,
 });
 
-const defaultAnswers = 3;
+export const defaultAnswers = 3;
 
 export function initialGraph() {
   return {
@@ -144,7 +144,13 @@ export function repositoryKeywords(question) {
   return queryTerms(question);
 }
 
-export function rankRepository(names, index, keywords, fuse) {
+export function rankRepository(
+  names,
+  index,
+  keywords,
+  fuse,
+  limit = defaultAnswers,
+) {
   const rows = [];
   for (const name of names) {
     const offsets = Object.keys(index.get(name).counts);
@@ -157,7 +163,27 @@ export function rankRepository(names, index, keywords, fuse) {
     keywords,
     ({ name, start }) => index.get(name).counts[start],
   ).filter((row) => row.selected);
-  return (fuse ? fuse(rows, hits) : hits).slice(0, defaultAnswers);
+  if (!fuse) return hits.slice(0, limit);
+  const ranked = fuse(rows, hits);
+  // Keep one broad lexical match when semantic agreement on fragments fills the shortlist.
+  let best = 0,
+    coverage = 1;
+  if (keywords.size > 1) {
+    for (const [i, { name, start }] of ranked.entries()) {
+      const words = index.get(name).counts[start];
+      const n = words.filter(([word]) => keywords.has(word)).length;
+      if (n > coverage) {
+        best = i;
+        coverage = n;
+      }
+    }
+  }
+  if (best >= defaultAnswers) {
+    const [match] = ranked.splice(best, 1);
+    match.reason += ", retained for " + coverage + " distinct query terms";
+    ranked.splice(defaultAnswers - 1, 0, match);
+  }
+  return ranked.slice(0, limit);
 }
 
 function containsIdentifier(text, symbol) {

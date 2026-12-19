@@ -7,6 +7,27 @@ import {
   repositoryKeywords,
 } from "../engine.mjs";
 
+test("hybrid ranking retains multi-term support when headings crowd the answer out", () => {
+  const index = new Map(
+    [
+      "solar",
+      "energy",
+      "storage",
+      "Solar energy storage relies on batteries.",
+    ].map((text, i) => [String(i), { counts: { 0: keywordCounts(text) } }]),
+  );
+  const ranked = rankRepository(
+    index.keys(),
+    index,
+    repositoryKeywords("solar energy storage"),
+    (rows, hits) =>
+      fuseRanks(rows, hits, ({ name }) => (name === "3" ? 0.1 : 0.9)),
+  );
+  assert.equal(ranked.length, 3);
+  assert.equal(ranked[2].name, "3");
+  assert.match(ranked[2].reason, /3 distinct query terms/);
+});
+
 test("fusion sees all keyword hits before the three-passage cap", () => {
   const names = ["first", "second", "third", "fourth"];
   const index = new Map(

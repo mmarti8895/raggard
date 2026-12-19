@@ -33,6 +33,60 @@ const json = (path) => JSON.parse(readFileSync(path, "utf8"));
 const repositoryRequest = { scope: "repository", query: "orchid" };
 
 const hybrid = { query: "automobile", scope: "repository", mode: "hybrid" };
+
+test("repeated excerpts leave room for conflicting support without a model", (t) => {
+  const { out, commit, write, stage } = fixture(t);
+  stage("src/a.md", "Orchid open.\nOrchid open.\nOrchid open.");
+  const pin = commit("Orchid closed until Friday.");
+  write(pin);
+  const { query } = openCatalog(out);
+  const result = query(repositoryRequest);
+  assert.equal(result.answer, "Orchid open.\nOrchid closed until Friday.");
+  assert.deepEqual(
+    result.evidence.map((e) => e.git.path),
+    ["src/a.md", pin.path],
+  );
+  assert.deepEqual(
+    result.claims.map((e) => e.evidence_ids),
+    [["e1"], ["e2"]],
+  );
+  assert.equal(
+    query({ ...repositoryRequest, mode: "hybrid" }).answer,
+    result.answer,
+  );
+  assert.equal(
+    query({ ...repositoryRequest, query: "lilac" }).status,
+    "insufficient_evidence",
+  );
+});
+
+test("withdrawing the grant during a duplicate refill withholds the complete answer", (t) => {
+  const { out, commit, write, stage } = fixture(t);
+  stage("src/a.md", "Orchid open.\nOrchid open.\nOrchid open.");
+  write(commit("Orchid closed until Friday."));
+  const { query } = openCatalog(out);
+  const run = childProcess.execFileSync;
+  let reads = 0;
+  t.mock.method(childProcess, "execFileSync", (cmd, args, opts) => {
+    const value = run(cmd, args, opts);
+    if (args.includes("blob") && ++reads === 2) rmSync(out);
+    return value;
+  });
+  assert.throws(() => query(repositoryRequest), { status: 404 });
+});
+
+test("duplicate refill never opens more than three files", (t) => {
+  const { out, commit, write, stage } = fixture(t);
+  for (const id of ["a", "b", "c"]) stage("src/" + id + ".md", "Orchid open.");
+  write(commit("Orchid closed until Friday."));
+  const { query } = openCatalog(out);
+  const spy = t.mock.method(childProcess, "execFileSync");
+  assert.equal(query(repositoryRequest).answer, "Orchid open.");
+  assert.equal(
+    spy.mock.calls.filter((c) => c.arguments[1].includes("blob")).length,
+    3,
+  );
+});
 function installFake(t) {
   const load = t.mock.method(potion, "load", () => (text) => {
     const vector = new Float32Array(256);
