@@ -2,6 +2,8 @@
 
 ## December 19, 2026. Local implementation
 
+Verified import, privacy, packing and retrieval at f7e1260. All four changes have independent review and real local evidence. The next change is RG-EVAL-CW-BUDGET, owned by Codex in the primary checkout. Connected work still needs the interface and session decision in ADR 0013.
+
 Started from 0a6b2b6. Codex owns RG-EVAL-CW-IMPORT and integration. Isolated worktrees own PRIVACY, PACKING and RETRIEVAL for their listed Nexus modules and tests. The execution request approves the local roadmap within existing boundaries. API, model, credential and schema decisions remain separate.
 
 ## December 19, 2026. Local workspace scheduling

@@ -38,3 +38,9 @@ On the same Windows host, the probe warmed both file catalogs and alternated fiv
 
 From the root, `npm --prefix nexus run browser` passed desktop, tablet and mobile. `npm --prefix nexus run lint` and `openspec validate nexus-cw-packing --strict` passed. An initial OpenSpec invocation inside nexus could not resolve the change, so validation ran again from the repository root. There is no build or type compiler for this JavaScript module.
 `npm --prefix nexus test` passed all 99 tests at bbc73b6 with 100% reported line, function and branch coverage. Repeat after integration.
+
+## 1.4 Integrated verification
+
+At f7e1260, npm --prefix nexus test passed 119 tests with 100% lines, functions and branches. The lint and browser scripts passed all checked files and three viewports. Strict OpenSpec validation passed all 20 changes. There is no separate build or type compiler for these native JavaScript modules. The integrated adapter checks at 610680f passed 58 HTTP, MCP and Python parity cases with --workspace --semantic, plus 18 Python tests at 100% statement and branch coverage. A prior coverage attempt raced file integration and produced a mismatched report. A clean fixed-tree rerun passed.
+
+Independent review led to BOM preservation, read cancellation checks, masking of pasted previews and prefixed credential assignments, accurate mask-marker labels and consistent passage wording. The two additional privacy regressions failed first and passed after correction. The packer assumes authorized input. Bounded retrieval can miss opposing evidence outside the three materialized files. No generator, connected browser or production approval is claimed.

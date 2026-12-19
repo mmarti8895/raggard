@@ -27,4 +27,10 @@ Develop has no policy save. On head, re-add the same file, disable email masking
 
 The local rules recognize the paths and text patterns in policy.mjs. They cannot guarantee all sensitive data is detected. A file picker supplies a basename only. Parent directories require connector validation. Masking is irreversible in this tab and restoration requires a policy-permitted reimport. The static engine returns synchronously. Controlled late file reads tested dismissal and dialog replacement. Live in-flight service delivery and server-side enforcement remain in L5. Hosted data, token handling and production isolation were not exercised. No operator merge approval is implied.
 
-The isolated worktree passed `npm --prefix nexus test` with 103 tests, no skips and 100% reported lines, functions and branches. `npm --prefix nexus run lint` and `openspec validate nexus-cw-privacy --strict` passed. Shared branch integration and independent review remain with the lead.
+The isolated worktree passed `npm --prefix nexus test` with 103 tests, no skips and 100% reported lines, functions and branches. `npm --prefix nexus run lint` and `openspec validate nexus-cw-privacy --strict` passed.
+
+## 1.4 Integrated verification
+
+At f7e1260, npm --prefix nexus test passed 119 tests with 100% lines, functions and branches. The lint and browser scripts passed all checked files and three viewports. Strict OpenSpec validation passed all 20 changes. There is no separate build or type compiler for these native JavaScript modules. The integrated adapter checks at 610680f passed 58 HTTP, MCP and Python parity cases with --workspace --semantic, plus 18 Python tests at 100% statement and branch coverage. A prior coverage attempt raced file integration and produced a mismatched report. A clean fixed-tree rerun passed.
+
+Independent review led to BOM preservation, read cancellation checks, masking of pasted previews and prefixed credential assignments, accurate mask-marker labels and consistent passage wording. The two additional privacy regressions failed first and passed after correction. The packer assumes authorized input. Bounded retrieval can miss opposing evidence outside the three materialized files. No generator, connected browser or production approval is claimed.

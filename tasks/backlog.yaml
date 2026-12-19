@@ -3242,12 +3242,12 @@
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser"
       ],
-      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "frontend",
       "completion_evidence": [
         "openspec/changes/nexus-cw-import/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "planned",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3261,7 +3261,10 @@
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-PACKING"
+      "full_requirement_verification_owner": "RG-CW-PACKING",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-import/verification.md at f7e1260"
+      ]
     },
     {
       "id": "RG-EVAL-CW-PRIVACY",
@@ -3292,12 +3295,12 @@
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser"
       ],
-      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "security",
       "completion_evidence": [
         "openspec/changes/nexus-cw-privacy/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "planned",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3311,7 +3314,10 @@
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-POLICY"
+      "full_requirement_verification_owner": "RG-CW-POLICY",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-privacy/verification.md at f7e1260"
+      ]
     },
     {
       "id": "RG-EVAL-CW-PACKING",
@@ -3342,12 +3348,12 @@
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser"
       ],
-      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "context_engineer",
       "completion_evidence": [
         "openspec/changes/nexus-cw-packing/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "planned",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3358,7 +3364,10 @@
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-PACKING"
+      "full_requirement_verification_owner": "RG-CW-PACKING",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-packing/verification.md at f7e1260"
+      ]
     },
     {
       "id": "RG-EVAL-CW-RETRIEVAL",
@@ -3390,12 +3399,12 @@
         "npm --prefix nexus run browser",
         "npm --prefix nexus run parity"
       ],
-      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "backend",
       "completion_evidence": [
         "openspec/changes/nexus-cw-retrieval/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "planned",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3408,7 +3417,10 @@
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-RETRIEVAL"
+      "full_requirement_verification_owner": "RG-CW-RETRIEVAL",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-retrieval/verification.md at f7e1260"
+      ]
     },
     {
       "id": "RG-EVAL-CW-BRIDGE",

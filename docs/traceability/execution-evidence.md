@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Local evaluation at f7e1260
+
+CW-02, CW-04, CW-06 and CW-08 have component evidence for [import](../../openspec/changes/nexus-cw-import/verification.md), [privacy](../../openspec/changes/nexus-cw-privacy/verification.md), [packing](../../openspec/changes/nexus-cw-packing/verification.md) and [retrieval](../../openspec/changes/nexus-cw-retrieval/verification.md). The combined suite passed 119 JavaScript tests with full reported coverage and three live browser sizes. The shared engine passed 58 adapter comparisons and 18 Python tests. The original production backlog and acceptance gates remain unchanged.
+
 ## Local workspace planning, 19 December 2026
 
 Compared the [local plan](../requirements/context-workspace/ROADMAP.md) against 7b048eb. All 50 existing task records and their dependency lists matched. Each original RG-CW task still reaches RG-P0-RELEASE. All ten added tasks use evaluation phase and component acceptance. Their only external ancestors are RG-GATE-ARCH and RG-P0-PLAN. All eight CW requirements retain their full verification owners. Independent review corrected file ownership, moved live in-flight policy testing to the connected surface and assigned byte-range checks to the engine.

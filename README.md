@@ -4,7 +4,7 @@ Raggard is a project to help AI assistants find and use the right information fr
 
 Think of it as a research assistant that knows where to look, checks what it is allowed to read, and shows its work.
 
-The [context workspace PRD](docs/requirements/context-workspace/PRD.md) describes proposed repository and folder import, local and hosted models, chat with citations, token budgets and privacy controls. See the [live import design trial](docs/requirements/context-workspace/evidence/README.md) for the current limit and a tested alternative.
+The [context workspace PRD](docs/requirements/context-workspace/PRD.md) describes the longer-term product. The local browser now previews import capacity and lets you control which sources and text stay in the workspace.
 
 The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) starts with importing a README, searching it and checking a citation. It lists ten proposed OpenSpec changes, the checks for each and which work can proceed without a model. The commands below run today's Nexus.
 
@@ -13,6 +13,10 @@ The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) st
 Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.
 
 ### Run your first search
+
+For a visual test with Node.js 24 or newer, run `node nexus/start.mjs` and open [Ask Raggard](http://127.0.0.1:8766/). Deselect the guides, add a short Markdown file and search for a distinctive command. Click the citation to check it. The preview shows how many passages fit. Unchecked files still use tab storage. **Settings → Context privacy** controls exclusions and masking. Use non-sensitive data. The rules recognize a limited set of patterns.
+
+Stop with Ctrl+C. The browser uses its own temporary text sources. Use the agent commands below for versioned Git search. The browser runs without a generator, so its answers are verbatim excerpts.
 
 Use Node.js 24 or newer from the repository root. Install the locked packages once. The example searches the project's requirements for RAGFlow. Each result shows a file label, a line number and a short preview. Open [PRD.md](PRD.md) at that line to check it.
 
