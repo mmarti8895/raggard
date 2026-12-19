@@ -9,7 +9,39 @@ import { createInterface } from "node:readline";
 import { repository } from "./repository.mjs";
 
 const dir = mkdtempSync(join(tmpdir(), "nexus-parity-"));
-let lines, server, exited;
+function onboard(...args) {
+  return JSON.parse(
+    execFileSync(process.execPath, ["onboard.mjs", ...args], {
+      timeout: 20000,
+      encoding: "utf8",
+    }),
+  );
+}
+
+async function verify(path, inputs, onReady) {
+  const token = randomBytes(32).toString("hex");
+  const env = { ...process.env, NEXUS_EVAL_TOKEN: token };
+  const server = spawn(process.execPath, ["http.mjs", path, "0"], {
+    env,
+    stdio: ["ignore", "pipe", "inherit"],
+    timeout: 30000,
+  });
+  const exited = once(server, "exit");
+  const lines = createInterface({ input: server.stdout });
+  try {
+    const [url] = await once(lines, "line", {
+      signal: AbortSignal.timeout(8000),
+    });
+    assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/eval\/v1\/query$/);
+    onReady?.();
+    await compare({ path, token, env, url, ...inputs });
+  } finally {
+    lines.close();
+    server.kill();
+    await exited;
+  }
+}
+
 try {
   const path = join(dir, "sources.json");
   const repo = repository(dir);
@@ -28,6 +60,16 @@ try {
   for (const file of Object.values(programs)) repo.stage(file.path, file.text);
   repo.stage("bad.py", "loadItem()\nif : # private detail");
   const pin = repo.commit(original);
+  const scope = ["--repo", repo.root, "--include", "src"];
+  const full = onboard(...scope);
+  const excluded = full.sources.find((s) => s.path === pin.path);
+  scope.push("--exclude", pin.path);
+  const preview = onboard(...scope);
+  assert.equal(preview.commit, pin.commit);
+  assert.deepEqual(
+    preview.sources.map((s) => s.path),
+    [programs.js.path, programs.py.path],
+  );
   const text = [
     "Résumé.",
     "Launch on Friday.",
@@ -52,24 +94,13 @@ try {
       },
     }),
   );
-  const token = randomBytes(32).toString("hex");
-  const env = { ...process.env, NEXUS_EVAL_TOKEN: token };
-  server = spawn(process.execPath, ["http.mjs", path, "0"], {
-    env,
-    stdio: ["ignore", "pipe", "inherit"],
-    timeout: 30000,
-  });
-  exited = once(server, "exit");
-  lines = createInterface({ input: server.stdout });
-  const [url] = await once(lines, "line", {
-    signal: AbortSignal.timeout(8000),
-  });
-  assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/eval\/v1\/query$/);
-  for (const file of Object.values(programs)) repo.stage(file.path, "");
-  const next = repo.commit("export function selectFiles() { return 2; }");
-  repo.edit("export function selectFiles() { return 3; }");
-  assert.notEqual(pin.commit, next.commit);
-  assert.equal(repo.git(["rev-parse", "HEAD"]), next.commit);
+  function advance() {
+    for (const file of Object.values(programs)) repo.stage(file.path, "");
+    const next = repo.commit("export function selectFiles() { return 2; }");
+    repo.edit("export function selectFiles() { return 3; }");
+    assert.notEqual(pin.commit, next.commit);
+    assert.equal(repo.git(["rev-parse", "HEAD"]), next.commit);
+  }
   const cases = [
     { query: "launch", line: 2 },
     { query: "penguin", line: null },
@@ -110,6 +141,57 @@ try {
       status: 422,
     },
   ];
+  await verify(
+    path,
+    {
+      cases,
+      programs,
+      text,
+      original,
+      pin,
+      ids: ["plan", "code", "missing", "js", "py", "bad"],
+    },
+    advance,
+  );
+
+  const generated = join(dir, "generated.json");
+  assert.deepEqual(
+    onboard(...scope, "--commit", preview.commit, "--output", generated),
+    preview,
+  );
+  const ids = preview.sources.map((s) => s.id);
+  await verify(generated, {
+    pin,
+    ids,
+    programs: { [ids[0]]: programs.js, [ids[1]]: programs.py },
+    cases: [
+      {
+        query: "loadItem",
+        source_ids: [ids[0]],
+        navigation: "definition",
+        line: 2,
+      },
+      { query: "loadItem", source_ids: [ids[1]], navigation: "call", line: 3 },
+      { query: "selectFiles", source_ids: [excluded.id], status: 404 },
+      { query: "loadItem", source_ids: [ids[0], excluded.id], status: 404 },
+    ],
+  });
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+}
+
+async function compare({
+  path,
+  token,
+  env,
+  url,
+  cases,
+  programs,
+  text,
+  original,
+  pin,
+  ids,
+}) {
   const requests = cases.map(
     ({ query, source_ids = ["plan"], navigation }) => ({
       query,
@@ -217,7 +299,7 @@ try {
   );
   assert.deepEqual(
     mcp[1].result.tools[0].inputSchema.properties.source_ids.items.enum,
-    ["plan", "code", "missing", "js", "py", "bad"],
+    ids,
   );
   const python = execFileSync(
     process.env.PYTHON || "python",
@@ -256,9 +338,4 @@ for request in json.load(sys.stdin):
   console.log(
     `HTTP, MCP stdio and Python agree on ${requests.length} lexical, source selection, pinned Git and code navigation cases.`,
   );
-} finally {
-  lines?.close();
-  server?.kill();
-  await exited;
-  rmSync(dir, { recursive: true, force: true });
 }

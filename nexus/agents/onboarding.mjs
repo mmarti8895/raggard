@@ -3,7 +3,12 @@ import { linkSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
 import { parseArgs } from "node:util";
 import { limits, passages } from "../engine.mjs";
-import { listGitTree, openGitFile, validGitPath } from "./git.mjs";
+import {
+  listGitTree,
+  openGitFile,
+  validGitPath,
+  validLocalPath,
+} from "./git.mjs";
 import { catalogBytes, identifier } from "./query.mjs";
 
 const usage =
@@ -38,7 +43,7 @@ function options(args) {
     !repo ||
     !include.length ||
     !identifier(principal) ||
-    (output !== undefined && (!commit || !output.trim())) ||
+    (output !== undefined && (!commit || !validLocalPath(output))) ||
     [...include, ...exclude].some(
       (p) => (p !== "." && !validGitPath(p)) || /[?*]/.test(p),
     )
@@ -50,7 +55,7 @@ function options(args) {
 const inside = (path, scope) =>
   scope === "." || path === scope || path.startsWith(scope + "/");
 const ignored =
-  /^(?:\.|(?:node_modules|dist|build|coverage|__pycache__|target|vendor|venv|secrets?|credentials?)(?:\.|$))/i;
+  /^(?:\.|(?:node_modules|dist|build|coverage|__pycache__|target|vendor|venv)$|(?:secrets?|credentials?)(?:\.|$))/i;
 
 function sourceId(path) {
   const label = posix
@@ -82,7 +87,7 @@ export function catalogPlan(
     else if (!regular) skipped.nonregular++;
     else if (path.split("/").some((part) => ignored.test(part)))
       skipped.ignored++;
-    else if (!/\.(?:[cm]?js|py|md|txt)$/i.test(path)) skipped.unsupported++;
+    else if (!/\.(?:[cm]?js|py|md|txt)$/.test(path)) skipped.unsupported++;
     else {
       const id = sourceId(path);
       if (Object.hasOwn(grants, id)) throw Error("Source ID collision.");

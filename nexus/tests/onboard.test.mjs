@@ -142,6 +142,49 @@ test("invalid blobs cannot leave a partial catalog", (t) => {
   }
 });
 
+test("generated directory rules preserve build scripts and supported extensions", () => {
+  const paths = [
+    "src/build.js",
+    "src/target.py",
+    "vendor.txt",
+    "coverage.py",
+    "build/ignored.js",
+    "src/dist/app.py",
+    "src/unsupported.JS",
+  ];
+  const plan = catalogPlan(
+    {
+      repository: "repo",
+      commit: "0".repeat(40),
+      entries: paths.map((path) => ({ path, regular: true })),
+    },
+    { principal: "reader", include: ["."], exclude: [] },
+  );
+  assert.deepEqual(
+    plan.sources.map((s) => s.path),
+    paths.slice(0, 4),
+  );
+  assert.equal(plan.skipped.ignored, 2);
+  assert.equal(plan.skipped.unsupported, 1);
+});
+
+test("network output is rejected before attempting Git discovery", () => {
+  assert.throws(
+    () =>
+      onboard([
+        "--repo",
+        "missing-checkout",
+        "--include",
+        ".",
+        "--commit",
+        "0".repeat(40),
+        "--output",
+        "//example.invalid/grant.json",
+      ]),
+    /Use --repo/,
+  );
+});
+
 test("no truncation, ambiguous IDs or scope expansion", () => {
   const files = Array.from({ length: 21 }, (_, i) => ({
     path: "src/" + i + ".txt",

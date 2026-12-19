@@ -2,7 +2,9 @@
 
 ## December 19, 2026. Nexus repository onboarding
 
-RG-EVAL-NEXUS-ONBOARD is in progress. Owner approval covers production progression and pushes to this repository's working branch. Release depends on the outstanding checks in [DEFINITION_OF_DONE.md](../DEFINITION_OF_DONE.md).
+RG-EVAL-NEXUS-ONBOARD adds [operator-reviewed Git catalogs](../openspec/changes/nexus-repository-onboarding/verification.md). An explicit checkout and path selection produce a preview. A full commit and new output path create a grant for MCP, HTTP and Python. All three rejected excluded sources after branch movement.
+
+The owner opened the approval gate for production work and authorized pushes to this repository's working branch for the rest of the project. Release still depends on [empirical prerequisites](../openspec/changes/rg-p0-deps/tasks.md), including native notices, worker isolation and PostgreSQL qualification, and the [release checks](../DEFINITION_OF_DONE.md). No deployment or publication was performed.
 
 ## December 19, 2026. Nexus code navigation
 

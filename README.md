@@ -13,6 +13,12 @@ npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
 npm --prefix nexus run parity
 ```
 
+To [create a catalog from a repository](nexus/README.md#create-a-catalog-from-a-repository), preview an approved directory at the current Git commit. This example lists source IDs and paths without writing a file.
+
+```sh
+node nexus/onboard.mjs --repo . --include nexus/agents --exclude nexus/agents/http.mjs
+```
+
 [Navigate JavaScript and Python](nexus/README.md#navigate-code) to find named declarations, direct calls or other name reads in approved Git files. For example, the navigation catalog can locate both the definition of `planSearch` and the line where the engine calls it. No database or model is required.
 
 Try a [case-sensitive lookup](nexus/README.md#choose-a-search) with the sample catalog. This query finds the declaration of `initialGraph` in the current engine and returns the original passage with a file digest and byte range.

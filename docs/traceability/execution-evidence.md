@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+FR-01, FR-07, FR-08 and RIH-01 gain [local repository onboarding evidence](../../openspec/changes/nexus-repository-onboarding/verification.md). An operator previews an explicit scope and creates a private pinned catalog. MCP, HTTP and Python agree on the original evidence and reject excluded IDs after branch movement. Production registration and tenant authorization remain separate requirements.
+
 FR-07, FR-08, FR-09 and CORE-101 gain [local syntax navigation evidence](../../openspec/changes/nexus-code-navigation/verification.md). JavaScript and Python name roles returned commit-pinned source lines through MCP, HTTP and Python. Cross-scope binding resolution and production authorization remain unverified.
 
 FR-01, FR-07, FR-08, FR-09 and CORE-101 gain [local Git evidence](../../openspec/changes/nexus-repository-lookup/verification.md). The same pin returned the original symbol and bytes after the branch advanced. This evaluation covers explicitly approved files and lexical matches. Production connector and code navigation acceptance remain open.

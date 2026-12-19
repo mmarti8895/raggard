@@ -47,13 +47,13 @@ function checkout(location) {
   return gitDir;
 }
 
-function validRepository(repository) {
+export function validLocalPath(path) {
   return (
-    typeof repository === "string" &&
-    repository.trim() !== "" &&
-    repository.isWellFormed() &&
-    !/^[\\/]{2}/.test(repository) &&
-    !/[:\p{Cc}]/u.test(repository.replace(/^[a-z]:[\\/]/i, ""))
+    typeof path === "string" &&
+    path.trim() !== "" &&
+    path.isWellFormed() &&
+    !/^[\\/]{2}/.test(path) &&
+    !/[:\p{Cc}]/u.test(path.replace(/^[a-z]:[\\/]/i, ""))
   );
 }
 
@@ -92,7 +92,7 @@ function treeEntry(record, idLength) {
 
 export function listGitTree(repository, commit, includes, deadline) {
   if (
-    !validRepository(repository) ||
+    !validLocalPath(repository) ||
     (commit !== undefined && !fullId(commit)) ||
     !Array.isArray(includes) ||
     !includes.length
@@ -136,7 +136,7 @@ export function openGitFile(base, entry) {
   const { repository, commit, path } = entry;
   if (
     Object.keys(entry).length !== 3 ||
-    !validRepository(repository) ||
+    !validLocalPath(repository) ||
     !fullId(commit) ||
     !validGitPath(path)
   )

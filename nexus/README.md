@@ -41,6 +41,33 @@ Set-Location ..
 
 For a foreground server run `node http.mjs example.json 8767` from `nexus` with the token set. Use the same port in the HTTP URL and Python's `port=` argument. The server requires a bearer token of 32–128 URL-safe letters, digits, underscores or hyphens, an explicit IPv4 loopback host and port, and no Origin header. See the [OpenAPI contract](openapi.json). Python raises `NexusError` with a numeric `status` on failure. MCP uses tool errors for rejected queries.
 
+### Create a catalog from a repository
+
+Run this PowerShell example from the repository root. Use a trusted checkout with a real `.git` directory. Review the full commit and selected files before granting access. The preview validates committed text and prints metadata only.
+
+```powershell
+$scope = @('--repo', '.', '--include', 'nexus/agents', '--exclude', 'nexus/agents/http.mjs')
+$preview = node nexus/onboard.mjs @scope | ConvertFrom-Json
+$preview.commit
+$preview.sources | Format-Table id, path
+$preview.skipped
+```
+
+After review, keep the same scope and write a **new** catalog in a private local directory. The full commit keeps the selection stable if the branch advances. Compare the printed selection with the preview before starting a server.
+
+```powershell
+$catalog = Join-Path $HOME 'nexus-agents.json'
+node nexus/onboard.mjs @scope --commit $preview.commit --output $catalog
+```
+
+Start MCP with `node nexus/stdio.mjs $catalog`. For HTTP and Python use the same absolute catalog path in place of `example.json` in the HTTP launch instructions. Select an ID printed above in `source_ids`. For example, query `openGitFile` with navigation set to `definition` on the ID for `nexus/agents/git.mjs`. Clients cannot initiate discovery.
+
+- Repeat `--include` and `--exclude` with literal, case-sensitive repository-relative paths using forward slashes. A directory includes its descendants. Exclusions win. Each selector must match a tracked entry in scope. Use `--include .` alone to consider the root. Wildcards, absolute selectors and traversal are rejected.
+- Eligible regular files end in `.js`, `.mjs`, `.cjs`, `.py`, `.md` or `.txt`. Nexus skips hidden paths, symlinks, submodules and common generated or dependency directories such as `node_modules`, `vendor`, `dist`, `build`, `coverage`, `target`, `venv` and `__pycache__`. It also skips components named secret or credential, including plurals and extensions. **Review every grant for sensitive data.** Filename checks cannot detect secrets in source text.
+- The default principal is `local-reader`. Use `--principal <id>` on both runs to change the label. IDs use the filename and a digest of the exact relative path. They stay stable across edits. The catalog contains the absolute checkout location. Create a new catalog after a move or to refresh the pin.
+- Git discovery and validation share a 15-second budget. Each Git command has a three-second and 400,000-byte output cap. Select 1–20 files fitting a 16 KiB catalog. Each must be nonblank UTF-8 without NUL bytes and fit the engine's individual limits. A query must also fit the combined 100,000-character and 1,000-passage lexical limits. Narrow the scope if validation fails.
+- The output directory must already exist and support hard links. The command links the completed file into place and refuses to replace an existing path. It never activates a catalog. Use a separate process per scope and restart to change grants.
+
 ### Query a file at a Git commit
 
 Use [example-git.json](example-git.json) instead of `example.json` in either launch command above. The example pins this repository's engine to commit `12a5e91dc3f34b56d7917c6049dd7ce832b67e6b`. It requires that commit in a trusted local checkout. Start MCP from the repository root with `node nexus/stdio.mjs nexus/example-git.json`, or run the HTTP server with the same catalog and a fresh token.
