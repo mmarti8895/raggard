@@ -180,6 +180,14 @@ Every future acceptance command is `uv run pytest <test_path>` from the requirem
 | HUB-208 | P0 | docs/requirements/resource-integration/PRD.md:302 | AT-HUB-208 | RG-P0-PLAN, RG-P0-OPERATIONS, RG-P0-ACCEPTANCE |
 | HUB-209 | P0 | docs/requirements/resource-integration/PRD.md:302 | AT-HUB-209 | RG-P0-PLAN, RG-P0-OPERATIONS, RG-P0-ACCEPTANCE |
 | HUB-028 | P0 | docs/requirements/resource-integration/PRD.md:302 | AT-HUB-028 | RG-P0-PLAN, RG-P0-SECURITY-REGRESSION, RG-P0-ACCEPTANCE, RG-P0-RELEASE |
+| CW-01 | P1 | docs/requirements/context-workspace/PRD.md:24 | AT-CW-01 | RG-CW-SOURCES |
+| CW-02 | P1 | docs/requirements/context-workspace/PRD.md:25 | AT-CW-02 | RG-CW-PACKING |
+| CW-03 | P1 | docs/requirements/context-workspace/PRD.md:26 | AT-CW-03 | RG-CW-MODELS |
+| CW-04 | P1 | docs/requirements/context-workspace/PRD.md:27 | AT-CW-04 | RG-CW-POLICY |
+| CW-05 | P1 | docs/requirements/context-workspace/PRD.md:28 | AT-CW-05 | RG-CW-BUDGET |
+| CW-06 | P1 | docs/requirements/context-workspace/PRD.md:29 | AT-CW-06 | RG-CW-RETRIEVAL |
+| CW-07 | P1 | docs/requirements/context-workspace/PRD.md:30 | AT-CW-07 | RG-CW-CHAT |
+| CW-08 | P1 | docs/requirements/context-workspace/PRD.md:31 | AT-CW-08 | RG-CW-REVIEW, RG-CW-CHAT |
 
 ## Acceptance specifications
 
@@ -1542,4 +1550,68 @@ Maintain unit, contract, integration, end-to-end and adversarial suites; before 
 Expected behavior: Audit the release RTM against this inventory: every requirement has a concrete test ID/path and planned priority; enabled release requirements have actual passing results from the required suites, while unimplemented optional features remain explicitly gated.
 
 Planned command: `uv run pytest tests/acceptance/test_verification_governance.py::test_hub_028`
+
+### AT-CW-01
+
+An operator can preview and connect an entire approved Git tree or local directory, track indexing, refresh changes and withdraw access.
+
+Expected behavior: Import 150 eligible files with nested ignores, a binary, an outside link, an unreadable file and two README files. Reconcile counts, query the final eligible file, change one, delete one and revoke another. Verify subsequent retrieval and open citations reflect each action.
+
+Planned command: `uv run pytest tests/acceptance/test_context_workspace.py::test_cw_01`
+
+### AT-CW-02
+
+Display a whitespace-free content count and produce compact, source-mapped context for models and agents while retaining the exact authorized original.
+
+Expected behavior: Compare LF, CRLF, tabs, blank lines and Unicode spaces. Import two 600-passage documents with the first deselected, then a 1,001-line file. Verify indentation, quoted spaces, UTF-8 ranges, stable structured output and recoverable limits without silent truncation.
+
+Planned command: `uv run pytest tests/acceptance/test_context_workspace.py::test_cw_02`
+
+### AT-CW-03
+
+Users can choose, test, switch and disconnect an approved local or hosted frontier model using authentication supported by that connection.
+
+Expected behavior: Verify real local inference with external access disabled and one authorized hosted inference with synthetic input. Exercise key rotation, supported OAuth consent and cancellation, unsupported OAuth, timeout, disconnect and expired access. Confirm no silent switch or secret disclosure.
+
+Planned command: `uv run pytest tests/acceptance/test_context_workspace.py::test_cw_03`
+
+### AT-CW-04
+
+Workspace settings expose inherited checkboxes to ignore content or redact sensitive spans before use, with an authorized preview and immediate enforcement.
+
+Expected behavior: Use synthetic mixed records and a locked rule. Verify excluded files never reach parsing and masked values never reach embeddings, prompts, logs, citations or exports in clear form. Tighten a rule mid-turn and verify stale delivery stops while an allowed sibling stays searchable.
+
+Planned command: `uv run pytest tests/acceptance/test_context_workspace.py::test_cw_04`
+
+### AT-CW-05
+
+Show store coverage and the combined token budget for the selected model, including history, evidence, tools and reply reserve, before and after each turn.
+
+Expected behavior: Select overlapping stores, change the model and reserve, then remove a store. Check deduplication, exact fit, one-token overflow, unknown capacity, blocked paid dispatch, actual usage and cancellation without double counting.
+
+Planned command: `uv run pytest tests/acceptance/test_context_workspace.py::test_cw_05`
+
+### AT-CW-06
+
+Route each question over allowed sources, select nonredundant evidence within budget and send only necessary context to the chosen model.
+
+Expected behavior: Run exact, paraphrase, code, conflicting and unanswerable cases. Inspect outbound evidence IDs, calls and tokens. Recover PRD.md FR-04 in the top three for both reference questions on both corpora. Confirm a search-only fallback.
+
+Planned command: `uv run pytest tests/acceptance/test_context_workspace.py::test_cw_06`
+
+### AT-CW-07
+
+Ask Raggard supports scoped multi-turn model conversations with inspectable citations, follow-ups, stop, retry and explicit uncertainty.
+
+Expected behavior: Trace an answer to its authorized line and version. Ask a follow-up, revoke its source, switch provider, stop a streamed reply and retry. Verify no withdrawn history is sent, only the intended turn runs and a failed provider yields labeled evidence.
+
+Planned command: `uv run pytest tests/acceptance/test_context_workspace.py::test_cw_07`
+
+### AT-CW-08
+
+Every workspace feature must pass a repeatable local browser review with redacted screenshots and a recorded refinement and retest before acceptance.
+
+Expected behavior: Complete the affected flow by keyboard and pointer on desktop and narrow layouts. Record failures, improve the presentation and rerun. Reject missing evidence, clipped controls, misleading usage, unsafe screenshots and results without matching engine observations.
+
+Planned command: `uv run pytest tests/acceptance/test_context_workspace.py::test_cw_08`
 

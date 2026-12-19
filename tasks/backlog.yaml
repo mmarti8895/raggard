@@ -2872,6 +2872,346 @@
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "full_requirement",
       "full_requirement_verification_owner": "RG-P2-CONNECTORS"
+    },
+    {
+      "id": "RG-CW-REVIEW",
+      "title": "Require live usability review",
+      "requirement_refs": [
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-P0-UI",
+        "RG-P0-EVALUATION",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "Create the repeatable live review workflow for every workspace feature, starting with the source dialog."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Repeat the import review with the local UI and a synthetic source. Demonstrate that missing screenshots, inaccessible controls and missing engine observations fail the review. Final cross-feature acceptance belongs to RG-CW-CHAT."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/workspace/test_review.py",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "regression_verifier",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/review",
+        "tests/workspace/test_review.py"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-CHAT"
+    },
+    {
+      "id": "RG-CW-POLICY",
+      "title": "Control what leaves a source",
+      "requirement_refs": [
+        "CW-04"
+      ],
+      "dependencies": [
+        "RG-P0-AUTHORITY",
+        "RG-P0-UI",
+        "RG-CW-REVIEW"
+      ],
+      "scope": [
+        "Enforce locked defaults and stricter source overrides, including invalidation after policy changes."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Use synthetic mixed records and a locked rule. Verify excluded files never reach parsing and masked values never reach embeddings, prompts, logs, citations or exports in clear form. Tighten a rule mid-turn and verify stale delivery stops while an allowed sibling stays searchable.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_04",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "security",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/policy",
+        "tests/acceptance/test_context_workspace.py::test_cw_04"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-POLICY"
+    },
+    {
+      "id": "RG-CW-SOURCES",
+      "title": "Import a repository or folder",
+      "requirement_refs": [
+        "CW-01"
+      ],
+      "dependencies": [
+        "RG-P0-SOURCE",
+        "RG-P0-INGESTION",
+        "RG-P0-SYNC",
+        "RG-CW-POLICY"
+      ],
+      "scope": [
+        "All eligible files under reviewed Git and folder roots, incremental refresh, removal and resumable progress."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Import 150 eligible files with nested ignores, a binary, an outside link, an unreadable file and two README files. Reconcile counts, query the final eligible file, change one, delete one and revoke another. Verify subsequent retrieval and open citations reflect each action.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_01",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/sources",
+        "tests/acceptance/test_context_workspace.py::test_cw_01"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-SOURCES"
+    },
+    {
+      "id": "RG-CW-PACKING",
+      "title": "Keep originals and compact context",
+      "requirement_refs": [
+        "CW-02"
+      ],
+      "dependencies": [
+        "RG-P0-EVIDENCE",
+        "RG-CW-SOURCES"
+      ],
+      "scope": [
+        "Separate content counts from raw limits and provider usage. Retain exact evidence and serialize compact excerpts."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Compare LF, CRLF, tabs, blank lines and Unicode spaces. Import two 600-passage documents with the first deselected, then a 1,001-line file. Verify indentation, quoted spaces, UTF-8 ranges, stable structured output and recoverable limits without silent truncation.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_02",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/packing",
+        "tests/acceptance/test_context_workspace.py::test_cw_02"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-PACKING"
+    },
+    {
+      "id": "RG-CW-MODELS",
+      "title": "Choose and connect a model",
+      "requirement_refs": [
+        "CW-03"
+      ],
+      "dependencies": [
+        "RG-P0-CREDENTIALS",
+        "RG-P0-BUDGET",
+        "RG-CW-POLICY"
+      ],
+      "scope": [
+        "Capability-based setup and health for local and hosted models. Respect credential and provider policy."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Verify real local inference with external access disabled and one authorized hosted inference with synthetic input. Exercise key rotation, supported OAuth consent and cancellation, unsupported OAuth, timeout, disconnect and expired access. Confirm no silent switch or secret disclosure.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_03",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/models",
+        "tests/acceptance/test_context_workspace.py::test_cw_03"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-MODELS"
+    },
+    {
+      "id": "RG-CW-BUDGET",
+      "title": "Show what fits this turn",
+      "requirement_refs": [
+        "CW-05"
+      ],
+      "dependencies": [
+        "RG-P0-BUDGET",
+        "RG-CW-PACKING",
+        "RG-CW-MODELS"
+      ],
+      "scope": [
+        "Recompute combined context use, enforce the remaining root budget and reconcile real usage."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Select overlapping stores, change the model and reserve, then remove a store. Check deduplication, exact fit, one-token overflow, unknown capacity, blocked paid dispatch, actual usage and cancellation without double counting.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_05",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "frontend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/budget",
+        "tests/acceptance/test_context_workspace.py::test_cw_05"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-BUDGET"
+    },
+    {
+      "id": "RG-CW-RETRIEVAL",
+      "title": "Retrieve only what the answer needs",
+      "requirement_refs": [
+        "CW-06"
+      ],
+      "dependencies": [
+        "RG-P0-ROUTING",
+        "RG-P0-RETRIEVAL",
+        "RG-P0-EVALUATION",
+        "RG-CW-BUDGET"
+      ],
+      "scope": [
+        "Bound evidence selection and compare support and cost against keyword and hybrid retrieval."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Run exact, paraphrase, code, conflicting and unanswerable cases. Inspect outbound evidence IDs, calls and tokens. Recover PRD.md FR-04 in the top three for both reference questions on both corpora. Confirm a search-only fallback.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_06",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/retrieval",
+        "tests/acceptance/test_context_workspace.py::test_cw_06"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-RETRIEVAL"
+    },
+    {
+      "id": "RG-CW-CHAT",
+      "title": "Chat with evidence",
+      "requirement_refs": [
+        "CW-07",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-P0-INTERFACES",
+        "RG-P0-MEMORY",
+        "RG-CW-RETRIEVAL"
+      ],
+      "scope": [
+        "Support follow-ups, cited claims, stop, retry and explicit search-only results using the shared engine."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Trace an answer to its authorized line and version. Ask a follow-up, revoke its source, switch provider, stop a streamed reply and retry. Verify no withdrawn history is sent, only the intended turn runs and a failed provider yields labeled evidence.",
+        "Apply CW-08 to every affected view and error state before acceptance.",
+        "A first-time reviewer connects an approved source, checks disclosure, asks and verifies a citation without coaching. Verify CW-08 across all delivered views."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_07",
+        "npm --prefix nexus run browser",
+        "uv run pytest tests/acceptance/test_context_workspace.py"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "frontend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/chat",
+        "tests/acceptance/test_context_workspace.py::test_cw_07",
+        "tests/acceptance/test_context_workspace.py::test_cw_08"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-CHAT"
     }
   ]
 }

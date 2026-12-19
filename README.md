@@ -4,6 +4,8 @@ Raggard is a project to help AI assistants find and use the right information fr
 
 Think of it as a research assistant that knows where to look, checks what it is allowed to read, and shows its work.
 
+The [context workspace PRD](docs/requirements/context-workspace/PRD.md) describes proposed repository and folder import, local and hosted models, chat with citations, token budgets and privacy controls. See the [live import design trial](docs/requirements/context-workspace/evidence/README.md) for the current limit and a tested alternative.
+
 ## Run Raggard Nexus
 
 Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.
@@ -222,7 +224,7 @@ From the repository root in a regular PowerShell window with Python and the Code
 python -I -B scripts/sandbox.py
 ```
 
-The launcher copies only the planning inputs and checker to a temporary directory, restores LF line endings there for manifest checks, and runs the checker with Codex's Windows read-only policy. It removes the copy on exit. The expected result is eight rejected mutations and a final PASS. Windows can reject nested sandbox launches with `CreateRestrictedToken failed: 87`. Use a regular terminal outside the existing sandbox in that case.
+The launcher copies only the planning inputs and checker to a temporary directory, restores LF line endings there for manifest checks, and runs the checker with Codex's Windows read-only policy. It removes the copy on exit. The expected result is nine rejected mutations and a final PASS. Windows can reject nested sandbox launches with `CreateRestrictedToken failed: 87`. Use a regular terminal outside the existing sandbox in that case.
 
 Use this for trusted project checks only. The copy does not restrict what host files the process can read. The 60-second timeout applies to the launcher and may leave child processes running. Production worker isolation and dependency experiments remain separate.
 

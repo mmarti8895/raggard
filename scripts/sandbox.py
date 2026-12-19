@@ -19,6 +19,7 @@ INPUTS = (
     "docs/traceability/RTM.md",
     "docs/traceability/requirements.json",
     "docs/requirements/resource-integration/PRD.md",
+    "docs/requirements/context-workspace/PRD.md",
     "docs/phase0/source-manifest.json",
     "docs/phase0/source-original/core.md",
     "docs/phase0/source-original/resource-integration.md",
