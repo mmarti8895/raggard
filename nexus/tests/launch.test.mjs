@@ -4,6 +4,23 @@ import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import { fileURLToPath } from "node:url";
 
+test("JavaScript parser accepts data on stdin and returns only matching lines", async (t) => {
+  const request = JSON.stringify({
+    query: "compute",
+    navigation: "call",
+    files: [
+      { text: "throw Error('never execute');\ncompute();", extension: ".mjs" },
+    ],
+  });
+  t.mock.getter(process, "stdin", () => Readable.from([request]));
+  const log = t.mock.method(console, "log", () => {});
+  await import("../agents/parse-javascript.mjs");
+  assert.deepEqual(
+    log.mock.calls.map(({ arguments: args }) => args),
+    [["[[2]]"]],
+  );
+});
+
 test("launchers use the operator catalog and HTTP stays on IPv4 loopback", async (t) => {
   const args = process.argv;
   const env = process.env;

@@ -14,5 +14,6 @@ All records are proposed. The user has requested an architecture approval gate. 
 | [0008](0008-postgresql-local-evaluation.md) | Authorized local PostgreSQL installation and proposed qualification baseline |
 | [0009](0009-postgresql-only.md) | PostgreSQL-only storage evaluation and exclusion of sqlite-vec |
 | [0010](0010-async-hnsw.md) | Preferred asynchronous pgvector index for evaluation |
+| [0011](0011-nexus-syntax-evaluation.md) | JavaScript and Python syntax parsers for local Nexus navigation |
 
 An accepted record must contain approver, timestamp, exact artifact digest and scope. A replacement record supersedes a prior decision with linked rationale. Security controls cannot be weakened through task convenience or upstream defaults.
