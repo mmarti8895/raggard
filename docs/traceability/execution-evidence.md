@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## PostgreSQL checkpoint profile
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Closure-41](../phase0/execution/postgres-closure-41/REPORT.md). The active graph and 38 archived wheels match the retained checkpoint selection. This is partial compatibility evidence for RG-P0-DEPS 3.4.
+
 ## Synthetic caller grants on PostgreSQL 16.16
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Callers-40](../phase0/execution/postgres-callers-40/REPORT.md). Eight cases on one backend distinguish denial before checkout, withdrawal before role selection and withholding results after grant replacement. The trusted synthetic identities leave authentication and transport open under RG-P0-DEPS 3.3.

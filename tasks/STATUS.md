@@ -1,5 +1,11 @@
 # Raggard execution status
 
+## December 19, 2026. PostgreSQL checkpoint dependency reconciliation
+
+RG-P0-PG-CLOSURE-41 started at 17:26 EST on 35f12bf. Codex owns evaluation/dependencies/postgres_controls/test_checkpoint_profile.py, docs/phase0/execution/postgres-closure-41 and linked tracking entries. Under RG-P0-DEPS 3.4 after 1.1, compare the Checkpoint-39 selection and all reachable adapter wheels against the verified Native-33 profile for CORE-009, CORE-011, CORE-012 and HUB-024. Check negative cases without installing or loading any candidate.
+
+[Closure-41](../docs/phase0/execution/postgres-closure-41/REPORT.md) matched all 38 archived wheels, the active dependency graph and four client versions. All 23 offline tests and independent review passed. Task 3.4 stays open for unresolved compatibility checks. No production gate changed. The [workspace bridge](../openspec/changes/nexus-cw-bridge/tasks.md) still needs explicit authorization for its API and session design.
+
 ## December 19, 2026. PostgreSQL caller authorization
 
 RG-P0-PG-CALLERS-40 started at 17:20 EST on 3dec264. Codex owns the new caller fixture and tests in evaluation/dependencies/postgres_controls, docs/phase0/execution/postgres-callers-40 and the matching traceability entries. This bounded part of RG-P0-DEPS 3.3 follows 1.1, Native-34 and Roles-38 for CORE-009, CORE-011, CORE-012 and HUB-024. Check synthetic caller grants before checkout, dispatch and release on the disposable private socket. Require scoped results and cleared roles after commit and rollback. Preserve the pinned driver, installed packages and all authentication and transport gates.
