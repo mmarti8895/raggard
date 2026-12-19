@@ -1,0 +1,4 @@
+# Keep the Nexus lint inputs in Prettier's LF format on Windows checkouts.
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf
