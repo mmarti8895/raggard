@@ -10,14 +10,14 @@ Each row is a separately reviewable change. The linked OpenSpec tasks are the ex
 
 | Order | OpenSpec change | Needs verified evidence from | Outcome |
 |---|---|---|---|
-| L1 | [nexus-cw-import](../../../openspec/changes/nexus-cw-import/tasks.md) | Architecture accepted | Import a file and open its citation |
-| L2 | [nexus-cw-privacy](../../../openspec/changes/nexus-cw-privacy/tasks.md) | Architecture accepted | Enforce local privacy settings and withdrawal |
-| L3 | [nexus-cw-packing](../../../openspec/changes/nexus-cw-packing/tasks.md) | Architecture accepted | Pack compact evidence without corrupting originals |
-| L4 | [nexus-cw-retrieval](../../../openspec/changes/nexus-cw-retrieval/tasks.md) | Architecture accepted | Find supporting lines across local catalogs |
+| L1 | [nexus-cw-import](../../../openspec/changes/archive/2026-12-19-nexus-cw-import/tasks.md) | Architecture accepted | Import a file and open its citation |
+| L2 | [nexus-cw-privacy](../../../openspec/changes/archive/2026-12-19-nexus-cw-privacy/tasks.md) | Architecture accepted | Enforce local privacy settings and withdrawal |
+| L3 | [nexus-cw-packing](../../../openspec/changes/archive/2026-12-19-nexus-cw-packing/tasks.md) | Architecture accepted | Pack compact evidence without corrupting originals |
+| L4 | [nexus-cw-retrieval](../../../openspec/changes/archive/2026-12-19-nexus-cw-retrieval/tasks.md) | Architecture accepted | Find supporting lines across local catalogs |
 | L5 | [nexus-cw-bridge](../../../openspec/changes/nexus-cw-bridge/tasks.md) | [L2](#privacy) | Connect an opt-in local workspace to the engine |
 | L6 | [nexus-cw-sources](../../../openspec/changes/nexus-cw-sources/tasks.md) | [L5](#bridge) | Search a whole Git tree and a local folder |
 | L7 | [nexus-cw-models](../../../openspec/changes/nexus-cw-models/tasks.md) | [L5](#bridge) | Test and disconnect a local chat model |
-| L8 | [nexus-cw-budget](../../../openspec/changes/nexus-cw-budget/tasks.md) | [L3](#packing) | Show the budget before a turn |
+| L8 | [nexus-cw-budget](../../../openspec/changes/archive/2026-12-19-nexus-cw-budget/tasks.md) | [L3](#packing) | Show the budget before a turn |
 | L9 | [nexus-cw-chat](../../../openspec/changes/nexus-cw-chat/tasks.md) | [L1](#import), [L4](#retrieval), [L7](#models), [L8](#budget) | Ask a local model and check its evidence |
 | L10 | [nexus-cw-journey](../../../openspec/changes/nexus-cw-journey/tasks.md) | [L9](#chat), [L6](#sources) | Verify the complete local workspace |
 
@@ -29,12 +29,12 @@ L1 is the first user-visible fix. L2, L3 and L4 can start independently on fixtu
 
 - [ ] Confirm the operator has approved the chosen scope. Check [current status](../../../tasks/STATUS.md), verify prerequisite evidence and claim the task before editing. A ready OpenSpec schema alone grants no permission.
 - [ ] Read the [workspace PRD](PRD.md), SECURITY.md, AGENTS.md and the selected change's proposal, design, specs and tasks. Use Codex with Poteto Mode and the installed autopilot-stack guidance for ordered reviews. The operator retains merge authority.
-- [ ] Inspect the first change from the project root. Replace its name below to inspect another row.
+- [ ] Inspect the next active change from the project root. Replace its name below to inspect another active row.
 
 ```powershell
 python -I -B scripts/sandbox.py
-openspec status --change nexus-cw-import --json
-openspec instructions apply --change nexus-cw-import --json
+openspec status --change nexus-cw-bridge --json
+openspec instructions apply --change nexus-cw-bridge --json
 ```
 
 After the operator approves the L5 interface, paste this into Codex.
@@ -92,10 +92,10 @@ Save sanitized captures under the change's evidence directory. Prefix each filen
 
 ## Import a file and open its citation (L1)
 
-**Prerequisite** RG-GATE-ARCH is recorded as complete. [RG-EVAL-CW-IMPORT](../../../openspec/changes/nexus-cw-import/design.md) covers CW-02, CW-08.
+**Prerequisite** RG-GATE-ARCH is recorded as complete. [RG-EVAL-CW-IMPORT](../../../openspec/changes/archive/2026-12-19-nexus-cw-import/design.md) covers CW-02, CW-08.
 
-- [ ] Follow the [file scope](../../../openspec/changes/nexus-cw-import/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-import/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
-- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-import/specs/nexus-cw-import/spec.md). The preview shows 600 of 1,000 passages and 400 left, saving succeeds and the Pixel7 search opens the exact command in that README.
+- [ ] Follow the [file scope](../../../openspec/changes/archive/2026-12-19-nexus-cw-import/proposal.md#impact) and [build steps](../../../openspec/changes/archive/2026-12-19-nexus-cw-import/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
+- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/archive/2026-12-19-nexus-cw-import/specs/nexus-cw-import/spec.md). The preview shows 600 of 1,000 passages and 400 left, saving succeeds and the Pixel7 search opens the exact command in that README.
 - [ ] **Live.** Replay the two-file trial with the shipped assets and no response interception. Exercise an overflow and retry, then search and open the citation.
 - [ ] **Performance and review.** Measure save to searchable result. Complete the [review checklist](#review).
 
@@ -103,10 +103,10 @@ Save sanitized captures under the change's evidence directory. Prefix each filen
 
 ## Enforce local privacy settings and withdrawal (L2)
 
-**Prerequisite** RG-GATE-ARCH is recorded as complete. [RG-EVAL-CW-PRIVACY](../../../openspec/changes/nexus-cw-privacy/design.md) covers CW-04, CW-08.
+**Prerequisite** RG-GATE-ARCH is recorded as complete. [RG-EVAL-CW-PRIVACY](../../../openspec/changes/archive/2026-12-19-nexus-cw-privacy/design.md) covers CW-04, CW-08.
 
-- [ ] Follow the [file scope](../../../openspec/changes/nexus-cw-privacy/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-privacy/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
-- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-privacy/specs/nexus-cw-privacy/spec.md). Ignored content never reaches the parser, the preview and search show only masked values, and the sibling remains searchable.
+- [ ] Follow the [file scope](../../../openspec/changes/archive/2026-12-19-nexus-cw-privacy/proposal.md#impact) and [build steps](../../../openspec/changes/archive/2026-12-19-nexus-cw-privacy/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
+- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/archive/2026-12-19-nexus-cw-privacy/specs/nexus-cw-privacy/spec.md). Ignored content never reaches the parser, the preview and search show only masked values, and the sibling remains searchable.
 - [ ] **Live.** Use synthetic files in the live browser. Tighten a rule after a synchronous search, withdraw a source and reopen an earlier run. Test the pending-delivery race with a controlled unit fixture and repeat it live in L5. Verify permitted sibling access.
 - [ ] **Performance and review.** Measure policy save to stale result removal. Complete the [review checklist](#review).
 
@@ -114,10 +114,10 @@ Save sanitized captures under the change's evidence directory. Prefix each filen
 
 ## Pack compact evidence without corrupting originals (L3)
 
-**Prerequisite** RG-GATE-ARCH is recorded as complete. [RG-EVAL-CW-PACKING](../../../openspec/changes/nexus-cw-packing/design.md) covers CW-02, CW-08.
+**Prerequisite** RG-GATE-ARCH is recorded as complete. [RG-EVAL-CW-PACKING](../../../openspec/changes/archive/2026-12-19-nexus-cw-packing/design.md) covers CW-02, CW-08.
 
-- [ ] Follow the [file scope](../../../openspec/changes/nexus-cw-packing/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-packing/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
-- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-packing/specs/nexus-cw-packing/spec.md). Every short ID resolves to the correct original byte span and version, commands and values survive exactly and duplicate metadata occurs once.
+- [ ] Follow the [file scope](../../../openspec/changes/archive/2026-12-19-nexus-cw-packing/proposal.md#impact) and [build steps](../../../openspec/changes/archive/2026-12-19-nexus-cw-packing/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
+- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/archive/2026-12-19-nexus-cw-packing/specs/nexus-cw-packing/spec.md). Every short ID resolves to the correct original byte span and version, commands and values survive exactly and duplicate metadata occurs once.
 - [ ] **Live.** Run the serializer over the same permitted source as a real Nexus query. Match the digest and byte ranges to the agent query result and the visible excerpt to the browser inspector. Retain a sanitized trace.
 - [ ] **Performance and review.** Measure projection time and serialized input size. Complete the [review checklist](#review).
 
@@ -125,10 +125,10 @@ Save sanitized captures under the change's evidence directory. Prefix each filen
 
 ## Find supporting lines across local catalogs (L4)
 
-**Prerequisite** RG-GATE-ARCH is recorded as complete. [RG-EVAL-CW-RETRIEVAL](../../../openspec/changes/nexus-cw-retrieval/design.md) covers CW-06, CW-08.
+**Prerequisite** RG-GATE-ARCH is recorded as complete. [RG-EVAL-CW-RETRIEVAL](../../../openspec/changes/archive/2026-12-19-nexus-cw-retrieval/design.md) covers CW-06, CW-08.
 
-- [ ] Follow the [file scope](../../../openspec/changes/nexus-cw-retrieval/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-retrieval/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
-- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-retrieval/specs/nexus-cw-retrieval/spec.md). The proposed selection returns the FR-04 statement at PRD.md line 107 among the first three, with original provenance and no query-specific special case.
+- [ ] Follow the [file scope](../../../openspec/changes/archive/2026-12-19-nexus-cw-retrieval/proposal.md#impact) and [build steps](../../../openspec/changes/archive/2026-12-19-nexus-cw-retrieval/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
+- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/archive/2026-12-19-nexus-cw-retrieval/specs/nexus-cw-retrieval/spec.md). The proposed selection returns the FR-04 statement at PRD.md line 107 among the first three, with original provenance and no query-specific special case.
 - [ ] **Live.** Run the pinned questions through actual local adapters. Inspect source lines, rankings and denial after withdrawal. Compare equivalent transport evidence and report unavailable model metrics.
 - [ ] **Performance and review.** Measure query to verified top-three support. Complete the [review checklist](#review).
 
@@ -169,10 +169,10 @@ Save sanitized captures under the change's evidence directory. Prefix each filen
 
 ## Show the budget before a turn (L8)
 
-**Depends on** [L3](#packing). [RG-EVAL-CW-BUDGET](../../../openspec/changes/nexus-cw-budget/design.md) covers CW-05, CW-02, CW-08.
+**Depends on** [L3](#packing). [RG-EVAL-CW-BUDGET](../../../openspec/changes/archive/2026-12-19-nexus-cw-budget/design.md) covers CW-05, CW-02, CW-08.
 
-- [ ] Follow the [file scope](../../../openspec/changes/nexus-cw-budget/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-budget/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
-- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-budget/specs/nexus-cw-budget/spec.md). The preview shows 3,584 input, 4,608 allocated (56 percent) and 3,584 available without counting overlapping stores twice.
+- [ ] Follow the [file scope](../../../openspec/changes/archive/2026-12-19-nexus-cw-budget/proposal.md#impact) and [build steps](../../../openspec/changes/archive/2026-12-19-nexus-cw-budget/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
+- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/archive/2026-12-19-nexus-cw-budget/specs/nexus-cw-budget/spec.md). The preview shows 3,584 input, 4,608 allocated (56 percent) and 3,584 available without counting overlapping stores twice.
 - [ ] **Live.** Open the disconnected UI, change the selection and observe recalculation. Verify the numerical example using an explicitly labelled fixture counter. Keep real usage pending for chat.
 - [ ] **Performance and review.** Measure selection change to refreshed preview. Complete the [review checklist](#review).
 

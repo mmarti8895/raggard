@@ -1,6 +1,6 @@
 ## Execution rules
 
-Use the [Poteto execution guide](execution.md) for prerequisites, deliverables and verification by task ID. Preserve historical observations and the existing acceptance rules. The [runnable Nexus change](../nexus-workspace/tasks.md) has separate tests and grants no dependency approval.
+Use the [Poteto execution guide](execution.md) for prerequisites, deliverables and verification by task ID. Preserve historical observations and the existing acceptance rules. The [runnable Nexus change](../archive/2026-12-19-nexus-workspace/tasks.md) has separate tests and grants no dependency approval.
 
 Every item inherits CORE-009, CORE-011, CORE-012 and HUB-024. Record owned files, prerequisites, acceptance checks, exact commands, outcomes and independent review in repository evidence. Split newly discovered work into bounded tasks before implementation. Do not check an acceptance item merely because a blocker report was written.
 

@@ -10,11 +10,11 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [Callers-40](../phase0/execution/p
 
 ## Local turn budget at 8c5d154
 
-CW-05, CW-02 and CW-08 have [offline and arithmetic evidence](../../openspec/changes/nexus-cw-budget/verification.md). The unit suite passed 127 tests with 100% reported coverage. A real browser imported the pinned workspace PRD, searched 266 passages and opened the expected exact citation on all three viewports. Token arithmetic used a labelled test counter. Model usage and connected delivery remain unverified.
+CW-05, CW-02 and CW-08 have [offline and arithmetic evidence](../../openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md). The unit suite passed 127 tests with 100% reported coverage. A real browser imported the pinned workspace PRD, searched 266 passages and opened the expected exact citation on all three viewports. Token arithmetic used a labelled test counter. Model usage and connected delivery remain unverified.
 
 ## Local evaluation at f7e1260
 
-CW-02, CW-04, CW-06 and CW-08 have component evidence for [import](../../openspec/changes/nexus-cw-import/verification.md), [privacy](../../openspec/changes/nexus-cw-privacy/verification.md), [packing](../../openspec/changes/nexus-cw-packing/verification.md) and [retrieval](../../openspec/changes/nexus-cw-retrieval/verification.md). The combined suite passed 119 JavaScript tests with full reported coverage and three live browser sizes. The shared engine passed 58 adapter comparisons and 18 Python tests. The original production backlog and acceptance gates remain unchanged.
+CW-02, CW-04, CW-06 and CW-08 have component evidence for [import](../../openspec/changes/archive/2026-12-19-nexus-cw-import/verification.md), [privacy](../../openspec/changes/archive/2026-12-19-nexus-cw-privacy/verification.md), [packing](../../openspec/changes/archive/2026-12-19-nexus-cw-packing/verification.md) and [retrieval](../../openspec/changes/archive/2026-12-19-nexus-cw-retrieval/verification.md). The combined suite passed 119 JavaScript tests with full reported coverage and three live browser sizes. The shared engine passed 58 adapter comparisons and 18 Python tests. The original production backlog and acceptance gates remain unchanged.
 
 ## Local workspace planning, 19 December 2026
 
@@ -30,21 +30,21 @@ CW-02, CW-05 and CW-08 have [local design evidence](../requirements/context-work
 
 CORE-011 and RG-P0-DEPS 3.1. [Dependabot #1](https://github.com/mmarti8895/raggard/security/dependabot/1) references the historical resume-05 lock. The [PostgreSQL staging check](../../evaluation/dependencies/README.md#active-postgresql-profile) verifies six roots and 60 wheel pins against the digest-bound Native-33 inventory before emitting install input. On 2026-12-19, eight profile and disposition tests passed with 100% statement and branch coverage on the new files. A uv 0.11.2 dry run for Linux CPython 3.12 resolved exactly those 60 pins. Independent review confirmed the DiskCache and DSPy exclusions. This verifies the documented staging path only. The alert, historical evidence and unresolved DSPy containment gate remain in place.
 
-FR-03, FR-04, FR-05, FR-08 and FR-09 gain [Nexus local hybrid search evidence](../../openspec/changes/nexus-semantic-retrieval/verification.md). Approved Git passages are ranked by keyword and local vector similarity, then combined by reciprocal rank fusion before the evidence cap. The pinned model found a paraphrase across all three clients. Production qualification, automatic routing and comparative retrieval benchmarks remain open.
+FR-03, FR-04, FR-05, FR-08 and FR-09 gain [Nexus local hybrid search evidence](../../openspec/changes/archive/2026-12-19-nexus-semantic-retrieval/verification.md). Approved Git passages are ranked by keyword and local vector similarity, then combined by reciprocal rank fusion before the evidence cap. The pinned model found a paraphrase across all three clients. Production qualification, automatic routing and comparative retrieval benchmarks remain open.
 
-FR-03, FR-04, FR-05, FR-08 and FR-09 gain [explicit repository keyword search evidence](../../openspec/changes/nexus-repository-search/verification.md). The shared reader verifies granted Git identities before ranking all indexed passages and checks winning evidence against the originals. This local lexical evaluation leaves production authorization, vector blending and production routing open.
+FR-03, FR-04, FR-05, FR-08 and FR-09 gain [explicit repository keyword search evidence](../../openspec/changes/archive/2026-12-19-nexus-repository-search/verification.md). The shared reader verifies granted Git identities before ranking all indexed passages and checks winning evidence against the originals. This local lexical evaluation leaves production authorization, vector blending and production routing open.
 
-FR-02, FR-03, FR-04, FR-08 and FR-09 gain [local incremental indexing evidence](../../openspec/changes/nexus-incremental-indexing/verification.md). The operator can reuse verified per-file keyword counts across Git pins and omit withdrawn paths. Active catalog checks apply before source loading and before evidence release. This covers the local Git evaluation. Production sync, tenant authorization, vector retrieval and automated deletion remain open.
+FR-02, FR-03, FR-04, FR-08 and FR-09 gain [local incremental indexing evidence](../../openspec/changes/archive/2026-12-19-nexus-incremental-indexing/verification.md). The operator can reuse verified per-file keyword counts across Git pins and omit withdrawn paths. Active catalog checks apply before source loading and before evidence release. This covers the local Git evaluation. Production sync, tenant authorization, vector retrieval and automated deletion remain open.
 
-FR-01, FR-07, FR-08 and RIH-01 gain [local repository onboarding evidence](../../openspec/changes/nexus-repository-onboarding/verification.md). An operator previews an explicit scope and creates a private pinned catalog. MCP, HTTP and Python agree on the original evidence and reject excluded IDs after branch movement. Production registration and tenant authorization remain separate requirements.
+FR-01, FR-07, FR-08 and RIH-01 gain [local repository onboarding evidence](../../openspec/changes/archive/2026-12-19-nexus-repository-onboarding/verification.md). An operator previews an explicit scope and creates a private pinned catalog. MCP, HTTP and Python agree on the original evidence and reject excluded IDs after branch movement. Production registration and tenant authorization remain separate requirements.
 
-FR-07, FR-08, FR-09 and CORE-101 gain [local syntax navigation evidence](../../openspec/changes/nexus-code-navigation/verification.md). JavaScript and Python name roles returned commit-pinned source lines through MCP, HTTP and Python. Cross-scope binding resolution and production authorization remain unverified.
+FR-07, FR-08, FR-09 and CORE-101 gain [local syntax navigation evidence](../../openspec/changes/archive/2026-12-19-nexus-code-navigation/verification.md). JavaScript and Python name roles returned commit-pinned source lines through MCP, HTTP and Python. Cross-scope binding resolution and production authorization remain unverified.
 
-FR-01, FR-07, FR-08, FR-09 and CORE-101 gain [local Git evidence](../../openspec/changes/nexus-repository-lookup/verification.md). The same pin returned the original symbol and bytes after the branch advanced. This evaluation covers explicitly approved files and lexical matches. Production connector and code navigation acceptance remain open.
+FR-01, FR-07, FR-08, FR-09 and CORE-101 gain [local Git evidence](../../openspec/changes/archive/2026-12-19-nexus-repository-lookup/verification.md). The same pin returned the original symbol and bytes after the branch advanced. This evaluation covers explicitly approved files and lexical matches. Production connector and code navigation acceptance remain open.
 
-FR-04, FR-05, FR-08 and FR-09 gain [local exact lookup evidence](../../openspec/changes/nexus-exact-lookup/verification.md). The prototype chooses whole-symbol, literal phrase or BM25 search within selected files. Production routing, hybrid search and authorization acceptance remain open.
+FR-04, FR-05, FR-08 and FR-09 gain [local exact lookup evidence](../../openspec/changes/archive/2026-12-19-nexus-exact-lookup/verification.md). The prototype chooses whole-symbol, literal phrase or BM25 search within selected files. Production routing, hybrid search and authorization acceptance remain open.
 
-FR-09 and SCN-07 gain [local Nexus query evidence](../../openspec/changes/nexus-agent-eval/verification.md). One tool returned equivalent extracts and denials over MCP, HTTP and Python. Production identity, catalog and acceptance checks remain open.
+FR-09 and SCN-07 gain [local Nexus query evidence](../../openspec/changes/archive/2026-12-19-nexus-agent-eval/verification.md). One tool returned equivalent extracts and denials over MCP, HTTP and Python. Production identity, catalog and acceptance checks remain open.
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Checkpoint-39](../phase0/execution/postgres-checkpoint-39/REPORT.md). Task 3.3 has live reconnect and rollback evidence for synthetic owners. Broader recovery and transport guarantees remain unverified.
 
@@ -62,7 +62,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-33](../phase0/execution/na
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Inventory-32](../phase0/execution/postgres-inventory-32/REPORT.md). The current CycloneDX graph covers Python wheels. Embedded inventory gaps remain under RG-P0-DEPS 2.4 and 2.5.
 
-[Nexus local evaluation](../../openspec/changes/nexus-workspace/verification.md) covers the local source, workflow, evidence and trace interactions for future RG-P0-UI integration. It grants no product acceptance.
+[Nexus local evaluation](../../openspec/changes/archive/2026-12-19-nexus-workspace/verification.md) covers the local source, workflow, evidence and trace interactions for future RG-P0-UI integration. It grants no product acceptance.
 
 This ledger supplements the generated RTM and canonical requirements records. No product acceptance status changes from `specified_not_implemented`. Partial upstream experiments do not fulfill integrated product requirements.
 

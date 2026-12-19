@@ -12,7 +12,7 @@ Require an explicit move into the connected workspace and a fresh authorized imp
 
 ## Dependencies and approval
 
-Require accepted evidence from [import](../nexus-cw-import/tasks.md) and [retrieval](../nexus-cw-retrieval/tasks.md) and [models](../nexus-cw-models/tasks.md) and [budget](../nexus-cw-budget/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency. The proposal is pending owner authorization. OpenSpec readiness reports artifact availability only.
+Require accepted evidence from [import](../archive/2026-12-19-nexus-cw-import/tasks.md) and [retrieval](../archive/2026-12-19-nexus-cw-retrieval/tasks.md) and [models](../nexus-cw-models/tasks.md) and [budget](../archive/2026-12-19-nexus-cw-budget/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency. The proposal is pending owner authorization. OpenSpec readiness reports artifact availability only.
 
 ## Risks and verification
 

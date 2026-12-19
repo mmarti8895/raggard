@@ -12,7 +12,7 @@ Specify and test a separate opt-in loopback entry point that serves its own UI a
 
 ## Dependencies and approval
 
-Require accepted evidence from [privacy](../nexus-cw-privacy/tasks.md). Obtain explicit approval for the separate local interface, session and authorization design before adding routes or changing contracts. The proposal is pending owner authorization. OpenSpec readiness reports artifact availability only.
+Require accepted evidence from [privacy](../archive/2026-12-19-nexus-cw-privacy/tasks.md). Obtain explicit approval for the separate local interface, session and authorization design before adding routes or changing contracts. The proposal is pending owner authorization. OpenSpec readiness reports artifact availability only.
 
 ## Risks and verification
 

@@ -3226,7 +3226,7 @@
         "RG-GATE-ARCH"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-import/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-import/tasks.md.",
         "Fix admission and selection checks, add a keyboard-accessible capacity preview and recoverable errors. Test both single and bulk selection."
       ],
       "non_goals": [
@@ -3247,7 +3247,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "frontend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-import/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-import/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3259,13 +3259,13 @@
         "nexus/tests/dom.test.mjs",
         "nexus/tests/engine.test.mjs",
         "nexus/tests/browser.mjs",
-        "openspec/changes/nexus-cw-import/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-import/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-PACKING",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-import/verification.md for implementation f7e1260"
+        "openspec/changes/archive/2026-12-19-nexus-cw-import/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3279,7 +3279,7 @@
         "RG-GATE-ARCH"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-privacy/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-privacy/tasks.md.",
         "Add settings, a masked preview and policy checks around input, retrieval, stored views, pending delivery and citation reopen. Test exclusion precedence and failure."
       ],
       "non_goals": [
@@ -3300,7 +3300,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "security",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-privacy/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-privacy/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3312,13 +3312,13 @@
         "nexus/tests/browser.mjs",
         "nexus/policy.mjs",
         "nexus/tests/policy.test.mjs",
-        "openspec/changes/nexus-cw-privacy/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-privacy/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-POLICY",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-privacy/verification.md for implementation f7e1260"
+        "openspec/changes/archive/2026-12-19-nexus-cw-privacy/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3332,7 +3332,7 @@
         "RG-GATE-ARCH"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-packing/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-packing/tasks.md.",
         "Implement the internal serializer and source mapping with a supplied counter. Cover malformed structured input, overlapping spans and masked records."
       ],
       "non_goals": [
@@ -3353,7 +3353,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "context_engineer",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-packing/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-packing/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3362,13 +3362,13 @@
         "nexus/engine.mjs",
         "nexus/tests/engine.test.mjs",
         "nexus/tests/query.test.mjs",
-        "openspec/changes/nexus-cw-packing/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-packing/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-PACKING",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-packing/verification.md for implementation f7e1260"
+        "openspec/changes/archive/2026-12-19-nexus-cw-packing/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3382,7 +3382,7 @@
         "RG-GATE-ARCH"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-retrieval/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-retrieval/tasks.md.",
         "Add the reproducible two-corpus support test, then implement bounded selection against current grants. Measure recall at three, support, calls, latency and serialized size."
       ],
       "non_goals": [
@@ -3404,7 +3404,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "backend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-retrieval/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-retrieval/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3415,13 +3415,13 @@
         "nexus/agents/keywords.mjs",
         "nexus/tests/query.test.mjs",
         "nexus/tests/parity.mjs",
-        "openspec/changes/nexus-cw-retrieval/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-retrieval/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-RETRIEVAL",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-retrieval/verification.md for implementation f7e1260"
+        "openspec/changes/archive/2026-12-19-nexus-cw-retrieval/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3603,7 +3603,7 @@
         "RG-EVAL-CW-PACKING"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-budget/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-budget/tasks.md.",
         "Implement pure budget calculation and a keyboard-readable composer breakdown. Test overlapping stores, template overhead, smaller root budgets, missing usage, exact fit and cancellation."
       ],
       "non_goals": [
@@ -3624,7 +3624,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "frontend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-budget/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3635,13 +3635,13 @@
         "nexus/tests/engine.test.mjs",
         "nexus/tests/dom.test.mjs",
         "nexus/tests/browser.mjs",
-        "openspec/changes/nexus-cw-budget/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-budget/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-BUDGET",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-budget/verification.md for implementation 8c5d154"
+        "openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md for implementation 8c5d154"
       ]
     },
     {

@@ -302,4 +302,4 @@ Repeat the browser install after a Playwright version change. An older cached Ch
 
 The Nexus theme in [app.css](app.css) defines canvas and panel surfaces (`--bg`, `--panel`), boundaries (`--line`), text hierarchy (`--text`, `--muted`), interaction colors (`--accent`, `--soft`, `--hover`) and elevation (`--shadow`). Use 12px secondary labels, 14px controls, 16px reading text and 4px spacing increments. Use native buttons and labeled inputs. Keep text alternatives on icon actions. Keep the inspector beside the canvas on wide screens and below it or in a drawer on narrow screens. The theme respects reduced motion. Keep client text escaped or assign it to textContent.
 
-See the [execution record](../openspec/changes/nexus-workspace/verification.md) and [production work queue](../openspec/changes/rg-p0-deps/execution.md).
+See the [execution record](../openspec/changes/archive/2026-12-19-nexus-workspace/verification.md) and [production work queue](../openspec/changes/rg-p0-deps/execution.md).

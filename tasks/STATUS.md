@@ -14,7 +14,7 @@ RG-P0-PG-CALLERS-40 started at 17:20 EST on 3dec264. Codex owns the new caller f
 
 ## December 19, 2026. Local implementation
 
-Verified import, privacy, packing and retrieval at f7e1260 and the [turn budget](../openspec/changes/nexus-cw-budget/verification.md) at 8c5d154. Five local components have independent review and live evidence. OpenSpec progress is 20 of 40 tasks. Production gates remain unchanged.
+Verified import, privacy, packing and retrieval at f7e1260 and the [turn budget](../openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md) at 8c5d154. Five local components have independent review and live evidence. OpenSpec progress is 20 of 40 tasks. Production gates remain unchanged.
 
 Resume with `$poteto-mode $openspec-apply-change nexus-cw-bridge` after explicit approval of the [connected interface and session](../openspec/changes/nexus-cw-bridge/design.md). Keep the static UI offline. Sources require connector and format approval. Models require a runtime and generator decision. Chat waits for the model and the integrated journey waits for chat and sources. No connected or hosted calls were enabled.
 
@@ -30,37 +30,37 @@ The [workspace PRD](../docs/requirements/context-workspace/PRD.md) adds eight pr
 
 ## December 19, 2026. Nexus local semantic retrieval
 
-RG-EVAL-NEXUS-SEMANTIC adds [optional local hybrid search](../README.md#search-by-meaning) over private indexed Git catalogs. Operators opt into vectors and callers opt into hybrid ranking. The [verification record](../openspec/changes/nexus-semantic-retrieval/verification.md) covers model integrity, grant checks, keyword fallback and evidence parity. Retrieval quality across languages and representative workloads remains unmeasured.
+RG-EVAL-NEXUS-SEMANTIC adds [optional local hybrid search](../README.md#search-by-meaning) over private indexed Git catalogs. Operators opt into vectors and callers opt into hybrid ranking. The [verification record](../openspec/changes/archive/2026-12-19-nexus-semantic-retrieval/verification.md) covers model integrity, grant checks, keyword fallback and evidence parity. Retrieval quality across languages and representative workloads remains unmeasured.
 
 ## December 19, 2026. Nexus repository search
 
-RG-EVAL-NEXUS-SEARCH adds [explicit repository-wide keyword search](../README.md#search-without-picking-files). MCP, HTTP and Python accept `scope: "repository"` on an approved indexed Git catalog. The [verification record](../openspec/changes/nexus-repository-search/verification.md) covers the 21st source, Git integrity, revocation and a 40-file checkout. Exact matches and syntax navigation still require file IDs. Production prerequisites remain open.
+RG-EVAL-NEXUS-SEARCH adds [explicit repository-wide keyword search](../README.md#search-without-picking-files). MCP, HTTP and Python accept `scope: "repository"` on an approved indexed Git catalog. The [verification record](../openspec/changes/archive/2026-12-19-nexus-repository-search/verification.md) covers the 21st source, Git integrity, revocation and a 40-file checkout. Exact matches and syntax navigation still require file IDs. Production prerequisites remain open.
 
 ## December 19, 2026. Nexus incremental indexing
 
-RG-EVAL-NEXUS-INDEX adds [persistent keyword counts for pinned Git files](../openspec/changes/nexus-incremental-indexing/verification.md). The [operator walkthrough](../README.md#index-a-larger-git-project) built 40 entries, queried one source and reused all 40 on a repeat run. Indexed catalogs allow up to 128 Git files. Queries still require 1–20 explicit IDs. Withdraw active grants before refreshing revoked sources. Release prerequisites remain open.
+RG-EVAL-NEXUS-INDEX adds [persistent keyword counts for pinned Git files](../openspec/changes/archive/2026-12-19-nexus-incremental-indexing/verification.md). The [operator walkthrough](../README.md#index-a-larger-git-project) built 40 entries, queried one source and reused all 40 on a repeat run. Indexed catalogs allow up to 128 Git files. Queries still require 1–20 explicit IDs. Withdraw active grants before refreshing revoked sources. Release prerequisites remain open.
 
 ## December 19, 2026. Nexus repository onboarding
 
-RG-EVAL-NEXUS-ONBOARD adds [operator-reviewed Git catalogs](../openspec/changes/nexus-repository-onboarding/verification.md). An explicit checkout and path selection produce a preview. A full commit and new output path create a grant for MCP, HTTP and Python. All three rejected excluded sources after branch movement.
+RG-EVAL-NEXUS-ONBOARD adds [operator-reviewed Git catalogs](../openspec/changes/archive/2026-12-19-nexus-repository-onboarding/verification.md). An explicit checkout and path selection produce a preview. A full commit and new output path create a grant for MCP, HTTP and Python. All three rejected excluded sources after branch movement.
 
 The owner opened the approval gate for production work and authorized pushes to this repository's working branch for the rest of the project. Release still depends on [empirical prerequisites](../openspec/changes/rg-p0-deps/tasks.md), including native notices, worker isolation and PostgreSQL qualification, and the [release checks](../DEFINITION_OF_DONE.md). No deployment or publication was performed.
 
 ## December 19, 2026. Nexus code navigation
 
-RG-EVAL-NEXUS-NAV verified [local syntax navigation](../openspec/changes/nexus-code-navigation/verification.md) for named declarations, direct calls and other bare-name reads in pinned JavaScript and Python files. The three clients agreed on 25 scenarios. Production gates remain unchanged.
+RG-EVAL-NEXUS-NAV verified [local syntax navigation](../openspec/changes/archive/2026-12-19-nexus-code-navigation/verification.md) for named declarations, direct calls and other bare-name reads in pinned JavaScript and Python files. The three clients agreed on 25 scenarios. Production gates remain unchanged.
 
 ## December 19, 2026. Nexus repository lookup
 
-RG-EVAL-NEXUS-GIT verified [commit-pinned lookup](../openspec/changes/nexus-repository-lookup/verification.md) through MCP, HTTP and Python. An approved file retained its original bytes after the branch advanced and the checkout changed. A mixed selection with a missing commit returned no partial results. Production gates remain closed.
+RG-EVAL-NEXUS-GIT verified [commit-pinned lookup](../openspec/changes/archive/2026-12-19-nexus-repository-lookup/verification.md) through MCP, HTTP and Python. An approved file retained its original bytes after the branch advanced and the checkout changed. A mixed selection with a missing commit returned no partial results. Production gates remain closed.
 
 ## December 18, 2026. Nexus exact lookup
 
-RG-EVAL-NEXUS-EXACT verified [local exact search](../openspec/changes/nexus-exact-lookup/verification.md) through MCP, HTTP, Python and the browser. The sample query `missing_ids` now returns no evidence. Ordinary RAGFlow keyword results are unchanged. Production gate states are unchanged.
+RG-EVAL-NEXUS-EXACT verified [local exact search](../openspec/changes/archive/2026-12-19-nexus-exact-lookup/verification.md) through MCP, HTTP, Python and the browser. The sample query `missing_ids` now returns no evidence. Ordinary RAGFlow keyword results are unchanged. Production gate states are unchanged.
 
 ## December 18, 2026. Nexus agent evaluation
 
-RG-EVAL-NEXUS-AGENTS verified [local query parity](../openspec/changes/nexus-agent-eval/verification.md) over MCP stdio, HTTP and Python. The read-only prototype uses the existing lexical engine and operator-selected files. No production or Phase 0 gate changes.
+RG-EVAL-NEXUS-AGENTS verified [local query parity](../openspec/changes/archive/2026-12-19-nexus-agent-eval/verification.md) over MCP stdio, HTTP and Python. The read-only prototype uses the existing lexical engine and operator-selected files. No production or Phase 0 gate changes.
 
 ## December 18, 2026. PostgreSQL checkpoint recovery
 
@@ -96,7 +96,7 @@ RG-EVAL-NEXUS-AGENTS verified [local query parity](../openspec/changes/nexus-age
 
 ## December 18, 2026. Runnable local Nexus evaluation
 
-Run `node nexus/start.mjs`. The [verification record](../openspec/changes/nexus-workspace/verification.md) covers client-side extraction, Studio, knowledge exploration and execution history. [Remaining dependency tasks](../openspec/changes/rg-p0-deps/execution.md) retain their production gates. RG-P0-UI and RG-GATE-IMPLEMENT remain pending.
+Run `node nexus/start.mjs`. The [verification record](../openspec/changes/archive/2026-12-19-nexus-workspace/verification.md) covers client-side extraction, Studio, knowledge exploration and execution history. [Remaining dependency tasks](../openspec/changes/rg-p0-deps/execution.md) retain their production gates. RG-P0-UI and RG-GATE-IMPLEMENT remain pending.
 
 ## December 18, 2026. Async index selection
 

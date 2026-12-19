@@ -18,7 +18,7 @@ For a visual test with Node.js 24 or newer, run `node nexus/start.mjs` and open 
 
 Stop with Ctrl+C. The browser uses its own temporary text sources. Use the agent commands below for versioned Git search. The browser runs without a generator, so its answers are verbatim excerpts.
 
-Expand **This turn** below the question to see selected sources, searchable passages and question length. Token usage stays **Unknown** until a model and a compatible tokenizer are available. To repeat the [live check](openspec/changes/nexus-cw-budget/verification.md), deselect the guides, import [the workspace PRD](docs/requirements/context-workspace/PRD.md) and search for `"The reply reserve is a ceiling"` including the quotes. Open the citation to verify the result.
+Expand **This turn** below the question to see selected sources, searchable passages and question length. Token usage stays **Unknown** until a model and a compatible tokenizer are available. To repeat the [live check](openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md), deselect the guides, import [the workspace PRD](docs/requirements/context-workspace/PRD.md) and search for `"The reply reserve is a ceiling"` including the quotes. Open the citation to verify the result.
 
 Use Node.js 24 or newer from the repository root. Install the locked packages once. The example searches the project's requirements for RAGFlow. Each result shows a file label, a line number and a short preview. Open [PRD.md](PRD.md) at that line to check it.
 
