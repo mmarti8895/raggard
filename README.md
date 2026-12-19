@@ -214,6 +214,8 @@ There is no application quick-start command yet. Technical contributors can foll
 
 ## PostgreSQL evaluation
 
+Run `python -B -m unittest evaluation.dependencies.postgres_controls.test_tls_cases` to check the [isolated database test](docs/phase0/execution/postgres-tls-43/REPORT.md) offline. It verifies that the client recognized its server and refused an untrusted certificate, a wrong server name, a missing password or an unencrypted connection. No installed database changes are needed.
+
 Run `python -B -m unittest evaluation.dependencies.postgres_controls.test_scoped_cancel` to check that cancelling a query clears the caller's access before someone else uses the connection. This offline test checks the cancellation logic and a [recorded PostgreSQL run](docs/phase0/execution/postgres-cancel-42/REPORT.md).
 
 Run `python -B -m unittest evaluation.dependencies.postgres_controls.test_checkpoint_profile evaluation.dependencies.postgres_controls.test_checkpoint_cases.CheckpointReceipt` to compare the [checkpoint dependencies](docs/phase0/execution/postgres-closure-41/REPORT.md) used in the recovery test with the current package list.

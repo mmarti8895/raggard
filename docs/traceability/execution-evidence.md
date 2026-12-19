@@ -1,5 +1,19 @@
 # Execution evidence by requirement
 
+## PostgreSQL dependency verification, December 19
+
+RG-P0-DEPS 3.3 covers CORE-009, CORE-011, CORE-012 and HUB-024 for the pinned evaluation stack. The owner authorized only disposable isolated authentication and TLS checks. The [TLS-43 report](../phase0/execution/postgres-tls-43/REPORT.md) records the synthetic fixture, commands, negative controls, release of resources and unchanged input hashes.
+
+| Obligation | Evidence and disposition |
+| --- | --- |
+| Namespace, pool, preparation | [WSL-29](../phase0/execution/postgres-wsl-29/REPORT.md) passed 128 namespace cases. [Dispositions-30](../phase0/execution/postgres-dispositions-30/REPORT.md) classified all 13 observations. Disable preparation for empty and failing SQL, reset on return and explicitly close stalled pools within Budget20. Retain all four adverse cases. |
+| Five index paths | Sync flat, sync HNSW and async HNSW passed. Keep direct async flat excluded and sync bootstrap experimental under [ADR 0010](../adr/0010-async-hnsw.md). |
+| Scoped access | [Roles-38](../phase0/execution/postgres-roles-38/REPORT.md), [Callers-40](../phase0/execution/postgres-callers-40/REPORT.md) and [Cancel-42](../phase0/execution/postgres-cancel-42/REPORT.md) cover missing identity, role reuse, withdrawal and cancellation on a shared backend. |
+| Recovery | [Checkpoint-39](../phase0/execution/postgres-checkpoint-39/REPORT.md) covers rollback and reconnect under scoped ownership with [Closure-41](../phase0/execution/postgres-closure-41/REPORT.md) pins. |
+| Transport | TLS-43 on PostgreSQL 16.16 verified SCRAM with channel binding, TLS 1.3, certificate name and issuer, four denials and reconnect. Independent review checked the HBA digest and 20 guide tests plus five TLS tests. The lead repeated all 25 successfully. |
+
+This closes the bounded dependency cases. SEC-C13 remains open for RG-P0-DATABASE and RG-P0-ACCEPTANCE integration tests covering real identity, cross-tenant joins, views and partitions. Deployment PKI, full restore, leases and revocation recovery still need product evidence. Native distribution, adapter compatibility and replacement replay remain separate. Version 16.15 stays rejected.
+
 ## PostgreSQL connection reuse after cancellation
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Cancel-42](../phase0/execution/postgres-cancel-42/REPORT.md). Cancelling an active read by the first synthetic caller cleared the transaction-local role before reuse. The next unscoped read returned zero rows and the second caller saw only its own row. Authentication and encrypted transport remain open under RG-P0-DEPS 3.3.
