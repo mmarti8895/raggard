@@ -118,7 +118,7 @@ function containsIdentifier(text, symbol) {
   return false;
 }
 
-function passages(docs, limit) {
+export function passages(docs, limit) {
   if (!Array.isArray(docs) || !docs.length || docs.length > limits.documents)
     throw Error("Add between 1 and 20 documents.");
   const names = new Set();

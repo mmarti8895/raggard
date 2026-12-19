@@ -14,3 +14,7 @@ Architectural review favored an explicit literal scope, exact path boundaries an
 ## Task 1.1
 
 From `nexus`, `node --test --experimental-test-coverage --test-coverage-include=agents/git.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/git.test.mjs` passed 6 tests with 100% lines, branches and functions. Real SHA-1 fixtures covered branch movement, replacement refs, literal paths, Unicode, executable, symlink and gitlink modes. Synthetic output covered SHA-256 metadata and malformed records. Prettier passed. Each Git command has a 3-second cap and 400,000-byte output limit.
+
+## Task 1.2
+
+The new behavioral suite initially failed with ERR_MODULE_NOT_FOUND for `agents/onboarding.mjs`. After implementation, `node --test --experimental-test-coverage --test-coverage-include=agents/onboarding.mjs --test-coverage-include=onboard.mjs tests/onboard.test.mjs` passed all 5 tests at 100% lines, branches and functions. `npm.cmd --prefix nexus test` passed 61/61 at 100% in each metric. Prettier passed. The tests verify path boundaries, deterministic IDs, collision rejection, pin stability, private diagnostics, exclusive creation, invalid content and count and byte limits.

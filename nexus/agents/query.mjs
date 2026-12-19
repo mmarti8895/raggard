@@ -11,7 +11,8 @@ import { initialGraph, isSymbol, limits, run } from "../engine.mjs";
 import { openGitFile } from "./git.mjs";
 import { navigate, roles } from "./navigation.mjs";
 
-const identifier = (value) =>
+export const catalogBytes = 16384;
+export const identifier = (value) =>
   typeof value === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(value);
 const object = (value) =>
   value !== null && typeof value === "object" && !Array.isArray(value);
@@ -56,7 +57,7 @@ function openSource(base, entry) {
 }
 
 export function openCatalog(path) {
-  const original = read(path, 16384);
+  const original = read(path, catalogBytes);
   const config = JSON.parse(original);
   if (
     !object(config) ||
@@ -103,7 +104,7 @@ export function openCatalog(path) {
     const sources = new Map();
     const deadline = performance.now() + 4000;
     try {
-      if (read(path, 16384) !== original) throw unavailable();
+      if (read(path, catalogBytes) !== original) throw unavailable();
       for (const name of ids) {
         const source = catalog.get(name);
         if (!source) throw unavailable();

@@ -1,0 +1,155 @@
+import { createHash } from "node:crypto";
+import { linkSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, posix } from "node:path";
+import { parseArgs } from "node:util";
+import { limits, passages } from "../engine.mjs";
+import { listGitTree, openGitFile, validGitPath } from "./git.mjs";
+import { catalogBytes, identifier } from "./query.mjs";
+
+const usage =
+  "Use --repo <checkout> --include <path> [--exclude <path>] [--principal <id>] [--commit <full-id> [--output <new-file>]]. Repeat only --include and --exclude.";
+const single = { type: "string" };
+const paths = { type: "string", multiple: true, default: [] };
+
+function options(args) {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args,
+      tokens: true,
+      options: {
+        repo: single,
+        include: paths,
+        exclude: paths,
+        commit: single,
+        output: single,
+        principal: { ...single, default: "local-reader" },
+      },
+    });
+  } catch {
+    throw Error(usage);
+  }
+  const { repo, include, exclude, principal, output, commit } = parsed.values;
+  const names = parsed.tokens
+    .map((t) => t.name)
+    .filter((name) => name !== "include" && name !== "exclude");
+  if (
+    new Set(names).size !== names.length ||
+    !repo ||
+    !include.length ||
+    !identifier(principal) ||
+    (output !== undefined && (!commit || !output.trim())) ||
+    [...include, ...exclude].some(
+      (p) => (p !== "." && !validGitPath(p)) || /[?*]/.test(p),
+    )
+  )
+    throw Error(usage);
+  return parsed.values;
+}
+
+const inside = (path, scope) =>
+  scope === "." || path === scope || path.startsWith(scope + "/");
+const ignored =
+  /^(?:\.|(?:node_modules|dist|build|coverage|__pycache__|target|vendor|venv|secrets?|credentials?)(?:\.|$))/i;
+
+function sourceId(path) {
+  const label = posix
+    .basename(path)
+    .replace(/[^a-z0-9_-]+/gi, "_")
+    .slice(0, 40);
+  return (
+    label + "-" + createHash("sha256").update(path).digest("hex").slice(0, 16)
+  );
+}
+
+export function catalogPlan(
+  { repository, commit, entries },
+  { include, exclude, principal },
+) {
+  for (const scope of [...include, ...exclude]) {
+    if (!entries.some(({ path }) => inside(path, scope)))
+      throw Error(
+        "No match in the selected Git tree for " + JSON.stringify(scope),
+      );
+  }
+  const skipped = { excluded: 0, ignored: 0, nonregular: 0, unsupported: 0 };
+  const sources = [];
+  const grants = Object.create(null);
+  for (const { path, regular } of entries) {
+    if (!include.some((scope) => inside(path, scope)))
+      throw Error("Unexpected Git path outside scope.");
+    if (exclude.some((scope) => inside(path, scope))) skipped.excluded++;
+    else if (!regular) skipped.nonregular++;
+    else if (path.split("/").some((part) => ignored.test(part)))
+      skipped.ignored++;
+    else if (!/\.(?:[cm]?js|py|md|txt)$/i.test(path)) skipped.unsupported++;
+    else {
+      const id = sourceId(path);
+      if (Object.hasOwn(grants, id)) throw Error("Source ID collision.");
+      grants[id] = { repository, commit, path };
+      sources.push({ id, path });
+    }
+  }
+  if (!sources.length)
+    throw Error("No eligible files. Check --include and --exclude.");
+  if (sources.length > limits.documents)
+    throw Error(
+      "Selected " +
+        sources.length +
+        " files. Narrow --include or add --exclude to select at most " +
+        limits.documents +
+        ".",
+    );
+  const json = JSON.stringify({ principal, sources: grants }) + "\n";
+  if (Buffer.byteLength(json) > catalogBytes)
+    throw Error(
+      "Narrow the selection. Catalog exceeds " + catalogBytes + " bytes.",
+    );
+  return { commit, principal, sources, skipped, grants, json };
+}
+
+function createCatalog(output, json) {
+  const dir = mkdtempSync(join(dirname(output), ".nexus-"));
+  try {
+    const file = join(dir, "catalog");
+    writeFileSync(file, json, { mode: 0o600, flag: "wx" });
+    linkSync(file, output);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+export function onboard(args) {
+  const opts = options(args);
+  const deadline = performance.now() + 15000;
+  let tree;
+  try {
+    tree = listGitTree(opts.repo, opts.commit, opts.include, deadline);
+  } catch {
+    throw Error(
+      "Git discovery failed. Check the local checkout, full commit ID and scope, or narrow --include.",
+    );
+  }
+  const { grants, json, ...preview } = catalogPlan(tree, opts);
+  for (const [name, entry] of Object.entries(grants)) {
+    try {
+      const text = openGitFile(tree.repository, entry)(deadline);
+      passages([{ name, text }], 1);
+    } catch {
+      throw Error(
+        "Unreadable or invalid Git text, or read limit exceeded. Check the file or use --exclude " +
+          JSON.stringify(entry.path),
+      );
+    }
+  }
+  if (opts.output) {
+    try {
+      createCatalog(opts.output, json);
+    } catch {
+      throw Error(
+        "Could not create --output. Choose a new path in a writable private directory with hard link support.",
+      );
+    }
+  }
+  return preview;
+}
