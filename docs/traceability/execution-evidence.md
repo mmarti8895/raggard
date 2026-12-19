@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## PostgreSQL connection reuse after cancellation
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Cancel-42](../phase0/execution/postgres-cancel-42/REPORT.md). Cancelling an active read by the first synthetic caller cleared the transaction-local role before reuse. The next unscoped read returned zero rows and the second caller saw only its own row. Authentication and encrypted transport remain open under RG-P0-DEPS 3.3.
+
 ## PostgreSQL checkpoint profile
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Closure-41](../phase0/execution/postgres-closure-41/REPORT.md). The active graph and 38 archived wheels match the retained checkpoint selection. This is partial compatibility evidence for RG-P0-DEPS 3.4.

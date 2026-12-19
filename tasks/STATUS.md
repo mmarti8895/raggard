@@ -1,5 +1,11 @@
 # Raggard execution status
 
+## December 19, 2026. Scoped cancellation on a pooled backend
+
+RG-P0-PG-CANCEL-42 started at 18:02 EST on 3ed9c5a. Codex owns the cancellation checks in evaluation/dependencies/postgres_controls, docs/phase0/execution/postgres-cancel-42 and related evidence links. This bounded part of RG-P0-DEPS 3.3 follows 1.1, Native-34, Roles-38 and Callers-40 for CORE-009, CORE-011, CORE-012 and HUB-024. Observe the scoped read blocked on the test table, cancel and require a clean unscoped checkout and a permitted sibling read on the same backend. Keep the private socket, pinned libraries and authorization design unchanged.
+
+[Cancel-42](../docs/phase0/execution/postgres-cancel-42/REPORT.md) passed live on PostgreSQL 16.16 and passed 28 offline checks and independent review. The original lab and host hashes matched after shutdown. Task 3.3 remains open at 6/17 pending a separately authorized authentication and encrypted transport fixture. The workspace remains at 20/40 pending [bridge approval](../openspec/changes/nexus-cw-bridge/design.md). Do not rerun these completed checks as a substitute for either approval.
+
 ## December 19, 2026. PostgreSQL checkpoint dependency reconciliation
 
 RG-P0-PG-CLOSURE-41 started at 17:26 EST on 35f12bf. Codex owns evaluation/dependencies/postgres_controls/test_checkpoint_profile.py, docs/phase0/execution/postgres-closure-41 and linked tracking entries. Under RG-P0-DEPS 3.4 after 1.1, compare the Checkpoint-39 selection and all reachable adapter wheels against the verified Native-33 profile for CORE-009, CORE-011, CORE-012 and HUB-024. Check negative cases without installing or loading any candidate.

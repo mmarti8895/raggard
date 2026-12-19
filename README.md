@@ -214,6 +214,8 @@ There is no application quick-start command yet. Technical contributors can foll
 
 ## PostgreSQL evaluation
 
+Run `python -B -m unittest evaluation.dependencies.postgres_controls.test_scoped_cancel` to check that cancelling a query clears the caller's access before someone else uses the connection. This offline test checks the cancellation logic and a [recorded PostgreSQL run](docs/phase0/execution/postgres-cancel-42/REPORT.md).
+
 Run `python -B -m unittest evaluation.dependencies.postgres_controls.test_checkpoint_profile evaluation.dependencies.postgres_controls.test_checkpoint_cases.CheckpointReceipt` to compare the [checkpoint dependencies](docs/phase0/execution/postgres-closure-41/REPORT.md) used in the recovery test with the current package list.
 
 Run `python -B -m unittest evaluation.dependencies.postgres_controls.test_caller_cases` from the repository root to check who can read each sample row and what happens when access is withdrawn mid-query. This command checks the fixture and the [recorded PostgreSQL run](docs/phase0/execution/postgres-callers-40/REPORT.md) offline. The live run used synthetic identities in a disposable database.

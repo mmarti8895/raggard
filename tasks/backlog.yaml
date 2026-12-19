@@ -412,10 +412,11 @@
         "docs/phase0/execution/postgres-roles-38/REPORT.md",
         "docs/phase0/execution/postgres-checkpoint-39/REPORT.md",
         "docs/phase0/execution/postgres-callers-40/REPORT.md",
-        "docs/phase0/execution/postgres-closure-41/REPORT.md"
+        "docs/phase0/execution/postgres-closure-41/REPORT.md",
+        "docs/phase0/execution/postgres-cancel-42/REPORT.md"
       ],
       "remaining_work": [
-        "WSL-29 passed PGDG 16.16 live and signal checks. Roles-38 verified scoped reads under trusted role selection. Checkpoint-39 verified owner-scoped reconnect and rollback. Callers-40 checked synthetic caller grants and revocation on a shared backend. Keep 16.15 excluded. Prefer async HNSW per ADR 0010. Retain the direct async-flat finding and verify trusted identity, authentication, transport, broader recovery and replacement contracts. Preserve all controls and Budget20 approval.",
+        "WSL-29 passed PGDG 16.16 live and signal checks. Roles-38 verified scoped reads under trusted role selection. Checkpoint-39 verified owner-scoped reconnect and rollback. Callers-40 checked synthetic caller grants and revocation on a shared backend. Cancel-42 verified a clean checkout and sibling read after cancelling a scoped query. Keep 16.15 excluded. Prefer async HNSW per ADR 0010. Retain the direct async-flat finding and verify trusted identity, authentication, transport, broader recovery and replacement contracts. Preserve all controls and Budget20 approval.",
         "Keep SQLite and sqlite-vec excluded per ADR 0009 and Pop provenance historical. Native-34 tested the staged Ubuntu replacements in isolation only. Resolve binary applicability, vendored build provenance and source and notice obligations for bundled wheels, PostgreSQL, pgvector and supporting libraries. Complete container, model and remaining runtime coverage. Preserve the historical sqlite-vec hold and isolated DSPy comparison.",
         "Resolve DiskCache advisory reachability beyond the tested response-cache paths, OS containment and runtime assets. Recursion and product caching remain disabled; no waiver.",
         "Closure-41 matched all 38 checkpoint wheels against the active profile. Qualify remaining exact driver/pool/index and integration paths. PostgreSQL namespace red/green and seven DSPy response-cache/serializer scenarios have measured evidence.",
