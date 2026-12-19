@@ -105,7 +105,8 @@ try {
       await p.goto(origin);
       await inspect("pair");
       await p.fill("#code", code);
-      await p.press("#code", "Enter");
+      if (device === "tablet") await p.press("#code", "Enter");
+      else await p.click("#connect");
       await status("Connected");
       async function ask(query) {
         await p.fill("#query", query);
@@ -133,7 +134,17 @@ try {
         await p.press("#query", "Enter");
         await status("Matching");
         const button = p.locator("#results article button").first();
-        await button.focus();
+        await p.keyboard.press("Tab");
+        assert.equal(
+          await p.evaluate(() => document.activeElement.id),
+          "search",
+        );
+        await p.keyboard.press("Tab");
+        assert.ok(
+          await button.evaluate(
+            (b) => b === document.activeElement && b.matches(":focus-visible"),
+          ),
+        );
         const checked = p.waitForResponse(origin + "/workspace/citation");
         await p.keyboard.press("Enter");
         await status("Citation checked");
@@ -169,6 +180,12 @@ try {
       }
       console.log(device, "to checked citation ms", times);
       await inspect("retry");
+      await p.click("#search");
+      await status("Matching");
+      await p.locator("#results article button").first().click();
+      await status("Citation checked");
+      await p.click("#dismiss");
+      assert.equal(await p.locator("#citation").count(), 0);
       if (device === "desktop") withdraw = true;
       if (device === "tablet") clock = 900000;
       if (device === "phone") {
