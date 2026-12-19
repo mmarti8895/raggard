@@ -77,6 +77,44 @@ test("exact UTF-8 excerpts distinguish repeats and follow edits", (t) => {
   assert.throws(() => query(request), { status: 404 });
 });
 
+test("exact results explain the strategy and stay within selected live files", (t) => {
+  const { path, file } = fixture(t);
+  const { query } = openCatalog(path);
+  const text = "Résumé.\r\nold_source_ids.\r\nSet source_ids.";
+  writeFileSync(file, text);
+  const lookup = (question) => query({ ...request, query: question });
+  const hit = lookup("source_ids");
+  assert.equal(hit.route, "lexical");
+  assert.equal(hit.answer, "Set source_ids.");
+  assert.match(hit.warnings[0], /exact identifier/i);
+  assert.equal(hit.evidence.length, 1);
+  const [item] = hit.evidence;
+  assert.equal(item.line, 3);
+  assert.equal(
+    item.source_sha256,
+    createHash("sha256").update(text).digest("hex"),
+  );
+  assert.equal(
+    Buffer.from(text).subarray(item.start_byte, item.end_byte).toString(),
+    hit.answer,
+  );
+  assert.match(lookup('"Set source"').warnings[0], /exact phrase/i);
+  writeFileSync(file, "source IDs. Launch later.");
+  for (const [question, strategy] of [
+    ["source_ids", /exact identifier/i],
+    ['"Launch tomorrow"', /exact phrase/i],
+  ]) {
+    const miss = lookup(question);
+    assert.equal(miss.status, "insufficient_evidence");
+    assert.equal(miss.answer, "");
+    assert.deepEqual(miss.claims, []);
+    assert.deepEqual(miss.evidence, []);
+    assert.match(miss.warnings[0], strategy);
+  }
+  const other = query({ query: '"Launch tomorrow"', source_ids: ["other"] });
+  assert.equal(other.answer, "Launch tomorrow.");
+});
+
 test("validation and revocation never fall back to all sources", (t) => {
   const { path, config, file } = fixture(t);
   const { query } = openCatalog(path);

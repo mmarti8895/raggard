@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 18, 2026. Nexus exact lookup
+
+RG-EVAL-NEXUS-EXACT verified [local exact search](../openspec/changes/nexus-exact-lookup/verification.md) through MCP, HTTP, Python and the browser. The sample query `missing_ids` now returns no evidence. Ordinary RAGFlow keyword results are unchanged. Production gate states are unchanged.
+
 ## December 18, 2026. Nexus agent evaluation
 
 RG-EVAL-NEXUS-AGENTS verified [local query parity](../openspec/changes/nexus-agent-eval/verification.md) over MCP stdio, HTTP and Python. The read-only prototype uses the existing lexical engine and operator-selected files. No production or Phase 0 gate changes.

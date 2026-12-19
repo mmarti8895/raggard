@@ -106,6 +106,8 @@ export function openCatalog(path) {
           reason,
         };
       });
+    const matchType =
+      result.strategy === "bm25" ? "keyword" : "exact " + result.strategy;
     return {
       schema_version: "nexus-eval/1",
       route: "lexical",
@@ -115,8 +117,8 @@ export function openCatalog(path) {
       evidence,
       warnings: [
         evidence.length
-          ? "Verbatim keyword matches. Relevance and factual accuracy are unverified."
-          : "No matching keywords in the selected sources.",
+          ? `Verbatim ${matchType} matches. Relevance and factual accuracy are unverified.`
+          : `No ${matchType} match in the selected sources.`,
       ],
     };
   }

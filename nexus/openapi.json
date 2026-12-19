@@ -143,7 +143,13 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 500,
-            "description": "Include a searchable term. The engine counts UTF-16 code units."
+            "description": "Send a standalone identifier containing an underscore, a single backtick-wrapped identifier or a double-quoted literal for case-sensitive exact search. Use double quotes for dotted names. Other questions use BM25. The engine counts UTF-16 code units.",
+            "examples": [
+              "source_ids",
+              "`initialGraph`",
+              "\"on Friday\"",
+              "RAGFlow"
+            ]
           },
           "source_ids": {
             "type": "array",
@@ -181,7 +187,7 @@
           },
           "answer": {
             "type": "string",
-            "description": "Verbatim excerpts joined by newlines. Empty when no keywords match."
+            "description": "Verbatim excerpts joined by newlines. Empty when no passage matches the chosen lexical strategy."
           },
           "claims": {
             "type": "array",

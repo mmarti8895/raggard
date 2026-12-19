@@ -9,7 +9,15 @@ import { createInterface } from "node:readline";
 
 const dir = mkdtempSync(join(tmpdir(), "nexus-parity-"));
 const path = join(dir, "sources.json");
-const text = "Résumé.\r\nLaunch on Friday.";
+const text = [
+  "Résumé.",
+  "Launch on Friday.",
+  "Source and IDs.",
+  "old_source_ids = 1",
+  "const source_ids = selectFiles();",
+  "forEach(item)",
+  "for (const item of items) {}",
+].join("\r\n");
 writeFileSync(join(dir, "plan.md"), text);
 writeFileSync(
   path,
@@ -29,14 +37,23 @@ try {
     signal: AbortSignal.timeout(8000),
   });
   assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/eval\/v1\/query$/);
-  const requests = [
-    { query: "launch", source_ids: ["plan"] },
-    { query: "penguin", source_ids: ["plan"] },
-    { query: "launch", source_ids: ["hidden"] },
-    { query: "launch", source_ids: [] },
+  const cases = [
+    { query: "launch", line: 2 },
+    { query: "penguin", line: null },
+    { query: "launch", source_ids: ["hidden"], status: 404 },
+    { query: "launch", source_ids: [], status: 422 },
+    { query: "source_ids", line: 5 },
+    { query: "missing_ids", line: null },
+    { query: "`for`", line: 7 },
+    { query: '"on Friday"', line: 2 },
+    { query: '"on friday"', line: null },
   ];
+  const requests = cases.map(({ query, source_ids = ["plan"] }) => ({
+    query,
+    source_ids,
+  }));
   const responses = [];
-  for (const input of requests) {
+  for (const [index, input] of requests.entries()) {
     const response = await fetch(url, {
       method: "POST",
       headers: {
@@ -46,26 +63,34 @@ try {
       body: JSON.stringify(input),
       signal: AbortSignal.timeout(5000),
     });
-    responses.push({ status: response.status, body: await response.json() });
+    const { status = 200, line } = cases[index];
+    assert.equal(response.status, status, input.query);
+    const body = await response.json();
+    responses.push({ status, body });
+    if (status !== 200) continue;
+    if (line === null) {
+      assert.equal(body.status, "insufficient_evidence");
+      assert.equal(body.answer, "");
+      assert.deepEqual(body.claims, []);
+      assert.deepEqual(body.evidence, []);
+      continue;
+    }
+    assert.equal(body.status, "complete");
+    assert.equal(body.answer, text.split("\r\n")[line - 1]);
+    assert.equal(body.evidence.length, 1);
+    const [citation] = body.evidence;
+    assert.equal(citation.line, line);
+    assert.equal(
+      citation.source_sha256,
+      createHash("sha256").update(text).digest("hex"),
+    );
+    assert.equal(
+      Buffer.from(text)
+        .subarray(citation.start_byte, citation.end_byte)
+        .toString(),
+      body.answer,
+    );
   }
-  assert.deepEqual(
-    responses.map((r) => r.status),
-    [200, 200, 404, 422],
-  );
-  const match = responses[0].body;
-  assert.equal(match.answer, "Launch on Friday.");
-  const [citation] = match.evidence;
-  assert.equal(
-    citation.source_sha256,
-    createHash("sha256").update(text).digest("hex"),
-  );
-  assert.equal(
-    Buffer.from(text)
-      .subarray(citation.start_byte, citation.end_byte)
-      .toString(),
-    match.answer,
-  );
-  assert.equal(responses[1].body.status, "insufficient_evidence");
   const messages = [
     {
       id: 1,
@@ -96,7 +121,7 @@ try {
     .map((line) => JSON.parse(line));
   assert.deepEqual(
     mcp.map((m) => m.id),
-    [1, 2, 3, 4, 5, 6],
+    [1, 2, ...requests.map((_, i) => i + 3)],
   );
   assert.deepEqual(
     mcp[1].result.tools[0].inputSchema.properties.source_ids.items.enum,
@@ -136,7 +161,7 @@ for request in json.load(sys.stdin):
     }
   }
   console.log(
-    "HTTP, MCP stdio and Python agree on matches, empty results, unknown sources and invalid selection.",
+    `HTTP, MCP stdio and Python agree on ${requests.length} keyword, exact and source selection cases.`,
   );
 } finally {
   lines.close();

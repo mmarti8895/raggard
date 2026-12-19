@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+FR-04, FR-05, FR-08 and FR-09 gain [local exact lookup evidence](../../openspec/changes/nexus-exact-lookup/verification.md). The prototype chooses whole-symbol, literal phrase or BM25 search within selected files. Production routing, hybrid search and authorization acceptance remain open.
+
 FR-09 and SCN-07 gain [local Nexus query evidence](../../openspec/changes/nexus-agent-eval/verification.md). One tool returned equivalent extracts and denials over MCP, HTTP and Python. Production identity, catalog and acceptance checks remain open.
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Checkpoint-39](../phase0/execution/postgres-checkpoint-39/REPORT.md). Task 3.3 has live reconnect and rollback evidence for synthetic owners. Broader recovery and transport guarantees remain unverified.

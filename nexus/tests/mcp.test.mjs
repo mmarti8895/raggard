@@ -63,6 +63,9 @@ test("stdio advertises one read-only query and returns identical structured and 
   assert.equal(replies[1].result.tools.length, 1);
   const [tool] = replies[1].result.tools;
   assert.equal(tool.name, "context_query");
+  assert.match(tool.description, /backtick/i);
+  assert.match(tool.description, /double quote/i);
+  assert.match(tool.description, /dotted names/i);
   assert.equal(tool.annotations.readOnlyHint, true);
   assert.equal(tool.inputSchema.additionalProperties, false);
   assert.deepEqual(tool.inputSchema.required, ["query", "source_ids"]);

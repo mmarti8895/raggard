@@ -91,6 +91,7 @@ test("local documents, selection, commands, navigation and storage", async (t) =
   act("bottom");
   assert.match($("#diagnostics").textContent, /disconnected/);
   act("help");
+  assert.match($("#modal").textContent, /backtick/i);
   act("close");
   const grip = $("#resize");
   grip.onpointerdown({ pointerId: 3 });
@@ -275,4 +276,17 @@ test("compose by keyboard and pointer, review a real run and validate before reu
   control("Run");
   page("ask");
   assert.ok($("#question"));
+});
+
+test("the workspace explains exact matches and misses", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  input("#question", '"Context Studio"');
+  click(".nx-send");
+  assert.match($(".nx-answer small").textContent, /exact phrase/i);
+  assert.match($(".nx-answer p").textContent, /Context Studio/);
+  input("#question", "context_studio");
+  click(".nx-send");
+  assert.match($(".nx-answer small").textContent, /exact identifier/i);
+  assert.match($(".nx-answer p").textContent, /No matching/);
 });

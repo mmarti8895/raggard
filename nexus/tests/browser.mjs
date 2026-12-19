@@ -134,6 +134,18 @@ try {
     await p.fill("#question", "source");
     await press("Enter");
     assert.equal(await p.locator(".nx-answer p").count(), 1);
+    await p.fill("#question", '"kestrel arrives"');
+    await press("Enter");
+    assert.equal(
+      await p.innerText(".nx-answer p"),
+      "The kestrel arrives in April.",
+    );
+    await button("cite:0").click();
+    await p.getByText("Exact phrase match").waitFor();
+    await press("Escape");
+    await p.fill("#question", "kestrel_arrives");
+    await press("Enter");
+    assert.match(await p.innerText(".nx-answer p"), /No matching passages/);
     await press("Control+k");
     await p.fill("#query", "Toggle theme");
     await press("Enter");

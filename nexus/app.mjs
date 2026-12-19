@@ -195,7 +195,9 @@ export function mountWorkspace() {
     return `<form id="askForm"><textarea id="question" maxlength="500" rows="2" aria-label="Ask a question" placeholder="Ask a question about your sources…">${escape(draft)}</textarea><div class="nx-compose">${btn("add", "add", "", "Add source")}${btn("sources", "layers", count + (count === 1 ? " source" : " sources"), "Choose sources", "nx-count")}<div class="nx-spacer"></div>${btn("pipeline", "studio", "Pipeline", "Inspect pipeline", "nx-pipe")}<button type="submit" class="nx-send" title="Ask (Enter)" aria-label="Ask">${icon("send")}</button></div></form><p role="alert" id="askError"></p>`;
   }
   function answer(r) {
-    return `<article class="nx-answer"><h1>${escape(r.question)}</h1><h2>${logo} Raggard <small>Extractive answer</small></h2>${
+    const strategy =
+      r.strategy === "bm25" ? "Keyword search" : "Exact " + r.strategy;
+    return `<article class="nx-answer"><h1>${escape(r.question)}</h1><h2>${logo} Raggard <small>${escape(strategy)}</small></h2>${
       r.evidence
         .filter((e) => e.selected)
         .map(
@@ -394,7 +396,7 @@ export function mountWorkspace() {
     else if (a === "help")
       dialog(
         "Workspace guide",
-        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Answers are extracted from your selected documents by keyword ranking. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 characters and 1,000 sentences per session. Only the latest 20 executions are retained in memory. Reload to clear.</p>",
+        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 characters and 1,000 sentences per session. Only the latest 20 executions are retained in memory. Reload to clear.</p>",
       );
     else if (a === "add") addSource();
     else if (a === "doc") {

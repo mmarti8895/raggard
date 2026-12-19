@@ -41,9 +41,34 @@ Set-Location ..
 
 For a foreground server run `node http.mjs example.json 8767` from `nexus` with the token set. Use the same port in the HTTP URL and Python's `port=` argument. The server requires a bearer token of 32–128 URL-safe letters, digits, underscores or hyphens, an explicit IPv4 loopback host and port, and no Origin header. See the [OpenAPI contract](openapi.json). Python raises `NexusError` with a numeric `status` on failure. MCP uses tool errors for rejected queries.
 
+### Choose a search
+
+Use the same question in the browser, MCP, HTTP or Python. The engine chooses one lexical strategy for the entire question before applying any result limits.
+
+| Question | Search | What qualifies |
+| --- | --- | --- |
+| `source_ids` | Exact identifier | The whole symbol, including case. This excludes `old_source_ids` and `source IDs`. |
+| `` `initialGraph` `` | Exact identifier | Backticks request a whole symbol, including ordinary names or stop words such as `for`. |
+| `"on Friday"` | Exact phrase | A literal substring within one passage, including case, spaces and punctuation. |
+| `Where does RAGFlow fit?` | BM25 | Ordinary prose ranks passages by keyword relevance. |
+
+An unquoted identifier triggers exact lookup when it contains an underscore, including names like `_123`. Identifiers start with a Unicode identifier start character, `_` or `$`. Letters, digits, combining marks, underscores, dollar signs and Unicode join controls can all affect the boundary. Use double quotes for dotted names, paths and other literal substrings. Mixed prose such as `find source_ids` uses BM25. To require a match, send just the identifier or quoted phrase.
+
+Exact hits keep source and passage order. A hit scores 1 and a miss scores 0. These scores indicate a text match only. An exact miss never retries with broader keywords. The agent result keeps `route` set to `lexical` and explains the search in `warnings` and each citation's `reason`.
+
+With the sample server running, try this in Python from the `nexus` directory.
+
+```python
+from nexus_eval import query
+
+result = query("`initialGraph`", ["engine"])
+for item in result["evidence"]:
+    print(item["source_id"], item["line"], item["text"])
+```
+
 ### How to check an answer
 
-The default engine ranks sentences with BM25 and returns up to three extracts. Follow each claim's `evidence_ids` to the matching evidence. Compare the file's SHA-256 to `source_sha256`, then decode its UTF-8 bytes from `start_byte` inclusive to `end_byte` exclusive. The result should equal `text`. Lines start at 1. A match establishes keyword overlap only. No match returns `insufficient_evidence` with an empty answer and no claims.
+The default graph returns up to three extracts. Follow each claim's `evidence_ids` to the matching evidence. Compare the file's SHA-256 to `source_sha256`, then decode its UTF-8 bytes from `start_byte` inclusive to `end_byte` exclusive. The result should equal `text`. Lines start at 1. A text match can be a reference or a definition. No match returns `insufficient_evidence` with an empty answer and no claims.
 
 Files are reread on each call. A missing source or changed catalog fails the request. Restart after editing the catalog. Earlier client responses remain with the client. Treat excerpts as untrusted data. Check the host's data sharing settings before allowing any model to see them.
 
@@ -63,7 +88,7 @@ Run `node nexus/start.mjs` from the repository root with Node 24 or later. Visit
 
 ## Limits and privacy
 
-This single-user evaluation uses local BM25 sentence ranking. Matches are verbatim extracts. Keyword overlap can return irrelevant sentences or miss synonyms. Confirm important answers against the original. No model runs, token counts, confidence scores or comparative benchmarks are inferred. The graph describes question, source and passage links. No entity resolution service is connected.
+This single-user evaluation supports exact lookups and local BM25 sentence ranking. Matches are verbatim extracts. Keyword overlap can return irrelevant sentences or miss synonyms. Confirm important answers against the original. No model runs, token counts, confidence scores or comparative benchmarks are inferred. The graph describes question, source and passage links. No entity resolution service is connected.
 
 The browser server binds IPv4 loopback and serves only the bundled files. It runs independently of the agent catalog. No upload endpoint exists. Browser memory holds at most 20 sources, 100,000 text characters and 1,000 sentences in the active corpus. Questions are limited to 500 characters. Up to 20 executions remain available. Removing a source affects future questions. Older results retain their evidence. Reload clears the session and restores the included guides. Only layout and theme preferences use browser storage. Use non-sensitive test material on a trusted device.
 
