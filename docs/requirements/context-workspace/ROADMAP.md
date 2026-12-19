@@ -2,7 +2,7 @@
 
 Start with one README. Import it, ask about a command and follow the answer to its source. Keep that path working with the network off. Add a second path for approved repositories and folders, then join it with real local model chat.
 
-**Current checkpoint.** L1 through L4 and L8 passed local verification. L5 needs explicit interface and session approval. L6, L7, L9 and L10 depend on connected mode. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
+**Current checkpoint.** L1 through L5 and L8 passed local verification. See the [connected workspace evidence](../../../openspec/changes/nexus-cw-bridge/verification.md). L6 and L7 require separate decisions on local connectors and model selection. L9 and L10 still depend on them. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
 
 ## How to read this
 
@@ -33,15 +33,15 @@ L1 is the first user-visible fix. L2, L3 and L4 can start independently on fixtu
 
 ```powershell
 python -I -B scripts/sandbox.py
-openspec status --change nexus-cw-bridge --json
-openspec instructions apply --change nexus-cw-bridge --json
+openspec status --change nexus-cw-sources --json
+openspec instructions apply --change nexus-cw-sources --json
 ```
 
-After the operator approves the L5 interface, paste this into Codex.
+For example, after approval of the L6 connector and index scope, paste this into Codex.
 
 ```text
-$poteto-mode $openspec-apply-change nexus-cw-bridge
-Follow the local workspace roadmap. Verify isolation, scoped search and citations
+$poteto-mode $openspec-apply-change nexus-cw-sources
+Follow the local workspace roadmap. Verify preview, withdrawal and scoped search
 on the actual connected launcher. Record evidence before checking off each task.
 Keep production gates closed.
 ```

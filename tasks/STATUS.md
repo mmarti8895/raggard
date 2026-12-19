@@ -1,5 +1,11 @@
 # Raggard execution status
 
+## December 19, 2026. Resume after bridge and TLS verification
+
+[RG-EVAL-CW-BRIDGE](../openspec/changes/nexus-cw-bridge/verification.md) passed all four component tasks at 3272c62 with e8b848a keyboard and pointer checks. Local workspace progress is 24/40. Use the [launch guide](../README.md#search-a-git-snapshot-in-the-browser). The next independent decisions are L6 local Git/folder connector, API and index approval and L7 specific local generator, license and adapter approval. Neither follows automatically from the single-catalog approval. Chat and the complete journey remain downstream.
+
+[RG-P0-DEPS 3.3](../docs/traceability/execution-evidence.md#postgresql-dependency-verification-december-19) passed the approved dependency cases with [TLS-43](../docs/phase0/execution/postgres-tls-43/REPORT.md), reaching 7/17. Retain the adverse findings and all production gates. The next dependency work needs exact bundled artifact provenance and notices, frozen asset selections, approved containment and framework inputs, replacement fixtures, model authorization or the reference host. No existing WSL profile or installed package changed. Do not replay verified cases to substitute for missing inputs.
+
 ## December 19, 2026. Connected workspace and isolated database checks
 
 At 18:11 EST on 749a11c the owner approved RG-EVAL-CW-BRIDGE for a separate loopback API with exact Host and Origin, expiring sessions and one read-only Git grant. Codex owns nexus, the bridge OpenSpec change, docs and shared task records. RG-EVAL-CW-PRIVACY is verified. Check denial, close and revoke, live citation access and the unchanged offline and agent surfaces.

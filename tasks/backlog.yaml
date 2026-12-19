@@ -3455,14 +3455,15 @@
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser",
+        "node nexus/tests/bridge-browser.mjs",
         "npm --prefix nexus run parity"
       ],
-      "verification_status": "Privacy prerequisite verified. Awaiting explicit approval for the local session, authorization and interface design before implementation.",
+      "verification_status": "Approved December 19. Verified on 3272c62 with e8b848a browser checks. All three scenarios, 144 unit tests, 43 parity cases and three viewport reviews passed. See verification.md for bounds.",
       "specialization": "security",
       "completion_evidence": [
         "openspec/changes/nexus-cw-bridge/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "awaiting_approval",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3472,6 +3473,13 @@
         "nexus/tests/http.test.mjs",
         "nexus/tests/browser.mjs",
         "nexus/connected.mjs",
+        "nexus/connect.mjs",
+        "nexus/workspace-worker.mjs",
+        "nexus/workspace.mjs",
+        "nexus/workspace.css",
+        "nexus/workspace.html",
+        "nexus/tests/workspace.test.mjs",
+        "nexus/tests/bridge-browser.mjs",
         "nexus/workspace-openapi.json",
         "nexus/app.mjs",
         "nexus/tests/connected.test.mjs",
@@ -3479,7 +3487,10 @@
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-POLICY"
+      "full_requirement_verification_owner": "RG-CW-POLICY",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-bridge/verification.md for implementation 3272c62 and browser review e8b848a"
+      ]
     },
     {
       "id": "RG-EVAL-CW-SOURCES",
@@ -3513,12 +3524,12 @@
         "npm --prefix nexus run browser",
         "npm --prefix nexus run parity"
       ],
-      "verification_status": "Proposed. Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation.",
+      "verification_status": "Bridge verified. Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation.",
       "specialization": "data_engineer",
       "completion_evidence": [
         "openspec/changes/nexus-cw-sources/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "blocked",
+      "status": "awaiting_approval",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3570,12 +3581,12 @@
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser"
       ],
-      "verification_status": "Proposed. Obtain owner approval for the specific local generative runtime, model, license, adapter contract and any download or dependency first. Keep live acceptance pending until available.",
+      "verification_status": "Bridge verified. Obtain owner approval for the specific local generative runtime, model, license, adapter contract and any download or dependency first. Keep live acceptance pending until available.",
       "specialization": "backend",
       "completion_evidence": [
         "openspec/changes/nexus-cw-models/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "blocked",
+      "status": "awaiting_approval",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [

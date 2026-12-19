@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Connected repository workspace
+
+[RG-EVAL-CW-BRIDGE](../../openspec/changes/nexus-cw-bridge/verification.md) verifies local CW-04, CW-06 and CW-08 controls on a single approved Git snapshot. The browser can check a citation without agent credentials. Expiry, withdrawal, close, interruption, keyboard and pointer recovery passed on the recorded Chromium fixture. Full policy, retrieval, provider and journey acceptance remain with the RTM owners.
+
 ## PostgreSQL dependency verification, December 19
 
 RG-P0-DEPS 3.3 covers CORE-009, CORE-011, CORE-012 and HUB-024 for the pinned evaluation stack. The owner authorized only disposable isolated authentication and TLS checks. The [TLS-43 report](../phase0/execution/postgres-tls-43/REPORT.md) records the synthetic fixture, commands, negative controls, release of resources and unchanged input hashes.

@@ -42,6 +42,27 @@ A **catalog** is a list of files a client may read. The example uses [a small ca
 
 For Python coverage and browser tests, follow the [Nexus verification steps](nexus/README.md#verify) to install the coverage tool and the Chromium build expected by Playwright.
 
+### Search a Git snapshot in the browser
+
+With the [Nexus dependencies](nexus/README.md#verify) installed, open a private PowerShell terminal in the repository root. Preview a single file. Review the committed text for sensitive material before granting access.
+
+```powershell
+$scope = @('--repo', '.', '--include', 'ARCHITECTURE.md', '--indexed')
+$preview = node nexus/onboard.mjs @scope | ConvertFrom-Json
+$preview.sources | Format-Table id, path
+git show "$($preview.commit):ARCHITECTURE.md"
+```
+
+If approved, save the index in your private home directory and open the workspace.
+
+```powershell
+$catalog = Join-Path $HOME "raggard-$([guid]::NewGuid()).json"
+node nexus/onboard.mjs @scope --commit $preview.commit --output $catalog
+if ($LASTEXITCODE -eq 0) { node nexus/connect.mjs $catalog }
+```
+
+Open the printed loopback address in Chromium and paste the private one-time code. Search for **authoritative**, then choose **Check citation** to see the Git revision, file, line and exact byte range. Nothing goes to a model. Select **Close session** and stop the server with Ctrl+C. Pairing and sessions each expire after 15 minutes. Restart to reconnect. The catalog and its private `.keywords` file remain until you remove them. See [access limits and recovery](nexus/README.md#connected-workspace).
+
 ### Index a larger Git project
 
 An **index** saves word counts so Nexus can reuse work when files stay the same. Git still supplies the text you see. Use a trusted local checkout and a private folder. The index can reveal words in your files. Only use material approved for indexing.
