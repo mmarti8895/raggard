@@ -180,7 +180,7 @@ try {
   const indexed = join(dir, "indexed.json");
   const files = new Map();
   for (let i = 0; i < 21; i++) {
-    const file = "docs/guide-" + i + ".md";
+    const file = "docs/guide-" + String(i).padStart(2, "0") + ".md";
     const body = "Résumé.\r\n" + (i === 20 ? "Orchid blooms." : "Other guide.");
     repo.stage(file, body);
     files.set(file, { path: file, text: body });
@@ -202,6 +202,7 @@ try {
   const target = selection.sources.find(
     (s) => s.path === "docs/guide-20.md",
   ).id;
+  assert.equal(target, all[20]);
   await verify(indexed, {
     pin: latest,
     ids: all,
@@ -214,6 +215,17 @@ try {
       { query: '"Orchid blooms"', source_ids: [target], line: 2 },
       { query: "orchid", source_ids: all, status: 422 },
       { query: "orchid", source_ids: [target, ids[0]], status: 404 },
+      { query: "orchid", scope: "repository", expectedId: target, line: 2 },
+      { query: "zinnia", scope: "repository", line: null },
+      {
+        query: "orchid",
+        scope: "repository",
+        source_ids: [target],
+        status: 422,
+      },
+      { query: "orchid", scope: "repository", navigation: "call", status: 422 },
+      { query: "orchid", scope: "all", status: 422 },
+      { query: '"Orchid blooms"', scope: "repository", status: 422 },
     ],
   });
 } finally {
@@ -233,8 +245,14 @@ async function compare({
   ids,
 }) {
   const requests = cases.map(
-    ({ query, source_ids = ["plan"], navigation }) => ({
+    ({
       query,
+      scope,
+      source_ids = scope ? undefined : ["plan"],
+      navigation,
+    }) => ({
+      query,
+      scope,
       source_ids,
       navigation,
     }),
@@ -270,12 +288,12 @@ async function compare({
       continue;
     }
     assert.equal(body.status, "complete");
-    const [id] = input.source_ids;
+    const id = cases[index].expectedId ?? input.source_ids[0];
     const source = programs[id]?.text ?? (id === "code" ? original : text);
     assert.equal(body.answer, source.split("\r\n")[line - 1]);
     assert.equal(body.evidence.length, 1);
     const [citation] = body.evidence;
-    assert.equal(citation.source_id, input.source_ids[0]);
+    assert.equal(citation.source_id, id);
     assert.deepEqual(body.claims, [
       { text: body.answer, evidence_ids: [citation.id] },
     ]);
@@ -340,6 +358,10 @@ async function compare({
   assert.deepEqual(
     mcp[1].result.tools[0].inputSchema.properties.source_ids.items.enum,
     ids,
+  );
+  assert.equal(
+    mcp[1].result.tools[0].inputSchema.properties.scope?.const,
+    cases.some((c) => c.scope) ? "repository" : undefined,
   );
   const python = execFileSync(
     process.env.PYTHON || "python",

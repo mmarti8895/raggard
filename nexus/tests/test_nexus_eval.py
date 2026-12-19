@@ -47,6 +47,28 @@ class QueryTests(unittest.TestCase):
         self.response.read.assert_called_once_with(MAX_RESPONSE + 1)
         self.client.close.assert_called_once_with()
 
+    def test_repository_scope_sends_only_the_question_and_selector(self) -> None:
+        self.response.read.return_value = b'{"status":"complete"}'
+        self.assertEqual(query("orchid", scope="repository")["status"], "complete")
+        self.assertEqual(
+            json.loads(self.client.request.call_args.kwargs["body"]),
+            {"query": "orchid", "scope": "repository"},
+        )
+
+    def test_invalid_scope_cannot_broaden_a_selection(self) -> None:
+        cases: list[tuple[str | None, list[str] | None, str | None]] = [
+            (None, None, None),
+            ("all", None, None),
+            ("repository", [], None),
+            ("repository", ["guide"], None),
+            ("repository", None, "call"),
+        ]
+        for scope, ids, navigation in cases:
+            with self.assertRaises(NexusError) as error:
+                query("orchid", ids, scope=scope, navigation=navigation)
+            self.assertEqual(error.exception.status, 422)
+        self.connection.assert_not_called()
+
     def test_navigation_is_optional_and_passes_supported_roles(self) -> None:
         self.response.read.return_value = b'{"route":"code_navigation"}'
         for role in ("definition", "call", "reference"):

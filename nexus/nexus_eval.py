@@ -20,12 +20,13 @@ class NexusError(Exception):
 
 def query(
     query: str,
-    source_ids: list[str],
+    source_ids: list[str] | None = None,
     *,
     port: int = 8767,
     navigation: str | None = None,
+    scope: str | None = None,
 ) -> dict[str, Any]:
-    """Search selected sources or navigate a bare identifier in pinned Git files."""
+    """Select source IDs, or set scope="repository" for indexed Git keywords."""
     token = os.environ.get("NEXUS_EVAL_TOKEN", "")
     if not re.fullmatch(r"[A-Za-z0-9_-]{32,128}", token):
         raise NexusError("Set a valid NEXUS_EVAL_TOKEN.")
@@ -33,10 +34,15 @@ def query(
         raise NexusError("Choose a port between 1 and 65535.")
 
     # Even fully escaped, 500 code points and 20 ASCII IDs fit in 16 KiB.
-    if (
-        type(query) is not str
-        or not 1 <= len(query) <= 500
-        or type(source_ids) is not list
+    if type(query) is not str or not 1 <= len(query) <= 500:
+        raise NexusError("Invalid question or source selection.", 422)
+    request: dict[str, Any] = {"query": query}
+    if scope is not None:
+        if scope != "repository" or source_ids is not None or navigation is not None:
+            raise NexusError("Use repository scope with only a keyword query.", 422)
+        request["scope"] = scope
+    elif (
+        type(source_ids) is not list
         or not 1 <= len(source_ids) <= 20
         or any(
             type(item) is not str or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", item)
@@ -44,7 +50,8 @@ def query(
         )
     ):
         raise NexusError("Invalid question or source selection.", 422)
-    request = {"query": query, "source_ids": source_ids}
+    else:
+        request["source_ids"] = source_ids
     if navigation is not None:
         if type(navigation) is not str or navigation not in (
             "definition",

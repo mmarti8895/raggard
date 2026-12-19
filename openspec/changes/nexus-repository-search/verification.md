@@ -15,3 +15,7 @@ Both new suites first failed with missing exports. From nexus, `node --test --ex
 ## Task 1.2
 
 The first repository hit, stale-index and withdrawal tests failed against the ID-only reader. From nexus, `node --test --experimental-test-coverage --test-coverage-include=agents/query.mjs tests/index.test.mjs tests/query.test.mjs tests/navigation.test.mjs` passed 26/26 with 100% line, branch and function coverage in the reader. Only two winning blobs supplied three passages. Missing or changed objects, stale nonwinning metadata, changed digests, offsets and counts, mid-read withdrawal and expiry all withheld evidence. Ordinary ID queries and navigation passed. Strict validation passed.
+
+## Task 1.3
+
+The new Python and MCP tests initially failed on unsupported scope. The extended MCP schema agrees with OpenAPI. `npm --prefix nexus run parity` passed all 40 requests including the sole keyword hit at catalog position 21, a miss, mixed selectors and unsupported scope. `npm --prefix nexus test` passed 85/85 at 100% line, branch and function coverage. Python passed 17 tests at 100% statements and branches. Ruff, mypy, Prettier including openapi.json and strict change validation passed.

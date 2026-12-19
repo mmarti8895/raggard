@@ -13,7 +13,7 @@
     "/eval/v1/query": {
       "post": {
         "operationId": "contextQuery",
-        "summary": "Search local files or navigate a symbol in pinned Git files",
+        "summary": "Search selected files, search an indexed Git catalog or navigate pinned code",
         "description": "Only for a trusted local operator. Send the IPv4 loopback Host including the port, no Origin header and at most 16 KiB of JSON.",
         "security": [
           {
@@ -72,7 +72,7 @@
             }
           },
           "404": {
-            "description": "Unknown route, unavailable source or changed catalog.",
+            "description": "Unknown route, unavailable source, changed catalog or incomplete or stale repository index.",
             "content": {
               "application/json": {
                 "schema": {
@@ -102,7 +102,7 @@
             }
           },
           "422": {
-            "description": "Invalid question, selection, navigation role, unsupported source, parser failure or exceeded query limits.",
+            "description": "Invalid question, scope, mixed selectors, navigation role, unsupported catalog, parser failure or exceeded query limits.",
             "content": {
               "application/json": {
                 "schema": {
@@ -137,13 +137,20 @@
       "Query": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["query", "source_ids"],
+        "required": ["query"],
+        "oneOf": [{ "required": ["source_ids"] }, { "required": ["scope"] }],
+        "not": { "required": ["scope", "navigation"] },
         "properties": {
+          "scope": {
+            "type": "string",
+            "const": "repository",
+            "description": "Search all approved indexed Git passages with BM25 keywords. Send only query and scope. Underscores separate terms. Exact phrases, backtick identifiers and navigation require source_ids instead."
+          },
           "query": {
             "type": "string",
             "minLength": 1,
             "maxLength": 500,
-            "description": "For navigation send one bare identifier. For lexical search send a standalone identifier containing an underscore, a single backtick-wrapped identifier or a double-quoted literal for case-sensitive exact search. Use double quotes for dotted names. Other questions use BM25. The engine counts UTF-16 code units.",
+            "description": "With source_ids, send a bare identifier for navigation. For exact search use an identifier containing an underscore, a backtick-wrapped identifier or a double-quoted literal. Repository scope and ordinary questions use BM25 keywords. The engine counts UTF-16 code units.",
             "examples": [
               "source_ids",
               "`initialGraph`",

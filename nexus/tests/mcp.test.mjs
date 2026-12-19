@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { Readable, Writable } from "node:stream";
 import { serveStdio } from "../agents/mcp.mjs";
+import { readFileSync } from "node:fs";
 
 const request = (id, method, params) => ({
   jsonrpc: "2.0",
@@ -22,7 +23,13 @@ const call = request("q", "tools/call", {
 });
 const line = (object) => JSON.stringify(object) + "\n";
 
-async function session(input, query, highWaterMark = 65536, current) {
+async function session(
+  input,
+  query,
+  highWaterMark = 65536,
+  current,
+  repository,
+) {
   const replies = [];
   const output = new Writable({
     highWaterMark,
@@ -38,9 +45,36 @@ async function session(input, query, highWaterMark = 65536, current) {
     Readable.from(input),
     output,
     current,
+    repository,
   );
   return replies;
 }
+
+test("repository keyword scope is advertised only for indexed Git grants and agrees with OpenAPI", async () => {
+  const frame = Buffer.from(
+    [initialize, ready, request(1, "tools/list")].map(line).join(""),
+  );
+  const list = async (enabled) =>
+    (await session([frame], assert.fail, 65536, () => true, enabled))[1].result
+      .tools[0];
+  assert.equal((await list(false)).inputSchema.properties.scope, undefined);
+  const tool = await list(true);
+  const schema = tool.inputSchema;
+  const api = JSON.parse(
+    readFileSync(new URL("../openapi.json", import.meta.url)),
+  ).components.schemas.Query;
+  assert.match(tool.description, /repository/);
+  assert.deepEqual(schema.required, ["query"]);
+  assert.deepEqual(schema.oneOf, [
+    { required: ["source_ids"] },
+    { required: ["scope"] },
+  ]);
+  assert.deepEqual(schema.not, { required: ["scope", "navigation"] });
+  assert.equal(schema.properties.scope.const, "repository");
+  for (const key of ["required", "oneOf", "not"])
+    assert.deepEqual(schema[key], api[key]);
+  assert.equal(api.properties.scope.const, "repository");
+});
 
 test("a revoked catalog stops advertising its source IDs", async () => {
   const frame = Buffer.from(

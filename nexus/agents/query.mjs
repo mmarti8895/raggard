@@ -237,5 +237,10 @@ export function openCatalog(path) {
       ],
     };
   }
-  return { sourceIds: [...catalog.keys()], query, current };
+  return {
+    sourceIds: [...catalog.keys()],
+    query,
+    current,
+    repository: indexed && index.size === catalog.size,
+  };
 }
