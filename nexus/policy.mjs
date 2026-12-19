@@ -9,7 +9,7 @@ const privateFile =
 const generatedFile =
   /(?:^|[\\/])(?:dist|build|target|node_modules|vendor|coverage|__pycache__)(?:[\\/]|$)|\.(?:generated|min)\./i;
 const credential =
-  /\b(?:api[ _-]?key|(?:access[ _-]?|refresh[ _-]?)?token|password|passwd|secret|authorization)["']?[^\S\r\n]*[:=][^\r\n]*|\bbearer[ \t]+\S+|\b(?:sk-|gh[pousr]_|github_pat_)[\w-]{8,}/gi;
+  /\b(?:[\w-]{1,64}_)?(?:api[ _-]?key|(?:access[ _-]?|refresh[ _-]?)?token|password|passwd|secret|authorization)["']?[^\S\r\n]*[:=][^\r\n]*|\bbearer[ \t]+\S+|\b(?:sk-|gh[pousr]_|github_pat_)[\w-]{8,}/gi;
 const email = /[\w.+%-]{1,64}@[\w.-]{1,253}\.[a-z]{2,63}/gi;
 
 const excluded = "Excluded by Context privacy. Choose a different source.";

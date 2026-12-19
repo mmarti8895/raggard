@@ -307,7 +307,7 @@ export function run(graph, docs, question, lookup) {
         .slice(0, limit)
         .map((d) => d.name)
         .join(", ");
-      output = evidence.length + " sentences";
+      output = evidence.length + " passages";
     } else {
       if (type === "search") {
         input += " · " + question;

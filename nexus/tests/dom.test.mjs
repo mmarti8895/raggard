@@ -555,6 +555,19 @@ test("source masking survives workspace relaxation and a new import after exclus
   assert.equal($("#modal pre").textContent, "[email]");
 });
 
+test("paste preview masks recognized data before saving", async () => {
+  await setup();
+  act("add");
+  const body = $("#body");
+  body.value = "DEMO_API_KEY=synthetic-fixture\nadmin@example.test";
+  body.dispatchEvent(
+    new window.InputEvent("input", { inputType: "insertFromPaste" }),
+  );
+  assert.equal(body.value, "[credential]\n[email]");
+  input("#body", "password=synthetic");
+  body.dispatchEvent(new window.Event("change"));
+  assert.equal(body.value, "[credential]");
+});
 test("tightening fails closed when a masked projection would exceed limits", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   await setup();

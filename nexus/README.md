@@ -259,7 +259,19 @@ Run `node nexus/start.mjs` from the repository root with Node 24 or later. Visit
 
 This single-user evaluation supports exact lookups and local BM25 sentence ranking. Matches are verbatim extracts. Keyword overlap can return irrelevant sentences or miss synonyms. Confirm important answers against the original. No model runs, token counts, confidence scores or comparative benchmarks are inferred. The graph describes question, source and passage links. No entity resolution service is connected.
 
-The browser server binds IPv4 loopback and serves only the bundled files. It runs independently of the agent catalog. No upload endpoint exists. Browser memory holds at most 20 sources, 100,000 text characters and 1,000 sentences in the active corpus. Questions are limited to 500 characters. Up to 20 executions remain available. Removing a source affects future questions. Older results retain their evidence. Reload clears the session and restores the included guides. Only layout and theme preferences use browser storage. Use non-sensitive test material on a trusted device.
+The browser server binds IPv4 loopback and serves only the bundled files. It runs independently of the agent catalog. No upload endpoint exists. Use non-sensitive test material on a trusted device. Reload clears the session and restores the included guides. Only layout and theme preferences use browser storage.
+
+**Add source** accepts UTF-8 Markdown or text files up to 400,000 bytes. The content count omits Unicode whitespace. Stored text keeps indentation and unedited file line endings, subject to masking. Up to 20 sources and 100,000 UTF-16 units fit in a tab, including unchecked sources. Remove a stored file to recover space. The separate 1,000-passage limit applies to the enabled selection. Lines and sentence boundaries can both start passages. Shorten an oversized draft or deselect another source. A failed save preserves the draft. A failed bulk or individual selection leaves the previous selection intact.
+
+**Settings → Context privacy** lets you skip generated paths and mask email addresses. The local workspace locks private-file exclusions, recognized credential masking and device-only processing. These pattern checks cannot identify every secret. Review the preview before saving. A browser file picker supplies a basename, so it cannot identify a hidden parent directory. When workspace email masking is off, open a source and choose **Mask emails in this source** for stricter handling. Reimport to recover previously masked or excluded content when policy permits.
+
+Questions allow 500 characters. Unchecking a source excludes it from future searches. Removing a source or applying privacy settings clears all earlier results, including the history of up to 20 runs. The local evaluation has no durable audit store.
+
+### Check the evaluation engine
+
+Run `node --test nexus/tests/packing.test.mjs` from the repository root to verify compact projections of approved, pre-masked excerpts. The internal packer preserves citation byte ranges and compares serialized alternatives when supplied a counter. It does not send a model request.
+
+Run `npm --prefix nexus run parity -- --workspace` for the pinned CW-06 Git cases. Add `--semantic` after [local model setup](../README.md#search-by-meaning) to compare hybrid and keyword results. Retrieval checks at most three source files, so conflicting evidence in another file can still be missed.
 
 ## Verify
 

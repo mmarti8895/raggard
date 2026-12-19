@@ -52,6 +52,7 @@ test("mandatory exclusions precede optional masking and reject uninspectable inp
     "[credential]\n[credential]\n[credential]\n[credential]\n[email]",
   );
   assert.equal(redact("test@example.test", false), "test@example.test");
+  assert.equal(redact("DEMO_API_KEY=synthetic-fixture", false), "[credential]");
 });
 
 test("projection excludes stale grants and allows stricter source rules", () => {

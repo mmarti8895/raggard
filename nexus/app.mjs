@@ -354,7 +354,7 @@ export function mountWorkspace() {
         /\[(?:email|credential)\]/.test(d.text),
       ).length;
       $("impact").textContent =
-        `${accepted.length} kept · ${excluded} excluded · ${masked} masked · ${failed} failed. Masks use [credential] and [email].`;
+        `${accepted.length} kept · ${excluded} excluded · ${masked} with mask markers · ${failed} failed. Masks use [credential] and [email].`;
     }
     $("generated").onchange = $("personal").onchange = preview;
     preview();
@@ -390,7 +390,7 @@ export function mountWorkspace() {
         enabled: true,
       };
     }
-    function preview() {
+    function preview(mask = false) {
       const draft = draftSource();
       feedback.textContent = "";
       $("capacity").hidden = true;
@@ -405,6 +405,7 @@ export function mountWorkspace() {
       $("contentCount").textContent = "";
       try {
         const candidate = inspectSource(draft, policy);
+        if (mask) body.value = candidate.text;
         const count = [...candidate.text.replace(/\p{White_Space}/gu, "")]
           .length;
         $("contentCount").textContent =
@@ -421,10 +422,11 @@ export function mountWorkspace() {
         feedback.textContent = e.message;
       }
     }
-    name.oninput = preview;
-    body.oninput = () => {
+    name.oninput = () => preview();
+    body.onchange = () => preview(true);
+    body.oninput = (event) => {
       original = undefined;
-      preview();
+      preview(event.inputType === "insertFromPaste");
     };
     preview();
     save.onclick = (event) => {

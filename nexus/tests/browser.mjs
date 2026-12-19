@@ -233,7 +233,7 @@ try {
     assert.match(await p.innerText(".nx-answer p"), /team@example/);
     await settings();
     await p.check("#personal");
-    assert.match(await p.innerText("#impact"), /1 masked/);
+    assert.match(await p.innerText("#impact"), /1 with mask markers/);
     await button("applyPrivacy").click();
     assert.equal(await p.locator("#recent button").count(), 0);
     await p.fill("#question", "Oriole");
