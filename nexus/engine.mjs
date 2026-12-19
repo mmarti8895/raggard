@@ -144,7 +144,7 @@ export function repositoryKeywords(question) {
   return queryTerms(question);
 }
 
-export function rankRepository(names, index, keywords) {
+export function rankRepository(names, index, keywords, fuse) {
   const rows = [];
   for (const name of names) {
     const offsets = Object.keys(index.get(name).counts);
@@ -152,13 +152,12 @@ export function rankRepository(names, index, keywords) {
       throw Error("Oversized passage index.");
     for (const offset of offsets) rows.push({ name, start: Number(offset) });
   }
-  return rankKeywords(
+  const hits = rankKeywords(
     rows,
     keywords,
     ({ name, start }) => index.get(name).counts[start],
-  )
-    .filter((row) => row.selected)
-    .slice(0, defaultAnswers);
+  ).filter((row) => row.selected);
+  return (fuse ? fuse(rows, hits) : hits).slice(0, defaultAnswers);
 }
 
 function containsIdentifier(text, symbol) {
