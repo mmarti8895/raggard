@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. Nexus local semantic retrieval
+
+RG-EVAL-NEXUS-SEMANTIC adds [optional local hybrid search](../README.md#search-by-meaning) over private indexed Git catalogs. Operators opt into vectors and callers opt into hybrid ranking. The [verification record](../openspec/changes/nexus-semantic-retrieval/verification.md) covers model integrity, grant checks, keyword fallback and evidence parity. Retrieval quality across languages and representative workloads remains unmeasured.
+
 ## December 19, 2026. Nexus repository search
 
 RG-EVAL-NEXUS-SEARCH adds [explicit repository-wide keyword search](../README.md#search-without-picking-files). MCP, HTTP and Python accept `scope: "repository"` on an approved indexed Git catalog. The [verification record](../openspec/changes/nexus-repository-search/verification.md) covers the 21st source, Git integrity, revocation and a 40-file checkout. Exact matches and syntax navigation still require file IDs. Production prerequisites remain open.

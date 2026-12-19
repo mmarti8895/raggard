@@ -1,5 +1,7 @@
 # Execution evidence by requirement
 
+FR-03, FR-04, FR-05, FR-08 and FR-09 gain [Nexus local hybrid search evidence](../../openspec/changes/nexus-semantic-retrieval/verification.md). Approved Git passages are ranked by keyword and local vector similarity, then combined by reciprocal rank fusion before the evidence cap. The pinned model found a paraphrase across all three clients. Production qualification, automatic routing and comparative retrieval benchmarks remain open.
+
 FR-03, FR-04, FR-05, FR-08 and FR-09 gain [explicit repository keyword search evidence](../../openspec/changes/nexus-repository-search/verification.md). The shared reader verifies granted Git identities before ranking all indexed passages and checks winning evidence against the originals. This local lexical evaluation leaves production authorization, vector blending and production routing open.
 
 FR-02, FR-03, FR-04, FR-08 and FR-09 gain [local incremental indexing evidence](../../openspec/changes/nexus-incremental-indexing/verification.md). The operator can reuse verified per-file keyword counts across Git pins and omit withdrawn paths. Active catalog checks apply before source loading and before evidence release. This covers the local Git evaluation. Production sync, tenant authorization, vector retrieval and automated deletion remain open.
