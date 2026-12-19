@@ -12,7 +12,12 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
-import { openGitFile, listGitTree, validGitPath } from "../agents/git.mjs";
+import {
+  openGitFile,
+  listGitTree,
+  validGitPath,
+  verifyGitIndex,
+} from "../agents/git.mjs";
 import { repository } from "./repository.mjs";
 
 function fixture(t) {
@@ -22,6 +27,79 @@ function fixture(t) {
 }
 
 const deadline = () => performance.now() + 5000;
+
+test("one Git metadata batch verifies every indexed file at the original pin", (t) => {
+  const { dir, stage, commit, git } = fixture(t);
+  const path = "src/é tool.js";
+  const executable = stage(path, "version one", "100755");
+  const link = stage("src/link", "version one", "120000");
+  const a = commit("unchanged");
+  const sample = git(["rev-parse", a.commit + ":" + a.path]);
+  stage(path, "version two");
+  const b = commit("unchanged");
+  const index = new Map([
+    ["first", { objectId: sample }],
+    ["second", { objectId: executable }],
+  ]);
+  const sources = { first: a, second: { ...a, path } };
+  const spy = t.mock.method(childProcess, "execFileSync");
+  verifyGitIndex(dir, sources, index, deadline());
+  assert.equal(spy.mock.callCount(), 1);
+  const [, args, options] = spy.mock.calls[0].arguments;
+  assert.match(args.at(-1), /^--batch-check=/);
+  assert.equal(
+    options.input,
+    [a.commit, a.commit + ":" + a.path, a.commit + ":" + path, ""].join("\n"),
+  );
+
+  const verify = (grants, records = index) =>
+    verifyGitIndex(dir, grants, records, deadline());
+  assert.throws(() => verifyGitIndex(dir, sources, index, -1), /deadline/);
+  assert.throws(() =>
+    verify(sources, new Map([["first", { objectId: sample }]])),
+  );
+  assert.throws(() => verify({ first: b, second: { ...b, path } }));
+  assert.throws(() => verify({ first: b, second: sources.second }));
+  assert.throws(() =>
+    verify({ first: a, second: { ...a, path, repository: "another" } }),
+  );
+  assert.throws(() => verify({ first: a, second: { ...a, path: "missing" } }));
+  assert.throws(() =>
+    verify(
+      { first: a, second: { ...a, path: "src/link" } },
+      new Map([
+        ["first", { objectId: sample }],
+        ["second", { objectId: link }],
+      ]),
+    ),
+  );
+});
+
+test("repository identity checks reject malformed or incomplete batches", (t) => {
+  const { dir, commit } = fixture(t);
+  const entry = commit("content");
+  const objectId = "a".repeat(40);
+  const header = entry.commit + " commit  123\n";
+  const blob = objectId + " blob 100644 7\n";
+  const batch = t.mock.method(childProcess, "execFileSync");
+  for (const data of [
+    header,
+    header + blob.trim(),
+    header + blob + blob,
+    "wrong commit  123\n" + blob,
+    header + "bad\n",
+  ]) {
+    batch.mock.mockImplementation(() => Buffer.from(data));
+    assert.throws(() =>
+      verifyGitIndex(
+        dir,
+        { one: entry },
+        new Map([["one", { objectId }]]),
+        deadline(),
+      ),
+    );
+  }
+});
 
 test("literal scopes use pinned Git metadata across branch and checkout changes", (t) => {
   const { commit, edit, stage, git, root } = fixture(t);

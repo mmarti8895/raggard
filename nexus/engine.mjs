@@ -7,6 +7,8 @@ export const limits = Object.freeze({
   limit: 20,
 });
 
+const defaultAnswers = 3;
+
 export function initialGraph() {
   return {
     nodes: [
@@ -19,7 +21,14 @@ export function initialGraph() {
         limit: 20,
       },
       { id: "search", type: "search", label: "Search", x: 252, y: 0, limit: 5 },
-      { id: "answer", type: "answer", label: "Answer", x: 504, y: 0, limit: 3 },
+      {
+        id: "answer",
+        type: "answer",
+        label: "Answer",
+        x: 504,
+        y: 0,
+        limit: defaultAnswers,
+      },
     ],
     edges: [
       { from: "source", to: "search" },
@@ -113,10 +122,43 @@ function planSearch(text) {
   if (isSymbol(symbol) && (marked || symbol.includes("_")))
     return { kind: "identifier", value: symbol };
 
+  return { kind: "bm25", keywords: queryTerms(text) };
+}
+
+function queryTerms(text) {
   const keywords = new Set(terms(text));
   if (!keywords.size)
     throw Error("Include a subject or keyword in your question.");
-  return { kind: "bm25", keywords };
+  return keywords;
+}
+
+export function repositoryKeywords(question) {
+  if (
+    !present(question) ||
+    question.length > limits.question ||
+    /^(?:"[^"]*"|`[^`]*`)$/u.test(question.trim())
+  )
+    throw Error(
+      "Use up to 500 characters of keywords. Select source IDs for exact search.",
+    );
+  return queryTerms(question);
+}
+
+export function rankRepository(names, index, keywords) {
+  const rows = [];
+  for (const name of names) {
+    const offsets = Object.keys(index.get(name).counts);
+    if (offsets.length > limits.sentences)
+      throw Error("Oversized passage index.");
+    for (const offset of offsets) rows.push({ name, start: Number(offset) });
+  }
+  return rankKeywords(
+    rows,
+    keywords,
+    ({ name, start }) => index.get(name).counts[start],
+  )
+    .filter((row) => row.selected)
+    .slice(0, defaultAnswers);
 }
 
 function containsIdentifier(text, symbol) {

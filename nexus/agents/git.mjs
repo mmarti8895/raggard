@@ -137,7 +137,7 @@ export function listGitTree(repository, commit, includes, deadline) {
   };
 }
 
-export function openGitFile(base, entry) {
+function validateEntry(entry) {
   const { repository, commit, path } = entry;
   if (
     Object.keys(entry).length !== 3 ||
@@ -148,32 +148,69 @@ export function openGitFile(base, entry) {
     throw Error(
       "Expected a local checkout, full commit ID and relative Git path.",
     );
+}
 
+function pinnedBlobs(gitDir, pin, paths, deadline) {
+  const input = [pin, ...paths.map((path) => pin + ":" + path), ""].join("\n");
+  const [revision, ...files] = runGit(
+    gitDir,
+    deadline,
+    ["cat-file", metadata],
+    input,
+  )
+    .toString("utf8")
+    .split("\n");
+  if (
+    files.pop() !== "" ||
+    files.length !== paths.length ||
+    !revision.startsWith(pin + " commit ") ||
+    !/^[a-f0-9]+ commit +\d+$/.test(revision)
+  )
+    throw Error("Incomplete Git metadata or unavailable commit.");
+  return files.map((file) => {
+    const blob = /^([a-f0-9]+) blob 100(?:644|755) (\d+)$/.exec(file);
+    if (!blob || blob[1].length !== pin.length || Number(blob[2]) > maxBytes)
+      throw Error("Expected a pinned regular Git file within the size limit.");
+    return { objectId: blob[1], size: Number(blob[2]) };
+  });
+}
+
+export function verifyGitIndex(base, sources, index, deadline) {
+  const ids = Object.keys(sources);
+  if (!ids.length || ids.length !== index.size)
+    throw Error("Incomplete Git index.");
+  const { repository, commit } = sources[ids[0]];
+  const pin = commit.toLowerCase();
+  const paths = ids.map((id) => {
+    const entry = sources[id];
+    validateEntry(entry);
+    if (entry.repository !== repository || entry.commit.toLowerCase() !== pin)
+      throw Error("Expected one checkout and one pinned commit.");
+    return entry.path;
+  });
+  const blobs = pinnedBlobs(
+    checkout(resolve(base, repository)),
+    pin,
+    paths,
+    deadline,
+  );
+  for (const [i, id] of ids.entries()) {
+    if (index.get(id)?.objectId !== blobs[i].objectId)
+      throw Error("Incomplete or stale Git index.");
+  }
+}
+
+export function openGitFile(base, entry) {
+  validateEntry(entry);
+  const { repository, commit, path } = entry;
   const location = resolve(base, repository);
   const gitDir = checkout(location);
   const pin = commit.toLowerCase();
   return function read(deadline) {
     if (checkout(location) !== gitDir) throw Error("Git checkout unavailable.");
-    const input = pin + "\n" + pin + ":" + path + "\n";
-    const [revision, file] = runGit(
-      gitDir,
-      deadline,
-      ["cat-file", metadata],
-      input,
-    )
-      .toString("utf8")
-      .split("\n");
-    const blob =
-      /^([a-f0-9]{40}(?:[a-f0-9]{24})?) blob 100(?:644|755) (\d+)$/.exec(file);
-    if (
-      !revision.startsWith(pin + " commit ") ||
-      !blob ||
-      Number(blob[2]) > maxBytes
-    )
-      throw Error("Expected a pinned regular Git file within the size limit.");
-
-    const bytes = runGit(gitDir, deadline, ["cat-file", "blob", blob[1]]);
-    if (bytes.length !== Number(blob[2]) || bytes.includes(0))
+    const [{ objectId, size }] = pinnedBlobs(gitDir, pin, [path], deadline);
+    const bytes = runGit(gitDir, deadline, ["cat-file", "blob", objectId]);
+    if (bytes.length !== size || bytes.includes(0))
       throw Error("Expected a complete Git text file.");
     return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
       bytes,

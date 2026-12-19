@@ -1,6 +1,83 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { initialGraph, run, validate, keywordCounts } from "../engine.mjs";
+import {
+  initialGraph,
+  run,
+  validate,
+  keywordCounts,
+  repositoryKeywords,
+  rankRepository,
+} from "../engine.mjs";
+
+test("repository search ranks the whole catalog in grant and offset order", () => {
+  const index = new Map([
+    ["last", { counts: { 0: keywordCounts("Café tea café milk.") } }],
+    [
+      "first",
+      {
+        counts: {
+          24: keywordCounts("Tea."),
+          0: keywordCounts("Café tea café milk."),
+        },
+      },
+    ],
+    ["second", { counts: { 0: keywordCounts("Café tea café milk.") } }],
+  ]);
+  const names = ["first", "second", "last"];
+  const ranked = rankRepository(
+    names,
+    index,
+    repositoryKeywords("tea_cafe\u0301"),
+  );
+  const ordinary = run(
+    initialGraph(),
+    [
+      { name: "first", text: "Café tea café milk.     Tea." },
+      { name: "second", text: "Café tea café milk." },
+      { name: "last", text: "Café tea café milk." },
+    ],
+    "tea café",
+  );
+  assert.deepEqual(
+    ranked,
+    ordinary.evidence
+      .filter((row) => row.selected)
+      .map(({ text, ...row }) => row),
+  );
+  assert.deepEqual(
+    ranked.map((r) => r.name),
+    names,
+  );
+  assert.deepEqual(
+    rankRepository(names, index, repositoryKeywords("absent")),
+    [],
+  );
+  assert.deepEqual(
+    rankRepository(names, index, repositoryKeywords("tea")).map((r) => r.start),
+    [24, 0, 0],
+  );
+  index.get("last").counts = Array(1001).fill([]);
+  assert.throws(
+    () => rankRepository(names, index, repositoryKeywords("tea")),
+    /Oversized/,
+  );
+});
+
+test("repository scope accepts only bounded keyword questions", () => {
+  for (const q of [
+    "",
+    "  ",
+    "the or",
+    "x".repeat(501),
+    '"exact words"',
+    "`Code`",
+  ])
+    assert.throws(() => repositoryKeywords(q));
+  assert.deepEqual(
+    [...repositoryKeywords(" How is Café café served? ")],
+    ["café", "served"],
+  );
+});
 
 const docs = [
   { name: "Log", text: "The launch slipped. Revised launch is Friday!\nSnow." },

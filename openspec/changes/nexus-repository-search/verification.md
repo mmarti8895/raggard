@@ -1,0 +1,13 @@
+# RG-EVAL-NEXUS-SEARCH verification
+
+Approved local evaluation for FR-03, FR-04, FR-05, FR-08 and FR-09. Depends on the reviewed incremental indexing evaluation at 4354440. Production gates and ID-scoped query behavior remain unchanged.
+
+## Plan and reviews
+
+The first review separated keyword ranking over the complete approved index from materialization of the three winning passages. Re-ranking a shortlist would change BM25 statistics. The second review identified a stale-index risk for nonwinning files and empty results. Verify the full grant against Git metadata before ranking and recheck the active grant before releasing evidence.
+
+The Git metadata batch and pure ranking tests run independently in separate worktrees. The lead then integrates the reader, client contract and real parity fixture before the documentation, independent review and regression checks.
+
+## Task 1.1
+
+Both new suites first failed with missing exports. From nexus, `node --test --experimental-test-coverage --test-coverage-include=engine.mjs --test-coverage-include=agents/git.mjs tests/git.test.mjs tests/engine.test.mjs` passed 22/22 at 100% lines, branches and functions. Tests verified a single metadata-only batch, stale and incomplete grants, mixed pins, modes, malformed output, deadlines, global BM25 equivalence, Unicode and deterministic ties. Formatting and strict validation passed.
