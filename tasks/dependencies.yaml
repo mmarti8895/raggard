@@ -163,6 +163,81 @@
       "RG-P0-SANDBOX",
       "RG-P0-CONNECTORS",
       "RG-P0-RELEASE"
+    ],
+    "RG-CW-REVIEW": [
+      "RG-P0-UI",
+      "RG-P0-EVALUATION",
+      "RG-P0-RELEASE"
+    ],
+    "RG-CW-POLICY": [
+      "RG-P0-AUTHORITY",
+      "RG-P0-UI",
+      "RG-CW-REVIEW"
+    ],
+    "RG-CW-SOURCES": [
+      "RG-P0-SOURCE",
+      "RG-P0-INGESTION",
+      "RG-P0-SYNC",
+      "RG-CW-POLICY"
+    ],
+    "RG-CW-PACKING": [
+      "RG-P0-EVIDENCE",
+      "RG-CW-SOURCES"
+    ],
+    "RG-CW-MODELS": [
+      "RG-P0-CREDENTIALS",
+      "RG-P0-BUDGET",
+      "RG-CW-POLICY"
+    ],
+    "RG-CW-BUDGET": [
+      "RG-P0-BUDGET",
+      "RG-CW-PACKING",
+      "RG-CW-MODELS"
+    ],
+    "RG-CW-RETRIEVAL": [
+      "RG-P0-ROUTING",
+      "RG-P0-RETRIEVAL",
+      "RG-P0-EVALUATION",
+      "RG-CW-BUDGET"
+    ],
+    "RG-CW-CHAT": [
+      "RG-P0-INTERFACES",
+      "RG-P0-MEMORY",
+      "RG-CW-RETRIEVAL"
+    ],
+    "RG-EVAL-CW-IMPORT": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-EVAL-CW-PRIVACY": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-EVAL-CW-PACKING": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-EVAL-CW-RETRIEVAL": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-EVAL-CW-BRIDGE": [
+      "RG-EVAL-CW-PRIVACY"
+    ],
+    "RG-EVAL-CW-SOURCES": [
+      "RG-EVAL-CW-BRIDGE"
+    ],
+    "RG-EVAL-CW-MODELS": [
+      "RG-EVAL-CW-BRIDGE"
+    ],
+    "RG-EVAL-CW-BUDGET": [
+      "RG-EVAL-CW-PACKING"
+    ],
+    "RG-EVAL-CW-CHAT": [
+      "RG-EVAL-CW-IMPORT",
+      "RG-EVAL-CW-RETRIEVAL",
+      "RG-EVAL-CW-MODELS",
+      "RG-EVAL-CW-BUDGET"
+    ],
+    "RG-EVAL-CW-JOURNEY": [
+      "RG-EVAL-CW-CHAT",
+      "RG-EVAL-CW-SOURCES"
     ]
   }
 }

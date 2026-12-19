@@ -1,5 +1,13 @@
 # Raggard execution status
 
+## December 19, 2026. Local workspace scheduling
+
+The [roadmap](../docs/requirements/context-workspace/ROADMAP.md) adds ten proposed evaluation changes with 40 unchecked OpenSpec tasks. Import, privacy, packing and retrieval have their architecture prerequisite satisfied. They remain planned pending scope confirmation. The other six depend on local results. Start with `nexus-cw-import`. Keep the existing production tasks and gates in force. This is a planning handoff, with no new runtime or production approval.
+
+## December 19, 2026. Proposed context workspace
+
+The [workspace PRD](../docs/requirements/context-workspace/PRD.md) adds eight proposed P1 requirements and eight blocked delivery tasks, starting with RG-CW-REVIEW. The two baseline PRDs remain unchanged. The [local browser trial](../docs/requirements/context-workspace/evidence/README.md) reproduces the deselected-source import error and tests an isolated preview. It changes no application code. CW-01 through CW-08 remain open.
+
 ## December 19, 2026. Nexus local semantic retrieval
 
 RG-EVAL-NEXUS-SEMANTIC adds [optional local hybrid search](../README.md#search-by-meaning) over private indexed Git catalogs. Operators opt into vectors and callers opt into hybrid ranking. The [verification record](../openspec/changes/nexus-semantic-retrieval/verification.md) covers model integrity, grant checks, keyword fallback and evidence parity. Retrieval quality across languages and representative workloads remains unmeasured.

@@ -5,6 +5,28 @@ import json
 import re
 from pathlib import Path
 
+WORKSPACE_PRD = "docs/requirements/context-workspace/PRD.md"
+
+
+def check_workspace(requirements, lines):
+    expected = [
+        (
+            item["source"],
+            item["source_line"],
+            f"| {item['id']} | {item['priority']} | {item['requirement']} |",
+        )
+        for item in requirements
+        if item["id"].startswith("CW-")
+    ]
+    actual = [
+        (WORKSPACE_PRD, number, line)
+        for number, line in enumerate(lines, 1)
+        if line.startswith("| CW-")
+    ]
+    if expected != actual:
+        return ["workspace register differs from PRD or declared source lines"]
+    return []
+
 
 REQUIRED_FILES = (
     "ARCHITECTURE.md", "DEVELOPMENT_PLAN.md", "DEFINITION_OF_DONE.md", "SECURITY.md",
@@ -21,7 +43,7 @@ def read_json(root, name):
 
 
 def render_rtm(requirements, tasks):
-    assignments = {}
+    assignments: dict[str, list[str]] = {}
     for task in tasks:
         for requirement in task["requirement_refs"]:
             assignments.setdefault(requirement, []).append(task["id"])
@@ -58,10 +80,15 @@ def validate(root, inventory, backlog, graph, check_render=True):
         errors.append("duplicate task ID")
     named = set()
     by_requirement = {item["id"]: item for item in requirements}
+    lines = (root / WORKSPACE_PRD).read_text(encoding="utf-8").splitlines()
+    errors.extend(check_workspace(requirements, lines))
     for source in ("PRD.md", "docs/requirements/resource-integration/PRD.md"):
         text = (root / source).read_text()
-        named.update(re.findall(r"^\| ((?:FR|RIH|SCN|WF|GOV)-\d+) \|", text, re.M))
-        for req_id, priority, statement in re.findall(r"^\| ((?:FR|RIH|SCN|WF|GOV)-\d+) \| (P[012]) \| (.*?) \|$", text, re.M):
+        pattern = r"^\| ((?:FR|RIH|SCN|WF|GOV)-\d+) \|"
+        named.update(re.findall(pattern, text, re.MULTILINE))
+        for req_id, priority, statement in re.findall(
+            pattern + r" (P[012]) \| (.*?) \|$", text, re.MULTILINE
+        ):
             record = by_requirement.get(req_id)
             if record and (record["priority"] != priority or record["requirement"] != statement):
                 errors.append(f"numbered requirement differs from PRD: {req_id}")
@@ -164,9 +191,13 @@ def validate(root, inventory, backlog, graph, check_render=True):
     for name in REQUIRED_FILES:
         if not (root / name).is_file() or not (root / name).read_text().strip():
             errors.append(f"missing artifact: {name}")
-    if check_render and (root / "docs/traceability/RTM.md").is_file():
-        if (root / "docs/traceability/RTM.md").read_text() != render_rtm(requirements, tasks):
-            errors.append("RTM differs from canonical requirements/backlog")
+    matrix = root / "docs/traceability/RTM.md"
+    if (
+        check_render
+        and matrix.is_file()
+        and matrix.read_text() != render_rtm(requirements, tasks)
+    ):
+        errors.append("RTM differs from canonical requirements/backlog")
     return errors
 
 
@@ -196,6 +227,18 @@ def main():
         changed = copy.deepcopy(inventory)
         next(r for r in changed["requirements"] if r["id"] == "FR-01")["priority"] = "P1"
         cases.append(("priority downgrade", changed, backlog, graph, "differs from PRD"))
+        changed = copy.deepcopy(inventory)
+        review = next(r for r in changed["requirements"] if r["id"] == "CW-08")
+        review["requirement"] = "Skip live review"
+        cases.append(
+            (
+                "workspace review drift",
+                changed,
+                backlog,
+                graph,
+                "workspace register differs",
+            )
+        )
         changed = copy.deepcopy(backlog)
         changed["tasks"][0]["dependencies"] = [changed["tasks"][-1]["id"]]
         cases.append(("cycle", inventory, changed, graph, "cycle"))

@@ -2,6 +2,12 @@
 
 Status: architecture approved; execute Phase 0 empirical qualification under [the recorded authorization](docs/phase0/execution/architecture-approval.json). Stop at RG-GATE-IMPLEMENT before production application implementation. Current results and blockers are in [tasks/STATUS.md](tasks/STATUS.md).
 
+## Local workspace evaluation
+
+Use the [local roadmap](docs/requirements/context-workspace/ROADMAP.md) alongside Phase 0. The proposed RG-EVAL-CW tasks use isolated Nexus fixtures. Start with import and citation inspection. Privacy, evidence packing and local ranking can also start after architecture and scope confirmation. These tasks need no production release. A task with its prerequisites met can still require a specific owner decision. Confirm the [boundaries](docs/adr/0013-local-workspace-evaluation.md) before connected work.
+
+Record only component evidence on this path. Full P1 acceptance retains the original RG-CW dependencies. Keep the signed-off architecture, empirical qualification, implementation approval and production release sequence below.
+
 ## Ordering
 
 The canonical task records are [backlog](tasks/backlog.yaml) and [dependencies](tasks/dependencies.yaml). Both use JSON syntax, a valid YAML subset, to allow dependency-free verification. Requirement and acceptance records live in [requirements.json](docs/traceability/requirements.json). The generated [RTM](docs/traceability/RTM.md) is the human review view.

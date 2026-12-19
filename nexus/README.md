@@ -259,7 +259,7 @@ The browser server binds IPv4 loopback and serves only the bundled files. It run
 
 ## Verify
 
-Run from the repository root. The lockfile pins Acorn for JavaScript navigation, the local tokenizer and the development tools. The browser and ordinary lexical searches require no package installation. After model setup, add `-- --semantic` to the parity command to exercise real embeddings.
+Run from the repository root. The lockfile pins Acorn, the local tokenizer and the JavaScript test tools. Python coverage and the Playwright browser need separate setup. After model setup, add `-- --semantic` to the parity command to exercise real embeddings.
 
 ```sh
 npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
@@ -267,12 +267,16 @@ npm --prefix nexus test
 npm --prefix nexus run lint
 npm --prefix nexus run parity
 cd nexus
-python -B -m unittest discover -s tests -p "test_*.py"
-npx playwright install chromium
+python -m pip install --user "coverage==7.16.2"
+python -m coverage run --branch -m unittest discover -s tests -p "test_*.py"
+python -m coverage report --include="*nexus_eval.py,*python_symbols.py" --fail-under=100
+npx playwright install chromium --only-shell
 npm run browser
 ```
 
-If Chromium is already installed, set `CHROME` to its executable path and skip the browser download. Tests use a separate ephemeral loopback port. Playwright writes screenshots to `nexus/screenshots/`. Unit coverage fails below 100% lines, functions or branches. The lint script checks formatting. The project uses native JavaScript without a type compiler.
+Use the same Python interpreter for installation and testing. The coverage pin works with Python 3.10. Inside a virtual environment, omit `--user`. To run the Python tests without measuring coverage, use `python -B -m unittest discover -s tests -p "test_*.py"`.
+
+Repeat the browser install after a Playwright version change. An older cached Chromium build may have a different revision. To use an existing compatible executable, set `CHROME` to its path and skip the download. Tests use a separate ephemeral loopback port. Playwright writes screenshots to `nexus/screenshots/`. Unit coverage fails below 100% lines, functions or branches. The lint script checks formatting. The project uses native JavaScript without a type compiler.
 
 ## Interface conventions
 

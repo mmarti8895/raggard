@@ -1,5 +1,19 @@
 # Execution evidence by requirement
 
+## Local workspace planning, 19 December 2026
+
+Compared the [local plan](../requirements/context-workspace/ROADMAP.md) against 7b048eb. All 50 existing task records and their dependency lists matched. Each original RG-CW task still reaches RG-P0-RELEASE. All ten added tasks use evaluation phase and component acceptance. Their only external ancestors are RG-GATE-ARCH and RG-P0-PLAN. All eight CW requirements retain their full verification owners. Independent review corrected file ownership, moved live in-flight policy testing to the connected surface and assigned byte-range checks to the engine.
+
+The sandbox verified 178 requirements and 60 tasks and rejected nine mutations. Three sandbox tests passed. Strict OpenSpec validation passed 20 changes. Each new change returned four completed planning artifacts and four unchecked tasks from status and apply instructions. All 143 local links in the roadmap, ADR and new OpenSpec documents resolved.
+
+The unchanged Nexus baseline passed 94 tests with 100% reported lines, branches and functions, lint, 43 HTTP/MCP/Python parity cases and the desktop, tablet and phone browser suite. These tests establish prerequisites only. No new workflow, live generator or production approval was verified.
+
+## Earlier evidence
+
+CW-02, CW-05 and CW-08 have [local design evidence](../requirements/context-workspace/evidence/README.md) from the Nexus UI at cdd3c1a. The current dialog included deselected passages in the import check. The browser-only trial added 600 passages with another 600 deselected, ignored whitespace in the display count and verified a citation. All three preview sizes passed layout checks. The workspace PRD, dependency graph and acceptance register are planning artifacts. No provider connection, token usage, production import fix or full usability acceptance is claimed.
+
+CORE-011 and RG-P0-DEPS 3.1. [Dependabot #1](https://github.com/mmarti8895/raggard/security/dependabot/1) references the historical resume-05 lock. The [PostgreSQL staging check](../../evaluation/dependencies/README.md#active-postgresql-profile) verifies six roots and 60 wheel pins against the digest-bound Native-33 inventory before emitting install input. On 2026-12-19, eight profile and disposition tests passed with 100% statement and branch coverage on the new files. A uv 0.11.2 dry run for Linux CPython 3.12 resolved exactly those 60 pins. Independent review confirmed the DiskCache and DSPy exclusions. This verifies the documented staging path only. The alert, historical evidence and unresolved DSPy containment gate remain in place.
+
 FR-03, FR-04, FR-05, FR-08 and FR-09 gain [Nexus local hybrid search evidence](../../openspec/changes/nexus-semantic-retrieval/verification.md). Approved Git passages are ranked by keyword and local vector similarity, then combined by reciprocal rank fusion before the evidence cap. The pinned model found a paraphrase across all three clients. Production qualification, automatic routing and comparative retrieval benchmarks remain open.
 
 FR-03, FR-04, FR-05, FR-08 and FR-09 gain [explicit repository keyword search evidence](../../openspec/changes/nexus-repository-search/verification.md). The shared reader verifies granted Git identities before ranking all indexed passages and checks winning evidence against the originals. This local lexical evaluation leaves production authorization, vector blending and production routing open.
