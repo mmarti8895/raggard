@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import childProcess from "node:child_process";
 import { lstatSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { limits } from "../engine.mjs";
@@ -7,19 +7,19 @@ const maxBytes = limits.characters * 4;
 const metadata =
   "--batch-check=%(objectname) %(objecttype) %(objectmode) %(objectsize)";
 
-function catFile(gitDir, deadline, args, input) {
+function runGit(gitDir, deadline, args, input) {
   const timeout = Math.min(3000, Math.ceil(deadline - performance.now()));
   if (!(timeout > 0)) throw Error("Git read deadline expired.");
-  return execFileSync(
+  return childProcess.execFileSync(
     "git",
     [
       "--git-dir=" + gitDir,
       "--no-lazy-fetch",
       "--no-replace-objects",
       "--no-optional-locks",
+      "--literal-pathspecs",
       "-c",
       "core.hooksPath=/dev/null",
-      "cat-file",
       ...args,
     ],
     {
@@ -47,21 +47,98 @@ function checkout(location) {
   return gitDir;
 }
 
+function validRepository(repository) {
+  return (
+    typeof repository === "string" &&
+    repository.trim() !== "" &&
+    repository.isWellFormed() &&
+    !/^[\\/]{2}/.test(repository) &&
+    !/[:\p{Cc}]/u.test(repository.replace(/^[a-z]:[\\/]/i, ""))
+  );
+}
+
+function fullId(id) {
+  return typeof id === "string" && /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/i.test(id);
+}
+
+export function validGitPath(path) {
+  return (
+    typeof path === "string" &&
+    path.isWellFormed() &&
+    !/[:\\\p{Cc}]/u.test(path) &&
+    !path.split("/").some((part) => /^(?:|\.|\.\.|\.git)$/i.test(part))
+  );
+}
+
+function treeEntry(record, idLength) {
+  const match =
+    /^(100644|100755|120000|160000) (blob|commit) ([a-f0-9]+) +(-|\d+)\t(.+)$/su.exec(
+      record,
+    );
+  if (!match) throw Error("Malformed Git tree entry.");
+  const [, mode, type, id, bytes, path] = match;
+  const module = mode === "160000";
+  const size = module ? 0 : Number(bytes);
+  if (
+    id.length !== idLength ||
+    module !== (type === "commit") ||
+    module !== (bytes === "-") ||
+    !Number.isSafeInteger(size) ||
+    !validGitPath(path)
+  )
+    throw Error("Invalid Git tree metadata.");
+  return { path, regular: mode === "100644" || mode === "100755", size };
+}
+
+export function listGitTree(repository, commit, includes, deadline) {
+  if (
+    !validRepository(repository) ||
+    (commit !== undefined && !fullId(commit)) ||
+    !Array.isArray(includes) ||
+    !includes.length
+  )
+    throw Error(
+      "Expected a checkout, optional full commit ID and explicit scope.",
+    );
+  const paths = includes.length === 1 && includes[0] === "." ? [] : includes;
+  if (!paths.every(validGitPath)) throw Error("Invalid Git path.");
+  const gitDir = checkout(resolve(repository));
+  const revision = runGit(
+    gitDir,
+    deadline,
+    ["cat-file", "--batch-check"],
+    (commit ?? "HEAD") + "\n",
+  ).toString("utf8");
+  const pin = /^([a-f0-9]+) commit \d+\n$/.exec(revision)?.[1];
+  if (!fullId(pin) || (commit !== undefined && pin !== commit.toLowerCase()))
+    throw Error("Expected an available Git commit.");
+  const bytes = runGit(gitDir, deadline, [
+    "ls-tree",
+    "-rz",
+    "--long",
+    "--full-tree",
+    pin,
+    "--",
+    ...paths,
+  ]);
+  const records = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true })
+    .decode(bytes)
+    .split("\0");
+  if (records.pop() !== "") throw Error("Incomplete Git tree.");
+  return {
+    repository: dirname(gitDir),
+    commit: pin,
+    entries: records.map((record) => treeEntry(record, pin.length)),
+  };
+}
+
 export function openGitFile(base, entry) {
   const { repository, commit, path } = entry;
   if (
     Object.keys(entry).length !== 3 ||
-    typeof repository !== "string" ||
-    !repository.trim() ||
-    !repository.isWellFormed() ||
-    /^[\\/]{2}/.test(repository) ||
-    /[:\p{Cc}]/u.test(repository.replace(/^[a-z]:[\\/]/i, "")) ||
-    typeof commit !== "string" ||
-    !/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/i.test(commit) ||
-    typeof path !== "string" ||
-    !path.isWellFormed() ||
-    /[:\\\p{Cc}]/u.test(path) ||
-    path.split("/").some((part) => /^(?:|\.|\.\.|\.git)$/i.test(part))
+    !validRepository(repository) ||
+    !fullId(commit) ||
+    !validGitPath(path)
   )
     throw Error(
       "Expected a local checkout, full commit ID and relative Git path.",
@@ -73,7 +150,12 @@ export function openGitFile(base, entry) {
   return function read(deadline) {
     if (checkout(location) !== gitDir) throw Error("Git checkout unavailable.");
     const input = pin + "\n" + pin + ":" + path + "\n";
-    const [revision, file] = catFile(gitDir, deadline, [metadata], input)
+    const [revision, file] = runGit(
+      gitDir,
+      deadline,
+      ["cat-file", metadata],
+      input,
+    )
       .toString("utf8")
       .split("\n");
     const blob =
@@ -85,7 +167,7 @@ export function openGitFile(base, entry) {
     )
       throw Error("Expected a pinned regular Git file within the size limit.");
 
-    const bytes = catFile(gitDir, deadline, ["blob", blob[1]]);
+    const bytes = runGit(gitDir, deadline, ["cat-file", "blob", blob[1]]);
     if (bytes.length !== Number(blob[2]) || bytes.includes(0))
       throw Error("Expected a complete Git text file.");
     return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(

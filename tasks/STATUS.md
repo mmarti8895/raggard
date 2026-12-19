@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. Nexus repository onboarding
+
+RG-EVAL-NEXUS-ONBOARD is in progress. Owner approval covers production progression and pushes to this repository's working branch. Release depends on the outstanding checks in [DEFINITION_OF_DONE.md](../DEFINITION_OF_DONE.md).
+
 ## December 19, 2026. Nexus code navigation
 
 RG-EVAL-NEXUS-NAV verified [local syntax navigation](../openspec/changes/nexus-code-navigation/verification.md) for named declarations, direct calls and other bare-name reads in pinned JavaScript and Python files. The three clients agreed on 25 scenarios. Production gates remain unchanged.

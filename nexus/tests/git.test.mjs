@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import childProcess from "node:child_process";
 import {
   mkdtempSync,
+  realpathSync,
   rmSync,
   renameSync,
   mkdirSync,
@@ -9,8 +11,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { openGitFile } from "../agents/git.mjs";
+import { join, relative } from "node:path";
+import { openGitFile, listGitTree, validGitPath } from "../agents/git.mjs";
 import { repository } from "./repository.mjs";
 
 function fixture(t) {
@@ -20,6 +22,107 @@ function fixture(t) {
 }
 
 const deadline = () => performance.now() + 5000;
+
+test("literal scopes use pinned Git metadata across branch and checkout changes", (t) => {
+  const { commit, edit, stage, git, root } = fixture(t);
+  const parent = commit("old");
+  stage("src/café.js", "é", "100755");
+  stage("src/link", "target", "120000");
+  stage("src-other/b.js", "");
+  stage("[a].py", Buffer.from([0xff]));
+  stage("a.py", "");
+  git([
+    "update-index",
+    "--add",
+    "--cacheinfo",
+    "160000",
+    parent.commit,
+    "module",
+  ]);
+  const pin = commit("abc").commit;
+  const includes = ["src", "[a].py", "module"];
+  const preview = listGitTree(
+    relative(process.cwd(), root),
+    undefined,
+    includes,
+    deadline(),
+  );
+  assert.deepEqual(preview, {
+    repository: realpathSync(root),
+    commit: pin,
+    entries: [
+      { path: "[a].py", regular: true, size: 1 },
+      { path: "module", regular: false, size: 0 },
+      { path: "src/café.js", regular: true, size: 2 },
+      { path: "src/link", regular: false, size: 6 },
+      { path: "src/sample file.js", regular: true, size: 3 },
+    ],
+  });
+  const next = commit("changed");
+  edit("dirty");
+  git(["replace", pin, next.commit]);
+  assert.deepEqual(
+    listGitTree(root, pin.toUpperCase(), includes, deadline()),
+    preview,
+  );
+  const all = listGitTree(root, undefined, ["."], deadline());
+  assert.equal(all.commit, next.commit);
+  assert.equal(all.entries.length, 7);
+  assert.deepEqual(listGitTree(root, pin, ["missing"], deadline()).entries, []);
+});
+
+test("tree discovery requires a checkout, a valid commit and explicit literal selectors", (t) => {
+  const { commit, git, root } = fixture(t);
+  const pin = commit("").commit;
+  git(["tag", "-a", "test", "-m", "test"]);
+  for (const rev of [
+    "HEAD",
+    "main",
+    pin.slice(0, 12),
+    null,
+    git(["rev-parse", "test"]),
+    "0".repeat(40),
+  ])
+    assert.throws(() => listGitTree(root, rev, ["."], deadline()));
+  for (const includes of [
+    null,
+    [],
+    [".", "src"],
+    [""],
+    ["../src"],
+    [":(glob)src*"],
+  ])
+    assert.throws(() => listGitTree(root, pin, includes, deadline()));
+  assert.throws(() => listGitTree("", pin, ["."], deadline()));
+  assert.throws(() => listGitTree(root, pin, ["."], -1));
+  assert.equal(validGitPath("a/../b"), false);
+  assert.equal(validGitPath("-test.py"), true);
+});
+
+test("tree discovery rejects incomplete, invalid or undecodable metadata", (t) => {
+  const { root } = fixture(t);
+  const pin = "a".repeat(64);
+  const prefix = "100644 blob " + pin + " ";
+  let tree = prefix + "1\ta\0";
+  t.mock.method(childProcess, "execFileSync", (_, args) =>
+    Buffer.from(args.includes("ls-tree") ? tree : pin + " commit 123\n"),
+  );
+  assert.equal(listGitTree(root, pin, ["."], deadline()).commit, pin);
+  assert.throws(() => listGitTree(root, pin.slice(0, 40), ["."], deadline()));
+  for (const data of [
+    prefix + "1\ta",
+    "bad\0",
+    "100644 blob abc 1\ta\0",
+    "160000 blob " + pin + " -\ta\0",
+    prefix + "-\ta\0",
+    prefix + "1\t../a\0",
+    prefix + "9007199254740992\ta\0",
+    Buffer.from([0xff]),
+  ]) {
+    tree = data;
+    assert.throws(() => listGitTree(root, pin, ["."], deadline()));
+  }
+});
 
 test("commit A survives branch movement, local changes and replacement refs", (t) => {
   const { dir, commit, edit, git, root } = fixture(t);
