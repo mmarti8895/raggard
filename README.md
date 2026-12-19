@@ -30,6 +30,8 @@ A **catalog** is a list of files a client may read. The example uses [a small ca
 | Python | Sends a question to the running HTTP server. | In a shell with the same token, run `python -B -c "from nexus.nexus_eval import query; print(query('RAGFlow', ['requirements'])['answer'])"`. |
 | Integration check | Creates temporary files and compares the answers from MCP, HTTP and Python. It stops its servers when finished. | `npm --prefix nexus run parity` with Git and Python 3.10+ installed. |
 
+For Python coverage and browser tests, follow the [Nexus verification steps](nexus/README.md#verify) to install the coverage tool and the Chromium build expected by Playwright.
+
 ### Index a larger Git project
 
 An **index** saves word counts so Nexus can reuse work when files stay the same. Git still supplies the text you see. Use a trusted local checkout and a private folder. The index can reveal words in your files. Only use material approved for indexing.
