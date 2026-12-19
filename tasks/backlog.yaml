@@ -3263,7 +3263,7 @@
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-PACKING",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-import/verification.md at f7e1260"
+        "openspec/changes/nexus-cw-import/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3316,7 +3316,7 @@
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-POLICY",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-privacy/verification.md at f7e1260"
+        "openspec/changes/nexus-cw-privacy/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3366,7 +3366,7 @@
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-PACKING",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-packing/verification.md at f7e1260"
+        "openspec/changes/nexus-cw-packing/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3419,7 +3419,7 @@
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-RETRIEVAL",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-retrieval/verification.md at f7e1260"
+        "openspec/changes/nexus-cw-retrieval/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3453,12 +3453,12 @@
         "npm --prefix nexus run browser",
         "npm --prefix nexus run parity"
       ],
-      "verification_status": "Proposed. Obtain explicit approval for the separate local interface, session and authorization design before adding routes or changing contracts.",
+      "verification_status": "Privacy prerequisite verified. Awaiting explicit approval for the local session, authorization and interface design before implementation.",
       "specialization": "security",
       "completion_evidence": [
         "openspec/changes/nexus-cw-bridge/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "blocked",
+      "status": "awaiting_approval",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3619,12 +3619,12 @@
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser"
       ],
-      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "frontend",
       "completion_evidence": [
         "openspec/changes/nexus-cw-budget/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "blocked",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3637,7 +3637,10 @@
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-BUDGET"
+      "full_requirement_verification_owner": "RG-CW-BUDGET",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-budget/verification.md for implementation 8c5d154"
+      ]
     },
     {
       "id": "RG-EVAL-CW-CHAT",

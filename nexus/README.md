@@ -269,6 +269,10 @@ Questions allow 500 characters. Unchecking a source excludes it from future sear
 
 ### Check the evaluation engine
 
+Open **This turn** with Enter to see current coverage. If Context Studio narrows the source limit, the summary distinguishes selected files from the smaller set searched. The local tab has no persistent index or generative model. **Tokens: Unknown** keeps search available while preventing an unmeasured model request.
+
+Run `node --test nexus/tests/budget.test.mjs` from the project root for the internal budget fixtures. A future model adapter must supply the complete prompt template, a compatible token counter and up-to-date model and root limits. Recalculate after changes and before dispatch. Ranking decides which whole authorized excerpt wins an overlap. Omitted citation IDs are reported. Actual usage remains separate from reserved capacity, including when a request stops.
+
 Run `node --test nexus/tests/packing.test.mjs` from the repository root to verify compact projections of approved, pre-masked excerpts. The internal packer preserves citation byte ranges and compares serialized alternatives when supplied a counter. It does not send a model request.
 
 Run `npm --prefix nexus run parity -- --workspace` for the pinned CW-06 Git cases. Add `--semantic` after [local model setup](../README.md#search-by-meaning) to compare hybrid and keyword results. Retrieval checks at most three source files, so conflicting evidence in another file can still be missed.

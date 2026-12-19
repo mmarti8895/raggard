@@ -1,6 +1,8 @@
 # Run the local context workspace plan
 
-Start with one README. Import it, ask about a command and follow the answer to its source. Keep that path working with the network off. Add a second path for approved repositories and folders, then join it with real local model chat. All ten changes are proposals. No product behavior is approved by generating these artifacts.
+Start with one README. Import it, ask about a command and follow the answer to its source. Keep that path working with the network off. Add a second path for approved repositories and folders, then join it with real local model chat.
+
+**Current checkpoint.** L1 through L4 and L8 passed local verification. L5 needs explicit interface and session approval. L6, L7, L9 and L10 depend on connected mode. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
 
 ## How to read this
 
@@ -35,12 +37,12 @@ openspec status --change nexus-cw-import --json
 openspec instructions apply --change nexus-cw-import --json
 ```
 
-After scope approval, paste this into Codex.
+After the operator approves the L5 interface, paste this into Codex.
 
 ```text
-$poteto-mode $openspec-apply-change nexus-cw-import
-Follow the local workspace roadmap. Verify the live import, search and citation
-on unmodified served assets. Record evidence before checking off each task.
+$poteto-mode $openspec-apply-change nexus-cw-bridge
+Follow the local workspace roadmap. Verify isolation, scoped search and citations
+on the actual connected launcher. Record evidence before checking off each task.
 Keep production gates closed.
 ```
 

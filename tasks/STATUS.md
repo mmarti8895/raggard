@@ -2,7 +2,9 @@
 
 ## December 19, 2026. Local implementation
 
-Verified import, privacy, packing and retrieval at f7e1260. All four changes have independent review and real local evidence. The next change is RG-EVAL-CW-BUDGET, owned by Codex in the primary checkout. Connected work still needs the interface and session decision in ADR 0013.
+Verified import, privacy, packing and retrieval at f7e1260 and the [turn budget](../openspec/changes/nexus-cw-budget/verification.md) at 8c5d154. Five local components have independent review and live evidence. OpenSpec progress is 20 of 40 tasks. Production gates remain unchanged.
+
+Resume with `$poteto-mode $openspec-apply-change nexus-cw-bridge` after explicit approval of the [connected interface and session](../openspec/changes/nexus-cw-bridge/design.md). Keep the static UI offline. Sources require connector and format approval. Models require a runtime and generator decision. Chat waits for the model and the integrated journey waits for chat and sources. No connected or hosted calls were enabled.
 
 Started from 0a6b2b6. Codex owns RG-EVAL-CW-IMPORT and integration. Isolated worktrees own PRIVACY, PACKING and RETRIEVAL for their listed Nexus modules and tests. The execution request approves the local roadmap within existing boundaries. API, model, credential and schema decisions remain separate.
 

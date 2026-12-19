@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Local turn budget at 8c5d154
+
+CW-05, CW-02 and CW-08 have [offline and arithmetic evidence](../../openspec/changes/nexus-cw-budget/verification.md). The unit suite passed 127 tests with 100% reported coverage. A real browser imported the pinned workspace PRD, searched 266 passages and opened the expected exact citation on all three viewports. Token arithmetic used a labelled test counter. Model usage and connected delivery remain unverified.
+
 ## Local evaluation at f7e1260
 
 CW-02, CW-04, CW-06 and CW-08 have component evidence for [import](../../openspec/changes/nexus-cw-import/verification.md), [privacy](../../openspec/changes/nexus-cw-privacy/verification.md), [packing](../../openspec/changes/nexus-cw-packing/verification.md) and [retrieval](../../openspec/changes/nexus-cw-retrieval/verification.md). The combined suite passed 119 JavaScript tests with full reported coverage and three live browser sizes. The shared engine passed 58 adapter comparisons and 18 Python tests. The original production backlog and acceptance gates remain unchanged.
