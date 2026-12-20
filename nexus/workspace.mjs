@@ -16,7 +16,233 @@ export function mount() {
   const modelStatus = byId("model-status");
   const reply = byId("model-reply");
   let version = 0,
-    modelRequest;
+    modelRequest,
+    selectedModel;
+
+  const chat = byId("chat");
+  const fileChoice = byId("chat-file");
+  const question = byId("question");
+  const prepare = byId("preview-turn");
+  const ask = byId("ask");
+  const stop = byId("stop-turn");
+  const retry = byId("retry");
+  const notice = byId("chat-status");
+  const evidence = byId("chat-evidence");
+  const usage = byId("chat-usage");
+  let plan, chatRequest;
+
+  function resetTurn() {
+    chatRequest?.abort();
+    chatRequest = null;
+    plan = null;
+    byId("turn").hidden = ask.hidden = stop.hidden = retry.hidden = true;
+    byId("disclosure").open = false;
+    prepare.hidden = prepare.disabled = false;
+    question.readOnly = fileChoice.disabled = false;
+    for (const item of [
+      byId("turn-budget"),
+      byId("turn-request"),
+      byId("answer"),
+      evidence,
+      notice,
+    ])
+      item.replaceChildren();
+  }
+
+  function resetChat() {
+    resetTurn();
+    chat.hidden = true;
+    usage.replaceChildren();
+    question.value = fileChoice.value = byId("chat-model").textContent = "";
+  }
+
+  function showChat() {
+    if (!selectedModel || fileChoice.options.length === 1) return;
+    chat.hidden = false;
+    byId("chat-model").textContent =
+      "Local · " + selectedModel + " · " + byId("model-endpoint").textContent;
+  }
+
+  function activeFiles(state) {
+    if (models.hidden || !state.active) return;
+    for (const file of state.files) {
+      const option = element(
+        "option",
+        state.roots[file.root].name + " / " + file.path,
+      );
+      option.value = file.id;
+      fileChoice.append(option);
+    }
+    showChat();
+  }
+
+  function editTurn() {
+    resetTurn();
+    notice.textContent = "Preview again before asking.";
+  }
+  question.oninput = () => {
+    if (plan || chatRequest) editTurn();
+  };
+  fileChoice.onchange = () => {
+    usage.replaceChildren();
+    resetTurn();
+  };
+
+  async function sendChat(route, body, receive) {
+    const controller = (chatRequest = new AbortController());
+    const deadline = setTimeout(() => controller.abort(), 22000);
+    let response, data;
+    try {
+      response = await fetch("/workspace/chat/" + route, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Workspace-CSRF": csrf,
+        },
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
+      data = await response.json();
+      controller.signal.throwIfAborted();
+    } catch {
+      response = null;
+    } finally {
+      clearTimeout(deadline);
+    }
+    if (chatRequest !== controller) return;
+    chatRequest = null;
+    if (response?.status === 403) {
+      clear();
+      status.textContent =
+        "Access expired or withdrawn. Restart the workspace to reconnect.";
+    } else if (!response?.ok) {
+      resetTurn();
+      if (response?.status === 400)
+        notice.textContent = "Use a plain question without sensitive text.";
+      else if (response?.status === 409)
+        notice.textContent =
+          "Source or session changed. Check the file and preview again.";
+      else {
+        notice.textContent =
+          "Workspace unavailable. Check the server and retry.";
+        retry.hidden = false;
+      }
+    } else receive(data);
+  }
+
+  function displayPlan(data) {
+    plan = data;
+    prepare.disabled = false;
+    if (data.status !== "ready") {
+      notice.textContent =
+        data.status === "empty"
+          ? "No matching evidence. Try a different question or file."
+          : "Over budget. Shorten your question or choose another file.";
+      return;
+    }
+    byId("turn").hidden = ask.hidden = false;
+    prepare.hidden = true;
+    byId("turn-request").textContent = data.request;
+    const { input, reserve, available, percent, omitted = [] } = data;
+    byId("turn-budget").textContent =
+      input +
+      " estimated input · " +
+      reserve +
+      " reply reserve · " +
+      available +
+      " available · " +
+      percent +
+      "% allocated. Conservative estimate from UTF-8 bytes and message framing. Excerpts omitted · " +
+      omitted.length +
+      ".";
+    notice.textContent = "Ready to ask. Check the request before sending.";
+    ask.focus();
+  }
+  chat.onsubmit = (event) => {
+    event.preventDefault();
+    resetTurn();
+    prepare.disabled = true;
+    notice.textContent = "Retrieving evidence and checking the budget…";
+    sendChat(
+      "preview",
+      { version, question: question.value, files: [fileChoice.value] },
+      displayPlan,
+    );
+  };
+  retry.onclick = () => chat.requestSubmit();
+
+  function inspectChat(button, id) {
+    byId("chat-citation")?.remove();
+    chatRequest?.abort();
+    notice.textContent = "Checking citation…";
+    sendChat("citation", { turn: plan.turn, id }, (row) => {
+      details(evidence, button, row, true);
+      notice.textContent = "Citation checked against the source.";
+    });
+  }
+
+  function finishTurn(message) {
+    question.readOnly = fileChoice.disabled = false;
+    stop.hidden = true;
+    prepare.hidden = false;
+    notice.textContent = message;
+  }
+
+  function displayAnswer(data) {
+    const { input, output, total } = data.usage;
+    usage.append(
+      element(
+        "span",
+        total === null
+          ? "Usage unknown"
+          : input + " input · " + output + " output · " + total + " total",
+      ),
+    );
+    const supported = data.status === "answered";
+    if (supported) {
+      byId("answer").textContent = data.answer;
+      finishTurn("Answered. Check the cited evidence.");
+    } else {
+      finishTurn(
+        data.status === "offline"
+          ? "Search only. Local model unavailable. Retry to review a fresh request."
+          : "No supported answer. Search only results follow.",
+      );
+      retry.hidden = false;
+    }
+    for (const row of plan.evidence) {
+      if (supported && !data.citations.includes(row.id)) continue;
+      if (!supported) evidence.append(element("pre", row.text));
+      const button = element(
+        "button",
+        row.rootLabel + " / " + row.path + " · Line " + row.line,
+      );
+      button.type = "button";
+      button.dataset.id = row.id;
+      button.onclick = () => inspectChat(button, row.id);
+      evidence.append(button);
+    }
+    question.focus();
+  }
+  ask.onclick = () => {
+    ask.hidden = question.readOnly = fileChoice.disabled = true;
+    stop.hidden = false;
+    stop.focus();
+    notice.textContent = "Generating a local answer…";
+    sendChat("ask", { turn: plan.turn }, displayAnswer);
+  };
+  stop.onclick = () => {
+    const { turn } = plan;
+    resetTurn();
+    usage.append(element("span", "Stopped · Usage unknown"));
+    notice.textContent = "Stopping…";
+    prepare.disabled = true;
+    sendChat("stop", { turn }, () => {
+      prepare.disabled = retry.hidden = false;
+      notice.textContent = "Stopped. Retry to review a fresh request.";
+      retry.focus();
+    });
+  };
 
   function showModel(generator) {
     models.hidden = false;
@@ -31,6 +257,8 @@ export function mount() {
   }
 
   function searchOnly() {
+    selectedModel = null;
+    resetChat();
     model.value = "";
     byId("model-mode").textContent = "Search only";
     byId("model-info").hidden = true;
@@ -92,6 +320,8 @@ export function mount() {
       modelStatus.textContent = "Connected. Model reply received";
       reply.textContent = data.text;
     } else {
+      selectedModel = model.value;
+      showChat();
       modelStatus.textContent = model.value
         ? "Ready to test."
         : "Disconnected. Search only.";
@@ -99,6 +329,8 @@ export function mount() {
   }
   model.onchange = () => {
     if (model.value) {
+      selectedModel = null;
+      resetChat();
       byId("model-mode").textContent = "Local";
       byId("model-info").hidden = false;
     } else searchOnly();
@@ -112,6 +344,7 @@ export function mount() {
   testModel.onclick = () => sendModel(true);
 
   function resetSources() {
+    fileChoice.length = 1;
     preview.textContent = "Preview sources";
     confirm.onclick = null;
     byId("progress").removeAttribute("value");
@@ -361,6 +594,8 @@ export function mount() {
   }
 
   function sourceAction(route, body = {}) {
+    resetChat();
+    fileChoice.length = 1;
     results.replaceChildren();
     const batching = route === "batch";
     if (route === "withdraw") query.value = "";
@@ -388,6 +623,7 @@ export function mount() {
         preview.textContent = searchable
           ? "Refresh preview"
           : "Preview sources";
+        if (route !== "preview") activeFiles(state);
         if (route === "preview") {
           confirm.hidden = !state.files.length;
           confirm.onclick = () => sourceAction("batch", { revision });
@@ -418,9 +654,9 @@ export function mount() {
   preview.onclick = () => sourceAction("preview");
   cancel.onclick = () => interrupt("cancel");
 
-  function details(article, trigger, row) {
+  function details(article, trigger, row, inChat = false) {
     const panel = document.createElement("section");
-    panel.id = "citation";
+    panel.id = inChat ? "chat-citation" : "citation";
     const fields = document.createElement("dl");
     for (const [label, value] of [
       ["File", row.rootLabel ? row.rootLabel + " / " + row.path : row.path],
@@ -431,7 +667,8 @@ export function mount() {
     ])
       fields.append(element("dt", label), element("dd", value));
     const dismiss = element("button", "Hide citation");
-    dismiss.id = "dismiss";
+    dismiss.type = "button";
+    dismiss.id = inChat ? "dismiss-chat" : "dismiss";
     dismiss.onclick = () => {
       panel.remove();
       trigger.focus();
@@ -443,10 +680,11 @@ export function mount() {
       dismiss,
     );
     article.append(panel);
-    status.textContent =
-      row.kind === "folder"
-        ? "Citation checked against the local file."
-        : "Citation checked against the pinned file.";
+    if (!inChat)
+      status.textContent =
+        row.kind === "folder"
+          ? "Citation checked against the local file."
+          : "Citation checked against the pinned file.";
     dismiss.focus();
   }
 

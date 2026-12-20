@@ -603,3 +603,117 @@ test("Stop preserves the question and Retry requires a fresh preview before sear
   assert.match($("#chat-evidence").textContent, /Read only/);
   assert.equal($("#question").value, question);
 });
+
+test("Empty, over-budget and invalid questions keep Ask unavailable", async (t) => {
+  const pending = await chat(t);
+  for (const [status, reason] of [
+    ["blocked", /over budget/i],
+    ["empty", /no matching/i],
+  ]) {
+    await reply(prepare(pending), { status });
+    assert.equal($("#ask").hidden, true);
+    assert.match($("#chat-status").textContent, reason);
+  }
+  await reply(prepare(pending), {}, 400);
+  assert.match($("#chat-status").textContent, /question/i);
+  const lost = prepare(pending);
+  lost.reject(Error("offline"));
+  await settle();
+  assert.match($("#chat-status").textContent, /retry/i);
+  const late = prepare(pending, "retry");
+  t.mock.timers.tick(22000);
+  assert.ok(late.options.signal.aborted);
+  await reply(late, plan);
+  assert.equal($("#ask").hidden, true);
+});
+test("Preview invalidation rejects late requests and switching models clears evidence", async (t) => {
+  const pending = await chat(t);
+  const late = prepare(pending);
+  editQuestion("And tomorrow?");
+  assert.ok(late.options.signal.aborted);
+  await reply(late, plan);
+  assert.equal($("#ask").hidden, true);
+  await reply(prepare(pending, "preview-turn", "And tomorrow?"), {
+    ...plan,
+    omitted: ["overlap"],
+    evidence: [...plan.evidence, { ...row, id: "extra" }],
+  });
+  assert.match($("#turn-budget").textContent, /Excerpts omitted · 1/);
+  await reply(ask(pending), completed);
+  assert.equal($("#chat-evidence button[data-id=extra]"), null);
+  $("#chat-evidence button").click();
+  await reply(
+    request(pending, "chat/citation", { turn: plan.turn, id: row.id }),
+    {},
+    409,
+  );
+  assert.match($("#chat-status").textContent, /changed/i);
+  assert.equal($("#answer").textContent, "");
+  await reply(choose(pending, null, 2), {});
+  assert.equal($("#question").value, "");
+  assert.equal($("#chat").hidden, true);
+});
+test("Revoked session clears simultaneous chat and search", async (t) => {
+  const pending = await chat(t);
+  const req = search(pending);
+  await reply(prepare(pending), {}, 403);
+  assert.ok(req.options.signal.aborted);
+  assert.equal($("#chat").hidden, true);
+  assert.equal($("#question").value, "");
+  assert.match($("#status").textContent, /expired/i);
+});
+test("Choosing the local model before indexing still requires a fresh active file", async (t) => {
+  const pending = await setup(t);
+  await reply(pair(pending), {
+    csrf: "nonce",
+    expiresIn: 900,
+    sources: true,
+    generator,
+  });
+  await reply(choose(pending, generator.id, 1), {});
+  assert.equal($("#chat").hidden, true);
+  await showPreview(pending);
+  assert.equal($("#chat").hidden, true);
+  await reply(confirm(pending), indexed);
+  assert.equal($("#chat").hidden, false);
+  assert.equal($("#chat-file").options.length, 3);
+  assert.equal($("#chat-file").value, "");
+  await showPreview(pending);
+  assert.equal($("#chat").hidden, true);
+  assert.equal($("#chat-file").options.length, 1);
+});
+
+test("Repeating citation checks only displays the latest response", async (t) => {
+  const pending = await chat(t);
+  await reply(prepare(pending), plan);
+  await reply(ask(pending), completed);
+  const checkCitation = () => {
+    $("#chat-evidence button").click();
+    return request(pending, "chat/citation", { turn: plan.turn, id: row.id });
+  };
+  await reply(checkCitation(), citation);
+  const late = checkCitation();
+  assert.equal($("#chat-citation"), null);
+  await reply(checkCitation(), citation);
+  assert.ok(late.options.signal.aborted);
+  await reply(late, { ...citation, text: "late" });
+  assert.doesNotMatch($("#chat-citation").textContent, /late/);
+  $("#dismiss-chat").click();
+  assert.equal(document.activeElement, $("#chat-evidence button"));
+});
+
+test("Index completion during a model update waits for confirmation", async (t) => {
+  const pending = await setup(t);
+  await reply(pair(pending), {
+    csrf: "nonce",
+    expiresIn: 900,
+    sources: true,
+    generator,
+  });
+  await showPreview(pending);
+  const choice = choose(pending, generator.id, 1);
+  await reply(confirm(pending), indexed);
+  assert.equal($("#chat").hidden, true);
+  await reply(choice, {});
+  assert.equal($("#chat").hidden, false);
+});

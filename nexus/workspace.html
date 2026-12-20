@@ -92,8 +92,9 @@
             <dd id="model-limits"></dd>
           </dl>
           <p>
-            Free, on this device. No sign-in. Only the test prompt below goes to
-            llama.cpp. No files or searches are sent.
+            Test connection sends only the prompt below to llama.cpp on this
+            device. No sign-in or charges. Ask sends reviewed excerpts
+            separately.
           </p>
           <p id="model-prompt"></p>
           <div class="actions">
@@ -128,6 +129,47 @@
           <ul></ul>
         </details>
       </section>
+      <form id="chat" hidden autocomplete="off" aria-labelledby="chat-heading">
+        <h2 id="chat-heading">Ask about a file</h2>
+        <p id="chat-model"></p>
+        <label for="chat-file">Indexed file</label>
+        <select id="chat-file" required>
+          <option value="">Choose a file</option>
+        </select>
+        <label for="question">Question</label>
+        <input
+          id="question"
+          placeholder="Ask a question or follow up"
+          maxlength="500"
+          required
+          spellcheck="false"
+          aria-describedby="turn-help"
+        />
+        <p id="turn-help">
+          Preview stays in the workspace. Ask sends your question, selected
+          excerpts and relevant history to the local model.
+        </p>
+        <section id="turn" hidden aria-labelledby="turn-heading">
+          <h3 id="turn-heading">This turn</h3>
+          <p id="turn-budget"></p>
+          <details id="disclosure">
+            <summary>Review the exact request</summary>
+            <pre id="turn-request" tabindex="0"></pre>
+          </details>
+        </section>
+        <div class="actions">
+          <button id="preview-turn" type="submit" class="primary">
+            Preview
+          </button>
+          <button id="ask" type="button" class="primary" hidden>Ask</button>
+          <button id="stop-turn" type="button" hidden>Stop</button>
+          <button id="retry" type="button" hidden>Retry</button>
+        </div>
+        <p id="chat-status" role="status"></p>
+        <div id="answer" aria-live="polite"></div>
+        <div id="chat-evidence"></div>
+        <p id="chat-usage"></p>
+      </form>
       <form id="find" hidden autocomplete="off">
         <label for="query">Search by keyword</label>
         <div class="row">

@@ -353,3 +353,79 @@ main:has(#sources:not([hidden])) {
     flex: 1 1 auto;
   }
 }
+
+#chat {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  border-top: 3px solid #6137ce;
+}
+#chat h2 {
+  font-size: 21px;
+  color: #201e33;
+}
+#chat label {
+  display: block;
+  margin: 16px 0 6px;
+  font-size: 15px;
+}
+#chat-file,
+#question {
+  width: 100%;
+  font-size: 16px;
+}
+#chat p {
+  max-width: none;
+  margin-top: 8px;
+}
+#chat .actions {
+  margin-top: 16px;
+}
+#turn {
+  background: #f4f2fc;
+  padding: 16px;
+  margin-top: 16px;
+  border-radius: 12px;
+}
+#disclosure summary {
+  cursor: pointer;
+  color: #5231ab;
+  font-weight: 600;
+  padding-block: 10px;
+}
+#turn-request {
+  font:
+    13px/1.55 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  margin: 4px 0;
+}
+#answer:not(:empty) {
+  color: #11563e;
+  background: #eaf8f2;
+  padding: 16px;
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 12px;
+  white-space: pre-wrap;
+}
+#chat-status {
+  color: #5630bd;
+  font-weight: 600;
+}
+#chat-evidence button {
+  margin: 8px 6px 0 0;
+  text-align: left;
+  max-width: 100%;
+}
+#chat-evidence pre {
+  margin-bottom: 0;
+}
+#chat-usage span {
+  display: block;
+}
+#chat-citation {
+  border-top: 1px solid #deddeb;
+  padding-top: 16px;
+  margin-top: 16px;
+}
