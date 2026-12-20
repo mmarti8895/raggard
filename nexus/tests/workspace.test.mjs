@@ -721,3 +721,100 @@ test("Index completion during a model update waits for confirmation", async (t) 
   await reply(choice, {});
   assert.equal($("#chat").hidden, false);
 });
+function selectChatFile(selector, value) {
+  const select = $(selector);
+  assert.ok(select, "second file selection is available");
+  select.value = value;
+  select.dispatchEvent(new window.Event("change"));
+}
+test("Joint chat discloses both selected files and checks both citations before a follow-up", async (t) => {
+  const pending = await chat(t);
+  const second = $("#chat-second");
+  assert.equal(second?.value, "", "second file must be optional");
+  assert.equal(second.closest("[hidden]"), null);
+  assert.match(second.labels[0].textContent, /folder/i);
+  assert.deepEqual(
+    Array.from(second.options, (option) => option.value),
+    ["", "notes"],
+  );
+  selectChatFile("#chat-second", "notes");
+  const note = {
+    ...row,
+    id: "two",
+    text: "Orchid grows in April.",
+    kind: "folder",
+    rootLabel: "docs",
+    path: "<img>/README.md",
+  };
+  const joint = { ...plan, evidence: [...plan.evidence, note] };
+  const files = ["guide", "notes"];
+  $("#preview-turn").click();
+  await reply(
+    request(pending, "chat/preview", { files, version: 1, question }),
+    joint,
+  );
+  assert.match($("#turn-excerpts").textContent, /book.*docs.*April/);
+  const req = ask(pending);
+  assert.ok(second.disabled);
+  const answer = row.text + "\n" + note.text;
+  await reply(req, { ...completed, answer, citations: [row.id, note.id] });
+  assert.equal(second.disabled, false);
+  assert.equal($("#answer").textContent, answer);
+  for (const source of joint.evidence) {
+    $("#chat-evidence button[data-id=" + source.id + "]").click();
+    await reply(
+      request(pending, "chat/citation", { turn: plan.turn, id: source.id }),
+      { ...citation, ...source },
+    );
+    assert.ok($("#chat-citation").textContent.includes(source.path));
+  }
+  assert.equal($("#chat img"), null);
+  const follow = "And when does it grow?";
+  editQuestion(follow);
+  $("#preview-turn").click();
+  await reply(
+    request(pending, "chat/preview", { files, version: 1, question: follow }),
+    joint,
+  );
+  selectChatFile("#chat-second", "");
+  assert.ok($("#ask").hidden);
+  assert.equal($("#turn-request").textContent, "");
+  await reply(prepare(pending, "preview-turn", follow), plan);
+});
+test("Joint chat resets optional consent when switching primary files and withdrawing a source", async (t) => {
+  const pending = await chat(t);
+  selectChatFile("#chat-second", "notes");
+  selectChatFile("#chat-file", "notes");
+  const second = $("#chat-second");
+  assert.equal(second.value, "");
+  assert.match(second.labels[0].textContent, /Git/);
+  assert.deepEqual(
+    Array.from(second.options, (option) => option.value),
+    ["", "guide"],
+  );
+  selectChatFile("#chat-file", "");
+  assert.ok(second.closest("[hidden]"));
+  selectChatFile("#chat-file", "notes");
+  selectChatFile("#chat-second", "guide");
+  $("#preview-turn").click();
+  const req = request(pending, "chat/preview", {
+    files: ["notes", "guide"],
+    version: 1,
+    question,
+  });
+  $("#files button[data-id=guide]").click();
+  assert.ok(req.options.signal.aborted);
+  await reply(request(pending, "withdraw", { id: "guide" }), {
+    ...indexed,
+    files: [indexed.files[1]],
+    indexed: 1,
+  });
+  await reply(req, plan);
+  assert.ok($("#ask").hidden);
+  assert.equal($("#turn-request").textContent, "");
+  assert.equal($("#chat-file").value, "");
+  selectChatFile("#chat-file", "notes");
+  assert.ok(second.closest("[hidden]"));
+  assert.equal(second.options.length, 1);
+  assert.doesNotMatch($("#chat").textContent, /book/);
+});
