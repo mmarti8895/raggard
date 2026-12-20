@@ -1,0 +1,151 @@
+{
+  "profile": "Raggard synthetic engineering notes v1. Development only. One query per case per run. Three excerpts, no generation, zero provider calls. Snapshot versions derived from source contents. Explicit grant per case.",
+  "sources": {
+    "guide": {
+      "kind": "git",
+      "text": "Repository operations\nOrchid uses the basalt queue.\nThe flush_cache_v2 routine clears derived entries.\nBuild the search catalog in the staging directory."
+    },
+    "runbook": {
+      "kind": "folder",
+      "text": "Équipe 📎\nThe basalt queue drains every seven minutes.\nOn failure the scheduling service sends an alert."
+    },
+    "fleet": {
+      "kind": "folder",
+      "text": "Car.\nA delivery vehicle is available at noon."
+    },
+    "private": {
+      "kind": "git",
+      "text": "Restricted inventory\nOrchid permit ZINC482 is restricted."
+    },
+    "old": {
+      "kind": "folder",
+      "text": "The cutover window starts Monday."
+    },
+    "new": {
+      "kind": "folder",
+      "text": "The cutover window starts Wednesday."
+    }
+  },
+  "cases": [
+    {
+      "id": "identifier",
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "query": "flush_cache_v2",
+      "expected": [
+        "guide:3"
+      ]
+    },
+    {
+      "id": "ops",
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "query": "staging directory",
+      "expected": [
+        "guide:4"
+      ]
+    },
+    {
+      "id": "unicode",
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "query": "queue drains",
+      "expected": [
+        "runbook:2"
+      ]
+    },
+    {
+      "id": "synonym",
+      "allowed": [
+        "fleet",
+        "guide"
+      ],
+      "query": "automobile",
+      "expected": [
+        "fleet:1"
+      ]
+    },
+    {
+      "id": "two_sources",
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "query": "Orchid basalt queue drains",
+      "expected": [
+        "guide:2",
+        "runbook:2"
+      ]
+    },
+    {
+      "id": "unknown",
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "query": "zirconium",
+      "expected": []
+    },
+    {
+      "id": "permitted",
+      "allowed": [
+        "private",
+        "guide"
+      ],
+      "query": "ZINC482",
+      "expected": [
+        "private:2"
+      ]
+    },
+    {
+      "id": "revoked",
+      "allowed": [
+        "guide"
+      ],
+      "query": "ZINC482",
+      "expected": []
+    },
+    {
+      "id": "withdrawn",
+      "allowed": [],
+      "query": "ZINC482",
+      "expected": []
+    },
+    {
+      "id": "prior",
+      "allowed": [
+        "old",
+        "guide"
+      ],
+      "query": "cutover window",
+      "expected": [
+        "old:1"
+      ]
+    },
+    {
+      "id": "updated",
+      "allowed": [
+        "new",
+        "guide"
+      ],
+      "query": "cutover window",
+      "expected": [
+        "new:1"
+      ]
+    },
+    {
+      "id": "deleted",
+      "allowed": [
+        "guide"
+      ],
+      "query": "cutover window",
+      "expected": []
+    }
+  ]
+}
