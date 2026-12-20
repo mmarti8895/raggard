@@ -3,6 +3,7 @@
 import hashlib
 import json
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, call
 
@@ -27,6 +28,47 @@ def sample(role, spent):
     }
 
 
+class InputReceipt(unittest.TestCase):
+    def test_failed_qualification_inputs(self):
+        root = Path(__file__).resolve().parents[3]
+        run = root / "docs/phase0/execution"
+        receipt = json.loads(
+            (run / "postgres-portability-44/preflight.json").read_bytes()
+        )
+        self.assertEqual(receipt["status"], "blocked_before_setup")
+        host = run / "native-33/host"
+        original = json.loads((host / "inventory.json").read_bytes())["host_elf"]
+        staged = json.loads((host / "replacements.json").read_bytes())[
+            "security_replacements"
+        ]
+        expected = {p: v["sha256"] for p, v in original.items()}
+        replacements = {
+            v["path"].removeprefix("."): v["sha256"]
+            for a in staged
+            for v in a["matches"].values()
+        }
+        observed = receipt["observed_host"]
+        self.assertEqual(set(observed), set(original))
+        self.assertEqual(len(observed), 49)
+        changed = {p: h for p, h in observed.items() if expected[p] != h}
+        self.assertEqual(len(changed), 26)
+        self.assertEqual(changed, replacements)
+        self.assertEqual(receipt["archives_verified"], len(staged))
+        manifest = json.loads(
+            (root / "eval/manifests/postgresql-wsl.json").read_bytes()
+        )
+        self.assertEqual(receipt["lab_files_verified"], len(manifest["files"]))
+        pin = manifest["files"][
+            "evaluation/dependencies/postgres_controls/namespace.py"
+        ]["replace"]["6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"]
+        self.assertEqual(receipt["expected_python"], pin)
+        self.assertEqual(
+            receipt["observed_python"],
+            "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+        )
+        self.assertNotEqual(receipt["observed_python"], pin)
+
+
 class TransferTests(unittest.TestCase):
     def setUp(self):
         self.records = {}
@@ -47,6 +89,12 @@ class TransferTests(unittest.TestCase):
             read_record(self.records, self.key, self.grants)
         with self.assertRaises(PermissionError):
             import_record(self.records, self.key, self.raw, self.grants)
+
+    def test_absent_and_foreign_records_deny_the_same_way(self):
+        import_record(self.records, self.key, self.raw, self.grants)
+        for key in (self.key, ("rg_bravo", "handoff", "010")):
+            with self.assertRaises(PermissionError):
+                read_record(self.records, key, {})
 
     def test_conflicting_restore_never_overwrites(self):
         import_record(self.records, self.key, self.raw, self.grants)
@@ -136,6 +184,17 @@ class AdapterTests(unittest.TestCase):
                     "checkpoint_id": "010",
                 }
             }
+            expected = sample(owner, (21, 42)[i])
+            self.savers[i].put.assert_called_once_with(
+                {"configurable": {"thread_id": owner, "checkpoint_ns": "handoff"}},
+                {
+                    "id": "010",
+                    "channel_values": expected["state"],
+                    "channel_versions": expected["versions"],
+                },
+                {},
+                expected["versions"],
+            )
             self.savers[i].put_writes.assert_called_once_with(
                 query, [("pending", owner + "-proposal")], "review"
             )

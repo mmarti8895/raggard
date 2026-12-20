@@ -5,7 +5,7 @@ import json
 
 
 def _authorize(key, raw, grants):
-    if grants.get(key) != hashlib.sha256(raw).hexdigest():
+    if raw is None or grants.get(key) != hashlib.sha256(raw).hexdigest():
         raise PermissionError("No current grant for this checkpoint")
 
 
@@ -19,7 +19,7 @@ def import_record(records, key, raw, grants):
 
 
 def read_record(records, key, grants):
-    raw = records[key]
+    raw = records.get(key)
     _authorize(key, raw, grants)
     return json.loads(raw)
 
