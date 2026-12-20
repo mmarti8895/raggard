@@ -1,5 +1,11 @@
 # Execution evidence by requirement
 
+## Dependency evidence 55 through 57, December 20
+
+CORE-009, CORE-011, CORE-012 and HUB-024. [Task 4.2](../../openspec/changes/rg-p0-deps/tasks.md) remains partial. [Handoff-55](../phase0/execution/postgres-handoff-55/REPORT.md) bound the reviewer to a SCRAM connection and checked decision replay, usage, audit failure and rollback. [Cutover-56](../phase0/execution/postgres-cutover-56/REPORT.md) joined the locked graph with the PostgreSQL saver and an independent SQL reader. [Switch-57](../phase0/execution/postgres-switch-57/REPORT.md) records two observed waits and the combined reproduction commands. The 36 affected offline tests covered 154 statements and 16 branches in three changed Python files with no misses. Scoped mypy, Ruff and formatting passed. Independent review added the unmatched dispatch check, strict receipt types and a separate inventory for three graph wheels. See the [decision trail](../phase0/execution/qualification-55-57.tsv) for the remaining limits.
+
+Strict change and repository validation passed. On Windows the direct planning command encountered the system code page, then CRLF-sensitive PRD hashes in UTF-8 mode. The documented `python -I -B scripts/sandbox.py` used the canonical LF representation and passed all nine negative controls and the 178-requirement, 60-task mapping. Neither PRD changed.
+
 ## Dependency evidence 48 through 54, December 20
 
 CORE-009, CORE-011, CORE-012 and HUB-024. The [decision trail](../phase0/execution/qualification-48-54.tsv) and [execution state](../../tasks/STATUS.md) record partial evidence under RG-P0-DEPS. No production gate changed.

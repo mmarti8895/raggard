@@ -1,5 +1,15 @@
 # Raggard execution status
 
+## December 20, 2026. Paused workflow transfer
+
+[rg-p0-deps](../openspec/changes/rg-p0-deps/tasks.md) remains at **7/17**. New partial evidence for 4.2 is in the [decision trail](../docs/phase0/execution/qualification-55-57.tsv). Preserve all three observations and the previous 38-wheel proof. The extra three wheels came from the existing locked evaluation cache.
+
+- [Handoff-55](../docs/phase0/execution/postgres-handoff-55/REPORT.md) authenticated the synthetic reviewer, replayed one receipt and rolled back two failed completions. Preserve the seven imported reserved units per owner because they have no dispatch IDs.
+- [Cutover-56](../docs/phase0/execution/postgres-cutover-56/REPORT.md) recovered two paused LangGraph threads through the PostgreSQL saver after restart. One transfer committed. The other rolled back and resumed in the original graph.
+- [Switch-57](../docs/phase0/execution/postgres-switch-57/REPORT.md) observed both lock orders. A waiting worker lost access after transfer. A waiting mover rejected a changed checkpoint after resume. All 36 affected offline checks passed.
+
+The next 4.2 acceptance decision needs actual versioned replacement targets and a contract for pending writes, policy replay and recovery across controller failures. The experiment used a known portable document, one outstanding dispatch and cooperating controllers. It leaves arbitrary graph conversion, same-ID edits, multi-level ledgers and other parents unqualified. The remaining external prerequisites below still apply. No local UI work was eligible. No downstream gate changed.
+
 ## December 20, 2026. Runtime inventory, recovery and interrupted workflows
 
 Resume [rg-p0-deps](../openspec/changes/rg-p0-deps/tasks.md) at **7/17**. Of 60 backlog tasks, 12 are done or verified and 48 are blocked. Only RG-P0-DEPS has no blocked predecessor. The [decision trail](../docs/phase0/execution/qualification-48-54.tsv) and [test evidence](../docs/traceability/execution-evidence.md) distinguish the verified experiments from acceptance. Preserve the completed 40/40 local workspace tasks. No UI, application API or deployment changed.

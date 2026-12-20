@@ -335,6 +335,12 @@ python -B -m unittest evaluation.dependencies.test_migration_routes evaluation.d
 
 The [asset inventory](docs/phase0/execution/assets-49/REPORT.md) links the selected files to [embedding provenance](docs/phase0/execution/assets-49a/REPORT.md) and [local runtime versions](docs/phase0/execution/assets-49b/REPORT.md). The [MCP test](docs/phase0/execution/mcp-48/REPORT.md) checks whether an authorized read stops working when permission is withdrawn. The [recovery test](docs/phase0/execution/postgres-recovery-50/REPORT.md) checks that a replacement worker can finish a saved job after a database restart while the old worker cannot. The [overlap test](docs/phase0/execution/postgres-contention-51/REPORT.md) checks what happens when two approvals arrive together. The [schema check](docs/phase0/execution/schema-52/REPORT.md) confirms that different readers agree on the same document. The [dependency table](docs/phase0/execution/migration-53/REPORT.md) shows which packages need retesting together. The [workflow test](docs/phase0/execution/workflow-54/REPORT.md) pauses for a decision and checks permission again before returning a result.
 
+To check the saved [approval and budget handoff](docs/phase0/execution/postgres-handoff-55/REPORT.md), [graph transfer and rollback](docs/phase0/execution/postgres-cutover-56/REPORT.md) and [competing resume requests](docs/phase0/execution/postgres-switch-57/REPORT.md), run the command below. It checks whether a paused job stayed with one reader and kept its budget when two operations competed.
+
+```powershell
+python -B -m unittest evaluation.dependencies.postgres_controls.test_handoff evaluation.dependencies.postgres_controls.test_cutover evaluation.dependencies.postgres_controls.test_switch
+```
+
 Live tests require their separate isolated environments. These results apply to local evaluation only.
 
 ## Run the planning sandbox on Windows
