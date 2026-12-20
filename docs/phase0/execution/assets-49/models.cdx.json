@@ -1,0 +1,303 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "properties": [
+      {
+        "name": "raggard:scope",
+        "value": "local evaluation only"
+      },
+      {
+        "name": "raggard:qualification",
+        "value": "withheld"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "llama-b13368-bin-ubuntu-x64.tar.gz",
+      "name": "llama-b13368-bin-ubuntu-x64.tar.gz",
+      "version": "b13368",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:bytes",
+          "value": "24501903"
+        },
+        {
+          "name": "raggard:notice-sha256",
+          "value": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        },
+        {
+          "name": "raggard:llama-server-sha256",
+          "value": "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "name": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "version": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:bytes",
+          "value": "491400032"
+        },
+        {
+          "name": "raggard:notice-sha256",
+          "value": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "libgomp1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "name": "libgomp1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cfbb598141bdb90dfb7a76bd15de5c8997d555a77bee979fb3c3081d945c27d4"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/libgomp1_14.2.0-4ubuntu2~24.04.2_amd64.deb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:bytes",
+          "value": "147836"
+        },
+        {
+          "name": "raggard:notice-provider",
+          "value": "gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb"
+        },
+        {
+          "name": "raggard:libgomp.so.1.0.0-sha256",
+          "value": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later WITH GCC-exception-3.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "name": "gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "version": "14.2.0-4ubuntu2~24.04.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "321fb3847214e0995bd59b833993bc6295cf9c9019eaeb09d31b540e12c7c69a"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:bytes",
+          "value": "51148"
+        },
+        {
+          "name": "raggard:notice-sha256",
+          "value": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+        }
+      ]
+    },
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model.safetensors",
+      "name": "model.safetensors",
+      "version": "bf8b056651a2c21b8d2565580b8569da283cab23",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/model.safetensors"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:bytes",
+          "value": "30236760"
+        },
+        {
+          "name": "raggard:license-source",
+          "value": "model card only"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "tokenizer.json",
+      "name": "tokenizer.json",
+      "version": "bf8b056651a2c21b8d2565580b8569da283cab23",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/tokenizer.json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:bytes",
+          "value": "683666"
+        },
+        {
+          "name": "raggard:license-source",
+          "value": "model card only"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "tokenizer_config.json",
+      "name": "tokenizer_config.json",
+      "version": "bf8b056651a2c21b8d2565580b8569da283cab23",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6725995e3ab3039857ff5bd99178a7cdf42863abb04449e7bb31feb1f55fe567"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://huggingface.co/minishlab/potion-base-8M/resolve/bf8b056651a2c21b8d2565580b8569da283cab23/tokenizer_config.json"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:bytes",
+          "value": "1431"
+        },
+        {
+          "name": "raggard:license-source",
+          "value": "model card only"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "@huggingface/tokenizers",
+      "name": "@huggingface/tokenizers",
+      "version": "0.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "2e274c1ded45a5c4981f8bdc4a35e8a1d6b7e290b433c9b58260cebfb4908ba22ffa26f5cd7ec9dec1c1082f7fdc53c2927da4d5be79167795a8c471aebf7da6"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@huggingface/tokenizers/-/tokenizers-0.2.0.tgz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:bytes",
+          "value": "87011"
+        },
+        {
+          "name": "raggard:notice-sha256",
+          "value": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "aggregate": "incomplete"
+    }
+  ]
+}
