@@ -67,3 +67,23 @@ Pop-Location
 ~~~
 
 Configuration validation exited 0 and listed contracts, nexus and postgres. No daemon, host profile or image cache was needed.
+
+## Staged interface verification
+
+The lead replayed [the browser suite](../../../../nexus/tests/browser.mjs) against the staged server under local Node with a random loopback port. All three layouts passed on December 20. The eight views per layout passed the configured axe and horizontal overflow checks. The closed and expanded turn budget are preserved below. This tests the files in the bundle. It omits container startup and the separately verified database journey.
+
+| Layout | Initial view | Turn budget |
+|---|---|---|
+| Desktop | [Ask](browser/desktop-ask.png) | [Expanded](browser/desktop-budget.png) |
+| Tablet | [Ask](browser/tablet-ask.png) | [Expanded](browser/tablet-budget.png) |
+| Phone | [Ask](browser/mobile-ask.png) | [Expanded](browser/mobile-budget.png) |
+
+After staging, run from the repository root with the locked Nexus development dependencies and Chromium installed.
+
+~~~powershell
+$env:STAGE=$stage
+Set-Location nexus
+$driver=(Get-Content tests/browser.mjs -Raw -Encoding utf8).Replace('import { createServer } from "../server.mjs";','import { pathToFileURL } from "node:url";const {createServer}=await import(pathToFileURL(process.env.STAGE+"/nexus/server.mjs"));').Replace('"screenshots/"','"screenshots/composed-2517/"')
+$OutputEncoding=[System.Text.UTF8Encoding]::new($false)
+$driver | node --input-type=module -
+~~~
