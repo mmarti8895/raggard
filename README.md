@@ -18,6 +18,22 @@ The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) st
 - [Check the query and citation contracts](openspec/changes/rg-p0-foundation/query.md) locally with `$env:PYTHONPATH='src'` and `python3.12.exe -B -m unittest discover -s tests/contracts`. Run `python3.12.exe -B -m raggard.contracts.export --check` in that shell to detect [private schema drift](openspec/changes/rg-p0-foundation/export.md). The [workflow experiment](docs/phase0/runtime-results/REPORT.md) uses a separate pinned lab.
 - Test the saved schemas against the example question, incorrect requests and a revoked citation. With Python 3.12 and uv 0.11.2, run `uv sync --frozen --extra qualification` from the checkout root, then `uv run --no-sync pytest -q`. This creates a separate development environment in `.venv`. Run `uv build --wheel` to package the contracts. [Verification details](openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) explain what the runtime still checks.
 
+### Check a v1 request without sending it
+
+Use PowerShell from the repository root with Python 3.12 and uv 0.11.2. The `qualification` extra supplies the optional validator and local token verification libraries. The base package alone supports only the private checks.
+
+~~~powershell
+uv sync --frozen --extra qualification
+'{"query":"Where is token redaction implemented?","source_ids":["repo-123"]}' | uv run --no-sync raggard-contract query
+'{"version":"1.2.0","input":{"event_id":"evt-123"}}' | uv run --no-sync raggard-contract node run --resource security.threat-analysis
+~~~
+
+Exit 0 reports the matching operation and route. Local validation commands such as `eval` and `workflow validate` have no route. Use `ingest` for a sync request, `doctor` for readiness, and `resource reauth` with `--resource` and `--expected-revision` for a credential reference change. Exit 2 means invalid input. This checks the [candidate interface](docs/contracts/README.md) without dispatching work. Use the Nexus commands below for a live search.
+
+- [Stage the Compose candidate](docs/phase0/execution/distribution/REPORT.md) to inspect pinned service definitions and files. The [layer inventory](docs/phase0/execution/layers/REPORT.md) covers the downloaded image bytes. Container startup and redistribution remain pending.
+- [Review the synthetic evaluation cases](docs/phase0/execution/labels/README.md) and [30-question worksheet](docs/phase0/execution/labels/review.json). Two people should review independently before comparing labels.
+- [Inspect the recovery test](docs/phase0/execution/recovery/REPORT.md) to see how a paused workflow retains its budget through a PostgreSQL restart.
+
 ## Run Raggard Nexus
 
 Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.

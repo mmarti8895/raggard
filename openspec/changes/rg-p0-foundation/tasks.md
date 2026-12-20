@@ -8,6 +8,6 @@
 
 These steps follow 1.1 and 1.2. They cannot promote 1.3 on their own. Use the parent requirements and record commands in qualification.md.
 
-- [ ] 2.1 Pin a Python 3.12 development lock and exercise frozen installation, build, lint, type, schema and test stages locally. Prepare least-privilege CI.
-- [ ] 2.2 Generate bounded v1 record schemas, OpenAPI and MCP descriptions from typed interfaces. Verify drift and cross-transport behavior after 2.1.
-- [ ] 2.3 Verify local issuer-bound API identity with synthetic access tokens, separate permissions, expiry and rotation. Keep browser sessions isolated.
+- [x] 2.1 Pin a Python 3.12 development lock and exercise frozen installation, build, lint, type, schema and test stages locally. Prepare least-privilege CI.
+- [x] 2.2 Generate bounded v1 record schemas, OpenAPI and MCP descriptions from typed interfaces. Verify drift and cross-transport behavior after 2.1.
+- [x] 2.3 Verify local issuer-bound API identity with synthetic access tokens, separate permissions, expiry and rotation. Keep browser sessions isolated.

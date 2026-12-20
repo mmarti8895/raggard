@@ -21,7 +21,7 @@ All services use pinned linux/amd64 references, no automatic pulls, a read-only 
 
 ## Provenance and open items
 
-The saved [registry responses](registry/) came from Docker Hub tag lookup and Registry v2 manifests and config blobs for the selected Linux amd64 child digest. GET the tag metadata linked below, then the manifest by digest at `https://registry-1.docker.io/v2/<repository>/manifests/<digest>` with OCI manifest media type, followed by `blobs/<config digest>` in the same repository. The raw manifest and config SHA-256 values matched the tag metadata and manifest descriptor respectively. Each staging run rechecks both. The registry layer descriptors are inventory only. Layer bytes and publisher signatures have not been verified.
+The saved [registry responses](registry/) came from Docker Hub tag lookup and Registry v2 manifests and config blobs for the selected Linux amd64 child digest. GET the tag metadata linked below, then the manifest by digest at `https://registry-1.docker.io/v2/<repository>/manifests/<digest>` with OCI manifest media type, followed by `blobs/<config digest>` in the same repository. The raw manifest and config SHA-256 values matched the tag metadata and manifest descriptor respectively. Each staging run rechecks both. This step collected registry descriptors only. The [subsequent static verification](../layers/REPORT.md) checked layer bytes. Publisher signatures remain open.
 
 | Lookup | Observed config | Layer descriptors |
 | --- | --- | ---: |

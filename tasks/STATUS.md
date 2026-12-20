@@ -2,29 +2,33 @@
 
 ## Parallel Phase 0 work
 
-Active claims, 20 December 2026 at 17:06 EST. Owner selected all eight A choices from the visible list. Keep production gates closed. The lead owns foundation 1.3 (src, tests, build and CI), ADR 0015, review and registers. Independent worktrees own these bounded units under RG-P0-DEPS. Require behavioral tests, coverage, review and a local report before integration.
-
-- 2.4/2.5 and 3.2. Compose candidate, pinned inventory, disposable VM preparation and containment prerequisites in evaluation/dependencies/distribution and docs/phase0/execution/distribution.
-- 4.2. Versioned PostgreSQL handoff with recovery, budget and access verification in evaluation/dependencies/recovery and docs/phase0/execution/recovery.
-- 5.1/5.2. Synthetic evaluation set, offline grading and human review package under evaluation/labels, plus local protocol in docs/phase0/execution/labels. No release scoring.
+On 20 December 2026 the owner selected the eight visible A choices. [ADR 0015](../docs/adr/0015-phase-zero-qualification.md) extends local engineering. The nine new preparation checks below are verified. All worktree claims are released.
 
 The [execution register](../docs/phase0/execution/parallel-tracks.md) and [ADR 0014](../docs/adr/0014-phase-zero-tracks.md) govern local scheduling. The older entries below are historical checkpoints. Their stop instructions for independent local engineering and preliminary measurements were superseded by owner approval. All production gates remain closed.
 
 | OpenSpec change | Verified | Next boundary |
 |---|---:|---|
 | rg-p0-tracks | 2/2 | Local graph checked. Keep all production edges. |
-| rg-p0-foundation | 2/3 | Full contract and transport approval, locked build and CI |
+| rg-p0-foundation | 5/6 | V1 types and local CI stages passed. Pending review of exact lock and CI result on submitted revision. |
 | rg-p0-mixed-retrieval | 3/3 | Explicit ID retrieval and CLI verified with separate grants |
 | rg-p0-local | 4/4 | Disposable synthetic journey verified. Browser and agent grants stay separate. |
 | rg-p0-platform | 1/3 | Qualify candidates, frozen labels and reference inputs before scoring |
 | rg-p0-runtime | 1/3 | Durable transfer and controlled provider comparison |
-| rg-p0-deps | 7/17 | Original ten gates still require their evidence |
+| rg-p0-deps | 13/23 | All six section 7 checks passed. Original ten acceptance items remain open. |
 
 The verified preliminary RG-EVAL-PLATFORM and RG-EVAL-RUNTIME rows cover only task 1.1. The final comparison tasks remain with RG-P0-PLATFORM and RG-P0-RUNTIME. Component checks cannot promote the production foundation.
 
 On 20 December 2026 the approved private PostgreSQL profile completed [RG-DEV-LOCAL 1.4](../openspec/changes/rg-p0-local/journey.md). The five full runs covered three modes and three layouts. Three additional live denials stopped disclosure before model dispatch and cleared stale results. At f5c38bd, [private schema tests](../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) passed 23 contract and four component cases with full statement and branch coverage. The exporter now detects changes to request field names. Foundation 1.3 remains partial. The local graph and all production dependencies are unchanged.
 
-**Resume point** — 20/35 active Phase 0 checklist items verified. Preserve the [qualification boundary](../docs/phase0/execution/parallel-tracks.md#qualification-boundary). For foundation 1.3 the next inputs are the approved public contract set and accepted dependency/build lock for CI. For dependency qualification, start with the exact installer payload, source delivery and image identities. Runtime comparison still needs versioned transfer targets, pending-write and recovery rules, worker clearance and provider decisions. Platform scoring needs completed qualification, reference inputs and human judgments. Do not replay unchanged local journeys or historical qualification work.
+**Resume point**. 29/44 active checklist items verified. The original 20/35 and the nine new preparation checks are counted separately. Do not infer a release gate from the added checks.
+
+- [Foundation](../openspec/changes/rg-p0-foundation/qualification.md) passed local CI commands on Windows and Ubuntu, including 79 tests. The 47 HTTP contract entries and ten tool schemas are proposed operations. Retain 1.3 pending accepted build inputs and CI on the submitted revision. Live backend integration belongs to later tasks. No hosted workflow was triggered.
+- [Compose and live staged browser](../docs/phase0/execution/distribution/REPORT.md) and [25 verified layers](../docs/phase0/execution/layers/REPORT.md) advance 2.4 and 2.5. Finalize the exact installer contents, including non-package artifacts, publisher evidence, source delivery and reviewed notices. No approved engine or container run.
+- [Worker readiness](../docs/phase0/execution/distribution/worker.md) records the signed guest preflight and missing host prerequisites. Keep production workers, caching and recursion off. The access-token verifier still needs approved issuer configuration and ingress integration.
+- [Recovery](../docs/phase0/execution/recovery/REPORT.md) verified a scoped one-way transfer and crash. Preserve unresolved reservations. General joins, multiple ledgers and other version mappings need qualified targets.
+- [Draft labels](../docs/phase0/execution/labels/README.md) need independent human review and fresh private families before scoring. The [alternative protocol](../docs/phase0/execution/labels/protocol.md) preserves reference hardware and thresholds. Hosted inference and sign-in remain on hold. Paid spend remains $0.
+
+Consult the [qualification boundary](../docs/phase0/execution/parallel-tracks.md#qualification-boundary) before resuming. Retain the previous UI and database evidence. Entries below are historical.
 
 ## December 20, 2026. Paused workflow transfer
 

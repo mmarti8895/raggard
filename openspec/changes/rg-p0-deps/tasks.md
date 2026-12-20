@@ -50,3 +50,5 @@ These steps follow 1.1 and 2.1. Use the inherited requirements above. Keep secti
 - [x] 7.3 Exercise the 4.2 versioned handoff and test rollback, replay, access and budget outcomes in isolation.
 - [x] 7.4 Generate a synthetic review package and verify automated grading, disjoint families and human review instructions for 5.1.
 - [x] 7.5 Independently review the alternative local measurement protocol for 5.2 while keeping reference thresholds unchanged.
+
+- [x] 7.6 After 7.1, verify the 25 pinned compressed image layers without execution. Record Debian package identities and inventory limitations for 2.5.

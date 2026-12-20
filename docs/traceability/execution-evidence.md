@@ -2,6 +2,11 @@
 
 [Parallel Phase 0 register](../phase0/execution/parallel-tracks.md) maps local component checks to their original requirements. Production acceptance stays with the original owners. See also the [FR-04, FR-08 and FR-09 mixed-file proof](../../openspec/changes/rg-p0-mixed-retrieval/verification.md).
 
+## ADR 0015 qualification, December 20
+
+- RG-P0-FOUNDATION 2.1 through 2.3 contribute to CORE-001, CORE-002, CORE-004, CORE-023, CORE-028, CORE-029, HUB-001 through HUB-003 and HUB-025. [Frozen local verification](../../openspec/changes/rg-p0-foundation/qualification.md) covers request normalization, v1 schemas and issuer-bound identity. Live service parity remains open.
+- RG-P0-DEPS 7.1 through 7.6 contribute to CORE-009, CORE-011, CORE-012 and HUB-024. [Compose inputs and browser](../phase0/execution/distribution/REPORT.md), [static layers](../phase0/execution/layers/REPORT.md), [worker plan](../phase0/execution/distribution/worker.md) and [workflow recovery](../phase0/execution/recovery/REPORT.md) retain exact scope limits. The [draft labels](../phase0/execution/labels/README.md) and [measurement protocol](../phase0/execution/labels/protocol.md) also support FR-15 and GOV-02. No candidate score, worker admission or release decision.
+
 ## Local journey and schema checks, December 20
 
 - RG-DEV-LOCAL 1.4 contributes to FR-01 through FR-04, FR-08, FR-09, CW-06 through CW-08 and CORE-017. See the [18-step journey](../../openspec/changes/rg-p0-local/journey.md) for source checks, private database access, original citations, separate grants and live browser evidence.
