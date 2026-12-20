@@ -6,6 +6,8 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
+import { chromium } from "playwright";
+import { createWorkspace } from "../connected.mjs";
 import { repository } from "./repository.mjs";
 
 const dir = mkdtempSync(join(tmpdir(), "nexus-parity-"));
@@ -39,6 +41,71 @@ async function verify(path, inputs, onReady) {
     lines.close();
     server.kill();
     await exited;
+  }
+}
+
+async function checkedGitEvidence(path) {
+  const { server, code } = createWorkspace(path);
+  const checked = new Map();
+  let browser;
+  try {
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening", { signal: AbortSignal.timeout(5000) });
+    const origin = "http://127.0.0.1:" + server.address().port;
+    browser = await chromium.launch({ executablePath: process.env.CHROME });
+    const page = await browser.newPage();
+    page.setDefaultTimeout(10000);
+    const status = (hasText) => page.locator("#status", { hasText }).waitFor();
+    await page.goto(origin);
+    await page.evaluate((value) => {
+      document.getElementById("code").value = value;
+    }, code);
+    await page.click("#connect");
+    await status("Connected");
+    for (const query of ["orchid", "zinnia"]) {
+      await page.fill("#query", query);
+      const search = page.waitForResponse(origin + "/workspace/search");
+      await page.press("#query", "Enter");
+      const { evidence } = await (await search).json();
+      await status(evidence.length ? "Matching" : "No matches");
+      const hits = page.locator("#results article");
+      assert.equal(await hits.count(), evidence.length);
+      const rows = [];
+      for (const [index, hit] of evidence.entries()) {
+        const article = hits.nth(index);
+        assert.equal(await article.locator("pre").textContent(), hit.text);
+        const response = page.waitForResponse(origin + "/workspace/citation");
+        await article.getByRole("button").click();
+        const { id, ...row } = await (await response).json();
+        assert.equal(id, hit.id);
+        assert.equal(row.text, hit.text);
+        assert.equal(row.commit, hit.commit);
+        assert.equal(row.line, hit.line);
+        await status("Citation checked");
+        assert.deepEqual(
+          await article.locator("#citation dd").allTextContents(),
+          [
+            row.path,
+            String(row.line),
+            row.start_byte + "–" + row.end_byte + " (end excluded)",
+            row.commit,
+            row.source_sha256,
+          ],
+        );
+        rows.push(row);
+        await page.click("#dismiss");
+      }
+      checked.set(query, rows);
+    }
+    await page.click("#close");
+    await status("Session closed");
+    return checked;
+  } finally {
+    await Promise.all([
+      browser?.close(),
+      new Promise((resolve) => server.close(resolve)),
+    ]);
+    assert.equal(server.listening, false);
   }
 }
 
@@ -245,7 +312,7 @@ try {
     (s) => s.path === "docs/guide-20.md",
   ).id;
   assert.equal(target, all[20]);
-  const browserChecks = new Map();
+  const browserChecks = await checkedGitEvidence(indexed);
   await verify(indexed, {
     browserChecks,
     pin: latest,
@@ -282,10 +349,10 @@ try {
       { query: "orchid", scope: "repository", mode: "invalid", status: 422 },
     ],
   });
-  assert.deepEqual(
-    [...browserChecks.keys()],
-    ["orchid", "zinnia"],
-    "expected both shared Git queries to run in Chromium",
+  assert.equal(browserChecks.size, 0, "uncompared browser evidence");
+  console.log(
+    "Chromium agrees on the allowed Git citation and the excluded-only keyword at",
+    latest.commit,
   );
   if (process.argv.includes("--workspace")) await verifyWorkspace();
   if (process.argv.includes("--semantic")) {
@@ -555,6 +622,7 @@ for request in json.load(sys.stdin):
           ),
           "browser citation mismatch for " + query,
         );
+        browserChecks.delete(query);
       }
     } else {
       assert.equal(result.isError, true);
