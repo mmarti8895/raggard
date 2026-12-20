@@ -49,9 +49,10 @@ async function start(t, options) {
     const cookie = response.headers.get("set-cookie");
     assert.match(cookie, /HttpOnly.*SameSite=Strict/);
     headers.cookie = cookie.split(";")[0];
-    const { csrf, expiresIn } = await response.json();
+    const { csrf, expiresIn, generator } = await response.json();
     assert.equal(expiresIn, 900);
     headers["x-workspace-csrf"] = csrf;
+    return generator;
   }
   return { connect, post, path, pin, code, origin };
 }
@@ -293,4 +294,56 @@ test("deadline cancels a slow lookup and a later query can retry", async (t) => 
   assert.equal((await pending).status, 503);
   t.mock.timers.reset();
   assert.equal((await post("search", terms)).status, 200);
+});
+
+const model = "qwen2.5-0.5b-instruct-q4_k_m";
+const selection = { model, version: 1 };
+
+test("the operator enables a fixed local model and only its synthetic prompt", async (t) => {
+  const { connect, post } = await start(t, {
+    generatorPort: "18181",
+    generate: async () => "Blue.",
+  });
+  const descriptor = await connect();
+  assert.equal(descriptor?.id, model);
+  assert.equal(descriptor.endpoint, "http://127.0.0.1:18181");
+  assert.equal((await post("model", selection)).status, 200);
+  assert.deepEqual(await (await post("model/test", { version: 1 })).json(), {
+    text: "Blue.",
+  });
+});
+
+test("a model failure leaves authorized keyword search usable", async (t) => {
+  const { connect, post } = await start(t, {
+    generatorPort: "18181",
+    generate: async () => {
+      throw Error("unavailable");
+    },
+  });
+  await connect();
+  await post("model", selection);
+  assert.equal((await post("model/test", { version: 1 })).status, 503);
+  assert.equal(
+    (await (await post("search", terms)).json()).evidence[0].line,
+    2,
+  );
+});
+
+test("disconnect interrupts a test and rejects later attempts on the stale selection", async (t) => {
+  const started = Promise.withResolvers();
+  const { connect, post } = await start(t, {
+    generatorPort: "18181",
+    generate: async (_, signal) => {
+      started.resolve();
+      await once(signal, "abort");
+      return "late";
+    },
+  });
+  await connect();
+  assert.equal((await post("model", selection)).status, 200);
+  const result = post("model/test", { version: 1 });
+  await started.promise;
+  assert.equal((await post("model", { model: null, version: 2 })).status, 200);
+  assert.equal((await result).status, 409);
+  assert.equal((await post("model/test", { version: 1 })).status, 409);
 });

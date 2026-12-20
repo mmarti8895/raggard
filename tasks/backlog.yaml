@@ -3599,12 +3599,12 @@
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser"
       ],
-      "verification_status": "Bridge verified. Obtain owner approval for the specific local generative runtime, model, license, adapter contract and any download or dependency first. Keep live acceptance pending until available.",
+      "verification_status": "Bridge verified. Owner approved portable llama.cpp and Qwen2.5-0.5B-Instruct Q4_K_M for a synthetic local connection test. Keep live acceptance pending until available.",
       "specialization": "backend",
       "completion_evidence": [
         "openspec/changes/nexus-cw-models/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "awaiting_approval",
+      "status": "in_progress",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
