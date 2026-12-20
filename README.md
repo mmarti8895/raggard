@@ -85,10 +85,14 @@ try { node nexus/connect.mjs $grant } finally { Remove-Item Env:RAGGARD_LLAMA_PO
 ```
 
 1. Pair at the printed address. Choose **Preview sources**, review the file, then **Index files**. In **Settings · Models** select local Qwen.
-2. Under **Ask about a file**, choose README.md. Ask “When does Orchid ship?” and choose **Preview**. Check the excerpts, context meter and **Review the exact request**. Preview sends nothing to Qwen.
+2. Under **Ask about your files**, choose README.md. Ask “When does Orchid ship?” and choose **Preview**. Check the excerpts, context meter and **Review the exact request**. Preview sends nothing to Qwen.
 3. Choose **Ask**. Open the line 2 citation to check Friday against the file. Follow up with “Which train does Orchid use?” and preview again. Check the blue train on line 3.
 4. **Stop** discards the pending reply. **Retry** prepares another preview. If the model stops, search results remain available. [See limits and recovery](nexus/README.md#local-chat).
 5. Choose **Close session**, stop both processes with Ctrl+C and remove the temporary grant with `Remove-Item -LiteralPath $grant`. The example folder remains at `$folder`.
+
+### Ask about a Git checkout and a folder together
+
+Try the [two-source demo](nexus/README.md#first-session-with-two-sources) with disposable release notes. For your own reviewed files, use the [two-root grant](#search-a-folder-or-a-whole-git-checkout) with the local model command below. Choose a file, then add one from the other source. Preview checks that a matching line from each fits. Only **Ask** sends the reviewed messages to local Qwen. Check both citations. The second file is optional.
 
 ### Test a local chat model
 
