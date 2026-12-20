@@ -2,7 +2,7 @@
 
 ## Parallel Phase 0 work
 
-RG-DEV-TRACKS passed its 13 checks and independent review. Codex owns RG-DEV-LOCAL, RG-EVAL-PLATFORM and RG-EVAL-RUNTIME in separate worktrees. See the [scope and evidence register](../docs/phase0/execution/parallel-tracks.md). Production approval remains closed.
+RG-DEV-TRACKS passed its 13 checks and independent review. Codex owns RG-DEV-LOCAL, RG-EVAL-PLATFORM and RG-EVAL-RUNTIME in separate worktrees. See the [scope and evidence register](../docs/phase0/execution/parallel-tracks.md). The lead owns the isolated RG-P0-FOUNDATION component with a separate contract test worktree. Production approval remains closed.
 
 ## December 20, 2026. Paused workflow transfer
 
