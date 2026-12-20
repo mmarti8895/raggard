@@ -1,0 +1,188 @@
+{
+  "versions": {
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5"
+  },
+  "schema": {
+    "$defs": {
+      "Notes": {
+        "additionalProperties": false,
+        "properties": {
+          "a/b~c": {
+            "items": {
+              "type": "string"
+            },
+            "title": "A/B~C",
+            "type": "array"
+          }
+        },
+        "required": [
+          "a/b~c"
+        ],
+        "title": "Notes",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "notes": {
+        "$ref": "#/$defs/Notes"
+      },
+      "owner": {
+        "title": "Owner",
+        "type": "string"
+      },
+      "revision": {
+        "title": "Revision",
+        "type": "string"
+      },
+      "source": {
+        "title": "Source",
+        "type": "string"
+      },
+      "span": {
+        "items": {
+          "type": "integer"
+        },
+        "maxItems": 2,
+        "minItems": 2,
+        "title": "Span",
+        "type": "array"
+      },
+      "text": {
+        "title": "Text",
+        "type": "string"
+      }
+    },
+    "required": [
+      "notes",
+      "owner",
+      "revision",
+      "source",
+      "span",
+      "text"
+    ],
+    "title": "Document",
+    "type": "object"
+  },
+  "cases": [
+    {
+      "roundtrip": "7b226e6f746573223a7b22612f627e63223a5b22636865636b6564222c2263757272656e74225d7d2c226f776e6572223a2272675f616c706861222c227265766973696f6e223a227633222c22736f75726365223a2272675f616c7068612d6775696465222c227370616e223a5b382c32345d2c2274657874223a2252656c656173655c6e436166c3a9206f70656e73206e6f772e5c6e227d",
+      "excerpt": "Café opens now.",
+      "rejections": {
+        "duplicate": [
+          "rejected",
+          "rejected"
+        ],
+        "nested_duplicate": [
+          "rejected",
+          "rejected"
+        ],
+        "unknown": [
+          "rejected",
+          "rejected"
+        ],
+        "alias": [
+          "rejected",
+          "rejected"
+        ],
+        "coercion": [
+          "rejected",
+          "rejected"
+        ],
+        "bool": [
+          "rejected",
+          "rejected"
+        ],
+        "depth": [
+          "rejected",
+          "rejected"
+        ],
+        "remote": [
+          "rejected",
+          "rejected"
+        ],
+        "size": [
+          "rejected",
+          "rejected"
+        ],
+        "ordering": [
+          "rejected",
+          "rejected"
+        ],
+        "span_length": [
+          "rejected",
+          "rejected"
+        ],
+        "wrong_scope": [
+          "rejected",
+          "rejected"
+        ],
+        "revoked": [
+          "rejected",
+          "rejected"
+        ]
+      }
+    },
+    {
+      "roundtrip": "7b226e6f746573223a7b22612f627e63223a5b22636865636b6564222c2263757272656e74225d7d2c226f776e6572223a2272675f627261766f222c227265766973696f6e223a227633222c22736f75726365223a2272675f627261766f2d6775696465222c227370616e223a5b382c32345d2c2274657874223a2252656c656173655c6e436166c3a9206f70656e73206e6f772e5c6e227d",
+      "excerpt": "Café opens now.",
+      "rejections": {
+        "duplicate": [
+          "rejected",
+          "rejected"
+        ],
+        "nested_duplicate": [
+          "rejected",
+          "rejected"
+        ],
+        "unknown": [
+          "rejected",
+          "rejected"
+        ],
+        "alias": [
+          "rejected",
+          "rejected"
+        ],
+        "coercion": [
+          "rejected",
+          "rejected"
+        ],
+        "bool": [
+          "rejected",
+          "rejected"
+        ],
+        "depth": [
+          "rejected",
+          "rejected"
+        ],
+        "remote": [
+          "rejected",
+          "rejected"
+        ],
+        "size": [
+          "rejected",
+          "rejected"
+        ],
+        "ordering": [
+          "rejected",
+          "rejected"
+        ],
+        "span_length": [
+          "rejected",
+          "rejected"
+        ],
+        "wrong_scope": [
+          "rejected",
+          "rejected"
+        ],
+        "revoked": [
+          "rejected",
+          "rejected"
+        ]
+      }
+    }
+  ],
+  "child_sha256": "b29832523b444f21466985236c12446051202359f1de266ea0defb41b376d6bc",
+  "input_sha256": "11b0482a5745467ece58fa0a06acfcd38a86d4a64c1aacb6bda7aa14700a9e46"
+}
