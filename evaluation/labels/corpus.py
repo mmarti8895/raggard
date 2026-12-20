@@ -246,7 +246,9 @@ def build(split):
                 "task": task,
                 "family": family,
                 "question": prompt,
-                "source_ids": sorted(ids),
+                "source_ids": sorted(
+                    ref for ref in ids if sources[ref]["state"] == "active"
+                ),
                 "principal": principal,
                 "tenant": "lab",
                 "as_of": TIME,

@@ -51,6 +51,8 @@ class CorpusTests(unittest.TestCase):
                 self.assertNotIn("answer", c)
                 self.assertEqual(c["budget"]["max_cost_usd"], 0)
                 self.assertTrue(c["source_ids"])
+                for selected in c["source_ids"]:
+                    self.assertEqual(package["sources"][selected]["state"], "active")
                 for ref in package["key"][k]["evidence"]:
                     self.assertIn(ref, c["source_ids"])
                     s = package["sources"][ref]

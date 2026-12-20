@@ -48,5 +48,5 @@ These steps follow 1.1 and 2.1. Use the inherited requirements above. Keep secti
 - [ ] 7.1 Prepare the Compose distribution candidate and inventory exact available inputs for 2.4 and 2.5, with configuration checks and a list of missing artifacts.
 - [ ] 7.2 Prepare and independently review the disposable Linux VM plan for 3.2. Require measured readiness before any execution.
 - [ ] 7.3 Exercise the 4.2 versioned handoff and test rollback, replay, access and budget outcomes in isolation.
-- [ ] 7.4 Generate a synthetic review package and verify automated grading, disjoint families and human review instructions for 5.1.
-- [ ] 7.5 Independently review the alternative local measurement protocol for 5.2 while keeping reference thresholds unchanged.
+- [x] 7.4 Generate a synthetic review package and verify automated grading, disjoint families and human review instructions for 5.1.
+- [x] 7.5 Independently review the alternative local measurement protocol for 5.2 while keeping reference thresholds unchanged.
