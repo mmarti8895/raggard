@@ -5,6 +5,9 @@ description = "Raggard Phase 0 contract qualification"
 requires-python = "==3.12.*"
 dependencies = []
 
+[project.scripts]
+raggard-contract = "raggard.v1.cli:main"
+
 [project.optional-dependencies]
 qualification = ["pydantic==2.14.4", "pyjwt[crypto]==2.15.1", "cryptography==51.0.1"]
 

@@ -8,6 +8,9 @@ on:
       - 'pyproject.toml'
       - 'uv.lock'
       - 'PRD.md'
+      - 'docs/requirements/resource-integration/PRD.md'
+      - 'eval/manifests/development.json'
+      - 'docs/phase0/platform-results/development.json'
       - '.github/workflows/foundation.yml'
 permissions:
   contents: read

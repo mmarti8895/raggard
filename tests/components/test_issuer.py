@@ -15,16 +15,16 @@ def key():
     return generate_private_key(public_exponent=65537, key_size=2048)
 
 
-BASE = dict(
-    iss="https://localhost:8443",
-    aud="https://localhost:8743/v1",
-    sub="synthetic",
-    client_id="client",
-    jti="request1",
-    iat=1800000000,
-    exp=1800000300,
-    scope="context:query",
-)
+BASE = {
+    "iss": "https://localhost:8443",
+    "aud": "https://localhost:8743/v1",
+    "sub": "synthetic",
+    "client_id": "client",
+    "jti": "request1",
+    "iat": 1800000000,
+    "exp": 1800000300,
+    "scope": "context:query",
+}
 
 
 @pytest.fixture(autouse=True)
@@ -84,22 +84,22 @@ def test_rotation_requires_new_key_and_id(key):
 @pytest.mark.parametrize(
     "change",
     [
-        dict(iss="https://other"),
-        dict(aud="other"),
-        dict(aud=[BASE["aud"], "other"]),
-        dict(typ="JWT"),
-        dict(client_id="other"),
-        dict(sub="other"),
-        dict(jti=None),
-        dict(exp=1800000010),
-        dict(exp="1800000300"),
-        dict(nbf=1800000060),
-        dict(iat=1800000200),
-        dict(scope="context:query2"),
-        dict(scope=["context:query"]),
-        dict(exp=1800005000),
-        dict(client_id=[]),
-        dict(jti=""),
+        {"iss": "https://other"},
+        {"aud": "other"},
+        {"aud": [BASE["aud"], "other"]},
+        {"typ": "JWT"},
+        {"client_id": "other"},
+        {"sub": "other"},
+        {"jti": None},
+        {"exp": 1800000010},
+        {"exp": "1800000300"},
+        {"nbf": 1800000060},
+        {"iat": 1800000200},
+        {"scope": "context:query2"},
+        {"scope": ["context:query"]},
+        {"exp": 1800005000},
+        {"client_id": []},
+        {"jti": ""},
     ],
 )
 def test_wrong_binding_shape_or_lifetime(key, change):
@@ -108,7 +108,7 @@ def test_wrong_binding_shape_or_lifetime(key, change):
 
 
 @pytest.mark.parametrize(
-    "change", [dict(issuer="http://localhost"), dict(resource=""), dict(keys={})]
+    "change", [{"issuer": "http://localhost"}, {"resource": ""}, {"keys": {}}]
 )
 def test_missing_trust_configuration(key, change):
     with pytest.raises(ValueError):

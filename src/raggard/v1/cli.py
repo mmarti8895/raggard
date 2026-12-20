@@ -1,0 +1,38 @@
+"""Validate a v1 request from stdin without submitting or echoing it."""
+
+import argparse
+import json
+import sys
+
+from .interfaces import from_cli
+from .operations import OPERATIONS
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", nargs="+")
+    parser.add_argument("--resource")
+    parser.add_argument("--expected-revision")
+    args = parser.parse_args()
+    try:
+        request = from_cli(
+            args.command,
+            sys.stdin.buffer.read(65537),
+            resource=args.resource,
+            revision=args.expected_revision,
+        )
+    except ValueError:
+        print("Invalid request", file=sys.stderr)
+        return 2
+    operation = OPERATIONS[request.operation]
+    print(
+        json.dumps(
+            {
+                "validated": True,
+                "operation": request.operation,
+                "path": operation.path,
+                "method": operation.method,
+            }
+        )
+    )
+    return 0
