@@ -433,7 +433,8 @@
         "docs/phase0/execution/postgres-handoff-55/REPORT.md",
         "docs/phase0/execution/postgres-cutover-56/REPORT.md",
         "docs/phase0/execution/postgres-switch-57/REPORT.md",
-        "docs/phase0/execution/qualification-55-57.tsv"
+        "docs/phase0/execution/qualification-55-57.tsv",
+        "docs/phase0/execution/local-protocol.md"
       ],
       "remaining_work": [
         "WSL-29 passed PGDG 16.16 live and signal checks. Roles-38 verified scoped reads under trusted role selection. Checkpoint-39 verified owner-scoped reconnect and rollback. Callers-40 checked synthetic caller grants and revocation on a shared backend. Cancel-42 verified a clean checkout and sibling read after cancelling a scoped query. Keep 16.15 excluded. Prefer async HNSW per ADR 0010. TLS-43 verified scoped SCRAM and authenticated loopback TLS. Retain direct async-flat exclusion. Product identity, broader recovery and replacement contracts remain separate. Preserve all controls and Budget20 approval. Portability-45 and Document-47 cover two synthetic owners in a separately reviewed profile. Preserve the old pins. Recovery-50 and Contention-51 cover database process restart and fenced publication in a synthetic target. Units 55 through 57 cover one synthetic approval and dispatch, two paused graph owners and cooperative serialization. Qualify the selected replacements across parent contracts, including arbitrary versioned state, concurrent same-ID writes, controller crash recovery, live policy freshness and outstanding usage. Preserve the separate transaction lock for identical concurrent decisions.",
@@ -480,7 +481,7 @@
       "verification_commands": [
         "uv run python -m evaluation.platform_bakeoff --manifest eval/manifests/platforms.json"
       ],
-      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "verification_status": "Matched local retrieval only. The full comparison remains blocked by dependency acceptance, frozen inputs and reference qualification.",
       "specialization": "dependency_evaluator",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -498,6 +499,9 @@
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "blockers": [
         "RG-P0-DEPS incomplete; see docs/phase0/dependency-results/REPORT.md and tasks/STATUS.md."
+      ],
+      "partial_evidence": [
+        "docs/phase0/platform-results/README.md"
       ]
     },
     {
@@ -529,7 +533,7 @@
       "verification_commands": [
         "uv run pytest tests/evaluation/test_runtime_comparison.py"
       ],
-      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "verification_status": "Sequential broker comparison only. Durable checkpoints, provider mediation and deployment containment remain open.",
       "specialization": "context_engineer",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -550,7 +554,8 @@
       ],
       "partial_evidence": [
         "docs/phase0/execution/oauth-03/REPORT.md",
-        "docs/phase0/execution/oauth-04/REPORT.md"
+        "docs/phase0/execution/oauth-04/REPORT.md",
+        "docs/phase0/runtime-results/REPORT.md"
       ]
     },
     {
@@ -633,7 +638,7 @@
         "uv run pytest tests/components/test_foundation.py",
         "uv run python -m raggard.contracts.export --check"
       ],
-      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "verification_status": "Local private query and evidence boundary verified. Full domain, public contract parity, accepted dependencies and CI remain open.",
       "specialization": "architect",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -657,6 +662,11 @@
       "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
       "engineering_dependencies": [
         "RG-GATE-ARCH"
+      ],
+      "engineering_status": "partial",
+      "partial_evidence": [
+        "openspec/changes/rg-p0-foundation/query.md",
+        "openspec/changes/rg-p0-foundation/evidence.md"
       ]
     },
     {
@@ -4034,14 +4044,17 @@
       "verification_commands": [
         "openspec validate rg-p0-local --strict",
         "npm --prefix nexus test",
-        "npm --prefix nexus run browser"
+        "npm --prefix nexus run browser",
+        "npm --prefix nexus run parity",
+        "pwsh -NoProfile -File database/tests/verify.ps1",
+        "pwsh -NoProfile -File database/tests/verify.ps1 -CompareVectors"
       ],
       "specialization": "backend",
       "completion_evidence": [
         "openspec/changes/rg-p0-local/tasks.md",
         "docs/phase0/execution/parallel-tracks.md"
       ],
-      "status": "in_progress",
+      "status": "blocked",
       "phase": "evaluation",
       "priority": "P0",
       "owned_paths": [
@@ -4049,7 +4062,16 @@
         "nexus",
         "database"
       ],
-      "acceptance_stage": "component"
+      "acceptance_stage": "component",
+      "verification_status": "Tasks 1.1 to 1.3 verified. Mixed-source keyword and synthetic pgvector parity contribute to 1.4.",
+      "partial_evidence": [
+        "openspec/changes/rg-p0-local/ranking.md",
+        "docs/phase0/local-storage/README.md",
+        "openspec/changes/rg-p0-local/parity.md"
+      ],
+      "blockers": [
+        "Live browser storage is session-only. The current temporary database accepts synthetic data only. Mixed-mode agent and CLI authorization changes need explicit interface approval."
+      ]
     },
     {
       "id": "RG-EVAL-PLATFORM",
@@ -4080,7 +4102,7 @@
         "openspec/changes/rg-p0-platform/tasks.md",
         "docs/phase0/execution/parallel-tracks.md"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P0",
       "owned_paths": [
@@ -4088,7 +4110,11 @@
         "evaluation/platform_bakeoff/run.mjs",
         "eval/manifests/development.json"
       ],
-      "acceptance_stage": "component"
+      "acceptance_stage": "component",
+      "verification_status": "Verified the preliminary component in 1.1 only. Matched local retrieval only. The full comparison remains blocked by dependency acceptance, frozen inputs and reference qualification.",
+      "actual_evidence": [
+        "docs/phase0/platform-results/README.md"
+      ]
     },
     {
       "id": "RG-EVAL-RUNTIME",
@@ -4114,14 +4140,14 @@
       ],
       "verification_commands": [
         "openspec validate rg-p0-runtime --strict",
-        "See docs/phase0/runtime-results for the pinned isolated command."
+        "Use both PowerShell blocks in docs/phase0/runtime-results/REPRODUCE.md in order with the reviewed WSL profile."
       ],
       "specialization": "context_engineer",
       "completion_evidence": [
         "openspec/changes/rg-p0-runtime/tasks.md",
         "docs/phase0/execution/parallel-tracks.md"
       ],
-      "status": "in_progress",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P0",
       "owned_paths": [
@@ -4129,7 +4155,11 @@
         "evaluation/runtime",
         "tests/evaluation/test_runtime_comparison.py"
       ],
-      "acceptance_stage": "component"
+      "acceptance_stage": "component",
+      "verification_status": "Verified the preliminary component in 1.1 only. Sequential broker comparison only. Durable checkpoints, provider mediation and deployment containment remain open.",
+      "actual_evidence": [
+        "docs/phase0/runtime-results/REPORT.md"
+      ]
     }
   ]
 }

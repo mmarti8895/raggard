@@ -1,6 +1,6 @@
 # Evaluation and comparative RAG strategy
 
-Status: planned, no product measurements. Requirements: core section 11, FR-15, GOV-02 and companion section 11.
+Status: full evaluation pending. The [local retrieval baseline](platform-results/README.md) has separate development measurements. Requirements: core section 11, FR-15, GOV-02 and companion section 11.
 
 ## Corpora and labels
 

@@ -10,6 +10,12 @@ The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) st
 
 [Phase 0 progress](docs/phase0/execution/parallel-tracks.md) separates what you can try locally from what still needs release testing. Run `python -I -B scripts/sandbox.py` on the Windows development host to verify the roadmap and its safeguards.
 
+### Isolated development checks
+
+- [Test the database](docs/phase0/local-storage/README.md) on the prepared WSL host with `pwsh -NoProfile -File database/tests/verify.ps1`. This starts a temporary PostgreSQL and pgvector database, checks who can read each passage, restores a backup and shuts down. Add `-CompareVectors` to compare PostgreSQL and local search on the same synthetic files. The browser still uses its private session index.
+- [Replay the search comparison](docs/phase0/platform-results/README.md) with `node evaluation/platform_bakeoff/run.mjs` after local model setup. This prints per-query measurements for synthetic documents. No account is needed.
+- [Check the query and citation contracts](openspec/changes/rg-p0-foundation/query.md) locally with `$env:PYTHONPATH='src'` and `python3.12.exe -B -m unittest discover -s tests/contracts`. The [workflow experiment](docs/phase0/runtime-results/REPORT.md) uses a separate pinned lab.
+
 ## Run Raggard Nexus
 
 Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.
@@ -69,6 +75,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Select a local checkout with a commit.' }
 $git = @{kind = 'git'; root = $repo; commit = $pin}
 $config = @{roots = @($git, @{kind = 'folder'; root = $folder})}
 ```
+
+For keyword search, leave the default settings in place. For [vector or hybrid search](nexus/README.md#choose-how-the-workspace-searches), install the pinned local embedding model first, then set `$env:RAGGARD_RETRIEVAL = 'hybrid'` or `'vector'` before starting the workspace. To switch back, set it to `'lexical'` and restart.
 
 Git uses the saved commit. Folder edits appear after **Refresh preview** and **Index files**. **Withdraw** removes a file for this session. **Close session** clears the in-memory index. Stop the launcher with Ctrl+C and remove the temporary grant with `Remove-Item -LiteralPath $grant`. Read [limits and recovery](nexus/README.md#source-grants) before using a larger project.
 
