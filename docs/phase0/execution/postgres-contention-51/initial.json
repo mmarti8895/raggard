@@ -1,0 +1,111 @@
+{
+  "blocked": [
+    "identical",
+    "conflict",
+    "claims",
+    "replacement",
+    "withdrawal",
+    "cancellation",
+    "completion"
+  ],
+  "cancellation": [
+    1,
+    0
+  ],
+  "child_sha256": "533b4b67ccd7e5f1d5ae18396081f197a9467f3f0faff7d2dd26d299f2cdc506",
+  "claims": [
+    1,
+    null
+  ],
+  "cleanup": [
+    true
+  ],
+  "client": {
+    "implementation": "python",
+    "libpq": 160016,
+    "loaded_libpq": [
+      "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "langgraph-checkpoint": "4.3.2",
+      "langgraph-checkpoint-postgres": "3.1.3",
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    }
+  },
+  "completion": [
+    1,
+    0
+  ],
+  "conflict": [
+    1,
+    0
+  ],
+  "counts": [
+    2,
+    2
+  ],
+  "identical": [
+    1,
+    0
+  ],
+  "isolation": "read committed",
+  "jobs": [
+    [
+      "rg_alpha",
+      "complete",
+      2
+    ],
+    [
+      "rg_bravo",
+      "cancelled",
+      1
+    ]
+  ],
+  "namespace": {
+    "generated_bootstrap_execution": false,
+    "selection_sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7",
+    "snapshot_members": 1992,
+    "snapshot_sha256": "718e1a0a9ba890983d4cc06c9ac3f4ce309ad7bb8ca953eb7942d2c3fb048af6",
+    "wheel_count": 38,
+    "wheel_payload_members": 1567
+  },
+  "pids": [
+    36
+  ],
+  "preflights": [
+    "driver-pre",
+    "ns-pre",
+    "index-pre"
+  ],
+  "published": [
+    [
+      "rg_alpha",
+      2,
+      "5c249ea4b4a07ea4cb7f834e58974b73479f096e276ad87a1226bd4b44126655"
+    ]
+  ],
+  "replacement": [
+    2,
+    0
+  ],
+  "server": [
+    "160016",
+    null,
+    "raggard_eval",
+    "postgres",
+    "/tmp/raggard-resume-02/pgdg16-namespace-recovery50/data",
+    "55436",
+    "",
+    "off"
+  ],
+  "sql_sha256": "c9bcac3241937d7242fa99be17773a84b65d77f0efc99d76f40b489f6f2e9db7",
+  "started": "2026-12-20T15:51:20.904882+00:00",
+  "stop_modes": [
+    "fast"
+  ],
+  "withdrawal": [
+    1,
+    0
+  ]
+}
