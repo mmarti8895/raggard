@@ -1,0 +1,138 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { generator } from "../agents/generator.mjs";
+import { prepare, answer } from "../agents/turn.mjs";
+
+const config = generator("18181");
+const row = {
+  source_id: "a".repeat(64),
+  source_sha256: "b".repeat(64),
+  git: { path: "README.md", commit: "c".repeat(40) },
+  rootLabel: "1. project",
+  kind: "git",
+  line: 2,
+  start_byte: 11,
+  end_byte: 35,
+  text: "Orchid ships on Friday.",
+};
+const question = "When does Orchid ship?";
+const usage = { prompt_tokens: 120, completion_tokens: 7, total_tokens: 127 };
+function reply(content, counts = usage) {
+  return {
+    choices: [{ message: { role: "assistant", content } }],
+    usage: counts,
+  };
+}
+
+test("the exact outbound request covers current evidence and only authorized history", () => {
+  const plan = prepare(config, question, [row], null);
+  assert.equal(plan.status, "ready");
+  assert.deepEqual(plan.evidence, [
+    {
+      id: "1",
+      text: row.text,
+      line: row.line,
+      path: row.git.path,
+      commit: row.git.commit,
+      kind: row.kind,
+      rootLabel: row.rootLabel,
+    },
+  ]);
+  const messages = JSON.parse(plan.request);
+  assert.deepEqual(
+    messages.map((m) => m.role),
+    ["system", "user"],
+  );
+  assert.ok(messages[1].content.includes(question));
+  assert.ok(messages[1].content.includes(row.text));
+  assert.equal(plan.reserve, 32);
+  assert.equal(plan.available, 2048 - plan.input - plan.reserve);
+  const history = { question, answer: row.text };
+  const next = prepare(config, "Which day?", [row], history);
+  assert.deepEqual(JSON.parse(next.request).slice(1, 3), [
+    { role: "user", content: question },
+    { role: "assistant", content: row.text },
+  ]);
+  assert.equal(prepare(config, question, [row], null).request, plan.request);
+});
+test("empty, unavailable and oversized turns cannot dispatch a partial question or excerpt", () => {
+  assert.equal(prepare(config, question, [], null).status, "empty");
+  for (const cfg of [config, { ...config, contextTokens: 0 }]) {
+    const plan = prepare(
+      cfg,
+      question,
+      [{ ...row, text: "雪".repeat(900) }],
+      null,
+    );
+    assert.equal(plan.status, "blocked");
+    assert.equal(plan.request, undefined);
+  }
+});
+test("deduplicate overlaps and drop the lowest ranked complete excerpt to fit", () => {
+  const second = {
+    ...row,
+    line: 3,
+    start_byte: 36,
+    end_byte: 4036,
+    text: "z".repeat(4000),
+  };
+  const plan = prepare(config, question, [row, row, second], null);
+  assert.equal(plan.status, "ready");
+  assert.deepEqual(
+    plan.evidence.map((e) => e.id),
+    ["1"],
+  );
+  assert.deepEqual(plan.omitted, ["2", "3"]);
+  assert.ok(!plan.request.includes(second.text));
+  const exact = { ...config, contextTokens: plan.input + plan.reserve };
+  assert.equal(prepare(exact, question, [row], null).available, 0);
+  assert.equal(
+    prepare(
+      { ...exact, contextTokens: exact.contextTokens - 1 },
+      question,
+      [row],
+      null,
+    ).status,
+    "blocked",
+  );
+});
+test("claim support requires a complete quoted excerpt and charges actual tokens once", () => {
+  const plan = prepare(config, question, [row], null);
+  for (const text of [row.text, '"' + row.text + '"', row.text.slice(0, -1)]) {
+    assert.deepEqual(answer(plan, reply(text)), {
+      status: "answered",
+      answer: row.text,
+      citations: ["1"],
+      usage: { input: 120, output: 7, total: 127 },
+    });
+  }
+  for (const text of [
+    "UNKNOWN",
+    "Friday",
+    "Orchid ships on Sunday.",
+    row.text + " Bonus claim.",
+  ]) {
+    assert.deepEqual(answer(plan, reply(text)), {
+      status: "unsupported",
+      answer: "",
+      citations: [],
+      usage: { input: 120, output: 7, total: 127 },
+    });
+  }
+});
+test("inconsistent or missing usage cannot authorize a reply", () => {
+  const plan = prepare(config, question, [row], null);
+  for (const counts of [
+    null,
+    { ...usage, total_tokens: 128 },
+    { ...usage, prompt_tokens: plan.input + 1, total_tokens: plan.input + 8 },
+    { ...usage, completion_tokens: 33, total_tokens: 153 },
+  ]) {
+    assert.equal(answer(plan, reply(row.text, counts)).status, "unsupported");
+  }
+  assert.deepEqual(answer(plan, reply(row.text, null)).usage, {
+    input: null,
+    output: null,
+    total: null,
+  });
+});
