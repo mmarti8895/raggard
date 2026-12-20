@@ -63,7 +63,7 @@ function failure(id, code, message) {
 
 function session(query, tool, current) {
   let phase = "new";
-  return (request) => {
+  return async (request) => {
     if (request?.jsonrpc !== "2.0" || typeof request.method !== "string")
       return failure(null, -32600, "Invalid request");
     const { id, method, params } = request;
@@ -106,7 +106,7 @@ function session(query, tool, current) {
         "Expected context_query and an arguments object",
       );
     try {
-      const result = query(params.arguments);
+      const result = await query(params.arguments);
       return reply({
         content: [{ type: "text", text: JSON.stringify(result) }],
         structuredContent: result,
@@ -161,7 +161,7 @@ export async function serveStdio(
       const reply =
         used > frame.length
           ? failure(null, -32600, "Request exceeds 16 KiB")
-          : decode(frame.subarray(0, used), handle);
+          : await decode(frame.subarray(0, used), handle);
       used = 0;
       if (reply && !output.write(JSON.stringify(reply) + "\n"))
         await once(output, "drain");

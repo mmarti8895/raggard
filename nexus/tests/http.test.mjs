@@ -134,3 +134,14 @@ test("reports expected domain errors and hides unexpected details", async (t) =>
     });
   }
 });
+
+test("awaits the evidence handoff and masks its internal failures", async (t) => {
+  const request = await start(t, async () => ({ answer: "checked" }));
+  assert.deepEqual((await request()).data, { answer: "checked" });
+  const denied = await start(t, async () => {
+    throw new Error("private reason");
+  });
+  const result = await denied();
+  assert.equal(result.status, 500);
+  assert.deepEqual(result.data, { error: "Query failed." });
+});

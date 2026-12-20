@@ -251,3 +251,16 @@ test("agent retrieval discovery reflects the server's model opt-in", async () =>
     });
   }
 });
+
+test("waits for each authorization result before writing a tool response", async () => {
+  const frames = [initialize, ready, call].map(line);
+  const replies = await session(frames, async () => ({ answer: "checked" }));
+  assert.deepEqual(replies[1].result.structuredContent, { answer: "checked" });
+  const denied = await session(frames, async () => {
+    throw new Error("private reason");
+  });
+  assert.deepEqual(denied[1].result, {
+    isError: true,
+    content: [{ type: "text", text: "Query failed" }],
+  });
+});
