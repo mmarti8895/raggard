@@ -12,9 +12,10 @@ The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) st
 
 ### Isolated development checks
 
-- [Test the database](docs/phase0/local-storage/README.md) on the prepared WSL host with `pwsh -NoProfile -File database/tests/verify.ps1`. This starts a temporary PostgreSQL and pgvector database, checks who can read each passage, restores a backup and shuts down. Add `-CompareVectors` to compare PostgreSQL and local search on the same synthetic files. The browser still uses its private session index.
+- [Run the integrated database journey](openspec/changes/rg-p0-local/journey.md) on the prepared Windows and WSL host. From `nexus`, set `RAGGARD_TEST_RUNTIME` to the verified Linux model directory, set `RAGGARD_RETRIEVAL=hybrid` and run `node tests/journey-browser.mjs --database --quick`. Chromium checks an offline answer against two synthetic files. PostgreSQL decides which excerpts can be shown. The test exercises independent agent grants and shuts down its private database. No personal files or database URL are accepted.
+- [Test the database](docs/phase0/local-storage/README.md) on the prepared WSL host with `pwsh -NoProfile -File database/tests/verify.ps1`. This starts a temporary PostgreSQL and pgvector database, checks who can read each passage, restores a backup and shuts down. Add `-CompareVectors` to compare PostgreSQL and local search on the same synthetic files. Normal browser sessions keep their index in memory.
 - [Replay the search comparison](docs/phase0/platform-results/README.md) with `node evaluation/platform_bakeoff/run.mjs` after local model setup. This prints per-query measurements for synthetic documents. No account is needed.
-- [Check the query and citation contracts](openspec/changes/rg-p0-foundation/query.md) locally with `$env:PYTHONPATH='src'` and `python3.12.exe -B -m unittest discover -s tests/contracts`. The [workflow experiment](docs/phase0/runtime-results/REPORT.md) uses a separate pinned lab.
+- [Check the query and citation contracts](openspec/changes/rg-p0-foundation/query.md) locally with `$env:PYTHONPATH='src'` and `python3.12.exe -B -m unittest discover -s tests/contracts`. Run `python3.12.exe -B -m raggard.contracts.export --check` in that shell to detect [private schema drift](openspec/changes/rg-p0-foundation/export.md). The [workflow experiment](docs/phase0/runtime-results/REPORT.md) uses a separate pinned lab.
 
 ## Run Raggard Nexus
 
@@ -312,7 +313,7 @@ Raggard can be used as the information layer behind an existing assistant or app
 
 The architecture direction is approved. Work is currently focused on evaluating the software components it would rely on, checking their licenses and security, and testing important access and execution boundaries. Passing an individual experiment does not mean the application is complete or ready for production.
 
-Local engineering can proceed alongside that evaluation. Try the [browser workspace](#run-raggard-nexus) or the [agent client](#ask-from-a-terminal-or-an-agent). PostgreSQL recovery and retrieval are tested in a separate disposable lab. The production service still needs platform and runtime decisions, release testing and approval.
+Local engineering can proceed alongside that evaluation. Try the [browser workspace](#run-raggard-nexus) or the [agent client](#ask-from-a-terminal-or-an-agent). The disposable PostgreSQL profile can also check access for the synthetic browser and agent journey. The production service still needs platform and runtime decisions, release testing and approval.
 
 Technical contributors can follow the [development instructions](AGENTS.md) and [evaluation guide](evaluation/dependencies/README.md). The latest completed work, blockers and resume order are kept in [tasks/STATUS.md](tasks/STATUS.md).
 

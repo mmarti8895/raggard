@@ -638,7 +638,7 @@
         "uv run pytest tests/components/test_foundation.py",
         "uv run python -m raggard.contracts.export --check"
       ],
-      "verification_status": "Local private query and evidence boundary verified. Full domain, public contract parity, accepted dependencies and CI remain open.",
+      "verification_status": "Private query, citation and handoff checks pass, including read-only schema drift verification. The remaining domain records, public transport contracts, accepted build lock and CI are outstanding.",
       "specialization": "architect",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -666,7 +666,8 @@
       "engineering_status": "partial",
       "partial_evidence": [
         "openspec/changes/rg-p0-foundation/query.md",
-        "openspec/changes/rg-p0-foundation/evidence.md"
+        "openspec/changes/rg-p0-foundation/evidence.md",
+        "openspec/changes/rg-p0-foundation/export.md"
       ]
     },
     {
@@ -4048,14 +4049,18 @@
         "npm --prefix nexus run parity",
         "pwsh -NoProfile -File database/tests/verify.ps1",
         "pwsh -NoProfile -File database/tests/verify.ps1 -CompareVectors",
-        "npm --prefix nexus run parity -- --semantic"
+        "npm --prefix nexus run parity -- --semantic",
+        "node --test database/tests/journey.test.mjs",
+        "cd nexus && node tests/journey-browser.mjs --database --quick --before",
+        "cd nexus && node tests/journey-browser.mjs --database --quick"
       ],
       "specialization": "backend",
       "completion_evidence": [
         "openspec/changes/rg-p0-local/tasks.md",
-        "docs/phase0/execution/parallel-tracks.md"
+        "docs/phase0/execution/parallel-tracks.md",
+        "openspec/changes/rg-p0-local/journey.md"
       ],
-      "status": "blocked",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P0",
       "owned_paths": [
@@ -4064,15 +4069,13 @@
         "database"
       ],
       "acceptance_stage": "component",
-      "verification_status": "Tasks 1.1 to 1.3 verified. Explicit lexical, vector, hybrid and CLI parity plus synthetic pgvector comparison contribute to 1.4.",
-      "partial_evidence": [
+      "verification_status": "All four local tasks verified under the disposable synthetic profile. Five full journeys and three live pre-dispatch denials passed. No production acceptance.",
+      "actual_evidence": [
         "openspec/changes/rg-p0-local/ranking.md",
         "docs/phase0/local-storage/README.md",
         "openspec/changes/rg-p0-local/parity.md",
-        "openspec/changes/rg-p0-mixed-retrieval/verification.md"
-      ],
-      "blockers": [
-        "Browser storage is session-only. The PostgreSQL lab accepts synthetic data only. Integrated authentication and grant lifecycle need an approved service profile."
+        "openspec/changes/rg-p0-mixed-retrieval/verification.md",
+        "openspec/changes/rg-p0-local/journey.md"
       ]
     },
     {

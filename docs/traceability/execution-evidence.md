@@ -2,6 +2,11 @@
 
 [Parallel Phase 0 register](../phase0/execution/parallel-tracks.md) maps local component checks to their original requirements. Production acceptance stays with the original owners. See also the [FR-04, FR-08 and FR-09 mixed-file proof](../../openspec/changes/rg-p0-mixed-retrieval/verification.md).
 
+## Local journey and schema checks, December 20
+
+- RG-DEV-LOCAL 1.4 contributes to FR-01 through FR-04, FR-08, FR-09, CW-06 through CW-08 and CORE-017. See the [18-step journey](../../openspec/changes/rg-p0-local/journey.md) for source checks, private database access, original citations, separate grants and live browser evidence.
+- RG-P0-FOUNDATION 1.3 contributes [private schema drift checks](../../openspec/changes/rg-p0-foundation/export.md) for CORE-001, CORE-002, CORE-004, CORE-023, CORE-028, CORE-029 and HUB-001 through HUB-003 and HUB-025. This is partial local evidence only.
+
 ## Dependency evidence 55 through 57, December 20
 
 CORE-009, CORE-011, CORE-012 and HUB-024. [Task 4.2](../../openspec/changes/rg-p0-deps/tasks.md) remains partial. [Handoff-55](../phase0/execution/postgres-handoff-55/REPORT.md) bound the reviewer to a SCRAM connection and checked decision replay, usage, audit failure and rollback. [Cutover-56](../phase0/execution/postgres-cutover-56/REPORT.md) joined the locked graph with the PostgreSQL saver and an independent SQL reader. [Switch-57](../phase0/execution/postgres-switch-57/REPORT.md) records two observed waits and the combined reproduction commands. The 36 affected offline tests covered 154 statements and 16 branches in three changed Python files with no misses. Scoped mypy, Ruff and formatting passed. Independent review added the unmatched dispatch check, strict receipt types and a separate inventory for three graph wheels. See the [decision trail](../phase0/execution/qualification-55-57.tsv) for the remaining limits.

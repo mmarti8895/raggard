@@ -52,6 +52,10 @@ node tests/models-browser.mjs
 
 The test closes the relay and server. The extracted and staged files remain operator-owned. Remove them when no longer needed.
 
+## Check database access with synthetic files
+
+On the [prepared lab host](../docs/phase0/local-storage/README.md), follow the [database journey](../openspec/changes/rg-p0-local/journey.md) to run the scripted browser against disposable PostgreSQL and offline Qwen. Run `node tests/journey-browser.mjs --database --quick` here after configuring the two local models. This test rejects manual mode. A source conflict clears both the current chat disclosure and search excerpts. Review the sources again before retrying.
+
 ## First session with two sources
 
 This exercise runs the connected workspace and a real offline generator against two temporary sources. It needs Windows, Ubuntu 24.04 in WSL with the isolation support described above, Node 24+, Git, the [locked dependencies and Chromium](#verify), and the [verified CPU runtime](#offline-generator-check). Close any manual model server first. Use a private PowerShell terminal from the project root. Replace the example runtime path with the Linux directory printed during setup.
