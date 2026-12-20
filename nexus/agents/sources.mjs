@@ -191,9 +191,13 @@ export function sourceGrant(path, original, config) {
       throw error;
     }
   }
-  async function search(query, run) {
-    if (!active.files.length) throw Error("No active revision.");
-    const rows = await run({ roots, query, files: active.files });
+  async function search(query, run, ids) {
+    const files = ids
+      ? active.files.filter((file) => ids.includes(file.id))
+      : active.files;
+    if (!files.length || (ids && files.length !== ids.length))
+      throw Error("No active revision.");
+    const rows = await run({ roots, query, files });
     for (const row of rows) {
       const file = active.files.find((f) => f.id === row.source_id);
       if (

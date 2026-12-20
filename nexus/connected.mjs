@@ -1,5 +1,10 @@
 import http from "node:http";
-import { generator, testConnection } from "./agents/generator.mjs";
+import { conversation, citation } from "./agents/conversation.mjs";
+import {
+  generator,
+  testConnection,
+  completeTurn,
+} from "./agents/generator.mjs";
 import { randomBytes } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -101,12 +106,32 @@ export function createWorkspace(
     run = lookup,
     generatorPort,
     generate = testConnection,
+    complete = completeTurn,
   } = {},
 ) {
   const local = generator(generatorPort);
   let selection = { version: 0, model: null },
     probe;
   const { current, grantDigest, sources } = approve(path);
+  const chat =
+    local && sources
+      ? conversation({
+          local,
+          complete,
+          sources,
+          valid,
+          token,
+          read: readSources,
+        })
+      : null;
+  async function readSources(data, signal) {
+    const temp = mkdtempSync(join(tmpdir(), "rg-import-"));
+    try {
+      return await run({ ...data, temp }, signal);
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  }
   const code = token(),
     csrf = token(),
     cookie = "rg_" + token() + "=" + token();
@@ -121,6 +146,7 @@ export function createWorkspace(
     closed = true;
     citations.clear();
     sources?.reset();
+    chat?.reset();
     probe?.abort();
     active?.abort();
   }
@@ -230,6 +256,7 @@ export function createWorkspace(
           (model !== null && model !== local.id)
         )
           return fail(400);
+        chat?.reset();
         selection = { model, version };
         probe?.abort();
         return send({});
@@ -260,24 +287,33 @@ export function createWorkspace(
           probe = undefined;
         }
       }
+      if (chat && req.url.startsWith("/workspace/chat/")) {
+        return chat.handle(
+          req.url.slice("/workspace/chat/".length),
+          body,
+          selection,
+          res,
+          send,
+          fail,
+        );
+      }
       async function execute(data) {
         const controller = new AbortController();
         active = controller;
         const stop = () => controller.abort();
         res.once("close", stop);
         const timeout = setTimeout(stop, data.query ? 5000 : 9000);
-        let temp;
         try {
-          if (sources)
-            data.temp = temp = mkdtempSync(join(tmpdir(), "rg-import-"));
-          const value = await run(data, controller.signal);
+          const value = await (sources ? readSources : run)(
+            data,
+            controller.signal,
+          );
           controller.signal.throwIfAborted();
           return value;
         } finally {
           clearTimeout(timeout);
           res.off("close", stop);
           active = undefined;
-          if (temp) rmSync(temp, { recursive: true, force: true });
         }
       }
       if (
@@ -294,11 +330,13 @@ export function createWorkspace(
           }
           if (req.url === "/workspace/withdraw" && fields === 1) {
             const state = sources.withdraw(body.id);
+            chat?.reset();
             citations.clear();
             active?.abort();
             return send(state);
           }
           if (active) return fail(503);
+          chat?.reset();
           citations.clear();
           let state;
           if (req.url === "/workspace/preview" && !fields)
@@ -341,26 +379,7 @@ export function createWorkspace(
           row.source_id !== saved.source
         )
           return fail(403);
-        const {
-          text,
-          line,
-          git: { commit, path },
-          start_byte,
-          end_byte,
-          source_sha256,
-        } = row;
-        return send({
-          id: body.id,
-          kind: row.kind,
-          rootLabel: row.rootLabel,
-          text,
-          line,
-          commit,
-          path,
-          start_byte,
-          end_byte,
-          source_sha256,
-        });
+        return send(citation(body.id, row));
       }
       const evidence = rows.map(
         (

@@ -176,3 +176,10 @@ test("a removed overlap leaves the remaining evidence id unchanged", () => {
   );
   assert.deepEqual(answer(plan, reply(second.text)).citations, ["3"]);
 });
+
+test("an absent completion preserves usage and supplies no claims", () => {
+  const plan = prepare(config, question, [row], null);
+  const result = answer(plan, { choices: [], usage });
+  assert.equal(result.status, "unsupported");
+  assert.equal(result.usage.total, 127);
+});

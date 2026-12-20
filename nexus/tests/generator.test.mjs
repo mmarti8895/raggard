@@ -2,7 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import { once } from "node:events";
-import { generator, testConnection } from "../agents/generator.mjs";
+import {
+  generator,
+  testConnection,
+  completeTurn,
+} from "../agents/generator.mjs";
 
 const alias =
   "qwen2.5-0.5b-instruct-q4_k_m-74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db";
@@ -25,6 +29,7 @@ async function provider(t, respond) {
   const config = generator(String(server.address().port));
   return {
     calls,
+    config,
     probe: (signal = AbortSignal.timeout(3000)) =>
       testConnection(config, signal),
   };
@@ -131,4 +136,21 @@ test("cancelling after headers while the reply is incomplete leaves the client u
   controller.abort();
   await assert.rejects(result);
   assert.equal(await probe(), "Blue.");
+});
+
+test("a blank local answer can still report incurred usage", async (t) => {
+  const usage = { prompt_tokens: 19, completion_tokens: 1, total_tokens: 20 };
+  const { config } = await provider(t, (res, n) =>
+    res.end(
+      JSON.stringify(n === 1 ? info : { model: alias, usage, choices: [] }),
+    ),
+  );
+  const result = await completeTurn(
+    config,
+    AbortSignal.timeout(3000),
+    [],
+    () => {},
+  );
+  assert.deepEqual(result.usage, usage);
+  assert.deepEqual(result.choices, []);
 });

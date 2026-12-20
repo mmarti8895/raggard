@@ -15,12 +15,17 @@ async function session(t, options) {
   t.after(() => server.close());
   const origin = "http://127.0.0.1:" + server.address().port;
   const headers = { origin, "content-type": "application/json" };
-  async function post(route, body = {}, status = 200) {
+  async function post(
+    route,
+    body = {},
+    status = 200,
+    signal = AbortSignal.timeout(12000),
+  ) {
     const res = await fetch(origin + "/workspace/" + route, {
       headers,
       method: "POST",
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(12000),
+      signal,
     });
     assert.equal(res.status, status, route);
     if (route === "session")
@@ -312,7 +317,18 @@ test("preview, ask and follow up in one session with a checked citation", async 
   assert.equal(line, 1);
   assert.equal(path, "a.md");
   await post("chat/ask", { turn }, 409);
-  assert.match((await preview("note")).request, /Original/);
+  const follow = JSON.parse((await preview("note")).request);
+  assert.ok(
+    follow.some(
+      (m) => m.role === "assistant" && m.content === "Original note.",
+    ),
+  );
+  const switched = await preview("deletebefore", "b.md");
+  assert.doesNotMatch(switched.request, /Original/);
+  await post("model", { model: null, version: 2 });
+  await post("chat/ask", { turn: switched.turn }, 409);
+  await post("model", { model, version: 3 });
+  await post("chat/ask", { turn: switched.turn }, 409);
 });
 test("withdrawing the file aborts the turn, its links and remembered text", async (t) => {
   const started = Promise.withResolvers();
@@ -356,4 +372,94 @@ test("stop discards late output and retry without the model keeps extracts", asy
     "Original note.",
   );
   assert.equal(calls, 2);
+});
+
+test("no message overrides, invalid file choices, stale requests or unauthorized evidence", async (t) => {
+  const { preview, post, file, requests } = await chat(t);
+  const valid = { question: "original", version: 1, files: [file("a.md")] };
+  for (const body of [
+    { ...valid, prompt: "extra" },
+    { ...valid, version: 0 },
+    { ...valid, files: null },
+    { ...valid, files: [] },
+    { ...valid, question: "password = example" },
+    { ...valid, question: null },
+  ])
+    await post("chat/preview", body, 400);
+  await post("chat/preview", { ...valid, files: ["other"] }, 409);
+  const { turn } = await preview("xylophone");
+  await post("chat/ask", { turn }, 409);
+  await post("chat/citation", { turn }, 400);
+  await post("chat/citation", { turn, id: "other" }, 400);
+  await post("chat/other", { turn }, 400);
+  await post("chat/ask", { turn: "stale" }, 409);
+  assert.equal(requests.length, 0);
+});
+test("deny any changed stamp before dispatch and reject a late response if consent changes", async (t) => {
+  const fixture = await chat(t, async () => {
+    unlinkSync(fixture.path);
+    return mockCompletion();
+  });
+  const { post, preview, put, requests } = fixture;
+  const first = await preview();
+  put(".gitignore", "unused.txt\n");
+  await post("chat/ask", { turn: first.turn }, 409);
+  assert.equal(requests.length, 0);
+  const next = await preview();
+  await post("chat/ask", { turn: next.turn }, 403);
+});
+test("an unsupported claim does not enter history and turns never cross sessions", async (t) => {
+  const one = await chat(t, async () => mockCompletion("invented"));
+  const two = await chat(t);
+  const { turn } = await one.preview();
+  const result = await one.post("chat/ask", { turn });
+  assert.equal(result.status, "unsupported");
+  assert.doesNotMatch((await one.preview()).request, /invented/);
+  await two.post("chat/ask", { turn }, 409);
+  assert.equal(two.requests.length, 0);
+});
+test("while a turn is pending, reject overlaps and cancel work when the browser leaves", async (t) => {
+  const waiting = Promise.withResolvers(),
+    closed = Promise.withResolvers();
+  const { post, preview } = await chat(t, async (signal) => {
+    waiting.resolve();
+    await once(signal, "abort");
+    closed.resolve();
+    throw Error("cancelled");
+  });
+  const { turn } = await preview();
+  const controller = new AbortController();
+  const pending = post("chat/ask", { turn }, 200, controller.signal);
+  await waiting.promise;
+  await preview("Original", "a.md", 409);
+  controller.abort();
+  await assert.rejects(pending, { name: "AbortError" });
+  await closed.promise;
+  await post("chat/stop", { turn });
+});
+
+test("a short follow-up can retry after Stop without losing its authorized context", async (t) => {
+  const started = Promise.withResolvers();
+  let calls = 0;
+  const { post, preview } = await chat(t, async (signal) => {
+    if (++calls === 2) {
+      started.resolve();
+      await once(signal, "abort");
+    }
+    return mockCompletion();
+  });
+  const original = await preview();
+  await post("chat/ask", { turn: original.turn });
+  const follow = await preview("Which one?");
+  assert.equal(follow.status, "ready");
+  const pending = post("chat/ask", { turn: follow.turn }, 409);
+  await started.promise;
+  await post("chat/stop", { turn: follow.turn });
+  await pending;
+  const retry = await preview("Which one?");
+  assert.equal(retry.request, follow.request);
+  assert.equal(
+    (await post("chat/ask", { turn: retry.turn })).status,
+    "answered",
+  );
 });

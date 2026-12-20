@@ -99,6 +99,7 @@ export function answer(plan, completion) {
     usage,
   };
   if (
+    !completion.choices.length ||
     !usage.input ||
     !usage.output ||
     usage.total !== counts.total_tokens ||

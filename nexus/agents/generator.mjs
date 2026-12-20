@@ -51,7 +51,18 @@ async function exchange(url, signal, body) {
 }
 
 export async function testConnection(config, signal) {
-  const { endpoint, id, sha256, prompt, contextTokens, outputTokens } = config;
+  const result = await completeTurn(
+    config,
+    signal,
+    [{ role: "user", content: config.prompt }],
+    () => {},
+  );
+  if (!result.choices.length) throw Error("Missing model response.");
+  return result.choices[0].message.content;
+}
+
+export async function completeTurn(config, signal, messages, authorize) {
+  const { endpoint, id, sha256, contextTokens, outputTokens } = config;
   const model = id + "-" + sha256;
   const { data } = await exchange(endpoint + "/v1/models", signal);
   if (
@@ -60,21 +71,23 @@ export async function testConnection(config, signal) {
     data[0].meta?.n_ctx !== contextTokens
   )
     throw Error("Check the local model and context size.");
+  await authorize();
+  signal.throwIfAborted();
   const response = await exchange(endpoint + "/v1/chat/completions", signal, {
     model,
     stream: false,
     temperature: 0,
     max_tokens: outputTokens,
-    messages: [{ role: "user", content: prompt }],
+    messages,
   });
+  if (response.model !== model) throw Error("Unexpected local model.");
   const message = response.choices?.[0]?.message;
   if (
-    response.model !== model ||
     message?.role !== "assistant" ||
     typeof message.content !== "string" ||
     !message.content.trim() ||
     message.content.length > 1024
   )
-    throw Error("Unexpected local model response.");
-  return message.content;
+    return { usage: response.usage, choices: [] };
+  return response;
 }
