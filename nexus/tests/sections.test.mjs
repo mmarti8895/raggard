@@ -140,3 +140,18 @@ test("a joint lookup gives each file one slot even for duplicate text or many st
     );
   }
 });
+
+test("joint lookup keeps the second file when the first fills the entire ranking cutoff", () => {
+  const text = "Orchid.\n".repeat(1000);
+  const last = "Orchid ships on Monday.";
+  const hits = searchFiles(
+    [file("large", text), file("last", last, "folder")],
+    "orchid",
+    (item) => (item.id === "large" ? text : last),
+    true,
+  );
+  assert.deepEqual(
+    hits.map((r) => r.text),
+    ["Orchid.", last],
+  );
+});

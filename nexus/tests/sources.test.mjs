@@ -477,6 +477,14 @@ test("two approved files produce one request with citations into both versions",
     mockCompletion("Gitlast shipped on Monday.\nOriginal note."),
   );
   const body = joint(file);
+  const reversed = await post("chat/preview", {
+    ...body,
+    files: body.files.toReversed(),
+  });
+  assert.deepEqual(
+    reversed.evidence.map((r) => r.kind),
+    ["folder", "git"],
+  );
   const plan = await post("chat/preview", body);
   assert.equal(plan.status, "ready");
   assert.equal(requests.length, 0);

@@ -47,24 +47,24 @@ function citation(file, source, start, text) {
 }
 
 export function searchFiles(files, query, load, paired = false) {
-  const index = new Map();
-  for (const file of files) {
-    for (const section of file.sections) index.set({ file, section }, section);
+  const keywords = repositoryKeywords(query);
+  function rank(selection, limit) {
+    const index = new Map();
+    for (const file of selection) {
+      for (const section of file.sections)
+        index.set({ file, section }, section);
+    }
+    return rankRepository(index.keys(), index, keywords, undefined, limit);
   }
-  const hits = rankRepository(
-    index.keys(),
-    index,
-    repositoryKeywords(query),
-    undefined,
-    limits.sentences,
-  );
+  const hits = paired
+    ? files.flatMap((file) => rank([file], 1))
+    : rank(files, limits.sentences);
   const sources = new Map(),
     checked = new Map();
   const evidence = new Map();
   let characters = 0;
   for (const { name, start } of hits) {
     const { file, section } = name;
-    if (paired && sources.has(file)) continue;
     if (!checked.has(name)) {
       if (checked.size === defaultAnswers) continue;
       if (!sources.has(file)) {
