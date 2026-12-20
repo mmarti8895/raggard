@@ -8,6 +8,11 @@ import { withJourney } from "./journey-fixture.mjs";
 const git = "1. checkout / z/README.md";
 const folder = "2. notes / README.md";
 const lines = ["Gitlast shipped on Monday.", "Orchid ships on Friday."];
+const mode = process.env.RAGGARD_RETRIEVAL ?? "lexical";
+const initialQuestion =
+  mode === "vector"
+    ? "Which day Gitlast shipped and Orchid ships?"
+    : "When did Gitlast and Orchid ship?";
 const before = process.argv.includes("--before");
 
 async function manual({ origin, code, offline }) {
@@ -31,7 +36,7 @@ async function manual({ origin, code, offline }) {
 
 async function review(device, width, height, full) {
   const started = performance.now();
-  await withJourney(async ({ origin, code, offline, runtime, pin }) => {
+  await withJourney(async ({ origin, code, offline, runtime, pin, put }) => {
     const browser = await chromium.launch({
       executablePath: process.env.CHROME,
     });
@@ -175,13 +180,40 @@ async function review(device, width, height, full) {
       await page.waitForSelector("#confirm");
       await press("#confirm");
       await wait("#status", "Index ready");
+      await page.fill("#query", "automobile");
+      await press("#search");
+      if (mode === "lexical") {
+        await wait("main > p", "Embeddings are off");
+        await wait("#status", "No matches");
+        await inspect("lexical");
+      } else {
+        await wait("main > p", new RegExp(mode + " search", "i"));
+        await wait("#results", "Vehicle.");
+        put("a.md", "Car.");
+        await press("#results article:first-child button");
+        await wait("#status", "preview again");
+        assert.ok(await page.isHidden("#citation"));
+        await press("#preview");
+        await page.waitForSelector("#confirm");
+        await press("#confirm");
+        await wait("#status", "Index ready");
+        await wait("#summary", "155 reused");
+        await page.fill("#query", "automobile");
+        await press("#search");
+        await wait("#results", "Car.");
+        await press("#results article:first-child button");
+        await wait("#status", "Citation checked");
+        assert.equal(await page.textContent("#citation pre"), "Car.");
+        await inspect("refresh");
+        await press("#dismiss");
+      }
       await press("#models summary");
       await page.selectOption("#model", await page.textContent("#model-id"));
       await wait("#model-status", "Ready to test");
       await page.selectOption("#chat-file", { label: git });
       assert.equal(await page.inputValue("#chat-second"), "");
       await page.selectOption("#chat-second", { label: folder });
-      const first = await preview("When did Gitlast and Orchid ship?");
+      const first = await preview(initialQuestion);
       if (before) {
         await inspect("before");
         await press("#close");
@@ -217,7 +249,7 @@ async function review(device, width, height, full) {
         await wait("#chat-status", "Both files");
         assert.ok(await page.isHidden("#ask"));
         await inspect("empty");
-        const question = "When did Gitlast and Orchid ship?";
+        const question = initialQuestion;
         await preview(question);
         const held = runtime.holdNext();
         await page.click("#ask");

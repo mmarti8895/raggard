@@ -18,9 +18,12 @@ export async function withJourney(review) {
       "README.md",
       "Release notes\nOrchid ships on Friday.\nOrchid uses the blue train.",
     );
+    const retrieval = process.env.RAGGARD_RETRIEVAL;
+    fixture.put("a.md", "Vehicle.");
     runtime = await isolatedModel();
     const workspace = createWorkspace(fixture.path, {
       generatorPort: runtime.port,
+      retrieval,
     });
     server = workspace.server;
     server.listen(0, "127.0.0.1");
@@ -31,6 +34,7 @@ export async function withJourney(review) {
       offline,
       runtime,
       pin: fixture.roots[0].commit,
+      put: fixture.put,
     });
   } finally {
     try {

@@ -51,7 +51,7 @@
       </div>
       <h1>Local search</h1>
       <p>
-        Search approved sources and check each match against the original file.
+        <!--ranking-->
         Your query stays on this device.
       </p>
       <form id="pair" autocomplete="off">
@@ -81,7 +81,10 @@
           <option value="">Search only</option>
           <option id="local-model">Local · Qwen2.5 0.5B Instruct</option>
         </select>
-        <p>Keyword search stays on. Embeddings are off.</p>
+        <p>
+          Chat uses the current search mode. Selecting a chat model does not
+          change your embedding settings.
+        </p>
         <div id="model-info" hidden>
           <dl>
             <dt>Model ID</dt>
@@ -186,7 +189,7 @@
         <p id="chat-usage"></p>
       </form>
       <form id="find" hidden autocomplete="off">
-        <label for="query">Search by keyword</label>
+        <label for="query">Search approved files</label>
         <div class="row">
           <input
             id="query"

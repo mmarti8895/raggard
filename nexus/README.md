@@ -66,10 +66,33 @@ node tests/journey-browser.mjs --manual
 2. Select **Preview sources**. Review the pinned Git checkout and refreshable notes folder, then **Index files**. In **Settings · Models** select local Qwen.
 3. Under **Ask about your files**, choose **1. checkout / z/README.md** and add **2. notes / README.md**. Enter “When did Gitlast and Orchid ship?” Choose **Preview**. Check both lines, the reserve and the remaining space. Expand **Review the exact request** before sending.
 4. Choose **Ask**. Open each citation. Compare its line, file and version to the sources. Follow up with “Can you quote both shipping dates?” Preview again to check which history goes to Qwen. Ask again.
-5. Press Enter in the terminal to stop Qwen. Preview and ask again. Check the search extracts. Under **Review files**, withdraw the notes README. Select only the Git README and ask “When did Gitlast ship?” Use **Retry** and check that the new request contains only Git evidence. Try **Search by keyword** for Gitlast and check the citation.
+5. Press Enter in the terminal to stop Qwen. Preview and ask again. Check the search extracts. Under **Review files**, withdraw the notes README. Select only the Git README and ask “When did Gitlast ship?” Use **Retry** and check that the new request contains only Git evidence. Try **Search approved files** for Gitlast and check the citation.
 6. Select **Close session**. Press Enter again in the terminal. The demo removes the temporary files. The verified runtime stays available.
 
 For an automated repeat, omit `--manual`. The [test fixture](tests/journey-fixture.mjs) also exposes `withJourney(async ({origin, code, offline}) => { ... })` for an independent browser driver. From nexus, run the driver with `node driver.mjs` or `node -`. Avoid `--input-type=module` because file workers inherit the option and indexing fails. The callback receives a private one-use pairing code. Call `await offline()` to stop generation and return from the callback to clean up. Keep pairing values out of logs and screenshots.
+
+## Choose how the workspace searches
+
+The connected [source grant](#source-grants) workspace starts in **keyword** mode. Search and chat use the same method. You can choose another method at launch on a trusted machine. The browser cannot switch methods or choose new roots.
+
+| RAGGARD_RETRIEVAL | When to use it |
+| --- | --- |
+| `lexical` (default) | Match words like a class name or project code. No embedding model is loaded. |
+| `hybrid` | Combine keyword matches and local similarity. If a question produces no usable vector, keyword matches still count. |
+| `vector` | Find similar meanings even with different words. For example, try `automobile` to find `Car.`. There is no keyword fallback. |
+
+From the repository root, prepare the [approved grant](../README.md#search-a-folder-or-a-whole-git-checkout) as `$grant` and install the locked packages. The setup command downloads and verifies the pinned [Potion model](../docs/adr/0012-nexus-local-embeddings.md) once. Search itself runs offline.
+
+```powershell
+node nexus/setup-model.mjs
+if ($LASTEXITCODE -ne 0) { throw "Check local model setup." }
+$env:RAGGARD_RETRIEVAL = 'hybrid'
+try { node nexus/connect.mjs $grant } finally { Remove-Item Env:RAGGARD_RETRIEVAL }
+```
+
+Check the description under **Local search**, then preview and approve indexing. The workspace embeds eligible passages only when you index. All vectors stay in the session index. Each uses the first 4,096 UTF-16 units of the passage. Similarity must reach 0.50 to count. Short questions may miss relevant excerpts. Check each citation. The [local chat generator](#offline-generator-check) is optional and separate.
+
+If setup or a search fails, check the model files and approved sources. Vectors share the 16 MiB index limit with keyword counts. Narrow the grant or restart without the variable to return to keyword search. The prebuilt Git catalog launcher only accepts keyword mode. Agent calls retain their separate [indexed Git options](#local-hybrid-search).
 
 ## Local chat
 
@@ -77,7 +100,7 @@ Try the [README example](../README.md#ask-about-a-readme) with a fresh grant. An
 
 - **Preview** shows the lines and the exact messages. It counts UTF-8 bytes including message framing as a conservative upper bound for this model. The meter includes the 32-token reply allowance out of 2,048 tokens. Actual usage appears separately after each attempt. Unknown usage is never counted as zero.
 - **Ask** uses a preview once. The model has eight seconds to respond. A supported answer must match one excerpt for a single file or both excerpts for a pair. A shortened answer, even a correct date on its own, falls back to search. Asking for an exact quote can help. Check the citation yourself because the model can pick an irrelevant line. Try more specific keywords for empty results or a shorter question if over budget.
-- **Stop** ignores late output. **Retry** makes a new preview for explicit confirmation. If the runtime is unavailable, check the destination and restart the pinned server before retrying. Keyword search works separately. After withdrawal or a revision change, review and index again. Close the session to discard its working state.
+- **Stop** ignores late output. **Retry** makes a new preview for explicit confirmation. If the runtime is unavailable, check the destination and restart the pinned server before retrying. File search works separately. After withdrawal or a revision change, review and index again. Close the session to discard its working state.
 
 See the [workspace API](workspace-openapi.json) and [live evidence](../openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md). Run `node tests/chat-browser.mjs` from nexus with the same isolated test environment as the generator check. The test uses temporary files and stops its servers.
 

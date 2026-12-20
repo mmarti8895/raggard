@@ -7,6 +7,7 @@ export function launch() {
       throw Error();
     const { server, code } = createWorkspace(process.argv[2], {
       generatorPort: process.env.RAGGARD_LLAMA_PORT,
+      retrieval: process.env.RAGGARD_RETRIEVAL,
     });
     server.listen(0, "127.0.0.1", () => {
       process.stdout.write(
@@ -18,7 +19,7 @@ export function launch() {
     });
   } catch {
     console.error(
-      "Run node nexus/connect.mjs <catalog-or-source-grant> in a private terminal. Check the approved roots, pinned commits, index and optional RAGGARD_LLAMA_PORT.",
+      "Run node nexus/connect.mjs <catalog-or-source-grant> in a private terminal. Check the approved roots, pinned commits, index and optional RAGGARD_LLAMA_PORT. Use lexical, vector or hybrid for RAGGARD_RETRIEVAL. Vector and hybrid need a source grant and the local embedding model.",
     );
     process.exitCode = 1;
   }

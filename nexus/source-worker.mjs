@@ -1,7 +1,7 @@
 import { parentPort, workerData } from "node:worker_threads";
 import { basename } from "node:path";
 import { scan, readSelected, folderStamp } from "./agents/folder.mjs";
-import { indexFile, searchFiles } from "./agents/sections.mjs";
+import { encoder, indexFile, searchFiles } from "./agents/sections.mjs";
 import { digest } from "./agents/keywords.mjs";
 
 const { roots, withdrawn, revision, build, files, query, temp } = workerData;
@@ -42,10 +42,11 @@ function snapshot() {
   if (!revision)
     return { revision: next, roots: labels, files: metadata, skipped };
   if (next !== revision) throw Error("Source changed. Preview again.");
+  const encode = encoder(workerData.retrieval);
   const sections = new Map();
   let remaining = workerData.remainingBytes;
   for (const id of build) {
-    const indexed = indexFile(texts.get(id));
+    const indexed = indexFile(texts.get(id), encode);
     remaining -= Buffer.byteLength(JSON.stringify(indexed));
     if (remaining < 0) throw Error("Narrow the selection.");
     sections.set(id, indexed);
@@ -66,6 +67,7 @@ function search() {
       return readSelected(root, file.path, deadline, temp);
     },
     workerData.paired,
+    workerData.retrieval,
   );
   return rows.map((row) => ({ ...row, stamp: stamps.get(row.source_id) }));
 }

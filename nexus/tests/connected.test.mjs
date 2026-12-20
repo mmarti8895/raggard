@@ -422,3 +422,11 @@ test("close, expiry and browser cancellation suppress a late model reply", async
     await stopped.promise;
   }
 });
+
+test("semantic retrieval must use the approved source workflow", (t) => {
+  const { path } = fixture(t);
+  assert.throws(
+    () => createWorkspace(path, { retrieval: "hybrid" }),
+    /source/i,
+  );
+});

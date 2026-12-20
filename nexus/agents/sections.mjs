@@ -9,10 +9,19 @@ import {
   splitPassages,
 } from "../engine.mjs";
 import { digest } from "./keywords.mjs";
+import { potion } from "./potion.mjs";
+import { embedRows, openVectors } from "./vectors.mjs";
+
+export function encoder(mode) {
+  if (mode === "lexical") return undefined;
+  if (mode !== "vector" && mode !== "hybrid")
+    throw Error("Unknown retrieval mode.");
+  return potion.load();
+}
 
 const sectionSize = Math.floor(limits.sentences / defaultAnswers);
 
-export function indexFile(text) {
+export function indexFile(text, encode) {
   if (text.length > limits.characters)
     throw Error("File exceeds the character limit.");
   const rows = splitPassages("source", text);
@@ -26,7 +35,15 @@ export function indexFile(text) {
     const counts = Object.fromEntries(
       chunk.map((row) => [row.start - start, keywordCounts(row.text)]),
     );
-    sections.push({ start, end, counts, sourceLength: text.length });
+    const section = { start, end, counts, sourceLength: text.length };
+    if (encode) {
+      const relative = chunk.map((row) => ({
+        text: row.text,
+        start: row.start - start,
+      }));
+      Object.assign(section, embedRows(relative, encode));
+    }
+    sections.push(section);
   }
   return sections;
 }
@@ -46,15 +63,31 @@ function citation(file, source, start, text) {
   };
 }
 
-export function searchFiles(files, query, load, paired = false) {
+export function searchFiles(
+  files,
+  query,
+  load,
+  paired = false,
+  mode = "lexical",
+) {
   const keywords = repositoryKeywords(query);
+  if (mode === "vector") keywords.clear();
+  else if (mode !== "lexical" && mode !== "hybrid")
+    throw Error("Unknown retrieval mode.");
+  // The fusion key must distinguish identical offsets in different sections.
+  const sections = new Map();
   function rank(selection, limit) {
     const index = new Map();
     for (const file of selection) {
-      for (const section of file.sections)
-        index.set({ file, section }, section);
+      for (const section of file.sections) {
+        const name = sections.size;
+        sections.set(name, { file, section });
+        index.set(name, section);
+      }
     }
-    return rankRepository(index.keys(), index, keywords, undefined, limit);
+    // Unencodable queries keep keyword hits only when the mode permits them.
+    const fuse = mode === "lexical" ? undefined : openVectors(index)(query);
+    return rankRepository(index.keys(), index, keywords, fuse, limit);
   }
   const hits = paired
     ? files.flatMap((file) => rank([file], 1))
@@ -64,7 +97,7 @@ export function searchFiles(files, query, load, paired = false) {
   const evidence = new Map();
   let characters = 0;
   for (const { name, start } of hits) {
-    const { file, section } = name;
+    const { file, section } = sections.get(name);
     if (!checked.has(name)) {
       if (checked.size === defaultAnswers) continue;
       if (!sources.has(file)) {

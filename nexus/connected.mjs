@@ -9,6 +9,7 @@ import { randomBytes } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
+import { encoder } from "./agents/sections.mjs";
 import { sourceGrant } from "./agents/sources.mjs";
 import { Worker } from "node:worker_threads";
 import { openCatalog } from "./agents/query.mjs";
@@ -105,6 +106,7 @@ export function createWorkspace(
     now = Date.now,
     run = lookup,
     generatorPort,
+    retrieval = "lexical",
     generate = testConnection,
     complete = completeTurn,
   } = {},
@@ -113,6 +115,16 @@ export function createWorkspace(
   let selection = { version: 0, model: null },
     probe;
   const { current, grantDigest, sources } = approve(path);
+  if (!sources && retrieval !== "lexical")
+    throw Error("Use a source grant for semantic search.");
+  encoder(retrieval); // Verify local assets before opening the listener.
+  const label = {
+    lexical: "Keyword search matches the words you enter. Embeddings are off.",
+    vector: "Vector search finds similar meanings using local embeddings.",
+    hybrid:
+      "Hybrid search looks for matching words and, when available, similar meanings.",
+  }[retrieval];
+  const page = assets.get("/")[0].toString().replace("<!--ranking-->", label);
   const chat =
     local && sources
       ? conversation({
@@ -127,7 +139,7 @@ export function createWorkspace(
   async function readSources(data, signal) {
     const temp = mkdtempSync(join(tmpdir(), "rg-import-"));
     try {
-      return await run({ ...data, temp }, signal);
+      return await run({ ...data, temp, retrieval }, signal);
     } finally {
       rmSync(temp, { recursive: true, force: true });
     }
@@ -191,7 +203,7 @@ export function createWorkspace(
           .writeHead(200, {
             "Content-Type": "text/" + type + "; charset=utf-8",
           })
-          .end(data);
+          .end(req.url === "/" ? page : data);
       }
       if (
         req.method !== "POST" ||

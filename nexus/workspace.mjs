@@ -512,8 +512,7 @@ export function mount() {
     } else if (!response.ok && source) {
       incomplete();
     } else if (response.status === 409) {
-      status.textContent =
-        "This source changed. Preview sources again and retry.";
+      status.textContent = "Check your sources, then preview again and retry.";
     } else if (response.status === 400)
       status.textContent = "Use plain keywords, up to 500 characters.";
     else if (!response.ok)
@@ -757,7 +756,7 @@ export function mount() {
     query.focus();
     status.textContent = evidence.length
       ? "Matching excerpts · Check the source before relying on a match."
-      : "No matches. Try another keyword.";
+      : "No matches. Try a different search.";
     for (const row of evidence) {
       const article = document.createElement("article");
       const button = element("button", "Check citation");

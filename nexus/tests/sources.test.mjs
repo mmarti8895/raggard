@@ -47,7 +47,7 @@ async function session(t, options) {
     } = await post("search", { query });
     return hit;
   }
-  return { ...fixture, post, build, find };
+  return { ...fixture, post, build, find, origin };
 }
 
 test("confirm all Git and folder batches and inspect the final Git file", async (t) => {
@@ -553,4 +553,27 @@ test("a joint request needs distinct active sources of both kinds with matching 
   assert.equal(partial.request, undefined);
   await post("chat/ask", { turn: partial.turn }, 409);
   assert.equal(requests.length, 0);
+});
+
+import { potion } from "../agents/potion.mjs";
+test("ranking is pinned at startup and never controlled by a request", async (t) => {
+  const load = t.mock.method(potion, "load", () => {
+    throw Error("Missing weights");
+  });
+  await assert.rejects(session(t, { retrieval: "invalid" }), /retrieval/i);
+  await assert.rejects(session(t, { retrieval: "hybrid" }), /weights/);
+  load.mock.mockImplementation(() => () => new Float32Array(256));
+  for (const retrieval of ["vector", "hybrid"]) {
+    const { post, origin } = await session(t, {
+      retrieval,
+      run: async (data, signal) => {
+        assert.equal(data.retrieval, retrieval);
+        return lookup(data, signal);
+      },
+    });
+    const page = await fetch(origin, { signal: AbortSignal.timeout(5000) });
+    assert.match(await page.text(), new RegExp(retrieval + " search", "i"));
+    await post("preview");
+    await post("search", { query: "hello", mode: "lexical" }, 400);
+  }
 });

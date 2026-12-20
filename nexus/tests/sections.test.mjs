@@ -155,3 +155,56 @@ test("joint lookup keeps the second file when the first fills the entire ranking
     ["Orchid.", last],
   );
 });
+
+import { potion } from "../agents/potion.mjs";
+
+test("approved sections rank vector-only or combined evidence without crossing file or section boundaries", (t) => {
+  const encode = (text) => {
+    const v = new Float32Array(256);
+    if (text !== "unknown")
+      v[/car|vehicle|^automobile$/i.test(text) ? 0 : 1] = 1;
+    return v;
+  };
+  t.mock.method(potion, "load", () => encode);
+  const texts = {
+    git: "  Automobile sales.",
+    folder: "Note.\n".repeat(333) + "Vehicle.\nCar.\nUnknown word.",
+  };
+  const files = Object.entries(texts).map(([id, text]) => ({
+    ...file(id, text, id),
+    sections: indexFile(text, encode),
+  }));
+  const load = (f) => texts[f.id];
+  const find = (mode, paired = false) =>
+    searchFiles(files, "automobile", load, paired, mode);
+  assert.deepEqual(
+    find().map((r) => r.text),
+    ["Automobile sales."],
+  );
+  assert.deepEqual(
+    find("vector").map((r) => r.text),
+    ["Vehicle.", "Car."],
+  );
+  assert.deepEqual(
+    find("hybrid").map((r) => r.text),
+    ["Automobile sales.", "Vehicle.", "Car."],
+  );
+  assert.deepEqual(
+    find("hybrid", true).map((r) => r.text),
+    ["Automobile sales.", "Vehicle."],
+  );
+  assert.equal(find("vector")[0].line, 334);
+  assert.deepEqual(
+    searchFiles(files, "unknown", assert.fail, false, "vector"),
+    [],
+  );
+  assert.deepEqual(
+    searchFiles(files, "unknown", load, false, "hybrid").map((r) => r.text),
+    ["Unknown word."],
+  );
+  texts.folder = "changed";
+  assert.throws(() => find("vector"), /changed/);
+  files[1].sections[0].model = "old";
+  assert.throws(() => find("hybrid"), /incompatible/i);
+  assert.throws(() => find("other"), /retrieval/i);
+});
