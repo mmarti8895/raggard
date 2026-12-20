@@ -199,7 +199,11 @@ test("two-source answers must use both reviewed sentences or abstain without los
     null,
   );
   const both = row.text + "\n" + second.text;
-  for (const text of [both, both.replace("\n", " ")]) {
+  for (const text of [
+    both,
+    both.replace("\n", " "),
+    "[1] " + row.text + "\n[2] " + second.text,
+  ]) {
     assert.deepEqual(answer(plan, reply(text)), {
       status: "answered",
       answer: both,
@@ -207,7 +211,13 @@ test("two-source answers must use both reviewed sentences or abstain without los
       usage: { input: 120, output: 7, total: 127 },
     });
   }
-  for (const text of [row.text, second.text, both + " Extra.", "UNKNOWN"])
+  for (const text of [
+    row.text,
+    second.text,
+    both + " Extra.",
+    "[2] " + row.text + "\n[1] " + second.text,
+    "UNKNOWN",
+  ])
     assert.equal(answer(plan, reply(text)).status, "unsupported");
   assert.equal(
     prepare(

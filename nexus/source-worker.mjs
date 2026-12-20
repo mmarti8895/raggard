@@ -56,12 +56,17 @@ function snapshot() {
 const deadline = performance.now() + 4000;
 function search() {
   const stamps = new Map();
-  const rows = searchFiles(files, query, (file) => {
-    const root = roots[file.root];
-    if (root.kind === "folder")
-      stamps.set(file.id, folderStamp(root.root, file.path));
-    return readSelected(root, file.path, deadline, temp);
-  });
+  const rows = searchFiles(
+    files,
+    query,
+    (file) => {
+      const root = roots[file.root];
+      if (root.kind === "folder")
+        stamps.set(file.id, folderStamp(root.root, file.path));
+      return readSelected(root, file.path, deadline, temp);
+    },
+    workerData.paired,
+  );
   return rows.map((row) => ({ ...row, stamp: stamps.get(row.source_id) }));
 }
 parentPort.postMessage(query ? search() : snapshot());

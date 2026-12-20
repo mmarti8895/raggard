@@ -44,6 +44,10 @@ export function conversation({ local, complete, sources, valid, token, read }) {
     );
     bounded.throwIfAborted();
     if (!valid()) throw Error("Grant ended.");
+    if (files.length === 2)
+      rows.sort(
+        (a, b) => files.indexOf(a.source_id) - files.indexOf(b.source_id),
+      );
     return rows;
   }
   async function preview(body, signal) {
@@ -57,6 +61,7 @@ export function conversation({ local, complete, sources, valid, token, read }) {
       query = history.query;
       rows = await retrieve(query, files, signal);
     }
+    if (files.length === 2 && rows.length !== 2) rows = [];
     const plan = prepare(local, question, rows, history);
     const turn = token();
     current = { turn, files, question, query, rows, plan };
@@ -105,7 +110,7 @@ export function conversation({ local, complete, sources, valid, token, read }) {
         fields !== 3 ||
         version !== selection.version ||
         !Array.isArray(files) ||
-        files.length !== 1
+        (files.length !== 1 && files.length !== 2)
       )
         return fail(400);
       try {

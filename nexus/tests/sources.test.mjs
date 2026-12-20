@@ -520,14 +520,20 @@ test("withdrawing the folder after model failure invalidates both links and pres
   await post("withdraw", { id: file("a.md") });
   for (const id of ["1", "2"]) await post("chat/citation", { turn, id }, 409);
   await post("chat/preview", body, 409);
-  assert.equal((await find("Gitlast")).path, "z/README.md");
+  const hit = await find("Gitlast");
+  const checked = await post("citation", { id: hit.id });
+  assert.equal(checked.path, "z/README.md");
+  assert.equal(checked.text, "Gitlast shipped on Monday.");
   assert.equal(requests.length, 1);
 });
 test("a joint request needs distinct active sources of both kinds with matching evidence", async (t) => {
   const { post, file, requests } = await chat(t);
   const body = joint(file);
-  for (const files of [[...body.files, file("c.md")]])
-    await post("chat/preview", { ...body, files }, 400);
+  await post(
+    "chat/preview",
+    { ...body, files: [...body.files, file("c.md")] },
+    400,
+  );
   for (const pair of [
     ["a.md", "b.md"],
     ["a.md", "a.md"],

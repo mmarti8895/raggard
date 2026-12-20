@@ -197,7 +197,10 @@ export function sourceGrant(path, original, config) {
       : active.files;
     if (!files.length || (ids && files.length !== ids.length))
       throw Error("No active revision.");
-    const rows = await run({ roots, query, files });
+    const paired = ids?.length === 2;
+    if (paired && files[0].kind === files[1].kind)
+      throw Error("Select one Git file and one folder file.");
+    const rows = await run({ roots, query, files, paired });
     for (const row of rows) {
       const file = active.files.find((f) => f.id === row.source_id);
       if (

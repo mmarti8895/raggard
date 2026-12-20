@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Raggard local connected workspace",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "description": "Single-operator evaluation on http://127.0.0.1 at the launcher port. Exact Host and same Origin required. POST application/json only, 4096 bytes maximum. No agent Authorization header. Pairing expires after 900 seconds. Later requests require the matching cookie and in-memory CSRF value."
   },
   "servers": [
@@ -906,8 +906,10 @@
                       "type": "string",
                       "pattern": "^[0-9a-f]{64}$"
                     },
+                    "description": "One active file, or an explicitly selected Git file and folder file in either order. A pair requires one matching excerpt per file in the same budget. Duplicate, inactive and same-kind pairs return 409.",
+                    "uniqueItems": true,
                     "minItems": 1,
-                    "maxItems": 1
+                    "maxItems": 2
                   }
                 }
               }
@@ -1502,7 +1504,8 @@
             "enum": ["answered", "unsupported", "offline"]
           },
           "answer": {
-            "type": "string"
+            "type": "string",
+            "description": "Supported answers quote a single passage or both selected passages in order, separated by a newline. Other results have an empty answer."
           },
           "citations": {
             "type": "array",

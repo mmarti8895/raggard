@@ -46,7 +46,7 @@ function citation(file, source, start, text) {
   };
 }
 
-export function searchFiles(files, query, load) {
+export function searchFiles(files, query, load, paired = false) {
   const index = new Map();
   for (const file of files) {
     for (const section of file.sections) index.set({ file, section }, section);
@@ -64,6 +64,7 @@ export function searchFiles(files, query, load) {
   let characters = 0;
   for (const { name, start } of hits) {
     const { file, section } = name;
+    if (paired && sources.has(file)) continue;
     if (!checked.has(name)) {
       if (checked.size === defaultAnswers) continue;
       if (!sources.has(file)) {
@@ -87,9 +88,10 @@ export function searchFiles(files, query, load) {
       !isDeepStrictEqual(keywordCounts(row.text), section.counts[start])
     )
       throw Error("Source index mismatch.");
-    if (evidence.has(row.text)) continue;
+    const key = paired ? file.id : row.text;
+    if (evidence.has(key)) continue;
     evidence.set(
-      row.text,
+      key,
       citation(file, sources.get(file), section.start + start, row.text),
     );
     if (evidence.size === defaultAnswers) break;
