@@ -187,6 +187,119 @@ test("local documents, selection, commands, navigation and storage", async (t) =
   act("dark");
   assert.match($("#notice").textContent, /denied/);
 });
+
+const sample = "  avdmanager create avd Pixel7\n" + "line\n".repeat(599);
+function paste(name, text) {
+  act("add");
+  input("#name", name);
+  input("#body", text);
+  act("save");
+}
+test("admission and individual and bulk reselection use enabled passages", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("all");
+  paste("archive.md", sample);
+  click('[data-doc="3"]');
+  paste("readme.md", sample);
+  assert.equal($("#modal").open, false);
+  click('[data-doc="3"]');
+  assert.equal($('[data-doc="3"]').checked, false);
+  assert.match($("#notice").textContent, /1,000 passages/);
+  act("all");
+  assert.equal(document.querySelectorAll("[data-doc]:checked").length, 1);
+  assert.ok($('[data-doc="4"]').checked);
+  click('[data-doc="4"]');
+  click('[data-doc="3"]');
+  assert.ok($('[data-doc="3"]').checked);
+});
+test("save preserves indentation and preview counts only content code points", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("all");
+  const original = "\n  A\t🌱\u0085\u00a0 \n";
+  paste("code.md", original);
+  act("doc:3");
+  assert.equal($("#modal pre").textContent, original);
+  act("close");
+  act("add");
+  input("#body", original);
+  assert.equal($("#contentCount").textContent, "2 non-space characters");
+});
+test("finishing a file read cannot replace a newer draft", async () => {
+  await setup();
+  act("add");
+  const file = $("#file");
+  Object.defineProperty(file, "files", {
+    value: [
+      {
+        name: "older.md",
+        arrayBuffer: async () => new TextEncoder().encode("old"),
+      },
+    ],
+  });
+  const pending = file.onchange();
+  assert.ok($("#body").readOnly && $("#name").readOnly);
+  act("close");
+  act("add");
+  input("#body", "new");
+  await pending;
+  assert.equal($("#body").value, "new");
+  assert.equal($("#name").value, "");
+});
+test("overflow retains the draft and names the required recovery", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("all");
+  const big = "x\n".repeat(1001);
+  paste("big.md", big);
+  assert.match($("#feedback").textContent, /1,000 passages.*shorten/i);
+  assert.equal($("#body").value, big);
+  assert.equal($("#name").value, "big.md");
+  input("#body", "x".repeat(100001));
+  assert.match($("#feedback").textContent, /100,000/);
+  input("#body", "x\n".repeat(1000));
+  assert.equal($("#capacity").value, 1000);
+  act("save");
+  assert.equal($("#modal").open, false);
+});
+test("disabled files count toward total tab storage", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("all");
+  paste("large.md", "x".repeat(60000));
+  click('[data-doc="3"]');
+  paste("also.md", "x".repeat(40000));
+  assert.match($("#feedback").textContent, /100,000.*remove/i);
+  act("close");
+  for (let i = 0; i < 16; i++) paste(String(i), "a");
+  paste("21", "a");
+  assert.match($("#feedback").textContent, /20.*remove/i);
+});
+test("an unedited file retains its CRLF and a manual edit replaces the original", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  for (const edited of [false, true]) {
+    act("add");
+    const file = $("#file"),
+      original = "\uFEFF  line\r\n  next\r\n";
+    Object.defineProperty(file, "files", {
+      value: [
+        {
+          name: String(edited) + ".md",
+          arrayBuffer: async () => new TextEncoder().encode(original),
+        },
+      ],
+    });
+    await file.onchange();
+    if (edited) input("#body", "  edited");
+    act("save");
+    act(edited ? "doc:4" : "doc:3");
+    assert.equal($("#modal pre").textContent, edited ? "  edited" : original);
+    act("close");
+  }
+});
+
 test("compose by keyboard and pointer, review a real run and validate before reuse", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   await setup();
@@ -289,4 +402,219 @@ test("the workspace explains exact matches and misses", async (t) => {
   click(".nx-send");
   assert.match($(".nx-answer small").textContent, /exact identifier/i);
   assert.match($(".nx-answer p").textContent, /No matching/);
+});
+
+test("exclude private paths before reading, redact permitted documents and hide invalid inputs", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("add");
+  const f = $("#file");
+  let reads = 0;
+  async function load(name, text) {
+    const file = {
+      name,
+      arrayBuffer: () => {
+        reads++;
+        return new TextEncoder().encode(text);
+      },
+    };
+    Object.defineProperty(f, "files", { value: [file], configurable: true });
+    await f.onchange();
+  }
+  await load(".env.local.md", "blocked");
+  assert.equal(reads, 0);
+  assert.match($("#feedback").textContent, /excluded/i);
+  await load("bad.md", "cannot\0inspect");
+  assert.match($("#feedback").textContent, /inspect/i);
+  await load(
+    "report.md",
+    "Oriole token=example-mock-credential\nteam@example.test",
+  );
+  assert.equal($("#body").value, "Oriole [credential]\n[email]");
+  act("save");
+  input("#question", "Oriole");
+  click(".nx-send");
+  act("cite:0");
+  assert.match($("#modal pre").textContent, /\[credential\]/);
+  assert.doesNotMatch(
+    document.body.innerHTML,
+    /example-mock-credential|team@example/,
+  );
+  act("close");
+  act("add");
+  input("#name", "node_modules/test.md");
+  input("#body", "private");
+  act("save");
+  assert.match($("#feedback").textContent, /excluded/i);
+});
+
+test("withdrawal purges old answers and hidden source views but ordinary deselection does not", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("add");
+  input("#name", "Archive");
+  input("#body", "Oriole roadmap.");
+  act("save");
+  input("#question", "Oriole");
+  click(".nx-send");
+  click('[data-doc="3"]');
+  assert.match($(".nx-answer").textContent, /Oriole/);
+  act("doc:3");
+  act("remove:3");
+  assert.doesNotMatch(document.body.innerHTML, /Oriole|Archive/);
+  page("runs");
+  assert.match($("#main").textContent, /No runs yet/);
+  page("ask");
+  act("prompt:0");
+  assert.ok($(".nx-answer p"));
+});
+
+test("locked defaults and stricter controls invalidate past evidence", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("privacy");
+  for (const rule of ["keys", "tokens", "device"]) {
+    const control = $("#" + rule);
+    assert.ok(control.checked && control.disabled);
+    control.checked = false;
+  }
+  click("#personal");
+  click("#generated");
+  act("applyPrivacy");
+  act("add");
+  input("#name", "dist/test.md");
+  input("#body", "Oriole team@example.test");
+  act("save");
+  input("#question", "Oriole");
+  click(".nx-send");
+  assert.match($(".nx-answer").textContent, /team@example/);
+  act("privacy");
+  click("#generated");
+  click("#personal");
+  assert.match($("#impact").textContent, /1 excluded/);
+  assert.doesNotMatch(
+    $("#impact").textContent,
+    /Oriole|team@example|dist\/test/,
+  );
+  act("applyPrivacy");
+  assert.doesNotMatch(
+    document.body.innerHTML,
+    /Oriole|team@example|dist\/test/,
+  );
+  act("privacy");
+  assert.match($("#modal").textContent, /Revision 3/);
+});
+
+test("pending file reads never repopulate a dismissed or replaced dialog", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  for (const replace of [false, true]) {
+    act("add");
+    const f = $("#file");
+    const pending = Promise.withResolvers();
+    Object.defineProperty(f, "files", {
+      value: [{ name: "late.md", arrayBuffer: () => pending.promise }],
+    });
+    const read = f.onchange();
+    act("close");
+    if (replace) act("add");
+    pending.resolve(new TextEncoder().encode("Oriole"));
+    await read;
+    assert.equal($("#body").value, "");
+    if (replace) act("close");
+  }
+});
+
+test("source masking survives workspace relaxation and a new import after exclusion", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  act("add");
+  input("#name", "Oriole");
+  input("#body", "desk@example.test");
+  act("save");
+  act("doc:3");
+  assert.equal($("#modal pre").textContent, "desk@example.test");
+  small = true;
+  act("mask:3");
+  assert.equal(document.activeElement, $("#main"));
+  small = false;
+  act("doc:3");
+  assert.equal($("#modal pre").textContent, "[email]");
+  assert.ok(!$('[data-action="mask:3"]'));
+  act("close");
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  act("doc:3");
+  assert.equal($("#modal pre").textContent, "[email]");
+});
+
+test("offline turn coverage stays current without promising model capacity", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  assert.match($("#turn summary").textContent, /3 of 3/);
+  assert.match($("#turn").textContent, /Unknown.*No model/i);
+  act("all");
+  assert.match($("#turn").textContent, /0 of 3.*0 passages/);
+  paste("manual.md", "A harbour.\nBlue moon.");
+  assert.match($("#turn").textContent, /1 of 4.*2 passages/);
+  input("#question", "harbour");
+  assert.match($("#turn").textContent, /7 characters/);
+  click(".nx-send");
+  assert.match($(".nx-answer").textContent, /harbour/);
+  assert.match($("#turn").textContent, /0 characters/);
+  for (let i = 0; i < 4; i++) {
+    act("doc:0");
+    act("remove:0");
+  }
+  assert.match($("#turn").textContent, /0 of 0.*0 passages/);
+});
+test("a smaller pipeline limit distinguishes selected sources from searched ones", async () => {
+  await setup();
+  page("studio");
+  click(".st-source");
+  input(".st-config input[type=number]", "1");
+  click(".st-config form button");
+  page("ask");
+  assert.match($("#turn summary").textContent, /3 of 3 selected.*searching 1/i);
+});
+test("paste preview masks recognized data before saving", async () => {
+  await setup();
+  act("add");
+  const body = $("#body");
+  body.value = "DEMO_API_KEY=synthetic-fixture\nadmin@example.test";
+  body.dispatchEvent(
+    new window.InputEvent("input", { inputType: "insertFromPaste" }),
+  );
+  assert.equal(body.value, "[credential]\n[email]");
+  input("#name", ".env.md");
+  input("#body", "DEMO_API_KEY=synthetic-fixture");
+  input("#name", "manual.md");
+  assert.equal(body.value, "[credential]");
+  input("#body", "password=synthetic");
+  body.dispatchEvent(new window.Event("change"));
+  assert.equal(body.value, "[credential]");
+});
+test("tightening fails closed when a masked projection would exceed limits", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  await setup();
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  act("add");
+  input("#name", "Large source");
+  input("#body", "a@b.co ".repeat(13000));
+  act("save");
+  act("privacy");
+  click("#personal");
+  assert.match($("#impact").textContent, /1 failed/);
+  act("applyPrivacy");
+  assert.match($("#notice").textContent, /Inspection failed/);
+  assert.equal(document.querySelectorAll("[data-doc]").length, 3);
 });

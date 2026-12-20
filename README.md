@@ -4,11 +4,21 @@ Raggard is a project to help AI assistants find and use the right information fr
 
 Think of it as a research assistant that knows where to look, checks what it is allowed to read, and shows its work.
 
+The [context workspace PRD](docs/requirements/context-workspace/PRD.md) describes the longer-term product. The local browser now previews import capacity and lets you control which sources and text stay in the workspace.
+
+The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) starts with importing a README, searching it and checking a citation. It lists ten proposed OpenSpec changes, the checks for each and which work can proceed without a model. The commands below run today's Nexus.
+
 ## Run Raggard Nexus
 
 Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.
 
 ### Run your first search
+
+For a visual test with Node.js 24 or newer, run `node nexus/start.mjs` and open [Ask Raggard](http://127.0.0.1:8766/). Deselect the guides, add a short Markdown file and search for a distinctive command. Click the citation to check it. The preview shows how many passages fit. Unchecked files still use tab storage. **Settings → Context privacy** controls exclusions and masking. Use non-sensitive data. The rules recognize a limited set of patterns.
+
+Stop with Ctrl+C. The browser uses its own temporary text sources. Use the agent commands below for versioned Git search. The browser runs without a generator, so its answers are verbatim excerpts.
+
+Expand **This turn** below the question to see selected sources, searchable passages and question length. Token usage stays **Unknown** until a model and a compatible tokenizer are available. To repeat the [live check](openspec/changes/nexus-cw-budget/verification.md), deselect the guides, import [the workspace PRD](docs/requirements/context-workspace/PRD.md) and search for `"The reply reserve is a ceiling"` including the quotes. Open the citation to verify the result.
 
 Use Node.js 24 or newer from the repository root. Install the locked packages once. The example searches the project's requirements for RAGFlow. Each result shows a file label, a line number and a short preview. Open [PRD.md](PRD.md) at that line to check it.
 
@@ -29,6 +39,8 @@ A **catalog** is a list of files a client may read. The example uses [a small ca
 | HTTP | Runs a private local search endpoint for scripts and applications. | [Set a temporary token](nexus/README.md#http-and-python), then run `node nexus/http.mjs nexus/example.json 8767` from the root with that token. |
 | Python | Sends a question to the running HTTP server. | In a shell with the same token, run `python -B -c "from nexus.nexus_eval import query; print(query('RAGFlow', ['requirements'])['answer'])"`. |
 | Integration check | Creates temporary files and compares the answers from MCP, HTTP and Python. It stops its servers when finished. | `npm --prefix nexus run parity` with Git and Python 3.10+ installed. |
+
+For Python coverage and browser tests, follow the [Nexus verification steps](nexus/README.md#verify) to install the coverage tool and the Chromium build expected by Playwright.
 
 ### Index a larger Git project
 
@@ -208,6 +220,8 @@ For the local Ubuntu 24.04 WSL2 host, use the [WSL qualification guide](evaluati
 
 Raggard uses PostgreSQL for application storage and checkpoints. Use the [PostgreSQL-only evaluation profile](evaluation/dependencies/README.md) for dependency checks. SQLite and sqlite-vec are excluded. The [selection decision](docs/adr/0009-postgresql-only.md) keeps DSPy comparison work separate.
 
+Before staging Python wheels, run `python -I -B evaluation/dependencies/verified_profile.py` from the repository root. It prints the 60 reviewed pins or stops on a mismatch. Use the [verified staging command](evaluation/dependencies/README.md#active-postgresql-profile). The historical inventory includes DiskCache 5.6.3 and must stay out of active installations.
+
 The retained Ubuntu PostgreSQL 16.15 server is affected by CVE-2026-6460. Do not start it. Live evaluation requires the [pinned PGDG 16.16 profile](evaluation/dependencies/postgres_controls/README.md). The [package review](docs/phase0/execution/postgres-cve-22/REPORT.md) covers this CVE only.
 
 ## Run the planning sandbox on Windows
@@ -218,7 +232,7 @@ From the repository root in a regular PowerShell window with Python and the Code
 python -I -B scripts/sandbox.py
 ```
 
-The launcher copies only the planning inputs and checker to a temporary directory, restores LF line endings there for manifest checks, and runs the checker with Codex's Windows read-only policy. It removes the copy on exit. The expected result is eight rejected mutations and a final PASS. Windows can reject nested sandbox launches with `CreateRestrictedToken failed: 87`. Use a regular terminal outside the existing sandbox in that case.
+The launcher copies only the planning inputs and checker to a temporary directory, restores LF line endings there for manifest checks, and runs the checker with Codex's Windows read-only policy. It removes the copy on exit. The expected result is nine rejected mutations and a final PASS. Windows can reject nested sandbox launches with `CreateRestrictedToken failed: 87`. Use a regular terminal outside the existing sandbox in that case.
 
 Use this for trusted project checks only. The copy does not restrict what host files the process can read. The 60-second timeout applies to the launcher and may leave child processes running. Production worker isolation and dependency experiments remain separate.
 

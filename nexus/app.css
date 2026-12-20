@@ -480,6 +480,29 @@ kbd {
 #askForm:focus-within {
   border-color: var(--accent);
 }
+#turn {
+  margin: 10px 5px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+#turn summary {
+  cursor: pointer;
+  padding: 4px 0;
+  border-radius: 5px;
+}
+#turn strong {
+  color: var(--text);
+}
+#turn summary span {
+  margin-left: 6px;
+}
+#turn .nx-turn-info {
+  margin-top: 5px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--panel);
+  line-height: 1.75;
+}
 #question {
   outline: none;
   border: 0;
@@ -595,6 +618,74 @@ kbd {
 #modal::backdrop {
   background: #12132555;
   backdrop-filter: blur(3px);
+}
+#modal:has(#meter) {
+  width: min(92vw, 580px);
+  padding: 22px;
+}
+#modal #body {
+  font:
+    13px/1.5 Consolas,
+    monospace;
+  background: var(--panel);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+#file::file-selector-button {
+  border: 0;
+  border-radius: 5px;
+  background: var(--soft);
+  color: var(--accent);
+  padding: 6px 10px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+#meter {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+#meter div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--muted);
+}
+#meter strong {
+  color: var(--text);
+}
+#capacity:not([hidden]) {
+  width: 100%;
+  display: block;
+  height: 12px;
+  accent-color: var(--accent);
+  margin: 5px 0;
+}
+#meter .nx-model {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  margin-top: 9px;
+}
+#modal [data-action="save"] {
+  margin-left: auto;
+  display: flex;
+  padding: 9px 16px;
+}
+@media (max-width: 560px) {
+  #modal:has(#meter) {
+    padding: 15px;
+  }
+  #meter div {
+    flex-direction: column;
+  }
+  #modal [data-action="save"] {
+    width: 100%;
+  }
+  #modal #body {
+    height: 125px;
+  }
 }
 #modal h2 {
   font-size: 18px;
@@ -758,4 +849,51 @@ kbd {
     transition: none !important;
     animation: none !important;
   }
+}
+
+#modal .nx-privacy {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#modal label.nx-rule {
+  display: flex;
+  gap: 10px;
+  padding: 11px;
+  align-items: center;
+  font-weight: 500;
+}
+.nx-rule + .nx-rule {
+  border-top: 1px solid var(--line);
+}
+#modal .nx-rule input {
+  margin: 0;
+  width: 17px;
+  flex: none;
+}
+.nx-rule small {
+  white-space: nowrap;
+  margin-left: auto;
+  background: var(--panel);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.nx-impact {
+  background: var(--soft);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.nx-impact strong {
+  color: var(--accent);
+}
+.nx-impact div {
+  margin: 4px 0;
+}
+.nx-impact small,
+#modal .nx-revision {
+  font-size: 12px;
 }

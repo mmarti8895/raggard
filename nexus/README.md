@@ -129,7 +129,11 @@ Stop-Process -InputObject $server
 Remove-Item Env:NEXUS_EVAL_TOKEN
 ```
 
-The `hybrid` route combines keyword ranks with vector similarity. The model reads the first 4,096 UTF-16 units per passage. Cosine similarity of 0.50 or higher earns a semantic rank. Each rank contributes `1 / (60 + rank)` to the combined score. A dash in `reason` means a rank or similarity was unavailable. Scores order passages and do not measure factual accuracy.
+The `hybrid` route combines keyword ranks with vector similarity. The model reads the first 4,096 UTF-16 units per passage. Cosine similarity of 0.50 or higher earns a semantic rank. Each rank contributes `1 / (60 + rank)` to the combined score. A dash in `reason` means a rank or similarity was unavailable. If a passage outside the first three matches more distinct query terms than any of them, and at least two terms, it takes the third slot. Ties retain rank order. The citation explains this adjustment. Scores do not measure factual accuracy.
+
+Both repository modes show each identical excerpt once. Nexus checks up to 1,000 ranked candidates in at most three source files under the existing request limits. Repeated text can therefore leave fewer than three results. Exact lookup and code navigation still use explicit IDs.
+
+Run `npm --prefix nexus run parity -- --workspace` from the project root to test support for two reference questions on three and 17 approved Git files at commit `cdd3c1a`. This requires that commit in a trusted local checkout. The test creates temporary local indexes and checks the cited line, digest, byte range and claim across HTTP, MCP and Python. After local model setup, add `--semantic` to test hybrid retrieval with real weights. Without it, the same command checks keyword fallback.
 
 If the model, compatible vectors or a usable query embedding are missing, the route is `lexical` and a warning explains the fallback. A damaged snapshot or revoked catalog still blocks repository search. Restart after restoring the model or replacing a catalog.
 
@@ -255,11 +259,27 @@ Run `node nexus/start.mjs` from the repository root with Node 24 or later. Visit
 
 This single-user evaluation supports exact lookups and local BM25 sentence ranking. Matches are verbatim extracts. Keyword overlap can return irrelevant sentences or miss synonyms. Confirm important answers against the original. No model runs, token counts, confidence scores or comparative benchmarks are inferred. The graph describes question, source and passage links. No entity resolution service is connected.
 
-The browser server binds IPv4 loopback and serves only the bundled files. It runs independently of the agent catalog. No upload endpoint exists. Browser memory holds at most 20 sources, 100,000 text characters and 1,000 sentences in the active corpus. Questions are limited to 500 characters. Up to 20 executions remain available. Removing a source affects future questions. Older results retain their evidence. Reload clears the session and restores the included guides. Only layout and theme preferences use browser storage. Use non-sensitive test material on a trusted device.
+The browser server binds IPv4 loopback and serves only the bundled files. It runs independently of the agent catalog. No upload endpoint exists. Use non-sensitive test material on a trusted device. Reload clears the session and restores the included guides. Only layout and theme preferences use browser storage.
+
+**Add source** accepts UTF-8 Markdown or text files up to 400,000 bytes. The content count omits Unicode whitespace. Stored text keeps indentation and unedited file line endings, subject to masking. Up to 20 sources and 100,000 UTF-16 units fit in a tab, including unchecked sources. Remove a stored file to recover space. The separate 1,000-passage limit applies to the enabled selection. Lines and sentence boundaries can both start passages. Shorten an oversized draft or deselect another source. A failed save preserves the draft. A failed bulk or individual selection leaves the previous selection intact.
+
+**Settings → Context privacy** lets you skip generated paths and mask email addresses. The local workspace locks private-file exclusions, recognized credential masking and device-only processing. These pattern checks cannot identify every secret. Review the preview before saving. A browser file picker supplies a basename, so it cannot identify a hidden parent directory. When workspace email masking is off, open a source and choose **Mask emails in this source** for stricter handling. Reimport to recover previously masked or excluded content when policy permits.
+
+Questions allow 500 characters. Unchecking a source excludes it from future searches. Removing a source or applying privacy settings clears all earlier results, including the history of up to 20 runs. The local evaluation has no durable audit store.
+
+### Check the evaluation engine
+
+Open **This turn** with Enter to see current coverage. If Context Studio narrows the source limit, the summary distinguishes selected files from the smaller set searched. The local tab has no persistent index or generative model. **Tokens: Unknown** keeps search available while preventing an unmeasured model request.
+
+Run `node --test nexus/tests/budget.test.mjs` from the project root for the internal budget fixtures. A future model adapter must supply the complete prompt template, a compatible token counter and up-to-date model and root limits. Recalculate after changes and before dispatch. Ranking decides which whole authorized excerpt wins an overlap. Omitted citation IDs are reported. Actual usage remains separate from reserved capacity, including when a request stops.
+
+Run `node --test nexus/tests/packing.test.mjs` from the repository root to verify compact projections of approved, pre-masked excerpts. The internal packer preserves citation byte ranges and compares serialized alternatives when supplied a counter. It does not send a model request.
+
+Run `npm --prefix nexus run parity -- --workspace` for the pinned CW-06 Git cases. Add `--semantic` after [local model setup](../README.md#search-by-meaning) to compare hybrid and keyword results. Retrieval checks at most three source files, so conflicting evidence in another file can still be missed.
 
 ## Verify
 
-Run from the repository root. The lockfile pins Acorn for JavaScript navigation, the local tokenizer and the development tools. The browser and ordinary lexical searches require no package installation. After model setup, add `-- --semantic` to the parity command to exercise real embeddings.
+Run from the repository root. The lockfile pins Acorn, the local tokenizer and the JavaScript test tools. Python coverage and the Playwright browser need separate setup. After model setup, add `-- --semantic` to the parity command to exercise real embeddings.
 
 ```sh
 npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
@@ -267,12 +287,16 @@ npm --prefix nexus test
 npm --prefix nexus run lint
 npm --prefix nexus run parity
 cd nexus
-python -B -m unittest discover -s tests -p "test_*.py"
-npx playwright install chromium
+python -m pip install --user "coverage==7.16.2"
+python -m coverage run --branch -m unittest discover -s tests -p "test_*.py"
+python -m coverage report --include="*nexus_eval.py,*python_symbols.py" --fail-under=100
+npx playwright install chromium --only-shell
 npm run browser
 ```
 
-If Chromium is already installed, set `CHROME` to its executable path and skip the browser download. Tests use a separate ephemeral loopback port. Playwright writes screenshots to `nexus/screenshots/`. Unit coverage fails below 100% lines, functions or branches. The lint script checks formatting. The project uses native JavaScript without a type compiler.
+Use the same Python interpreter for installation and testing. The coverage pin works with Python 3.10. Inside a virtual environment, omit `--user`. To run the Python tests without measuring coverage, use `python -B -m unittest discover -s tests -p "test_*.py"`.
+
+Repeat the browser install after a Playwright version change. An older cached Chromium build may have a different revision. To use an existing compatible executable, set `CHROME` to its path and skip the download. Tests use a separate ephemeral loopback port. Playwright writes screenshots to `nexus/screenshots/`. Unit coverage fails below 100% lines, functions or branches. The lint script checks formatting. The project uses native JavaScript without a type compiler.
 
 ## Interface conventions
 

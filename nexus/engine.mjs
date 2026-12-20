@@ -7,7 +7,7 @@ export const limits = Object.freeze({
   limit: 20,
 });
 
-const defaultAnswers = 3;
+export const defaultAnswers = 3;
 
 export function initialGraph() {
   return {
@@ -144,7 +144,13 @@ export function repositoryKeywords(question) {
   return queryTerms(question);
 }
 
-export function rankRepository(names, index, keywords, fuse) {
+export function rankRepository(
+  names,
+  index,
+  keywords,
+  fuse,
+  limit = defaultAnswers,
+) {
   const rows = [];
   for (const name of names) {
     const offsets = Object.keys(index.get(name).counts);
@@ -157,7 +163,27 @@ export function rankRepository(names, index, keywords, fuse) {
     keywords,
     ({ name, start }) => index.get(name).counts[start],
   ).filter((row) => row.selected);
-  return (fuse ? fuse(rows, hits) : hits).slice(0, defaultAnswers);
+  if (!fuse) return hits.slice(0, limit);
+  const ranked = fuse(rows, hits);
+  // Keep one broad lexical match when semantic agreement on fragments fills the shortlist.
+  let best = 0,
+    coverage = 1;
+  if (keywords.size > 1) {
+    for (const [i, { name, start }] of ranked.entries()) {
+      const words = index.get(name).counts[start];
+      const n = words.filter(([word]) => keywords.has(word)).length;
+      if (n > coverage) {
+        best = i;
+        coverage = n;
+      }
+    }
+  }
+  if (best >= defaultAnswers) {
+    const [match] = ranked.splice(best, 1);
+    match.reason += ", retained for " + coverage + " distinct query terms";
+    ranked.splice(defaultAnswers - 1, 0, match);
+  }
+  return ranked.slice(0, limit);
 }
 
 function containsIdentifier(text, symbol) {
@@ -167,9 +193,11 @@ function containsIdentifier(text, symbol) {
   return false;
 }
 
-export function passages(docs, limit) {
+function validateDocuments(docs) {
   if (!Array.isArray(docs) || !docs.length || docs.length > limits.documents)
-    throw Error("Add between 1 and 20 documents.");
+    throw Error(
+      "Keep 1 to 20 documents. Remove a source before adding another.",
+    );
   const names = new Set();
   let size = 0;
   for (const doc of docs) {
@@ -181,7 +209,19 @@ export function passages(docs, limit) {
     size += doc.text.length;
   }
   if (size > limits.characters)
-    throw Error("Reduce document text to 100,000 characters in total.");
+    throw Error(
+      "The tab holds 100,000 UTF-16 units. Remove a stored source or shorten the text.",
+    );
+}
+
+export function selectionSize(docs) {
+  validateDocuments(docs);
+  const enabled = docs.filter((d) => d.enabled);
+  return enabled.length ? passages(enabled, enabled.length).length : 0;
+}
+
+export function passages(docs, limit) {
+  validateDocuments(docs);
   const rows = docs.slice(0, limit).flatMap(({ name, text }) => {
     let cursor = 0;
     return text
@@ -195,7 +235,9 @@ export function passages(docs, limit) {
       });
   });
   if (rows.length > limits.sentences)
-    throw Error("Reduce the source selection to 1,000 sentences.");
+    throw Error(
+      "Select up to 1,000 passages. Shorten the text or deselect another source.",
+    );
   return rows;
 }
 
@@ -265,7 +307,7 @@ export function run(graph, docs, question, lookup) {
         .slice(0, limit)
         .map((d) => d.name)
         .join(", ");
-      output = evidence.length + " sentences";
+      output = evidence.length + " passages";
     } else {
       if (type === "search") {
         input += " · " + question;

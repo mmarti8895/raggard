@@ -2872,6 +2872,895 @@
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "full_requirement",
       "full_requirement_verification_owner": "RG-P2-CONNECTORS"
+    },
+    {
+      "id": "RG-CW-REVIEW",
+      "title": "Require live usability review",
+      "requirement_refs": [
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-P0-UI",
+        "RG-P0-EVALUATION",
+        "RG-P0-RELEASE"
+      ],
+      "scope": [
+        "Create the repeatable live review workflow for every workspace feature, starting with the source dialog."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Repeat the import review with the local UI and a synthetic source. Demonstrate that missing screenshots, inaccessible controls and missing engine observations fail the review. Final cross-feature acceptance belongs to RG-CW-CHAT."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/workspace/test_review.py",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "regression_verifier",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/review",
+        "tests/workspace/test_review.py"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-CHAT"
+    },
+    {
+      "id": "RG-CW-POLICY",
+      "title": "Control what leaves a source",
+      "requirement_refs": [
+        "CW-04"
+      ],
+      "dependencies": [
+        "RG-P0-AUTHORITY",
+        "RG-P0-UI",
+        "RG-CW-REVIEW"
+      ],
+      "scope": [
+        "Enforce locked defaults and stricter source overrides, including invalidation after policy changes."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Use synthetic mixed records and a locked rule. Verify excluded files never reach parsing and masked values never reach embeddings, prompts, logs, citations or exports in clear form. Tighten a rule mid-turn and verify stale delivery stops while an allowed sibling stays searchable.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_04",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "security",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/policy",
+        "tests/acceptance/test_context_workspace.py::test_cw_04"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-POLICY"
+    },
+    {
+      "id": "RG-CW-SOURCES",
+      "title": "Import a repository or folder",
+      "requirement_refs": [
+        "CW-01"
+      ],
+      "dependencies": [
+        "RG-P0-SOURCE",
+        "RG-P0-INGESTION",
+        "RG-P0-SYNC",
+        "RG-CW-POLICY"
+      ],
+      "scope": [
+        "All eligible files under reviewed Git and folder roots, incremental refresh, removal and resumable progress."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Import 150 eligible files with nested ignores, a binary, an outside link, an unreadable file and two README files. Reconcile counts, query the final eligible file, change one, delete one and revoke another. Verify subsequent retrieval and open citations reflect each action.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_01",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/sources",
+        "tests/acceptance/test_context_workspace.py::test_cw_01"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-SOURCES"
+    },
+    {
+      "id": "RG-CW-PACKING",
+      "title": "Keep originals and compact context",
+      "requirement_refs": [
+        "CW-02"
+      ],
+      "dependencies": [
+        "RG-P0-EVIDENCE",
+        "RG-CW-SOURCES"
+      ],
+      "scope": [
+        "Separate content counts from raw limits and provider usage. Retain exact evidence and serialize compact excerpts."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Compare LF, CRLF, tabs, blank lines and Unicode spaces. Import two 600-passage documents with the first deselected, then a 1,001-line file. Verify indentation, quoted spaces, UTF-8 ranges, stable structured output and recoverable limits without silent truncation.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_02",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/packing",
+        "tests/acceptance/test_context_workspace.py::test_cw_02"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-PACKING"
+    },
+    {
+      "id": "RG-CW-MODELS",
+      "title": "Choose and connect a model",
+      "requirement_refs": [
+        "CW-03"
+      ],
+      "dependencies": [
+        "RG-P0-CREDENTIALS",
+        "RG-P0-BUDGET",
+        "RG-CW-POLICY"
+      ],
+      "scope": [
+        "Capability-based setup and health for local and hosted models. Respect credential and provider policy."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Verify real local inference with external access disabled and one authorized hosted inference with synthetic input. Exercise key rotation, supported OAuth consent and cancellation, unsupported OAuth, timeout, disconnect and expired access. Confirm no silent switch or secret disclosure.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_03",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/models",
+        "tests/acceptance/test_context_workspace.py::test_cw_03"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-MODELS"
+    },
+    {
+      "id": "RG-CW-BUDGET",
+      "title": "Show what fits this turn",
+      "requirement_refs": [
+        "CW-05"
+      ],
+      "dependencies": [
+        "RG-P0-BUDGET",
+        "RG-CW-PACKING",
+        "RG-CW-MODELS"
+      ],
+      "scope": [
+        "Recompute combined context use, enforce the remaining root budget and reconcile real usage."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Select overlapping stores, change the model and reserve, then remove a store. Check deduplication, exact fit, one-token overflow, unknown capacity, blocked paid dispatch, actual usage and cancellation without double counting.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_05",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "frontend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/budget",
+        "tests/acceptance/test_context_workspace.py::test_cw_05"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-BUDGET"
+    },
+    {
+      "id": "RG-CW-RETRIEVAL",
+      "title": "Retrieve only what the answer needs",
+      "requirement_refs": [
+        "CW-06"
+      ],
+      "dependencies": [
+        "RG-P0-ROUTING",
+        "RG-P0-RETRIEVAL",
+        "RG-P0-EVALUATION",
+        "RG-CW-BUDGET"
+      ],
+      "scope": [
+        "Bound evidence selection and compare support and cost against keyword and hybrid retrieval."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Run exact, paraphrase, code, conflicting and unanswerable cases. Inspect outbound evidence IDs, calls and tokens. Recover PRD.md FR-04 in the top three for both reference questions on both corpora. Confirm a search-only fallback.",
+        "Apply CW-08 to every affected view and error state before acceptance."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_06",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/retrieval",
+        "tests/acceptance/test_context_workspace.py::test_cw_06"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-RETRIEVAL"
+    },
+    {
+      "id": "RG-CW-CHAT",
+      "title": "Chat with evidence",
+      "requirement_refs": [
+        "CW-07",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-P0-INTERFACES",
+        "RG-P0-MEMORY",
+        "RG-CW-RETRIEVAL"
+      ],
+      "scope": [
+        "Support follow-ups, cited claims, stop, retry and explicit search-only results using the shared engine."
+      ],
+      "non_goals": [
+        "Unapproved contracts, credential flows, paid calls and writes to source systems."
+      ],
+      "acceptance_criteria": [
+        "Trace an answer to its authorized line and version. Ask a follow-up, revoke its source, switch provider, stop a streamed reply and retry. Verify no withdrawn history is sent, only the intended turn runs and a failed provider yields labeled evidence.",
+        "Apply CW-08 to every affected view and error state before acceptance.",
+        "A first-time reviewer connects an approved source, checks disclosure, asks and verifies a citation without coaching. Verify CW-08 across all delivered views."
+      ],
+      "verification_commands": [
+        "uv run pytest tests/acceptance/test_context_workspace.py::test_cw_07",
+        "npm --prefix nexus run browser",
+        "uv run pytest tests/acceptance/test_context_workspace.py"
+      ],
+      "verification_status": "Planned product acceptance. Existing browser checks alone do not cover this feature.",
+      "specialization": "frontend",
+      "completion_evidence": [
+        "Pinned inputs, verification output and observed engine decisions.",
+        "Sanitized local screenshots before and after refinement, reproduction steps, independent review and retest."
+      ],
+      "status": "blocked",
+      "phase": "implementation",
+      "priority": "P1",
+      "owned_paths": [
+        "src/raggard/workspace/chat",
+        "tests/acceptance/test_context_workspace.py::test_cw_07",
+        "tests/acceptance/test_context_workspace.py::test_cw_08"
+      ],
+      "ownership_policy": "Serialize shared UI and acceptance file edits. Preserve existing domain owners.",
+      "acceptance_stage": "full_requirement",
+      "full_requirement_verification_owner": "RG-CW-CHAT"
+    },
+    {
+      "id": "RG-EVAL-CW-IMPORT",
+      "title": "Import a file and open its citation",
+      "requirement_refs": [
+        "CW-02",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-import/tasks.md.",
+        "Fix admission and selection checks, add a keyboard-accessible capacity preview and recoverable errors. Test both single and bulk selection."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Count only selected passages. When a user deselects all guides and a 600-passage archive, then adds a 600-passage README, the preview shows 600 of 1,000 passages and 400 left, saving succeeds and the Pixel7 search opens the exact command in that README.",
+        "Retain storage limits. When a reselect or a 1,001-passage draft exceeds capacity, or disabled documents exhaust storage, the selection remains valid, the draft survives rejection and the dialog names the actual limit and recovery action.",
+        "Keep source text intact. When the input contains leading indentation, blank lines, tabs and Unicode spaces, only the displayed content count ignores whitespace and reopening the saved text preserves meaningful spacing.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-import --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
+      "specialization": "frontend",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-import/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "verified",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/app.mjs",
+        "nexus/engine.mjs",
+        "nexus/app.css",
+        "nexus/tests/dom.test.mjs",
+        "nexus/tests/engine.test.mjs",
+        "nexus/tests/browser.mjs",
+        "openspec/changes/nexus-cw-import/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-PACKING",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-import/verification.md for implementation f7e1260"
+      ]
+    },
+    {
+      "id": "RG-EVAL-CW-PRIVACY",
+      "title": "Enforce local privacy settings and withdrawal",
+      "requirement_refs": [
+        "CW-04",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-privacy/tasks.md.",
+        "Add settings, a masked preview and policy checks around input, retrieval, stored views, pending delivery and citation reopen. Test exclusion precedence and failure."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Preview safely. When a synthetic ignored file, a redacted excerpt and a permitted sibling are selected, ignored content never reaches the parser, the preview and search show only masked values, and the sibling remains searchable.",
+        "Enforce policy changes. When a user tightens a rule or withdraws a source with a run pending and an older citation open, stale output stops immediately, old results, history, excerpts and exports cannot disclose it and a new query uses current authority.",
+        "Respect inherited rules. When a user attempts to relax a mandatory rule or inspection fails, the locked checkbox explains the restriction and the affected content stays unavailable without logging it.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-privacy --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
+      "specialization": "security",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-privacy/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "verified",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/app.mjs",
+        "nexus/engine.mjs",
+        "nexus/tests/dom.test.mjs",
+        "nexus/tests/browser.mjs",
+        "nexus/policy.mjs",
+        "nexus/tests/policy.test.mjs",
+        "openspec/changes/nexus-cw-privacy/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-POLICY",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-privacy/verification.md for implementation f7e1260"
+      ]
+    },
+    {
+      "id": "RG-EVAL-CW-PACKING",
+      "title": "Pack compact evidence without corrupting originals",
+      "requirement_refs": [
+        "CW-02",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-packing/tasks.md.",
+        "Implement the internal serializer and source mapping with a supplied counter. Cover malformed structured input, overlapping spans and masked records."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Resolve compact evidence. When a fixture contains CRLF, emoji, repeated metadata, Markdown fences, quoted spaces and a large JSON integer, every short ID resolves to the correct original byte span and version, commands and values survive exactly and duplicate metadata occurs once.",
+        "Choose the faithful form. When a compact representation would cost more tokens, reveal a masked span or change structure, the smaller faithful authorized form is used and unavailable evidence stays withheld.",
+        "Keep offsets stable. When LF and CRLF variants are compared after compaction, content character counts agree and each citation resolves against its own unchanged original bytes.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-packing --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-packing/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "verified",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/engine.mjs",
+        "nexus/tests/engine.test.mjs",
+        "nexus/tests/query.test.mjs",
+        "openspec/changes/nexus-cw-packing/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-PACKING",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-packing/verification.md for implementation f7e1260"
+      ]
+    },
+    {
+      "id": "RG-EVAL-CW-RETRIEVAL",
+      "title": "Find supporting lines across local catalogs",
+      "requirement_refs": [
+        "CW-06",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-retrieval/tasks.md.",
+        "Add the reproducible two-corpus support test, then implement bounded selection against current grants. Measure recall at three, support, calls, latency and serialized size."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Find the supporting statement. When both CW-06 reference questions run on each pinned corpus, the proposed selection returns the FR-04 statement at PRD.md line 107 among the first three, with original provenance and no query-specific special case.",
+        "Show insufficient support. When queries include exact identifiers, paraphrases, code, disagreement and missing evidence, permitted support is diversified without duplicates, contradictions stay visible and unsupported queries report insufficient evidence.",
+        "Fail closed on withdrawal. When an indexed grant changes before result delivery or an optional encoder is absent, withdrawn evidence is denied and an explicit keyword request remains usable with a valid keyword catalog.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-retrieval --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser",
+        "npm --prefix nexus run parity"
+      ],
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-retrieval/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "verified",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/engine.mjs",
+        "nexus/agents/query.mjs",
+        "nexus/agents/keywords.mjs",
+        "nexus/tests/query.test.mjs",
+        "nexus/tests/parity.mjs",
+        "openspec/changes/nexus-cw-retrieval/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-RETRIEVAL",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-retrieval/verification.md for implementation f7e1260"
+      ]
+    },
+    {
+      "id": "RG-EVAL-CW-BRIDGE",
+      "title": "Connect an opt-in local workspace to the engine",
+      "requirement_refs": [
+        "CW-04",
+        "CW-06",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-EVAL-CW-PRIVACY"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-bridge/tasks.md.",
+        "After contract approval, add the isolated launcher and read-only query adapter. Recheck permissions at release and on citation access. Document launch, teardown and failure handling."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Use an approved session. When an operator starts the separate loopback workspace with one approved Git catalog, a same-origin session can search the pinned fixture and inspect an authorized citation without providing paths or agent credentials.",
+        "Deny invalid access. When a request lacks a valid session, has an invalid host or origin, or asks outside the grant, it fails before reading source content and no cross-origin access, path or secret is disclosed.",
+        "Keep existing surfaces isolated. When the workspace closes or its grant is revoked, later evidence access fails, the static UI stays offline and the agent HTTP tests still reject browser-origin requests.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-bridge --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser",
+        "npm --prefix nexus run parity"
+      ],
+      "verification_status": "Privacy prerequisite verified. Awaiting explicit approval for the local session, authorization and interface design before implementation.",
+      "specialization": "security",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-bridge/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "awaiting_approval",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/server.mjs",
+        "nexus/agents/query.mjs",
+        "nexus/tests/server.test.mjs",
+        "nexus/tests/http.test.mjs",
+        "nexus/tests/browser.mjs",
+        "nexus/connected.mjs",
+        "nexus/workspace-openapi.json",
+        "nexus/app.mjs",
+        "nexus/tests/connected.test.mjs",
+        "openspec/changes/nexus-cw-bridge/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-POLICY"
+    },
+    {
+      "id": "RG-EVAL-CW-SOURCES",
+      "title": "Search a whole Git tree and a local folder",
+      "requirement_refs": [
+        "CW-01",
+        "CW-04",
+        "CW-06",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-EVAL-CW-BRIDGE"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-sources/tasks.md.",
+        "Implement confirmed preview, versioned batches, progress, cancellation, retry and safe invalidation. Test ranking across batches, duplicate paths, grant changes and folder refresh."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Search the last batch. When the user confirms a 150-eligible-file Git tree and a folder with nested ignores, duplicate basenames, a binary, an outside link and an unreadable item, counts reconcile, every exclusion has a safe reason and a unique term in the last eligible file of each fixture opens at the correct version and line.",
+        "Refresh safely. When a user edits one file, deletes another, withdraws a third and cancels a refresh, progress, active revision and retry are visible, no partial snapshot replaces the previous one and withdrawn material disappears from search, caches, history and citations.",
+        "Bound large sources. When a 1,001-line file contains a final-line marker and a later batch fails validation, no partial coverage is claimed and after a successful retry the marker resolves to the original line without lifting query limits.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-sources --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser",
+        "npm --prefix nexus run parity"
+      ],
+      "verification_status": "Proposed. Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation.",
+      "specialization": "data_engineer",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-sources/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "blocked",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/agents/onboarding.mjs",
+        "nexus/agents/git.mjs",
+        "nexus/agents/keywords.mjs",
+        "nexus/agents/query.mjs",
+        "nexus/app.mjs",
+        "nexus/tests/onboard.test.mjs",
+        "nexus/tests/index.test.mjs",
+        "nexus/tests/browser.mjs",
+        "nexus/connected.mjs",
+        "nexus/workspace-openapi.json",
+        "nexus/agents/folder.mjs",
+        "nexus/tests/folder.test.mjs",
+        "openspec/changes/nexus-cw-sources/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-SOURCES"
+    },
+    {
+      "id": "RG-EVAL-CW-MODELS",
+      "title": "Test and disconnect a local chat model",
+      "requirement_refs": [
+        "CW-03",
+        "CW-04",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-EVAL-CW-BRIDGE"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-models/tasks.md.",
+        "Add the approved server-side adapter, connection settings, synthetic test and disconnect controls. Test deadlines, cancellation, destination policy and model changes."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Prove offline generation. When a user selects and tests an approved local generator with external network access disabled, the UI shows the destination, model identity, capabilities and a genuine generated response to synthetic input without any source content.",
+        "Recover without transfer. When the endpoint times out, returns an unavailable model or attempts a redirect, the request stops, no secondary destination is contacted and Search only remains usable.",
+        "Disconnect during a call. When a user changes the model or disconnects before completion, the late result is discarded, future calls require a current selection and no stale usage is shown.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-models --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Proposed. Obtain owner approval for the specific local generative runtime, model, license, adapter contract and any download or dependency first. Keep live acceptance pending until available.",
+      "specialization": "backend",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-models/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "blocked",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/app.mjs",
+        "nexus/tests/dom.test.mjs",
+        "nexus/tests/server.test.mjs",
+        "nexus/tests/browser.mjs",
+        "nexus/connected.mjs",
+        "nexus/workspace-openapi.json",
+        "nexus/agents/generator.mjs",
+        "nexus/tests/generator.test.mjs",
+        "openspec/changes/nexus-cw-models/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-MODELS"
+    },
+    {
+      "id": "RG-EVAL-CW-BUDGET",
+      "title": "Show the budget before a turn",
+      "requirement_refs": [
+        "CW-05",
+        "CW-02",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-EVAL-CW-PACKING"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-budget/tasks.md.",
+        "Implement pure budget calculation and a keyboard-readable composer breakdown. Test overlapping stores, template overhead, smaller root budgets, missing usage, exact fit and cancellation."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Reconcile the example. When the window is 8,192 with reserve 1,024, fixed input 1,536 and unique evidence 2,048 and root limits permit, the preview shows 3,584 input, 4,608 allocated (56 percent) and 3,584 available without counting overlapping stores twice.",
+        "Invalidate and enforce. When a model, policy, question, source or history changes, or the assembled prompt exceeds the limit by one token, stale values clear, exact fit succeeds, overflow is reduced with disclosure or blocked and no request bypasses root limits.",
+        "Work offline. When no validated tokenizer or capacity exists, the user sees Unknown with a reason and can still inspect source coverage and search.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-budget --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser"
+      ],
+      "verification_status": "Local component verified. Full acceptance stays with the production owner.",
+      "specialization": "frontend",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-budget/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "verified",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/engine.mjs",
+        "nexus/app.mjs",
+        "nexus/tests/engine.test.mjs",
+        "nexus/tests/dom.test.mjs",
+        "nexus/tests/browser.mjs",
+        "openspec/changes/nexus-cw-budget/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-BUDGET",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-budget/verification.md for implementation 8c5d154"
+      ]
+    },
+    {
+      "id": "RG-EVAL-CW-CHAT",
+      "title": "Ask a local model and check its evidence",
+      "requirement_refs": [
+        "CW-07",
+        "CW-03",
+        "CW-05",
+        "CW-06",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-EVAL-CW-IMPORT",
+        "RG-EVAL-CW-RETRIEVAL",
+        "RG-EVAL-CW-MODELS",
+        "RG-EVAL-CW-BUDGET"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-chat/tasks.md.",
+        "Wire scoped history, evidence selection, model budget enforcement, local generation, Stop, Retry and citation inspection. Test cross-session isolation, unsupported answers and model switches."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Answer and follow up. When a user asks and follows up about a permitted README with a local generator, a supported answer opens its actual line and version, the outbound context matches the preview and reported usage reconciles without double counting.",
+        "Withdraw mid-turn. When a source is withdrawn or policy tightens during a call, pending delivery stops, old links deny access and the next turn contains no withdrawn history or excerpts.",
+        "Stop and recover. When the user stops a turn, retries once and then the local model becomes unavailable, each explicit attempt is bounded, late output is hidden, the question survives and a labelled search result remains available.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-chat --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser",
+        "npm --prefix nexus run parity"
+      ],
+      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "specialization": "frontend",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-chat/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "blocked",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/app.mjs",
+        "nexus/engine.mjs",
+        "nexus/tests/query.test.mjs",
+        "nexus/tests/dom.test.mjs",
+        "nexus/tests/browser.mjs",
+        "nexus/connected.mjs",
+        "nexus/workspace-openapi.json",
+        "nexus/agents/query.mjs",
+        "nexus/tests/connected.test.mjs",
+        "openspec/changes/nexus-cw-chat/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-CHAT"
+    },
+    {
+      "id": "RG-EVAL-CW-JOURNEY",
+      "title": "Verify the complete local workspace",
+      "requirement_refs": [
+        "CW-01",
+        "CW-02",
+        "CW-03",
+        "CW-04",
+        "CW-05",
+        "CW-06",
+        "CW-07",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-EVAL-CW-CHAT",
+        "RG-EVAL-CW-SOURCES"
+      ],
+      "scope": [
+        "Local Nexus evaluation only. See openspec/changes/nexus-cw-journey/tasks.md.",
+        "Integrate folder and Git selections with the local turn. Add a reproducible clean-start test, parity assertions, teardown checks and a short operator guide with prerequisites and limits."
+      ],
+      "non_goals": [
+        "Production implementation or acceptance, remote transfers, paid calls and changes to existing security gates."
+      ],
+      "acceptance_criteria": [
+        "Complete a first session. When a first-time reviewer starts the documented local stack and uses both stores without coaching, they can explain disclosure, check the budget, ask a cross-store question, verify both original locations and complete a follow-up.",
+        "Compare evidence. When equivalent authorized Git queries use browser, MCP, HTTP and Python with the same pin, the allowed evidence identities and locations agree and no denied item is returned on any surface.",
+        "Recover and refine. When the model stops and an operator withdraws a source, then the reviewer retries, offline search still serves permitted results, stale citations remain inaccessible and any usability failure has a documented fix and successful rerun.",
+        "Follow the CW-08 local review procedure in docs/requirements/context-workspace/ROADMAP.md."
+      ],
+      "verification_commands": [
+        "openspec validate nexus-cw-journey --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run lint",
+        "npm --prefix nexus run browser",
+        "npm --prefix nexus run parity"
+      ],
+      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "specialization": "regression_verifier",
+      "completion_evidence": [
+        "openspec/changes/nexus-cw-journey/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+      ],
+      "status": "blocked",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "nexus/tests/browser.mjs",
+        "nexus/tests/parity.mjs",
+        "nexus/tests/repository.mjs",
+        "nexus/README.md",
+        "nexus/connected.mjs",
+        "nexus/app.mjs",
+        "nexus/agents/query.mjs",
+        "nexus/tests/query.test.mjs",
+        "openspec/changes/nexus-cw-journey/"
+      ],
+      "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
+      "acceptance_stage": "component",
+      "full_requirement_verification_owner": "RG-CW-CHAT"
     }
   ]
 }

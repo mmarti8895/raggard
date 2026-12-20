@@ -16,5 +16,6 @@ All records are proposed. The user has requested an architecture approval gate. 
 | [0010](0010-async-hnsw.md) | Preferred asynchronous pgvector index for evaluation |
 | [0011](0011-nexus-syntax-evaluation.md) | JavaScript and Python syntax parsers for local Nexus navigation |
 | [0012](0012-nexus-local-embeddings.md) | Pinned local embeddings for Nexus repository search evaluation |
+| [0013](0013-local-workspace-evaluation.md) | Proposed local workspace evaluation and unchanged production gates |
 
 An accepted record must contain approver, timestamp, exact artifact digest and scope. A replacement record supersedes a prior decision with linked rationale. Security controls cannot be weakened through task convenience or upstream defaults.

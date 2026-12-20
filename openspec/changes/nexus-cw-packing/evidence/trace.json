@@ -1,0 +1,82 @@
+{
+  "source": "Release 🌱\r\nThe kestrel   ships in April.\r\nVerify the kestrel   manually.",
+  "request": {
+    "query": "kestrel",
+    "source_ids": [
+      "guide"
+    ]
+  },
+  "agent": [
+    {
+      "id": "e1",
+      "source_id": "guide",
+      "source_sha256": "b82e18aeea9933c551f59b9318f80f3b439cb7bc6066bfb861b2545cd8062d54",
+      "line": 2,
+      "start_byte": 14,
+      "end_byte": 43,
+      "text": "The kestrel   ships in April.",
+      "reason": "Matched kestrel"
+    },
+    {
+      "id": "e2",
+      "source_id": "guide",
+      "source_sha256": "b82e18aeea9933c551f59b9318f80f3b439cb7bc6066bfb861b2545cd8062d54",
+      "line": 3,
+      "start_byte": 45,
+      "end_byte": 75,
+      "text": "Verify the kestrel   manually.",
+      "reason": "Matched kestrel"
+    }
+  ],
+  "projection": {
+    "sources": {
+      "s1": {
+        "source_id": "guide",
+        "source_sha256": "b82e18aeea9933c551f59b9318f80f3b439cb7bc6066bfb861b2545cd8062d54"
+      }
+    },
+    "evidence": [
+      {
+        "id": "e1",
+        "source": "s1",
+        "line": 2,
+        "start_byte": 14,
+        "end_byte": 43,
+        "text": "The kestrel ships in April."
+      },
+      {
+        "id": "e2",
+        "source": "s1",
+        "line": 3,
+        "start_byte": 45,
+        "end_byte": 75,
+        "text": "Verify the kestrel manually."
+      }
+    ]
+  },
+  "tokenCount": null,
+  "bytes": 341,
+  "milliseconds": {
+    "baseline": [
+      1.79910000000001,
+      1.4762000000000057,
+      1.8631999999999493,
+      1.5331000000000472,
+      1.6829000000000178
+    ],
+    "head": [
+      1.9256000000000313,
+      2.1154999999999973,
+      1.6649999999999636,
+      1.7884000000000242,
+      1.8530999999999835
+    ],
+    "projection": [
+      0.054100000000005366,
+      0.058400000000006,
+      0.04149999999998499,
+      0.09699999999997999,
+      0.06220000000001846
+    ]
+  }
+}

@@ -1,5 +1,20 @@
-import { initialGraph, run, validate } from "./engine.mjs";
+import {
+  initialGraph,
+  limits,
+  run,
+  selectionSize,
+  validate,
+} from "./engine.mjs";
+import {
+  InspectionError,
+  defaults,
+  inspectName,
+  inspectSource,
+  project,
+  redact,
+} from "./policy.mjs";
 import { mountStudio } from "./studio.mjs";
+import { planTurn } from "./budget.mjs";
 import { mountExplore } from "./explore.mjs";
 
 export function mountWorkspace() {
@@ -55,9 +70,12 @@ export function mountWorkspace() {
     },
     {
       name: "Data privacy.md",
-      text: "Your documents and questions stay in this browser tab. The local workspace sends no documents to a remote model or service. Reloading the page clears source changes, questions and execution history. Layout and theme preferences are saved in browser storage when available. Deselect a source to exclude it from future searches. Existing answers remain in memory until reload.",
+      text: "Your documents and questions stay in this browser tab. The local workspace sends no documents to a remote model or service. Reloading the page clears source changes, questions and execution history. Layout and theme preferences are saved in browser storage when available. Deselect a source to exclude it from future searches. Removing a source or saving privacy settings clears earlier results.",
     },
   ];
+  let policy = defaults,
+    revision = 1,
+    changed = "Session defaults";
   let docs = guide.map((d) => ({ ...d, enabled: true })),
     graph = initialGraph(),
     runs = [],
@@ -137,6 +155,7 @@ export function mountWorkspace() {
           .join("")
       : "";
     $("utilities").innerHTML =
+      btn("privacy", "lock", "Settings", "Settings · Context privacy") +
       btn("dark", "moon", prefs.dark ? "Light theme" : "Dark theme") +
       btn("help", "help", "Help & shortcuts") +
       `<div class="nx-local"><b>R</b><span>Local workspace<small>Private session</small></span></div>`;
@@ -157,7 +176,7 @@ export function mountWorkspace() {
  <div class="nx-row"><h2>${icon("layers")} Sources <small>${docs.length}</small></h2>${btn("sources", "close", "", "Close sources")}</div>
  ${btn("add", "add", "Add source", "Add source", "nx-add")}
  <div class="nx-row"><h3>In context</h3><button data-action="all" class="nx-link" ${docs.length ? "" : "hidden"}>${docs.every((d) => d.enabled) ? "Deselect all" : "Select all"}</button></div>
- <div class="nx-docs">${docs.map((d, i) => `<div class="nx-source"><button data-action="doc:${i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${d.text.length.toLocaleString()} characters</small></span></button><input type="checkbox" data-doc="${i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`).join("") || "<p>Add a document to get started.</p>"}</div>
+ <div class="nx-docs">${docs.map((d, i) => `<div class="nx-source"><button data-action="doc:${i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${[...d.text.replace(/\p{White_Space}/gu, "")].length.toLocaleString()} non-space characters</small></span></button><input type="checkbox" data-doc="${i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`).join("") || "<p>Add a document to get started.</p>"}</div>
  <div class="nx-foot">${icon("lock")}<span>Sources stay in this tab.<br>Reload to clear your session.</span></div>`;
     const grip = $("resize");
     function width(n) {
@@ -194,6 +213,18 @@ export function mountWorkspace() {
     const count = docs.filter((d) => d.enabled).length;
     return `<form id="askForm"><textarea id="question" maxlength="500" rows="2" aria-label="Ask a question" placeholder="Ask a question about your sources…">${escape(draft)}</textarea><div class="nx-compose">${btn("add", "add", "", "Add source")}${btn("sources", "layers", count + (count === 1 ? " source" : " sources"), "Choose sources", "nx-count")}<div class="nx-spacer"></div>${btn("pipeline", "studio", "Pipeline", "Inspect pipeline", "nx-pipe")}<button type="submit" class="nx-send" title="Ask (Enter)" aria-label="Ask">${icon("send")}</button></div></form><p role="alert" id="askError"></p>`;
   }
+  function turnPanel() {
+    const selected = docs.filter((d) => d.enabled);
+    const source = graph.nodes.find((node) => node.type === "source");
+    const active = selected.slice(0, source?.limit);
+    const size = active.length ? selectionSize(active) : 0;
+    const plan = planTurn(null);
+    return `<details id="turn">
+      <summary><strong>This turn</strong> <span>${selected.length} of ${docs.length} selected${active.length < selected.length ? " · searching " + active.length : ""} · ${size.toLocaleString("en-US")} passages</span></summary>
+      <div class="nx-turn-info"><div role="status"><strong>${plan.summary}</strong> · ${plan.detail}</div>
+      <div><span id="length"></span> characters in question · No persistent index</div></div>
+    </details>`;
+  }
   function answer(r) {
     const strategy =
       r.strategy === "bm25" ? "Keyword search" : "Exact " + r.strategy;
@@ -210,8 +241,13 @@ export function mountWorkspace() {
   }
   function ask() {
     main.innerHTML = `<div class="nx-ask ${selected ? "answered" : ""}"><div class="nx-inner">${selected ? answer(selected) : `<div class="nx-hero">${wave()}${logo}<h1>Ask Raggard</h1><p>Find answers grounded in your sources.</p></div>`}${composer()}${selected ? "" : `<div class="nx-prompts"><h3>Try asking</h3>${prompts.map((p, i) => `<button type="button" data-action="prompt:${i}">${icon(["file", "studio", "lock"][i])}${p}${icon("arrow")}</button>`).join("")}</div>`}</div></div>`;
+    $("askForm").insertAdjacentHTML("afterend", turnPanel());
     const q = $("question");
-    q.oninput = () => (draft = q.value);
+    q.oninput = () => {
+      draft = q.value;
+      $("length").textContent = [...draft].length;
+    };
+    q.oninput();
     q.onkeydown = (e) => {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
         e.preventDefault();
@@ -231,8 +267,8 @@ export function mountWorkspace() {
         throw Error("Select a source or add a document before asking.");
       const result = run(
         graph,
-        docs.filter((d) => d.enabled),
-        $("question").value.trim(),
+        docs.filter((d) => d.enabled).map((d) => inspectSource(d, policy)),
+        redact($("question").value.trim(), policy.personal),
       );
       result.graph = JSON.stringify(graph);
       runs = [result, ...runs].slice(0, 20);
@@ -277,13 +313,85 @@ export function mountWorkspace() {
       );
     else mountExplore(main, view, runs, Math.max(0, runs.indexOf(selected)));
   }
+  function invalidate() {
+    runs = [];
+    selected = null;
+    draft = "";
+    modal.close();
+    modal.replaceChildren();
+    $("sources").replaceChildren();
+    render();
+  }
+
+  function updatePolicy(next) {
+    policy = next;
+    revision++;
+    changed = "Local operator · " + new Date().toLocaleString();
+    const result = project(docs, policy);
+    docs = result.accepted;
+    invalidate();
+    notify(
+      result.failed
+        ? "Inspection failed. Re-add plain text to retry."
+        : "Privacy updated. Cleared earlier results.",
+    );
+    if (mobile.matches) main.focus();
+    else $("utilities").querySelector("[data-action=privacy]").focus();
+  }
+
+  function privacy() {
+    const option = (id, title, enabled = true, locked = false) =>
+      `<label class="nx-rule"><input id="${id}" type="checkbox" ${enabled ? "checked" : ""} ${locked ? "disabled" : ""}>${title}${locked ? "<small>Locked</small>" : ""}</label>`;
+    dialog(
+      "Context privacy",
+      `
+      <p>Workspace rules apply to every source in this tab. Local mode locks the required protections.</p>
+      <div class="nx-privacy">
+        ${option("generated", "Ignore generated files and dependencies", policy.generated)}
+        ${option("keys", "Ignore private configuration and keys", true, true)}
+        ${option("tokens", "Mask credentials and tokens", true, true)}
+        ${option("personal", "Mask email addresses", policy.personal)}
+        ${option("device", "Keep context on this device", true, true)}
+      </div>
+      <section class="nx-impact" aria-label="Preview changes">
+        <strong>Preview changes</strong>
+        <div role="status" id="impact"></div>
+        <small>Saving clears past results. To restore excluded or masked text, change the rule and import again.</small>
+      </section>
+      <p class="nx-revision">Revision ${revision} · ${escape(changed)}</p>
+      ${btn("applyPrivacy", "lock", "Save settings", "Save settings", "primary")}
+    `,
+    );
+    const choices = () => ({
+      generated: $("generated").checked,
+      personal: $("personal").checked,
+    });
+    function preview() {
+      const { accepted, excluded, failed } = project(docs, choices());
+      const masked = accepted.filter((d) =>
+        /\[(?:email|credential)\]/.test(d.text),
+      ).length;
+      $("impact").textContent =
+        `${accepted.length} kept · ${excluded} excluded · ${masked} with mask markers · ${failed} failed. Masks use [credential] and [email].`;
+    }
+    $("generated").onchange = $("personal").onchange = preview;
+    preview();
+    modal.querySelector('[data-action="applyPrivacy"]').onclick = () =>
+      updatePolicy(choices());
+  }
   function addSource() {
     dialog(
       "Add source",
-      `<p>Paste text or choose a plain text or Markdown file. Only use documents you can share on this device.</p>
+      `<p>Choose a Markdown or text file, or paste text. It stays in this tab.</p>
  <label>Choose file<input type="file" id="file" accept=".md,.txt,text/plain,text/markdown"></label>
  <label>Source name<input id="name" maxlength="120" placeholder="Project notes"></label>
- <label>Text<textarea id="body" rows="7" maxlength="100000"></textarea></label>
+ <label>Source preview<textarea id="body" rows="7" spellcheck="false" aria-describedby="contentCount feedback"></textarea></label>
+ <section id="meter" aria-label="Import preview" role="status" aria-atomic="true">
+ <div><strong>Selected after adding</strong><strong id="used"></strong></div>
+ <progress id="capacity" aria-label="Selected passages" max="${limits.sentences}"></progress>
+ <div><span id="contentCount"></span><span id="remaining"></span></div>
+ <div class="nx-model"><strong>Model tokens</strong><span>Unavailable · No model connected</span></div>
+ </section>
  <p id="feedback" role="alert"></p>${btn("save", "add", "Add to context", "Add to context", "primary")}`,
     );
     const file = $("file"),
@@ -291,51 +399,117 @@ export function mountWorkspace() {
       name = $("name"),
       body = $("body"),
       save = modal.querySelector("[data-action=save]");
+    let original;
+    function draftSource() {
+      return {
+        generated: name.dataset.generated === "true",
+        name: name.value.trim(),
+        text: original ?? body.value,
+        enabled: true,
+      };
+    }
+    function preview(mask = false) {
+      const draft = draftSource();
+      feedback.textContent = "";
+      $("capacity").hidden = true;
+      $("used").textContent = "";
+      $("remaining").textContent = "";
+      if (draft.text.length > limits.characters) {
+        $("contentCount").textContent = "Source too large";
+        feedback.textContent =
+          "Shorten the draft to 100,000 UTF-16 units or fewer.";
+        return;
+      }
+      $("contentCount").textContent = "";
+      try {
+        const candidate = inspectSource(draft, policy);
+        if (mask) body.value = candidate.text;
+        const count = [...candidate.text.replace(/\p{White_Space}/gu, "")]
+          .length;
+        $("contentCount").textContent =
+          count.toLocaleString("en-US") + " non-space characters";
+        if (!candidate.name || !candidate.text.trim()) return;
+        const used = selectionSize([...docs, candidate]);
+        $("capacity").hidden = false;
+        $("capacity").value = used;
+        $("used").textContent =
+          used.toLocaleString("en-US") + " / 1,000 passages";
+        $("remaining").textContent = limits.sentences - used + " passages left";
+        return candidate;
+      } catch (e) {
+        feedback.textContent = e.message;
+      }
+    }
+    name.oninput = () => preview(true);
+    body.onchange = () => preview(true);
+    body.oninput = (event) => {
+      original = undefined;
+      preview(event.inputType === "insertFromPaste");
+    };
+    preview();
+    save.onclick = (event) => {
+      event.stopPropagation();
+      const candidate = preview();
+      if (!candidate) {
+        if (!feedback.textContent)
+          feedback.textContent = "Enter a name and source text.";
+        return;
+      }
+      docs.push(candidate);
+      modal.close();
+      modal.replaceChildren();
+      render();
+      notify("Source added to context");
+    };
     file.onchange = async () => {
       const f = file.files[0];
       if (!f) return;
+      file.value = "";
       save.disabled = true;
+      file.disabled = true;
+      body.readOnly = name.readOnly = true;
       feedback.textContent = "Reading file…";
       try {
         if (f.size > 400000 || !/[.](txt|md)$/i.test(f.name))
           throw Error("Choose a .txt or .md file under 400 KB.");
-        const text = new TextDecoder("utf-8", { fatal: true }).decode(
-          await f.arrayBuffer(),
-        );
+        const generated = inspectName(f.name, policy);
+        const text = new TextDecoder("utf-8", {
+          fatal: true,
+          ignoreBOM: true,
+        }).decode(await f.arrayBuffer());
+        if (!modal.open || !file.isConnected) return;
+        const safe = redact(text, policy.personal);
         name.value = f.name.slice(0, 120);
-        body.value = text;
-        feedback.textContent = "";
+        original = safe;
+        body.value = safe;
+        name.dataset.generated = String(generated);
+        preview();
       } catch (e) {
         feedback.textContent =
-          e.name === "NotAllowedError"
-            ? "Permission denied. Paste the text instead."
-            : "Cannot read this file. Choose UTF-8 .txt or .md under 400 KB.";
+          e instanceof InspectionError
+            ? e.message
+            : e.name === "NotAllowedError"
+              ? "Permission denied. Paste the text instead."
+              : "Cannot read this file. Choose UTF-8 .txt or .md under 400 KB.";
       } finally {
         save.disabled = false;
+        file.disabled = false;
+        body.readOnly = name.readOnly = false;
       }
     };
   }
-  function saveSource() {
-    const name = $("name").value.trim(),
-      text = $("body").value.trim();
-    let error = "";
-    if (!name || !text) error = "Enter a name and source text.";
-    else if (docs.some((d) => d.name === name))
-      error = "Choose a unique source name.";
-    else
-      try {
-        run(initialGraph(), [...docs, { name, text }], "validation");
-      } catch (e) {
-        error = e.message;
-      }
-    if (error) {
-      $("feedback").textContent = error;
-      return;
+  function selectSources(enabled, index) {
+    const next = docs.map((d, i) =>
+      index === undefined || i === index ? { ...d, enabled } : d,
+    );
+    try {
+      selectionSize(next);
+      docs = next;
+      return true;
+    } catch (e) {
+      notify(e.message);
+      return false;
     }
-    docs.push({ name, text, enabled: true });
-    modal.close();
-    render();
-    notify("Source added to context");
   }
   function palette() {
     dialog(
@@ -346,6 +520,7 @@ export function mountWorkspace() {
       ...Object.entries(pages).map(([id, name]) => [id, id, name]),
       ["add", "add", "Add source"],
       ["dark", "moon", "Toggle theme"],
+      ["privacy", "lock", "Settings · Context privacy"],
       ...docs.map((d, i) => ["doc:" + i, "file", d.name]),
       ...runs.map((r, i) => ["recent:" + i, "chat", r.question]),
     ];
@@ -365,7 +540,6 @@ export function mountWorkspace() {
   }
   function action(command) {
     const [a, index] = command.split(":");
-    if (a === "save") return saveSource();
     modal.close();
     if (Object.hasOwn(pages, a)) return navigate(a);
     if (a === "rail" || a === "sources") {
@@ -393,25 +567,32 @@ export function mountWorkspace() {
       draft = "";
       navigate("ask");
     } else if (a === "palette") palette();
+    else if (a === "privacy") privacy();
     else if (a === "help")
       dialog(
         "Workspace guide",
-        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 characters and 1,000 sentences per session. Only the latest 20 executions are retained in memory. Reload to clear.</p>",
+        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 UTF-16 units per tab and 1,000 passages selected. Only the latest 20 executions are retained in memory. Reload to clear.</p>",
       );
     else if (a === "add") addSource();
     else if (a === "doc") {
       const d = docs[index];
       dialog(
         d.name,
-        "<pre>" +
-          escape(d.text) +
-          "</pre>" +
+        "<pre></pre>" +
           btn("remove:" + index, "close", "Remove from sources") +
-          "<p>Earlier executions keep their evidence until reload.</p>",
+          "<p>Removing this source clears all earlier results in this tab.</p>" +
+          (policy.personal || d.personal
+            ? "<p>Inherited protection · Email masking on</p>"
+            : btn("mask:" + index, "lock", "Mask emails in this source")),
       );
+      modal.querySelector("pre").textContent = d.text;
+    } else if (a === "mask") {
+      docs[index].personal = true;
+      updatePolicy(policy);
     } else if (a === "remove") {
       docs.splice(Number(index), 1);
-      render();
+      invalidate();
+      notify("Source removed. Cleared earlier results.");
     } else if (a === "cite") {
       const e = selected.evidence.filter((e) => e.selected)[index];
       dialog(
@@ -420,7 +601,7 @@ export function mountWorkspace() {
       );
     } else if (a === "all") {
       const enabled = !docs.every((d) => d.enabled);
-      docs.forEach((d) => (d.enabled = enabled));
+      if (!selectSources(enabled)) return;
       sourcePanel();
       ask();
     } else if (a === "pipeline")
@@ -445,7 +626,10 @@ export function mountWorkspace() {
       document.body.classList.remove("show-nav");
   });
   $("sources").onchange = (e) => {
-    docs[e.target.dataset.doc].enabled = e.target.checked;
+    if (!selectSources(e.target.checked, Number(e.target.dataset.doc))) {
+      e.target.checked = false;
+      return;
+    }
     ask();
     $("sources").querySelector("[data-action=all]").textContent = docs.every(
       (d) => d.enabled,

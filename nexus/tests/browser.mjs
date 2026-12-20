@@ -73,6 +73,13 @@ try {
     release();
     await opening;
     await inspect("ask");
+    const budget = p.locator("#turn summary");
+    await budget.focus();
+    await press("Enter");
+    await p.locator("#turn[open]").waitFor();
+    assert.match(await p.innerText("#turn"), /Unknown.*No model/);
+    await inspect("budget");
+    await press("Enter");
     await view("runs");
     await p.getByText("No runs yet").waitFor();
     await view("ask");
@@ -158,6 +165,101 @@ try {
       /brief|harbor|kestrel/i,
     );
     await inspect("dark");
+    const openSources = async () => {
+      if (width <= 900) await p.locator("#bar [data-action=sources]").click();
+    };
+    await openSources();
+    await button("all").click();
+    assert.match(await budget.textContent(), /0 of 3.*0 passages/);
+    const load = async (name, text) => {
+      await button("add").click();
+      await p.setInputFiles("#file", {
+        name,
+        mimeType: "text/markdown",
+        buffer: Buffer.from(text),
+      });
+      await p.locator("#modal [data-action=save]:enabled").waitFor();
+      assert.equal(await p.inputValue("#name"), name);
+    };
+    await load("Archive.md", "Archived note\n".repeat(600));
+    await button("save").click();
+    await openSources();
+    await p.getByLabel("Include Archive.md").uncheck();
+    const command = '  avdmanager create avd -n Pixel7 -k "android-34"';
+    const readme = command + "\n" + "Device checklist\n".repeat(599);
+    await load("README.md", readme);
+    await p.fill("#body", "row\n".repeat(1001));
+    await button("save").click();
+    assert.match(await p.innerText("#feedback"), /1,000 passages/);
+    await p.fill("#body", readme);
+    assert.equal(await p.innerText("#remaining"), "400 passages left");
+    await press("Tab");
+    assert.ok(await p.locator("[data-action=save]:focus").isVisible());
+    await inspect("capacity");
+    await press("Enter");
+    await p.fill("#question", "How do I create a Pixel7 emulator?");
+    assert.match(await budget.textContent(), /1 of 5.*600 passages/);
+    await press("Enter");
+    assert.equal(await p.innerText(".nx-answer p"), command.trim());
+    await button("cite:0").click();
+    assert.equal(await p.innerText("#modal pre"), command.trim());
+    await press("Escape");
+    await p.reload();
+    await p.locator("#askForm").waitFor();
+    const settings = async () => {
+      await press("Control+k");
+      await p.fill("#query", "Context privacy");
+      await press("Enter");
+      await p.locator("#personal").waitFor();
+    };
+    await settings();
+    assert.ok(await p.locator("#tokens").isDisabled());
+    await inspect("privacy");
+    await p.uncheck("#personal");
+    await button("applyPrivacy").click();
+    await p.locator("#askForm [data-action=add]").click();
+    const upload = async (name) => {
+      await p.setInputFiles("#file", {
+        name,
+        mimeType: "text/markdown",
+        buffer: Buffer.from(
+          "Oriole team@example.test\napi_key=demo_synthetic_value",
+        ),
+      });
+      await p.locator("#modal [data-action=save]:enabled").waitFor();
+    };
+    await upload(".env.txt");
+    assert.match(await p.innerText("#feedback"), /Excluded/);
+    assert.equal(await p.inputValue("#body"), "");
+    await upload("Oriole.md");
+    assert.equal(
+      await p.inputValue("#body"),
+      "Oriole team@example.test\n[credential]",
+    );
+    await button("save").click();
+    await p.fill("#question", "Oriole");
+    await press("Enter");
+    assert.match(await p.innerText(".nx-answer p"), /team@example/);
+    await settings();
+    await p.check("#personal");
+    assert.match(await p.innerText("#impact"), /1 with mask markers/);
+    await button("applyPrivacy").click();
+    assert.equal(await p.locator("#recent button").count(), 0);
+    await p.fill("#question", "Oriole");
+    await press("Enter");
+    await button("cite:0").click();
+    assert.equal(await p.innerText("#modal pre"), "Oriole [email]");
+    await press("Escape");
+    if (width <= 900) await p.locator("#bar [data-action=sources]").click();
+    await p.getByTitle("Inspect Oriole.md").click();
+    await button("remove:3").click();
+    assert.doesNotMatch(
+      await p.content(),
+      /Oriole|team@example|demo_synthetic_value/,
+    );
+    await p.fill("#question", "pipeline");
+    await press("Enter");
+    assert.match(await p.innerText(".nx-answer p"), /pipeline/i);
     assert.deepEqual(errors, []);
     await p.close();
     console.log(device + " passed");

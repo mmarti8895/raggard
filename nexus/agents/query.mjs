@@ -3,6 +3,7 @@ import { resolve, dirname } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import {
   initialGraph,
+  defaultAnswers,
   isSymbol,
   limits,
   run,
@@ -101,18 +102,28 @@ function selection(body, indexed) {
   return { ids, navigation };
 }
 
-function verifiedPassages(matches, docs, counts) {
-  const rows = matches.length ? passages(docs, limits.documents) : [];
-  const evidence = matches.map((match) => {
+function verifiedPassages(matches, sources, counts, load) {
+  const evidence = [];
+  const seen = new Set();
+  let rows;
+  for (const match of matches) {
     const { name, start } = match;
+    if (!sources.has(name)) {
+      if (sources.size === defaultAnswers) continue;
+      load(name);
+      rows = passages([...sources.values()], limits.documents);
+    }
     const row = rows.find((r) => r.name === name && r.start === start);
     if (
       !row ||
       !isDeepStrictEqual(keywordCounts(row.text), counts.get(name)[start])
     )
       throw unavailable();
-    return { ...match, text: row.text };
-  });
+    if (seen.has(row.text)) continue;
+    seen.add(row.text);
+    evidence.push({ ...match, text: row.text });
+    if (evidence.length === defaultAnswers) break;
+  }
   return {
     strategy: "bm25",
     evidence,
@@ -163,22 +174,8 @@ export function openCatalog(path) {
     if (!current()) throw unavailable();
     const counts = new Map();
     let matches, fuse;
-    try {
-      if (keywords) {
-        verifyGitIndex(dirname(path), config.sources, index, deadline);
-        if (hybrid) {
-          try {
-            vectors ??= openVectors(index);
-            fuse = vectors(body.query);
-          } catch {
-            // Only optional inference can degrade. Git and evidence checks stay mandatory.
-            fuse = undefined;
-          }
-        }
-        matches = rankRepository(catalog.keys(), index, keywords, fuse);
-      }
-      const selected = ids ?? new Set(matches.map((row) => row.name));
-      for (const name of selected) {
+    function load(name) {
+      try {
         const source = catalog.get(name);
         if (!source) throw unavailable();
         const text = source.load(deadline);
@@ -192,7 +189,30 @@ export function openCatalog(path) {
           sha256,
           git: source.git,
         });
+      } catch {
+        throw unavailable();
       }
+    }
+    try {
+      if (keywords) {
+        verifyGitIndex(dirname(path), config.sources, index, deadline);
+        if (hybrid) {
+          try {
+            vectors ??= openVectors(index);
+            fuse = vectors(body.query);
+          } catch {
+            // Only optional inference can degrade. Git and evidence checks stay mandatory.
+            fuse = undefined;
+          }
+        }
+        matches = rankRepository(
+          catalog.keys(),
+          index,
+          keywords,
+          fuse,
+          limits.sentences,
+        );
+      } else ids.forEach(load);
     } catch {
       throw unavailable();
     }
@@ -200,7 +220,7 @@ export function openCatalog(path) {
     try {
       const docs = [...sources.values()];
       result = matches
-        ? verifiedPassages(matches, docs, counts)
+        ? verifiedPassages(matches, sources, counts, load)
         : navigation
           ? navigate(docs, body.query, body.navigation, deadline)
           : run(
