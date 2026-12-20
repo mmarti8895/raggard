@@ -1,5 +1,21 @@
 # Raggard execution status
 
+## December 20, 2026. Runtime inventory, recovery and interrupted workflows
+
+Resume [rg-p0-deps](../openspec/changes/rg-p0-deps/tasks.md) at **7/17**. Of 60 backlog tasks, 12 are done or verified and 48 are blocked. Only RG-P0-DEPS has no blocked predecessor. The [decision trail](../docs/phase0/execution/qualification-48-54.tsv) and [test evidence](../docs/traceability/execution-evidence.md) distinguish the verified experiments from acceptance. Preserve the completed 40/40 local workspace tasks. No UI, application API or deployment changed.
+
+- [MCP-48](../docs/phase0/execution/mcp-48/REPORT.md) tested signed local requests and withdrawal. [Assets-49](../docs/phase0/execution/assets-49/REPORT.md), [49A](../docs/phase0/execution/assets-49a/REPORT.md) and [49B](../docs/phase0/execution/assets-49b/REPORT.md) bind eight assets, embedding metadata, Node and 32 Linux files to development inputs.
+- [Recovery-50](../docs/phase0/execution/postgres-recovery-50/REPORT.md) verified WAL recovery of two saved exports. [Contention-51](../docs/phase0/execution/postgres-contention-51/REPORT.md) reproduced an identical approval losing its receipt. Acquire the owner's row lock in a separate statement inside the same transaction. The controller passed all seven overlaps. The original single statement alone remains insufficient.
+- [Schema-52](../docs/phase0/execution/schema-52/REPORT.md) preserved both UTF-8 exports. [Migration-53](../docs/phase0/execution/migration-53/REPORT.md) identifies all 60 current parents and dependencies. [Workflow-54](../docs/phase0/execution/workflow-54/REPORT.md) tested FastAPI with the real in-memory LangGraph saver. Only one of five interrupted runs released a result. The database fixture and graph are separate experiments.
+
+### Inputs needed to advance
+
+1. For 2.4 and 2.5, reconcile exact build records, distribution payload, corresponding sources, notices and advisory decisions against [Native-37](../docs/phase0/execution/native-37/REPORT.md). Select exact image layers before 49C. Keep package and historical profile pins intact.
+2. For 3.1 and 3.2 preserve the [host rejection](../docs/phase0/execution/containment-scope-06/REPORT.md). Require a permitted test scope and an accepted worker environment. Keep product caching and recursion disabled.
+3. For 3.4 and 4.2 obtain selected ingress, issuer lifecycle and replacement inputs for the actual importing parents. Next useful integration needs a reviewed durable replacement contract with authenticated decisions, idempotency receipts, rollback and budget reconciliation. Do not equate sequential resume, a local SQL experiment or archived wheel availability with this integration.
+4. For 5.1 keep spending at $0. No account sign-in or model prompt before asset qualification, reconciliation of the previous attempt and actual billing confirmation. For 5.2 the guest has 15.58 GiB. Obtain a qualifying reference Linux host and connection or a reviewed protocol revision.
+5. Keep 6.1 and 6.2 pending complete independent acceptance. Do not start platform or runtime trials or open the implementation gate. No release, sync, archive or publication.
+
 ## December 20, 2026. PostgreSQL and document portability
 
 [Portability-45](../docs/phase0/execution/postgres-portability-45/REPORT.md) resolves the local host discrepancy for this experiment only. The owner approved a separate reviewed WSL profile. The actual adapter transferred both scoped checkpoints, 128 namespace cases passed and all six shutdown checks passed. Preserve WSL-29 and the Portability-44 rejection. [MCP-46](../docs/phase0/execution/mcp-closure-46/REPORT.md) matched 28 active wheels to their lock entries. [Document-47](../docs/phase0/execution/document-portability-47/REPORT.md) replayed two immutable documents in a separate reader. All 56 combined offline tests passed.

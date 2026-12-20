@@ -1,5 +1,29 @@
 # Execution evidence by requirement
 
+## Dependency evidence 48 through 54, December 20
+
+CORE-009, CORE-011, CORE-012 and HUB-024. The [decision trail](../phase0/execution/qualification-48-54.tsv) and [execution state](../../tasks/STATUS.md) record partial evidence under RG-P0-DEPS. No production gate changed.
+
+| OpenSpec | Verified behavior and evidence |
+| --- | --- |
+| 2.5, 5.2 | [Inventory](../phase0/execution/assets-49/REPORT.md), [attribution](../phase0/execution/assets-49a/REPORT.md) and [host](../phase0/execution/assets-49b/REPORT.md) establish local identities. Reference memory is insufficient. |
+| 3.4 | [MCP](../phase0/execution/mcp-48/REPORT.md) passed two in-process SDK tests. Independent review narrowed successful-read claims to the checked text item and dispatch identity. |
+| 4.2 | [Recovery](../phase0/execution/postgres-recovery-50/REPORT.md) and [overlaps](../phase0/execution/postgres-contention-51/REPORT.md) preserved both records and only the replacement publication. Independent review identified three false passes. Regression checks now reject those mutations. The corrected controller returns success to both identical requests. |
+| 4.2 | [Schema](../phase0/execution/schema-52/REPORT.md) checked two canonical documents and 26 variants. [Selected routes](../phase0/execution/migration-53/REPORT.md) map 115 edges. Independent review confirmed the [workflow](../phase0/execution/workflow-54/REPORT.md) selected exactly the 42 reachable wheels. |
+
+Integrated offline rerun from the repository root, 60 tests passed with 366 statements and 42 branches covered in seven changed Python files. Ruff, formatting and scoped mypy passed. Isolated coverage separately measured 97 statements and 12 branches for MCP and 77 statements and eight branches for Workflow, both 100%. The broader upstream rpds stub diagnostics in MCP-48 remain unresolved. These figures exclude SQL and documented manual procedures.
+
+~~~powershell
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:COVERAGE_FILE="$env:TEMP/rg50.coverage"
+$files=@('evaluation/dependencies/postgres_controls/test_recovery.py','evaluation/dependencies/postgres_controls/test_contention.py','evaluation/dependencies/test_assets49.py','evaluation/dependencies/test_assets49a.py','evaluation/dependencies/test_assets49b.py','evaluation/dependencies/test_migration_routes.py','evaluation/dependencies/test_schema52.py')
+uvx --offline ruff check @files
+uvx --offline ruff format --check @files
+uvx --offline --python 3.13 mypy==1.18.2 --cache-dir "$env:TEMP/rg50-mypy" --explicit-package-bases --check-untyped-defs @files
+uvx --offline coverage run --branch -m unittest evaluation.dependencies.postgres_controls.test_recovery evaluation.dependencies.postgres_controls.test_contention evaluation.dependencies.postgres_controls.test_portability_profile evaluation.dependencies.postgres_controls.test_portability_cases evaluation.dependencies.postgres_controls.test_wsl_profile evaluation.dependencies.test_assets49 evaluation.dependencies.test_assets49a evaluation.dependencies.test_assets49b evaluation.dependencies.test_migration_routes evaluation.dependencies.test_schema52 evaluation.dependencies.test_mcp_closure evaluation.dependencies.test_document_portability
+uvx --offline coverage report --include='*test_recovery.py,*test_contention.py,*test_assets49*.py,*test_migration_routes.py,*test_schema52.py' -m --fail-under=100
+~~~
+
 ## Dependency checks, December 20
 
 For CORE-009, CORE-011, CORE-012 and HUB-024, [Portability-45](../phase0/execution/postgres-portability-45/REPORT.md) and [Document-47](../phase0/execution/document-portability-47/REPORT.md) add live adapter and independent JSON replay evidence under 4.2. Both owners retained separate scope, source revision and byte spans. [MCP-46](../phase0/execution/mcp-closure-46/REPORT.md) joins 28 locked wheels to the historical package list for 3.4. The old receipt identifies only the SDK by digest. Live identity validation and complete replacement qualification remain pending.
