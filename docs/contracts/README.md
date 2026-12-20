@@ -1,6 +1,6 @@
 # Raggard contract index
 
-Status: proposed, subject to architecture approval and Phase 0 dependency/platform gates. These documents specify behavior. They do not claim an implemented API.
+[ADR 0015](../adr/0015-phase-zero-qualification.md) authorizes local v1 qualification. [OpenAPI](v1.openapi.json) describes 47 candidate operations. [MCP](v1.mcp.json) covers the ten proposed non-administrative tools. [Internal schemas](v1.internal.json) include private scope and evidence metadata. Never serve them as client responses. The [typed registry](../../src/raggard/v1/operations.py) generates these artifacts. The [verification record](../../openspec/changes/rg-p0-foundation/qualification.md) distinguishes contract tests from runtime availability.
 
 The domain owns identity, scope, evidence, budgets and execution records. REST, MCP, CLI and SDK adapters translate at the boundary. No DSPy, LangGraph, Graphiti, FastAPI or database objects appear in public domain signatures.
 

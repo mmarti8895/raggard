@@ -1,0 +1,251 @@
+{
+  "assessment": "RG-P0-PG-ASYNCFLAT-21 supplemental public-API lifecycle experiment",
+  "status": "read_only_contract_assessment_complete; behavior_unverified",
+  "scope": "No repository edits, candidate imports, server execution or production implementation by this assessor.",
+  "sources": {
+    "index_contract": {
+      "path": "docs/phase0/execution/postgres-index-13/proposed-contract.md",
+      "lines": [
+        13,
+        15,
+        17,
+        19,
+        23
+      ],
+      "sha256": "4b056f7a7469c765f9c14923cdd264cdb5fb3be536e0cc4bbda130854b760d31"
+    },
+    "tasks": {
+      "path": "openspec/changes/rg-p0-deps/tasks.md",
+      "lines": [
+        5,
+        7,
+        25,
+        31,
+        41,
+        42
+      ],
+      "sha256": "76ce93fc004cdcd12af8ff5a8e0c2d8f55dbf47dcf2ce1b96edc0ba4e16dcd08"
+    },
+    "design": {
+      "path": "openspec/changes/rg-p0-deps/design.md",
+      "lines": [
+        19,
+        23,
+        27,
+        50,
+        54
+      ],
+      "sha256": "50644f0e66b8b793b3b661b4ae992cb85d4b7b40cbb45907a74e732e93ec9fec"
+    },
+    "architecture": {
+      "path": "ARCHITECTURE.md",
+      "lines": [
+        3,
+        49,
+        78,
+        88
+      ],
+      "sha256": "d0c7b51be43e989629f1665609be1b7efeb52cde0fc4a57f7d1d4aba7dd6e1eb"
+    },
+    "prd": {
+      "path": "PRD.md",
+      "lines": [
+        107,
+        111,
+        172,
+        174
+      ],
+      "sha256": "2b6f7f9b300643e52a368ee33fc64334166438153c509376bcaafadbcc1c6155"
+    },
+    "rtm": {
+      "path": "docs/traceability/RTM.md",
+      "lines": [
+        546,
+        562,
+        570,
+        914
+      ],
+      "sha256": "d8e240e8b50f2a5023ec7ae65e3c39c410d320abf4038d9f81d428a09ab513c8"
+    },
+    "probe17": {
+      "path": "docs/phase0/execution/postgres-probe-17/REPORT.md",
+      "lines": [
+        25,
+        29,
+        35
+      ],
+      "sha256": "872e1bc4ca6be3dca8c72527b74533099727541a7a00913b8f15a27a73a32c35"
+    },
+    "adverse_receipt": {
+      "path": "docs/phase0/execution/postgres-probe-17/native/main/async_flat.case.json",
+      "lines": [
+        624,
+        637,
+        700
+      ],
+      "sha256": "442941c72c9c51446b4a76748d3eb2c4d84ee4e79b564128287b00f2ab90b9b2"
+    },
+    "budget20": {
+      "path": "docs/phase0/execution/postgres-budget-20/handoff.json",
+      "lines": [
+        8,
+        9,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sha256": "c5d40e93fddccdd9ba59c854ccc032794c8e5e2f72e87177db41675f258a799d"
+    },
+    "async_source": {
+      "path": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/store/postgres/aio.py",
+      "lines": [
+        133,
+        163,
+        227,
+        231,
+        259,
+        282,
+        285
+      ],
+      "sha256": "a0362f730898e615f6101537c6be0fefc6dcea2a45883ac9717a89e5daf8e57c"
+    },
+    "sync_source": {
+      "path": "/tmp/raggard-pg-namespace-04/venv/lib/python3.12/site-packages/langgraph/store/postgres/base.py",
+      "lines": [
+        1153,
+        1157,
+        1158
+      ],
+      "sha256": "d17a3fd90e9d74930ddc1b4ee5ce8f30c20d1d972bf446d3412009c83798abf3"
+    },
+    "policy": {
+      "path": "AGENTS.md",
+      "lines": [],
+      "sha256": "39c12df8ada540bd9117b2e04b258aa9771e1a84b1eca2f4fba703d3be6908b1"
+    }
+  },
+  "requirement_analysis": [
+    {
+      "claim": "FR-04 requires lexical/vector/exact retrieval with ranking and authorization; FR-08 requires evidence provenance. Neither text mandates flat ANN configuration or a particular upstream setup method.",
+      "sources": [
+        "prd:107",
+        "prd:111"
+      ]
+    },
+    {
+      "claim": "The async Retriever.search signature is explicitly a proposed domain interface, not an upstream API signature. It does not mandate asynchronous database schema initialization.",
+      "sources": [
+        "prd:172",
+        "prd:174"
+      ]
+    },
+    {
+      "claim": "CORE-009/011/012 and HUB-024 require dependency evidence, adapter contracts, governance and pending gates; they require a recorded disposition for incompatibility, not an invented passing result.",
+      "sources": [
+        "rtm:546",
+        "rtm:562",
+        "rtm:570",
+        "rtm:914"
+      ]
+    },
+    {
+      "claim": "The strict direct-setup sync/async x flat/hnsw matrix comes from Index13 evaluation contract. Its async-flat failure is an explicit adverse hypothesis that must remain classified; vendor patch, version change, functional acceptance and waiver are forbidden within that contract.",
+      "sources": [
+        "index_contract:15",
+        "index_contract:17"
+      ]
+    },
+    {
+      "claim": "Probe17 observed the exact async-flat migration2 rejection and three positives. Functional index and whole-dependency acceptance remain withheld.",
+      "sources": [
+        "adverse_receipt:624",
+        "adverse_receipt:637",
+        "adverse_receipt:700",
+        "probe17:25",
+        "probe17:35"
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Add supplemental async_flat_sync_bootstrap",
+      "disposition": "Recommended bounded experiment, not proven supported lifecycle or adoption.",
+      "contract": "Preserve the original four named cases unchanged. A fifth distinct case calls public PostgresStore.setup once in its own schema, closes the sync connection, then constructs AsyncPostgresStore with identical flat configuration and uses public async put/search against that schema without invoking async setup.",
+      "basis": "Selected sync setup honors migration conditions; async constructor and abatch do not invoke setup. This makes composition a plausible source-level hypothesis.",
+      "sources": [
+        "sync_source:1157",
+        "async_source:133",
+        "async_source:163"
+      ],
+      "caveat": "Async setup docstring says it MUST be called directly by the user the first time the store is used. A successful composed experiment demonstrates observed compatibility only, not maintainer endorsement or the original async setup contract passing.",
+      "assumptions": [
+        "The reviewed namespace/connection factory can connect both public store classes to precisely the same isolated schema.",
+        "Runtime async put/search succeeds on sync-created flat schema; no such run has been performed by this assessor."
+      ]
+    },
+    {
+      "name": "Keep direct async setup and classify its failure",
+      "disposition": "Required retained baseline; does not produce flat async functional success.",
+      "sources": [
+        "index_contract:17",
+        "probe17:25"
+      ]
+    },
+    {
+      "name": "Use only HNSW",
+      "disposition": "Existing positive evidence; does not resolve direct flat failure or permit all-mode acceptance. Restricting eventual supported modes needs explicit documented disposition at adoption/acceptance review."
+    },
+    {
+      "name": "Vendor patch or dependency upgrade",
+      "disposition": "Outside unchanged Index13 candidate contract; requires separately evaluated baseline decision and approved scope. Do not implement implicitly.",
+      "sources": [
+        "index_contract:17",
+        "design:50"
+      ]
+    },
+    {
+      "name": "Production custom database adapter",
+      "disposition": "Not authorized by this supplemental evaluation; unnecessary production abstraction before qualification and RG-GATE-IMPLEMENT.",
+      "sources": [
+        "architecture:3",
+        "architecture:49",
+        "architecture:78"
+      ]
+    }
+  ],
+  "authorized_now": {
+    "scope": "Define a new bounded additive evaluation task with explicit ownership, source/configuration correspondence, failing behavioral tests, minimal fixture, independent review, exact verification and evidence. Keep selected versions and original four-case behavior unchanged.",
+    "rationale": "OpenSpec3.3 explicitly authorizes defining/executing remaining exact PostgreSQL index contract cases and findings/resolutions; design27 supplies the evaluation workflow. Budget20handoff explicitly names this next work. A supplemental experiment that does not alter approved controls, requirements or findings does not itself require another owner policy decision.",
+    "sources": [
+      "tasks:5",
+      "tasks:25",
+      "design:27",
+      "budget20:9",
+      "budget20:16"
+    ],
+    "prerequisites": "Actual execution still requires verified inputs, independent review, existing containment/namespace/clean host-interpreter entry, owned cleanup and host tool authorization. This assessment is not a tool approval or permission to bypass execution restrictions."
+  },
+  "recommended_checks": [
+    "Distinct fifth schema and case name; original four outcomes remain separately asserted and unchanged.",
+    "Public sync setup and public async put/search only; no direct migration-table rewriting, private monkeypatch or vendor edits.",
+    "Record setup owner and actual API sequence; distinguish sync schema initialization from async runtime functionality.",
+    "Three deterministic 3-dimensional records and unique closest record; no ANN index in the fifth case, correct flat vector schema and expected migration state.",
+    "Same exact dependency/profile/native inputs, trusted entry and existing unchanged guard, total and statement budgets; do not extend controls silently to accommodate the added case.",
+    "Independent test and security review, relevant regression and bounded ordinary/signal evidence; retain limitations of interruption coverage.",
+    "Positive fifth result, if observed, adds lifecycle compatibility evidence only. Preserve direct async-flat dependency_finding, original source receipts and whole-dependency acceptance withheld."
+  ],
+  "actual_owner_or_architecture_gates": [
+    "Changing approved security controls or weakening containment/budgets requires the applicable explicit approval; do not infer such a change is needed for this experiment.",
+    "Waiving or suppressing direct async-flat finding, silently changing required acceptance, or claiming original direct-setup functional acceptance is prohibited.",
+    "New versions/vendor modifications require separate evaluated dependency decision and scope; not part of the frozen candidate experiment.",
+    "Production adoption and application implementation remain behind existing qualification decisions and RG-GATE-IMPLEMENT."
+  ],
+  "not_established": [
+    "No exhaustive proof that no other repository artifact mentions flat async support; conclusion is bounded to reviewed sources cited here.",
+    "No claim of upstream maintainer endorsement. Parent-reported current issue10015 is not independently fetched or relied on by this assessment.",
+    "No new runtime evidence, successful fifth case, security certification, performance comparison or dependency acceptance."
+  ],
+  "paid_spend_usd": 0,
+  "recommended_acceptance_status": "OpenSpec3.3 remains pending until its full remaining contracts and finding dispositions are reviewed; a fifth-case pass alone cannot close it."
+}

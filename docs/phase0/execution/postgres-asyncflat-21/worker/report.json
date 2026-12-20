@@ -1,0 +1,213 @@
+{
+  "task": "RG-P0-PG-ASYNCFLAT-21",
+  "status": "narrow_prewrite_test_review_frozen; targeted_six_pass; full_revised_socket_suite_pending",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024"
+  ],
+  "files": {
+    "test_postgres_index.py": {
+      "before_sha256": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4",
+      "after_sha256": "3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e"
+    },
+    "postgres_controls/index.py": {
+      "before_sha256": "1760dca953db113ba6d99ece5274d7e6ecb1c7d11545308d85f403e0e0fd35b2",
+      "after_sha256": "dbfbe6f88b5b912b9579c9f9d7d5ca7ea898a5f39746b762c2d9759df2ce951b"
+    },
+    "postgres_controls/test_index.py": {
+      "before_sha256": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af",
+      "after_sha256": "95c03d04729736db9c43eba40efc5cb5ff612f0f47730ac9f7e7b5c7c9d43dea"
+    },
+    "postgres_controls/test_index_interruption.py": {
+      "before_sha256": "c00c35e7f7e1d9f24a3d4e7d8bfc4e8c8bcfe2ae00991626a327452e11ebee43",
+      "after_sha256": "feec9d0bc325d7f22eab7f1302f7c13c630ea448406676d2ac6416d9bb7e191d"
+    }
+  },
+  "scope": "Scratch-only fifth public-API lifecycle evaluation, entry acceptance shape and synthetic tests; no repository edits",
+  "implemented": [
+    "Original four named outcomes remain positive/positive/dependency_finding/positive; fifth separate positive observation required",
+    "Fresh fifth schema public PostgresStore.setup sync bootstrap; sync connection closes before independently opened AsyncConnection",
+    "Independent schema/search_path/vector type OID/extension identity and before-after backend continuity on both connections",
+    "Exact empty setup state across handoff and unchanged table OIDs/migration lists through async writes/search; no ANN index or fabricated migration",
+    "Public native async aput alpha/beta/gamma and asearch without async setup; deterministic vectors and alpha oracle retained",
+    "Public lifecycle sequence plus explicit upstream_support=unverified caveat; positive classification only after owned async connection closes",
+    "45-second matrix/resource/security controls unchanged; fixture and interruption entry pins refreshed",
+    "Both close calls are followed by observed public conn.closed is True assertions and recorded closed state; no-op sync close prevents runtime open and no-op async close withholds positive"
+  ],
+  "tests": [
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py PublicFlowChecks",
+      "log": "red-final-tests.log",
+      "exit_code": 1,
+      "methods": 5,
+      "purpose": "Failing before implementation: original runner omits fifth case and its fail-closed controls; entry rejects five cases",
+      "revision": "initial implementation revision; superseded by wording and closure reviews"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py PublicFlowChecks",
+      "log": "green.log",
+      "exit_code": 0,
+      "methods": 5,
+      "revision": "initial implementation revision; superseded by wording and closure reviews"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py",
+      "log": "full-sandbox-attempt.log",
+      "exit_code": 1,
+      "methods": 61,
+      "reason": "Sandbox prohibits AF_INET/AF_INET6 socket construction needed by existing synthetic probe tests",
+      "revision": "initial implementation revision; superseded by wording and closure reviews"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py",
+      "log": "full-green.log",
+      "exit_code": 0,
+      "methods": 61,
+      "execution": "Approved escalation for stdlib synthetic socket tests; no native PostgreSQL/server execution",
+      "revision": "initial implementation revision; superseded by wording and closure reviews"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py PublicFlowChecks",
+      "log": "final-green.log",
+      "exit_code": 0,
+      "methods": 5,
+      "revision": "wording-corrected revision, before closure review"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py",
+      "log": "full-final-green.log",
+      "exit_code": 0,
+      "methods": 61,
+      "execution": "Approved unified-exec escalation for existing stdlib synthetic socket tests",
+      "revision": "wording-corrected revision, before closure review"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py PublicFlowChecks",
+      "log": "closure-review-red.log",
+      "exit_code": 1,
+      "methods": 6,
+      "failures": 2,
+      "errors": 1,
+      "revision": "new closure tests against pre-correction fixture e54de3af5d7f17731e2c29bf9932e3573654dcbc1935f1c385faa36d70c20450",
+      "execution": "Node child_process fallback; clean pinned host; stdlib only"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py PublicFlowChecks",
+      "log": "closure-review-green.log",
+      "exit_code": 0,
+      "methods": 6,
+      "revision": "closure-review freeze before narrow test-only prewrite assertion; production bytes unchanged",
+      "execution": "Node child_process fallback; clean pinned host; stdlib only"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py",
+      "log": "closure-review-full-green.log",
+      "exit_code": 1,
+      "methods": 62,
+      "failures": 6,
+      "errors": 45,
+      "revision": "closure-review freeze before narrow test-only prewrite assertion; production bytes unchanged",
+      "execution": "Node child_process fallback in restricted environment",
+      "reason": "Existing AF_INET/AF_INET6 synthetic socket construction denied; this is a failed run despite inherited green filename"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py FixtureChecks PublicFlowChecks CredentialChecks BoundaryChecks LifecycleChecks AuditPersistenceChecks",
+      "log": "closure-review-nonsocket-green.log",
+      "exit_code": 0,
+      "methods": 38,
+      "revision": "closure-review freeze before narrow test-only prewrite assertion; production bytes unchanged",
+      "execution": "Node child_process fallback; clean pinned host; stdlib only"
+    },
+    {
+      "command": "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3.12 -I -B -S /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py PublicFlowChecks",
+      "log": "prewrite-review-green.log",
+      "exit_code": 0,
+      "methods": 6,
+      "revision": "final frozen files after narrow test-only review",
+      "execution": "Node child_process fallback; clean pinned host; stdlib only"
+    }
+  ],
+  "host_python": {
+    "path": "/usr/bin/python3.12",
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "unchanged_entry_functions_and_classes": [
+    "checked_bytes",
+    "checked_module",
+    "clean_host",
+    "verify_entry",
+    "preflight",
+    "activate_client",
+    "CaseGuard",
+    "reject_jit_maps",
+    "validate_library_maps",
+    "proc_identity",
+    "validate_backend_identity",
+    "backend_identity",
+    "connection_options",
+    "server_identity",
+    "check_command_cleanup",
+    "run_cases",
+    "cleanup_owned",
+    "qualify",
+    "main"
+  ],
+  "failure_coverage": [
+    "Independent schema/search_path/type OID/extension mismatch",
+    "Handoff table OID or migration mismatch",
+    "Post-runtime table OID replacement",
+    "Bootstrap/runtime before-after backend mismatch",
+    "Bootstrap setup and runtime put exceptions close owned connections",
+    "Failed sync close prevents async runtime connection",
+    "Exact original four plus fifth matrix shape; missing/reordered/reclassified observations rejected",
+    "No-op sync close and no-op async close fail closed using public closed property"
+  ],
+  "limitations": [
+    "Synthetic public boundaries only; fifth selected-package runtime behavior still unverified",
+    "No native server, selected dependency import, private batching task access, vendor patch, dependency upgrade or security/budget change",
+    "Original direct async-flat setup failure remains a dependency finding",
+    "Successful fifth native result would demonstrate only observed composition compatibility, not upstream endorsement or dependency acceptance",
+    "Lead owns repository integration, independent review resolution, fresh bounded native/signal runs and traceability"
+  ],
+  "initial_revision_files": {
+    "test_postgres_index.py": {
+      "before_sha256": "a5be1286aac9e98a016a8a74716ed7743271626538cc69596077e6f5be5cfaf4",
+      "after_sha256": "46e55aad0cae57bcf4183bdd9397c3a6d4756f7a1241d8b65c2a9667e7905e44"
+    },
+    "postgres_controls/index.py": {
+      "before_sha256": "1760dca953db113ba6d99ece5274d7e6ecb1c7d11545308d85f403e0e0fd35b2",
+      "after_sha256": "8e4b062a51c16091e9ec2fdd9b3db56dc5b7854e78cf13038ca277f3caf23946"
+    },
+    "postgres_controls/test_index.py": {
+      "before_sha256": "7606c65d643464cf88c0f5505820121a62717d2bad53c948ed93695d517a26af",
+      "after_sha256": "09b084142737fa7958273809c1ee3a9c08d63d3834e79022ee6dc3e5f51a911c"
+    },
+    "postgres_controls/test_index_interruption.py": {
+      "before_sha256": "c00c35e7f7e1d9f24a3d4e7d8bfc4e8c8bcfe2ae00991626a327452e11ebee43",
+      "after_sha256": "32aff3c6d507f6c54ae983a2a00f27704b5480f90108d358790b7d2be525e70b"
+    }
+  },
+  "review_corrections": [
+    "Lead: report upstream support as unverified, scope public batching close absence to reviewed selected source",
+    "Security: no-op sync/async close could falsely pass; new behavior tests reproduced both, then observed public closed=True added before async open/positive",
+    "Narrow test-only review: prewrite schema/search_path/vector_oid/extension/handoff_oid/handoff_migration faults now assert zero runtime writes; runtime_oid remains postwrite and excluded."
+  ],
+  "tool_limitation": "Unified exec stopped creating processes (No such file or directory). Lead authorized Node filesystem and child_process fallback for scratch stdlib synthetic work only. No fallback escalation or native PostgreSQL execution attempted.",
+  "log_sha256": {
+    "full-green.log": "79d47e4d7899fbed99eaed637f89ddad2edbfd3e05f594826fe16d80fe071df2",
+    "red-final-tests.log": "3423e31b6bef2ca95dedb3c5c462423432046975b577441188a20b8dd757292b",
+    "full-sandbox-attempt.log": "80bda7a4edd87f29d3533d725c369d93ea2f38bd44379ab4ccd53e29ff433d63",
+    "red.log": "96c3c222244e70376039b59eade985462929c2fe8b91790e6e8e14747d2abba1",
+    "closure-review-red.log": "4a922ceb5e7effb0c9592d3e52fd07d1a0a5682af421ee5321d866e0bd0804de",
+    "closure-review-full-green.log": "b2b7d94a0a7512e70cbf8da4ea98cf4ab08ecf787ff1af551e8deb35fb2f8e93",
+    "green.log": "b55b496047843ebcb86d89ccd989f977c11e457557e3329a37d9b919cf39ef89",
+    "closure-review-green.log": "28b775277e067d1073c92927360776afe950b9d58528fe81bf18f71810ba6278",
+    "final-green.log": "b6139443d6d31b8ad13f8663e6bce24d8b21c0f2bdd9ded5f0be33b4d430d508",
+    "full-final-green.log": "7c275cf4b64ee17ec06265ce1fd35780293b2bb2e31e8d2e2683c3be96b6b05b",
+    "closure-review-nonsocket-green.log": "55adba53485aecaf1eb11a5a1150b33250aebf8941ef85a0bd4c2b723028798e",
+    "prewrite-review-green.log": "631c3597db655660e6512618f8f3a112ce536b0b7b9d5db7fb97e7f0ada65067"
+  },
+  "previous_closure_review_test_sha256": "ee39fcb6d580a0bea571e879b3f95b7c267fd0081ef8510403d5a4460bf4a007"
+}

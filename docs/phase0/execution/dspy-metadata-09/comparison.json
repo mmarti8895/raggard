@@ -1,0 +1,588 @@
+{
+  "unit": "RG-P0-DEPS-DSPY-METADATA-09",
+  "related": "RG-P0-DEPS-LM15-09",
+  "date": "2026-12-17",
+  "base": "9d28ffdb52d103fab0d165ad0192576debf8c536",
+  "archives": [
+    {
+      "url": "https://files.pythonhosted.org/packages/67/ab/0104d0ffed26493858758f378777747bb8e205b339443dbc6f7a636e0d48/dspy-3.5.0-py3-none-any.whl",
+      "sha256": "4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd",
+      "bytes": 1188661
+    },
+    {
+      "url": "https://files.pythonhosted.org/packages/38/02/61d7b473b32d304900f504c8d3321583265585a793a7d7cd28e11f4e4375/dspy-3.5.0.tar.gz",
+      "sha256": "1ffb057e45ea5e0e16217680fd48794164c7eac6119bb9b1bc9a122c1d658036",
+      "bytes": 1070847
+    },
+    {
+      "url": "https://files.pythonhosted.org/packages/2a/8e/45520278f600465f8e3d155e604ba17b4a10688e7be45260f8c0f673591b/litellm-1.108.3-cp310-abi3-macosx_10_12_x86_64.whl",
+      "sha256": "8267641fce3803bb7a56bd6ff046d4919bbd079c96c9d9c1c4c43fdf96d5244c",
+      "bytes": 35863180
+    },
+    {
+      "url": "https://codeload.github.com/cmpnd-ai/lm15-python/zip/60c20d15dd29e1ff94e3d75ced147a0ae73feaa3",
+      "sha256": "470bae6cdc9e582aaac4d1d75710d3ef82a3ad71f1bc470b8be78f328413965d",
+      "bytes": 1931997
+    }
+  ],
+  "metadata": {
+    "source": "litellm/model_prices_and_context_window_backup.json",
+    "license": "litellm-1.108.3.dist-info/licenses/LICENSE",
+    "decoded_bytes": 3002585,
+    "decoded_sha256": "88c7b1aca7842e08f2e38b29b90b735c753c82b159ef946b1788066fd596eb49",
+    "unique_top_level_keys": 4256,
+    "includes_sample_spec": true
+  },
+  "lm15": {
+    "declaration": {
+      "source": "https://github.com/cmpnd-ai/lm15-python.git",
+      "version": "2.2.0",
+      "commit": "60c20d15dd29e1ff94e3d75ced147a0ae73feaa3",
+      "contract": "9d8e1cecd30387e04b129f168ab156c04adf9745",
+      "split": "140a29857a9f433c45a47383ce8495c0775915be",
+      "upstream_tag": "v2.2.0",
+      "upstream_commit": "b30ff1f638b2993415c3b697152245f82bbb1e25",
+      "patches": "2a56bb6d6e389a67e7f13cf18a61c30d842a6e52,3060df87e722a988457a8cde6e1a74fa976ea4cb,fe870dd158d8aacc274e4c7270765d11405501b3,1aaf895e09ab3a8731d8963fb47887091d75b2bc,bf623be4adca65e108229835aca7c1a3efb7fc29,508e267d1cc230e86fbb940f52df875465e12bf7,54a445cd4af24c2d838fa1a5ebcd26315e19abbf,12d378bf3acdcdf5ed01a2c65226c0ac8371614b,79d63701886dd424f0e46283774613b310137b89,36507e1d74bf62b4ab34057c52f7309681ad3e62,cbe1af0324f75285a617960658bdb618b8d06d4a,36285881048bdd258f901b4df697645a6b5b7f89"
+    },
+    "history": [
+      {
+        "commit": "b30ff1f638b2993415c3b697152245f82bbb1e25",
+        "tree": "08ac09729cc927fe9953c40d2b2ab3819d10d553",
+        "parents": [
+          "47651a7b51cbf54cdf174840f312926bb0c90a03"
+        ]
+      },
+      {
+        "commit": "2a56bb6d6e389a67e7f13cf18a61c30d842a6e52",
+        "tree": "9bcd00461d03ef669a6e38b3e4811fbf187ef89a",
+        "parents": [
+          "b30ff1f638b2993415c3b697152245f82bbb1e25"
+        ]
+      },
+      {
+        "commit": "3060df87e722a988457a8cde6e1a74fa976ea4cb",
+        "tree": "1002ead482b1b724846bb03ab32d1798db3b8ee9",
+        "parents": [
+          "2a56bb6d6e389a67e7f13cf18a61c30d842a6e52"
+        ]
+      },
+      {
+        "commit": "fe870dd158d8aacc274e4c7270765d11405501b3",
+        "tree": "1b930f5080985edccbb72f60d03c5fefe4d12ccf",
+        "parents": [
+          "3060df87e722a988457a8cde6e1a74fa976ea4cb"
+        ]
+      },
+      {
+        "commit": "1aaf895e09ab3a8731d8963fb47887091d75b2bc",
+        "tree": "eaa7c14c954673310b3e76a6f306fff88a81aa93",
+        "parents": [
+          "fe870dd158d8aacc274e4c7270765d11405501b3"
+        ]
+      },
+      {
+        "commit": "bf623be4adca65e108229835aca7c1a3efb7fc29",
+        "tree": "468ed05f9b915d14af13fa82be2163391ef138c0",
+        "parents": [
+          "1aaf895e09ab3a8731d8963fb47887091d75b2bc"
+        ]
+      },
+      {
+        "commit": "508e267d1cc230e86fbb940f52df875465e12bf7",
+        "tree": "3d3241f183853612eac76ce1f3bb9a7c6eb4bfc8",
+        "parents": [
+          "bf623be4adca65e108229835aca7c1a3efb7fc29"
+        ]
+      },
+      {
+        "commit": "54a445cd4af24c2d838fa1a5ebcd26315e19abbf",
+        "tree": "94f2878d01b4889ce9a975340c1f396c55546f57",
+        "parents": [
+          "508e267d1cc230e86fbb940f52df875465e12bf7"
+        ]
+      },
+      {
+        "commit": "12d378bf3acdcdf5ed01a2c65226c0ac8371614b",
+        "tree": "777c2bfcfe38a483492906cde0488b57e620ffe7",
+        "parents": [
+          "54a445cd4af24c2d838fa1a5ebcd26315e19abbf"
+        ]
+      },
+      {
+        "commit": "79d63701886dd424f0e46283774613b310137b89",
+        "tree": "b7898406881f04f50ea6a4d3cbef3cbbb77ffd8f",
+        "parents": [
+          "12d378bf3acdcdf5ed01a2c65226c0ac8371614b"
+        ]
+      },
+      {
+        "commit": "36507e1d74bf62b4ab34057c52f7309681ad3e62",
+        "tree": "22acc699b0372b1830aaa722556774c277353094",
+        "parents": [
+          "79d63701886dd424f0e46283774613b310137b89"
+        ]
+      },
+      {
+        "commit": "cbe1af0324f75285a617960658bdb618b8d06d4a",
+        "tree": "d9a038b194226291ff1f438c2f0165fdd5d79d1a",
+        "parents": [
+          "36507e1d74bf62b4ab34057c52f7309681ad3e62"
+        ]
+      },
+      {
+        "commit": "36285881048bdd258f901b4df697645a6b5b7f89",
+        "tree": "ab8a6445440cc5545f2dff54a20cc2a85040f84c",
+        "parents": [
+          "cbe1af0324f75285a617960658bdb618b8d06d4a"
+        ]
+      },
+      {
+        "commit": "60c20d15dd29e1ff94e3d75ced147a0ae73feaa3",
+        "tree": "fa0fb9d57dbbd32b0c4ca60da96c8a0ea67dc321",
+        "parents": [
+          "36285881048bdd258f901b4df697645a6b5b7f89"
+        ]
+      }
+    ],
+    "final_diff": [
+      "DOWNSTREAM_PATCHES.md"
+    ],
+    "source_only": {
+      "path": "lm15/lm15-python2.code-workspace",
+      "blob": "072451b859fb79d99927e856d5dcd0d9e6c7c406",
+      "sha256": "e1b27f9d7fb1325bb0d60c7c1e378d7f8fc0fc0f42301c1110e115ca634e7ad9"
+    }
+  },
+  "dspy_wheel_and_sdist": {
+    "dspy/_vendor/lm15-LICENSE": {
+      "bytes": 1074,
+      "sha256": "5a9f625c1a83ce680089a086910c4bb52c60900c93f6ab16d433e28f4ae0d558",
+      "lm15_git_blob": "36e5ed963caa45d574dec11ce2af397120b70ac9"
+    },
+    "dspy/_vendor/lm15-provenance.txt": {
+      "bytes": 787,
+      "sha256": "cd9ef7e9e31c1b6dc46fc2d3dacc794b93a039fd230df7f3115e2af5eeb513d1"
+    },
+    "dspy/_vendor/lm15/__init__.py": {
+      "bytes": 12298,
+      "sha256": "6c45b17dbdddd8a7bab131274076f1234a20092e83b16d586c64b15e3f661b45",
+      "lm15_git_blob": "3fac3f28ca54b071dcddd901c64f0d658b972cb3"
+    },
+    "dspy/_vendor/lm15/_authlock.py": {
+      "bytes": 14352,
+      "sha256": "b2d16f0d26a9106c39c271345a9cc29f77dddc71c62ad6ff5d2d352c934859ba",
+      "lm15_git_blob": "81b41d9777c69aab883aa5a39ba8869e0940b8c6"
+    },
+    "dspy/_vendor/lm15/_version.py": {
+      "bytes": 104,
+      "sha256": "605bb04f9cd9a237911d314ac6da4755ad1ef20c6bc7ba9e65e1045df494dfc5",
+      "lm15_git_blob": "2a33e6a4940d1e16182715a57a6a27566beeb340"
+    },
+    "dspy/_vendor/lm15/_vet_managed.py": {
+      "bytes": 14007,
+      "sha256": "64a8d4c9a494b579a501068f59da67ece21a7429faa25539ae87efedb125e5dd",
+      "lm15_git_blob": "578c05a8e6d05ee1a42b9950b8511f0df830b7a5"
+    },
+    "dspy/_vendor/lm15/_vet_tables.py": {
+      "bytes": 4447,
+      "sha256": "1756764856b8e6d0c4ade99f64ba2284aa0ed583e1a861c74df8fa0ce87d6ce7",
+      "lm15_git_blob": "0e4cfefa90f1356941b37c7dd14d54d793aa0219"
+    },
+    "dspy/_vendor/lm15/access.py": {
+      "bytes": 42897,
+      "sha256": "2264fcad4d87139dfad2df01eda33beab9c3f45e8bc0688ef32d62cce668ceb7",
+      "lm15_git_blob": "2b85a55db8f592dd7074b0834749fb2af39abd58"
+    },
+    "dspy/_vendor/lm15/adaptation.py": {
+      "bytes": 8933,
+      "sha256": "37c88d0152f3f126253fee3fca925b99e0e309e96c46906ae7ad63329c1e5f3c",
+      "lm15_git_blob": "855cc693b53e2d522f95c3290e8fda592df1d490"
+    },
+    "dspy/_vendor/lm15/auth.py": {
+      "bytes": 39396,
+      "sha256": "3390df5d62c02598a6c3c9261ecad0cb820495570b16e77bb5c8d9e20bc86c61",
+      "lm15_git_blob": "eab7e1102abaacd6b78fd490b504c5d86ad15ba2"
+    },
+    "dspy/_vendor/lm15/authkit.py": {
+      "bytes": 13942,
+      "sha256": "e32e953b71fa8228e9fca98a2df49bf23fc12a26d0cf061f05d3f1aa1cdb8b93",
+      "lm15_git_blob": "d604044d812e0fc5ef64b8bb309774f37ac35d2b"
+    },
+    "dspy/_vendor/lm15/batch.py": {
+      "bytes": 5424,
+      "sha256": "ebf2b59e52bd9404842303174320bfe1e6c726bb8c8ec35befa57ee8a1ef4631",
+      "lm15_git_blob": "c412ca8dce99264aae85a9b0c5ace34073d6f739"
+    },
+    "dspy/_vendor/lm15/cloud/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lm15_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "dspy/_vendor/lm15/cloud/chains.py": {
+      "bytes": 82429,
+      "sha256": "39d74fd6332ce1ff8c475178f2e13828e4ab07b2eb23c6635e48f76e7218456c",
+      "lm15_git_blob": "023f020e22b3d90bafeb6f6c938cb64e32cbdec1"
+    },
+    "dspy/_vendor/lm15/cloud/hosts.py": {
+      "bytes": 13184,
+      "sha256": "03053d882bc755b2a4203359afb342c598959aa59ddea0b17da1c55bac6b16f9",
+      "lm15_git_blob": "14cb00e1c2dd2c6bdca016bbdd34ecc5a7caf993"
+    },
+    "dspy/_vendor/lm15/cloud/rs256.py": {
+      "bytes": 8073,
+      "sha256": "b2496ec7997fe94ecb20b9f0aff13dc733256f0062ec29f585a7947a795479de",
+      "lm15_git_blob": "d06e38a594c059a9bdcafa3fb5a6c138516dbe85"
+    },
+    "dspy/_vendor/lm15/cloud/sigv4.py": {
+      "bytes": 5458,
+      "sha256": "fbfd02ec50edf456a0a1f6e59206d08bb3291613e37114b3cdfc9d4a8dce8d6c",
+      "lm15_git_blob": "8fc52772c677e1b72410ef87d6febdbb477cfc1f"
+    },
+    "dspy/_vendor/lm15/compat.py": {
+      "bytes": 73484,
+      "sha256": "aa87b9e7763aaa568f6d9894fd33bad87867f188e35dcf89056a85b58c5f5af6",
+      "lm15_git_blob": "5211b681d7c7409eb7e998663941d6b0e1eacd3b"
+    },
+    "dspy/_vendor/lm15/credentials.py": {
+      "bytes": 7321,
+      "sha256": "93149c7cbd53e061943e06e886a370b04e06a7e46f1e7cd0b2423476cc326883",
+      "lm15_git_blob": "120583b5802a5cec4925877e17da194dbaf3f2bc"
+    },
+    "dspy/_vendor/lm15/doctor.py": {
+      "bytes": 24170,
+      "sha256": "01f8c8683e55e3a415fcc2a730ac1e5d55a59e472e94804439d2b1955d4671ea",
+      "lm15_git_blob": "8b40243033a479dd1cc019d7246dd61796817e26"
+    },
+    "dspy/_vendor/lm15/errors.py": {
+      "bytes": 32067,
+      "sha256": "a7a95ec5054b2d8114fde7402a0e7333b09fb4df70e065b7d5022f2bc06197bd",
+      "lm15_git_blob": "30396dc7722cb88effcac5899a072d56f2cf1f15"
+    },
+    "dspy/_vendor/lm15/features.py": {
+      "bytes": 21501,
+      "sha256": "ef7086d0d6e65be9895aea1194c3fda29e77c06f02157366804579ca0db24147",
+      "lm15_git_blob": "988a830ad601711eb0c50ba49919f055198b27d0"
+    },
+    "dspy/_vendor/lm15/interactive.py": {
+      "bytes": 11507,
+      "sha256": "6d06c51bdee53429bb05efdec00f6d7e926afa0d7bbe0d1c519c072bb0e2319d",
+      "lm15_git_blob": "780ad5b2cd28f0789e3dc392d5484d6f51b0ce10"
+    },
+    "dspy/_vendor/lm15/judgments.py": {
+      "bytes": 16567,
+      "sha256": "0598165721f716e931fc498306c2fd558e509118b19f6c2229f701bb6d934424",
+      "lm15_git_blob": "ac40f4cba668ee2a7f4bc629e11031995fd9df18"
+    },
+    "dspy/_vendor/lm15/live.py": {
+      "bytes": 23530,
+      "sha256": "dca175e12fa2157e2ab6f069b70fa1a09deab1fad4a04482098d264c5982879e",
+      "lm15_git_blob": "8ac14a25993284c4b10fa60dd59eb3e90c2212ab"
+    },
+    "dspy/_vendor/lm15/login/__init__.py": {
+      "bytes": 3618,
+      "sha256": "1a1bbf4f145f78c4f4ae1fd57917bf31bb0647107ef732ba276d228880dcf739",
+      "lm15_git_blob": "9b0a2dd3c140d212343b3845819231fe23b2a8aa"
+    },
+    "dspy/_vendor/lm15/login/bound.py": {
+      "bytes": 9838,
+      "sha256": "fbff5867a3128b3b06821122ef273a609243c1b41cb607dae749abb9211a5f2b",
+      "lm15_git_blob": "28b7597806f22ee9681b9c781b52c8bfc5e69e8d"
+    },
+    "dspy/_vendor/lm15/login/declared.py": {
+      "bytes": 2618,
+      "sha256": "e3515f9ac03928bc97fb13599842e736b324112cbe9ebc5ab79875c100de05f1",
+      "lm15_git_blob": "c650954da30514571b7b674998597e5763ff9061"
+    },
+    "dspy/_vendor/lm15/login/engine.py": {
+      "bytes": 30760,
+      "sha256": "58c67aa189261325873a134c6a8adc9961c1c945846997d90357ad819d2c7275",
+      "lm15_git_blob": "1aede5ef2028631af009d1973cd724d369035dd5"
+    },
+    "dspy/_vendor/lm15/login/flows/__init__.py": {
+      "bytes": 8211,
+      "sha256": "2fdbe92fe0f4d3c4b3259f15df518f17f948d2de0024fd9867ba2d1b1ffd9607",
+      "lm15_git_blob": "c30cde7e9f817969392307d14924dd8cff3b3cd3"
+    },
+    "dspy/_vendor/lm15/login/flows/base.py": {
+      "bytes": 4404,
+      "sha256": "f06ed81bc1d1ffac1413018912b3dbc63a28b19f702ff1f77f1bcde6f72f022c",
+      "lm15_git_blob": "3ea1638b3e8823e1719943b37e016412a0650789"
+    },
+    "dspy/_vendor/lm15/login/flows/claude.py": {
+      "bytes": 8722,
+      "sha256": "6f9813c563a5110c08ad9d11a741a905403f462d37e521aff4fe8acdadeb1255",
+      "lm15_git_blob": "5b0c0c470ae9a80d6d8e5737c084001a26dfa29b"
+    },
+    "dspy/_vendor/lm15/login/flows/codex.py": {
+      "bytes": 10910,
+      "sha256": "a15355d1984bd160585a53e0acb3c571f0ed3ad4363a7699d3ff724b51c251f5",
+      "lm15_git_blob": "4c9db0b5f0be145521300aa5f8a2c112b0138853"
+    },
+    "dspy/_vendor/lm15/login/flows/copilot.py": {
+      "bytes": 9426,
+      "sha256": "b928df577895398a0bb02642202bca7f3afdaf61463bd9fb42fdc8c91d0afbe2",
+      "lm15_git_blob": "355ba25a328d14f6d2227f4a371dcb39c697ad53"
+    },
+    "dspy/_vendor/lm15/login/flows/kimi.py": {
+      "bytes": 6363,
+      "sha256": "e6d00f75462679daca5e3dd5e31a851f00b48625271fce36ffcd2c4b62dfae70",
+      "lm15_git_blob": "d5aa6068e3ee30d25cf626761c675138a2f1d8c7"
+    },
+    "dspy/_vendor/lm15/login/flows/meta.py": {
+      "bytes": 8934,
+      "sha256": "4d4f6824e2a29c9bb636040aac1b2a74f139f1a188de236d518edb8b4f9a009a",
+      "lm15_git_blob": "fc68d29f9611edd743179bdc128b4d6dea7032e1"
+    },
+    "dspy/_vendor/lm15/login/flows/openrouter.py": {
+      "bytes": 4914,
+      "sha256": "893a7210e753765926bc7f46092a385be06266650c48e1ad4dab051bfea0f818",
+      "lm15_git_blob": "4acf9e9f1a3ef9e3059e61fb3335ab65023e92cc"
+    },
+    "dspy/_vendor/lm15/login/flows/recipes.py": {
+      "bytes": 8456,
+      "sha256": "bb9567b33fbb31563c5d812da3e90f5f42da60fe0baac9f0fe1a3f0ab7efd823",
+      "lm15_git_blob": "22d321f97a26368492fb662c974c8d4d616ed8a1"
+    },
+    "dspy/_vendor/lm15/login/flows/xai.py": {
+      "bytes": 6730,
+      "sha256": "cc259ecca62c953ef2ecce50b364f1c42d666eb6a3ed3d01f426a56dbaa554c9",
+      "lm15_git_blob": "9d8d782ce71102e8e09399147946c03e0ca6f9d4"
+    },
+    "dspy/_vendor/lm15/login/manager.py": {
+      "bytes": 55701,
+      "sha256": "006c9079ebae45843c80c930027694d42278d223e14a0a02cb1e2a8a19754787",
+      "lm15_git_blob": "aa1584dfc03f3bc022b9bdca658a082c26dcb479"
+    },
+    "dspy/_vendor/lm15/login/store.py": {
+      "bytes": 11047,
+      "sha256": "e67daccc4e33c86bfd978cd4b7443c1d4f9e7844c94c541e0c437f1eafed56a1",
+      "lm15_git_blob": "b1084c0590453064785da4065553c0c9b5c59ade"
+    },
+    "dspy/_vendor/lm15/login/terminal.py": {
+      "bytes": 4800,
+      "sha256": "a811e43fd0a561c31caa8c6b4116086aecd310c0a63be203ffa0c2cb73e9eacb",
+      "lm15_git_blob": "23f02d6eeb93bd8337385c86bc5ab5ff637047f9"
+    },
+    "dspy/_vendor/lm15/login/types.py": {
+      "bytes": 8903,
+      "sha256": "55b96ad319533afbd249ace8f62a1371448f3dd60a0130ce45e214a53459d01c",
+      "lm15_git_blob": "4c53f38b7a0ad4aa62bef47d449628432273907c"
+    },
+    "dspy/_vendor/lm15/model_registry.py": {
+      "bytes": 257,
+      "sha256": "1412e1a726f30e1ce1021491a5c571a89f14005af31f2f64d406d2c73edf6cef",
+      "lm15_git_blob": "c070687e93070d9bb50e320e91f7f9f3996d5235"
+    },
+    "dspy/_vendor/lm15/models.py": {
+      "bytes": 18028,
+      "sha256": "72f3521c62ede1ab024163e2dfb9d3e490f1be9517e016b7009dedbee8eaab2e",
+      "lm15_git_blob": "ce270dd4fcf0b02f6ea57df4a0a9229a379f7f41"
+    },
+    "dspy/_vendor/lm15/profiles.py": {
+      "bytes": 11310,
+      "sha256": "7f9d29be95f85b96b98f351d28d664e9ecece734ba751077d3e9a86d772d8adc",
+      "lm15_git_blob": "e0070a410017501fce9ac91e379d6f1652361623"
+    },
+    "dspy/_vendor/lm15/protocols.py": {
+      "bytes": 3572,
+      "sha256": "228efd853c60bfb57904272d52fd7bd9abaf2c905e02a7fe43d577646623d5cc",
+      "lm15_git_blob": "1bb2471a26bcbed60e0f73afb12d87dc7c385c5d"
+    },
+    "dspy/_vendor/lm15/providers/__init__.py": {
+      "bytes": 1136,
+      "sha256": "b1d7edefa4831d8a73e299b31e522b9895ab9d2701bb5dadf8df61c781882db8",
+      "lm15_git_blob": "2dc45bab839e7c1af5c85b7f877dce42aeef6668"
+    },
+    "dspy/_vendor/lm15/providers/_managed.py": {
+      "bytes": 2802,
+      "sha256": "dcaf3063298e8477b0c6c6d2e3eea6ef7f089320a83575a5d6410755677a3cad",
+      "lm15_git_blob": "4001556a531cbe0bd31a2e5756379f766c1dab22"
+    },
+    "dspy/_vendor/lm15/providers/anthropic.py": {
+      "bytes": 67862,
+      "sha256": "9191dd22b1f4a25bdac3d1e38e511eced1f1d90c71c2ae158aeef72933ae1c52",
+      "lm15_git_blob": "4cc251d170c1279f604e568ecc16aa87cdad1775"
+    },
+    "dspy/_vendor/lm15/providers/async_base.py": {
+      "bytes": 49287,
+      "sha256": "66901c7eeff2d4bd2f286646c65ed19918b3ade6671d628591e65a72f5a1ca34",
+      "lm15_git_blob": "1a2c5c80559abf226e1240b9dcfe31e9df7f439d"
+    },
+    "dspy/_vendor/lm15/providers/base.py": {
+      "bytes": 69427,
+      "sha256": "cc78fadda5dda6c15ce47f01f8e9eda16d86bed26e3dd4d7c82160dc900506c8",
+      "lm15_git_blob": "e2cb519e310ea30c6562720faf699295d0d35bf7"
+    },
+    "dspy/_vendor/lm15/providers/claude_code.py": {
+      "bytes": 3557,
+      "sha256": "c0bc2132f45adf85c68beab72d8ad403ecfbbfefb1de68b3fc99b6ae3763e24f",
+      "lm15_git_blob": "b0d2e09ac95a734b8bc002479dd833ae7ce7d146"
+    },
+    "dspy/_vendor/lm15/providers/common.py": {
+      "bytes": 29910,
+      "sha256": "31d2ba4bb9b219f543082c686283dcf3b448624e2386f9adf3d5e819a2bcbf4e",
+      "lm15_git_blob": "9aad528b76049e7b5ff9813a409c8aa56b2f05ac"
+    },
+    "dspy/_vendor/lm15/providers/gemini.py": {
+      "bytes": 103178,
+      "sha256": "45f7b7a8ef354b8e68dcfb6c035a11210194e773e316039a153d4a9201287abb",
+      "lm15_git_blob": "53fa245bc709f9dff469f965e2480f661f4505a6"
+    },
+    "dspy/_vendor/lm15/providers/openai.py": {
+      "bytes": 114628,
+      "sha256": "ead3328d0f90e933409e2b77bbe1ac2d22f74eb5c71b4cac31fe9f58136c2b51",
+      "lm15_git_blob": "db0f0f2b89ae3f37ae78453fad152ce6e1efa8b2"
+    },
+    "dspy/_vendor/lm15/providers/openai_chat.py": {
+      "bytes": 122814,
+      "sha256": "350cfe4d8ae6e61d3829357b6166815a36d4502a0a015240760f5868b93e9c6f",
+      "lm15_git_blob": "720b0be7cb2091b22d3dffba20feb88b523653bd"
+    },
+    "dspy/_vendor/lm15/providers/openai_codex.py": {
+      "bytes": 2946,
+      "sha256": "f27bcff0d19a5ad1b61850b8ece4d899d91f10dd330c9a854f4908e627c93063",
+      "lm15_git_blob": "9e179cdcf32ea2219a0a8bcb9e2df6e6dff9235f"
+    },
+    "dspy/_vendor/lm15/providers/typesafe.py": {
+      "bytes": 22165,
+      "sha256": "5655eac044891f826d0d573cf3a1b404bdc655dbce6c8ea12cec2e26284cea81",
+      "lm15_git_blob": "082e734384a6477ade2e455bc93e146eb4cad945"
+    },
+    "dspy/_vendor/lm15/providers/xai.py": {
+      "bytes": 15538,
+      "sha256": "01e2f4b81b5d9ffb1a53c0f227057d89d92e8e3d3cf3f3551e44d0f16f74f500",
+      "lm15_git_blob": "01883d6ffdf139a08ba938bc2c2ec80656389a98"
+    },
+    "dspy/_vendor/lm15/py.typed": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lm15_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "dspy/_vendor/lm15/rate_limits.py": {
+      "bytes": 4334,
+      "sha256": "8f776d28ebba17c2e0031a4014564d727f29bdd4fa3ffd9ee9fc9ff1c1162066",
+      "lm15_git_blob": "83512e84d11ed7d94c1819d41d91466a02a317fc"
+    },
+    "dspy/_vendor/lm15/registry.py": {
+      "bytes": 24375,
+      "sha256": "ba955dce87029116a9bbfd56928a89e1339b703efd06d2ab8039812b3b15925b",
+      "lm15_git_blob": "8bd11c60a56950667f268e62819900fbfb4d5ef0"
+    },
+    "dspy/_vendor/lm15/result.py": {
+      "bytes": 46235,
+      "sha256": "bd1efbe0a69ae96cdbb0688de0f0e0708b3a221cf27037126367ee6328b0e688",
+      "lm15_git_blob": "ebab452aaf2d7f5e7a091f34f2793166201f7fa6"
+    },
+    "dspy/_vendor/lm15/router.py": {
+      "bytes": 77149,
+      "sha256": "c71eb6fc05bc99cefb26e63a4e3a2f3e1a1eeff9ed09f5c8116300208fc055b3",
+      "lm15_git_blob": "dd5e7e4539f6c017c31b3b9134e58b6da56c970f"
+    },
+    "dspy/_vendor/lm15/serde.py": {
+      "bytes": 50332,
+      "sha256": "97d0de46642b3c3aa58f4073db58fd6632f877dfb5eecc3b169dd13e6486672a",
+      "lm15_git_blob": "3c860113f8880d372546418524f83b2054895c8d"
+    },
+    "dspy/_vendor/lm15/sse.py": {
+      "bytes": 3929,
+      "sha256": "f583ec4fbbdb738208f7cc7dc0f56f068d102cdf163ad7c38a7ef7adcfddce34",
+      "lm15_git_blob": "bc0e48a72fff5d5435b945003723f9a9ebc788c4"
+    },
+    "dspy/_vendor/lm15/testing.py": {
+      "bytes": 5483,
+      "sha256": "2029ab184fad41388756dba0952b6568e33da46731547c5085e088c07e40840a",
+      "lm15_git_blob": "dd67a1fb4a66614d314c7a6567153f42128da38d"
+    },
+    "dspy/_vendor/lm15/transports/__init__.py": {
+      "bytes": 1322,
+      "sha256": "72535415761830cc7306136e012424f85f4124a80cfb2d48dc3fb35357423139",
+      "lm15_git_blob": "90f66406c3e68aef2099f812f02cf261960eb1fe"
+    },
+    "dspy/_vendor/lm15/transports/_async.py": {
+      "bytes": 24069,
+      "sha256": "e8d95a4b809354630b21f8fb2a48d7e2ffc10027affc816c05127aa095333291",
+      "lm15_git_blob": "2908c1435ffa20ba169595d530b922ea79fa9199"
+    },
+    "dspy/_vendor/lm15/transports/_exceptions.py": {
+      "bytes": 1000,
+      "sha256": "89663a4e5535ecf9ceeb37be9d45702acd1af09899516888ba347441e3044d50",
+      "lm15_git_blob": "1dd13d750a184fcdcf3240198fbe672ad4044fe2"
+    },
+    "dspy/_vendor/lm15/transports/_fetch.py": {
+      "bytes": 9224,
+      "sha256": "176e63589cfdc849bcc0c33990e3c41976a6203c60bab21beaa5ae0b2972bd1e",
+      "lm15_git_blob": "2d400e1f5655df013745727a54bc2cb2a4710b6d"
+    },
+    "dspy/_vendor/lm15/transports/_http11.py": {
+      "bytes": 21774,
+      "sha256": "b5d63ec42fc3813b334243c18d3a1b9315c82c2b1e324ba3f15e05c3d2176429",
+      "lm15_git_blob": "ada132ed2921a9d291de1da1a0fe8b885df2ddc7"
+    },
+    "dspy/_vendor/lm15/transports/_limits.py": {
+      "bytes": 3277,
+      "sha256": "7fbff3995165e315947202dcccee9a6bcdf70632b6aae17ffab9f8366dc7ecaa",
+      "lm15_git_blob": "f6ff85b36aeec16b8fefa6cb4df20a08b077a62f"
+    },
+    "dspy/_vendor/lm15/transports/_proxy.py": {
+      "bytes": 3906,
+      "sha256": "7e0f3ffcaffb441c4867c700a7668bed123a974b7ac3f22cab05326c1c55ba2f",
+      "lm15_git_blob": "fff82027b71a4fe42763de285c9e7ca8dde0fdd9"
+    },
+    "dspy/_vendor/lm15/transports/_ssl.py": {
+      "bytes": 4279,
+      "sha256": "bfbd814c2191ab4c711f9baac846f2ab49df105c48750427bf23d49b40f684dd",
+      "lm15_git_blob": "b9ed106258e7df1b7fba0accaef428a4139f4eb3"
+    },
+    "dspy/_vendor/lm15/transports/_sync.py": {
+      "bytes": 22262,
+      "sha256": "82c6a3c753fd76107ea990f1eedeb754169c16c7e3693ee4912174be2ff9eeae",
+      "lm15_git_blob": "431c593bba34da4c5348c3e1fdda99bfea7da635"
+    },
+    "dspy/_vendor/lm15/transports/_timeouts.py": {
+      "bytes": 2105,
+      "sha256": "4b7ee57f9b6e864608a88046eaa684bb3548c572af0b6b4dad2d84865c56400e",
+      "lm15_git_blob": "6e0b0645b79c85c6cd2617a430a4db1b2e443f7b"
+    },
+    "dspy/_vendor/lm15/transports/_types.py": {
+      "bytes": 7450,
+      "sha256": "c3c47e3869181a877a062c3c4bfa6cffc9115aac429aaded5a7f7462cd02747c",
+      "lm15_git_blob": "3f04bb3c1db5fbf32626b14b1d0f6712d0ce0963"
+    },
+    "dspy/_vendor/lm15/transports/_url.py": {
+      "bytes": 3412,
+      "sha256": "4d981de533127482f0a7d47cae80ef80dc032d1a2137d8a7b5af057f8dc8c43e",
+      "lm15_git_blob": "b5b28ed5b0806a73a8d1d3f4995bad61c8a8373a"
+    },
+    "dspy/_vendor/lm15/types.py": {
+      "bytes": 149274,
+      "sha256": "fb3a712f7191d08a32a424ab50cdc629e5e157716c21665c83ece269a0e7e6bc",
+      "lm15_git_blob": "e6a51c69ef67fb31babe045b037aeb255d37ede2"
+    },
+    "dspy/_vendor/lm15/vet.py": {
+      "bytes": 42522,
+      "sha256": "57003735c8631c55052e9ee386b1d3f95d2359b6457b04c048a84aded98ea0a1",
+      "lm15_git_blob": "93693efdec8206f28caaffce8c7fafdf9a497f24"
+    },
+    "dspy/_vendor/lm15/video_jobs.py": {
+      "bytes": 5326,
+      "sha256": "631a567102f2ac2d0033c06bad941a38ddf99b833fcb4f998592eddb185e0c21",
+      "lm15_git_blob": "95ca02fd6195a617dfbe63b90b28b114d700e0fd"
+    },
+    "dspy/clients/model_metadata/LICENSE": {
+      "bytes": 1419,
+      "sha256": "b170d6bf8e8835dd357e011681db028f4d51e2fb0ea892058f56e01fb39b8273"
+    },
+    "dspy/clients/model_metadata/__init__.py": {
+      "bytes": 6986,
+      "sha256": "68bab758c11e08e9223c112ac2bfcd896e3e0a3515baeb31dfc76879475e74a7"
+    },
+    "dspy/clients/model_metadata/provenance.json": {
+      "bytes": 375,
+      "sha256": "0c96b4818caef8f10fb35feaa6dc4271455b6cb5572af6229a628987600ebfd9"
+    },
+    "dspy/clients/model_metadata/snapshot.json.gz": {
+      "bytes": 146456,
+      "sha256": "e33a4c0b977765b109cfb050e9aeefbe07e7b4ff5547c1adf5c12087d6f306f4"
+    }
+  }
+}

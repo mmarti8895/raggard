@@ -1,0 +1,109 @@
+{
+  "task_id": "AsyncFlat21-adversarial-review",
+  "status": "DONE",
+  "review_mode": "read-only static adversarial review",
+  "scope": {
+    "baseline": "repository evaluation/dependencies/test_postgres_index.py and evaluation/dependencies/postgres_controls/index.py",
+    "candidate": "/tmp/raggard-pg-asyncflat-21/worker",
+    "focus": [
+      "handoff identity",
+      "connection ownership",
+      "exception paths",
+      "classification",
+      "evidence false passes"
+    ],
+    "non_goals": [
+      "native execution",
+      "selected dependency imports",
+      "network or provider calls",
+      "test-source review",
+      "nested agents",
+      "adoption approval"
+    ]
+  },
+  "reviewed_sha256": {
+    "test_postgres_index.py": "46e55aad0cae57bcf4183bdd9397c3a6d4756f7a1241d8b65c2a9667e7905e44",
+    "postgres_controls/index.py": "8e4b062a51c16091e9ec2fdd9b3db56dc5b7854e78cf13038ca277f3caf23946"
+  },
+  "requirement_references": [
+    "AGENTS.md Security Invariants",
+    "AGENTS.md Quality Gates",
+    "SECURITY.md:7",
+    "SECURITY.md:33"
+  ],
+  "findings": [],
+  "verified_by_static_inspection": [
+    "Bootstrap creates its own schema, validates empty flat state, checks backend continuity, and closes the synchronous connection before opening the asynchronous connection.",
+    "Both connections independently verify role, database, server data directory, pinned version and backend ownership under the bound postmaster.",
+    "Runtime compares resolution, vector OID, extension OID and C-function metadata against bootstrap, then compares the complete initial table/index/migration/row state before public runtime operations.",
+    "The fifth case does not call AsyncPostgresStore.setup and retains the exact original direct async-flat dependency finding.",
+    "The fifth case assigns positive classification only after operations, state/search checks, identity continuity, inventory and awaited connection close complete successfully. Exceptions prevent the final results append.",
+    "The entry requires exactly five ordered case names, their exact classifications and a passed extension control; the fixture digest matches the reviewed candidate."
+  ],
+  "scope_limits": [
+    {
+      "path": "/tmp/raggard-pg-asyncflat-21/worker/test_postgres_index.py",
+      "line": 74,
+      "note": "Inherited validate_search checks an exact top alpha hit and lower finite scores for any remaining hits, allowing 1 through 3 hits. It does not establish complete result membership or namespace isolation. For example an alpha-only result passes even when all three rows exist. This is not introduced by the reviewed diff and does not contradict the narrowly stated nearest-result experiment; do not use this evidence as retrieval completeness or tenant isolation certification."
+    },
+    {
+      "note": "Lead reported a separate wording correction from upstream_supported_lifecycle=false to upstream_support=unverified. That correction is outside the hashes reviewed here and is not duplicated as a finding."
+    },
+    {
+      "note": "The supplied summary reports 61 passing synthetic tests. This reviewer did not inspect their source or execute tests, selected dependencies, PostgreSQL or external providers. No new native or behavioral test result is claimed."
+    },
+    {
+      "note": "The experiment remains synthetic and acceptance withheld. This pass does not certify production authorization, tenant/context isolation, prompt-injection resistance, or credential control behavior."
+    }
+  ],
+  "verification_commands": [
+    "diff -u evaluation/dependencies/test_postgres_index.py /tmp/raggard-pg-asyncflat-21/worker/test_postgres_index.py",
+    "diff -u evaluation/dependencies/postgres_controls/index.py /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/index.py",
+    "nl -ba /tmp/raggard-pg-asyncflat-21/worker/test_postgres_index.py",
+    "nl -ba /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/index.py",
+    "sha256sum /tmp/raggard-pg-asyncflat-21/worker/test_postgres_index.py /tmp/raggard-pg-asyncflat-21/worker/postgres_controls/index.py"
+  ],
+  "gate_edits": "none: read-only review; no additional concrete defect found",
+  "paid_cost_usd": 0,
+  "addendum": {
+    "task_id": "AsyncFlat21-adversarial-final-close-rereview",
+    "status": "DONE",
+    "scope": "Narrow static re-review of final close-state guards and upstream-support wording; prior report preserved above.",
+    "reviewed_sha256": {
+      "test_postgres_index.py": "3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e",
+      "postgres_controls/index.py": "dbfbe6f88b5b912b9579c9f9d7d5ca7ea898a5f39746b762c2d9759df2ce951b"
+    },
+    "verification_method": "Read files with node:fs/promises and hash with node:crypto. Reversing only the reviewed close-state and wording changes reproduces both original reviewed SHA-256 hashes exactly. No process, selected dependency, native library or network execution.",
+    "findings": [],
+    "confirmed": [
+      {
+        "path": "/tmp/raggard-pg-asyncflat-21/worker/test_postgres_index.py",
+        "line": 213,
+        "result": "A no-op synchronous close leaving conn.closed false raises before bootstrap_flat can return and before the async connection is opened. The observed false state is recorded before rejection."
+      },
+      {
+        "path": "/tmp/raggard-pg-asyncflat-21/worker/test_postgres_index.py",
+        "line": 282,
+        "result": "A no-op asynchronous close leaving conn.closed false raises before lifecycle close success or positive classification is recorded. The close return is awaited when awaitable; only literal True passes."
+      },
+      {
+        "path": "/tmp/raggard-pg-asyncflat-21/worker/test_postgres_index.py",
+        "line": 226,
+        "result": "Upstream support is recorded as unverified, avoiding the previous unsupported assertion. This reviewer does not independently certify the selected dependency documentation."
+      },
+      {
+        "path": "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/index.py",
+        "line": 25,
+        "result": "The entry fixture digest matches the final fixture bytes."
+      }
+    ],
+    "counterexamples_closed": [
+      "Synchronous close returns normally without closing: handoff blocked.",
+      "Asynchronous close coroutine returns normally without closing: positive classification blocked."
+    ],
+    "prior_review_correction": "The first pass did not identify the silent no-op close evidence gap subsequently found by the main reviewer. The final revision now explicitly checks the public closed state; the earlier pass must not be read as having verified that state.",
+    "test_evidence": "Lead/worker report six targeted red/green cases and 38 current non-socket tests passing; the full 62-test attempt is blocked by an existing AF_INET6 PermissionError. This reviewer did not inspect tests or execute them; no full-suite or native pass claimed.",
+    "gate_edits": "none: read-only narrow rereview; no additional defect found",
+    "paid_cost_usd": 0
+  }
+}

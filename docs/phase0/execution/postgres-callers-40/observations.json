@@ -1,0 +1,307 @@
+{
+  "started_utc": "2026-12-19T22:23:12.442534+00:00",
+  "identity": {
+    "implementation": "python",
+    "libpq": 160016,
+    "libpq_sha256": "78f20132c3ce69cabb650274805295538f7896b46d646665a08b0bd3a95a59b7",
+    "loaded_libpq": [
+      "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "postgres_sha256": "05a387c8d24d74465ca6f25edc85a5ab2b60e71016d77084438d4de0df8fed5e",
+    "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+    "python_executable": "/usr/bin/python3.12",
+    "server": [
+      "160016",
+      null,
+      "raggard_eval"
+    ]
+  },
+  "argv": [
+    "evaluation/dependencies/postgres_controls/callers40.py",
+    "--profile",
+    "pgdg16-alias",
+    "--native-root",
+    "/home/raggard/pg29/.local/postgresql-16.16/root",
+    "--native-manifest",
+    "eval/manifests/postgresql-pgdg16-alias.json",
+    "--wheel-directory",
+    "/tmp/raggard-pg-profile-03/wheels",
+    "--python-environment",
+    "/tmp/raggard-pg-profile-03/venv",
+    "--evidence-dir",
+    "/tmp/raggard-resume-05/pg-lab/callers40"
+  ],
+  "script_sha256": "a884d3ef45f6c5a7617a3871cf2224b6b64add435dec943559d801f0f899e73e",
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "command_output_bytes_per_stream": 65536,
+    "cpu_seconds": 60,
+    "file_bytes": 268435456,
+    "live_cases_seconds": 45,
+    "lock_timeout_ms": 2000,
+    "max_connections": 8,
+    "nproc": 73,
+    "open_files": 256,
+    "stalled_child_seconds": {
+      "stalled-managed": 5,
+      "stalled-unclosed": 3
+    },
+    "statement_timeout_ms": 5000,
+    "user_threads_observed": 9
+  },
+  "shutdown": {
+    "owned_process_absent": true,
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "role_cases": [
+    [
+      3058,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ],
+    [
+      3058,
+      "rg_pool",
+      "rg_a",
+      true,
+      [
+        "alpha"
+      ]
+    ],
+    [
+      3058,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ],
+    [
+      3058,
+      "rg_pool",
+      "rg_b",
+      true,
+      [
+        "bravo"
+      ]
+    ],
+    [
+      3058,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ]
+  ],
+  "status": "expected_observations",
+  "dependency_acceptance": "withheld",
+  "cases": [
+    {
+      "id": "prepared-valid-0",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "prepared-empty-0",
+      "expected": "behavior_failure",
+      "status": "behavior_failure"
+    },
+    {
+      "id": "prepared-empty-None",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "prepared-error-0",
+      "expected": "behavior_failure",
+      "status": "behavior_failure"
+    },
+    {
+      "id": "prepared-error-None",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "pool-cancel-waiting",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "pool-cancel-query",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "marker-reset-False-normal",
+      "expected": "behavior_failure",
+      "status": "behavior_failure"
+    },
+    {
+      "id": "marker-reset-True-normal",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "marker-reset-True-error",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "marker-reset-True-cancel",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "stalled-unclosed",
+      "expected": "behavior_failure",
+      "status": "behavior_failure"
+    },
+    {
+      "id": "stalled-managed",
+      "expected": "pass",
+      "status": "pass"
+    }
+  ],
+  "caller_cases": {
+    "commit": [
+      [
+        "checkout",
+        "SET",
+        "SELECT"
+      ],
+      [
+        3058,
+        "rg_pool",
+        "rg_a",
+        true,
+        [
+          "alpha"
+        ]
+      ],
+      [
+        3058,
+        "rg_pool",
+        "rg_pool",
+        true,
+        []
+      ]
+    ],
+    "missing": [
+      [],
+      "denied",
+      [
+        3058,
+        "rg_pool",
+        "rg_pool",
+        true,
+        []
+      ]
+    ],
+    "queued": [
+      [
+        "checkout"
+      ],
+      "denied",
+      [
+        3058,
+        "rg_pool",
+        "rg_pool",
+        true,
+        []
+      ]
+    ],
+    "release": [
+      [
+        "checkout",
+        "SET",
+        "SELECT"
+      ],
+      "denied",
+      [
+        3058,
+        "rg_pool",
+        "rg_pool",
+        true,
+        []
+      ]
+    ],
+    "rollback": [
+      [
+        "checkout",
+        "SET",
+        "SELECT"
+      ],
+      [
+        3058,
+        "rg_pool",
+        "rg_b",
+        true,
+        [
+          "bravo"
+        ]
+      ],
+      [
+        3058,
+        "rg_pool",
+        "rg_pool",
+        true,
+        []
+      ]
+    ],
+    "sibling": [
+      [
+        "checkout",
+        "SET",
+        "SELECT"
+      ],
+      [
+        3058,
+        "rg_pool",
+        "rg_b",
+        true,
+        [
+          "bravo"
+        ]
+      ],
+      [
+        3058,
+        "rg_pool",
+        "rg_pool",
+        true,
+        []
+      ]
+    ],
+    "withdrawn": [
+      [],
+      "denied",
+      [
+        3058,
+        "rg_pool",
+        "rg_pool",
+        true,
+        []
+      ]
+    ],
+    "wrong": [
+      [],
+      "denied",
+      [
+        3058,
+        "rg_pool",
+        "rg_pool",
+        true,
+        []
+      ]
+    ]
+  },
+  "original_sha256": "35f0cf5029b96f54d3addc93303946e71033e7035e999da60a7fddc1d7284934",
+  "roles_sha256": "fae37a37de11367d949c9f3877a0f5e4a4f35a17819733d2ce5721b95d8916e2",
+  "fixture_sha256": "aaa38a322112ded06ec6fab658994b0507d38708ed05320d3420775730aafb6d",
+  "raw_sha256": "7b2a2c4ad631d58f7ff9a2b9a1964951d165531e772fd9e7d541558a09eddca4"
+}

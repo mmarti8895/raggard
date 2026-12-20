@@ -1,0 +1,65 @@
+{
+  "command": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "/home/raggard/pg29/evaluation/dependencies/postgres_controls/index.py",
+    "--run",
+    "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-sigterm",
+    "--signal-rendezvous"
+  ],
+  "entry_sha256": "c0fd9eb04a25fe8dd00caf75d2aa288721a7c3a4b7a705812c16ad8d5bdc35f6",
+  "signal_number": 15,
+  "signal_sent": true,
+  "forced_kill": false,
+  "fallback_cleanup": false,
+  "passed": true,
+  "parent_pid": 1381,
+  "child_verified": true,
+  "extension_loaded": true,
+  "loaded_backend": {
+    "pid": 1491,
+    "start_ticks": "30116",
+    "ppid": 1441,
+    "uid": 999,
+    "executable": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin/postgres",
+    "vector_maps": [
+      "78ff01880000-78ff01887000 r--p 00000000 08:30 52669                      /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+      "78ff01887000-78ff018a7000 r-xp 00007000 08:30 52669                      /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+      "78ff018a7000-78ff018ae000 r--p 00027000 08:30 52669                      /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+      "78ff018ae000-78ff018af000 r--p 0002e000 08:30 52669                      /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+      "78ff018af000-78ff018b0000 rw-p 0002f000 08:30 52669                      /tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so"
+    ],
+    "vector_identity": {
+      "path": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+      "sha256": "2662baf4d36ea56132b6305e3e69ac9877cf0fc1f750c72ba9bea181b53861dd",
+      "device": 2096,
+      "inode": 52669
+    }
+  },
+  "observation_stage": "bounded post-extension-load rendezvous; no active SQL mutation claimed",
+  "owned_postmaster": {
+    "pid": 1441,
+    "start_ticks": "29657",
+    "executable": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/bin/postgres",
+    "data": "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-sigterm/data",
+    "socket": "/tmp/raggard-resume-02/pgdg16-namespace-index13-wsl29-sigterm/socket",
+    "port": 55436
+  },
+  "matrix_child": {
+    "pid": 1449,
+    "start_ticks": "29668"
+  },
+  "exit_code": 143,
+  "parent_status": "interrupted",
+  "interruption_signal": 15,
+  "parent_cleanup_passed": true,
+  "child_termination_recorded": true,
+  "child_group_absent": true,
+  "owned_process_absent": true,
+  "matrix_child_absent": true,
+  "parent_group_absent": true,
+  "pidfile_absent": true,
+  "socket_absent": true
+}

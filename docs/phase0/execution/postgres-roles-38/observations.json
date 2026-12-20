@@ -1,0 +1,174 @@
+{
+  "started_utc": "2026-12-18T22:19:34.878115+00:00",
+  "identity": {
+    "implementation": "python",
+    "libpq": 160016,
+    "libpq_sha256": "78f20132c3ce69cabb650274805295538f7896b46d646665a08b0bd3a95a59b7",
+    "loaded_libpq": [
+      "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "postgres_sha256": "05a387c8d24d74465ca6f25edc85a5ab2b60e71016d77084438d4de0df8fed5e",
+    "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+    "python_executable": "/usr/bin/python3.12",
+    "server": [
+      "160016",
+      null,
+      "raggard_eval"
+    ]
+  },
+  "argv": [
+    "evaluation/dependencies/postgres_controls/role38.py",
+    "--profile",
+    "pgdg16-alias",
+    "--native-root",
+    "/home/raggard/pg29/.local/postgresql-16.16/root",
+    "--native-manifest",
+    "eval/manifests/postgresql-pgdg16-alias.json",
+    "--wheel-directory",
+    "/tmp/raggard-pg-profile-03/wheels",
+    "--python-environment",
+    "/tmp/raggard-pg-profile-03/venv",
+    "--evidence-dir",
+    "/tmp/raggard-resume-05/pg-lab/roles38"
+  ],
+  "script_sha256": "9c279dd20bd787780d1449e3a6bb136cef24b502bf16df82acaae048c60bc5b8",
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "command_output_bytes_per_stream": 65536,
+    "cpu_seconds": 60,
+    "file_bytes": 268435456,
+    "live_cases_seconds": 45,
+    "lock_timeout_ms": 2000,
+    "max_connections": 8,
+    "nproc": 73,
+    "open_files": 256,
+    "stalled_child_seconds": {
+      "stalled-managed": 5,
+      "stalled-unclosed": 3
+    },
+    "statement_timeout_ms": 5000,
+    "user_threads_observed": 9
+  },
+  "shutdown": {
+    "owned_process_absent": true,
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "role_cases": [
+    [
+      514,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ],
+    [
+      514,
+      "rg_pool",
+      "rg_a",
+      true,
+      [
+        "alpha"
+      ]
+    ],
+    [
+      514,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ],
+    [
+      514,
+      "rg_pool",
+      "rg_b",
+      true,
+      [
+        "bravo"
+      ]
+    ],
+    [
+      514,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ]
+  ],
+  "status": "expected_observations",
+  "dependency_acceptance": "withheld",
+  "raw_sha256": "cfc0030237af81a016fc7eeb71b7a81a0f1ce473fb8c9a744e3aab2df88ae4e7",
+  "fixture_sha256": "fae37a37de11367d949c9f3877a0f5e4a4f35a17819733d2ce5721b95d8916e2",
+  "original_sha256": "35f0cf5029b96f54d3addc93303946e71033e7035e999da60a7fddc1d7284934",
+  "cases": [
+    {
+      "id": "prepared-valid-0",
+      "status": "pass",
+      "expected": "pass"
+    },
+    {
+      "id": "prepared-empty-0",
+      "status": "behavior_failure",
+      "expected": "behavior_failure"
+    },
+    {
+      "id": "prepared-empty-None",
+      "status": "pass",
+      "expected": "pass"
+    },
+    {
+      "id": "prepared-error-0",
+      "status": "behavior_failure",
+      "expected": "behavior_failure"
+    },
+    {
+      "id": "prepared-error-None",
+      "status": "pass",
+      "expected": "pass"
+    },
+    {
+      "id": "pool-cancel-waiting",
+      "status": "pass",
+      "expected": "pass"
+    },
+    {
+      "id": "pool-cancel-query",
+      "status": "pass",
+      "expected": "pass"
+    },
+    {
+      "id": "marker-reset-False-normal",
+      "status": "behavior_failure",
+      "expected": "behavior_failure"
+    },
+    {
+      "id": "marker-reset-True-normal",
+      "status": "pass",
+      "expected": "pass"
+    },
+    {
+      "id": "marker-reset-True-error",
+      "status": "pass",
+      "expected": "pass"
+    },
+    {
+      "id": "marker-reset-True-cancel",
+      "status": "pass",
+      "expected": "pass"
+    },
+    {
+      "id": "stalled-unclosed",
+      "status": "behavior_failure",
+      "expected": "behavior_failure"
+    },
+    {
+      "id": "stalled-managed",
+      "status": "pass",
+      "expected": "pass"
+    }
+  ]
+}

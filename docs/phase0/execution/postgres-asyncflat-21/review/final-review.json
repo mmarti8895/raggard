@@ -1,0 +1,121 @@
+{
+  "task": "RG-P0-PG-ASYNCFLAT-21",
+  "reviewer": "independent security/main review lane",
+  "recorded_at": "2026-12-13T23:48:41.888Z",
+  "verdict": "PASS_CODE_REVIEW_AND_FOCUSED_SYNTHETIC_VERIFICATION",
+  "open_review_findings": [],
+  "method": {
+    "skill": "/home/mars/.codex/skills/gstack-review/SKILL.md",
+    "checklist": "/home/mars/.codex/skills/gstack/review/checklist.md",
+    "fresh_adversarial_report": "/tmp/raggard-pg-asyncflat-21/adversarial/report.json",
+    "external_model_review": "Not performed; task uses native Codex agents and no external provider approval/spend.",
+    "role": "Read-only repository review. All reviewer writes restricted to scratch review/. No selected dependency import, native library execution, PostgreSQL server, credential access, network or provider call."
+  },
+  "final_source_bindings": {
+    "test_postgres_index.py": {
+      "sha256": "3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e",
+      "worker_sha256": "3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e",
+      "expected": "3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e",
+      "worker_equal": true
+    },
+    "postgres_controls/index.py": {
+      "sha256": "dbfbe6f88b5b912b9579c9f9d7d5ca7ea898a5f39746b762c2d9759df2ce951b",
+      "worker_sha256": "dbfbe6f88b5b912b9579c9f9d7d5ca7ea898a5f39746b762c2d9759df2ce951b",
+      "expected": "dbfbe6f88b5b912b9579c9f9d7d5ca7ea898a5f39746b762c2d9759df2ce951b",
+      "worker_equal": true
+    },
+    "postgres_controls/test_index.py": {
+      "sha256": "95c03d04729736db9c43eba40efc5cb5ff612f0f47730ac9f7e7b5c7c9d43dea",
+      "worker_sha256": "95c03d04729736db9c43eba40efc5cb5ff612f0f47730ac9f7e7b5c7c9d43dea",
+      "expected": "95c03d04729736db9c43eba40efc5cb5ff612f0f47730ac9f7e7b5c7c9d43dea",
+      "worker_equal": true
+    },
+    "postgres_controls/test_index_interruption.py": {
+      "sha256": "feec9d0bc325d7f22eab7f1302f7c13c630ea448406676d2ac6416d9bb7e191d",
+      "worker_sha256": "feec9d0bc325d7f22eab7f1302f7c13c630ea448406676d2ac6416d9bb7e191d",
+      "expected": "feec9d0bc325d7f22eab7f1302f7c13c630ea448406676d2ac6416d9bb7e191d",
+      "worker_equal": true
+    }
+  },
+  "source_receipt_matches": true,
+  "findings": [
+    {
+      "id": "AF21-SEC-1",
+      "status": "resolved",
+      "issue": "New supplemental bootstrap/runtime close success was recorded merely when close returned. Inert silent no-op close admitted a fifth positive with the owned connection still open.",
+      "before_probe": "noop-close-before.json",
+      "fix": "After each owned close, persist public conn.closed and require literal True before bootstrap handoff or positive fifth classification. Both guards apply only to supplemental case.",
+      "verification": "Initial independent frozen five tests passed before finding. Independent no-op injection proved both false positives. Revised 38 inert tests include both new no-op negatives and pass; fresh adversarial addendum independently inspected final close guards.",
+      "limits": "Public closed state is connection-close evidence, not an independent backend exit census or guarantee of private async batching-task shutdown."
+    },
+    {
+      "id": "AF21-TEST-2",
+      "status": "resolved",
+      "issue": "Existing handoff OID fault persisted through final state, so omitting prewrite equality still passed tests by failing only after three writes.",
+      "before_probe": "source-and-mutation-audit-result.json",
+      "fix": "Existing handoff mismatch test now asserts zero runtime writes for all prewrite faults; runtime_oid is deliberately excluded because it represents later corruption.",
+      "verification": "Authorized focused mutant rerun against final test SHA95c03d... is killed with exactly one expected assertion failure (3 writes != 0), zero errors. Worker final unmutated six-method log passed; no new runtime source change.",
+      "after_probe": "prewrite-guard-mutant-result.json"
+    }
+  ],
+  "independent_test_evidence": [
+    {
+      "artifact": "independent-targeted.json",
+      "methods": 5,
+      "result": "PASS",
+      "source_revision": "Initial freeze before closed-state correction"
+    },
+    {
+      "artifact": "independent-final-38.json",
+      "methods": 38,
+      "result": "PASS",
+      "runtime_fixture_sha256": "3f3f75fe2cc9da67e7e902fe3910334bbef0683b3ec53f4e6d6e4cbaa7433e3e",
+      "test_sha256": "ee39fcb6d580a0bea571e879b3f95b7c267fd0081ef8510403d5a4460bf4a007",
+      "scope": "FixtureChecks/PublicFlowChecks/CredentialChecks/BoundaryChecks/LifecycleChecks/AuditPersistenceChecks, stdlib inert captures only.",
+      "revision_limit": "This 38-method run preceded the final test-only zero-write assertion. Final runtime bytes are identical. Do not describe it as a fresh 38-method run of final test SHA95c03d."
+    },
+    {
+      "artifact": "prewrite-guard-mutant-result.json",
+      "methods": 6,
+      "result": "EXPECTED_MUTANT_REJECTION",
+      "test_sha256": "95c03d04729736db9c43eba40efc5cb5ff612f0f47730ac9f7e7b5c7c9d43dea",
+      "failures": 1,
+      "errors": 0
+    },
+    {
+      "artifact": "source-body-audit-result.json",
+      "result": "PASS",
+      "scope": "AST source-segment comparisons against frozen baseline; not a runtime test."
+    }
+  ],
+  "other_evidence": {
+    "worker_final_unmutated_targeted": "6 methods pass per worker prewrite-review-green.log; independently read source and ran specific mutant against that exact test hash.",
+    "full_suite": "Earlier 61-method pre-close revision passed through previously approved managed escalation. Current 62-method full-suite attempt is blocked by sandbox socket PermissionError; no current full-suite pass claimed.",
+    "native": "No AsyncFlat21 preflight, normal matrix or signal result yet; no native result inferred from synthetic INDEX_RESULT_JSON lines."
+  },
+  "control_assessment": {
+    "original_four": "Names/order and positive,positive,dependency_finding,positive preserved. Exact adverse validator and frozen migration2 traceback requirements byte-identical. Shared cases function changes reviewed with supplemental false branches retaining original operations.",
+    "handoff": "Sync public setup only, independently proven sync connection, empty flat state, observed sync close, independent AsyncConnection, matching resolution/extension and complete prewrite state. Native public aput/asearch used; no supplemental async setup.",
+    "identity": "Per-connection backend ownership/continuity plus expected role/database/server/native vector identity; table OIDs and migrations persist across handoff and final state. Different sequential connection PIDs are not equated.",
+    "controls": "All entry control/activation/guard/backend/cleanup/qualify/main function bodies and observer bodies byte-identical. Same total45-second matrix and resource bounds; no new allowance or owner gate. Explicit synthetic password unchanged.",
+    "pins": "Fixture SHA points to final fixture; observer ENTRY_SHA points to final index. Profile unchanged. All15 unaffected Budget20 source bindings unchanged; only index/test/observer changed among its18 bindings, plus separately bound fixture.",
+    "scope": "Synthetic schema containment and process/source provenance checks. No claim of tenant/RLS/context authorization proof, prompt-injection resistance, arbitrary hostile-code sandbox, credential-store security or adoption."
+  },
+  "review_coverage_limits": [
+    "Inherited search oracle allows 1–3 results and checks exact nearest alpha plus finite lower scores; it does not prove all three result identities, retrieval completeness or tenant isolation.",
+    "Signal observers rendezvous after extension load before cases; do not claim handoff or active put/search interruption coverage.",
+    "Async adapter private batching-task cleanup has no reviewed public close API; awaited operations, observed owned connection close, loop shutdown and existing process containment remain the stated boundary. Native warning/cleanup evidence still required.",
+    "Supplemental result does not fix direct async-flat setup, establish maintainer support, waive original finding, close task3.3 or authorize dependency/production adoption."
+  ],
+  "execution_status": {
+    "code_review_clearance": "No outstanding code/security review finding for exact final bytes. Eligible for existing bounded five-case matrix and unchanged TERM/INT observers once the managed execution path is restored and ordinary required checks can run.",
+    "current_native_status": "BLOCKED: managed exec_command fails before process creation with No such file or directory; current full62 suite/preflight/native/signals remain pending.",
+    "fallback": "Node child_process used only for same clean host Python -I -B -S reviewed inert tests and AST audit, with PATH/LANG environment. No socket tests requiring escalation, selected/native/server execution or network executed through fallback.",
+    "no_bypass": "This is source-review clearance, not execution approval or permission to bypass tool policy."
+  },
+  "audit_integrity": {
+    "initial_probe_error": "First no-op probe construction produced SyntaxError before fixture execution. Corrected attempt then proved finding. Error preserved in noop-close-attempt-1.json; original malformed script was overwritten before preservation and this fact is disclosed.",
+    "partial_mutation_audit": "Two close-guard mutants rejected before known prewrite mutant survived; audit intentionally aborted on surviving mutant. Two remaining planned mutants were not executed and are not claimed. Only authorized known mutant rerun followed after correction."
+  },
+  "recommended_next": "Restore managed execution; complete current full synthetic suite and verified preflight, then lead-owned bounded ordinary five-case and unchanged signal runs; independently audit raw receipts and actual lifecycle/classification/cleanup before closing task."
+}

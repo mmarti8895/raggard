@@ -1,0 +1,71 @@
+{
+  "npm": {
+    "subjects": {
+      "https://github.com/npm/attestation/tree/main/specs/publish/v0.1": [
+        {
+          "name": "pkg:npm/%40huggingface/tokenizers@0.2.0",
+          "digest": {
+            "sha512": "2e274c1ded45a5c4981f8bdc4a35e8a1d6b7e290b433c9b58260cebfb4908ba22ffa26f5cd7ec9dec1c1082f7fdc53c2927da4d5be79167795a8c471aebf7da6"
+          }
+        }
+      ],
+      "https://slsa.dev/provenance/v1": [
+        {
+          "name": "pkg:npm/%40huggingface/tokenizers@0.2.0",
+          "digest": {
+            "sha512": "2e274c1ded45a5c4981f8bdc4a35e8a1d6b7e290b433c9b58260cebfb4908ba22ffa26f5cd7ec9dec1c1082f7fdc53c2927da4d5be79167795a8c471aebf7da6"
+          }
+        }
+      ]
+    },
+    "payloadSha256": {
+      "https://github.com/npm/attestation/tree/main/specs/publish/v0.1": "9d8148f48bcdeba9d773e686bffd618c4d2489b0de8b979f513fa13e9674987e",
+      "https://slsa.dev/provenance/v1": "31035caeabf4539d9f9fdd1acd9e31c44368a9275f840664389b85cfcbb7313c"
+    },
+    "workflowInput": "4ddbf8ea098418e98f13c2ddcaa61dcee16d0580",
+    "invocation": "https://github.com/huggingface/tokenizers.js/actions/runs/34079499595/attempts/1",
+    "tagObject": "c64658585ee6b65da8788f434b8ac53e93a4e32c",
+    "releaseCommit": "e480fc097a59cab66dbbe516ae8ad82d0e263c25",
+    "tagParent": "4ddbf8ea098418e98f13c2ddcaa61dcee16d0580",
+    "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "readmeSha256": "41ac4a2ef81dbbe1308d4e86a3e87e7a45a78b4f26dcebb6f36c4d235fb2615c",
+    "workflowSha256": "60281b39fd880729f31df18ef72dffe2fb68d97b88bdc5ab9fca78a824b57588"
+  },
+  "potion": {
+    "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+    "card": {
+      "gitBlob": "a15b68310f32625ba859c23b629824b03091427b",
+      "sha256": "de8ec91bf63c5f4c0e20751c227b2d049953e1cab5f8d5d44211c59a44795bdd",
+      "bytes": 5203
+    },
+    "listing": [
+      ".gitattributes",
+      "README.md",
+      "config.json",
+      "model.safetensors",
+      "modules.json",
+      "onnx/model.onnx",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.txt"
+    ],
+    "selected": {
+      "tokenizer.json": {
+        "gitBlob": "3e511f68ccf95c33b9ffd214a94c6d25bdb3034f",
+        "sha256": "e67e803f624fb4d67dea1c730d06e1067e1b14d830e2c2202569e3ef0f70bb50",
+        "bytes": 683666
+      },
+      "tokenizer_config.json": {
+        "gitBlob": "438de4d478304fd499f1ef3f6f7fe38acd7a9620",
+        "sha256": "6725995e3ab3039857ff5bd99178a7cdf42863abb04449e7bb31feb1f55fe567",
+        "bytes": 1431
+      },
+      "model.safetensors": {
+        "bytes": 30236760,
+        "sha256": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2"
+      }
+    },
+    "lfsSha256": "f65d0f325faadc1e121c319e2faa41170d3fa07d8c89abd48ca5358d9a223de2"
+  }
+}

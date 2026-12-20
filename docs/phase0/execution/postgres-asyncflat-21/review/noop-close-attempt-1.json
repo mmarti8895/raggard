@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "executed_fixture": false,
+  "error": "SyntaxError: unterminated string literal (detected at line 7)",
+  "cause": "Reviewer probe construction incorrectly escaped embedded newline; corrected probe subsequently executed against source hash guard.",
+  "preservation": "Recorded from observed first tool result; original malformed scratch file was overwritten during repair."
+}

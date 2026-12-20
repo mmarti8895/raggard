@@ -1,0 +1,69 @@
+{
+  "id": "RG-P0-PG-ASYNCFLAT-21",
+  "parent": "RG-P0-DEPS",
+  "openspec_task": "3.3",
+  "requirements": [
+    "CORE-009",
+    "CORE-011",
+    "CORE-012",
+    "HUB-024",
+    "FR-04",
+    "FR-08"
+  ],
+  "dependencies": [
+    "RG-P0-PG-PROBE-17",
+    "RG-P0-PG-BUDGET-20"
+  ],
+  "status": "blocked",
+  "scope": [
+    "Add separately named fifth public sync-bootstrap/native-async-runtime experiment",
+    "Preserve original four index cases including exact direct async-flat finding",
+    "Behavioral tests, independent source/security review, same verified entry and bounded native normal/signals evidence"
+  ],
+  "non_goals": [
+    "No vendor patch, dependency upgrade, migration rewriting or production adoption",
+    "No security/budget relaxation or requirement waiver",
+    "No paid calls, real credentials, push, merge, deploy or publish"
+  ],
+  "ownership": {
+    "worker": "scratch coupled fixture, entry acceptance, unit tests and interruption pin",
+    "lead": "sole repository integration, execution, evidence and status",
+    "specialists": "read-only source, contract and independent security verification"
+  },
+  "acceptance_criteria": [
+    "Original four outcomes remain exact",
+    "Fifth uses public sync setup then a separate native async connection for put/search",
+    "Both connections prove schema/type/extension identity and individual backend continuity",
+    "Natural tables, OIDs and migrations preserved across handoff; no ANN index; exact three vectors and nearest alpha",
+    "Failure paths close owned connections",
+    "Same guards, inputs, 45s matrix and trusted entry for normal/child/interruption",
+    "Record upstream documentation caveat and withhold direct setup and dependency acceptance"
+  ],
+  "verification_commands": [
+    "Pinned host -I -B -S behavioral test_index.py",
+    "Exact-input index preflight",
+    "Reviewed five-case index normal run and existing SIGTERM/SIGINT observers",
+    "Independent source/pin/raw-evidence audit",
+    "Planning self-test, strict OpenSpec validation, git diff --check"
+  ],
+  "completion_evidence": [
+    "REPORT.md",
+    "RESUME.md",
+    "source-receipt.json",
+    "integrated-close-tests.json",
+    "worker/report.json",
+    "review/"
+  ],
+  "blocker": "Managed execution service cannot create processes; revised full socket suite and native preflight/normal/signals remain unverified.",
+  "completed_work": [
+    "Five-case fixture integrated preserving original four outcomes",
+    "Independent closed-state finding reproduced and corrected with behavioral tests",
+    "Repository targeted six synthetic tests pass; final broader non-socket subset reviewed separately",
+    "Independent review resolved both closed-state acceptance and prewrite assertion findings; final targeted6 pass"
+  ],
+  "remaining_work": [
+    "Run final full 62-test suite through authorized managed execution",
+    "Run exact-input preflight, five-case native matrix and both signal observers",
+    "Independently audit actual native receipts before bounded completion"
+  ]
+}

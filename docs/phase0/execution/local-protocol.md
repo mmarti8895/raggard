@@ -1,0 +1,10 @@
+# Development measurements and transfer to the reference host
+
+Proposed alternative protocol for RG-P0-DEPS 5.2. This permits development checks on existing hardware only. No revision to the release threshold has been approved.
+
+The [WSL profile](assets-49b/REPORT.md) has 24 logical processors and 15.58 GiB of guest RAM. The [Windows measurement](../platform-results/development.json) is a different environment with 24 logical processors and 34,278,797,312 physical bytes. Do not combine host memory and guest CPU counts. Neither run proves the required Linux 8 vCPU, 32 GiB and SSD profile.
+
+1. Reproduce [the development baseline](../platform-results/README.md) without tuning. Use the pinned synthetic file and model on each eligible machine. Record machine identity without serial numbers, OS, runtime pins, available resources, storage class, lockfile hashes, load, cold start and cache policy with each observation. Stop before extrapolation if the model, permissions or expected lines differ.
+2. Compare ranked evidence, grants, revision, locator and hashes for each mode and each case before comparing timings. Keep denials and failures in the raw data. Report startup, index build and search separately. Record per-round medians and ranges on development hardware. Do not scale elapsed times by CPU count, extrapolate a 12-case sample to production or feed local scores into the adoption calculation.
+3. Once approved reference access and exact inputs exist, replay the development cases as a portability control. Run the full [evaluation strategy](../evaluation-strategy.md) separately with disjoint tuning and held-out sets, 100,000 normalized spans, ten concurrent queries, cold and warm observations, timeouts, confidence intervals, all gated workloads and reviewer labels. Use a clean namespace per candidate and identical budgets. Keep independent results for the million-span experiment.
+4. If a reference host is unavailable, submit the measured alternative hardware profile and protocol for explicit owner review before any acceptance measurement. Retain the original reference requirement until that decision is independently recorded.

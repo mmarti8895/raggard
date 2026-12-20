@@ -1,0 +1,15 @@
+{
+  "principal": "local-reader",
+  "sources": {
+    "engine": {
+      "repository": "..",
+      "commit": "1f7d3aa8f1c1e3a54e2cd30ad22974752e176ca2",
+      "path": "nexus/engine.mjs"
+    },
+    "client": {
+      "repository": "..",
+      "commit": "1f7d3aa8f1c1e3a54e2cd30ad22974752e176ca2",
+      "path": "nexus/nexus_eval.py"
+    }
+  }
+}

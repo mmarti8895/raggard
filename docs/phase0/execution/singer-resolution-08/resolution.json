@@ -1,0 +1,95 @@
+{
+  "task": "RG-P0-DEPS-SINGER-08",
+  "date": "2026-12-17",
+  "base": "b08e469b8eb133da3397bf776a80f3815f55b5d1",
+  "git_blob_sha256_relative_to_docs_phase0": {
+    "dependency-evidence.json": "69d5928ad0f02e4cf3528375e227af1571d502b275abf9d1764dcbfb000583de",
+    "dependency-results/resolution/metadata/dspy.json": "8387007f9b512627b9ba7db2f5d1b50b88d1f651896351fa776cf2d83a513ca6",
+    "dependency-results/resolution/metadata/jsonschema.json": "d0c9ccdfa30c3cdc57b048c2be21123dfb0c2f4d6bef2e8324dcb4eac985cfcf",
+    "dependency-results/resolution/singer-dspy.in": "fa719c43b1f122f531d372f6d850dbf21884f37e684ea05f12ab5450e77ba26e",
+    "dependency-results/resolution/candidate.lock": "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b"
+  },
+  "working_input_sha256": "8b734be731913decb42bf81f83355ee16b68820d704c65c0e1b2254dac8716ec",
+  "uv_version": "0.11.2",
+  "uv_exe_sha256": "0548e585d7030d3be5e23cbf32da0d510a4225d15b72c28b15cc7ee7187dbb59",
+  "command": "uv.exe --no-config --no-cache --no-progress --no-python-downloads pip compile --no-header --no-annotate --only-binary :all: --python-version 3.12 --python-platform x86_64-unknown-linux-gnu --default-index https://pypi.org/simple",
+  "timeout_seconds": 35,
+  "UV_HTTP_TIMEOUT": 12,
+  "UV_HTTP_RETRIES": 0,
+  "results": [
+    {
+      "case": "control",
+      "args": [
+        "--no-deps",
+        "--generate-hashes",
+        "-"
+      ],
+      "stdin_lines": [
+        "dspy==3.5.0"
+      ],
+      "exit_code": 0,
+      "stdout": "dspy==3.5.0 \\\n    --hash=sha256:1ffb057e45ea5e0e16217680fd48794164c7eac6119bb9b1bc9a122c1d658036 \\\n    --hash=sha256:4e7b7eb62058b614f8debcbd907aa4252b539fccd555b077068b050141ab6fdd\n",
+      "stdout_sha256": "3ef0e3c8e2bbde18a7969c2a0e2c0b225506f210fac3d9d2db41d25445f45230",
+      "stderr": "warning: The requested Python version 3.12 is not available; 3.13.2 will be used to build dependencies instead.\nResolved 1 package in 91ms\n",
+      "stderr_sha256": "5b3a6fd263a1bf5086ca75c150d8fa46c10cb8fa2ccc5ec046370a17262093c5"
+    },
+    {
+      "case": "pair",
+      "args": [
+        "docs/phase0/dependency-results/resolution/singer-dspy.in"
+      ],
+      "stdin_lines": null,
+      "exit_code": 1,
+      "stdout": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "warning: The requested Python version 3.12 is not available; 3.13.2 will be used to build dependencies instead.\n  \u00d7 No solution found when resolving dependencies:\n  \u2570\u2500\u25b6 Because singer-python==6.9.0 has no usable wheels and you require\n      singer-python==6.9.0, we can conclude that your requirements are\n      unsatisfiable.\n\n      hint: Wheels are required for `singer-python` because building from\n      source is disabled for all packages (i.e., with `--no-build`)\n",
+      "stderr_sha256": "d531f0fd1349691614a900344c2b1af8e068ca9bb953115a225cb98115d73fbc"
+    },
+    {
+      "case": "singer_range",
+      "args": [
+        "--no-deps",
+        "-"
+      ],
+      "stdin_lines": [
+        "jsonschema>=2.6.0,==2.*"
+      ],
+      "exit_code": 0,
+      "stdout": "jsonschema==2.6.0\n",
+      "stdout_sha256": "11e1625c20701b496aad96e0d2f98da81f53e6427e572a28bcf232d8b640b7fe",
+      "stderr": "warning: The requested Python version 3.12 is not available; 3.13.2 will be used to build dependencies instead.\nResolved 1 package in 96ms\n",
+      "stderr_sha256": "451304603942bf2bb08ce793330d3eb7ec10a49defed0fdecb7abb20283e7a2c"
+    },
+    {
+      "case": "dspy_range",
+      "args": [
+        "--no-deps",
+        "-"
+      ],
+      "stdin_lines": [
+        "jsonschema>=4.0.0",
+        "jsonschema==4.26.0"
+      ],
+      "exit_code": 0,
+      "stdout": "jsonschema==4.26.0\n",
+      "stdout_sha256": "756cc9e506ae4ee1a6f6c0507088b5cfc0dc8ba350fb2d2d46f1ffa72033adb6",
+      "stderr": "warning: The requested Python version 3.12 is not available; 3.13.2 will be used to build dependencies instead.\nResolved 1 package in 94ms\n",
+      "stderr_sha256": "c148f4fe05ddc64056f23375601419e7d25b4d1e6bf791987e56f177da1515aa"
+    },
+    {
+      "case": "constraint",
+      "args": [
+        "-"
+      ],
+      "stdin_lines": [
+        "jsonschema>=2.6.0,==2.*",
+        "jsonschema>=4.0.0"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "warning: The requested Python version 3.12 is not available; 3.13.2 will be used to build dependencies instead.\n  \u00d7 No solution found when resolving dependencies:\n  \u2570\u2500\u25b6 Because you require jsonschema>=2.6.0,<3.dev0 and jsonschema>=4.0.0, we\n      can conclude that your requirements are unsatisfiable.\n",
+      "stderr_sha256": "76b64bcce6e836041b30c9ac6d5c8f6f9520427a231d361b6c58cb6c68f29011"
+    }
+  ]
+}

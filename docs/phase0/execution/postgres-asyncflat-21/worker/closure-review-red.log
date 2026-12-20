@@ -1,0 +1,38 @@
+test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) ... ok
+test_entry_requires_all_five_without_waiving_original_finding (__main__.PublicFlowChecks.test_entry_requires_all_five_without_waiving_original_finding) ... ok
+test_failed_sync_close_prevents_async_runtime_open (__main__.PublicFlowChecks.test_failed_sync_close_prevents_async_runtime_open) ... ok
+test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) ... ok
+test_noop_close_cannot_open_runtime_or_record_positive (__main__.PublicFlowChecks.test_noop_close_cannot_open_runtime_or_record_positive) ... 
+  test_noop_close_cannot_open_runtime_or_record_positive (__main__.PublicFlowChecks.test_noop_close_cannot_open_runtime_or_record_positive) (fault='bootstrap_noop_close') ... FAIL
+  test_noop_close_cannot_open_runtime_or_record_positive (__main__.PublicFlowChecks.test_noop_close_cannot_open_runtime_or_record_positive) (fault='runtime_noop_close') ... FAIL
+test_original_four_outcomes_and_additive_fifth_public_lifecycle (__main__.PublicFlowChecks.test_original_four_outcomes_and_additive_fifth_public_lifecycle) ... ERROR
+
+======================================================================
+ERROR: test_original_four_outcomes_and_additive_fifth_public_lifecycle (__main__.PublicFlowChecks.test_original_four_outcomes_and_additive_fifth_public_lifecycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 246, in test_original_four_outcomes_and_additive_fifth_public_lifecycle
+    self.assertIs(fifth['bootstrap']['connection_closed'],True)
+                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'connection_closed'
+
+======================================================================
+FAIL: test_noop_close_cannot_open_runtime_or_record_positive (__main__.PublicFlowChecks.test_noop_close_cannot_open_runtime_or_record_positive) (fault='bootstrap_noop_close')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 298, in test_noop_close_cannot_open_runtime_or_record_positive
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_noop_close_cannot_open_runtime_or_record_positive (__main__.PublicFlowChecks.test_noop_close_cannot_open_runtime_or_record_positive) (fault='runtime_noop_close')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 298, in test_noop_close_cannot_open_runtime_or_record_positive
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.079s
+
+FAILED (failures=2, errors=1)

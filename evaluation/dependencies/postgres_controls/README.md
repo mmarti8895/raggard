@@ -1,6 +1,14 @@
-> Current verified run (December 13, 2026): [Budget20](../../../docs/phase0/execution/postgres-budget-20/REPORT.md) implements the owner-approved five-second limit for the candidate managed child only. All 173 regression tests, three preflights, six historical provenance cases, all 13 expected live observations and both signal-cleanup checks pass. Unclosed and historical child modes remain at three seconds. Broader dependency acceptance remains pending.
+> December 18, 2026. [WSL2 profile](WSL.md) and [live results](../../../docs/phase0/execution/postgres-wsl-29/REPORT.md) cover the five-case index matrix, namespace and driver checks. The original Linux profile below remains separate. Both retain [Budget20](../../../docs/phase0/execution/postgres-budget-20/REPORT.md).
 
 # Run PostgreSQL driver and pool controls
+
+The [checkpoint recovery fixture](../../../docs/phase0/execution/postgres-checkpoint-39/REPORT.md) verifies owner-scoped reads after reconnect and rollback. Run its offline checks with `python -B -m unittest evaluation.dependencies.postgres_controls.test_checkpoint_cases`.
+
+The [scoped role fixture](../../../docs/phase0/execution/postgres-roles-38/REPORT.md) adds five checkouts in a disposable WSL copy. Run its offline regression with `python -B -m unittest evaluation.dependencies.postgres_controls.test_role_cases`. The fixture assumes trusted role selection.
+
+**CVE-2026-6460** affects the retained Ubuntu 16.15 server. Use only the pinned PGDG 16.16 candidate for live evaluation. The qualifier rejects historical live runs and checks the server digest before both initialization and startup. Historical preflight and the dedicated provenance harness remain available. Use a clean LF checkout on the pinned Linux host. Earlier live results predate these guards.
+
+Run the offline admission and source-pin tests from the repository root with `python -B -m unittest evaluation.dependencies.postgres_controls.test_server_policy`. See the [signed package evidence](../../../docs/phase0/execution/postgres-cve-22/REPORT.md).
 
 The [approved clean-loader revision](../../../docs/phase0/execution/postgres-profile-05/design.md) verifies candidate inputs before native loading. Boundary tests cover clean preflight, exact libpq loading, SONAME reuse, and rejected runtime-soname fixtures. The subsequent [startup correction and execution evidence](../../../docs/phase0/execution/postgres-startup-06/REPORT.md) records independent review, all13 expected live classifications and both signal cleanup passes. Broader dependency acceptance remains pending.
 

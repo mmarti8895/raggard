@@ -1,5 +1,9 @@
 # Native and notice evidence
 
+Use [Native-37](../../../docs/phase0/execution/native-37/REPORT.md#replay) to verify the selected wheel and source publication signatures offline. Publication evidence and linked-library evidence are separate checks.
+
+For the current bundled installer review, use the [Native-35 offline replay](../../../docs/phase0/execution/native-35/REPORT.md#replay). It builds a separate source notice ZIP from pinned archives. The collector below documents the historical baseline.
+
 `inventory.py` is the bounded RG-P0-DEPS-NATIVE-05 collector. It reads the retained three PostgreSQL/libpq archives and 71-wheel inventory. It does not install packages, import candidate code, load native libraries, invoke `ldd`, start services, or grant dependency or distribution approval.
 
 From the repository root, use a fresh output directory:

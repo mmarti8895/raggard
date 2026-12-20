@@ -1,0 +1,22 @@
+{
+  "packages": {
+    "langgraph-checkpoint-postgres": "3.1.3",
+    "langgraph-checkpoint": "4.3.2",
+    "psycopg": "3.3.9",
+    "psycopg-pool": "3.3.3"
+  },
+  "driver_controls": {
+    "prepared-empty-0": ["prepared-empty-None", "prepared-valid-0"],
+    "prepared-error-0": ["prepared-error-None", "prepared-valid-0"],
+    "marker-reset-False-normal": [
+      "marker-reset-True-normal",
+      "marker-reset-True-error",
+      "marker-reset-True-cancel"
+    ],
+    "stalled-unclosed": ["stalled-managed"]
+  },
+  "cancellation": ["pool-cancel-waiting", "pool-cancel-query"],
+  "direct_positive": ["sync_flat", "sync_hnsw", "async_hnsw"],
+  "excluded": "async_flat",
+  "experimental": "async_flat_sync_bootstrap"
+}

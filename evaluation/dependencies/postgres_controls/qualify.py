@@ -36,6 +36,7 @@ EXPECTED_CASES = {
 }
 
 NATIVE_MANIFEST_SHA = "e3e5844e35ff62c74e2ad383d61d6eb77195aa2206cfce0602839923be69abc9"
+PGDG_SERVER_SHA = "05a387c8d24d74465ca6f25edc85a5ab2b60e71016d77084438d4de0df8fed5e"
 CANDIDATE_LOCK_SHA = "5e9033523951958d93cf0ba7bc02928e953410d054b0f14015f6de2f26e83b7b"
 
 
@@ -551,6 +552,10 @@ def check_server_identity(profile: Profile, identity: tuple) -> None:
 
 
 def process(command: list[str], env: dict, directory: Path, name: str, timeout: float) -> dict:
+    if name in ("init", "start"):
+        # Both prlimit-wrapped tools launch their sibling postgres, including during initdb.
+        tool = Path(command[command.index("--") + 1])
+        verified_bytes(tool.with_name("postgres"), PGDG_SERVER_SHA, 64 * 1024 * 1024)
     stdout, stderr = directory / (name + ".stdout"), directory / (name + ".stderr")
     started = time.monotonic()
     with stdout.open("xb") as out, stderr.open("xb") as err:
@@ -970,6 +975,8 @@ def main(argv=None) -> int:
     parser.add_argument("--managed", action="store_true")
     parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args(argv)
+    if not args.preflight_only and args.profile != "pgdg16-alias":
+        parser.error("CVE-2026-6460: historical16.15 is preflight-only. Use pgdg16-alias for live runs.")
     if not all((args.native_root, args.native_manifest)):
         parser.error("native root and manifest are required for every route")
     if args.profile == "pgdg16-alias" and not all((args.wheel_directory, args.python_environment)):

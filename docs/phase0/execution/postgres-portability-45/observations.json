@@ -1,0 +1,186 @@
+{
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "file_bytes": 268435456,
+    "matrix_wall_seconds": 45,
+    "nproc": 66,
+    "open_files": 256,
+    "output_bytes_per_stream": 65536
+  },
+  "checkpoints": [
+    {
+      "checkpoint_id": "001",
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "foreign_counts": [
+        0,
+        0,
+        0
+      ],
+      "reader_pid": 68,
+      "role": "rg_alpha",
+      "writer_pid": 66
+    },
+    {
+      "checkpoint_id": "001",
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "foreign_counts": [
+        0,
+        0,
+        0
+      ],
+      "reader_pid": 69,
+      "role": "rg_bravo",
+      "writer_pid": 67
+    }
+  ],
+  "client": {
+    "implementation": "python",
+    "libpq": 160016,
+    "loaded_libpq": [
+      "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "langgraph-checkpoint": "4.3.2",
+      "langgraph-checkpoint-postgres": "3.1.3",
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    }
+  },
+  "dependency_acceptance": "withheld",
+  "evidence_sha256": "c5547b016b29e6de70e6c27ea001054f4d32189810927a111fa6c4bb97366314",
+  "exit_status": 0,
+  "matrix_result": {
+    "errors": [],
+    "failures": [],
+    "retained_schema_count": 128,
+    "retained_schema_prefix": "rgpg_20547691128d_",
+    "schemas_match_cases": true,
+    "skipped": [],
+    "successful": true,
+    "tests_run": 128
+  },
+  "matrix_sha256": "3c34ad909c550d8df2eda1ae186a9f1453e1898573e3bec74e2e89140a1fb43f",
+  "namespace": {
+    "generated_bootstrap_execution": false,
+    "selection_sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7",
+    "snapshot_members": 1992,
+    "snapshot_sha256": "718e1a0a9ba890983d4cc06c9ac3f4ce309ad7bb8ca953eb7942d2c3fb048af6",
+    "wheel_count": 38,
+    "wheel_payload_members": 1567
+  },
+  "reaped_postmaster": 37,
+  "records": [
+    {
+      "bytes": 305,
+      "record": {
+        "id": "010",
+        "scope": [
+          "rg_alpha",
+          "handoff",
+          "010"
+        ],
+        "state": {
+          "approval": "waiting",
+          "budget": {
+            "limit": 100,
+            "reserved": 7,
+            "spent": 21
+          },
+          "evidence": {
+            "bytes": [
+              8,
+              24
+            ],
+            "revision": "v3",
+            "source": "rg_alpha-guide"
+          }
+        },
+        "versions": {
+          "approval": "2",
+          "budget": "7",
+          "evidence": "3"
+        },
+        "writes": [
+          [
+            "review",
+            "pending",
+            "rg_alpha-proposal"
+          ]
+        ]
+      },
+      "remaining": 72,
+      "sha256": "5c249ea4b4a07ea4cb7f834e58974b73479f096e276ad87a1226bd4b44126655"
+    },
+    {
+      "bytes": 305,
+      "record": {
+        "id": "010",
+        "scope": [
+          "rg_bravo",
+          "handoff",
+          "010"
+        ],
+        "state": {
+          "approval": "waiting",
+          "budget": {
+            "limit": 100,
+            "reserved": 7,
+            "spent": 42
+          },
+          "evidence": {
+            "bytes": [
+              8,
+              24
+            ],
+            "revision": "v3",
+            "source": "rg_bravo-guide"
+          }
+        },
+        "versions": {
+          "approval": "2",
+          "budget": "7",
+          "evidence": "3"
+        },
+        "writes": [
+          [
+            "review",
+            "pending",
+            "rg_bravo-proposal"
+          ]
+        ]
+      },
+      "remaining": 51,
+      "sha256": "169f168c7157c6f0a38b1ab700ed18df372e3ac4ea79017a2a0e975cedcfd59a"
+    }
+  ],
+  "script_sha256": "2239064fa22a4faa29ab9d5af9a019dd752e10289ef7935d97475fd6d561b913",
+  "server": [
+    "160016",
+    null,
+    "raggard_eval",
+    "postgres",
+    "/tmp/raggard-resume-02/pgdg16-namespace-portability45/data",
+    "55436",
+    "",
+    "off"
+  ],
+  "shutdown": {
+    "command_cleanup_errors_absent": true,
+    "forced_kill_absent": true,
+    "matrix_process_groups_absent": true,
+    "owned_process_absent": true,
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "started_utc": "2026-12-20T15:24:15.154069+00:00",
+  "status": "passed"
+}

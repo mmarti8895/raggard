@@ -1,0 +1,111 @@
+{
+  "started_utc": "2026-12-18T23:43:57.270322+00:00",
+  "client": {
+    "packages": {
+      "langgraph-checkpoint-postgres": "3.1.3",
+      "langgraph-checkpoint": "4.3.2",
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "libpq": 160016,
+    "implementation": "python",
+    "loaded_libpq": [
+      "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ]
+  },
+  "server": [
+    "160016",
+    null,
+    "raggard_eval",
+    "postgres",
+    "/tmp/raggard-resume-02/pgdg16-namespace-checkpoint39/data",
+    "55436",
+    "",
+    "off"
+  ],
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 60,
+    "open_files": 256,
+    "nproc": 72,
+    "file_bytes": 268435456,
+    "output_bytes_per_stream": 65536,
+    "matrix_wall_seconds": 45
+  },
+  "shutdown": {
+    "pidfile_absent": true,
+    "postgres_socket_absent": true,
+    "owned_process_absent": true,
+    "forced_kill_absent": true,
+    "command_cleanup_errors_absent": true,
+    "matrix_process_groups_absent": true
+  },
+  "matrix_result": {
+    "errors": [],
+    "failures": [],
+    "retained_schema_count": 128,
+    "retained_schema_prefix": "rgpg_fb5a266d0a49_",
+    "schemas_match_cases": true,
+    "skipped": [],
+    "successful": true,
+    "tests_run": 128
+  },
+  "namespace": {
+    "selection_sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7",
+    "snapshot_sha256": "c0a3bc0c3b290c294f9d873d0dcde52e56ca2cd0258bc0497c22e5262ccf1b7d",
+    "wheel_count": 38,
+    "snapshot_members": 1992,
+    "wheel_payload_members": 1567,
+    "generated_bootstrap_execution": false
+  },
+  "status": "passed",
+  "dependency_acceptance": "withheld",
+  "argv": [
+    "/usr/bin/python3.12",
+    "-I",
+    "-B",
+    "-S",
+    "evaluation/dependencies/postgres_controls/checkpoint39.py",
+    "--run",
+    "/tmp/raggard-resume-02/pgdg16-namespace-checkpoint39"
+  ],
+  "source_sha256": "b19271ff59c918fe9ce78959aab071d246c81d4136b9fb44ccf3349260efe60c",
+  "fixture_sha256": "67cc5cad66b46b1500197a535ed712432139827a8f8c51a0b5f7437df9fbc894",
+  "script_sha256": "7a45f53cf98c445b1a363ef818c2a0a87a724aa4955bd6163d4d00e7ee2d4791",
+  "raw_sha256": "ee7263ea739f320cef5d27b6105f70063cb95a6cc0f512a64f78cd52c6544755",
+  "stdout_sha256": "b67d3034258c752692fe2018458abd3afd41a08048155e5d3040c3ef92eea085",
+  "checkpoints": [
+    {
+      "role": "rg_alpha",
+      "writer_pid": 517,
+      "reader_pid": 519,
+      "checkpoint_id": "001",
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "foreign_counts": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "role": "rg_bravo",
+      "writer_pid": 518,
+      "reader_pid": 520,
+      "checkpoint_id": "001",
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "foreign_counts": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

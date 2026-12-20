@@ -1,0 +1,58 @@
+{
+  "scope": "Local offline synthetic test only. No installation or distribution.",
+  "llama.cpp": {
+    "stable": "https://github.com/ggml-org/llama.cpp/releases/download/v1.2.0/nightly-tag.txt",
+    "tag": "b13368",
+    "commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "release": "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b13368",
+    "asset": 890028896,
+    "license": "MIT",
+    "licenseURL": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13368/LICENSE",
+    "serverSha256": "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006"
+  },
+  "Qwen": {
+    "license": "Apache-2.0",
+    "licenseURL": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/raw/9217f5db79a29953eb74d5343926648285ec7e67/LICENSE",
+    "metadata": "https://huggingface.co/api/models/Qwen/Qwen2.5-0.5B-Instruct-GGUF/revision/9217f5db79a29953eb74d5343926648285ec7e67?blobs=true",
+    "gguf": {
+      "version": 3,
+      "architecture": "qwen2",
+      "file_type": 15,
+      "context_length": 32768
+    }
+  },
+  "Ubuntu": {
+    "release": "noble-updates",
+    "key": "F6ECB3762474EDA9D21B7022871920D1991BC93C",
+    "inReleaseSha256": "fb74d71086d44004e674c679a1a5f14689fd30691e72180e531421e2ba4a7384",
+    "main/binary-amd64/PackagesSha256": "0da20e6746a793018d92d208b72263f60594654264b1b78df65645342d6af96a",
+    "libgompLicense": "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "copyright": "gcc-14-base usr/share/doc/gcc-14-base/copyright"
+  },
+  "artifacts": [
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz",
+      "name": "llama-b13368-bin-ubuntu-x64.tar.gz",
+      "bytes": 24501903,
+      "sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83"
+    },
+    {
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "name": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "bytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    },
+    {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/libgomp1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "name": "libgomp1_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "bytes": 147836,
+      "sha256": "cfbb598141bdb90dfb7a76bd15de5c8997d555a77bee979fb3c3081d945c27d4"
+    },
+    {
+      "url": "https://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "name": "gcc-14-base_14.2.0-4ubuntu2~24.04.2_amd64.deb",
+      "bytes": 51148,
+      "sha256": "321fb3847214e0995bd59b833993bc6295cf9c9019eaeb09d31b540e12c7c69a"
+    }
+  ]
+}

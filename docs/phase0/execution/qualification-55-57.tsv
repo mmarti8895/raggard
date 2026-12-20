@@ -1,0 +1,6 @@
+ts	phase	decision	why	evidence	result
+2026-12-20T19:00:02Z	4.2	Carry forward both imported reservations	Neither old record identifies a dispatch	postgres-handoff-55/observations.json	Seven retained per owner, fresh usage charged once
+2026-12-20T14:01:32-05:00	4.2	Check receipt identity and failed writes	Independent review flagged boolean substitution and unmatched usage	postgres-handoff-55/REPORT.md	Integer receipt verified, two failures rolled back
+2026-12-20T19:03:58Z	4.2	Separate graph additions from the reviewed profile	Three extra wheels required by the selected graph	postgres-cutover-56/observations.json	One committed transfer, one native fallback after rollback
+2026-12-20T19:06:31Z	4.2	Observe both orders before claiming exclusive visibility	Sequential migration omitted a competing resume	postgres-switch-57/observations.json	Hidden old source and rejected stale transfer, cooperative writers only
+2026-12-20T14:06:58-05:00	4.2	Retain the parent qualification gate	Separate connections do not prove crash atomicity	postgres-switch-57/REPORT.md	36 regressions passed, full qualification open

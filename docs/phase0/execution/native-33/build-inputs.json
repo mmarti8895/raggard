@@ -1,0 +1,40 @@
+[
+  {
+    "package": "pyyaml",
+    "url": "https://codeload.github.com/yaml/pyyaml/tar.gz/refs/tags/6.0.4",
+    "archive_sha256": "7e0ed50e671963a9ab3e6134c9b1e808fe50a1ce995e8436c37014e3c970ac92",
+    "tag_comment": "575f0e87bcc3b95f4df8da4aaddb0bef4e4553fc",
+    "members": {
+      "pyyaml-6.0.4/.github/workflows/ci.yaml": "728ada5551aef71ec5f0a9f28a862b8919e582b3496e8793162f59f934c9e1e9",
+      "pyyaml-6.0.4/LICENSE": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+    }
+  },
+  {
+    "package": "cffi",
+    "url": "https://codeload.github.com/python-cffi/cffi/tar.gz/refs/tags/v2.1.1",
+    "archive_sha256": "901173b28efe1e11773899da3fa19232ee891f42695ac9653fc7e2d324a6a53b",
+    "tag_comment": "fd33e7700f0ebafe6f30bd5053f13327221b77a2",
+    "members": {
+      "cffi-2.1.1/.github/workflows/ci.yaml": "b1910ddbfc69d2fbe41f1493cb564658d0970522bfeb5e6fe93d3288c802736c",
+      "cffi-2.1.1/LICENSE": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+    }
+  },
+  {
+    "package": "libyaml",
+    "url": "https://codeload.github.com/yaml/libyaml/tar.gz/refs/tags/0.2.6",
+    "archive_sha256": "d872e14e3439245919bc0ec2793182e89b4dc6dcc156ef7db47fe3510dee8bc7",
+    "tag_comment": "fc96aa689026e314f2177e69a2903ef045aec571",
+    "members": {
+      "libyaml-0.2.6/License": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29"
+    }
+  },
+  {
+    "package": "libffi",
+    "url": "https://codeload.github.com/libffi/libffi/tar.gz/refs/tags/v3.4.6",
+    "archive_sha256": "9ac790464c1eb2f5ab5809e978a1683e9393131aede72d1b0a0703771d3c6cda",
+    "tag_comment": "3d0ce1e6fcf19f853894862abcbac0ae78a7be60",
+    "members": {
+      "libffi-3.4.6/LICENSE": "67894089811f93fca47a76f85e017da6f8582d4ba0905963c6e0f1ad6df7a195"
+    }
+  }
+]

@@ -1,6 +1,6 @@
 # Platform and runtime evaluation protocol
 
-Status: specified, not executed. Requirement references: core section 5.1, FR-15, GOV-02 and companion section 10. No candidate has a measured score.
+Status: full comparison pending. See [local retrieval](platform-results/README.md) and [paired workflow evidence](runtime-results/REPORT.md). Requirement references: core section 5.1, FR-15, GOV-02 and companion section 10. No candidate has a measured score.
 
 ## Decision and experiment
 
@@ -40,6 +40,6 @@ For DSPy, demonstrate interception of root prediction, sub-LM, batch, sandbox-cr
 
 ## Evidence package and commands
 
-Future lab entry point is planned as `uv run python -m evaluation.platform_bakeoff --manifest eval/manifests/platforms.json`. It does not exist yet. Its task must first implement a fixture-only driver with contract tests. Runtime comparison is planned as `uv run pytest tests/evaluation/test_runtime_comparison.py`. Both are future commands, not verification performed in Phase 0 planning.
+Future lab entry point is planned as `uv run python -m evaluation.platform_bakeoff --manifest eval/manifests/platforms.json`. It does not exist yet. Its task must first implement a fixture-only driver with contract tests. Runtime comparison is planned as `uv run pytest tests/evaluation/test_runtime_comparison.py`. Use the isolated workflow recipe linked above for the paired comparison. Ordinary test discovery skips the isolated candidate. Neither planned command establishes full qualification.
 
 Retain environment/lock/image digests, corpus/label hashes, normalized run records, resource samples, security/export results, confidence intervals, score calculations and adopter/reviewer sign-off. A report missing any hard-gate result is incomplete. No production implementation task is ready until the decision task is accepted.

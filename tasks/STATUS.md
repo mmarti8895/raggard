@@ -1,5 +1,271 @@
 # Raggard execution status
 
+## Parallel Phase 0 work
+
+On 20 December 2026 the owner selected the eight visible A choices. [ADR 0015](../docs/adr/0015-phase-zero-qualification.md) extends local engineering. The nine new preparation checks below are verified. All worktree claims are released.
+
+The [execution register](../docs/phase0/execution/parallel-tracks.md) and [ADR 0014](../docs/adr/0014-phase-zero-tracks.md) govern local scheduling. The older entries below are historical checkpoints. Their stop instructions for independent local engineering and preliminary measurements were superseded by owner approval. All production gates remain closed.
+
+| OpenSpec change | Verified | Next boundary |
+|---|---:|---|
+| rg-p0-tracks | 2/2 | Local graph checked. Keep all production edges. |
+| rg-p0-foundation | 5/6 | V1 types and local CI stages passed. Pending review of exact lock and CI result on submitted revision. |
+| rg-p0-mixed-retrieval | 3/3 | Explicit ID retrieval and CLI verified with separate grants |
+| rg-p0-local | 4/4 | Disposable synthetic journey verified. Browser and agent grants stay separate. |
+| rg-p0-platform | 1/3 | Qualify candidates, frozen labels and reference inputs before scoring |
+| rg-p0-runtime | 1/3 | Durable transfer and controlled provider comparison |
+| rg-p0-deps | 13/23 | All six section 7 checks passed. Original ten acceptance items remain open. |
+
+The verified preliminary RG-EVAL-PLATFORM and RG-EVAL-RUNTIME rows cover only task 1.1. The final comparison tasks remain with RG-P0-PLATFORM and RG-P0-RUNTIME. Component checks cannot promote the production foundation.
+
+On 20 December 2026 the approved private PostgreSQL profile completed [RG-DEV-LOCAL 1.4](../openspec/changes/rg-p0-local/journey.md). The five full runs covered three modes and three layouts. Three additional live denials stopped disclosure before model dispatch and cleared stale results. At f5c38bd, [private schema tests](../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) passed 23 contract and four component cases with full statement and branch coverage. The exporter now detects changes to request field names. Foundation 1.3 remains partial. The local graph and all production dependencies are unchanged.
+
+**Resume point**. 29/44 active checklist items verified. The original 20/35 and the nine new preparation checks are counted separately. Do not infer a release gate from the added checks.
+
+- [Foundation](../openspec/changes/rg-p0-foundation/qualification.md) passed local CI commands on Windows and Ubuntu, including 79 tests. The 47 HTTP contract entries and ten tool schemas are proposed operations. Retain 1.3 pending accepted build inputs and CI on the submitted revision. Live backend integration belongs to later tasks. No hosted workflow was triggered.
+- [Compose and live staged browser](../docs/phase0/execution/distribution/REPORT.md) and [25 verified layers](../docs/phase0/execution/layers/REPORT.md) advance 2.4 and 2.5. Finalize the exact installer contents, including non-package artifacts, publisher evidence, source delivery and reviewed notices. No approved engine or container run.
+- [Worker readiness](../docs/phase0/execution/distribution/worker.md) records the signed guest preflight and missing host prerequisites. Keep production workers, caching and recursion off. The access-token verifier still needs approved issuer configuration and ingress integration.
+- [Recovery](../docs/phase0/execution/recovery/REPORT.md) verified a scoped one-way transfer and crash. Preserve unresolved reservations. General joins, multiple ledgers and other version mappings need qualified targets.
+- [Draft labels](../docs/phase0/execution/labels/README.md) need independent human review and fresh private families before scoring. The [alternative protocol](../docs/phase0/execution/labels/protocol.md) preserves reference hardware and thresholds. Hosted inference and sign-in remain on hold. Paid spend remains $0.
+
+Consult the [qualification boundary](../docs/phase0/execution/parallel-tracks.md#qualification-boundary) before resuming. Retain the previous UI and database evidence. Entries below are historical.
+
+## December 20, 2026. Paused workflow transfer
+
+[rg-p0-deps](../openspec/changes/rg-p0-deps/tasks.md) remains at **7/17**. New partial evidence for 4.2 is in the [decision trail](../docs/phase0/execution/qualification-55-57.tsv). Preserve all three observations and the previous 38-wheel proof. The extra three wheels came from the existing locked evaluation cache.
+
+- [Handoff-55](../docs/phase0/execution/postgres-handoff-55/REPORT.md) authenticated the synthetic reviewer, replayed one receipt and rolled back two failed completions. Preserve the seven imported reserved units per owner because they have no dispatch IDs.
+- [Cutover-56](../docs/phase0/execution/postgres-cutover-56/REPORT.md) recovered two paused LangGraph threads through the PostgreSQL saver after restart. One transfer committed. The other rolled back and resumed in the original graph.
+- [Switch-57](../docs/phase0/execution/postgres-switch-57/REPORT.md) observed both lock orders. A waiting worker lost access after transfer. A waiting mover rejected a changed checkpoint after resume. All 36 affected offline checks passed.
+
+The next 4.2 acceptance decision needs actual versioned replacement targets and a contract for pending writes, policy replay and recovery across controller failures. The experiment used a known portable document, one outstanding dispatch and cooperating controllers. It leaves arbitrary graph conversion, same-ID edits, multi-level ledgers and other parents unqualified. The remaining external prerequisites below still apply. No local UI work was eligible. No downstream gate changed.
+
+## December 20, 2026. Runtime inventory, recovery and interrupted workflows
+
+Resume [rg-p0-deps](../openspec/changes/rg-p0-deps/tasks.md) at **7/17**. Of 60 backlog tasks, 12 are done or verified and 48 are blocked. Only RG-P0-DEPS has no blocked predecessor. The [decision trail](../docs/phase0/execution/qualification-48-54.tsv) and [test evidence](../docs/traceability/execution-evidence.md) distinguish the verified experiments from acceptance. Preserve the completed 40/40 local workspace tasks. No UI, application API or deployment changed.
+
+- [MCP-48](../docs/phase0/execution/mcp-48/REPORT.md) tested signed local requests and withdrawal. [Assets-49](../docs/phase0/execution/assets-49/REPORT.md), [49A](../docs/phase0/execution/assets-49a/REPORT.md) and [49B](../docs/phase0/execution/assets-49b/REPORT.md) bind eight assets, embedding metadata, Node and 32 Linux files to development inputs.
+- [Recovery-50](../docs/phase0/execution/postgres-recovery-50/REPORT.md) verified WAL recovery of two saved exports. [Contention-51](../docs/phase0/execution/postgres-contention-51/REPORT.md) reproduced an identical approval losing its receipt. Acquire the owner's row lock in a separate statement inside the same transaction. The controller passed all seven overlaps. The original single statement alone remains insufficient.
+- [Schema-52](../docs/phase0/execution/schema-52/REPORT.md) preserved both UTF-8 exports. [Migration-53](../docs/phase0/execution/migration-53/REPORT.md) identifies all 60 current parents and dependencies. [Workflow-54](../docs/phase0/execution/workflow-54/REPORT.md) tested FastAPI with the real in-memory LangGraph saver. Only one of five interrupted runs released a result. The database fixture and graph are separate experiments.
+
+### Inputs needed to advance
+
+1. For 2.4 and 2.5, reconcile exact build records, distribution payload, corresponding sources, notices and advisory decisions against [Native-37](../docs/phase0/execution/native-37/REPORT.md). Select exact image layers before 49C. Keep package and historical profile pins intact.
+2. For 3.1 and 3.2 preserve the [host rejection](../docs/phase0/execution/containment-scope-06/REPORT.md). Require a permitted test scope and an accepted worker environment. Keep product caching and recursion disabled.
+3. For 3.4 and 4.2 obtain selected ingress, issuer lifecycle and replacement inputs for the actual importing parents. Next useful integration needs a reviewed durable replacement contract with authenticated decisions, idempotency receipts, rollback and budget reconciliation. Do not equate sequential resume, a local SQL experiment or archived wheel availability with this integration.
+4. For 5.1 keep spending at $0. No account sign-in or model prompt before asset qualification, reconciliation of the previous attempt and actual billing confirmation. For 5.2 the guest has 15.58 GiB. Obtain a qualifying reference Linux host and connection or a reviewed protocol revision.
+5. Keep 6.1 and 6.2 pending complete independent acceptance. Do not start platform or runtime trials or open the implementation gate. No release, sync, archive or publication.
+
+## December 20, 2026. PostgreSQL and document portability
+
+[Portability-45](../docs/phase0/execution/postgres-portability-45/REPORT.md) resolves the local host discrepancy for this experiment only. The owner approved a separate reviewed WSL profile. The actual adapter transferred both scoped checkpoints, 128 namespace cases passed and all six shutdown checks passed. Preserve WSL-29 and the Portability-44 rejection. [MCP-46](../docs/phase0/execution/mcp-closure-46/REPORT.md) matched 28 active wheels to their lock entries. [Document-47](../docs/phase0/execution/document-portability-47/REPORT.md) replayed two immutable documents in a separate reader. All 56 combined offline tests passed.
+
+RG-P0-DEPS remains blocked at 7/17. Do not rerun these observations for counts. For 4.2, identify the durable replacement and its recovery, lease and approval semantics before claiming workflow migration. For 3.4 the MCP verifier and ingress contract remain unresolved. The other pending checks still need artifact, containment, platform and owner inputs in [the execution guide](../openspec/changes/rg-p0-deps/execution.md). No new local UI work or production acceptance follows.
+
+## December 20, 2026. Local workspace verified
+
+[RG-EVAL-CW-JOURNEY](../openspec/changes/archive/2026-12-20-nexus-cw-journey/verification.md) completes L1 through L10, 40/40 local tasks. At 215363e, offline Qwen quoted both selected files and the connected browser checked their original locations. Independent first use passed on three layouts. All 239 Nexus tests passed with full coverage. Common Git evidence and exclusions agreed across Chromium, HTTP, MCP and Python. See the [operator guide](../nexus/README.md#first-session-with-two-sources).
+
+No approved local workspace tasks remain. Next is the blocked RG-P0-DEPS checkpoint below. Keep production gates closed. Broader provider and platform support, hosted credentials, privacy qualification, physical device usability and release approval remain separate.
+
+## December 20, 2026. Checkpoint portability
+
+[Portability-44](../docs/phase0/execution/postgres-portability-44/REPORT.md) reached 100% coverage in 38 offline checks on 24fa844. Independent review caught a generated script import error. The corrected harness passed the binding-read regression. The actual PostgreSQL transfer remains unverified. Of 49 host libraries, 23 retain their original hashes and 26 now match the staged replacements. Python also differs from the pinned executable. The approved preflight stopped before mounting or starting PostgreSQL.
+
+RG-P0-DEPS remains 7/17. Resume 4.2 only with matching isolated inputs or an independently reviewed and owner-approved new profile. Preserve the old manifest, lab and prior test evidence. Native build records, installer content, model and runtime qualification, containment, compatibility, replacement and reference-host evidence remain outstanding.
+
+## December 20, 2026. Joint workspace evaluation
+
+RG-EVAL-CW-JOURNEY starts from a7b0eef with L6 and L9 verified. Owner approval covers combining one explicitly selected Git file and one folder file in a single reviewed local Qwen turn. Codex owns authorization, retrieval, live verification and integration. The UI and parity probes have separate worktrees. Keep production gates and agent contracts unchanged. Independent work on RG-P0-DEPS 4.2 is limited to synthetic checkpoint portability in the approved disposable environment.
+
+## December 19, 2026. Resume after local chat verification
+
+[RG-EVAL-CW-CHAT](../openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md) passed all four tasks at 6bbf3f7. Local progress is 36/40. [Run a README chat](../README.md#ask-about-a-readme). The monitored session used a single selected source with pinned offline Qwen. All 230 tests and 43 agent parity cases passed.
+
+Next is [RG-EVAL-CW-JOURNEY 1.1](../openspec/changes/archive/2026-12-20-nexus-cw-journey/tasks.md). L6 and L9 are verified. The [design](../openspec/changes/archive/2026-12-20-nexus-cw-journey/design.md) awaits owner approval to select a Git and folder file together for a reviewed turn and test first use and common Git parity. No hosted disclosure or production gate changed. RG-P0-DEPS remains at 7/17 with the TLS-43 checkpoint.
+
+## December 19, 2026. RG-EVAL-CW-CHAT
+
+Started at ff9fc07 after verified import, retrieval, budget and model tasks. Owner approval covers local Qwen and the session-only chat API. Codex owns integration and source authorization. Separate worktrees cover the UI, turn planning and live probe. Keep the offline tab separate. Verify disclosure, revocation, budget, citation checks, explicit retry and offline recovery.
+
+## December 19, 2026. Resume after local model verification
+
+[RG-EVAL-CW-MODELS](../openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md) passed all four tasks at e8ea143. Local progress is 32/40. The owner separately approved RG-EVAL-CW-CHAT for a fresh import, evidence links, bounded session history, Stop and Retry using only local Qwen. No hosted requests, persistent chat storage or production acceptance. The independent journey review remains downstream.
+
+## December 19, 2026. Local generator evaluation
+
+Started RG-EVAL-CW-MODELS at b02f3ca. Approved portable llama.cpp CPU with Qwen2.5-0.5B-Instruct Q4_K_M for local synthetic connection tests. The bridge is verified. Codex owns session, adapter, evidence and live checks, with a separate rg7-ui worktree for controls. No grant for sending project content.
+
+## December 19, 2026. Resume after local source verification
+
+[RG-EVAL-CW-SOURCES](../openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md) passed all four tasks on b32d365. Local workspace progress is 28/40. [Run the folder and checkout example](../README.md#search-a-folder-or-a-whole-git-checkout). Keep the local revision in memory and the existing indexed agent catalog separate.
+
+Next is [RG-EVAL-CW-MODELS 1.1](../openspec/changes/archive/2026-12-20-nexus-cw-models/tasks.md). The bridge prerequisite passed. Wait for explicit runtime, model, license, adapter and download approval before implementation. Chat and the complete journey depend on it. The production gates and Phase 0 inputs below are unchanged.
+
+## December 19, 2026. RG-EVAL-CW-SOURCES
+
+Started 21:13 EST at 5830cfe after the verified bridge. The owner approved local read-only Git and folder connectors, the workspace API, versioned grants and a private batched index. Codex owns integration, session and index state, browser probes, documentation, traceability and OpenSpec. Separate Codex worktrees cover workspace UI and UI tests (rg6-ui), discovery and exclusions (rg6-scan), and section ranking and evidence (rg6-rank). Verify last-batch access, safe refresh, withdrawal, large files and CW-08 before completion. Preserve existing query limits and production gates.
+
+## December 19, 2026. Resume after bridge and TLS verification
+
+[RG-EVAL-CW-BRIDGE](../openspec/changes/archive/2026-12-20-nexus-cw-bridge/verification.md) passed all four component tasks at 3272c62 with e8b848a keyboard and pointer checks. Local workspace progress is 24/40. Use the [launch guide](../README.md#search-a-git-snapshot-in-the-browser). The next independent decisions are L6 local Git/folder connector, API and index approval and L7 specific local generator, license and adapter approval. Neither follows automatically from the single-catalog approval. Chat and the complete journey remain downstream.
+
+[RG-P0-DEPS 3.3](../docs/traceability/execution-evidence.md#postgresql-dependency-verification-december-19) passed the approved dependency cases with [TLS-43](../docs/phase0/execution/postgres-tls-43/REPORT.md), reaching 7/17. Retain the adverse findings and all production gates. The next dependency work needs exact bundled artifact provenance and notices, frozen asset selections, approved containment and framework inputs, replacement fixtures, model authorization or the reference host. No existing WSL profile or installed package changed. Do not replay verified cases to substitute for missing inputs.
+
+## December 19, 2026. Connected workspace and isolated database checks
+
+At 18:11 EST on 749a11c the owner approved RG-EVAL-CW-BRIDGE for a separate loopback API with exact Host and Origin, expiring sessions and one read-only Git grant. Codex owns nexus, the bridge OpenSpec change, docs and shared task records. RG-EVAL-CW-PRIVACY is verified. Check denial, close and revoke, live citation access and the unchanged offline and agent surfaces.
+
+At 18:13 EST the frontend worker owns nexus/workspace.html, workspace.mjs, workspace.css and tests/workspace.test.mjs in a separate worktree for the same bridge claim.
+
+Separately approved RG-P0-PG-TLS-43 under RG-P0-DEPS 3.3 for disposable network-isolated loopback authentication and TLS checks using synthetic material only. The Codex database worker owns evaluation/dependencies/postgres_controls and docs/phase0/execution/postgres-tls-43 in a separate worktree. Preserve installed packages, existing WSL profile and production gates.
+
+## December 19, 2026. Scoped cancellation on a pooled backend
+
+RG-P0-PG-CANCEL-42 started at 18:02 EST on 3ed9c5a. Codex owns the cancellation checks in evaluation/dependencies/postgres_controls, docs/phase0/execution/postgres-cancel-42 and related evidence links. This bounded part of RG-P0-DEPS 3.3 follows 1.1, Native-34, Roles-38 and Callers-40 for CORE-009, CORE-011, CORE-012 and HUB-024. Observe the scoped read blocked on the test table, cancel and require a clean unscoped checkout and a permitted sibling read on the same backend. Keep the private socket, pinned libraries and authorization design unchanged.
+
+[Cancel-42](../docs/phase0/execution/postgres-cancel-42/REPORT.md) passed live on PostgreSQL 16.16 and passed 28 offline checks and independent review. The original lab and host hashes matched after shutdown. Task 3.3 remains open at 6/17 pending a separately authorized authentication and encrypted transport fixture. The workspace remains at 20/40 pending [bridge approval](../openspec/changes/archive/2026-12-20-nexus-cw-bridge/design.md). Do not rerun these completed checks as a substitute for either approval.
+
+## December 19, 2026. PostgreSQL checkpoint dependency reconciliation
+
+RG-P0-PG-CLOSURE-41 started at 17:26 EST on 35f12bf. Codex owns evaluation/dependencies/postgres_controls/test_checkpoint_profile.py, docs/phase0/execution/postgres-closure-41 and linked tracking entries. Under RG-P0-DEPS 3.4 after 1.1, compare the Checkpoint-39 selection and all reachable adapter wheels against the verified Native-33 profile for CORE-009, CORE-011, CORE-012 and HUB-024. Check negative cases without installing or loading any candidate.
+
+[Closure-41](../docs/phase0/execution/postgres-closure-41/REPORT.md) matched all 38 archived wheels, the active dependency graph and four client versions. All 23 offline tests and independent review passed. Task 3.4 stays open for unresolved compatibility checks. No production gate changed. The [workspace bridge](../openspec/changes/archive/2026-12-20-nexus-cw-bridge/tasks.md) still needs explicit authorization for its API and session design.
+
+## December 19, 2026. PostgreSQL caller authorization
+
+RG-P0-PG-CALLERS-40 started at 17:20 EST on 3dec264. Codex owns the new caller fixture and tests in evaluation/dependencies/postgres_controls, docs/phase0/execution/postgres-callers-40 and the matching traceability entries. This bounded part of RG-P0-DEPS 3.3 follows 1.1, Native-34 and Roles-38 for CORE-009, CORE-011, CORE-012 and HUB-024. Check synthetic caller grants before checkout, dispatch and release on the disposable private socket. Require scoped results and cleared roles after commit and rollback. Preserve the pinned driver, installed packages and all authentication and transport gates.
+
+[Callers-40](../docs/phase0/execution/postgres-callers-40/REPORT.md) passed eight live cases, 33 offline tests and independent receipt review. Approval for an authenticated transport fixture is still needed before changing authentication or network boundaries. Task 3.3 stays open at 6/17. The local workspace remains at 20/40 pending bridge approval.
+
+## December 19, 2026. Local implementation
+
+Verified import, privacy, packing and retrieval at f7e1260 and the [turn budget](../openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md) at 8c5d154. Five local components have independent review and live evidence. OpenSpec progress is 20 of 40 tasks. Production gates remain unchanged.
+
+Resume with `$poteto-mode $openspec-apply-change nexus-cw-bridge` after explicit approval of the [connected interface and session](../openspec/changes/archive/2026-12-20-nexus-cw-bridge/design.md). Keep the static UI offline. Sources require connector and format approval. Models require a runtime and generator decision. Chat waits for the model and the integrated journey waits for chat and sources. No connected or hosted calls were enabled.
+
+Started from 0a6b2b6. Codex owns RG-EVAL-CW-IMPORT and integration. Isolated worktrees own PRIVACY, PACKING and RETRIEVAL for their listed Nexus modules and tests. The execution request approves the local roadmap within existing boundaries. API, model, credential and schema decisions remain separate.
+
+## December 19, 2026. Local workspace scheduling
+
+The [roadmap](../docs/requirements/context-workspace/ROADMAP.md) adds ten proposed evaluation changes with 40 unchecked OpenSpec tasks. Import, privacy, packing and retrieval have their architecture prerequisite satisfied. They remain planned pending scope confirmation. The other six depend on local results. Start with `nexus-cw-import`. Keep the existing production tasks and gates in force. This is a planning handoff, with no new runtime or production approval.
+
+## December 19, 2026. Proposed context workspace
+
+The [workspace PRD](../docs/requirements/context-workspace/PRD.md) adds eight proposed P1 requirements and eight blocked delivery tasks, starting with RG-CW-REVIEW. The two baseline PRDs remain unchanged. The [local browser trial](../docs/requirements/context-workspace/evidence/README.md) reproduces the deselected-source import error and tests an isolated preview. It changes no application code. CW-01 through CW-08 remain open.
+
+## December 19, 2026. Nexus local semantic retrieval
+
+RG-EVAL-NEXUS-SEMANTIC adds [optional local hybrid search](../README.md#search-by-meaning) over private indexed Git catalogs. Operators opt into vectors and callers opt into hybrid ranking. The [verification record](../openspec/changes/archive/2026-12-19-nexus-semantic-retrieval/verification.md) covers model integrity, grant checks, keyword fallback and evidence parity. Retrieval quality across languages and representative workloads remains unmeasured.
+
+## December 19, 2026. Nexus repository search
+
+RG-EVAL-NEXUS-SEARCH adds [explicit repository-wide keyword search](../README.md#search-without-picking-files). MCP, HTTP and Python accept `scope: "repository"` on an approved indexed Git catalog. The [verification record](../openspec/changes/archive/2026-12-19-nexus-repository-search/verification.md) covers the 21st source, Git integrity, revocation and a 40-file checkout. Exact matches and syntax navigation still require file IDs. Production prerequisites remain open.
+
+## December 19, 2026. Nexus incremental indexing
+
+RG-EVAL-NEXUS-INDEX adds [persistent keyword counts for pinned Git files](../openspec/changes/archive/2026-12-19-nexus-incremental-indexing/verification.md). The [operator walkthrough](../README.md#index-a-larger-git-project) built 40 entries, queried one source and reused all 40 on a repeat run. Indexed catalogs allow up to 128 Git files. Queries still require 1–20 explicit IDs. Withdraw active grants before refreshing revoked sources. Release prerequisites remain open.
+
+## December 19, 2026. Nexus repository onboarding
+
+RG-EVAL-NEXUS-ONBOARD adds [operator-reviewed Git catalogs](../openspec/changes/archive/2026-12-19-nexus-repository-onboarding/verification.md). An explicit checkout and path selection produce a preview. A full commit and new output path create a grant for MCP, HTTP and Python. All three rejected excluded sources after branch movement.
+
+The owner opened the approval gate for production work and authorized pushes to this repository's working branch for the rest of the project. Release still depends on [empirical prerequisites](../openspec/changes/rg-p0-deps/tasks.md), including native notices, worker isolation and PostgreSQL qualification, and the [release checks](../DEFINITION_OF_DONE.md). No deployment or publication was performed.
+
+## December 19, 2026. Nexus code navigation
+
+RG-EVAL-NEXUS-NAV verified [local syntax navigation](../openspec/changes/archive/2026-12-19-nexus-code-navigation/verification.md) for named declarations, direct calls and other bare-name reads in pinned JavaScript and Python files. The three clients agreed on 25 scenarios. Production gates remain unchanged.
+
+## December 19, 2026. Nexus repository lookup
+
+RG-EVAL-NEXUS-GIT verified [commit-pinned lookup](../openspec/changes/archive/2026-12-19-nexus-repository-lookup/verification.md) through MCP, HTTP and Python. An approved file retained its original bytes after the branch advanced and the checkout changed. A mixed selection with a missing commit returned no partial results. Production gates remain closed.
+
+## December 18, 2026. Nexus exact lookup
+
+RG-EVAL-NEXUS-EXACT verified [local exact search](../openspec/changes/archive/2026-12-19-nexus-exact-lookup/verification.md) through MCP, HTTP, Python and the browser. The sample query `missing_ids` now returns no evidence. Ordinary RAGFlow keyword results are unchanged. Production gate states are unchanged.
+
+## December 18, 2026. Nexus agent evaluation
+
+RG-EVAL-NEXUS-AGENTS verified [local query parity](../openspec/changes/archive/2026-12-19-nexus-agent-eval/verification.md) over MCP stdio, HTTP and Python. The read-only prototype uses the existing lexical engine and operator-selected files. No production or Phase 0 gate changes.
+
+## December 18, 2026. PostgreSQL checkpoint recovery
+
+[Checkpoint-39](../docs/phase0/execution/postgres-checkpoint-39/REPORT.md) verified two owners recovered committed state after reconnect. Rolled-back and foreign rows were absent from all three tables for each reader. Task 3.3 remains open for caller authorization, authentication and encrypted transport. Progress remains 6/17.
+
+## December 18, 2026. Pooled role visibility
+
+[Roles-38](../docs/phase0/execution/postgres-roles-38/REPORT.md) observed five checkouts on one backend. Both scoped reads returned the intended row. Unscoped reads returned none before role selection and after commit and rollback. Task 3.3 remains open for authorization, authentication, encrypted transport and checkpoint recovery. Progress remains 6/17.
+
+## December 18, 2026. Native wheel publication signatures
+
+[Native-37](../docs/phase0/execution/native-37/REPORT.md) verifies eight wheel and source publication pairs. Four pairs returned HTTP 404. Task 2.4 remains open for linked build evidence, advisory dispositions and bundle delivery. Progress remains 6/17.
+
+## December 18, 2026. Native source correspondence
+
+[Native-36](../docs/phase0/execution/native-36/REPORT.md) matches 44 Ubuntu and PGDG package records to 36 source versions and 120 verified files. Task 2.4 remains open for wheel build evidence, advisory applicability and final bundle delivery checks. Progress remains 6/17.
+
+## December 18, 2026. Bundled source notices
+
+[Native-35](../docs/phase0/execution/native-35/REPORT.md) reproduces 414 source notice paths with 128 distinct contents. Task 2.4 awaits exact linked build records, final payload and corresponding-source review, and advisory dispositions. Progress remains 6/17.
+
+## December 18, 2026. Isolated native runtime
+
+[Native-34](../docs/phase0/execution/native-34/REPORT.md) verified 49 library loads, including 26 temporary replacements. PostgreSQL mapped 41 inventoried libraries. The bundled notice review covers 104 component records. Pop is historical only. Task 2.4 remains open for advisory applicability, linked build evidence and redistribution obligations. Progress remains 6/17.
+
+## December 18, 2026. Native dependency review
+
+[Native-33](../docs/phase0/execution/native-33/REPORT.md) verifies the current static native inventory and stages 18 replacement archives separately from historical LLVM 17. The corrected wheel notice count is 74 files. No installation or activation occurred. Task 2.4 remains pending on derivative provenance, binary applicability, distribution obligations and runtime evidence. Progress remains 6/17.
+
+## December 18, 2026. Active Python inventory
+
+[Inventory-32](../docs/phase0/execution/postgres-inventory-32/REPORT.md) verifies 60 wheels and 121 dependency edges. Native and vendored review and exact runtime, image and model inputs remain open. OpenSpec rg-p0-deps stays at 6/17.
+
+## December 18, 2026. Runnable local Nexus evaluation
+
+Run `node nexus/start.mjs`. The [verification record](../openspec/changes/archive/2026-12-19-nexus-workspace/verification.md) covers client-side extraction, Studio, knowledge exploration and execution history. [Remaining dependency tasks](../openspec/changes/rg-p0-deps/execution.md) retain their production gates. RG-P0-UI and RG-GATE-IMPLEMENT remain pending.
+
+## December 18, 2026. Async index selection
+
+[ADR 0010](../docs/adr/0010-async-hnsw.md) selects direct async HNSW for evaluation. The full matrix remains in place. Task 3.3 stays open at 6/17 pending the remaining PostgreSQL contracts.
+
+## December 18, 2026. PostgreSQL case review
+
+[Dispositions-30](../docs/phase0/execution/postgres-dispositions-30/REPORT.md) maps four driver failures to tested controls. Three direct index cases passed. Direct async flat remains excluded and the separate handoff is experimental. Task 3.3 remains open at 6/17.
+
+## December 18, 2026. Dedicated WSL2 profile
+
+[WSL-29](../docs/phase0/execution/postgres-wsl-29/REPORT.md) supersedes the local preflight blocker below with a separate verified profile. All three preflights passed. Live observations matched 13 driver cases, 128 namespace cases and six interruption checks. Four index cases passed. Direct async flat setup still fails. OpenSpec 3.3 remains pending at 6/17.
+
+## December 18, 2026. PostgreSQL Linux preflight
+
+[WSL-28](../docs/phase0/execution/postgres-wsl-28/REPORT.md) passed 116 offline tests including the 62-test index suite. Both native preflights rejected WSL's interpreter digest. The live matrix and signal checks remain blocked. OpenSpec 3.3 stays pending at 6/17.
+
+## December 18, 2026. PostgreSQL-only storage
+
+[ADR 0009](../docs/adr/0009-postgresql-only.md) supersedes the sqlite-vec distribution work below. [Verification](../docs/phase0/execution/postgres-only-27/REPORT.md) confirmed 60 retained pins and 20 offline PostgreSQL tests. Task 2.3 closed by exclusion, with no license clearance. Progress is 6/17. Keep DSPy evaluation separate. Live PostgreSQL qualification and overall dependency acceptance remain pending.
+
+## December 18, 2026. sqlite-vec provenance
+
+[RG-P0-DEPS-SQLITE-PROVENANCE-26](../docs/phase0/execution/sqlite-provenance-26/REPORT.md) records the generator owner's licensing statement and a verified npm attestation for an archive containing identical native bytes. The Python wheel remains outside the signed subject. The distribution hold and task 2.3 remain open at 5/17.
+
+## December 18, 2026. sqlite-vec installable software
+
+[RG-P0-DEPS-SQLITE-INSTALLABLE-25](../docs/phase0/execution/sqlite-installable-25/REPORT.md) records an independent recommendation to hold redistribution. Two native tables matched cited sources. The four proposed notice files passed offline staging. Generated-output rights, native inventory, build provenance, licensing and packaging decisions and actual installer verification remain open. Task 2.3 stays unchecked at 5/17 overall.
+
+## December 18, 2026. DSPy cache coverage
+
+[RG-P0-DEPS-CACHE-24](../docs/phase0/execution/cache-24/REPORT.md) binds all 268 DSPy Python members to historical LM test evidence. Embedding and ColBERT decorators, memory file operations and interpreter storage remain unqualified. Task 3.1 stays open. Product caching and recursion remain disabled. Progress remains 5/17.
+
+## December 17, 2026. Optional PostgreSQL JIT
+
+[RG-P0-LLVM-23](../docs/phase0/execution/llvm-23/REPORT.md) verifies a signed LLVM 19 archive matching the PGDG 16.16 module's declared dependency. Historical LLVM 17 remains unidentified. JIT stays off. Task 2.4 remains open pending native notice, advisory and host evidence. Progress remains 5/17.
+
+## December 17, 2026. PostgreSQL server disposition
+
+[RG-P0-PG-CVE-22](../docs/phase0/execution/postgres-cve-22/REPORT.md) supersedes earlier advisory notes. The signed Ubuntu index identifies the exact historical 16.15 server as affected by CVE-2026-6460. Live evaluation now rejects it and requires the existing PGDG 16.16 profile. OpenSpec 2.2 is resolved by rejection. Progress is 5/17. The Linux native suites, task 3.3, overall dependency acceptance and downstream gates remain pending.
+
+## Historical execution notes
+
 Updated 2026-12-05 America/New_York / UTC. Current phase: **Phase 0 empirical qualification — blocked, not complete.** Architecture approval remains recorded in [the approval record](../docs/phase0/execution/architecture-approval.json). RG-P0-DEPS has additional partial observed evidence. RG-P0-PLATFORM and RG-P0-RUNTIME are dependency-blocked; RG-GATE-IMPLEMENT remains closed.
 
 ## Current owner decisions
@@ -239,3 +505,29 @@ The owner approved [Timing19's exact proposal](../docs/phase0/execution/postgres
 [Budget20](../docs/phase0/execution/postgres-budget-20/REPORT.md) applies the owner-approved candidate managed-only five-second allowance and propagates all eight source pins. Unclosed and historical child modes remain three seconds. A caller check prevents a timed-out managed false pass while preserving original classifiers and existing failure outcomes. All 173 regressions, three preflights and six historical provenance cases pass. The fresh candidate suite matches all 13 expected observations; managed closes and propagates the synthetic error, exits0 untimed in3.153s. SIGTERM143/SIGINT130 cleanup passes without forced kill or fallback.
 
 This supplies the successful normal and SIGINT evidence previously missing for the credential correction under the approved budget. Credentials18 and Timing19 frozen files remain historical snapshots, not current blockers requiring repeat approval. Current state is Budget20; broader task3.3, async-flat and dependency acceptance remain pending. OpenSpec4/17; paid spending$0. No user-local commands were required.
+
+## Supplemental async-flat evaluation resumed, December 13
+
+[AsyncFlat21](../docs/phase0/execution/postgres-asyncflat-21/task.json) begins an additive fifth public-API experiment after independent source and scope review. It will test synchronous schema bootstrap followed by native asynchronous writes/search in the same owned schema. The original four cases, exact direct async-flat finding, selected versions and all controls remain. A compatibility result will not establish upstream endorsement or adoption. One scratch worker owns code/tests; lead integrates; independent security review precedes execution. OpenSpec remains4/17; paid spending$0.
+
+## AsyncFlat21 implementation reviewed; native verification blocked, December 13
+
+The additive fifth fixture is integrated. Independent review reproduced a silent no-op close false pass and prompted public closed-state checks before handoff and positive classification. Synthetic tests pass within the non-socket subset; final full-suite and native qualification remain unverified. The managed terminal now fails before process creation, including pwd. This is an execution-service error, not an approval denial. Only repository persistence and inert synthetic checks used the secondary tool; no selected dependency/native/server execution occurred. [Resume instructions](../docs/phase0/execution/postgres-asyncflat-21/RESUME.md) preserve exact revisions, review and pending commands. OpenSpec remains4/17; no downstream gate opened; paid spending$0.
+
+## RG-P0-PLAN-WIN-01 Windows planning sandbox, December 17
+
+Supports RG-P0-PLAN traceability checks using local Python and Codex CLI. Run `python -I -B scripts/sandbox.py` from Windows PowerShell as described in [README](../README.md). The read-only sandbox ran the planning checker with Python 3.10.11 against disposable LF copies. All 170 requirements and 42 tasks passed validation, and all eight negative cases were rejected. The original checkout remains unchanged by the checker.
+
+Both launcher tests passed. Coverage.py 7.18.0 reported 100% statement and branch coverage with `coverage run --branch --include="scripts/*sandbox.py" -m unittest scripts.test_sandbox` and `coverage report -m --fail-under=100`. This verifies the launcher and planning workflow only. Worker containment, Phase 0 acceptance and AsyncFlat21 remain open.
+
+## RG-P0-DEPS-SQLITE-INSTALLABLE-07, December 17
+
+The owner selected installable software for task 2.3. The [notice checkout checks](../docs/phase0/execution/sqlite-installable-07/REPORT.md) passed under both Git line-ending modes and caught missing and changed files. Generated-output rights, generator identity, native content, license selection and recipient delivery still need evidence. No distribution approval was granted. Task 2.2 lacks an updated Ubuntu disposition. For 3.3 the four AsyncFlat21 Git blobs match the receipt, but Windows lacks the pinned Linux environment. OpenSpec remains 4/17. Paid spending remains $0.
+
+## RG-P0-DEPS-SINGER-08, December 17
+
+The [five resolver checks](../docs/phase0/execution/singer-resolution-08/REPORT.md) confirmed separate Singer 6.9.0 wheel availability and jsonschema compatibility blockers. Keep Singer outside the DSPy 3.5.0 environment. No connector was selected, built or executed. OpenSpec task 3.4 remains pending at 4/17 overall.
+
+## RG-P0-DEPS-DSPY-METADATA-09 and RG-P0-DEPS-LM15-09, December 17
+
+Both declared DSPy 3.5.0 vendor assets now have [static comparisons](../docs/phase0/execution/dspy-metadata-09/REPORT.md). The LiteLLM snapshot and license match. All 81 lm15 files and its license match the pinned fork after the 12 declared patches. Build provenance, complete coverage, runtime controls and other compatibility checks remain open. OpenSpec 3.4 stays pending, 4/17 overall. No paid calls or adoption.

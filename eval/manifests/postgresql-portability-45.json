@@ -1,0 +1,113 @@
+{
+  "parser_sha256": "f0f00941a4e3701121e31aa2f7d185d6149da05466238e4bbcd819397c9c2084",
+  "base_sha256": "14cbe6d86c610518fd2134a0a3f1f13c5b8cfc5d4e5cec4fa54ec0202b147c30",
+  "host_sha256": "647460b547b65fefbcb45d729630d12a1ac938a4bba27d038fa90a4154a1b67f",
+  "inventory_sha256": "02ae2524d8fd0c639bf2f36e4f3a665a821f76d3d8b72dfe76f7bd6ff8733df3",
+  "archives_sha256": "21401b7018e12d472ae3d766963e881387f31c68bcd72cb2aa7fd9837925608d",
+  "runs_sha256": "ffca38d6fe0fd8000293779a096e7ca5242f8075d794d6c32f051c9d80ed5cc7",
+  "files": {
+    "docs/phase0/execution/postgres-profile-03/python-environment-snapshot.json": {
+      "input": "f81bae270442a91ecd9ae401c0e4e043450b9b2ee0ab9d2ca7a3ebc1b4cb1af6",
+      "replace": {
+        "a92f0f95e883390c7256b2e441484aac06b1002dbe1d924141a77c8d82f96223": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+      },
+      "output": "9e95abfeec4e48582acbca29f2f70342d32654ef7c003c148b311dd343fbb764"
+    },
+    "docs/phase0/execution/postgres-namespace-11/installed-snapshot.json": {
+      "input": "c0a3bc0c3b290c294f9d873d0dcde52e56ca2cd0258bc0497c22e5262ccf1b7d",
+      "replace": {
+        "a92f0f95e883390c7256b2e441484aac06b1002dbe1d924141a77c8d82f96223": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+        "Jul 15 2026, 23:46:41": "Dec 15 2026, 18:28:39",
+        "8025024": "8014048"
+      },
+      "output": "718e1a0a9ba890983d4cc06c9ac3f4ce309ad7bb8ca953eb7942d2c3fb048af6"
+    },
+    "eval/manifests/postgresql-pgdg16-alias.json": {
+      "input": "dd4d1d83aed591b3ccd1164126fb215437e2d606c4c7a67e1c4c8418ae57f9b3",
+      "replace": {
+        "f81bae270442a91ecd9ae401c0e4e043450b9b2ee0ab9d2ca7a3ebc1b4cb1af6": "9e95abfeec4e48582acbca29f2f70342d32654ef7c003c148b311dd343fbb764"
+      },
+      "output": "8db7bed88a688a1b6389665f0a28aa684eead1785d5d4225c911c2eb0e038a55"
+    },
+    "evaluation/dependencies/postgres_controls/qualify.py": {
+      "input": "35f0cf5029b96f54d3addc93303946e71033e7035e999da60a7fddc1d7284934",
+      "replace": {
+        "dd4d1d83aed591b3ccd1164126fb215437e2d606c4c7a67e1c4c8418ae57f9b3": "8db7bed88a688a1b6389665f0a28aa684eead1785d5d4225c911c2eb0e038a55"
+      },
+      "output": "5e5bf4ca73b2d53ec76e173cba7cdf7bcca897ae0ceba40d1080d4501ad66ea6"
+    },
+    "eval/manifests/postgresql-namespace-candidate.json": {
+      "input": "a24da8e0a1d384bded6ca1bb3048cd42cbd92308a390749dc0f058ce5a0673b0",
+      "replace": {
+        "a92f0f95e883390c7256b2e441484aac06b1002dbe1d924141a77c8d82f96223": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+        "c0a3bc0c3b290c294f9d873d0dcde52e56ca2cd0258bc0497c22e5262ccf1b7d": "718e1a0a9ba890983d4cc06c9ac3f4ce309ad7bb8ca953eb7942d2c3fb048af6",
+        "dd4d1d83aed591b3ccd1164126fb215437e2d606c4c7a67e1c4c8418ae57f9b3": "8db7bed88a688a1b6389665f0a28aa684eead1785d5d4225c911c2eb0e038a55",
+        "35f0cf5029b96f54d3addc93303946e71033e7035e999da60a7fddc1d7284934": "5e5bf4ca73b2d53ec76e173cba7cdf7bcca897ae0ceba40d1080d4501ad66ea6"
+      },
+      "output": "fd97a9cbb02e7bcfd3890aee70954dac851bafb66116501dc9c5e5e01f1d261a"
+    },
+    "evaluation/dependencies/postgres_controls/namespace.py": {
+      "input": "b19271ff59c918fe9ce78959aab071d246c81d4136b9fb44ccf3349260efe60c",
+      "replace": {
+        "a92f0f95e883390c7256b2e441484aac06b1002dbe1d924141a77c8d82f96223": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+        "a24da8e0a1d384bded6ca1bb3048cd42cbd92308a390749dc0f058ce5a0673b0": "fd97a9cbb02e7bcfd3890aee70954dac851bafb66116501dc9c5e5e01f1d261a"
+      },
+      "output": "6a5762d6d5031f2e617841a22aff7498295aa3b04de3e164692ca1331f7d2f1c"
+    },
+    "evaluation/dependencies/postgres_controls/test_namespace_interruption.py": {
+      "input": "27811983f87e11b5743cccea9c6dc9017cb2ce048dadeaf3ffe790e0322a22e8",
+      "replace": {
+        "b19271ff59c918fe9ce78959aab071d246c81d4136b9fb44ccf3349260efe60c": "6a5762d6d5031f2e617841a22aff7498295aa3b04de3e164692ca1331f7d2f1c"
+      },
+      "output": "098f169282d6cacaae5c976bf52de9bcb95ab74b272656929f5d920dad5bd223"
+    },
+    "eval/manifests/postgresql-index-candidate.json": {
+      "input": "58f69bcfa1de048b8a731656a5cb787edcc1b33fbebf30183093aa1e71789d5e",
+      "replace": {
+        "dd4d1d83aed591b3ccd1164126fb215437e2d606c4c7a67e1c4c8418ae57f9b3": "8db7bed88a688a1b6389665f0a28aa684eead1785d5d4225c911c2eb0e038a55"
+      },
+      "output": "a7392eb904ae0a5062b87a4ae7dfcce4ca2b8f9c4763151d0c77951e209cbef2"
+    },
+    "evaluation/dependencies/postgres_controls/index_profile.py": {
+      "input": "feab85d953c85372d200363840ec0e8057a912a4c5c636575b8eba3550c53e48",
+      "replace": {
+        "a92f0f95e883390c7256b2e441484aac06b1002dbe1d924141a77c8d82f96223": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+        "fc9dde782ca8309b65ab92e61d13318bf463cd1aa71daa8967b87b81b48b63d2": "f0f00941a4e3701121e31aa2f7d185d6149da05466238e4bbcd819397c9c2084",
+        "b19271ff59c918fe9ce78959aab071d246c81d4136b9fb44ccf3349260efe60c": "6a5762d6d5031f2e617841a22aff7498295aa3b04de3e164692ca1331f7d2f1c",
+        "58f69bcfa1de048b8a731656a5cb787edcc1b33fbebf30183093aa1e71789d5e": "a7392eb904ae0a5062b87a4ae7dfcce4ca2b8f9c4763151d0c77951e209cbef2"
+      },
+      "output": "d28e0a24a5e619f47fa236c3643b80b430f7ab14ae960b9a5d7f47fd00ef518a"
+    },
+    "evaluation/dependencies/postgres_controls/prepare_index.py": {
+      "input": "6a1c65451d7922ba9ea3067a964f1acbb698f3b82dbbce470aea5442bd1d0387",
+      "replace": {
+        "a92f0f95e883390c7256b2e441484aac06b1002dbe1d924141a77c8d82f96223": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+        "feab85d953c85372d200363840ec0e8057a912a4c5c636575b8eba3550c53e48": "d28e0a24a5e619f47fa236c3643b80b430f7ab14ae960b9a5d7f47fd00ef518a"
+      },
+      "output": "90b90c1426f32442fabaf9fa28c6b4f73379c5a74f5083b6e12e2490a2f25a72"
+    },
+    "evaluation/dependencies/postgres_controls/index.py": {
+      "input": "c0fd9eb04a25fe8dd00caf75d2aa288721a7c3a4b7a705812c16ad8d5bdc35f6",
+      "replace": {
+        "a92f0f95e883390c7256b2e441484aac06b1002dbe1d924141a77c8d82f96223": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+        "feab85d953c85372d200363840ec0e8057a912a4c5c636575b8eba3550c53e48": "d28e0a24a5e619f47fa236c3643b80b430f7ab14ae960b9a5d7f47fd00ef518a"
+      },
+      "output": "f8992d53be20736e3f3d3da74e4e102e2bcb8a0e84990fb16f8582816225cc7b"
+    },
+    "evaluation/dependencies/postgres_controls/test_index_interruption.py": {
+      "input": "1ade52b5bf5bb7297bc05d6daa31dfe90603fe660a6ef430ee90c56044ae3f73",
+      "replace": {
+        "c0fd9eb04a25fe8dd00caf75d2aa288721a7c3a4b7a705812c16ad8d5bdc35f6": "f8992d53be20736e3f3d3da74e4e102e2bcb8a0e84990fb16f8582816225cc7b"
+      },
+      "output": "9f24dfaab66c35344a1fc570037a9d0dd3012d6718aee52c7925dc1b50aca608"
+    }
+  },
+  "script": {
+    "input": "a9fb00927d2b5ab17f0b9660d2a1ef3f445c2a0b95fe871d446b54f904ff3104",
+    "replace": {
+      "a92f0f95e883390c7256b2e441484aac06b1002dbe1d924141a77c8d82f96223": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+      "a24da8e0a1d384bded6ca1bb3048cd42cbd92308a390749dc0f058ce5a0673b0": "fd97a9cbb02e7bcfd3890aee70954dac851bafb66116501dc9c5e5e01f1d261a"
+    },
+    "output": "2239064fa22a4faa29ab9d5af9a019dd752e10289ef7935d97475fd6d561b913"
+  }
+}

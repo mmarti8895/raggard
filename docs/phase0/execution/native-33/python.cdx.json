@@ -1,0 +1,2508 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "bom-ref": "postgres-evaluation",
+      "name": "postgres-evaluation"
+    },
+    "properties": [
+      {
+        "name": "raggard:target",
+        "value": "CPython 3.12.3 Linux x86_64"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "annotated-doc",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:annotated_doc-0.0.7.dist-info/licenses/LICENSE",
+          "value": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "annotated_doc-0.0.7-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "annotated-types",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:annotated_types-0.8.0.dist-info/licenses/LICENSE",
+          "value": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "annotated_types-0.8.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "anyio",
+      "name": "anyio",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:anyio-4.16.0.dist-info/licenses/LICENSE",
+          "value": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "anyio-4.16.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "attrs",
+      "name": "attrs",
+      "version": "26.1.0",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:attrs-26.1.0.dist-info/licenses/LICENSE",
+          "value": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "attrs-26.1.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "certifi",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MPL-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "value": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.7"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "certifi-2026.11.20-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cffi",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:_cffi_backend.cpython-312-x86_64-linux-gnu.so",
+          "value": "9bc1d08072255a5ec2db10fc75df1dd9e73097a75cd9150cfe875ebd6712f17c"
+        },
+        {
+          "name": "raggard:notice:cffi-2.1.1.dist-info/licenses/LICENSE",
+          "value": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "charset-normalizer",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "purl": "pkg:pypi/charset-normalizer@3.5.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:charset_normalizer/cd.cpython-312-x86_64-linux-gnu.so",
+          "value": "cb746afd262213fe2c90a8d390a40f4ca4b8b2ddaacb5bee3f5ff7bfb30a7137"
+        },
+        {
+          "name": "raggard:elf:charset_normalizer/md.cpython-312-x86_64-linux-gnu.so",
+          "value": "f3c5641a6ffcd9c9af4d36bbc31b61e0bc13e8c88e5507255ba5d367ae059eed"
+        },
+        {
+          "name": "raggard:notice:charset_normalizer-3.5.3.dist-info/licenses/LICENSE",
+          "value": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.7"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "click",
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:click-8.5.1.dist-info/licenses/LICENSE.txt",
+          "value": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "click-8.5.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "cryptography",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "purl": "pkg:pypi/cryptography@51.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "17805e0fa1d90997b0841d4091e7f96b333af9ad5807f6dfee3ea2e630f5ed54"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:cryptography/hazmat/bindings/_rust.abi3.so",
+          "value": "a4293d463889c7d16c69908e36d32a3ee2c983cfe76eb24ff207bdf9a1a3d424"
+        },
+        {
+          "name": "raggard:notice:cryptography-51.0.1.dist-info/licenses/LICENSE",
+          "value": "3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb"
+        },
+        {
+          "name": "raggard:notice:cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE",
+          "value": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe"
+        },
+        {
+          "name": "raggard:notice:cryptography-51.0.1.dist-info/licenses/LICENSE.BSD",
+          "value": "602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.9, !=3.9.0, !=3.9.1"
+        },
+        {
+          "name": "raggard:sbom:cryptography-51.0.1.dist-info/sboms/cryptography-rust.cyclonedx.json",
+          "value": "4dacfffde867539e38f842d173ba0c2a23cbd31dd38d9c5b05fe2841f25eb37f"
+        },
+        {
+          "name": "raggard:sbom:cryptography-51.0.1.dist-info/sboms/sbom.json",
+          "value": "ab945da31f1bf46a8207c8293b1d7f088759228ba482bfc5ce36ca72dd56e552"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "distro",
+      "name": "distro",
+      "version": "1.9.0",
+      "purl": "pkg:pypi/distro@1.9.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache License, Version 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:distro-1.9.0.dist-info/LICENSE",
+          "value": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.6"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "distro-1.9.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "fastapi",
+      "name": "fastapi",
+      "version": "0.165.1",
+      "purl": "pkg:pypi/fastapi@0.165.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "67064692e45839910709f7d39e1ebaafcc7af022e3b2e1d3a80eea6baceb3c8b"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:fastapi-0.165.1.dist-info/licenses/LICENSE",
+          "value": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "fastapi-0.165.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "h11",
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:h11-0.16.0.dist-info/licenses/LICENSE.txt",
+          "value": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.8"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "h11-0.16.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "httpcore",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+          "value": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.8"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "httpcore-1.0.9-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "httpcore2",
+      "name": "httpcore2",
+      "version": "2.18.0",
+      "purl": "pkg:pypi/httpcore2@2.18.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6e41b9eb2ab5ec4a295cdb5aafe829bc927870fea18c08b68a59e38401727486"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:httpcore2-2.18.0.dist-info/licenses/LICENSE.md",
+          "value": "c4df125c807b0613501e943a5c92496dd11d2c16604ce396097a8dde396304d9"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "httpcore2-2.18.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "httpx",
+      "name": "httpx",
+      "version": "0.29.0",
+      "purl": "pkg:pypi/httpx@0.29.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:httpx-0.29.0.dist-info/licenses/LICENSE.md",
+          "value": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "httpx-0.29.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "httpx2",
+      "name": "httpx2",
+      "version": "2.18.0",
+      "purl": "pkg:pypi/httpx2@2.18.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "38208e71fc37da11d103abdcfa47811d3c18eb0f4d1bcab87c7734fc8857e9bf"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:httpx2-2.18.0.dist-info/licenses/LICENSE.md",
+          "value": "7e7d6dbaf7fe160d39fd6e84fd02c33cab96bcbea34d36998d545bceb4a19c30"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "httpx2-2.18.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "idna",
+      "name": "idna",
+      "version": "3.21",
+      "purl": "pkg:pypi/idna@3.21",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:idna-3.21.dist-info/licenses/LICENSE.md",
+          "value": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "idna-3.21-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "jsonpatch",
+      "name": "jsonpatch",
+      "version": "1.48",
+      "purl": "pkg:pypi/jsonpatch@1.48",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "389f25f006940b7bc939c33ca0f6cf8875527dc70599520652a269040ce40b63"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:jsonpatch-1.48.dist-info/licenses/LICENSE",
+          "value": "4393eb6733fa1e367f41769b382f4f1be7bf0daeb1e243ed92b3f5d8bafd236f"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "jsonpatch-1.48-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "jsonpointer",
+      "name": "jsonpointer",
+      "version": "3.12",
+      "purl": "pkg:pypi/jsonpointer@3.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "89f391335ee2719ae72149e1bf30a4d4c7c5d92f15a3f53faa8d20cc7c6c7f19"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:jsonpointer-3.12.dist-info/licenses/AUTHORS",
+          "value": "4d58319d0f59c87bef5b07b3fe4db0f19c2d7d5545b034c6bf7b57c89bbef57f"
+        },
+        {
+          "name": "raggard:notice:jsonpointer-3.12.dist-info/licenses/LICENSE.txt",
+          "value": "d8b24f15d472885f788a2d6e985850f264627b86012a17bb242c83f310d907e5"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "jsonpointer-3.12-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "jsonschema",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:jsonschema-4.26.0.dist-info/licenses/COPYING",
+          "value": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "jsonschema-4.26.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "jsonschema-specifications",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING",
+          "value": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "jsonschema_specifications-2025.9.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "langchain-core",
+      "name": "langchain-core",
+      "version": "1.9.1",
+      "purl": "pkg:pypi/langchain-core@1.9.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e23990cb49cc5c0a608e635b69c9580f6a8f99dfe3d27e2722fac3e1afe65ff5"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:langchain_core-1.9.1.dist-info/licenses/LICENSE",
+          "value": "4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": "<4.0.0,>=3.11.0"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "langchain_core-1.9.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "langchain-protocol",
+      "name": "langchain-protocol",
+      "version": "0.0.22",
+      "purl": "pkg:pypi/langchain-protocol@0.0.22",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d264998a507b735320c15a7b366051cbf41e21f771bea1b03a911f2c58af02e7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:langchain_protocol-0.0.22.dist-info/licenses/LICENSE",
+          "value": "893e6e30275896912c21c77f9f7c112aba85fd985d05b26a29424cf7e511d177"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": "<4.0.0,>=3.10.0"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "langchain_protocol-0.0.22-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "langgraph",
+      "name": "langgraph",
+      "version": "1.2.25",
+      "purl": "pkg:pypi/langgraph@1.2.25",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a715309a4b379e5006f0bd0226f8c11cf7d8a18e09c5dbaed82d153d639965c"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:langgraph-1.2.25.dist-info/licenses/LICENSE",
+          "value": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "langgraph-1.2.25-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "langgraph-checkpoint",
+      "name": "langgraph-checkpoint",
+      "version": "4.3.2",
+      "purl": "pkg:pypi/langgraph-checkpoint@4.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "60e02eb2c2eefc4c22fb1549f1c90b85ce9617377604596c5f34fbd6af0bd6e9"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:langgraph_checkpoint-4.3.2.dist-info/licenses/LICENSE",
+          "value": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "langgraph_checkpoint-4.3.2-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "langgraph-checkpoint-postgres",
+      "name": "langgraph-checkpoint-postgres",
+      "version": "3.1.3",
+      "purl": "pkg:pypi/langgraph-checkpoint-postgres@3.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "050ae583223e24d97747f27b9e06e7345bf13c972f1fb6ed33bb3d1f9c11cee4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:langgraph_checkpoint_postgres-3.1.3.dist-info/licenses/LICENSE",
+          "value": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "langgraph_checkpoint_postgres-3.1.3-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "langgraph-prebuilt",
+      "name": "langgraph-prebuilt",
+      "version": "1.1.3",
+      "purl": "pkg:pypi/langgraph-prebuilt@1.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7b55eb1c2004348b73b9af9e2f81e5f3eda47dcf13d885ccb4195538426c55ce"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:langgraph_prebuilt-1.1.3.dist-info/licenses/LICENSE",
+          "value": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "langgraph_prebuilt-1.1.3-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "langgraph-sdk",
+      "name": "langgraph-sdk",
+      "version": "0.4.14",
+      "purl": "pkg:pypi/langgraph-sdk@0.4.14",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d47a6755890ae537aa80613a3138680ac77f5d256a2d3953af95a96328e6964d"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:langgraph_sdk-0.4.14.dist-info/licenses/LICENSE",
+          "value": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "langgraph_sdk-0.4.14-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "langsmith",
+      "name": "langsmith",
+      "version": "0.16.8",
+      "purl": "pkg:pypi/langsmith@0.16.8",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f19eff665883d8395938fa42dfc714b4eaa70ad5ed2a2ff4f8615fabb1d2babb"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:langsmith-0.16.8.dist-info/licenses/LICENSE",
+          "value": "b309deba813e5bef2c128236a105d0eb74197aaf4ede3861730bdc0e5c5edfbb"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "langsmith-0.16.8-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "mcp",
+      "name": "mcp",
+      "version": "2.3.0",
+      "purl": "pkg:pypi/mcp@2.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:mcp-2.3.0.dist-info/licenses/LICENSE",
+          "value": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "mcp-2.3.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "mcp-types",
+      "name": "mcp-types",
+      "version": "2.3.0",
+      "purl": "pkg:pypi/mcp-types@2.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:mcp_types-2.3.0.dist-info/licenses/LICENSE",
+          "value": "5e13dbbc1d120fc2a03cecde7c91424ae2d7de11b63d58ded2f4431e261ee50d"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "mcp_types-2.3.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "opentelemetry-api",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "purl": "pkg:pypi/opentelemetry-api@1.46.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:opentelemetry_api-1.46.1.dist-info/licenses/LICENSE",
+          "value": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "opentelemetry_api-1.46.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "orjson",
+      "name": "orjson",
+      "version": "3.13.0",
+      "purl": "pkg:pypi/orjson@3.13.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MPL-2.0 AND (Apache-2.0 OR MIT)"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:orjson/orjson.cpython-312-x86_64-linux-gnu.so",
+          "value": "6a09a45a5fec25fd32518e91f98dcfadf029731adce224762b1d1c4e6822ba86"
+        },
+        {
+          "name": "raggard:notice:orjson-3.13.0.dist-info/licenses/LICENSE-APACHE",
+          "value": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "name": "raggard:notice:orjson-3.13.0.dist-info/licenses/LICENSE-MIT",
+          "value": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "name": "raggard:notice:orjson-3.13.0.dist-info/licenses/LICENSE-MPL-2.0",
+          "value": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:sbom:orjson-3.13.0.dist-info/sboms/orjson.cyclonedx.json",
+          "value": "814c03e59dfd0e2d5cf40ef2a7a890e3f61470f78a0eb7627995b023ead71193"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "ormsgpack",
+      "name": "ormsgpack",
+      "version": "1.13.1",
+      "purl": "pkg:pypi/ormsgpack@1.13.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f817950f3c268af028bcd764a7d9c7c9743f358d00f34ea0962a9dbfee3b3889"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:ormsgpack/ormsgpack.cpython-312-x86_64-linux-gnu.so",
+          "value": "2da727ef9b00993d08ce4e8e5e5ad1beb3f8793cd9922c2f67d94f17384de5b2"
+        },
+        {
+          "name": "raggard:notice:ormsgpack-1.13.1.dist-info/licenses/LICENSE-APACHE",
+          "value": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "name": "raggard:notice:ormsgpack-1.13.1.dist-info/licenses/LICENSE-MIT",
+          "value": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:sbom:ormsgpack-1.13.1.dist-info/sboms/ormsgpack.cyclonedx.json",
+          "value": "e39f0ff7fb071bbf10506531f58356f5526c9de03cd10a0194dd4215a5d0e0bc"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "ormsgpack-1.13.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "packaging",
+      "name": "packaging",
+      "version": "26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:packaging-26.4.dist-info/licenses/LICENSE",
+          "value": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
+        },
+        {
+          "name": "raggard:notice:packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+          "value": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "name": "raggard:notice:packaging-26.4.dist-info/licenses/LICENSE.BSD",
+          "value": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "packaging-26.4-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "psycopg",
+      "name": "psycopg",
+      "version": "3.3.9",
+      "purl": "pkg:pypi/psycopg@3.3.9",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "LGPL-3.0-only"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:psycopg-3.3.9.dist-info/licenses/LICENSE.txt",
+          "value": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "psycopg-3.3.9-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "psycopg-pool",
+      "name": "psycopg-pool",
+      "version": "3.3.3",
+      "purl": "pkg:pypi/psycopg-pool@3.3.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "LGPL-3.0-only"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:psycopg_pool-3.3.3.dist-info/licenses/LICENSE.txt",
+          "value": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "psycopg_pool-3.3.3-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pycparser",
+      "name": "pycparser",
+      "version": "3.12",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:pycparser-3.12.dist-info/licenses/LICENSE",
+          "value": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "pycparser-3.12-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pydantic",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:pydantic-2.14.4.dist-info/licenses/LICENSE",
+          "value": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "pydantic-2.14.4-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pydantic-core",
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:pydantic_core/_pydantic_core.cpython-312-x86_64-linux-gnu.so",
+          "value": "5a4a3db332322933011ec4f09f465550a5688d0a57a96ddcfb9eef0818a9f9ed"
+        },
+        {
+          "name": "raggard:notice:pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+          "value": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:sbom:pydantic_core-2.50.5.dist-info/sboms/pydantic-core.cyclonedx.json",
+          "value": "5561ce3d6e8d2e07d202908fb0f713bc7e18dc2c141a14560bda955e01098850"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pyjwt",
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst",
+          "value": "925ce43461029eedbf558ec0b7cf7fc4b045def5120ebb97937c70814071cf07"
+        },
+        {
+          "name": "raggard:notice:pyjwt-2.15.1.dist-info/licenses/LICENSE",
+          "value": "797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "pyjwt-2.15.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "python-multipart",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "purl": "pkg:pypi/python-multipart@0.0.34",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:python_multipart-0.0.34.dist-info/licenses/LICENSE.txt",
+          "value": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "python_multipart-0.0.34-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pyyaml",
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:yaml/_yaml.cpython-312-x86_64-linux-gnu.so",
+          "value": "58d4c8dbdaff18f25b90acbc8b025babd695ddea00022776df5c3aa476c2554d"
+        },
+        {
+          "name": "raggard:notice:pyyaml-6.0.4.dist-info/licenses/LICENSE",
+          "value": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "referencing",
+      "name": "referencing",
+      "version": "0.37.0",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:referencing-0.37.0.dist-info/licenses/COPYING",
+          "value": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "referencing-0.37.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "requests",
+      "name": "requests",
+      "version": "2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:requests-2.34.2.dist-info/licenses/LICENSE",
+          "value": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+        },
+        {
+          "name": "raggard:notice:requests-2.34.2.dist-info/licenses/NOTICE",
+          "value": "f5110972dedad2b4e9d314518daf3b7d72d6e02e499acd802181de6f74571dcc"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "requests-2.34.2-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "requests-toolbelt",
+      "name": "requests-toolbelt",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/requests-toolbelt@1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cccfdd665f0a24fcf4726e690f65639d272bb0637b9b92dfd91a5568ccf6bd06"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:requests_toolbelt-1.0.0.dist-info/AUTHORS.rst",
+          "value": "57df198f62c9098aac95c9b8ec1f0b8efc024080f61d5a0ed89ef4c5da3cf031"
+        },
+        {
+          "name": "raggard:notice:requests_toolbelt-1.0.0.dist-info/LICENSE",
+          "value": "1f8cf8bdacd98ed6d36d0fec0c07f7765acebd6e81205962ab5146023b3c858d"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "requests_toolbelt-1.0.0-py2.py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "rpds-py",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:rpds/rpds.cpython-312-x86_64-linux-gnu.so",
+          "value": "1e3c483ab69b4b0637cbcbf0a7e3989e350f8195388724ce4f7d8efe4b6fe05e"
+        },
+        {
+          "name": "raggard:notice:rpds_py-2026.9.1.dist-info/licenses/LICENSE",
+          "value": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:sbom:rpds_py-2026.9.1.dist-info/sboms/rpds-py.cyclonedx.json",
+          "value": "0c8885a9d45f3c9280aeb1e06701077036748b22bd6e3a4201fe09e6b73f99b5"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sniffio",
+      "name": "sniffio",
+      "version": "1.3.1",
+      "purl": "pkg:pypi/sniffio@1.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT OR Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:sniffio-1.3.1.dist-info/LICENSE",
+          "value": "652c878488d1456361e08c3f8607fd7ba59892a14103d15cce4ff93c85b5cc8b"
+        },
+        {
+          "name": "raggard:notice:sniffio-1.3.1.dist-info/LICENSE.APACHE2",
+          "value": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "name": "raggard:notice:sniffio-1.3.1.dist-info/LICENSE.MIT",
+          "value": "3e6dae555eb92787fc82d1d48355677f454c7f65aeb38d3f9e72bf9a3daf034b"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.7"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "sniffio-1.3.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "sse-starlette",
+      "name": "sse-starlette",
+      "version": "3.7.1",
+      "purl": "pkg:pypi/sse-starlette@3.7.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:sse_starlette-3.7.1.dist-info/licenses/AUTHORS",
+          "value": "c2ff63d2ecf128bbda8ab1b2016830a5da124202fbb97168685bb9946aed3f1a"
+        },
+        {
+          "name": "raggard:notice:sse_starlette-3.7.1.dist-info/licenses/LICENSE",
+          "value": "80af6bfccbebd2c14d4aab96695cab9950e177190cc80f5ef819e99996883e8e"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "sse_starlette-3.7.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "starlette",
+      "name": "starlette",
+      "version": "1.10.0",
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:starlette-1.10.0.dist-info/licenses/LICENSE.md",
+          "value": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "starlette-1.10.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "tenacity",
+      "name": "tenacity",
+      "version": "9.2.1",
+      "purl": "pkg:pypi/tenacity@9.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:tenacity-9.2.1.dist-info/licenses/LICENSE",
+          "value": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "tenacity-9.2.1-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "truststore",
+      "name": "truststore",
+      "version": "0.10.5",
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:truststore-0.10.5.dist-info/licenses/LICENSE",
+          "value": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">= 3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "truststore-0.10.5-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "typing-extensions",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "PSF-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+          "value": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "typing_extensions-4.16.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "typing-inspection",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+          "value": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "typing_inspection-0.4.5-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "urllib3",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:urllib3-2.8.0.dist-info/licenses/LICENSE.txt",
+          "value": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "urllib3-2.8.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "uuid-utils",
+      "name": "uuid-utils",
+      "version": "0.20.0",
+      "purl": "pkg:pypi/uuid-utils@0.20.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ffa0842a682f65b565befbfcf792b7b029edfb3cffaeb8dc382c458f49980591"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:uuid_utils/_uuid_utils.abi3.so",
+          "value": "7d30caa9ab1b71695bde5e7e6462ed6a8067c5d901d0e1b3d0a45f5f83d4b06a"
+        },
+        {
+          "name": "raggard:notice:uuid_utils-0.20.0.dist-info/licenses/LICENSE.md",
+          "value": "0c47f52b4c484bd04c78e7c969542eea31afe644f587f3b8a8ccce86352c6046"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.10"
+        },
+        {
+          "name": "raggard:sbom:uuid_utils-0.20.0.dist-info/sboms/uuid-utils.cyclonedx.json",
+          "value": "474662e93d25c3d2e29fe3f311679bcdea2d0d91d6961bc6cc1ed132dbd42aa8"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "uuid_utils-0.20.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "uvicorn",
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "purl": "pkg:pypi/uvicorn@0.55.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:notice:uvicorn-0.55.0.dist-info/licenses/LICENSE.md",
+          "value": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "uvicorn-0.55.0-py3-none-any.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "websockets",
+      "name": "websockets",
+      "version": "17.4",
+      "purl": "pkg:pypi/websockets@17.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ae1429ee9e52b139167ed0169757806a27ed7307e942e8c62037a9184e9843b"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:websockets/speedups.cpython-312-x86_64-linux-gnu.so",
+          "value": "6dd047825d5ae244a6e8cd4b72e4544d447f6e62dae9318f256ccaf6f52f76a8"
+        },
+        {
+          "name": "raggard:notice:websockets-17.4.dist-info/licenses/LICENSE",
+          "value": "3d6a0c050d8bec52fabad502e45fb25bd02bcadbd70dea34d447b6a0ff4e6da8"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "websockets-17.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "xxhash",
+      "name": "xxhash",
+      "version": "4.1.0",
+      "purl": "pkg:pypi/xxhash@4.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34b86625dc36b54403b525e1d7b74a64343d9b65cee6e94872c6bd70722267ac"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-2-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:xxhash/_xxhash.cpython-312-x86_64-linux-gnu.so",
+          "value": "df155620636e84e21634346b0dbc5ab744ffb8a8180ae0e19edc425d8d1ebadc"
+        },
+        {
+          "name": "raggard:notice:xxhash-4.1.0.dist-info/licenses/LICENSE",
+          "value": "b76e99529f3e47372029e11914a8f4b95d6313463ed5a1a5c9afe96c3e015114"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.9"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "xxhash-4.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "zstandard",
+      "name": "zstandard",
+      "version": "0.26.0",
+      "purl": "pkg:pypi/zstandard@0.26.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ee8f2c780ebbb80bc8e801f27a75d47a9472a278fc2135cca7cec4656e53b34"
+        }
+      ],
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "raggard:elf:zstandard/_cffi.cpython-312-x86_64-linux-gnu.so",
+          "value": "212d1cc7c4e70fc3c14af440b542f7c7686a5ad06e65b766cc2269817e5fa552"
+        },
+        {
+          "name": "raggard:elf:zstandard/backend_c.cpython-312-x86_64-linux-gnu.so",
+          "value": "6a51f005ccd3435dfb23746133c47fb7b79a5c8231682dce1999abaec5dc8128"
+        },
+        {
+          "name": "raggard:notice:zstandard-0.26.0.dist-info/licenses/LICENSE",
+          "value": "788fe85e53724a40b299051c4abc9cf74d42b27e7968325b80891c25f79adb4b"
+        },
+        {
+          "name": "raggard:requires-python",
+          "value": ">=3.11"
+        },
+        {
+          "name": "raggard:wheel",
+          "value": "zstandard-0.26.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "annotated-doc",
+      "dependsOn": []
+    },
+    {
+      "ref": "annotated-types",
+      "dependsOn": []
+    },
+    {
+      "ref": "anyio",
+      "dependsOn": [
+        "idna",
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "attrs",
+      "dependsOn": []
+    },
+    {
+      "ref": "certifi",
+      "dependsOn": []
+    },
+    {
+      "ref": "cffi",
+      "dependsOn": [
+        "pycparser"
+      ]
+    },
+    {
+      "ref": "charset-normalizer",
+      "dependsOn": []
+    },
+    {
+      "ref": "click",
+      "dependsOn": []
+    },
+    {
+      "ref": "cryptography",
+      "dependsOn": [
+        "cffi"
+      ]
+    },
+    {
+      "ref": "distro",
+      "dependsOn": []
+    },
+    {
+      "ref": "fastapi",
+      "dependsOn": [
+        "annotated-doc",
+        "anyio",
+        "opentelemetry-api",
+        "pydantic",
+        "starlette",
+        "typing-extensions",
+        "typing-inspection"
+      ]
+    },
+    {
+      "ref": "h11",
+      "dependsOn": []
+    },
+    {
+      "ref": "httpcore",
+      "dependsOn": [
+        "certifi",
+        "h11"
+      ]
+    },
+    {
+      "ref": "httpcore2",
+      "dependsOn": [
+        "h11",
+        "truststore"
+      ]
+    },
+    {
+      "ref": "httpx",
+      "dependsOn": [
+        "anyio",
+        "certifi",
+        "httpcore",
+        "idna"
+      ]
+    },
+    {
+      "ref": "httpx2",
+      "dependsOn": [
+        "anyio",
+        "httpcore2",
+        "idna",
+        "truststore",
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "idna",
+      "dependsOn": []
+    },
+    {
+      "ref": "jsonpatch",
+      "dependsOn": [
+        "jsonpointer"
+      ]
+    },
+    {
+      "ref": "jsonpointer",
+      "dependsOn": []
+    },
+    {
+      "ref": "jsonschema",
+      "dependsOn": [
+        "attrs",
+        "jsonschema-specifications",
+        "referencing",
+        "rpds-py"
+      ]
+    },
+    {
+      "ref": "jsonschema-specifications",
+      "dependsOn": [
+        "referencing"
+      ]
+    },
+    {
+      "ref": "langchain-core",
+      "dependsOn": [
+        "certifi",
+        "httpx",
+        "jsonpatch",
+        "jsonpointer",
+        "langchain-protocol",
+        "langsmith",
+        "packaging",
+        "pydantic",
+        "pyyaml",
+        "tenacity",
+        "typing-extensions",
+        "uuid-utils"
+      ]
+    },
+    {
+      "ref": "langchain-protocol",
+      "dependsOn": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "langgraph",
+      "dependsOn": [
+        "langchain-core",
+        "langgraph-checkpoint",
+        "langgraph-prebuilt",
+        "langgraph-sdk",
+        "pydantic",
+        "xxhash"
+      ]
+    },
+    {
+      "ref": "langgraph-checkpoint",
+      "dependsOn": [
+        "langchain-core",
+        "ormsgpack"
+      ]
+    },
+    {
+      "ref": "langgraph-checkpoint-postgres",
+      "dependsOn": [
+        "langgraph-checkpoint",
+        "orjson",
+        "psycopg",
+        "psycopg-pool"
+      ]
+    },
+    {
+      "ref": "langgraph-prebuilt",
+      "dependsOn": [
+        "langchain-core",
+        "langgraph-checkpoint"
+      ]
+    },
+    {
+      "ref": "langgraph-sdk",
+      "dependsOn": [
+        "httpx",
+        "langchain-core",
+        "langchain-protocol",
+        "orjson",
+        "websockets"
+      ]
+    },
+    {
+      "ref": "langsmith",
+      "dependsOn": [
+        "anyio",
+        "distro",
+        "httpx2",
+        "orjson",
+        "packaging",
+        "pydantic",
+        "requests",
+        "requests-toolbelt",
+        "sniffio",
+        "typing-extensions",
+        "uuid-utils",
+        "websockets",
+        "xxhash",
+        "zstandard"
+      ]
+    },
+    {
+      "ref": "mcp",
+      "dependsOn": [
+        "anyio",
+        "httpx2",
+        "jsonschema",
+        "mcp-types",
+        "opentelemetry-api",
+        "pydantic",
+        "pyjwt",
+        "python-multipart",
+        "sse-starlette",
+        "starlette",
+        "typing-extensions",
+        "typing-inspection",
+        "uvicorn"
+      ]
+    },
+    {
+      "ref": "mcp-types",
+      "dependsOn": [
+        "pydantic",
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "opentelemetry-api",
+      "dependsOn": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "orjson",
+      "dependsOn": []
+    },
+    {
+      "ref": "ormsgpack",
+      "dependsOn": []
+    },
+    {
+      "ref": "packaging",
+      "dependsOn": []
+    },
+    {
+      "ref": "postgres-evaluation",
+      "dependsOn": [
+        "fastapi",
+        "langgraph",
+        "langgraph-checkpoint-postgres",
+        "mcp",
+        "psycopg",
+        "pydantic"
+      ]
+    },
+    {
+      "ref": "psycopg",
+      "dependsOn": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "psycopg-pool",
+      "dependsOn": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "pycparser",
+      "dependsOn": []
+    },
+    {
+      "ref": "pydantic",
+      "dependsOn": [
+        "annotated-types",
+        "pydantic-core",
+        "typing-extensions",
+        "typing-inspection"
+      ]
+    },
+    {
+      "ref": "pydantic-core",
+      "dependsOn": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "pyjwt",
+      "dependsOn": [
+        "cryptography"
+      ]
+    },
+    {
+      "ref": "python-multipart",
+      "dependsOn": []
+    },
+    {
+      "ref": "pyyaml",
+      "dependsOn": []
+    },
+    {
+      "ref": "referencing",
+      "dependsOn": [
+        "attrs",
+        "rpds-py",
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "requests",
+      "dependsOn": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "urllib3"
+      ]
+    },
+    {
+      "ref": "requests-toolbelt",
+      "dependsOn": [
+        "requests"
+      ]
+    },
+    {
+      "ref": "rpds-py",
+      "dependsOn": []
+    },
+    {
+      "ref": "sniffio",
+      "dependsOn": []
+    },
+    {
+      "ref": "sse-starlette",
+      "dependsOn": [
+        "anyio",
+        "starlette"
+      ]
+    },
+    {
+      "ref": "starlette",
+      "dependsOn": [
+        "anyio",
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "tenacity",
+      "dependsOn": []
+    },
+    {
+      "ref": "truststore",
+      "dependsOn": []
+    },
+    {
+      "ref": "typing-extensions",
+      "dependsOn": []
+    },
+    {
+      "ref": "typing-inspection",
+      "dependsOn": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "ref": "urllib3",
+      "dependsOn": []
+    },
+    {
+      "ref": "uuid-utils",
+      "dependsOn": []
+    },
+    {
+      "ref": "uvicorn",
+      "dependsOn": [
+        "click",
+        "h11"
+      ]
+    },
+    {
+      "ref": "websockets",
+      "dependsOn": []
+    },
+    {
+      "ref": "xxhash",
+      "dependsOn": []
+    },
+    {
+      "ref": "zstandard",
+      "dependsOn": []
+    }
+  ]
+}

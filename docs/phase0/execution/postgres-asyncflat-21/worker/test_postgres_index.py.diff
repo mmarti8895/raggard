@@ -1,0 +1,135 @@
+--- baseline-source/test_postgres_index.py
++++ /tmp/raggard-pg-asyncflat-21/worker/test_postgres_index.py
+@@ -1,4 +1,4 @@
+-"""Leaf public-adapter fixture: three positive controls and one exact adverse finding.
++"""Leaf public-adapter fixture: original four controls plus supplemental async handoff.
+ 
+ Selected imports happen only inside run(), after the entry proves and activates inputs.
+ The extension is preinstalled explicitly: public setup exercises existing-extension paths.
+@@ -14,7 +14,7 @@
+ VECTORS = {'alpha':[1.,0.,0.], 'beta':[0.,1.,0.], 'gamma':[0.,0.,1.], 'query-nearest':[1.,0.,0.]}
+ NAMESPACE = ('synthetic','index13')
+ TABLES = ('store','store_migrations','store_vectors','vector_migrations')
+-CASES = ('sync_flat','sync_hnsw','async_flat','async_hnsw')
++CASES = ('sync_flat','sync_hnsw','async_flat','async_hnsw','async_flat_sync_bootstrap')
+ 
+ 
+ def local_embed(calls):
+@@ -182,23 +182,62 @@
+     return rows
+ 
+ 
++async def resolve_case(conn,ctx,sql,schema):
++    await query(conn,sql.SQL('SET search_path TO {}, {}').format(sql.Identifier(schema),sql.Identifier(ctx['extension_schema'])))
++    resolution=(await query(conn,"""SELECT current_schema() AS schema,'vector'::regtype::oid::int AS vector_oid,
++        (SELECT t.oid::int FROM pg_catalog.pg_type t JOIN pg_catalog.pg_namespace n ON n.oid=t.typnamespace WHERE n.nspname=%s AND t.typname='vector') AS expected_oid,
++        current_setting('search_path') AS search_path""",(ctx['extension_schema'],)))[0]
++    if resolution['schema']!=schema or resolution['vector_oid']!=resolution['expected_oid'] or resolution['search_path']!=schema+', '+ctx['extension_schema']:raise ValueError('Case schema/type resolution differs')
++    return resolution
++
++
++async def bootstrap_flat(ctx,psycopg,sql,dict_row,PostgresStore,schema,record):
++    conn=psycopg.Connection.connect(ctx['dsn'],autocommit=True,row_factory=dict_row)
++    record['lifecycle'].append('Connection.connect')
++    bootstrap={};record['bootstrap']=bootstrap
++    try:
++        await query(conn,sql.SQL('CREATE SCHEMA {}').format(sql.Identifier(schema)))
++        bootstrap['resolution']=await resolve_case(conn,ctx,sql,schema)
++        bootstrap['backend_before']=await connection_identity(conn,ctx,sql,'before_setup')
++        bootstrap['extension']=await check_extension(conn,ctx)
++        store=PostgresStore(conn,index=configuration('flat',record['embedding_calls']))
++        store.setup();record['lifecycle'].append('PostgresStore.setup')
++        bootstrap['state']=await state_of(conn,schema,sql)
++        validate_state(bootstrap['state'],'flat',True,ctx['extension_schema'])
++        bootstrap['backend_after']=await connection_identity(conn,ctx,sql,'after_setup')
++        validate_connection_continuity(bootstrap['backend_before']['process'],bootstrap['backend_after']['process'])
++    finally:
++        conn.close()
++        bootstrap['connection_closed']=conn.closed
++        ctx['record'](record['case'],record)
++        if bootstrap['connection_closed'] is not True:raise ValueError('Bootstrap connection did not close')
++        record['lifecycle'].append('Connection.close')
++        ctx['record'](record['case'],record)
++
++
+ async def cases(ctx,psycopg,sql,dict_row,PostgresStore,AsyncPostgresStore):
+     results=[]
+     for case in CASES:
+         asynchronous=case.startswith('async');kind=case.split('_')[1];schema=ctx['prefix']+case
++        supplemental=case=='async_flat_sync_bootstrap'
++        record={'case':case,'schema':schema,'embedding_calls':[]}
++        if supplemental:
++            record.update(setup_adapter='PostgresStore.setup',runtime_adapter='AsyncPostgresStore.aput/asearch',
++                          upstream_support='unverified',
++                          lifecycle_caveat='Upstream support unverified; selected async setup documentation requires initial setup. Supplemental composition does not repair direct async setup. Public operations are awaited; no public batching-task close was found in the reviewed selected source; event-loop shutdown remains the cleanup boundary.',
++                          lifecycle=[])
++            await bootstrap_flat(ctx,psycopg,sql,dict_row,PostgresStore,schema,record)
+         kwargs=dict(autocommit=True,row_factory=dict_row)
+         conn=await psycopg.AsyncConnection.connect(ctx['dsn'],**kwargs) if asynchronous else psycopg.Connection.connect(ctx['dsn'],**kwargs)
+-        record={'case':case,'schema':schema,'embedding_calls':[]}
++        if supplemental:record['lifecycle'].append('AsyncConnection.connect')
+         try:
+-            await query(conn,sql.SQL('CREATE SCHEMA {}').format(sql.Identifier(schema)))
+-            await query(conn,sql.SQL('SET search_path TO {}, {}').format(sql.Identifier(schema),sql.Identifier(ctx['extension_schema'])))
+-            resolution=(await query(conn,"""SELECT current_schema() AS schema,'vector'::regtype::oid::int AS vector_oid,
+-                (SELECT t.oid::int FROM pg_catalog.pg_type t JOIN pg_catalog.pg_namespace n ON n.oid=t.typnamespace WHERE n.nspname=%s AND t.typname='vector') AS expected_oid,
+-                current_setting('search_path') AS search_path""",(ctx['extension_schema'],)))[0]
+-            if resolution['schema']!=schema or resolution['vector_oid']!=resolution['expected_oid'] or resolution['search_path']!=schema+', '+ctx['extension_schema']:raise ValueError('Case schema/type resolution differs')
++            if not supplemental:await query(conn,sql.SQL('CREATE SCHEMA {}').format(sql.Identifier(schema)))
++            resolution=await resolve_case(conn,ctx,sql,schema)
+             record['resolution']=resolution
+-            record['backend_before']=await connection_identity(conn,ctx,sql,'before_setup')
++            record['backend_before']=await connection_identity(conn,ctx,sql,'before_runtime' if supplemental else 'before_setup')
+             record['extension']=await check_extension(conn,ctx)
++            if supplemental and (record['resolution']!=record['bootstrap']['resolution'] or record['extension']!=record['bootstrap']['extension']):
++                raise ValueError('Bootstrap/runtime schema, type or extension identity differs')
+             store=(AsyncPostgresStore if asynchronous else PostgresStore)(conn,index=configuration(kind,record['embedding_calls']))
+             if case=='async_flat':
+                 try:await store.setup()
+@@ -209,27 +248,42 @@
+                 validate_adverse(record['exception'],record['state'],record['embedding_calls'],Path(ctx['site']),ctx['extension_schema'])
+                 record['classification']='dependency_finding'
+             else:
+-                if asynchronous:await store.setup()
+-                else:store.setup()
++                if not supplemental:
++                    if asynchronous:await store.setup()
++                    else:store.setup()
+                 setup_state=await state_of(conn,schema,sql)
+                 validate_state(setup_state,kind,True,ctx['extension_schema'])
+                 record['setup_state']=setup_state
++                if supplemental and setup_state!=record['bootstrap']['state']:
++                    raise ValueError('Bootstrap/runtime table OIDs or migration state differs')
+                 for key in ('alpha','beta','gamma'):
+                     if asynchronous:await store.aput(NAMESPACE,key,{'text':key})
+                     else:store.put(NAMESPACE,key,{'text':key})
++                    if supplemental:record['lifecycle'].append('AsyncPostgresStore.aput:'+key)
+                 found=await store.asearch(NAMESPACE,query='query-nearest',limit=3) if asynchronous else store.search(NAMESPACE,query='query-nearest',limit=3)
++                if supplemental:record['lifecycle'].append('AsyncPostgresStore.asearch')
+                 record['results']=[{'key':r.key,'namespace':list(r.namespace),'value':r.value,'score':r.score} for r in found]
+                 record['state']=await state_of(conn,schema,sql)
+                 ctx['record'](case,record)
+                 validate_state(record['state'],kind,False,ctx['extension_schema']);validate_search(record['results'])
+-                record['classification']='positive'
++                if supplemental and any(record['state'][key]!=record['bootstrap']['state'][key] for key in ('tables','store_migrations','vector_migrations')):
++                    raise ValueError('Runtime replaced bootstrap table OIDs or migration state')
++                if not supplemental:record['classification']='positive'
+             record['backend_after']=await connection_identity(conn,ctx,sql,'after_use')
+             validate_connection_continuity(record['backend_before']['process'],record['backend_after']['process'])
+             record['inventory']=await inventory(conn,ctx,[r['case'] for r in results]+[case])
+-            ctx['record'](case,record);results.append(record)
++            if not supplemental:ctx['record'](case,record);results.append(record)
+         finally:
+             closed=conn.close()
+             if inspect.isawaitable(closed):await closed
++            if supplemental:
++                record['connection_closed']=conn.closed
++                ctx['record'](case,record)
++                if record['connection_closed'] is not True:raise ValueError('Async runtime connection did not close')
++                record['lifecycle'].append('AsyncConnection.close')
++                ctx['record'](case,record)
++        if supplemental:
++            record['classification']='positive';ctx['record'](case,record);results.append(record)
+     return results
+ 
+ 

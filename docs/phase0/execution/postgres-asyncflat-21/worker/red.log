@@ -1,0 +1,138 @@
+test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) ... 
+  test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) (fault='bootstrap_setup') ... FAIL
+  test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) (fault='bootstrap_backend') ... FAIL
+  test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) (fault='runtime_put') ... FAIL
+  test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) (fault='runtime_backend') ... FAIL
+test_entry_requires_all_five_without_waiving_original_finding (__main__.PublicFlowChecks.test_entry_requires_all_five_without_waiving_original_finding) ... ERROR
+test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) ... 
+  test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='schema') ... FAIL
+  test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='search_path') ... FAIL
+  test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='vector_oid') ... FAIL
+  test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='extension') ... FAIL
+  test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='handoff_oid') ... FAIL
+  test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='handoff_migration') ... FAIL
+  test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='runtime_oid') ... FAIL
+test_original_four_outcomes_and_additive_fifth_public_lifecycle (__main__.PublicFlowChecks.test_original_four_outcomes_and_additive_fifth_public_lifecycle) ... FAIL
+
+======================================================================
+ERROR: test_entry_requires_all_five_without_waiving_original_finding (__main__.PublicFlowChecks.test_entry_requires_all_five_without_waiving_original_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 286, in test_entry_requires_all_five_without_waiving_original_finding
+    n.accept_observations(good)
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/index.py", line 329, in accept_observations
+    or result.get('extension_creation',{}).get('passed') is not True):raise ValueError('Four exact observations and extension positive control required')
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Four exact observations and extension positive control required
+
+======================================================================
+FAIL: test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) (fault='bootstrap_setup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 278, in test_bootstrap_runtime_errors_and_backend_changes_close_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) (fault='bootstrap_backend')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 278, in test_bootstrap_runtime_errors_and_backend_changes_close_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) (fault='runtime_put')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 278, in test_bootstrap_runtime_errors_and_backend_changes_close_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_bootstrap_runtime_errors_and_backend_changes_close_connections (__main__.PublicFlowChecks.test_bootstrap_runtime_errors_and_backend_changes_close_connections) (fault='runtime_backend')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 278, in test_bootstrap_runtime_errors_and_backend_changes_close_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='schema')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 269, in test_handoff_mismatches_fail_closed_and_close_owned_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='search_path')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 269, in test_handoff_mismatches_fail_closed_and_close_owned_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='vector_oid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 269, in test_handoff_mismatches_fail_closed_and_close_owned_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='extension')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 269, in test_handoff_mismatches_fail_closed_and_close_owned_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='handoff_oid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 269, in test_handoff_mismatches_fail_closed_and_close_owned_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='handoff_migration')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 269, in test_handoff_mismatches_fail_closed_and_close_owned_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_handoff_mismatches_fail_closed_and_close_owned_connections (__main__.PublicFlowChecks.test_handoff_mismatches_fail_closed_and_close_owned_connections) (fault='runtime_oid')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 269, in test_handoff_mismatches_fail_closed_and_close_owned_connections
+    self.assertIsInstance(observed.error,ValueError)
+AssertionError: None is not an instance of <class 'ValueError'>
+
+======================================================================
+FAIL: test_original_four_outcomes_and_additive_fifth_public_lifecycle (__main__.PublicFlowChecks.test_original_four_outcomes_and_additive_fifth_public_lifecycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/raggard-pg-asyncflat-21/worker/postgres_controls/test_index.py", line 238, in test_original_four_outcomes_and_additive_fifth_public_lifecycle
+    self.assertEqual([r['case'] for r in observed.result],expected)
+AssertionError: Lists differ: ['syn[15 chars]hnsw', 'async_flat', 'async_hnsw'] != ['syn[15 chars]hnsw', 'async_flat', 'async_hnsw', 'async_flat_sync_bootstrap']
+
+Second list contains 1 additional elements.
+First extra element 4:
+'async_flat_sync_bootstrap'
+
+- ['sync_flat', 'sync_hnsw', 'async_flat', 'async_hnsw']
++ ['sync_flat',
++  'sync_hnsw',
++  'async_flat',
++  'async_hnsw',
++  'async_flat_sync_bootstrap']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.022s
+
+FAILED (failures=12, errors=1)

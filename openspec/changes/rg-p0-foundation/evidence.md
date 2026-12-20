@@ -1,0 +1,13 @@
+# Local evidence handoff
+
+The [private Python module](../../../src/raggard/contracts/evidence.py) checks an immutable text citation before handing off its excerpt. A trusted adapter resolves the citation ID under current access, independent of caller fields. Missing access, expiry, changed identity, context version, policy, grant, classification, file version or location suppress the output. Source and excerpt digests bind the UTF-8 bytes. Paths are labels only. Never use an untrusted citation to open a path. A matching quote establishes provenance only.
+
+First review chose a current, scoped lookup over stored permissions. A second review required a check at delivery and byte offsets for multibyte sources. The initial behavioral test failed before the module existed. Shifting a byte start exposed a missing excerpt binding. Independent review reproduced an identical-line substitution and changed ID. The [regressions](../../../tests/contracts/test_evidence.py) failed before the fix. A trusted receipt now binds both ID and locator. No stored permission or client assertion can stand in for the resolver. Real identity and policy adapters remain outside this local component.
+
+Use the [query checks](query.md) with `-m unittest discover -s tests/contracts` for both files and both test modules. Use `src/raggard/contracts tests/contracts` as the Ruff and mypy targets. Python 3.12 and the offline coverage runner each passed 13 tests. All 267 statements and 64 branches passed coverage. Ruff lint and formatting and mypy 1.18.2 passed. The complete public contracts, integration, CI, release and production approvals are still open.
+
+## Two-source handoff
+
+[Batch release](../../../src/raggard/contracts/handoff.py) checks the entire selection against the trusted tenant, principal, version and policy. It requests all citation receipts in one lookup. The adapter must provide a consistent current snapshot, with no fallback to prior grants. Check expiry after obtaining the complete set. Missing, expired, duplicate, unselected or mismatched items suppress the entire answer.
+
+The [replay](../../../tests/contracts/test_handoff.py) passed all 168 actual retained excerpts from the development comparison through the local request and disclosure records. Eighteen empty grants failed request validation. Review prompted a regression test that failed when the lookup ran once per citation. It now observes one batch for both. The combined command above passed 16 tests and covered 375 statements and 86 branches with zero misses. No live concurrent revocation or dispatch deadline claim follows from this offline test.

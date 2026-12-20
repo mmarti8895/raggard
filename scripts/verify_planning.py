@@ -5,6 +5,28 @@ import json
 import re
 from pathlib import Path
 
+WORKSPACE_PRD = "docs/requirements/context-workspace/PRD.md"
+
+
+def check_workspace(requirements, lines):
+    expected = [
+        (
+            item["source"],
+            item["source_line"],
+            f"| {item['id']} | {item['priority']} | {item['requirement']} |",
+        )
+        for item in requirements
+        if item["id"].startswith("CW-")
+    ]
+    actual = [
+        (WORKSPACE_PRD, number, line)
+        for number, line in enumerate(lines, 1)
+        if line.startswith("| CW-")
+    ]
+    if expected != actual:
+        return ["workspace register differs from PRD or declared source lines"]
+    return []
+
 
 REQUIRED_FILES = (
     "ARCHITECTURE.md", "DEVELOPMENT_PLAN.md", "DEFINITION_OF_DONE.md", "SECURITY.md",
@@ -21,7 +43,7 @@ def read_json(root, name):
 
 
 def render_rtm(requirements, tasks):
-    assignments = {}
+    assignments: dict[str, list[str]] = {}
     for task in tasks:
         for requirement in task["requirement_refs"]:
             assignments.setdefault(requirement, []).append(task["id"])
@@ -46,10 +68,54 @@ def render_rtm(requirements, tasks):
     return "\n".join(rows) + "\n"
 
 
+def check_tracks(tasks, graph):
+    components = {
+        "RG-DEV-TRACKS": ["RG-GATE-ARCH"],
+        "RG-DEV-LOCAL": ["RG-GATE-ARCH", "RG-EVAL-CW-JOURNEY"],
+        "RG-EVAL-PLATFORM": ["RG-GATE-ARCH"],
+        "RG-EVAL-RUNTIME": ["RG-GATE-ARCH"],
+    }
+    errors = []
+    by_id = {task["id"]: task for task in tasks}
+    for name, dependencies in components.items():
+        task = by_id.get(name, {})
+        if (
+            task.get("dependencies") != dependencies
+            or task.get("acceptance_stage") != "component"
+        ):
+            errors.append(f"component track differs at {name}")
+    release = {
+        "RG-P0-FOUNDATION": ["RG-GATE-IMPLEMENT"],
+        "RG-P0-ACCEPTANCE": ["RG-P0-EVALUATION", "RG-P0-SECURITY-REGRESSION"],
+        "RG-P0-RELEASE": ["RG-P0-ACCEPTANCE"],
+    }
+    for name, required in release.items():
+        task = by_id.get(name, {})
+        if task.get("phase") != "implementation" or task.get("dependencies") != required:
+            errors.append(f"production track differs at {name}")
+    local = {}
+    for name, task in by_id.items():
+        if (
+            name.startswith("RG-P0-")
+            and task["phase"] == "implementation"
+            and name not in {"RG-P0-ACCEPTANCE", "RG-P0-RELEASE"}
+        ):
+            local[name] = [
+                "RG-GATE-ARCH" if dep == "RG-GATE-IMPLEMENT" else dep
+                for dep in task["dependencies"]
+            ]
+        if task.get("engineering_dependencies") != local.get(name):
+            errors.append(f"engineering track differs at {name}")
+    if graph.get("engineering_dependencies") != local:
+        errors.append("engineering track mirror differs")
+    return errors
+
+
 def validate(root, inventory, backlog, graph, check_render=True):
     errors = []
     requirements = inventory["requirements"]
     tasks = backlog["tasks"]
+    errors.extend(check_tracks(tasks, graph))
     req_ids = [item["id"] for item in requirements]
     task_ids = [task["id"] for task in tasks]
     if len(req_ids) != len(set(req_ids)):
@@ -58,10 +124,15 @@ def validate(root, inventory, backlog, graph, check_render=True):
         errors.append("duplicate task ID")
     named = set()
     by_requirement = {item["id"]: item for item in requirements}
+    lines = (root / WORKSPACE_PRD).read_text(encoding="utf-8").splitlines()
+    errors.extend(check_workspace(requirements, lines))
     for source in ("PRD.md", "docs/requirements/resource-integration/PRD.md"):
         text = (root / source).read_text()
-        named.update(re.findall(r"^\| ((?:FR|RIH|SCN|WF|GOV)-\d+) \|", text, re.M))
-        for req_id, priority, statement in re.findall(r"^\| ((?:FR|RIH|SCN|WF|GOV)-\d+) \| (P[012]) \| (.*?) \|$", text, re.M):
+        pattern = r"^\| ((?:FR|RIH|SCN|WF|GOV)-\d+) \|"
+        named.update(re.findall(pattern, text, re.MULTILINE))
+        for req_id, priority, statement in re.findall(
+            pattern + r" (P[012]) \| (.*?) \|$", text, re.MULTILINE
+        ):
             record = by_requirement.get(req_id)
             if record and (record["priority"] != priority or record["requirement"] != statement):
                 errors.append(f"numbered requirement differs from PRD: {req_id}")
@@ -145,6 +216,12 @@ def validate(root, inventory, backlog, graph, check_render=True):
             missing = mandatory_gates - ancestors(task["id"])
             if missing:
                 errors.append(f'{task["id"]}: implementation missing mandatory gates {sorted(missing)}')
+    covered = ancestors("RG-P0-ACCEPTANCE")
+    for name in graph.get("engineering_dependencies", {}):
+        if name not in covered:
+            errors.append(f"acceptance skips {name}")
+        if name != "RG-P0-FOUNDATION" and "RG-P0-FOUNDATION" not in ancestors(name):
+            errors.append(f"{name} skips foundation")
     order = {node: index for index, node in enumerate(task_ids)}
     for node, deps in prerequisites.items():
         if any(dep in order and order[dep] >= order[node] for dep in deps):
@@ -164,9 +241,13 @@ def validate(root, inventory, backlog, graph, check_render=True):
     for name in REQUIRED_FILES:
         if not (root / name).is_file() or not (root / name).read_text().strip():
             errors.append(f"missing artifact: {name}")
-    if check_render and (root / "docs/traceability/RTM.md").is_file():
-        if (root / "docs/traceability/RTM.md").read_text() != render_rtm(requirements, tasks):
-            errors.append("RTM differs from canonical requirements/backlog")
+    matrix = root / "docs/traceability/RTM.md"
+    if (
+        check_render
+        and matrix.is_file()
+        and matrix.read_text() != render_rtm(requirements, tasks)
+    ):
+        errors.append("RTM differs from canonical requirements/backlog")
     return errors
 
 
@@ -196,6 +277,18 @@ def main():
         changed = copy.deepcopy(inventory)
         next(r for r in changed["requirements"] if r["id"] == "FR-01")["priority"] = "P1"
         cases.append(("priority downgrade", changed, backlog, graph, "differs from PRD"))
+        changed = copy.deepcopy(inventory)
+        review = next(r for r in changed["requirements"] if r["id"] == "CW-08")
+        review["requirement"] = "Skip live review"
+        cases.append(
+            (
+                "workspace review drift",
+                changed,
+                backlog,
+                graph,
+                "workspace register differs",
+            )
+        )
         changed = copy.deepcopy(backlog)
         changed["tasks"][0]["dependencies"] = [changed["tasks"][-1]["id"]]
         cases.append(("cycle", inventory, changed, graph, "cycle"))
