@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Repository search · Raggard</title>
+    <title>Local search · Raggard</title>
     <link rel="stylesheet" href="/workspace.css" />
     <script type="module" src="/workspace.mjs"></script>
   </head>
@@ -47,12 +47,12 @@
           <circle cx="15" cy="5" r="2" />
           <path d="M5 6v8m0 0c0-5 10-1 10-7" />
         </svg>
-        Git · Read-only
+        Local · Read-only
       </div>
-      <h1>Repository search</h1>
+      <h1>Local search</h1>
       <p>
-        Search one approved Git snapshot and check each match against the
-        original file. Your query stays on this device.
+        Search approved sources and check each match against the original file.
+        Your query stays on this device.
       </p>
       <form id="pair" autocomplete="off">
         <label for="code">One-time code</label>
@@ -72,6 +72,26 @@
           <button class="primary" id="connect">Connect</button>
         </div>
       </form>
+      <section id="sources" hidden aria-labelledby="sources-title">
+        <div class="actions">
+          <h2 id="sources-title">Sources</h2>
+          <button id="preview" type="button">Preview sources</button>
+          <button id="confirm" class="primary" type="button" hidden>
+            Index files
+          </button>
+          <button id="cancel" type="button" hidden>Cancel indexing</button>
+        </div>
+        <p id="revision"></p>
+        <ul id="roots"></ul>
+        <p id="summary" aria-live="polite"></p>
+        <progress id="progress" aria-label="Files indexed" hidden></progress>
+        <p id="skipped"></p>
+        <details id="files" hidden>
+          <summary>Review files</summary>
+          <p>Withdraw a file to exclude it for the rest of this session.</p>
+          <ul></ul>
+        </details>
+      </section>
       <form id="find" hidden autocomplete="off">
         <label for="query">Search by keyword</label>
         <div class="row">

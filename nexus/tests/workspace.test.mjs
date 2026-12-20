@@ -162,3 +162,182 @@ test("Leaving closes the session and cancels in-flight work", async (t) => {
   assert.equal($("#query").value, "");
   await settle();
 });
+
+const preview = {
+  revision: "current1",
+  active: "",
+  roots: [
+    { name: "book", kind: "git", version: "abc123" },
+    { name: "docs", kind: "folder", version: "abc777" },
+  ],
+  files: [
+    { id: "guide", root: 0, path: "docs/README.md", bytes: 11 },
+    { id: "notes", root: 1, path: "<img>/README.md", bytes: 21 },
+  ],
+  skipped: { binary: 1, private: 2 },
+  bytes: 32,
+  queued: 2,
+  indexed: 0,
+  failed: 0,
+  reused: 0,
+};
+const indexed = {
+  ...preview,
+  active: preview.revision,
+  queued: 0,
+  indexed: 2,
+  reused: 1,
+};
+const empty = {
+  revision: "",
+  active: "",
+  queued: 0,
+  indexed: 0,
+  failed: 0,
+  reused: 0,
+  bytes: 0,
+  files: [],
+  roots: [],
+  skipped: {},
+};
+async function sources(t) {
+  const pending = await setup(t);
+  await reply(pair(pending), { csrf: "nonce", expiresIn: 900, sources: true });
+  assert.equal($("#search").disabled, true);
+  assert.equal(document.activeElement, $("#preview"));
+  return pending;
+}
+async function showPreview(pending, data = preview) {
+  $("#preview").click();
+  await reply(request(pending, "preview", {}), data);
+}
+function confirm(pending, revision = preview.revision) {
+  $("#confirm").click();
+  return request(pending, "batch", { revision });
+}
+test("Preview counts and skipped reasons require confirmation before indexing multiple batches", async (t) => {
+  const pending = await sources(t);
+  await showPreview(pending);
+  assert.equal(pending.length, 0);
+  assert.equal($("#confirm").hidden, false);
+  assert.equal(document.activeElement, $("#confirm"));
+  assert.match($("#roots").textContent, /book.*abc123.*docs.*abc777/);
+  assert.match($("#summary").textContent, /32 bytes/);
+  assert.match($("#summary").textContent, /3 skipped/);
+  assert.match($("#sources").textContent, /binary/);
+  assert.match($("#files").textContent, /docs\/README.md/);
+  assert.match($("#files").textContent, /<img>\/README.md/);
+  assert.equal($("#files img"), null);
+  assert.match($("#files").textContent, /same name/i);
+  await reply(confirm(pending), { ...preview, indexed: 1, queued: 1 });
+  assert.match($("#summary").textContent, /1 queued/);
+  assert.equal($("#cancel").hidden, false);
+  assert.equal($("#search").disabled, true);
+  await reply(
+    request(pending, "batch", { revision: preview.revision }),
+    indexed,
+  );
+  assert.equal($("#search").disabled, false);
+  assert.equal(document.activeElement, $("#query"));
+  assert.match($("#summary").textContent, /1 reused/);
+  assert.match($("#revision").textContent, /current1/);
+  await reply(search(pending), { evidence: [{ ...row, kind: "folder" }] });
+  assert.match($("#results h2").textContent, /folder/i);
+  $("#results button").click();
+  await reply(request(pending, "citation", { id: row.id }), {
+    ...citation,
+    kind: "folder",
+  });
+  assert.match($("#citation").textContent, /version/i);
+  $("#files button[data-id=notes]").click();
+  assert.equal($("#results").textContent, "");
+  await reply(request(pending, "withdraw", { id: "notes" }), empty);
+  assert.equal($("#search").disabled, true);
+  assert.doesNotMatch($("#sources").textContent, /README.md/);
+  $("#close").click();
+  await reply(request(pending, "close", {}), {});
+  assert.equal($("#sources").hidden, true);
+});
+test("Cancel aborts a refresh and pending responses cannot replace the active revision", async (t) => {
+  const pending = await sources(t);
+  await showPreview(pending);
+  await reply(confirm(pending), indexed);
+  await showPreview(pending, {
+    ...preview,
+    revision: "current2",
+    active: "current1",
+  });
+  assert.match($("#revision").textContent, /current1/);
+  const req = confirm(pending, "current2");
+  assert.equal($("#search").disabled, true);
+  assert.equal($("#stop").hidden, true);
+  assert.equal(document.activeElement, $("#cancel"));
+  $("#cancel").click();
+  assert.ok(req.options.signal.aborted);
+  await reply(request(pending, "cancel", {}), indexed);
+  await reply(req, { ...indexed, active: "current2" });
+  assert.match($("#revision").textContent, /current1/);
+  assert.equal($("#search").disabled, false);
+  assert.match($("#status").textContent, /cancel/i);
+  await reply(search(pending), {}, 409);
+  assert.match($("#status").textContent, /preview/i);
+});
+test("Empty imports and incomplete batches invite retry without claiming coverage", async (t) => {
+  const pending = await sources(t);
+  await showPreview(pending, empty);
+  assert.equal($("#confirm").hidden, true);
+  assert.match($("#status").textContent, /no eligible/i);
+  await showPreview(pending);
+  await reply(confirm(pending), {}, 503);
+  assert.match($("#status").textContent, /incomplete/i);
+  assert.match($("#preview").textContent, /retry/i);
+  assert.equal($("#search").disabled, true);
+  await showPreview(pending);
+  await reply(confirm(pending), { ...preview, failed: 1, queued: 0 });
+  assert.match($("#status").textContent, /incomplete/i);
+  await showPreview(pending);
+  await reply(confirm(pending), indexed);
+  await reply(search(pending), { evidence: [{ ...row, kind: "git" }] });
+  assert.match($("#results h2").textContent, /Git/);
+  t.mock.timers.tick(900000);
+  assert.doesNotMatch(document.body.textContent, /README.md|book|abc777/);
+});
+
+test("Refresh failure reconciles failed counts and expiry interrupts requests", async (t) => {
+  const pending = await sources(t);
+  $("#find").requestSubmit();
+  assert.equal(pending.length, 0);
+  await showPreview(pending, { ...preview, files: [preview.files[0]] });
+  assert.doesNotMatch($("#files").textContent, /same name/i);
+  await reply(confirm(pending), {}, 409);
+  await reply(request(pending, "progress", {}), { ...preview, failed: 1 });
+  assert.match($("#status").textContent, /incomplete/i);
+  assert.match($("#summary").textContent, /1 failed/);
+  $("#preview").click();
+  request(pending, "preview", {}).reject(Error("broken"));
+  await settle();
+  assert.match($("#status").textContent, /incomplete/i);
+  assert.equal(document.activeElement, $("#preview"));
+  $("#preview").click();
+  const late = request(pending, "preview", {});
+  t.mock.timers.tick(900000);
+  assert.ok(late.options.signal.aborted);
+  await reply(late, preview);
+  assert.equal($("#sources").hidden, true);
+  assert.doesNotMatch(document.body.textContent, /README.md|book/);
+});
+test("Withdraw interrupts a query and cannot leak a late result", async (t) => {
+  const pending = await sources(t);
+  await showPreview(pending);
+  await reply(confirm(pending), indexed);
+  const late = search(pending);
+  $("#files button[data-id=guide]").click();
+  assert.ok(late.options.signal.aborted);
+  await reply(request(pending, "withdraw", { id: "guide" }), {
+    ...indexed,
+    files: [preview.files[1]],
+  });
+  await reply(late, { evidence: [row] });
+  assert.equal($("#results").textContent, "");
+  assert.equal($("#files button[data-id=guide]"), null);
+});

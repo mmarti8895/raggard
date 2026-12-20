@@ -63,6 +63,7 @@ p {
   max-width: 62ch;
 }
 form,
+#sources,
 article {
   background: white;
   border: 1px solid #dfdfec;
@@ -191,5 +192,103 @@ dd {
   dl {
     grid-template-columns: 1fr;
     gap: 5px;
+  }
+}
+
+#sources {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+main:has(#sources:not([hidden])) {
+  padding-block: 32px;
+}
+#sources h2 {
+  font-size: 19px;
+  color: inherit;
+  margin-right: auto;
+}
+.actions,
+#sources li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#sources p {
+  max-width: none;
+  margin-top: 8px;
+}
+#sources ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#sources li {
+  padding: 8px 0;
+}
+#roots:not(:empty) {
+  margin: 16px 0;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: #f4f2fc;
+}
+#roots strong,
+#files span {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+#roots span {
+  color: #5236a0;
+  font-weight: 600;
+}
+#roots code {
+  min-width: 0;
+  font-size: 12px;
+  color: #4f4c61;
+  flex-basis: 100%;
+}
+#sources progress {
+  width: 100%;
+  accent-color: #6137ce;
+}
+#sources #summary {
+  font-weight: 600;
+  color: #26203c;
+}
+#files {
+  margin-top: 12px;
+  border-top: 1px solid #deddeb;
+}
+#files summary {
+  cursor: pointer;
+  padding-top: 12px;
+  color: #5231ab;
+  font-weight: 600;
+}
+#files ul {
+  max-height: 260px;
+  overflow: auto;
+  padding: 6px;
+}
+#files button {
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #922247;
+}
+#files li + li {
+  border-top: 1px solid #eceaf5;
+}
+#query:disabled {
+  background: #f9f9fc;
+}
+#search:disabled {
+  cursor: default;
+}
+@media (max-width: 520px) {
+  .actions h2 {
+    flex-basis: 100%;
+  }
+  .actions button {
+    flex: 1 1 auto;
   }
 }
