@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawn, execFileSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { once } from "node:events";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
@@ -44,7 +44,7 @@ async function verify(path, inputs, onReady) {
   }
 }
 
-async function checkedGitEvidence(path) {
+async function checkedEvidence(path, mixed = false) {
   const { server, code } = createWorkspace(path);
   const checked = new Map();
   let browser;
@@ -62,7 +62,23 @@ async function checkedGitEvidence(path) {
     }, code);
     await page.click("#connect");
     await status("Connected");
-    for (const query of ["orchid", "zinnia"]) {
+    if (mixed) {
+      await page.click("#preview");
+      await page.click("#confirm");
+      await status("Index ready");
+    }
+    for (const key of mixed ? ["both", "kept"] : ["orchid", "zinnia"]) {
+      if (key === "kept") {
+        await page.click("#files summary");
+        await page
+          .getByRole("button", {
+            name: "Withdraw 2. notes / plan.md",
+            exact: true,
+          })
+          .click();
+        await status("File withdrawn");
+      }
+      const query = mixed ? "orchid" : key;
       await page.fill("#query", query);
       const search = page.waitForResponse(origin + "/workspace/search");
       await page.press("#query", "Enter");
@@ -85,7 +101,7 @@ async function checkedGitEvidence(path) {
         assert.deepEqual(
           await article.locator("#citation dd").allTextContents(),
           [
-            row.path,
+            mixed ? row.rootLabel + " / " + row.path : row.path,
             String(row.line),
             row.start_byte + "–" + row.end_byte + " (end excluded)",
             row.commit,
@@ -95,7 +111,7 @@ async function checkedGitEvidence(path) {
         rows.push(row);
         await page.click("#dismiss");
       }
-      checked.set(query, rows);
+      checked.set(key, rows);
     }
     await page.click("#close");
     await status("Session closed");
@@ -107,6 +123,53 @@ async function checkedGitEvidence(path) {
     ]);
     assert.equal(server.listening, false);
   }
+}
+
+async function verifyMixed() {
+  const base = mkdtempSync(join(dir, "mixed-"));
+  const repo = repository(base);
+  const original = "// Résumé.\r\nOrchid shipped.";
+  const pin = repo.commit(original);
+  const folder = join(base, "notes");
+  mkdirSync(folder);
+  const text = "Café.\r\nOrchid tested.";
+  writeFileSync(join(folder, "plan.md"), text);
+  const grant = join(base, "grant.json");
+  writeFileSync(
+    grant,
+    JSON.stringify({
+      roots: [
+        { kind: "git", root: repo.root, commit: pin.commit },
+        { kind: "folder", root: folder },
+      ],
+    }),
+  );
+  const checked = await checkedEvidence(grant, true);
+  assert.equal(checked.size, 2);
+  const path = join(base, "catalog.json");
+  const both = ["code", "plan"];
+  for (const [key, sources] of [
+    ["both", { code: pin, plan: "notes/plan.md" }],
+    ["kept", { code: pin }],
+  ]) {
+    writeFileSync(path, JSON.stringify({ principal: "reader", sources }));
+    const ids = Object.keys(sources);
+    const cases = [{ query: "orchid", source_ids: ids }];
+    if (key === "kept")
+      cases.push({ query: "orchid", source_ids: both, status: 404 });
+    await verify(path, {
+      ids,
+      cases,
+      pin,
+      original,
+      text,
+      mixedRows: checked.get(key),
+    });
+  }
+  console.log(
+    "Mixed Git and folder keyword citations agree before and after independent withdrawal at",
+    pin.commit,
+  );
 }
 
 async function verifyWorkspace() {
@@ -312,7 +375,7 @@ try {
     (s) => s.path === "docs/guide-20.md",
   ).id;
   assert.equal(target, all[20]);
-  const browserChecks = await checkedGitEvidence(indexed);
+  const browserChecks = await checkedEvidence(indexed);
   await verify(indexed, {
     browserChecks,
     pin: latest,
@@ -354,6 +417,7 @@ try {
     "Chromium agrees on the allowed Git citation and the excluded-only keyword at",
     latest.commit,
   );
+  await verifyMixed();
   if (process.argv.includes("--workspace")) await verifyWorkspace();
   if (process.argv.includes("--semantic")) {
     const path = "manual/guide.md";
@@ -410,6 +474,7 @@ async function compare({
   pin,
   ids,
   browserChecks,
+  mixedRows,
 }) {
   const requests = cases.map(
     ({
@@ -446,6 +511,30 @@ async function compare({
       assert.deepEqual(Object.keys(body), ["error"]);
       assert.doesNotMatch(body.error, /private detail|Traceback|checkout/);
     }
+    if (mixedRows) {
+      const direct = JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            "--input-type=module",
+            "-e",
+            `
+          import { openCatalog } from "./agents/query.mjs";
+          const catalog = openCatalog(process.argv[1]);
+          try {
+            const body = catalog.query(JSON.parse(process.argv[2]));
+            console.log(JSON.stringify({status: 200, body}));
+          } catch (e) {
+            console.log(JSON.stringify({status: e.status, body: {error: e.message}}));
+          }`,
+            path,
+            JSON.stringify(input),
+          ],
+          { encoding: "utf8", timeout: 5000 },
+        ),
+      );
+      assert.deepEqual(direct, { status, body });
+    }
     responses.push({ status, body });
     if (status !== 200) continue;
     const hybrid = input.mode === "hybrid" && !cases[index].fallback;
@@ -462,6 +551,53 @@ async function compare({
       continue;
     }
     assert.equal(body.status, "complete");
+    if (mixedRows) {
+      assert.deepEqual(
+        body.evidence.map((row) => row.source_id),
+        ids,
+      );
+      assert.equal(mixedRows.length, ids.length);
+      assert.equal(body.claims.length, ids.length);
+      assert.equal(body.answer, mixedRows.map((row) => row.text).join("\n"));
+      for (const [i, row] of mixedRows.entries()) {
+        const hit = body.evidence[i];
+        const git = hit.source_id === "code";
+        const source = git ? original : text;
+        assert.equal(row.kind, git ? "git" : "folder");
+        assert.equal(row.path, git ? pin.path : "plan.md");
+        assert.equal(row.rootLabel, git ? "1. checkout" : "2. notes");
+        if (git) {
+          assert.equal(row.commit, pin.commit);
+          assert.deepEqual(hit.git, { commit: pin.commit, path: pin.path });
+        } else {
+          assert.match(row.commit, /^[a-f0-9]{64}$/);
+          assert.equal(hit.git, undefined);
+        }
+        for (const k of [
+          "line",
+          "source_sha256",
+          "start_byte",
+          "end_byte",
+          "text",
+        ])
+          assert.equal(row[k], hit[k]);
+        assert.equal(hit.line, 2);
+        assert.equal(hit.text, source.split("\r\n")[1]);
+        assert.equal(
+          hit.source_sha256,
+          createHash("sha256").update(source).digest("hex"),
+        );
+        assert.equal(
+          Buffer.from(source).subarray(hit.start_byte, hit.end_byte).toString(),
+          hit.text,
+        );
+        assert.deepEqual(body.claims[i], {
+          text: hit.text,
+          evidence_ids: [hit.id],
+        });
+      }
+      continue;
+    }
     const support = cases[index].support;
     if (support) {
       const { target, commit, source } = support;
@@ -632,6 +768,6 @@ for request in json.load(sys.stdin):
     }
   }
   console.log(
-    `HTTP, MCP stdio and Python agree on ${requests.length} cases for ${cases.some((c) => c.mode) ? "repository search including hybrid mode" : "source selection and retrieval"}.`,
+    `HTTP, MCP stdio and Python agree on ${requests.length} ${requests.length === 1 ? "case" : "cases"} for ${cases.some((c) => c.mode) ? "repository search including hybrid mode" : "source selection and retrieval"}.`,
   );
 }
