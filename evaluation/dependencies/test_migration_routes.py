@@ -82,6 +82,22 @@ class MigrationRoutes(unittest.TestCase):
             },
         )
 
+    def test_workflow_selection_and_probe(self):
+        target = HISTORY / "workflow-54"
+        selection = (target / "wheels.json").read_text(encoding="utf8")
+        expected = self.closure("fastapi") | self.closure("langgraph")
+        self.assertCountEqual(
+            json.loads(selection).values(),
+            [self.history[name]["wheel_sha256"] for name in expected],
+        )
+        procedure = (target / "REPRODUCE.md").read_text(encoding="utf8")
+        for text in (
+            selection,
+            (HERE / "workflow_qualification/probe.py").read_text(encoding="utf8"),
+            (HISTORY / "mcp-48/REPRODUCE.md").read_text(encoding="utf8"),
+        ):
+            self.assertIn(hashlib.sha256(text.encode()).hexdigest(), procedure)
+
     def test_saved_rehearsal_matrix(self):
         matrix = (
             (HISTORY / "migration-53/routes.tsv")
