@@ -111,6 +111,14 @@
               }
             }
           },
+          "503": {
+            "description": "Required local embedding model unavailable.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          },
           "500": {
             "description": "Unexpected query failure.",
             "content": {
@@ -141,7 +149,17 @@
         "oneOf": [{ "required": ["source_ids"] }, { "required": ["scope"] }],
         "not": { "required": ["scope", "navigation"] },
         "dependentRequired": { "mode": ["scope"] },
+        "if": { "required": ["retrieval"] },
+        "then": {
+          "required": ["source_ids"],
+          "not": { "required": ["navigation"] }
+        },
         "properties": {
+          "retrieval": {
+            "type": "string",
+            "enum": ["lexical", "vector", "hybrid"],
+            "description": "Rank explicit file IDs only. Omit for the existing exact and navigation behavior. Vector and hybrid require RAGGARD_AGENT_SEMANTIC=1 on the agent server and verified local embeddings."
+          },
           "mode": {
             "type": "string",
             "const": "hybrid",
@@ -202,7 +220,7 @@
             "const": "nexus-eval/1"
           },
           "route": {
-            "enum": ["lexical", "code_navigation", "hybrid"]
+            "enum": ["lexical", "code_navigation", "hybrid", "vector"]
           },
           "status": {
             "enum": ["complete", "insufficient_evidence"]

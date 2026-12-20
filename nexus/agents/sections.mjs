@@ -69,6 +69,7 @@ export function searchFiles(
   load,
   paired = false,
   mode = "lexical",
+  project = citation,
 ) {
   const keywords = repositoryKeywords(query);
   if (mode === "vector") keywords.clear();
@@ -96,7 +97,7 @@ export function searchFiles(
     checked = new Map();
   const evidence = new Map();
   let characters = 0;
-  for (const { name, start } of hits) {
+  for (const { name, start, reason } of hits) {
     const { file, section } = sections.get(name);
     if (!checked.has(name)) {
       if (checked.size === defaultAnswers) continue;
@@ -125,7 +126,7 @@ export function searchFiles(
     if (evidence.has(key)) continue;
     evidence.set(
       key,
-      citation(file, sources.get(file), section.start + start, row.text),
+      project(file, sources.get(file), section.start + start, row.text, reason),
     );
     if (evidence.size === defaultAnswers) break;
   }

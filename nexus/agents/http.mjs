@@ -69,6 +69,8 @@ export function createQueryServer(query, token) {
       } catch (error) {
         if (error?.status === 404 || error?.status === 422)
           return fail(error.status, error.message);
+        if (error?.status === 503)
+          return fail(503, "Local embeddings unavailable.");
         fail(500, "Query failed.");
       }
     },

@@ -4,7 +4,7 @@ import { roles } from "./navigation.mjs";
 
 const protocolVersion = "2025-06-18";
 
-function contextQuery(sourceIds, repository) {
+function contextQuery(sourceIds, repository, semantic) {
   const tool = {
     name: "context_query",
     description:
@@ -31,6 +31,17 @@ function contextQuery(sourceIds, repository) {
         },
       },
     },
+  };
+  tool.description +=
+    " For ranked search with explicit source IDs, select a listed retrieval method instead of navigation. No browser grant applies.";
+  tool.inputSchema.properties.retrieval = {
+    type: "string",
+    enum: semantic ? ["lexical", "vector", "hybrid"] : ["lexical"],
+  };
+  tool.inputSchema.if = { required: ["retrieval"] };
+  tool.inputSchema.then = {
+    required: ["source_ids"],
+    not: { required: ["navigation"] },
   };
   if (repository) {
     tool.description +=
@@ -129,8 +140,13 @@ export async function serveStdio(
   output,
   current,
   repository,
+  semantic,
 ) {
-  const handle = session(query, contextQuery(sourceIds, repository), current);
+  const handle = session(
+    query,
+    contextQuery(sourceIds, repository, semantic),
+    current,
+  );
   const frame = Buffer.alloc(16 * 1024);
   let used = 0;
   for await (const chunk of input) {

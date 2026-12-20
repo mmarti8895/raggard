@@ -29,6 +29,7 @@ async function session(
   highWaterMark = 65536,
   current,
   repository,
+  semantic,
 ) {
   const replies = [];
   const output = new Writable({
@@ -46,6 +47,7 @@ async function session(
     output,
     current,
     repository,
+    semantic,
   );
   return replies;
 }
@@ -223,4 +225,24 @@ test("tool errors expose safe query failures only", async () => {
   for (const r of replies.slice(1)) assert.equal(r.result.isError, true);
   assert.equal(replies[1].result.content[0].text, "Select a source.");
   assert.doesNotMatch(JSON.stringify(replies), /private/);
+});
+
+test("agent retrieval discovery reflects the server's model opt-in", async () => {
+  const frames = Buffer.from(
+    [initialize, ready, request(1, "tools/list")].map(line).join(""),
+  );
+  for (const enabled of [false, true]) {
+    const schema = (
+      await session([frames], assert.fail, 65536, () => true, false, enabled)
+    )[1].result.tools[0].inputSchema;
+    assert.deepEqual(
+      schema.properties.retrieval.enum,
+      enabled ? ["lexical", "vector", "hybrid"] : ["lexical"],
+    );
+    assert.deepEqual(schema.if, { required: ["retrieval"] });
+    assert.deepEqual(schema.then, {
+      required: ["source_ids"],
+      not: { required: ["navigation"] },
+    });
+  }
 });
