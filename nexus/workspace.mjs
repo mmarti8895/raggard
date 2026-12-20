@@ -144,10 +144,14 @@ export function mount() {
       resetTurn();
       if (response?.status === 400)
         notice.textContent = "Use a plain question without sensitive text.";
-      else if (response?.status === 409)
-        notice.textContent =
+      else if (response?.status === 409) {
+        active?.abort();
+        active = null;
+        busy(false);
+        results.replaceChildren();
+        status.textContent = notice.textContent =
           "Source or session changed. Check the file and preview again.";
-      else {
+      } else {
         notice.textContent =
           "Workspace unavailable. Check the server and retry.";
         retry.hidden = false;
@@ -512,6 +516,7 @@ export function mount() {
     } else if (!response.ok && source) {
       incomplete();
     } else if (response.status === 409) {
+      resetTurn();
       status.textContent = "Check your sources, then preview again and retry.";
     } else if (response.status === 400)
       status.textContent = "Use plain keywords, up to 500 characters.";

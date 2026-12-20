@@ -658,6 +658,31 @@ test("Preview invalidation rejects late requests and switching models clears evi
   assert.equal($("#question").value, "");
   assert.equal($("#chat").hidden, true);
 });
+test("Chat conflicts clear search excerpts and cancel late citation responses", async (t) => {
+  const pending = await chat(t);
+  const late = await check(pending);
+  await reply(prepare(pending), {}, 409);
+  assert.equal($("#results").textContent, "");
+  assert.ok(late.options.signal.aborted);
+  await reply(late, citation);
+  assert.equal($("#citation"), null);
+  assert.match($("#status").textContent, /changed/i);
+  await reply(search(pending), { evidence: [] });
+  assert.match($("#status").textContent, /No matches/);
+});
+
+test("Search conflicts discard a prior chat disclosure and ignore late answers", async (t) => {
+  const pending = await chat(t);
+  await reply(prepare(pending), plan);
+  const late = ask(pending);
+  await reply(search(pending), {}, 409);
+  assert.equal($("#turn-request").textContent, "");
+  assert.ok(late.options.signal.aborted);
+  await reply(late, completed);
+  assert.equal($("#answer").textContent, "");
+  assert.equal($("#ask").hidden, true);
+});
+
 test("Revoked session clears simultaneous chat and search", async (t) => {
   const pending = await chat(t);
   const req = search(pending);
