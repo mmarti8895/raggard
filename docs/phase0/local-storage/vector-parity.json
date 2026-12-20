@@ -1,0 +1,216 @@
+{
+  "checks": [
+    "identifier",
+    "ops",
+    "unicode",
+    "synonym",
+    "two_sources",
+    "unknown",
+    "permitted",
+    "revoked",
+    "withdrawn",
+    "prior",
+    "updated",
+    "deleted"
+  ],
+  "child_sha256": "c9d887e46b414d83ec54fdfe85c2b1b8c2863027a9e3b772bd37b21e77eb66da",
+  "client": {
+    "implementation": "python",
+    "libpq": 160016,
+    "loaded_libpq": [
+      "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "langgraph-checkpoint": "4.3.2",
+      "langgraph-checkpoint-postgres": "3.1.3",
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    }
+  },
+  "cluster": [
+    [
+      "160016",
+      null,
+      "raggard_eval",
+      "postgres",
+      "/tmp/raggard-resume-02/pgdg16-namespace-index13-dev/data",
+      "55436",
+      "",
+      "off"
+    ]
+  ],
+  "manifest": "8ad57d44cdaadba3ef7ab432c5298fbeaafbe2d8b6b26e3b76409080a6bcd3aa",
+  "migration_statements": {
+    "001_projection.sql": 18,
+    "002_rank.sql": 5
+  },
+  "model": "potion-base-8M/bf8b056651a2c21b8d2565580b8569da283cab23/wordpiece-0.2.0-mean-v1",
+  "node": "notes",
+  "parity": {
+    "deleted": {
+      "allowed": [
+        "guide"
+      ],
+      "matches": []
+    },
+    "identifier": {
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "matches": [
+        {
+          "distance": 0.19492638111114502,
+          "evidence": "guide:3",
+          "locator": "5fb5acfd715c28612701680d3ebc5f4bc33f855d519501425c92592ef5e29c65:52:102",
+          "revision": "431038038057271942"
+        }
+      ]
+    },
+    "ops": {
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "matches": [
+        {
+          "distance": 0.16861439756240681,
+          "evidence": "guide:4",
+          "locator": "5fb5acfd715c28612701680d3ebc5f4bc33f855d519501425c92592ef5e29c65:103:153",
+          "revision": "431038038057271942"
+        }
+      ]
+    },
+    "permitted": {
+      "allowed": [
+        "guide",
+        "private"
+      ],
+      "matches": [
+        {
+          "distance": 0.31200021505355835,
+          "evidence": "private:2",
+          "locator": "fd699d96ea9327b7278de50d17be2a9bdecfb05519b6b0604e5156fa1d7f7091:21:57",
+          "revision": "1141268714728534651"
+        }
+      ]
+    },
+    "prior": {
+      "allowed": [
+        "guide",
+        "old"
+      ],
+      "matches": [
+        {
+          "distance": 0.20699340105056763,
+          "evidence": "old:1",
+          "locator": "c0749a21b92504e7382755df255a58f63ee0ddc1036699a9faf4ff8f021807f2:0:33",
+          "revision": "866742413888213070"
+        }
+      ]
+    },
+    "revoked": {
+      "allowed": [
+        "guide"
+      ],
+      "matches": []
+    },
+    "synonym": {
+      "allowed": [
+        "fleet",
+        "guide"
+      ],
+      "matches": [
+        {
+          "distance": 0.21971233008577273,
+          "evidence": "fleet:1",
+          "locator": "3b00940ae1ba04ad9569c3a51eae26440e92883e34bf826a6e370c6eb48d5c97:0:4",
+          "revision": "265722551418462282"
+        }
+      ]
+    },
+    "two_sources": {
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "matches": [
+        {
+          "distance": 0.1395849585533142,
+          "evidence": "guide:2",
+          "locator": "5fb5acfd715c28612701680d3ebc5f4bc33f855d519501425c92592ef5e29c65:22:51",
+          "revision": "431038038057271942"
+        },
+        {
+          "distance": 0.2754751443862915,
+          "evidence": "runbook:2",
+          "locator": "a3bbb9100a7e4db43cd8896f3189b462f4d4ac03a457cae956c2f71e76ac3932:13:57",
+          "revision": "737389195460863195"
+        }
+      ]
+    },
+    "unicode": {
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "matches": [
+        {
+          "distance": 0.282808780670166,
+          "evidence": "runbook:2",
+          "locator": "a3bbb9100a7e4db43cd8896f3189b462f4d4ac03a457cae956c2f71e76ac3932:13:57",
+          "revision": "737389195460863195"
+        }
+      ]
+    },
+    "unknown": {
+      "allowed": [
+        "guide",
+        "runbook"
+      ],
+      "matches": []
+    },
+    "updated": {
+      "allowed": [
+        "guide",
+        "new"
+      ],
+      "matches": [
+        {
+          "distance": 0.23507757395968143,
+          "evidence": "new:1",
+          "locator": "15ff8a08077e54627ead32821ba32d501b2f3d86e2e500c9095b5564d2a279b8:0:36",
+          "revision": "99071085059237190"
+        }
+      ]
+    },
+    "withdrawn": {
+      "allowed": [],
+      "matches": []
+    }
+  },
+  "preflights": [
+    "driver-pre",
+    "ns-pre",
+    "index-pre"
+  ],
+  "reader": "tester",
+  "sql_sha256": {
+    "001_projection.sql": "fcaaea6743e00153566e9b95e98c37d5422400c7d889839f6abff83eb61316c0",
+    "002_rank.sql": "b80038d24e4a1586b4ba37a1740db3830d0999932221322168a34416b6ec2084",
+    "002_rollback.sql": "0c63f54f5990d552d80aac0df2c0500c9e7d48a2dc6ee886fcb3710eb8af8aac",
+    "matches.sql": "31e658193b99e9cc9b110dbb7624059547c549b4f47745c66809dc9a7edef9c6",
+    "refresh.sql": "d14ebb6ef5126738a5ada0eb3ee3054ef88457efdaa786d95fe4bc8f4cfb0597",
+    "revoke.sql": "9bc8dcb71080d6287e2d3b65f404b6a1862df5ff93c05c65c04c73c88ee253f5"
+  },
+  "stops": [
+    "reaped"
+  ],
+  "tenant": "dev",
+  "vector": {
+    "device": 87,
+    "inode": 4426,
+    "path": "/tmp/raggard-pg-index-13/runtime-prefix/usr/lib/postgresql/16/lib/vector.so",
+    "sha256": "2662baf4d36ea56132b6305e3e69ac9877cf0fc1f750c72ba9bea181b53861dd"
+  }
+}

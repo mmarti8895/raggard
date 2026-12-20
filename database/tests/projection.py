@@ -21,7 +21,7 @@ for which, bound in [
     (resource.RLIMIT_CORE, 0),
 ]:
     resource.setrlimit(which, (bound, bound))
-scripts = json.load(sys.stdin)
+scripts, corpus = json.load(sys.stdin)
 index = runpy.run_path(
     str(Path("evaluation/dependencies/postgres_controls/index.py").resolve())
 )
@@ -146,6 +146,132 @@ def insert(c, tenant, node, version, text, i):
         "INSERT INTO rg.evidence (tenant_id,node_id,source_id,revision,locator,excerpt,embedding) VALUES (%s,%s,'guide',%s,'docs/test.md#L1',%s,%s)",
         (tenant, node, version, text, vector(i)),
     )
+
+
+def compare(admin, reader, batch):
+    import base64
+    import struct
+
+    catalog = {}
+    for source_id, source in batch["sources"].items():
+        raw = source["text"].encode()
+        digest = hashlib.sha256(raw).hexdigest()
+        assert digest == source["sha256"]
+        # Local projection revisions are positive integers. Keep the full
+        # content identity and raw byte span in the evidence locator.
+        revision = int(digest[:15], 16)
+        start = 0
+        for line, (text, packed) in enumerate(
+            zip(raw.split(b"\n"), source["vectors"], strict=True), 1
+        ):
+            end = start + len(text)
+            locator = f"{digest}:{start}:{end}"
+            embedding = struct.unpack("<256f", base64.b64decode(packed, validate=True))
+            admin.execute(
+                "INSERT INTO rg.evidence VALUES ('dev','notes',%s,%s,%s,%s,%s)",
+                (
+                    source_id,
+                    revision,
+                    locator,
+                    text.decode(),
+                    json.dumps(embedding, allow_nan=False),
+                ),
+            )
+            catalog[source_id, line] = (revision, locator, text)
+            start = end + 1
+
+    observed = {}
+    for item in batch["cases"]:
+        allowed = set(item["allowed"])
+        with admin.transaction():
+            active = dict(
+                admin.execute(
+                    "SELECT source_id, epoch FROM rg.access WHERE tenant_id='dev' AND node_id='notes' AND principal='tester' AND NOT revoked"
+                ).fetchall()
+            )
+            for source_id in active.keys() - allowed:
+                assert (
+                    admin.execute(
+                        scripts["revoke.sql"],
+                        ("dev", "notes", source_id, "tester", active[source_id]),
+                    ).rowcount
+                    == 1
+                )
+            for source_id in allowed - active.keys():
+                admin.execute(
+                    """INSERT INTO rg.access VALUES ('dev','notes',%s,'tester',%s,1,now(),now()+interval '10 minutes',false)
+                    ON CONFLICT (tenant_id,node_id,source_id,principal)
+                    DO UPDATE SET revoked=false, epoch=rg.access.epoch+1""",
+                    (source_id, catalog[source_id, 1][0]),
+                )
+        with reader.transaction():
+            scope(reader, "dev", "notes")
+            assert {
+                row[0]
+                for row in reader.execute("SELECT DISTINCT source_id FROM rg.evidence")
+            } == allowed
+            rows = reader.execute(
+                scripts["matches.sql"],
+                ("dev", "notes", json.dumps(item["encoding"], allow_nan=False)),
+            ).fetchall()
+        reports = []
+        assert len(rows) == len(item["local"]), (
+            item["id"],
+            len(rows),
+            len(item["local"]),
+        )
+        for (source_id, revision, locator, text, digest, distance), hit in zip(
+            rows, item["local"], strict=True
+        ):
+            assert source_id == hit["source_id"] and source_id in allowed
+            assert hit["kind"] == batch["sources"][source_id]["kind"]
+            assert hit["git"] == {
+                "commit": hit["source_sha256"],
+                "path": source_id + ".md",
+            }
+            assert (revision, locator, text.encode()) == catalog[source_id, hit["line"]]
+            assert (
+                locator
+                == f"{hit['source_sha256']}:{hit['start_byte']}:{hit['end_byte']}"
+            )
+            assert (
+                text == hit["text"]
+                and hashlib.sha256(text.encode()).hexdigest() == digest
+            )
+            reports.append(
+                {
+                    "evidence": f"{source_id}:{hit['line']}",
+                    "locator": locator,
+                    "revision": str(revision),
+                    "distance": distance,
+                }
+            )
+        assert [x["evidence"] for x in reports] == item["expected"]
+        observed[item["id"]] = {"allowed": sorted(allowed), "matches": reports}
+        result["checks"].append(item["id"])
+    return observed
+
+
+if corpus is not None:
+    with server() as binding, connect() as admin:
+        admin.execute(
+            "CREATE ROLE rg_reader NOLOGIN; CREATE ROLE tester LOGIN IN ROLE rg_reader"
+        )
+        migrate(admin)
+        with connect("tester") as reader:
+            result["parity"] = compare(admin, reader, corpus)
+            result["vector"] = index["backend_identity"](
+                proof, ns, binding, reader.info.backend_pid
+            )["vector_identity"]
+        result.update(
+            manifest=corpus["pin"],
+            model=corpus["model"],
+            tenant="dev",
+            node="notes",
+            reader="tester",
+        )
+    print(json.dumps(result))
+    sys.exit(0)
 
 
 with server() as binding, connect() as admin:

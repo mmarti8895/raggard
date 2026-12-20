@@ -36,3 +36,23 @@ uvx --offline --python 3.13 mypy==1.18.2 --platform linux --python-version 3.12 
 ```
 
 Limits include synthetic vectors and policy, privileged migration and fixture writes, no end-user access, no durable service and no timed disaster recovery drill. Full database, dependency, authentication, audit and release acceptance remain separate.
+
+## Compare pgvector and the local workspace
+
+This is one integration check for task 1.4. It requires the same lab, Node 24, the locked Nexus packages and the locally staged [Potion model](../../../nexus/agents/potion.mjs). The [comparison](../../../database/tests/corpus.mjs) verifies the [synthetic manifest](../../../eval/manifests/development.json) and uses only those source bytes. The encoder validates its local assets. No model or package download is part of the test.
+
+```powershell
+pwsh -NoProfile -File database/tests/verify.ps1 -CompareVectors
+```
+
+The Node process builds the workspace indexes and runs vector search. The bounded test passes actual 256-dimensional passage and query embeddings to an isolated PostgreSQL cluster. The synthetic login `tester` has read access to only the active grants for tenant `dev` and node `notes`. This is the same lab-only socket trust boundary as above. The operator changes grants between cases while retaining the stored evidence. Each read checks the complete visible source set before comparing ranked results with local citations and expected labels.
+
+On 20 December 2026, base `bcce8c5`, the initial identifier query returned three rows in PostgreSQL and one in Nexus. The [matching query](../../../database/matches.sql) now uses the same three-result cap and 0.5 cosine floor. All 12 [case results](vector-parity.json) agreed, with nine byte-checked excerpts. The question “Orchid basalt queue drains” returned guide line 2 then runbook line 2. The query `ZINC482` returned private line 2 while permitted and nothing after revocation or withdrawal. The Unicode source verified bytes 13 through 56 inclusive. All results matched source hash, locator, excerpt hash and order. Each receipt revision is a decimal string to preserve integer precision.
+
+The fixture uses one section per file, one passage per line, a numeric revision derived from the first 15 hexadecimal digits of each source hash and the full hash in its locator. These revision numbers are test labels only. Production versioning needs authoritative ordered revisions. SQL breaks ties by source and locator and keeps repeated excerpts. Nexus preserves source order on ties and deduplicates text. This corpus does not establish equivalence for ties, duplicates, threshold rounding or arbitrary documents. No live browser, API, model answer or release acceptance is implied by the comparison.
+
+The original recovery path passed all seven groups again with the updated test harness. All three server starts across both commands stopped and reaped. The original [receipt](receipt.json) retains the prior harness identity. The [comparison receipt](vector-parity.json) records the shared updated child digest. Both commands together exercised all 27 top-level SQL statements, including the added match query. Ruff, Linux-targeted mypy and Prettier checks passed. Node 24.14.0 reported 100% lines, branches and functions for the new corpus test driver with this command. It emits synthetic vectors, so only the summary is displayed.
+
+```powershell
+node --test --experimental-test-coverage --test-coverage-include='database/tests/corpus.mjs' --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-branches=100 database/tests/corpus.mjs | Select-Object -Last 11
+```
