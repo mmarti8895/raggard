@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## Parallel Phase 0 work
+
+Codex owns RG-DEV-TRACKS, RG-DEV-LOCAL, RG-EVAL-PLATFORM and RG-EVAL-RUNTIME in separate worktrees. See the [scope and evidence register](../docs/phase0/execution/parallel-tracks.md). Production approval remains closed.
+
 ## December 20, 2026. Paused workflow transfer
 
 [rg-p0-deps](../openspec/changes/rg-p0-deps/tasks.md) remains at **7/17**. New partial evidence for 4.2 is in the [decision trail](../docs/phase0/execution/qualification-55-57.tsv). Preserve all three observations and the previous 38-wheel proof. The extra three wheels came from the existing locked evaluation cache.
