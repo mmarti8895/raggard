@@ -42,6 +42,34 @@ A **catalog** is a list of files a client may read. The example uses [a small ca
 
 For Python coverage and browser tests, follow the [Nexus verification steps](nexus/README.md#verify) to install the coverage tool and the Chromium build expected by Playwright.
 
+### Search a folder or a whole Git checkout
+
+With Node 24+, Git and the [locked packages](nexus/README.md#verify), open a private PowerShell terminal at the project root. A **grant** is a private file that tells Raggard which directories it may read. Review their contents first. Preview reads files to check eligibility, even before you choose to index them.
+
+Try this example with the project's agent code.
+
+```powershell
+$folder = (Resolve-Path .\nexus\agents).Path
+$grant = Join-Path $env:TEMP ("raggard-" + [guid]::NewGuid() + ".json")
+$config = @{roots = @(@{kind = 'folder'; root = $folder})}
+[IO.File]::WriteAllText($grant, ($config | ConvertTo-Json -Depth 4))
+node nexus/connect.mjs $grant
+```
+
+Open the printed local address in Chromium and enter the one-time code from the terminal. Choose **Preview sources**, expand **Review files**, then choose **Index files**. Search for `remainingBytes` and choose **Check citation** to see the exact lines in `sources.mjs`. Search runs locally without a model.
+
+To include a small Git checkout alongside the folder, replace the `$config` line above with the following, using a trusted checkout outside this project. For Git alone use `$config = @{roots = @($git)}` instead.
+
+```powershell
+$repo = (Resolve-Path 'C:\path\to\approved-checkout' -ErrorAction Stop).Path
+$pin = git -C $repo rev-parse --verify HEAD
+if ($LASTEXITCODE -ne 0) { throw 'Select a local checkout with a commit.' }
+$git = @{kind = 'git'; root = $repo; commit = $pin}
+$config = @{roots = @($git, @{kind = 'folder'; root = $folder})}
+```
+
+Git uses the saved commit. Folder edits appear after **Refresh preview** and **Index files**. **Withdraw** removes a file for this session. **Close session** clears the in-memory index. Stop the launcher with Ctrl+C and remove the temporary grant with `Remove-Item -LiteralPath $grant`. Read [limits and recovery](nexus/README.md#source-grants) before using a larger project.
+
 ### Search a Git snapshot in the browser
 
 With the [Nexus dependencies](nexus/README.md#verify) installed, open a private PowerShell terminal in the repository root. Preview a single file. Review the committed text for sensitive material before granting access.

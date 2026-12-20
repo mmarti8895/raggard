@@ -3522,14 +3522,16 @@
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser",
-        "npm --prefix nexus run parity"
+        "npm --prefix nexus run parity",
+        "cd nexus && node tests/bridge-browser.mjs",
+        "cd nexus && node tests/sources-browser.mjs --timings"
       ],
-      "verification_status": "Bridge verified. The owner approved local connectors, API and index on December 19, 2026. Verification in progress.",
+      "verification_status": "Approved December 19. At b32d365 all three local scenarios, 184 tests, 43 parity cases and three viewport reviews passed. See verification.md for limits.",
       "specialization": "data_engineer",
       "completion_evidence": [
         "openspec/changes/nexus-cw-sources/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "in_progress",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3545,11 +3547,27 @@
         "nexus/workspace-openapi.json",
         "nexus/agents/folder.mjs",
         "nexus/tests/folder.test.mjs",
+        "nexus/agents/sections.mjs",
+        "nexus/agents/sources.mjs",
+        "nexus/connect.mjs",
+        "nexus/engine.mjs",
+        "nexus/source-worker.mjs",
+        "nexus/workspace.css",
+        "nexus/workspace.html",
+        "nexus/workspace.mjs",
+        "nexus/tests/sections.test.mjs",
+        "nexus/tests/source-fixture.mjs",
+        "nexus/tests/sources-browser.mjs",
+        "nexus/tests/sources.test.mjs",
+        "nexus/tests/workspace.test.mjs",
         "openspec/changes/nexus-cw-sources/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-SOURCES"
+      "full_requirement_verification_owner": "RG-CW-SOURCES",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-sources/verification.md for implementation and browser review b32d365"
+      ]
     },
     {
       "id": "RG-EVAL-CW-MODELS",

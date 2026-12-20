@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Local checkout and folder search
+
+[RG-EVAL-CW-SOURCES](../../openspec/changes/nexus-cw-sources/verification.md) adds CW-01, CW-04, CW-06 and CW-08 component evidence on b32d365. A pinned 150-file Git tree and separate folder passed last-batch and final-line citations, withdrawal, cancellation, version drift and recovery in Chromium. This is a local, single-session keyword index. Generation and full production acceptance remain separate.
+
 ## Connected repository workspace
 
 [RG-EVAL-CW-BRIDGE](../../openspec/changes/nexus-cw-bridge/verification.md) verifies local CW-04, CW-06 and CW-08 controls on a single approved Git snapshot. The browser can check a citation without agent credentials. Expiry, withdrawal, close, interruption, keyboard and pointer recovery passed on the recorded Chromium fixture. Full policy, retrieval, provider and journey acceptance remain with the RTM owners.

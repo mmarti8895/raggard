@@ -1,5 +1,21 @@
 # Raggard Nexus
 
+## Source grants
+
+The [PowerShell example](../README.md#search-a-folder-or-a-whole-git-checkout) uses `node nexus/connect.mjs <grant.json>`. Use a trusted single-user machine and a private, unlogged terminal. Store the UTF-8 JSON grant outside the sources. The server accepts one or two non-overlapping absolute local directories. Each entry has exactly `kind` and `root`, plus a full lowercase 40- or 64-digit commit for Git. This Unix example grants two reviewed directories.
+
+```json
+{"roots":[{"kind":"folder","root":"/home/operator/notes"},{"kind":"folder","root":"/home/operator/manuals"}]}
+```
+
+- **Preview** reads the approved trees and shows eligible relative paths, bytes and counts by exclusion reason. It applies nested `.gitignore` rules and skips links, generated paths, hidden files, unreadable items, binaries and content matching private-data patterns. Review sensitive content yourself. Filters can miss secrets. Use only reviewed UTF-8 Markdown, text, JavaScript (.js, .mjs, .cjs) and Python files.
+- **Index files** checks the preview again in batches of 128. A complete revision replaces the prior index in memory. Search ranks sections across batches and verifies the winning sources before delivery. The folder version identifies the eligible snapshot. A Git commit ignores working-tree changes. Restart with a new pin to read a different commit.
+- **Refresh preview** removes access to files found changed or gone. **Cancel** discards the draft. The old revision can still search remaining unchanged files. **Withdraw** immediately drops a file and invalidates citations for the session. Close or stop the process to revoke the whole grant. Replacing the grant or root ends access on the next check. Previously delivered text cannot be recalled.
+- **Retry preview** after an interrupted batch or a file change. If indexing stays incomplete, narrow the roots. Each root allows 2,048 entries (including directories for folders), 8 MiB of candidates and ignore rules, and 100,000 UTF-16 units per file. Preview and individual batches have nine seconds each. The serialized index is capped at 16 MiB per revision. Process memory also includes working data and any active revision. Search has five seconds, 500 query units, up to three excerpts and 100,000 units of winning files combined. A file with over 1,000 passages can be searched in sections.
+- The [same local API](workspace-openapi.json) and session rules below apply. Pairing and the session each expire after 15 minutes. The grant remains on disk until removed. No keyword sidecar is required for this mode.
+
+From `nexus`, run `node tests/sources-browser.mjs --timings` with Playwright Chromium to reproduce [the live review](../openspec/changes/nexus-cw-sources/verification.md). It uses a disposable checkout and folder, a file lock on Windows or mode bits on Unix (run unprivileged), and writes captures to `screenshots/sources`.
+
 ## Connected workspace
 
 Follow the [PowerShell walkthrough](../README.md#search-a-git-snapshot-in-the-browser) or run `node nexus/connect.mjs <catalog>` with one reviewed, indexed Git snapshot. Use a trusted single-user machine, an interactive terminal without logging and a private local directory. Never paste an agent token. The static UI and agent service keep their own launch commands.

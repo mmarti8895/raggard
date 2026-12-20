@@ -2,7 +2,7 @@
 
 Start with one README. Import it, ask about a command and follow the answer to its source. Keep that path working with the network off. Add a second path for approved repositories and folders, then join it with real local model chat.
 
-**Current checkpoint.** L1 through L5 and L8 passed local verification. See the [connected workspace evidence](../../../openspec/changes/nexus-cw-bridge/verification.md). L6 and L7 require separate decisions on local connectors and model selection. L9 and L10 still depend on them. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
+**Current checkpoint.** L1 through L6 and L8 passed local verification. See the [source review](../../../openspec/changes/nexus-cw-sources/verification.md) and [launch instructions](../../../README.md#search-a-folder-or-a-whole-git-checkout). L7 needs approval of the specific generator and adapter. L9 and L10 depend on it. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
 
 ## How to read this
 
@@ -33,15 +33,15 @@ L1 is the first user-visible fix. L2, L3 and L4 can start independently on fixtu
 
 ```powershell
 python -I -B scripts/sandbox.py
-openspec status --change nexus-cw-sources --json
-openspec instructions apply --change nexus-cw-sources --json
+openspec status --change nexus-cw-models --json
+openspec instructions apply --change nexus-cw-models --json
 ```
 
-For example, after approval of the L6 connector and index scope, paste this into Codex.
+For example, after approval of the L7 runtime, model, license, downloads and adapter, paste this into Codex.
 
 ```text
-$poteto-mode $openspec-apply-change nexus-cw-sources
-Follow the local workspace roadmap. Verify preview, withdrawal and scoped search
+$poteto-mode $openspec-apply-change nexus-cw-models
+Follow the local workspace roadmap. Verify a synthetic prompt, disconnect and offline search
 on the actual connected launcher. Record evidence before checking off each task.
 Keep production gates closed.
 ```
@@ -149,10 +149,10 @@ Save sanitized captures under the change's evidence directory. Prefix each filen
 
 **Depends on** [L5](#bridge). [RG-EVAL-CW-SOURCES](../../../openspec/changes/nexus-cw-sources/design.md) covers CW-01, CW-04, CW-06, CW-08.
 
-- [ ] Follow the [file scope](../../../openspec/changes/nexus-cw-sources/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-sources/tasks.md). Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation.
-- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-sources/specs/nexus-cw-sources/spec.md). Counts reconcile, every exclusion has a safe reason and a unique term in the last eligible file of each fixture opens at the correct version and line.
-- [ ] **Live.** Use a temporary real Git checkout and a separate folder. Search the last file, inspect its location, change and withdraw files and reopen a saved citation with the model off.
-- [ ] **Performance and review.** Measure confirmation to last eligible file searchable. Complete the [review checklist](#review).
+- [x] Follow the [file scope](../../../openspec/changes/nexus-cw-sources/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-sources/tasks.md). Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation.
+- [x] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-sources/specs/nexus-cw-sources/spec.md). Counts reconcile, every exclusion has a safe reason and a unique term in the last eligible file of each fixture opens at the correct version and line.
+- [x] **Live.** Use a temporary real Git checkout and a separate folder. Search the last file, inspect its location, change and withdraw files and reopen a saved citation with the model off.
+- [x] **Performance and review.** Measure confirmation to last eligible file searchable. Complete the [review checklist](#review).
 
 <a id="models"></a>
 
