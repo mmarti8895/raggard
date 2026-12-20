@@ -271,3 +271,89 @@ test("deny a folder result changed after lookup and an ignore change before cita
   change = () => put("a.md", "new");
   await post("search", { query: "original" }, 409);
 });
+
+const model = "qwen2.5-0.5b-instruct-q4_k_m";
+const mockCompletion = (content = "Original note.") => ({
+  choices: [{ message: { role: "assistant", content } }],
+  usage: { prompt_tokens: 100, completion_tokens: 4, total_tokens: 104 },
+});
+async function chat(t, respond = async () => mockCompletion()) {
+  const requests = [];
+  const fixture = await session(t, {
+    generatorPort: "18181",
+    async complete(_, signal, messages, authorize) {
+      await authorize();
+      requests.push(messages);
+      return respond(signal);
+    },
+  });
+  const { post, build } = fixture;
+  await post("model", { model, version: 1 });
+  const { files } = await build();
+  const file = (path) => files.find((f) => f.path === path).id;
+  const preview = (question = "Original", path = "a.md", status = 200) =>
+    post("chat/preview", { question, version: 1, files: [file(path)] }, status);
+  return { ...fixture, requests, preview, file };
+}
+test("preview, ask and follow up in one session with a checked citation", async (t) => {
+  const { post, preview, requests } = await chat(t);
+  const plan = await preview();
+  assert.equal(plan.status, "ready");
+  assert.equal(requests.length, 0);
+  const { turn } = plan;
+  const result = await post("chat/ask", { turn });
+  assert.deepEqual(requests, [JSON.parse(plan.request)]);
+  assert.equal(result.status, "answered");
+  assert.equal(result.usage.total, 104);
+  const { line, path } = await post("chat/citation", {
+    turn,
+    id: result.citations[0],
+  });
+  assert.equal(line, 1);
+  assert.equal(path, "a.md");
+  await post("chat/ask", { turn }, 409);
+  assert.match((await preview("note")).request, /Original/);
+});
+test("withdrawing the file aborts the turn, its links and remembered text", async (t) => {
+  const started = Promise.withResolvers();
+  const { post, preview, file } = await chat(t, async (signal) => {
+    started.resolve();
+    await once(signal, "abort");
+    return mockCompletion();
+  });
+  const { turn } = await preview();
+  const pending = post("chat/ask", { turn }, 409);
+  await started.promise;
+  await post("withdraw", { id: file("a.md") });
+  await pending;
+  await post("chat/citation", { turn, id: "1" }, 409);
+  assert.doesNotMatch(
+    (await preview("deletebefore", "b.md")).request,
+    /Original/,
+  );
+});
+test("stop discards late output and retry without the model keeps extracts", async (t) => {
+  const started = Promise.withResolvers();
+  let calls = 0;
+  const { post, preview } = await chat(t, async (signal) => {
+    if (++calls > 1) throw Error("offline");
+    started.resolve();
+    await once(signal, "abort");
+    return mockCompletion();
+  });
+  const { turn } = await preview();
+  const pending = post("chat/ask", { turn }, 409);
+  await started.promise;
+  await post("chat/stop", { turn });
+  await pending;
+  const retry = await preview();
+  assert.equal(
+    (await post("chat/ask", { turn: retry.turn })).status,
+    "offline",
+  );
+  assert.equal(
+    (await post("chat/citation", { turn: retry.turn, id: "1" })).text,
+    "Original note.",
+  );
+  assert.equal(calls, 2);
+});

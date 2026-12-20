@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. RG-EVAL-CW-CHAT
+
+Started at ff9fc07 after verified import, retrieval, budget and model tasks. Owner approval covers local Qwen and the session-only chat API. Codex owns integration and source authorization. Separate worktrees cover the UI, turn planning and live probe. Keep the offline tab separate. Verify disclosure, revocation, budget, citation checks, explicit retry and offline recovery.
+
 ## December 19, 2026. Resume after local model verification
 
 [RG-EVAL-CW-MODELS](../openspec/changes/nexus-cw-models/verification.md) passed all four tasks at e8ea143. Local progress is 32/40. The owner separately approved RG-EVAL-CW-CHAT for a fresh import, evidence links, bounded session history, Stop and Retry using only local Qwen. No hosted requests, persistent chat storage or production acceptance. The independent journey review remains downstream.

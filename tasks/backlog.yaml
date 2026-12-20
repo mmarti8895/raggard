@@ -3724,12 +3724,12 @@
         "npm --prefix nexus run browser",
         "npm --prefix nexus run parity"
       ],
-      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "verification_status": "Approved session-only local Qwen chat and API. Verification in progress.",
       "specialization": "frontend",
       "completion_evidence": [
         "openspec/changes/nexus-cw-chat/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "blocked",
+      "status": "in_progress",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
