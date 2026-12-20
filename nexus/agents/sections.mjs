@@ -63,14 +63,20 @@ function citation(file, source, start, text) {
   };
 }
 
-export function searchFiles(
+export function searchFiles(...args) {
+  return rankedFiles(...args).evidence;
+}
+
+export function rankedFiles(
   files,
   query,
   load,
   paired = false,
   mode = "lexical",
   project = citation,
+  encode,
 ) {
+  let fallback = false;
   const keywords = repositoryKeywords(query);
   if (mode === "vector") keywords.clear();
   else if (mode !== "lexical" && mode !== "hybrid")
@@ -87,7 +93,9 @@ export function searchFiles(
       }
     }
     // Unencodable queries keep keyword hits only when the mode permits them.
-    const fuse = mode === "lexical" ? undefined : openVectors(index)(query);
+    const fuse =
+      mode === "lexical" ? undefined : openVectors(index, encode)(query);
+    if (mode === "hybrid" && !fuse) fallback = true;
     return rankRepository(index.keys(), index, keywords, fuse, limit);
   }
   const hits = paired
@@ -130,5 +138,5 @@ export function searchFiles(
     );
     if (evidence.size === defaultAnswers) break;
   }
-  return [...evidence.values()];
+  return { evidence: [...evidence.values()], fallback };
 }

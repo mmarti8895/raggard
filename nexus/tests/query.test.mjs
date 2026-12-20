@@ -296,10 +296,18 @@ test("agent retrieval requires a fresh, explicit file grant and separate model c
   });
   const encode = (text) => {
     const v = new Float32Array(256);
-    v[/automobile|car/i.test(text) ? 0 : 1] = 1;
+    if (text !== "unknown") v[/automobile|car/i.test(text) ? 0 : 1] = 1;
     return v;
   };
   const model = t.mock.method(potion, "load", () => encode);
+  const fallback = query({
+    ...semantic,
+    query: "unknown",
+    retrieval: "hybrid",
+  });
+  assert.equal(fallback.route, "lexical");
+  assert.match(fallback.warnings[0], /keyword search/);
+  assert.equal(model.mock.callCount(), 1);
   for (const retrieval of ["vector", "hybrid"]) {
     const out = query({ ...semantic, retrieval });
     assert.equal(out.route, retrieval);

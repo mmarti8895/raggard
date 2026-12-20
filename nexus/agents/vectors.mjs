@@ -52,12 +52,12 @@ export function reusable(record, semantic) {
   }
 }
 
-export function openVectors(index) {
+export function openVectors(index, verifiedEncoder) {
   const bySource = new Map();
   for (const [name, record] of index) bySource.set(name, vectors(record));
   if (![...bySource.values()].some((rows) => rows.values().some(Boolean)))
     throw Error("No usable passage embeddings.");
-  const encode = potion.load();
+  const encode = verifiedEncoder ?? potion.load();
   return (text) => {
     const query = encode(text);
     if (!query.some(Boolean)) return undefined;

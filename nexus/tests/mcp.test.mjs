@@ -214,14 +214,19 @@ test("tool errors expose safe query failures only", async () => {
     Object.assign(Error("Select a source."), { status: 422 }),
     Object.assign(Error("private path"), { status: 500 }),
     Error("private data"),
+    Object.assign(Error("private model"), { status: 503 }),
   ];
   const replies = await session(
-    [initialize, ready, call, call, call].map(line),
+    [initialize, ready, call, call, call, call].map(line),
     () => {
       throw failures.shift();
     },
   );
-  assert.equal(replies.length, 4);
+  assert.equal(replies.length, 5);
+  assert.equal(
+    replies[4].result.content[0].text,
+    "Local embeddings unavailable.",
+  );
   for (const r of replies.slice(1)) assert.equal(r.result.isError, true);
   assert.equal(replies[1].result.content[0].text, "Select a source.");
   assert.doesNotMatch(JSON.stringify(replies), /private/);

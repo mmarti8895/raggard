@@ -15,7 +15,7 @@ import {
 import { openGitFile, verifyGitIndex } from "./git.mjs";
 import { read, readSnapshot, indexedLimits, digest } from "./keywords.mjs";
 import { navigate, roles } from "./navigation.mjs";
-import { encoder, indexFile, searchFiles } from "./sections.mjs";
+import { encoder, indexFile, rankedFiles } from "./sections.mjs";
 import { openVectors } from "./vectors.mjs";
 
 export const catalogBytes = 16384;
@@ -152,7 +152,7 @@ function verifiedPassages(matches, sources, counts, load) {
 
 function rankedSelection(docs, question, method) {
   passages(docs, limits.documents);
-  let evidence;
+  let ranked;
   try {
     const encode = encoder(method);
     const files = docs.map((doc) => ({
@@ -161,7 +161,7 @@ function rankedSelection(docs, question, method) {
       text: doc.text,
       sections: indexFile(doc.text, encode),
     }));
-    evidence = searchFiles(
+    ranked = rankedFiles(
       files,
       question,
       (file) => file.text,
@@ -174,6 +174,7 @@ function rankedSelection(docs, question, method) {
         reason,
         selected: true,
       }),
+      encode,
     );
   } catch {
     throw Object.assign(Error("Local embeddings unavailable."), {
@@ -181,9 +182,9 @@ function rankedSelection(docs, question, method) {
     });
   }
   return {
-    strategy: method,
-    evidence,
-    answer: evidence.map((row) => row.text).join("\n"),
+    strategy: ranked.fallback ? "lexical" : method,
+    ...ranked,
+    answer: ranked.evidence.map((row) => row.text).join("\n"),
   };
 }
 
@@ -318,15 +319,21 @@ export function openCatalog(path, { semantic = false } = {}) {
         }
         return citation;
       });
+    const route = retrieval
+      ? result.strategy
+      : navigation
+        ? "code_navigation"
+        : fuse
+          ? "hybrid"
+          : "lexical";
     const matchType =
-      retrieval ??
-      (fuse
-        ? "hybrid"
+      retrieval || fuse
+        ? route
         : result.strategy === "bm25"
           ? "keyword"
-          : "exact " + result.strategy);
+          : "exact " + result.strategy;
     const fallback =
-      hybrid && !fuse
+      (hybrid && !fuse) || result.fallback
         ? "Semantic search unavailable. Used keyword search. "
         : "";
     if (retrieval) {
@@ -346,9 +353,7 @@ export function openCatalog(path, { semantic = false } = {}) {
       throw unavailable();
     return {
       schema_version: "nexus-eval/1",
-      route:
-        retrieval ??
-        (navigation ? "code_navigation" : fuse ? "hybrid" : "lexical"),
+      route,
       status: evidence.length ? "complete" : "insufficient_evidence",
       answer: result.answer,
       claims: evidence.map(({ id, text }) => ({ text, evidence_ids: [id] })),

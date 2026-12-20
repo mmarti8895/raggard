@@ -174,7 +174,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 500,
-            "description": "With source_ids, send a bare identifier for navigation. For exact search use an identifier containing an underscore, a backtick-wrapped identifier or a double-quoted literal. Repository scope and ordinary questions use BM25 keywords. The engine counts UTF-16 code units.",
+            "description": "With source_ids, send a bare identifier for navigation. For exact search omit retrieval and use an identifier containing an underscore, a backtick-wrapped identifier or a double-quoted literal. Repository scope and ordinary questions use BM25 keywords. The engine counts UTF-16 code units.",
             "examples": [
               "source_ids",
               "`initialGraph`",
