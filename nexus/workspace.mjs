@@ -172,27 +172,43 @@ export function mount() {
     prepare.hidden = true;
     byId("turn-request").textContent = data.request;
     const { input, reserve, available, percent, omitted = [] } = data;
+    byId("turn-heading").textContent =
+      "This turn · " + (second.value ? "2 files" : "1 file");
     byId("turn-meter").value = percent;
     for (const row of data.evidence) {
       byId("turn-excerpts").append(
         element(
           "strong",
-          row.rootLabel + " / " + row.path + " · Line " + row.line,
+          kind(row) +
+            " · " +
+            row.rootLabel +
+            " / " +
+            row.path +
+            " · Line " +
+            row.line,
         ),
         element("p", row.text),
       );
     }
-    byId("turn-budget").textContent =
-      input +
-      " estimated input · " +
-      reserve +
-      " reply reserve · " +
-      available +
-      " available · " +
-      percent +
-      "% allocated. Conservative estimate from UTF-8 bytes and message framing. Excerpts omitted · " +
-      omitted.length +
-      ".";
+    const budget = byId("turn-budget");
+    budget.append(element("strong", "Tokens · " + percent + "% allocated"));
+    for (const [label, value] of [
+      ["Input estimate", input],
+      ["Reply reserve", reserve],
+      ["Available", available],
+    ]) {
+      const metric = element("span", label);
+      metric.prepend(element("b", value));
+      budget.append(metric);
+    }
+    budget.append(
+      element(
+        "small",
+        "Upper bound from bytes and message framing. Excerpts omitted · " +
+          omitted.length +
+          ".",
+      ),
+    );
     notice.textContent = "Ready to ask. Check the request before sending.";
     ask.focus();
   }
@@ -230,15 +246,21 @@ export function mount() {
     notice.textContent = message;
   }
 
-  function displayAnswer(data) {
-    const { input, output, total } = data.usage;
+  function recordAttempt(text) {
     usage.append(
       element(
         "span",
-        total === null
-          ? "Usage unknown"
-          : input + " input · " + output + " output · " + total + " total",
+        "Attempt " + (usage.childElementCount + 1) + " · " + text,
       ),
+    );
+  }
+
+  function displayAnswer(data) {
+    const { input, output, total } = data.usage;
+    recordAttempt(
+      total === null
+        ? "Usage unknown"
+        : input + " input · " + output + " output · " + total + " total",
     );
     const supported = data.status === "answered";
     if (supported) {
@@ -277,7 +299,7 @@ export function mount() {
   stop.onclick = () => {
     const { turn } = plan;
     resetTurn();
-    usage.append(element("span", "Stopped · Usage unknown"));
+    recordAttempt("Stopped · Usage unknown");
     notice.textContent = "Stopping…";
     prepare.disabled = true;
     sendChat("stop", { turn }, () => {

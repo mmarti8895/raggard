@@ -391,6 +391,41 @@ main:has(#sources:not([hidden])) {
   width: 100%;
   margin-top: 8px;
 }
+#turn-budget {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 16px;
+}
+#turn-budget strong,
+#turn-budget small {
+  grid-column: 1 / -1;
+}
+#turn-budget span {
+  background: white;
+  border-radius: 8px;
+  padding: 8px;
+  color: #504966;
+}
+#turn-budget b {
+  display: block;
+  font-size: 18px;
+  color: #201e33;
+}
+#turn-budget small {
+  font-size: 13px;
+  color: #504966;
+}
+@media (max-width: 420px) {
+  #turn-budget span {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse;
+    padding: 4px 10px;
+  }
+}
 #turn-excerpts strong {
   display: block;
   margin-top: 12px;

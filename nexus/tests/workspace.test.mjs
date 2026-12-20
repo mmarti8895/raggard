@@ -546,6 +546,7 @@ test("Chat discloses the selected request, checks inline evidence and refreshes 
   assert.ok($("#turn-excerpts").textContent.includes(row.text));
   assert.ok($("#turn-excerpts").textContent.includes("docs/README.md"));
   assert.match($("#turn-budget").textContent, /510.*32.*1,?506/);
+  assert.match($("#turn-heading").textContent, /1 file$/);
   assert.equal(pending.length, 0);
   await reply(ask(pending), completed);
   assert.ok($("#answer").textContent.includes(completed.answer));
@@ -754,12 +755,17 @@ test("Joint chat discloses both selected files and checks both citations before 
     joint,
   );
   assert.match($("#turn-excerpts").textContent, /book.*docs.*April/);
+  assert.match($("#turn-heading").textContent, /2 files/);
+  assert.match($("#turn-budget").textContent, /Tokens.*510.*32.*1506/i);
+  assert.match($("#turn-excerpts strong").textContent, /Git/);
+  assert.match($("#turn-excerpts strong:last-of-type").textContent, /Folder/);
   const req = ask(pending);
   assert.ok(second.disabled);
   const answer = row.text + "\n" + note.text;
   await reply(req, { ...completed, answer, citations: [row.id, note.id] });
   assert.equal(second.disabled, false);
   assert.equal($("#answer").textContent, answer);
+  assert.match($("#chat-usage").textContent, /Attempt 1/);
   for (const source of joint.evidence) {
     $("#chat-evidence button[data-id=" + source.id + "]").click();
     await reply(
