@@ -1,5 +1,11 @@
 # Raggard execution status
 
+## December 20, 2026. Checkpoint portability
+
+[Portability-44](../docs/phase0/execution/postgres-portability-44/REPORT.md) reached 100% coverage in 38 offline checks on 24fa844. Independent review caught a generated script import error. The corrected harness passed the binding-read regression. The actual PostgreSQL transfer remains unverified. Of 49 host libraries, 23 retain their original hashes and 26 now match the staged replacements. Python also differs from the pinned executable. The approved preflight stopped before mounting or starting PostgreSQL.
+
+RG-P0-DEPS remains 7/17. Resume 4.2 only with matching isolated inputs or an independently reviewed and owner-approved new profile. Preserve the old manifest, lab and prior test evidence. Native build records, installer content, model and runtime qualification, containment, compatibility, replacement and reference-host evidence remain outstanding.
+
 ## December 20, 2026. Joint workspace evaluation
 
 RG-EVAL-CW-JOURNEY starts from a7b0eef with L6 and L9 verified. Owner approval covers combining one explicitly selected Git file and one folder file in a single reviewed local Qwen turn. Codex owns authorization, retrieval, live verification and integration. The UI and parity probes have separate worktrees. Keep production gates and agent contracts unchanged. Independent work on RG-P0-DEPS 4.2 is limited to synthetic checkpoint portability in the approved disposable environment.

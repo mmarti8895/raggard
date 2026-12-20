@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Checkpoint portability, December 20
+
+[Portability-44](../phase0/execution/postgres-portability-44/REPORT.md) records partial RG-P0-DEPS 4.2 evidence for CORE-009, CORE-011, CORE-012 and HUB-024. At 24fa844, 38 offline tests passed, including scope, budget, pending review and evidence transfer into a JSON reader. The host failed the required identity check before live execution. The prior PostgreSQL observations remain historical. No dependency was accepted.
+
 ## Single-file local chat
 
 [RG-EVAL-CW-CHAT](../../openspec/changes/nexus-cw-chat/verification.md) provides CW-03, CW-05, CW-06, CW-07 and CW-08 component evidence at 6bbf3f7. The actual offline generator received the reviewed request, returned file-linked answers and reported usage. The connected browser checked Stop, explicit retry, withdrawal and offline recovery at three sizes. The combined first-use journey and full production acceptance remain separate.
