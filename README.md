@@ -8,6 +8,8 @@ The [context workspace PRD](docs/requirements/context-workspace/PRD.md) describe
 
 The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) starts with importing a README, searching it and checking a citation. All ten local changes passed evaluation. The [two-source guide](nexus/README.md#first-session-with-two-sources) shows how to check an offline answer against a Git file and a folder file. Production acceptance remains separate.
 
+[Phase 0 progress](docs/phase0/execution/parallel-tracks.md) separates what you can try locally from what still needs release testing. Run `python -I -B scripts/sandbox.py` on the Windows development host to verify the roadmap and its safeguards.
+
 ## Run Raggard Nexus
 
 Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.

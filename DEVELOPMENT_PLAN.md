@@ -2,6 +2,14 @@
 
 Status: architecture approved; execute Phase 0 empirical qualification under [the recorded authorization](docs/phase0/execution/architecture-approval.json). Stop at RG-GATE-IMPLEMENT before production application implementation. Current results and blockers are in [tasks/STATUS.md](tasks/STATUS.md).
 
+## Parallel Phase 0 work
+
+Follow [ADR 0014](docs/adr/0014-phase-zero-tracks.md) and the [execution register](docs/phase0/execution/parallel-tracks.md). The ordering below applies to production.
+
+1. For isolated local engineering, follow `engineering_dependencies` in the graph. Start with foundation contracts after architecture approval. Read each subsequent edge against local component evidence. The separately scoped Nexus slice uses the verified journey. Use synthetic inputs for the private database.
+2. For early qualification, run independent local measurements under RG-EVAL-PLATFORM and RG-EVAL-RUNTIME while exact dependencies are reviewed. The final comparisons retain RG-P0-DEPS.
+3. For production, follow `dependencies` and the original approval and release requirements. No local result changes a production task status. Stop at a missing prerequisite and continue independent work.
+
 ## Local workspace evaluation
 
 Use the [local roadmap](docs/requirements/context-workspace/ROADMAP.md) alongside Phase 0. The proposed RG-EVAL-CW tasks use isolated Nexus fixtures. Start with import and citation inspection. Privacy, evidence packing and local ranking can also start after architecture and scope confirmation. These tasks need no production release. A task with its prerequisites met can still require a specific owner decision. Confirm the [boundaries](docs/adr/0013-local-workspace-evaluation.md) before connected work.
