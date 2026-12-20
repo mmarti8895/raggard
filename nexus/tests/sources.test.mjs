@@ -466,3 +466,77 @@ test("a short follow-up can retry after Stop without losing its authorized conte
     "answered",
   );
 });
+
+const joint = (file) => ({
+  version: 1,
+  files: [file("z/README.md"), file("a.md")],
+  question: "Gitlast Original",
+});
+test("two approved files produce one request with citations into both versions", async (t) => {
+  const { file, post, requests, roots } = await chat(t, async () =>
+    mockCompletion("Gitlast shipped on Monday.\nOriginal note."),
+  );
+  const body = joint(file);
+  const plan = await post("chat/preview", body);
+  assert.equal(plan.status, "ready");
+  assert.equal(requests.length, 0);
+  assert.deepEqual(
+    plan.evidence.map((r) => r.kind),
+    ["git", "folder"],
+  );
+  const { turn } = plan;
+  const result = await post("chat/ask", { turn });
+  assert.deepEqual(requests, [JSON.parse(plan.request)]);
+  assert.equal(result.status, "answered");
+  assert.deepEqual(result.citations, ["1", "2"]);
+  const first = await post("chat/citation", { turn, id: "1" });
+  const second = await post("chat/citation", { turn, id: "2" });
+  assert.equal(first.commit, roots[0].commit);
+  assert.equal(first.line, 2);
+  assert.equal(second.text, "Original note.");
+  assert.equal(second.path, "a.md");
+  assert.equal(second.line, 1);
+  assert.equal(second.commit, plan.evidence[1].commit);
+  const follow = await post("chat/preview", {
+    ...body,
+    question: "Which ones?",
+  });
+  assert.ok(
+    JSON.parse(follow.request).some(
+      (m) => m.role === "assistant" && m.content === result.answer,
+    ),
+  );
+  const single = await post("chat/preview", { ...body, files: [file("a.md")] });
+  assert.doesNotMatch(single.request, /Monday/);
+});
+test("withdrawing the folder after model failure invalidates both links and preserves Git search", async (t) => {
+  const { post, file, find, requests } = await chat(t, async () => {
+    throw Error("offline");
+  });
+  const body = joint(file);
+  const { turn } = await post("chat/preview", body);
+  assert.equal((await post("chat/ask", { turn })).status, "offline");
+  assert.equal(requests.length, 1);
+  await post("withdraw", { id: file("a.md") });
+  for (const id of ["1", "2"]) await post("chat/citation", { turn, id }, 409);
+  await post("chat/preview", body, 409);
+  assert.equal((await find("Gitlast")).path, "z/README.md");
+  assert.equal(requests.length, 1);
+});
+test("a joint request needs distinct active sources of both kinds with matching evidence", async (t) => {
+  const { post, file, requests } = await chat(t);
+  const body = joint(file);
+  for (const files of [[...body.files, file("c.md")]])
+    await post("chat/preview", { ...body, files }, 400);
+  for (const pair of [
+    ["a.md", "b.md"],
+    ["a.md", "a.md"],
+    ["guide/1.md", "z/README.md"],
+  ])
+    await post("chat/preview", { ...body, files: pair.map(file) }, 409);
+  const partial = await post("chat/preview", { ...body, question: "Gitlast" });
+  assert.equal(partial.status, "empty");
+  assert.equal(partial.request, undefined);
+  await post("chat/ask", { turn: partial.turn }, 409);
+  assert.equal(requests.length, 0);
+});

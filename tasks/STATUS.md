@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 20, 2026. Joint workspace evaluation
+
+RG-EVAL-CW-JOURNEY starts from a7b0eef with L6 and L9 verified. Owner approval covers combining one explicitly selected Git file and one folder file in a single reviewed local Qwen turn. Codex owns authorization, retrieval, live verification and integration. The UI and parity probes have separate worktrees. Keep production gates and agent contracts unchanged. Independent work on RG-P0-DEPS 4.2 is limited to synthetic checkpoint portability in the approved disposable environment.
+
 ## December 19, 2026. Resume after local chat verification
 
 [RG-EVAL-CW-CHAT](../openspec/changes/nexus-cw-chat/verification.md) passed all four tasks at 6bbf3f7. Local progress is 36/40. [Run a README chat](../README.md#ask-about-a-readme). The monitored session used a single selected source with pinned offline Qwen. All 230 tests and 43 agent parity cases passed.

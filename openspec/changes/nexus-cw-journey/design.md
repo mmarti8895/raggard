@@ -12,7 +12,7 @@ Join the two verified flows using a pinned Git tree, a separately granted folder
 
 ## Dependencies and approval
 
-Require accepted evidence from [chat](../nexus-cw-chat/tasks.md) and [sources](../nexus-cw-sources/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency. The proposal is pending owner authorization. OpenSpec readiness reports artifact availability only.
+Require accepted evidence from [chat](../nexus-cw-chat/tasks.md) and [sources](../nexus-cw-sources/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency. On December 20, 2026, the owner authorized one explicitly selected Git file and one folder file in the existing preview array, one bounded offline Qwen turn, common Git parity and independent first-use review. Preserve single-file behavior, the agent APIs and all production gates. OpenSpec readiness reports artifact availability only.
 
 ## Risks and verification
 

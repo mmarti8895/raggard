@@ -183,3 +183,39 @@ test("an absent completion preserves usage and supplies no claims", () => {
   assert.equal(result.status, "unsupported");
   assert.equal(result.usage.total, 127);
 });
+
+test("two-source answers must use both reviewed sentences or abstain without losing usage", () => {
+  const second = {
+    ...row,
+    source_id: "d".repeat(64),
+    kind: "folder",
+    rootLabel: "2. notes",
+    text: "Tulip ships on Sunday.",
+  };
+  const plan = prepare(
+    config,
+    "When do the releases ship?",
+    [row, second],
+    null,
+  );
+  const both = row.text + "\n" + second.text;
+  for (const text of [both, both.replace("\n", " ")]) {
+    assert.deepEqual(answer(plan, reply(text)), {
+      status: "answered",
+      answer: both,
+      citations: ["1", "2"],
+      usage: { input: 120, output: 7, total: 127 },
+    });
+  }
+  for (const text of [row.text, second.text, both + " Extra.", "UNKNOWN"])
+    assert.equal(answer(plan, reply(text)).status, "unsupported");
+  assert.equal(
+    prepare(
+      config,
+      question,
+      [row, { ...second, text: "long ".repeat(700) }],
+      null,
+    ).status,
+    "blocked",
+  );
+});

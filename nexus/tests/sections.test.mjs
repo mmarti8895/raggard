@@ -122,3 +122,21 @@ test("repeat matches never force materializing unbounded sections", () => {
   const hits = searchFiles([doc], "Pine", () => repeated);
   assert.equal(hits.length, 1);
 });
+
+test("a joint lookup gives each file one slot even for duplicate text or many stronger matches", () => {
+  const a =
+    "Orchid. Orchid and train. Orchid and train schedule. Orchid and train stop.";
+  const b = "Orchid.";
+  for (const query of ["orchid train", "orchid"]) {
+    const rows = searchFiles(
+      [file("a", a), file("b", b, "folder")],
+      query,
+      (f) => (f.id === "a" ? a : b),
+      true,
+    );
+    assert.deepEqual(
+      rows.map((r) => r.source_id),
+      ["a", "b"],
+    );
+  }
+});
