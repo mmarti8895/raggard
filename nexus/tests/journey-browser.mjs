@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { once } from "node:events";
 import { createInterface } from "node:readline/promises";
 import { chromium } from "playwright";
 import { withJourney } from "./journey-fixture.mjs";
@@ -189,6 +190,10 @@ async function review(device, width, height, full) {
       }
       await check(first);
       if (full) {
+        assert.equal(
+          await page.textContent("#turn-heading"),
+          "This turn · 2 files",
+        );
         await inspect("checked");
         const next = await preview("Can you quote both shipping dates?");
         assert.ok(
@@ -212,8 +217,30 @@ async function review(device, width, height, full) {
         await wait("#chat-status", "Both files");
         assert.ok(await page.isHidden("#ask"));
         await inspect("empty");
+        const question = "When did Gitlast and Orchid ship?";
+        await preview(question);
+        const held = runtime.holdNext();
+        await page.click("#ask");
+        await wait("#chat-status", "Generating");
+        await Promise.race([
+          held,
+          once(AbortSignal.timeout(12000), "abort").then(() => {
+            throw Error("No reply to stop");
+          }),
+        ]);
+        await page.click("#stop-turn");
+        await wait("#chat-status", "Stopped");
+        runtime.release();
+        assert.equal(await page.inputValue("#question"), question);
+        assert.equal(await page.textContent("#answer"), "");
+        await inspect("stopped");
         await offline();
-        const last = await preview("When did Gitlast and Orchid ship?");
+        const last = await submit("#retry", "preview");
+        assert.equal(last.status, "ready");
+        assert.deepEqual(
+          last.evidence.map((row) => row.text),
+          lines,
+        );
         assert.equal((await submit("#ask", "ask")).status, "offline");
         await wait("#chat-status", "Search only");
         await inspect("offline");
