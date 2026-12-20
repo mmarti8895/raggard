@@ -1,0 +1,121 @@
+{
+  "charges": [
+    "rg_alpha",
+    "rg_bravo"
+  ],
+  "child_sha256": "9c7f44ca95dd04dcd73b0e7ce05e64ec1c96c8aec52c37dd34acdb8b0c4ce7cb",
+  "cleanup": [
+    true,
+    true
+  ],
+  "client": {
+    "implementation": "python",
+    "libpq": 160016,
+    "loaded_libpq": [
+      "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "langgraph-checkpoint": "4.3.2",
+      "langgraph-checkpoint-postgres": "3.1.3",
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    }
+  },
+  "counts": [
+    1,
+    1,
+    1,
+    1,
+    2
+  ],
+  "exports": [
+    "5c249ea4b4a07ea4cb7f834e58974b73479f096e276ad87a1226bd4b44126655",
+    "169f168c7157c6f0a38b1ab700ed18df372e3ac4ea79017a2a0e975cedcfd59a"
+  ],
+  "extra": {
+    "langgraph": "0a715309a4b379e5006f0bd0226f8c11cf7d8a18e09c5dbaed82d153d639965c",
+    "langgraph-prebuilt": "7b55eb1c2004348b73b9af9e2f81e5f3eda47dcf13d885ccb4195538426c55ce",
+    "langgraph-sdk": "d47a6755890ae537aa80613a3138680ac77f5d256a2d3953af95a96328e6964d"
+  },
+  "fallback": [
+    "rg_bravo",
+    51,
+    "denied"
+  ],
+  "foreign_reads": [
+    0,
+    0
+  ],
+  "handoff_sha256": "09d6e5bf467f26d0eab07c58d4cde18d408094c318dfe88065ef4b72d16088ee",
+  "interrupts": [
+    "rg_alpha",
+    "rg_bravo"
+  ],
+  "members": 149,
+  "namespace": {
+    "generated_bootstrap_execution": false,
+    "selection_sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7",
+    "snapshot_members": 1992,
+    "snapshot_sha256": "718e1a0a9ba890983d4cc06c9ac3f4ce309ad7bb8ca953eb7942d2c3fb048af6",
+    "wheel_count": 38,
+    "wheel_payload_members": 1567
+  },
+  "pids": [
+    36,
+    63
+  ],
+  "preflights": [
+    "driver-pre",
+    "ns-pre",
+    "index-pre"
+  ],
+  "publication": [
+    "rg_alpha",
+    1,
+    "5c249ea4b4a07ea4cb7f834e58974b73479f096e276ad87a1226bd4b44126655"
+  ],
+  "review": [
+    1,
+    1
+  ],
+  "server": [
+    "160016",
+    null,
+    "raggard_eval",
+    "postgres",
+    "/tmp/raggard-resume-02/pgdg16-namespace-recovery50/data",
+    "55436",
+    "",
+    "off"
+  ],
+  "settlement": [
+    1,
+    1,
+    1
+  ],
+  "sql_sha256": "c9bcac3241937d7242fa99be17773a84b65d77f0efc99d76f40b489f6f2e9db7",
+  "started": "2026-12-20T19:03:58.610146+00:00",
+  "stop_modes": [
+    "fast",
+    "fast"
+  ],
+  "target": [
+    "rg_alpha",
+    "5c249ea4b4a07ea4cb7f834e58974b73479f096e276ad87a1226bd4b44126655",
+    24,
+    7,
+    69
+  ],
+  "visibility": [
+    [
+      "rg_alpha",
+      false,
+      true
+    ],
+    [
+      "rg_bravo",
+      true,
+      false
+    ]
+  ]
+}
