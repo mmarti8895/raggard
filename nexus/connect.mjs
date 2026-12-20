@@ -5,7 +5,9 @@ export function launch() {
   try {
     if (process.argv.length !== 3 || !tty.isatty(process.stdout.fd))
       throw Error();
-    const { server, code } = createWorkspace(process.argv[2]);
+    const { server, code } = createWorkspace(process.argv[2], {
+      generatorPort: process.env.RAGGARD_LLAMA_PORT,
+    });
     server.listen(0, "127.0.0.1", () => {
       process.stdout.write(
         "Raggard workspace at http://127.0.0.1:" + server.address().port + "\n",
@@ -16,7 +18,7 @@ export function launch() {
     });
   } catch {
     console.error(
-      "Run node nexus/connect.mjs <catalog-or-source-grant> in a private terminal. Check the approved roots, pinned commits and index.",
+      "Run node nexus/connect.mjs <catalog-or-source-grant> in a private terminal. Check the approved roots, pinned commits, index and optional RAGGARD_LLAMA_PORT.",
     );
     process.exitCode = 1;
   }

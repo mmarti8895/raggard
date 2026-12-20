@@ -35,12 +35,12 @@ async function start(t, options) {
   t.after(() => server.close());
   const origin = "http://127.0.0.1:" + server.address().port;
   const headers = { origin, "content-type": "application/json" };
-  function post(route, body, extra) {
+  function post(route, body, extra, signal = AbortSignal.timeout(8000)) {
     return fetch(origin + "/workspace/" + route, {
       method: "POST",
       headers: { ...headers, ...extra },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(8000),
+      signal,
     });
   }
   async function connect() {
@@ -346,4 +346,79 @@ test("disconnect interrupts a test and rejects later attempts on the stale selec
   assert.equal((await post("model", { model: null, version: 2 })).status, 200);
   assert.equal((await result).status, 409);
   assert.equal((await post("model/test", { version: 1 })).status, 409);
+});
+
+test("require opt-in, reject overrides, stale selections and extra prompt fields", async (t) => {
+  const offline = await start(t);
+  assert.equal(await offline.connect(), undefined);
+  assert.equal((await offline.post("model", selection)).status, 400);
+  const { connect, post } = await start(t, { generatorPort: "18181" });
+  await connect();
+  for (const body of [
+    { ...selection, port: 1234 },
+    { ...selection, version: "1" },
+    { ...selection, model: "other" },
+    { ...selection, version: 0 },
+  ]) {
+    assert.equal((await post("model", body)).status, 400);
+  }
+  await post("model", selection);
+  assert.equal((await post("model", selection)).status, 400);
+  assert.equal((await post("model/test", { version: 0 })).status, 409);
+  assert.equal(
+    (await post("model/test", { version: 1, prompt: "orchid" })).status,
+    409,
+  );
+});
+test("one active probe has a deadline independent of search", async (t) => {
+  const started = Promise.withResolvers();
+  const { connect, post } = await start(t, {
+    generatorPort: "18181",
+    generate: async (_, signal) => {
+      started.resolve();
+      await once(signal, "abort");
+      throw Error("timeout");
+    },
+  });
+  await connect();
+  await post("model", selection);
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const pending = post("model/test", { version: 1 });
+  await started.promise;
+  assert.equal((await post("model/test", { version: 1 })).status, 409);
+  assert.equal((await post("search", terms)).status, 200);
+  t.mock.timers.tick(8000);
+  assert.equal((await pending).status, 504);
+});
+test("close, expiry and browser cancellation suppress a late model reply", async (t) => {
+  for (const action of ["close", "expire", "cancel", "switch"]) {
+    let time = 0;
+    const started = Promise.withResolvers(),
+      stopped = Promise.withResolvers();
+    const { connect, post } = await start(t, {
+      generatorPort: "18181",
+      now: () => time,
+      generate: async (_, signal) => {
+        started.resolve();
+        if (action === "expire") time = 900001;
+        else await once(signal, "abort");
+        stopped.resolve();
+        return "late";
+      },
+    });
+    await connect();
+    await post("model", selection);
+    const ctrl = new AbortController();
+    const pending = post("model/test", { version: 1 }, {}, ctrl.signal);
+    await started.promise;
+    if (action === "close") await post("close", {});
+    if (action === "cancel") {
+      ctrl.abort();
+      await assert.rejects(pending, { name: "AbortError" });
+    } else if (action === "switch") {
+      await post("model", { ...selection, version: 2 });
+      assert.equal((await pending).status, 409);
+    } else assert.equal((await pending).status, 403);
+    await stopped.promise;
+  }
 });

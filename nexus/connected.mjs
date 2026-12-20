@@ -1,4 +1,5 @@
 import http from "node:http";
+import { generator, testConnection } from "./agents/generator.mjs";
 import { randomBytes } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -93,7 +94,18 @@ async function parse(req) {
   return value;
 }
 
-export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
+export function createWorkspace(
+  path,
+  {
+    now = Date.now,
+    run = lookup,
+    generatorPort,
+    generate = testConnection,
+  } = {},
+) {
+  const local = generator(generatorPort);
+  let selection = { version: 0, model: null },
+    probe;
   const { current, grantDigest, sources } = approve(path);
   const code = token(),
     csrf = token(),
@@ -109,6 +121,7 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
     closed = true;
     citations.clear();
     sources?.reset();
+    probe?.abort();
     active?.abort();
   }
   function valid() {
@@ -195,6 +208,7 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
         return send({
           csrf,
           expiresIn: lifetime,
+          ...(local ? { generator: local } : {}),
           ...(sources ? { sources: true } : {}),
         });
       }
@@ -206,6 +220,45 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
             "; Path=/workspace/; Secure; HttpOnly; SameSite=Strict; Max-Age=0",
         );
         return send({});
+      }
+      if (local && req.url === "/workspace/model") {
+        const { model, version } = body;
+        if (
+          fields !== 2 ||
+          !Number.isSafeInteger(version) ||
+          version <= selection.version ||
+          (model !== null && model !== local.id)
+        )
+          return fail(400);
+        selection = { model, version };
+        probe?.abort();
+        return send({});
+      }
+      if (local && req.url === "/workspace/model/test") {
+        if (
+          fields !== 1 ||
+          !selection.model ||
+          body.version !== selection.version ||
+          probe
+        )
+          return fail(409);
+        const controller = (probe = new AbortController());
+        const stop = () => controller.abort();
+        res.once("close", stop);
+        const deadline = setTimeout(() => controller.abort("timeout"), 8000);
+        try {
+          const text = await generate(local, controller.signal);
+          controller.signal.throwIfAborted();
+          return valid() ? send({ text }) : fail(403);
+        } catch {
+          if (!valid()) return fail(403);
+          if (controller.signal.reason === "timeout") return fail(504);
+          return fail(controller.signal.aborted ? 409 : 503);
+        } finally {
+          res.off("close", stop);
+          clearTimeout(deadline);
+          probe = undefined;
+        }
       }
       async function execute(data) {
         const controller = new AbortController();
