@@ -348,3 +348,85 @@ test("Withdraw interrupts a query and cannot leak a late result", async (t) => {
   assert.equal($("#results").textContent, "");
   assert.equal($("#files button[data-id=guide]"), null);
 });
+
+const generator = {
+  id: "qwen2.5-0.5b-instruct-q4_k_m",
+  endpoint: "http://127.0.0.1:8077",
+  contextTokens: 2048,
+  outputTokens: 32,
+  prompt: "What planet do we live on?",
+  sha256: "3".repeat(64),
+};
+
+function choose(pending, model, version) {
+  $("#model").value = model ?? "";
+  $("#model").dispatchEvent(new window.Event("change"));
+  return request(pending, "model", { model, version });
+}
+
+async function local(t) {
+  const pending = await setup(t);
+  await reply(pair(pending), { csrf: "nonce", expiresIn: 900, generator });
+  assert.equal($("#models")?.hidden, false, "paired model settings visible");
+  $("#models summary").click();
+  assert.equal($("#model").value, "");
+  assert.equal(pending.length, 0);
+  await reply(choose(pending, generator.id, 1), {});
+  return pending;
+}
+
+function probe(pending, version = 1) {
+  $("#test-model").click();
+  return request(pending, "model/test", { version });
+}
+
+test("Local model connection shows the fixed prompt and displays the generated reply as text", async (t) => {
+  const pending = await local(t);
+  for (const text of [
+    generator.id,
+    generator.endpoint,
+    generator.prompt,
+    "2048",
+    "32",
+  ])
+    assert.ok($("#models").textContent.includes(text), text);
+  assert.match($("#models").textContent, /embedding/i);
+  $("#query").value = "sensitive query";
+  const req = probe(pending);
+  assert.equal($("#test-model").disabled, true);
+  await reply(req, { text: "<img> Earth" });
+  assert.equal($("#model-reply").textContent, "<img> Earth");
+  assert.equal($("#model-reply img"), null);
+  await reply(choose(pending, null, 2), {});
+  assert.equal($("#model-reply").textContent, "");
+});
+
+test("Timeout or unavailable model keeps search usable and retry explicit", async (t) => {
+  const pending = await local(t);
+  for (const [status, reason] of [
+    [504, /timed out/i],
+    [503, /unavailable/i],
+  ]) {
+    const req = probe(pending);
+    await reply(search(pending), { evidence: [row] });
+    await reply(req, { error: "sensitive details" }, status);
+    assert.match($("#model-status").textContent, reason);
+    assert.doesNotMatch($("#models").textContent, /sensitive details/);
+    assert.match($("#results").textContent, /Read only/);
+    assert.equal(pending.length, 0);
+  }
+});
+
+test("Disconnect interrupts generation and a reconnected model rejects late responses", async (t) => {
+  const pending = await local(t);
+  const first = probe(pending);
+  $("#disconnect").click();
+  assert.ok(first.options.signal.aborted);
+  await reply(request(pending, "model", { model: null, version: 2 }), {});
+  assert.equal($("#model").value, "");
+  assert.equal(document.activeElement, $("#model"));
+  await reply(choose(pending, generator.id, 3), {});
+  await reply(probe(pending, 3), { text: "Fresh" });
+  await reply(first, { text: "Stale" });
+  assert.equal($("#model-reply").textContent, "Fresh");
+});
