@@ -128,38 +128,41 @@ def schema_json() -> str:
         }
         for field in fields(BudgetLimits)
     }
+    properties = {
+        "query": {
+            "type": "string",
+            "maxLength": MAX_QUERY,
+            "pattern": r"\S",
+            "not": {"pattern": r"\u0000"},
+        },
+        "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": MAX_SOURCES,
+            "uniqueItems": True,
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": MAX_ID,
+                "not": {"pattern": INVALID_ID},
+            },
+        },
+        "mode": {"const": "auto"},
+        "answer_mode": {"const": "grounded_answer"},
+        "as_of": {"type": "null"},
+        "budget": {
+            "type": "object",
+            "additionalProperties": False,
+            "properties": budget,
+        },
+    }
+    if {field.name for field in fields(QueryRequest)} != properties.keys():
+        raise ValueError("Review QueryRequest schema fields")
     schema = {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "additionalProperties": False,
         "required": ["query", "source_ids"],
-        "properties": {
-            "query": {
-                "type": "string",
-                "maxLength": MAX_QUERY,
-                "pattern": r"\S",
-                "not": {"pattern": r"\u0000"},
-            },
-            "source_ids": {
-                "type": "array",
-                "minItems": 1,
-                "maxItems": MAX_SOURCES,
-                "uniqueItems": True,
-                "items": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": MAX_ID,
-                    "not": {"pattern": INVALID_ID},
-                },
-            },
-            "mode": {"const": "auto"},
-            "answer_mode": {"const": "grounded_answer"},
-            "as_of": {"type": "null"},
-            "budget": {
-                "type": "object",
-                "additionalProperties": False,
-                "properties": budget,
-            },
-        },
+        "properties": properties,
     }
     return json.dumps(schema, indent=2, sort_keys=True) + "\n"

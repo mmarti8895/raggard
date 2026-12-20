@@ -1,7 +1,8 @@
 import json
 import unittest
-from dataclasses import FrozenInstanceError, replace
+from dataclasses import FrozenInstanceError, dataclass, replace
 from pathlib import Path
+from unittest.mock import patch
 
 from raggard.contracts.query import (
     BudgetLimits,
@@ -165,6 +166,17 @@ class QueryTests(unittest.TestCase):
                 decode_query(
                     raw + json.dumps(EXAMPLE).encode(), BudgetLimits(), remaining_ms=100
                 )
+
+    def test_unreviewed_request_field_cannot_pass_schema_check(self):
+        @dataclass(frozen=True)
+        class Unreviewed(QueryRequest):
+            extra: str = ""
+
+        with (
+            patch("raggard.contracts.query.QueryRequest", Unreviewed),
+            self.assertRaisesRegex(ValueError, "Review QueryRequest schema fields"),
+        ):
+            schema_json()
 
     def test_schema_matches_recorded_bytes(self):
         expected = (ROOT / "docs/contracts/local-query.schema.json").read_text(
