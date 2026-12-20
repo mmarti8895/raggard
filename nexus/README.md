@@ -69,7 +69,7 @@ node tests/journey-browser.mjs --manual
 5. Press Enter in the terminal to stop Qwen. Preview and ask again. Check the search extracts. Under **Review files**, withdraw the notes README. Select only the Git README and ask “When did Gitlast ship?” Use **Retry** and check that the new request contains only Git evidence. Try **Search by keyword** for Gitlast and check the citation.
 6. Select **Close session**. Press Enter again in the terminal. The demo removes the temporary files. The verified runtime stays available.
 
-For an automated repeat, omit `--manual`. The [test fixture](tests/journey-fixture.mjs) also exposes `withJourney(async ({origin, code, offline}) => { ... })` for an independent browser driver. The callback receives a private one-use pairing code. Call `await offline()` to stop generation and return from the callback to clean up. Keep pairing values out of logs and screenshots.
+For an automated repeat, omit `--manual`. The [test fixture](tests/journey-fixture.mjs) also exposes `withJourney(async ({origin, code, offline}) => { ... })` for an independent browser driver. From nexus, run the driver with `node driver.mjs` or `node -`. Avoid `--input-type=module` because file workers inherit the option and indexing fails. The callback receives a private one-use pairing code. Call `await offline()` to stop generation and return from the callback to clean up. Keep pairing values out of logs and screenshots.
 
 ## Local chat
 

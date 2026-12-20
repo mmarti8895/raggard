@@ -2,7 +2,7 @@
 
 Start with one README. Import it, ask about a command and follow the answer to its source. Keep that path working with the network off. Add a second path for approved repositories and folders, then join it with real local model chat.
 
-**Current checkpoint.** L1 through L9 passed local verification. See the [offline generator check](../../../openspec/changes/nexus-cw-models/verification.md) and [verified README conversation](../../../openspec/changes/nexus-cw-chat/verification.md). L10 requires owner approval for a joint Git and folder selection. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
+**Current checkpoint.** L1 through L10 passed local evaluation, covering 40 of 40 OpenSpec tasks. See the [joint session evidence](../../../openspec/changes/nexus-cw-journey/verification.md) and [execution status](../../../tasks/STATUS.md). The platform, provider, credential, privacy and release reviews remain with their production owners.
 
 ## How to read this
 
@@ -37,14 +37,7 @@ openspec status --change nexus-cw-journey --json
 openspec instructions apply --change nexus-cw-journey --json
 ```
 
-For example, after approval of the L10 cross-store session, paste this into Codex.
-
-```text
-$poteto-mode $openspec-apply-change nexus-cw-journey
-Follow the local workspace roadmap. Verify a cross-store answer, citations, follow-up, parity and recovery
-on the actual connected launcher. Record evidence before checking off each task.
-Keep production gates closed.
-```
+Follow the [two-source guide](../../../nexus/README.md#first-session-with-two-sources) to reproduce the last session. To rerun the automated checks, omit `--manual` and run `npm run parity` from nexus after the session ends.
 
 ### Spawn owners
 
@@ -193,14 +186,14 @@ Save sanitized captures under the change's evidence directory. Prefix each filen
 
 **Depends on** [L9](#chat), [L6](#sources). [RG-EVAL-CW-JOURNEY](../../../openspec/changes/nexus-cw-journey/design.md) covers CW-01, CW-02, CW-03, CW-04, CW-05, CW-06, CW-07, CW-08.
 
-- [ ] Follow the [file scope](../../../openspec/changes/nexus-cw-journey/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-journey/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
-- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-journey/specs/nexus-cw-journey/spec.md). They can explain disclosure, check the budget, ask a cross-store question, verify both original locations and complete a follow-up.
-- [ ] **Live.** Have an independent reviewer complete the first session without developer assistance. Record outcomes at all three sizes, refine failures, retest and confirm teardown releases resources.
-- [ ] **Performance and review.** Measure clean launch to first verifiable cross-store answer. Complete the [review checklist](#review).
+- [x] Follow the [file scope](../../../openspec/changes/nexus-cw-journey/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-journey/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
+- [x] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-journey/specs/nexus-cw-journey/spec.md). They can explain disclosure, check the budget, ask a cross-store question, verify both original locations and complete a follow-up.
+- [x] **Live.** Have an independent reviewer complete the first session without developer assistance. Record outcomes at all three sizes, refine failures, retest and confirm teardown releases resources.
+- [x] **Performance and review.** Measure clean launch to first verifiable cross-store answer. Complete the [review checklist](#review).
 
 ## Close the program
 
-- [ ] Reconcile OpenSpec tasks, verification records and the local backlog against the integrated revision. Record outstanding provider, platform, usability and security work. Keep full CW acceptance with the original owners.
+- [x] Reconcile OpenSpec tasks, verification records and the local backlog against the integrated revision. Record outstanding provider, platform, usability and security work. Keep full CW acceptance with the original owners.
 
 ## Appendix A. Prototype evidence
 

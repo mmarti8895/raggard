@@ -3801,30 +3801,49 @@
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser",
-        "npm --prefix nexus run parity"
+        "npm --prefix nexus run parity",
+        "cd nexus && node tests/journey-browser.mjs"
       ],
-      "verification_status": "Approved for one Git and one folder file in a local preview with offline Qwen. Verification in progress. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "verification_status": "Local Git and folder chat verified with offline Qwen, 239 tests, full coverage, independent first use on three layouts and common Git parity. Production acceptance remains separate.",
       "specialization": "regression_verifier",
       "completion_evidence": [
         "openspec/changes/nexus-cw-journey/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "in_progress",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
-        "nexus/tests/browser.mjs",
-        "nexus/tests/parity.mjs",
-        "nexus/tests/repository.mjs",
         "nexus/README.md",
-        "nexus/connected.mjs",
-        "nexus/app.mjs",
+        "nexus/agents/conversation.mjs",
         "nexus/agents/query.mjs",
+        "nexus/agents/sections.mjs",
+        "nexus/agents/sources.mjs",
+        "nexus/agents/turn.mjs",
+        "nexus/app.mjs",
+        "nexus/connected.mjs",
+        "nexus/source-worker.mjs",
+        "nexus/tests/browser.mjs",
+        "nexus/tests/journey-browser.mjs",
+        "nexus/tests/journey-fixture.mjs",
+        "nexus/tests/parity.mjs",
         "nexus/tests/query.test.mjs",
+        "nexus/tests/repository.mjs",
+        "nexus/tests/sections.test.mjs",
+        "nexus/tests/sources.test.mjs",
+        "nexus/tests/turn.test.mjs",
+        "nexus/tests/workspace.test.mjs",
+        "nexus/workspace-openapi.json",
+        "nexus/workspace.css",
+        "nexus/workspace.html",
+        "nexus/workspace.mjs",
         "openspec/changes/nexus-cw-journey/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-CHAT"
+      "full_requirement_verification_owner": "RG-CW-CHAT",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-journey/verification.md for implementation 215363e"
+      ]
     }
   ]
 }

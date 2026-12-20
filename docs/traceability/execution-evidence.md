@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Joint local workspace, December 20
+
+[RG-EVAL-CW-JOURNEY](../../openspec/changes/nexus-cw-journey/verification.md) records local component evidence for CW-01 through CW-08 at 215363e. The operator reviewed one Git file and one folder file in a shared budget. Offline Qwen returned checked quotations. Three browser layouts demonstrated follow-up, Stop, model loss, withdrawal, stale citation rejection and retry. The common Git grant agreed across Chromium and the three agent interfaces. Folder chat remains local to the browser. Production requirement ownership and release gates are unchanged.
+
 ## Checkpoint portability, December 20
 
 [Portability-44](../phase0/execution/postgres-portability-44/REPORT.md) records partial RG-P0-DEPS 4.2 evidence for CORE-009, CORE-011, CORE-012 and HUB-024. At 24fa844, 38 offline tests passed, including scope, budget, pending review and evidence transfer into a JSON reader. The host failed the required identity check before live execution. The prior PostgreSQL observations remain historical. No dependency was accepted.

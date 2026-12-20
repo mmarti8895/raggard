@@ -6,7 +6,7 @@ Think of it as a research assistant that knows where to look, checks what it is 
 
 The [context workspace PRD](docs/requirements/context-workspace/PRD.md) describes the longer-term product. The local browser now previews import capacity and lets you control which sources and text stay in the workspace.
 
-The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) starts with importing a README, searching it and checking a citation. It lists ten proposed OpenSpec changes, the checks for each and which work can proceed without a model. The commands below run today's Nexus.
+The [local workspace roadmap](docs/requirements/context-workspace/ROADMAP.md) starts with importing a README, searching it and checking a citation. All ten local changes passed evaluation. The [two-source guide](nexus/README.md#first-session-with-two-sources) shows how to check an offline answer against a Git file and a folder file. Production acceptance remains separate.
 
 ## Run Raggard Nexus
 

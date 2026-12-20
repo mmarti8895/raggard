@@ -1,5 +1,11 @@
 # Raggard execution status
 
+## December 20, 2026. Local workspace verified
+
+[RG-EVAL-CW-JOURNEY](../openspec/changes/nexus-cw-journey/verification.md) completes L1 through L10, 40/40 local tasks. At 215363e, offline Qwen quoted both selected files and the connected browser checked their original locations. Independent first use passed on three layouts. All 239 Nexus tests passed with full coverage. Common Git evidence and exclusions agreed across Chromium, HTTP, MCP and Python. See the [operator guide](../nexus/README.md#first-session-with-two-sources).
+
+No approved local workspace tasks remain. Next is the blocked RG-P0-DEPS checkpoint below. Keep production gates closed. Broader provider and platform support, hosted credentials, privacy qualification, physical device usability and release approval remain separate.
+
 ## December 20, 2026. Checkpoint portability
 
 [Portability-44](../docs/phase0/execution/postgres-portability-44/REPORT.md) reached 100% coverage in 38 offline checks on 24fa844. Independent review caught a generated script import error. The corrected harness passed the binding-read regression. The actual PostgreSQL transfer remains unverified. Of 49 host libraries, 23 retain their original hashes and 26 now match the staged replacements. Python also differs from the pinned executable. The approved preflight stopped before mounting or starting PostgreSQL.
