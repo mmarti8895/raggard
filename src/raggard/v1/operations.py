@@ -3,7 +3,14 @@
 from dataclasses import dataclass
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, TypeAdapter, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    RootModel,
+    TypeAdapter,
+    model_validator,
+)
 
 from .records import (
     SINGLE_LINE,
@@ -95,6 +102,18 @@ class ResourceConfig(Record):
     rate_limit: Count
     volume_limit: Count
     credential_ref: Identifier
+
+
+class CredentialRevision(Record):
+    credential_ref: Identifier
+
+
+class ResourceUpdate(RootModel[ResourceConfig | CredentialRevision]):
+    model_config = ConfigDict(frozen=True)
+
+
+class Evaluation(Record):
+    split: Literal["tune"]
 
 
 class Artifact(Record):
@@ -213,7 +232,7 @@ class Proposal(Record):
 class Operation:
     method: str
     path: str
-    body: type[Record] = Empty
+    body: type[BaseModel] = Empty
     response: type[Record] = Receipt
     update: bool = False
     tool: bool = False
@@ -235,7 +254,7 @@ OPERATIONS = {
     "resource_describe": Operation("GET", "/v1/sources/{id}", response=Entry),
     "resource_add": Operation("POST", "/v1/sources", ResourceConfig),
     "resource_update": Operation(
-        "PATCH", "/v1/sources/{id}", ResourceConfig, update=True
+        "PATCH", "/v1/sources/{id}", ResourceUpdate, update=True
     ),
     "resource_connectors": Operation("GET", "/v1/connectors", Page, Catalog),
     "resource_test": Operation("POST", "/v1/sources/{id}/validate"),

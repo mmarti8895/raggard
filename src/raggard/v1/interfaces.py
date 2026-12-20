@@ -6,10 +6,17 @@ from dataclasses import dataclass
 from typing import Any
 from uuid import uuid4
 
-from pydantic import TypeAdapter
+from pydantic import BaseModel, TypeAdapter
 from pydantic.json_schema import models_json_schema
 
-from .operations import OPERATIONS, NodeInvocation, Page
+from .operations import (
+    OPERATIONS,
+    Artifact,
+    CredentialRevision,
+    Evaluation,
+    NodeInvocation,
+    Page,
+)
 from .records import (
     AccessScope,
     BoundEvidence,
@@ -19,7 +26,6 @@ from .records import (
     Identifier,
     NodeId,
     QueryRequest,
-    Record,
     RunSnapshot,
 )
 
@@ -27,7 +33,7 @@ from .records import (
 @dataclass(frozen=True)
 class Request:
     operation: str
-    body: Record
+    body: BaseModel
     resource: str | None
     key: str | None
     revision: str | None
@@ -113,8 +119,22 @@ def from_cli(
     key: str | None = None,
     revision: str | None = None,
 ) -> Request:
+    name = "_".join(words)
+    local: dict[str, type[BaseModel]] = {
+        "workflow_validate": Artifact,
+        "eval": Evaluation,
+    }
+    if name in local:
+        if any(value is not None for value in (resource, key, revision)):
+            raise ValueError("Local validation takes no transport controls")
+        body = local[name].model_validate_json(json.dumps(_parse(raw), allow_nan=False))
+        return Request(name, body, None, None, None)
+    if name == "resource_reauth":
+        CredentialRevision.model_validate(_parse(raw))
+        name = "resource_update"
+    aliases = {"doctor": "doctor_ready", "ingest": "resource_sync"}
     return prepare(
-        "_".join(words),
+        aliases.get(name, name),
         raw,
         resource=resource,
         idempotency_key=key,
@@ -139,6 +159,13 @@ def from_http(
             if (method == "GET" and raw) or (params and op.body is not Page):
                 raise ValueError("Unexpected arguments")
             values = (params or {}) if method == "GET" else _parse(raw)
+            limit = values.get("limit")
+            if (
+                method == "GET"
+                and isinstance(limit, str)
+                and re.fullmatch(r"[1-9][0-9]{0,2}", limit)
+            ):
+                values = values | {"limit": int(limit)}
             return _request(name, values, match.groupdict().get("id"), key, revision)
     raise ValueError("Unknown route")
 
@@ -166,7 +193,7 @@ def describe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     paths: dict[str, Any] = {}
     tools = []
 
-    def content(model: type[Record], media: str = "application/json") -> dict:
+    def content(model: type[BaseModel], media: str = "application/json") -> dict:
         return {media: {"schema": {"$ref": "#/components/schemas/" + model.__name__}}}
 
     for name, op in OPERATIONS.items():

@@ -260,6 +260,25 @@
         "title": "Claim",
         "type": "object"
       },
+      "CredentialRevision": {
+        "additionalProperties": false,
+        "properties": {
+          "credential_ref": {
+            "maxLength": 64,
+            "not": {
+              "pattern": "[\\r\\n]"
+            },
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Credential Ref",
+            "type": "string"
+          }
+        },
+        "required": [
+          "credential_ref"
+        ],
+        "title": "CredentialRevision",
+        "type": "object"
+      },
       "Decision": {
         "additionalProperties": false,
         "properties": {
@@ -1384,6 +1403,17 @@
         ],
         "title": "ResourceConfig",
         "type": "object"
+      },
+      "ResourceUpdate": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/ResourceConfig"
+          },
+          {
+            "$ref": "#/components/schemas/CredentialRevision"
+          }
+        ],
+        "title": "ResourceUpdate"
       },
       "ResultEnvelope": {
         "additionalProperties": false,
@@ -3931,7 +3961,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ResourceConfig"
+                "$ref": "#/components/schemas/ResourceUpdate"
               }
             }
           },

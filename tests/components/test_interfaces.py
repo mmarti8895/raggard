@@ -288,3 +288,163 @@ def test_real_cli_validates_without_displaying_input(monkeypatch, capsys):
             }
         else:
             assert err.strip() == "Invalid request"
+
+
+def test_all_http_operations_match_client_commands_and_reject_missing_controls():
+    digest = "sha256:" + "f" * 64
+    artifact = {"artifact_id": "draft", "version": "1.0.0", "digest": digest}
+    node = {"version": "1.0.0", "input": {"event_id": "e"}}
+    examples: dict[str, dict] = {
+        "Artifact": artifact,
+        "Publication": artifact
+        | {"review_receipt": "review1", "test_receipt": "test1"},
+        "Bindings": {"aliases": {"orders": "src1"}},
+        "Decision": {"decision": "deny", "reason": "Incomplete", "digest": digest},
+        "Empty": {},
+        "NodeInvocation": node,
+        "Page": {"limit": 10, "cursor": "page2"},
+        "QueryRequest": REQUEST,
+        "ResourceUpdate": {"credential_ref": "ref1"},
+        "ResourceConfig": {
+            "connector": "git",
+            "version": "1.0.0",
+            "endpoint_ref": "repo",
+            "operations": ["read"],
+            "classification": "internal",
+            "access": "read",
+            "mapping_revision": "m1",
+            "schedule": "manual",
+            "retention_days": 7,
+            "rate_limit": 10,
+            "volume_limit": 500,
+            "credential_ref": "local",
+        },
+        "Sample": {"mapping_revision": "m1", "limit": 10},
+        "Search": REQUEST,
+        "Sql": {
+            "source_id": "src1",
+            "view": "orders",
+            "statement_id": "sum",
+            "parameters": {},
+            "limit": 20,
+        },
+        "Symbols": {"source_id": "src1", "commit": "0" * 40, "identifier": "Product"},
+        "Sync": {"mode": "backfill", "limit": 20},
+        "WorkflowInvocation": node | {"workflow_id": "report"},
+    }
+    updates = {
+        "run_cancel",
+        "workflow_cancel",
+        "resource_update",
+        "resource_publish",
+        "resource_pause",
+        "resource_resume",
+        "resource_retire",
+        "node_publish",
+        "node_bind",
+        "node_rollback",
+        "approval_decide",
+    }
+    assert len(OPERATIONS) == 47
+    for name, op in OPERATIONS.items():
+        payload = examples[op.body.__name__]
+        raw = json.dumps(payload).encode()
+        target = "item" if "{id}" in op.path else None
+        url = op.path.replace("{id}", target or "")
+        key = KEY if op.method != "GET" else None
+        revision = "current" if name in updates else None
+        expected = prepare(
+            name, raw, resource=target, idempotency_key=key, expected_revision=revision
+        )
+        assert (
+            from_cli(name.split("_"), raw, resource=target, key=key, revision=revision)
+            == expected
+        )
+        if op.method == "GET":
+            params = {k: str(v) for k, v in payload.items()}
+            assert from_http("GET", url, b"", params=params) == expected
+        else:
+            assert (
+                from_http(op.method, url, raw, key=key, revision=revision) == expected
+            )
+            with pytest.raises(ValueError):
+                from_http(op.method, url, raw, revision=revision)
+            if revision:
+                with pytest.raises(ValueError):
+                    from_http(op.method, url, raw, key=key)
+        with pytest.raises(ValueError):
+            prepare(
+                name,
+                json.dumps(payload | {"tenant_id": "other"}).encode(),
+                resource=target,
+                idempotency_key=key,
+                expected_revision=revision,
+            )
+
+
+@pytest.mark.parametrize("limit", ["+1", "1.0", "1000", " 1", "1\n", "01"])
+def test_invalid_http_page_limit(limit):
+    with pytest.raises(ValueError):
+        from_http("GET", "/v1/nodes", b"", params={"limit": limit})
+
+
+def test_named_cli_commands_outside_the_route_matrix():
+    artifact = json.dumps(
+        {"artifact_id": "dag", "version": "1.2.0", "digest": "sha256:" + "f" * 64}
+    ).encode()
+    assert from_cli(["workflow", "validate"], artifact).operation == "workflow_validate"
+    assert from_cli(["eval"], b'{"split":"tune"}').operation == "eval"
+    assert from_cli(["doctor"], b"{}").operation == "doctor_ready"
+    assert (
+        from_cli(
+            ["ingest"], b'{"mode":"backfill","limit":20}', resource="docs"
+        ).operation
+        == "resource_sync"
+    )
+    ref = b'{"credential_ref":"ref1"}'
+    call = from_cli(
+        ["resource", "reauth"], ref, resource="docs", revision="rev", key=KEY
+    )
+    assert call == from_http("PATCH", "/v1/sources/docs", ref, key=KEY, revision="rev")
+    with pytest.raises(ValueError):
+        from_cli(
+            ["resource", "reauth"],
+            b'{"credential_ref":"ref1","cursor":"x"}',
+            resource="docs",
+            revision="rev",
+        )
+    with pytest.raises(ValueError):
+        from_cli(["eval"], b'{"split":"held"}')
+    with pytest.raises(ValueError):
+        from_cli(["eval"], b'{"split":"tune"}', key=KEY)
+
+
+def test_cli_local_validation_reports_no_http_submission(monkeypatch, capsys):
+    import io
+    import sys
+
+    from raggard.v1.cli import main
+
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(b'{"split":"tune"}')))
+    monkeypatch.setattr(sys, "argv", ["raggard-contract", "eval"])
+    assert main() == 0
+    assert json.loads(capsys.readouterr().out) == {
+        "validated": True,
+        "operation": "eval",
+        "method": None,
+        "path": None,
+    }
+
+
+def test_reauth_cannot_swap_a_validated_revision():
+    from raggard.v1.operations import CredentialRevision, ResourceUpdate
+
+    request = from_cli(
+        ["resource", "reauth"],
+        b'{"credential_ref":"ref1"}',
+        resource="docs",
+        revision="rev",
+    )
+    assert isinstance(request.body, ResourceUpdate)
+    with pytest.raises(ValueError, match="frozen"):
+        request.body.root = CredentialRevision(credential_ref="ref2")

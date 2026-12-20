@@ -24,14 +24,14 @@ def main() -> int:
     except ValueError:
         print("Invalid request", file=sys.stderr)
         return 2
-    operation = OPERATIONS[request.operation]
+    operation = OPERATIONS.get(request.operation)
     print(
         json.dumps(
             {
                 "validated": True,
                 "operation": request.operation,
-                "path": operation.path,
-                "method": operation.method,
+                "path": operation.path if operation else None,
+                "method": operation.method if operation else None,
             }
         )
     )
