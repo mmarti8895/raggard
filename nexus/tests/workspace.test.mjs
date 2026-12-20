@@ -818,3 +818,23 @@ test("Joint chat resets optional consent when switching primary files and withdr
   assert.equal(second.options.length, 1);
   assert.doesNotMatch($("#chat").textContent, /book/);
 });
+test("Joint chat requires a match in both files and forgets the pair on disconnect", async (t) => {
+  const pending = await chat(t);
+  selectChatFile("#chat-second", "notes");
+  $("#preview-turn").click();
+  await reply(
+    request(pending, "chat/preview", {
+      files: ["guide", "notes"],
+      version: 1,
+      question,
+    }),
+    { status: "empty" },
+  );
+  assert.match($("#chat-status").textContent, /both files/i);
+  assert.ok($("#ask").hidden);
+  await reply(choose(pending, null, 2), {});
+  await reply(choose(pending, generator.id, 3), {});
+  assert.equal($("#chat-file").value, "");
+  assert.equal($("#chat-second").value, "");
+  assert.ok($("#chat-second").closest("[hidden]"));
+});

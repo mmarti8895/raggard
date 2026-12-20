@@ -130,12 +130,20 @@
         </details>
       </section>
       <form id="chat" hidden autocomplete="off" aria-labelledby="chat-heading">
-        <h2 id="chat-heading">Ask about a file</h2>
+        <h2 id="chat-heading">Ask about your files</h2>
         <p id="chat-model"></p>
         <label for="chat-file">Indexed file</label>
         <select id="chat-file" required>
           <option value="">Choose a file</option>
         </select>
+        <div id="other-source" hidden>
+          <label id="second-label" for="chat-second"
+            >Second file (optional)</label
+          >
+          <select id="chat-second">
+            <option value="">Use the first file only</option>
+          </select>
+        </div>
         <label for="question">Question</label>
         <input
           id="question"

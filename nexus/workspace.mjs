@@ -21,6 +21,7 @@ export function mount() {
 
   const chat = byId("chat");
   const fileChoice = byId("chat-file");
+  const second = byId("chat-second");
   const question = byId("question");
   const prepare = byId("preview-turn");
   const ask = byId("ask");
@@ -38,7 +39,7 @@ export function mount() {
     byId("turn").hidden = ask.hidden = stop.hidden = retry.hidden = true;
     byId("disclosure").open = false;
     prepare.hidden = prepare.disabled = false;
-    question.readOnly = fileChoice.disabled = false;
+    question.readOnly = fileChoice.disabled = second.disabled = false;
     for (const item of [
       byId("turn-budget"),
       byId("turn-excerpts"),
@@ -50,7 +51,13 @@ export function mount() {
       item.replaceChildren();
   }
 
+  function clearSecond() {
+    second.length = 1;
+    byId("other-source").hidden = true;
+  }
+
   function resetChat() {
+    clearSecond();
     resetTurn();
     chat.hidden = true;
     usage.replaceChildren();
@@ -72,6 +79,7 @@ export function mount() {
         state.roots[file.root].name + " / " + file.path,
       );
       option.value = file.id;
+      option.dataset.kind = state.roots[file.root].kind;
       fileChoice.append(option);
     }
     showChat();
@@ -84,9 +92,25 @@ export function mount() {
   question.oninput = () => {
     if (plan || chatRequest) editTurn();
   };
-  fileChoice.onchange = () => {
+  function changeFiles() {
     usage.replaceChildren();
     resetTurn();
+  }
+  second.onchange = changeFiles;
+  fileChoice.onchange = () => {
+    changeFiles();
+    clearSecond();
+    if (!fileChoice.value) return;
+    const fromGit = fileChoice.selectedOptions[0].dataset.kind === "git";
+    const otherKind = fromGit ? "folder" : "git";
+    for (const option of Array.from(fileChoice.options)) {
+      if (option.dataset.kind === otherKind)
+        second.append(option.cloneNode(true));
+    }
+    byId("other-source").hidden = second.options.length === 1;
+    byId("second-label").textContent = fromGit
+      ? "Add a folder file (optional)"
+      : "Add a Git file (optional)";
   };
 
   async function sendChat(route, body, receive) {
@@ -135,10 +159,13 @@ export function mount() {
     plan = data;
     prepare.disabled = false;
     if (data.status !== "ready") {
-      notice.textContent =
-        data.status === "empty"
-          ? "No matching evidence. Try a different question or file."
-          : "Over budget. Shorten your question or choose another file.";
+      if (data.status === "empty")
+        notice.textContent = second.value
+          ? "Both files need matching evidence. Try terms from both or choose one file."
+          : "No matching evidence. Try a different question or file.";
+      else
+        notice.textContent =
+          "Over budget. Shorten your question or choose another file.";
       return;
     }
     byId("turn").hidden = ask.hidden = false;
@@ -176,7 +203,11 @@ export function mount() {
     notice.textContent = "Retrieving evidence and checking the budget…";
     sendChat(
       "preview",
-      { version, question: question.value, files: [fileChoice.value] },
+      {
+        version,
+        question: question.value,
+        files: [fileChoice.value, second.value].filter(Boolean),
+      },
       displayPlan,
     );
   };
@@ -193,7 +224,7 @@ export function mount() {
   }
 
   function finishTurn(message) {
-    question.readOnly = fileChoice.disabled = false;
+    question.readOnly = fileChoice.disabled = second.disabled = false;
     stop.hidden = true;
     prepare.hidden = false;
     notice.textContent = message;
@@ -236,7 +267,8 @@ export function mount() {
     question.focus();
   }
   ask.onclick = () => {
-    ask.hidden = question.readOnly = fileChoice.disabled = true;
+    ask.hidden = true;
+    question.readOnly = fileChoice.disabled = second.disabled = true;
     stop.hidden = false;
     stop.focus();
     notice.textContent = "Generating a local answer…";

@@ -368,7 +368,7 @@ main:has(#sources:not([hidden])) {
   margin: 16px 0 6px;
   font-size: 15px;
 }
-#chat-file,
+#chat select,
 #question {
   width: 100%;
   font-size: 16px;
