@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn, execFileSync } from "node:child_process";
+import { spawn, spawnSync, execFileSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { once } from "node:events";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -22,7 +22,12 @@ function onboard(...args) {
 
 async function verify(path, inputs, onReady) {
   const token = randomBytes(32).toString("hex");
-  const env = { ...process.env, NEXUS_EVAL_TOKEN: token };
+  const agent = { ...process.env };
+  delete agent.NEXUS_EVAL_TOKEN;
+  delete agent.RAGGARD_AGENT_SEMANTIC;
+  if (inputs.semantic) agent.RAGGARD_AGENT_SEMANTIC = "1";
+  if (inputs.noModel) agent.LOCALAPPDATA = dir;
+  const env = { ...agent, NEXUS_EVAL_TOKEN: token };
   const server = spawn(process.execPath, ["http.mjs", path, "0"], {
     env,
     stdio: ["ignore", "pipe", "inherit"],
@@ -36,7 +41,7 @@ async function verify(path, inputs, onReady) {
     });
     assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/eval\/v1\/query$/);
     onReady?.();
-    await compare({ path, token, env, url, ...inputs });
+    await compare({ path, token, env, agent, url, ...inputs });
   } finally {
     lines.close();
     server.kill();
@@ -44,8 +49,10 @@ async function verify(path, inputs, onReady) {
   }
 }
 
-async function checkedEvidence(path, mixed = false) {
-  const { server, code } = createWorkspace(path);
+async function checkedEvidence(path, mixed) {
+  const { server, code } = createWorkspace(path, {
+    retrieval: mixed?.retrieval,
+  });
   const checked = new Map();
   let browser;
   try {
@@ -78,7 +85,7 @@ async function checkedEvidence(path, mixed = false) {
           .click();
         await status("File withdrawn");
       }
-      const query = mixed ? "orchid" : key;
+      const query = mixed ? mixed.query : key;
       await page.fill("#query", query);
       const search = page.waitForResponse(origin + "/workspace/search");
       await page.press("#query", "Enter");
@@ -125,14 +132,18 @@ async function checkedEvidence(path, mixed = false) {
   }
 }
 
-async function verifyMixed() {
+async function verifyMixed(retrieval) {
+  const semantic = retrieval === "hybrid" || retrieval === "vector";
+  const query = semantic ? "automobile" : "orchid";
   const base = mkdtempSync(join(dir, "mixed-"));
   const repo = repository(base);
-  const original = "// Résumé.\r\nOrchid shipped.";
+  const original = semantic
+    ? "// Résumé.\r\nCar."
+    : "// Résumé.\r\nOrchid shipped.";
   const pin = repo.commit(original);
   const folder = join(base, "notes");
   mkdirSync(folder);
-  const text = "Café.\r\nOrchid tested.";
+  const text = semantic ? "Café.\r\nVehicle." : "Café.\r\nOrchid tested.";
   writeFileSync(join(folder, "plan.md"), text);
   const grant = join(base, "grant.json");
   writeFileSync(
@@ -144,7 +155,7 @@ async function verifyMixed() {
       ],
     }),
   );
-  const checked = await checkedEvidence(grant, true);
+  const checked = await checkedEvidence(grant, { query, retrieval });
   assert.equal(checked.size, 2);
   const path = join(base, "catalog.json");
   const both = ["code", "plan"];
@@ -154,20 +165,41 @@ async function verifyMixed() {
   ]) {
     writeFileSync(path, JSON.stringify({ principal: "reader", sources }));
     const ids = Object.keys(sources);
-    const cases = [{ query: "orchid", source_ids: ids }];
+    const cases = [{ query, retrieval, source_ids: ids }];
+    if (semantic && key === "both")
+      cases.push({
+        query: "x".repeat(128),
+        retrieval,
+        source_ids: ids,
+        line: null,
+        fallback: retrieval === "hybrid",
+      });
+    if (retrieval === "vector" && key === "both") {
+      cases.push({ query, retrieval: "lexical", source_ids: ids, line: null });
+      const request = { query, retrieval, source_ids: ids };
+      await verify(path, { ids, cases: [{ ...request, status: 422 }] });
+      await verify(path, {
+        ids,
+        semantic: true,
+        noModel: true,
+        cases: [{ ...request, status: 503 }],
+      });
+    }
     if (key === "kept")
-      cases.push({ query: "orchid", source_ids: both, status: 404 });
+      cases.push({ query, retrieval, source_ids: both, status: 404 });
     await verify(path, {
       ids,
       cases,
       pin,
       original,
       text,
+      semantic,
       mixedRows: checked.get(key),
     });
   }
   console.log(
-    "Mixed Git and folder keyword citations agree before and after independent withdrawal at",
+    retrieval ?? "default",
+    "mixed Git and folder citations agree before and after independent withdrawal at",
     pin.commit,
   );
 }
@@ -420,6 +452,8 @@ try {
   await verifyMixed();
   if (process.argv.includes("--workspace")) await verifyWorkspace();
   if (process.argv.includes("--semantic")) {
+    for (const retrieval of ["lexical", "vector", "hybrid"])
+      await verifyMixed(retrieval);
     const path = "manual/guide.md";
     const text = "Lunar eclipse\r\nVehicle repairs";
     repo.stage(path, text);
@@ -475,18 +509,21 @@ async function compare({
   ids,
   browserChecks,
   mixedRows,
+  agent,
 }) {
   const requests = cases.map(
     ({
       query,
       scope,
       mode,
+      retrieval,
       source_ids = scope ? undefined : ["plan"],
       navigation,
     }) => ({
       query,
       scope,
       mode,
+      retrieval,
       source_ids,
       navigation,
     }),
@@ -507,11 +544,33 @@ async function compare({
     const body = await response.json();
     if (status === 404)
       assert.deepEqual(body, { error: "Source unavailable." });
-    if (status === 422) {
+    if (status === 503)
+      assert.deepEqual(body, { error: "Local embeddings unavailable." });
+    if (status === 422 || status === 503) {
       assert.deepEqual(Object.keys(body), ["error"]);
+      assert.ok(!body.error.includes(token));
+      assert.doesNotMatch(body.error, /Orchid|Résumé|Vehicle|Car\./);
       assert.doesNotMatch(body.error, /private detail|Traceback|checkout/);
     }
-    if (mixedRows) {
+    if (input.retrieval) {
+      const cli = spawnSync(
+        process.env.PYTHON || "python",
+        ["-B", "nexus_eval.py", "query", "--port", new URL(url).port],
+        { env, input: JSON.stringify(input), timeout: 8000, encoding: "utf8" },
+      );
+      assert.equal(cli.status, { 200: 0, 422: 2, 404: 3, 503: 4 }[status]);
+      if (status === 200) {
+        assert.deepEqual(JSON.parse(cli.stdout), body);
+        assert.equal(cli.stderr, "");
+      } else {
+        assert.equal(cli.stdout, "");
+        assert.doesNotMatch(
+          cli.stderr,
+          /Traceback|checkout|Orchid|Vehicle|Résumé/,
+        );
+        assert.ok(!cli.stderr.includes(token));
+      }
+    } else if (mixedRows) {
       const direct = JSON.parse(
         execFileSync(
           process.execPath,
@@ -540,7 +599,14 @@ async function compare({
     const hybrid = input.mode === "hybrid" && !cases[index].fallback;
     assert.equal(
       body.route,
-      input.navigation ? "code_navigation" : hybrid ? "hybrid" : "lexical",
+      cases[index].fallback
+        ? "lexical"
+        : (input.retrieval ??
+            (input.navigation
+              ? "code_navigation"
+              : hybrid
+                ? "hybrid"
+                : "lexical")),
     );
     if (cases[index].fallback) assert.match(body.warnings[0], /keyword search/);
     if (line === null) {
@@ -694,6 +760,7 @@ async function compare({
     })),
   ];
   const mcp = execFileSync(process.execPath, ["stdio.mjs", path], {
+    env: agent,
     timeout: 8000,
     encoding: "utf8",
     input: messages
@@ -715,6 +782,16 @@ async function compare({
     mcp[1].result.tools[0].inputSchema.properties.scope?.const,
     cases.some((c) => c.scope) ? "repository" : undefined,
   );
+  if (cases.some((c) => c.retrieval)) {
+    const enabled =
+      mcp[1].result.tools[0].inputSchema.properties.retrieval.enum;
+    assert.deepEqual(
+      enabled.toSorted(),
+      agent.RAGGARD_AGENT_SEMANTIC
+        ? ["hybrid", "lexical", "vector"]
+        : ["lexical"],
+    );
+  }
   const python = execFileSync(
     process.env.PYTHON || "python",
     [
