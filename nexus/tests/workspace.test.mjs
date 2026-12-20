@@ -430,3 +430,52 @@ test("Disconnect interrupts generation and a reconnected model rejects late resp
   await reply(first, { text: "Stale" });
   assert.equal($("#model-reply").textContent, "Fresh");
 });
+
+test("A stale selection needs a new choice and lost selection requests do not enable testing", async (t) => {
+  const pending = await local(t);
+  await reply(probe(pending), {}, 409);
+  assert.equal($("#model").value, "");
+  assert.match($("#model-status").textContent, /select the model again/i);
+  const failed = choose(pending, generator.id, 2);
+  failed.reject(Error("no route"));
+  await settle();
+  assert.equal($("#model-info").hidden, true);
+  assert.match($("#model-status").textContent, /unconfirmed/i);
+  await reply(choose(pending, generator.id, 3), {});
+  const slow = probe(pending, 3);
+  t.mock.timers.tick(12000);
+  assert.ok(slow.options.signal.aborted);
+  await reply(slow, { text: "late" });
+  assert.equal($("#model-reply").textContent, "");
+  assert.match($("#model-status").textContent, /timed out/i);
+  probe(pending, 3).reject(Error("lost network"));
+  await settle();
+  assert.match($("#model-status").textContent, /unavailable/i);
+});
+
+test("A withdrawn grant clears the model, credentials and any concurrent query", async (t) => {
+  const pending = await local(t);
+  const req = search(pending);
+  await reply(probe(pending), {}, 403);
+  assert.ok(req.options.signal.aborted);
+  assert.ok($("#models").hidden);
+  assert.equal($("#query").value, "");
+  assert.equal($("#model-endpoint").textContent, "");
+  assert.match($("#status").textContent, /withdrawn/i);
+});
+
+for (const close of [false, true]) {
+  test(
+    (close ? "Close" : "Expiry") + " suppresses in-flight model replies",
+    async (t) => {
+      const pending = await local(t);
+      const req = probe(pending);
+      if (close) $("#close").click();
+      else t.mock.timers.tick(900000);
+      assert.ok(req.options.signal.aborted);
+      await reply(req, { text: "secret" });
+      assert.equal($("#model-reply").textContent, "");
+      assert.ok($("#models").hidden);
+    },
+  );
+}

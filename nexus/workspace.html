@@ -72,6 +72,42 @@
           <button class="primary" id="connect">Connect</button>
         </div>
       </form>
+      <details id="models" hidden>
+        <summary>
+          Settings · Models <span id="model-mode">Search only</span>
+        </summary>
+        <label for="model">Chat model</label>
+        <select id="model" autocomplete="off">
+          <option value="">Search only</option>
+          <option id="local-model">Local · Qwen2.5 0.5B Instruct</option>
+        </select>
+        <p>Embeddings are off. Search uses keywords in both modes.</p>
+        <div id="model-info" hidden>
+          <dl>
+            <dt>Model ID</dt>
+            <dd id="model-id"></dd>
+            <dt>Local server</dt>
+            <dd id="model-endpoint"></dd>
+            <dt>Token limits</dt>
+            <dd id="model-limits"></dd>
+          </dl>
+          <p>
+            No sign-in or charges. Only this test prompt goes to llama.cpp on
+            your device. Files and search queries stay out of the test.
+          </p>
+          <p id="model-prompt"></p>
+          <div class="actions">
+            <button type="button" id="test-model" class="primary">
+              Test connection
+            </button>
+            <button type="button" id="disconnect">Disconnect</button>
+          </div>
+        </div>
+        <div role="status" aria-atomic="true">
+          <p id="model-status"></p>
+          <p id="model-reply"></p>
+        </div>
+      </details>
       <section id="sources" hidden aria-labelledby="sources-title">
         <div class="actions">
           <h2 id="sources-title">Sources</h2>

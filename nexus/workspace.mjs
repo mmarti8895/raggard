@@ -10,6 +10,106 @@ export function mount() {
   const cancel = byId("cancel");
   const files = byId("files");
   let csrf, expiry, active;
+  const models = byId("models");
+  const model = byId("model");
+  const testModel = byId("test-model");
+  const modelStatus = byId("model-status");
+  const reply = byId("model-reply");
+  let version = 0,
+    modelRequest;
+
+  function showModel(generator) {
+    models.hidden = false;
+    byId("local-model").value = byId("model-id").textContent = generator.id;
+    byId("model-endpoint").textContent = generator.endpoint;
+    byId("model-prompt").textContent = generator.prompt;
+    byId("model-limits").textContent =
+      generator.contextTokens +
+      " context · " +
+      generator.outputTokens +
+      " output";
+  }
+
+  function searchOnly() {
+    model.value = "";
+    byId("model-mode").textContent = "Search only";
+    byId("model-info").hidden = true;
+    reply.textContent = "";
+  }
+
+  async function sendModel(testing) {
+    modelRequest?.abort();
+    const controller = (modelRequest = new AbortController());
+    const deadline = setTimeout(() => controller.abort(), 12000);
+    const payload = testing
+      ? { version }
+      : { model: model.value || null, version: ++version };
+    reply.textContent = "";
+    testModel.disabled = true;
+    modelStatus.textContent = testing
+      ? "Testing connection…"
+      : "Updating selection…";
+    let response, data;
+    try {
+      response = await fetch(
+        testing ? "/workspace/model/test" : "/workspace/model",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Workspace-CSRF": csrf,
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        },
+      );
+      data = await response.json();
+      controller.signal.throwIfAborted();
+    } catch {
+      response = null;
+    } finally {
+      clearTimeout(deadline);
+    }
+    if (controller !== modelRequest) return;
+    modelRequest = null;
+    testModel.disabled = false;
+    if (response?.status === 403) {
+      clear();
+      status.textContent =
+        "Access expired or withdrawn. Restart the workspace to reconnect.";
+    } else if (!response?.ok) {
+      if (!testing || response?.status === 409) {
+        searchOnly();
+        modelStatus.textContent =
+          "Selection unconfirmed. Select the model again or close the session.";
+      } else {
+        modelStatus.textContent =
+          controller.signal.aborted || response?.status === 504
+            ? "Test timed out. Check the local server and retry."
+            : "Model unavailable. Start llama.cpp with the approved model and retry.";
+      }
+    } else if (testing) {
+      modelStatus.textContent = "Connected. Model reply";
+      reply.textContent = data.text;
+    } else {
+      modelStatus.textContent = model.value
+        ? "Ready to test."
+        : "Disconnected. Search only.";
+    }
+  }
+  model.onchange = () => {
+    if (model.value) {
+      byId("model-mode").textContent = "Local";
+      byId("model-info").hidden = false;
+    } else searchOnly();
+    sendModel(false);
+  };
+  byId("disconnect").onclick = () => {
+    searchOnly();
+    model.focus();
+    sendModel(false);
+  };
+  testModel.onclick = () => sendModel(true);
 
   function resetSources() {
     preview.textContent = "Preview sources";
@@ -32,6 +132,20 @@ export function mount() {
     busy(false);
     csrf = null;
     resetSources();
+    modelRequest?.abort();
+    modelRequest = null;
+    version = 0;
+    searchOnly();
+    models.open = false;
+    models.hidden = true;
+    modelStatus.textContent = byId("local-model").value = "";
+    for (const id of [
+      "model-id",
+      "model-endpoint",
+      "model-limits",
+      "model-prompt",
+    ])
+      byId(id).textContent = "";
     sources.hidden = true;
     code.value = query.value = "";
     results.replaceChildren();
@@ -132,6 +246,7 @@ export function mount() {
     code.value = "";
     post("session", { code: value }, (session) => {
       csrf = session.csrf;
+      if (session.generator) showModel(session.generator);
       expiry = setTimeout(() => {
         clear();
         status.textContent =
