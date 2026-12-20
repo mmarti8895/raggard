@@ -2,9 +2,10 @@
 
 import hashlib
 import json
+import textwrap
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
+from types import FunctionType, SimpleNamespace
 from unittest.mock import MagicMock, call
 
 from evaluation.dependencies.postgres_controls.portability_cases import (
@@ -12,6 +13,7 @@ from evaluation.dependencies.postgres_controls.portability_cases import (
     portability_cases,
     read_record,
 )
+from evaluation.dependencies.postgres_controls.wsl_profile import render
 
 
 def sample(role, spent):
@@ -26,6 +28,67 @@ def sample(role, spent):
         },
         "writes": [["review", "pending", role + "-proposal"]],
     }
+
+
+class MatrixGeneration(unittest.TestCase):
+    def test_generated_matrix_decodes_binding_before_candidate_calls(self):
+        root = Path(__file__).resolve().parents[3]
+        run = root / "docs/phase0/execution"
+        entry = Path(__file__).with_name("namespace.py")
+        manifest = json.loads(
+            (root / "eval/manifests/postgresql-wsl.json").read_bytes()
+        )
+        source = render(
+            entry.read_bytes().replace(b"\r\n", b"\n"),
+            manifest["files"][entry.relative_to(root).as_posix()],
+        )
+        prior = run / "postgres-checkpoint-39"
+        record = json.loads((prior / "observations.json").read_bytes())
+        fixture = (
+            entry.with_name("checkpoint_cases.py").read_bytes().replace(b"\r\n", b"\n")
+        )
+        port = (
+            entry.with_name("portability_cases.py").read_bytes().replace(b"\r\n", b"\n")
+        )
+        self.assertEqual(hashlib.sha256(source).hexdigest(), record["source_sha256"])
+        self.assertEqual(hashlib.sha256(fixture).hexdigest(), record["fixture_sha256"])
+        # Verify the exact script bytes before exercising the binding read in isolation.
+        prior_text = (prior / "REPORT.md").read_text(encoding="utf8")
+        glue = prior_text.split("addition += b'''", 1)[1].split("'''", 1)[0].encode()
+        addition = textwrap.indent(fixture.decode(), "    ").encode() + b"\n" + glue
+        identity_line = b"    identity = server_identity(verified, binding)\n"
+        derived = source.replace(identity_line, identity_line + addition)
+        self.assertEqual(hashlib.sha256(derived).hexdigest(), record["script_sha256"])
+        report = (run / "postgres-portability-44/REPORT.md").read_text(encoding="utf8")
+        extra = report.split('extra = b"""', 1)[1].split('"""', 1)[0].encode()
+        anchor = b"def run_matrix(run):\n"
+        candidate = derived.replace(anchor, port + b"\n\n" + anchor).replace(
+            addition, addition + extra
+        )
+        pin = "a9fb00927d2b5ab17f0b9660d2a1ef3f445c2a0b95fe871d446b54f904ff3104"
+        self.assertEqual(hashlib.sha256(candidate).hexdigest(), pin)
+        self.assertIn(
+            f'assert hashlib.sha256(candidate).hexdigest() == "{pin}"', report
+        )
+        code = compile(candidate, "<isolated namespace>", "exec")
+        (matrix,) = [
+            c for c in code.co_consts if getattr(c, "co_name", None) == "run_matrix"
+        ]
+        identity = MagicMock(side_effect=InterruptedError)
+        invoke = FunctionType(
+            matrix,
+            {
+                "__builtins__": {},
+                "json": json,
+                "verify_namespace": MagicMock(return_value=("verified", None)),
+                "activate": MagicMock(return_value=(None, None, None)),
+                "file_bytes": MagicMock(return_value=b'{"pid": 32}'),
+                "server_identity": identity,
+            },
+        )
+        with self.assertRaises(InterruptedError):
+            invoke(SimpleNamespace(root=root))
+        identity.assert_called_once_with("verified", {"pid": 32})
 
 
 class InputReceipt(unittest.TestCase):

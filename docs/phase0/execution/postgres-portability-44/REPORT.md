@@ -22,9 +22,11 @@ Seven initial tests failed with an empty reader and adapter fixture. A separatel
 
 Migration cost remains high for in-flight runs. Each serializer needs an explicit field mapping and an authoritative budget and grant reconciliation. This experiment covers two fixed JSON-compatible records only. It does not prove crash recovery, arbitrary framework state transfer, lease fencing, interrupt resumption, durable replacement storage or the other replacement contracts.
 
+Independent review found that inserting the fixture inside `run_matrix` made its later `import json` local. The generated script compiled, but line 482 raised `UnboundLocalError` on the earlier binding read. The corrected assembly defines the fixture before the function and inserts only the call and checks in the function. The offline test rebuilds the pinned source and calls its matrix entry with an isolated binding. It verifies the decoded PID reaches the identity check and stops there. No adapter, namespace setup or server runs in that test.
+
 ## Verify offline
 
-Run in PowerShell from the project root using the cached tools. The two changed files passed Ruff 0.17.7 and mypy 1.18.2. All 37 tests passed, including ten new cases. Coverage.py 7.18.0 reported 176 statements and 28 branches with zero misses across the two new files.
+Run in PowerShell from the project root using the cached tools. The two changed files passed Ruff 0.17.7 and mypy 1.18.2. All 38 tests passed, including eleven new cases. Coverage.py 7.18.0 reported 211 statements and 28 branches with zero misses across the two new files.
 
 ~~~powershell
 $files=@('evaluation/dependencies/postgres_controls/portability_cases.py','evaluation/dependencies/postgres_controls/test_portability_cases.py')
@@ -84,19 +86,23 @@ print(json.dumps(dict(status="blocked_before_setup",observed_utc=datetime.now(ti
 
 Keep the original [Native-34](../native-34/REPORT.md#reproduction-and-isolation) host checks, private temporary copy and staged member verification. Require an isolated network namespace with only loopback, a Unix socket only, remapped UID 999 and GID 989 with zero effective capabilities, private mode 0700 directories and the clean [WSL-29 preflight commands](../postgres-wsl-29/runs.json) for driver, namespace and index. Stop on any mismatch.
 
-In the [Checkpoint-39 reproduction](../postgres-checkpoint-39/REPORT.md#live-reproduction), derive and verify the full script through its digest check. In the private lab only, use the following addition before writing the derived script under a fresh name. It runs after the synthetic roles and policies exist. Retain the original adapter, bootstrap guard, 45-second matrix deadline, 128 namespace cases and six shutdown checks.
+In the [Checkpoint-39 reproduction](../postgres-checkpoint-39/REPORT.md#live-reproduction), derive and verify the full script through its digest check. In the private lab only, use the following addition before writing the derived script under a fresh name. The fixture is defined at module scope so its imports cannot shadow the launcher’s JSON reader. Call it after the synthetic roles and policies exist. Retain the original adapter, bootstrap guard, 45-second matrix deadline, 128 namespace cases and six shutdown checks.
 
 ~~~python
 port = entry.with_name("portability_cases.py").read_bytes().replace(b"\r\n", b"\n")
 assert hashlib.sha256(port).hexdigest() == "93c234b57e238b65517f95ce81e2de468a31771807722fd72d4cffe75ffad3c4"
-extra = textwrap.indent(port.decode(), "    ").encode() + b"""
+extra = b"""
     observed = portability_cases(connect, PostgresSaver, empty_checkpoint)
     guard.check()
     print("PORTABILITY44 " + json.dumps(observed), flush=True)
 """
 assert derived.count(addition) == 1
-candidate = derived.replace(addition, addition + extra)
-assert candidate.replace(extra, b"") == derived
+anchor = b"def run_matrix(run):\n"
+module = port + b"\n\n"
+assert derived.count(anchor) == 1
+candidate = derived.replace(anchor, module + anchor).replace(addition, addition + extra)
+assert candidate.replace(module, b"").replace(extra, b"") == derived
+assert hashlib.sha256(candidate).hexdigest() == "a9fb00927d2b5ab17f0b9660d2a1ef3f445c2a0b95fe871d446b54f904ff3104"
 assert (lab / "wsl29-inputs.tar.gz").stat().st_dev == Path("/tmp/private").stat().st_dev
 with (lab / entry.with_name("portability44.py")).open("xb") as dest:
     dest.write(candidate)
