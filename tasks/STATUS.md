@@ -1,5 +1,11 @@
 # Raggard execution status
 
+## December 20, 2026. PostgreSQL and document portability
+
+[Portability-45](../docs/phase0/execution/postgres-portability-45/REPORT.md) resolves the local host discrepancy for this experiment only. The owner approved a separate reviewed WSL profile. The actual adapter transferred both scoped checkpoints, 128 namespace cases passed and all six shutdown checks passed. Preserve WSL-29 and the Portability-44 rejection. [MCP-46](../docs/phase0/execution/mcp-closure-46/REPORT.md) matched 28 active wheels to their lock entries. [Document-47](../docs/phase0/execution/document-portability-47/REPORT.md) replayed two immutable documents in a separate reader. All 56 combined offline tests passed.
+
+RG-P0-DEPS remains blocked at 7/17. Do not rerun these observations for counts. For 4.2, identify the durable replacement and its recovery, lease and approval semantics before claiming workflow migration. For 3.4 the MCP verifier and ingress contract remain unresolved. The other pending checks still need artifact, containment, platform and owner inputs in [the execution guide](../openspec/changes/rg-p0-deps/execution.md). No new local UI work or production acceptance follows.
+
 ## December 20, 2026. Local workspace verified
 
 [RG-EVAL-CW-JOURNEY](../openspec/changes/nexus-cw-journey/verification.md) completes L1 through L10, 40/40 local tasks. At 215363e, offline Qwen quoted both selected files and the connected browser checked their original locations. Independent first use passed on three layouts. All 239 Nexus tests passed with full coverage. Common Git evidence and exclusions agreed across Chromium, HTTP, MCP and Python. See the [operator guide](../nexus/README.md#first-session-with-two-sources).

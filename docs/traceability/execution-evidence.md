@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Dependency checks, December 20
+
+For CORE-009, CORE-011, CORE-012 and HUB-024, [Portability-45](../phase0/execution/postgres-portability-45/REPORT.md) and [Document-47](../phase0/execution/document-portability-47/REPORT.md) add live adapter and independent JSON replay evidence under 4.2. Both owners retained separate scope, source revision and byte spans. [MCP-46](../phase0/execution/mcp-closure-46/REPORT.md) joins 28 locked wheels to the historical package list for 3.4. The old receipt identifies only the SDK by digest. Live identity validation and complete replacement qualification remain pending.
+
 ## Joint local workspace, December 20
 
 [RG-EVAL-CW-JOURNEY](../../openspec/changes/nexus-cw-journey/verification.md) records local component evidence for CW-01 through CW-08 at 215363e. The operator reviewed one Git file and one folder file in a shared budget. Offline Qwen returned checked quotations. Three browser layouts demonstrated follow-up, Stop, model loss, withdrawal, stale citation rejection and retry. The common Git grant agreed across Chromium and the three agent interfaces. Folder chat remains local to the browser. Production requirement ownership and release gates are unchanged.

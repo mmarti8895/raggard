@@ -316,6 +316,14 @@ Before staging Python wheels, run `python -I -B evaluation/dependencies/verified
 
 The retained Ubuntu PostgreSQL 16.15 server is affected by CVE-2026-6460. Do not start it. Live evaluation requires the [pinned PGDG 16.16 profile](evaluation/dependencies/postgres_controls/README.md). The [package review](docs/phase0/execution/postgres-cve-22/REPORT.md) covers this CVE only.
 
+To check the saved [PostgreSQL handoff](docs/phase0/execution/postgres-portability-45/REPORT.md), [MCP wheels](docs/phase0/execution/mcp-closure-46/REPORT.md) and [document exports](docs/phase0/execution/document-portability-47/REPORT.md), run this from the repository root. It reads synthetic receipts offline and does not start a database.
+
+```powershell
+python -B -m unittest evaluation.dependencies.postgres_controls.test_portability_profile evaluation.dependencies.test_mcp_closure evaluation.dependencies.test_document_portability
+```
+
+For a new live observation use the [separate WSL portability profile](docs/phase0/execution/postgres-portability-45/REPRODUCE.md). It checks both host tools and uses a temporary copy of the verified lab. Keep the original profile unchanged.
+
 ## Run the planning sandbox on Windows
 
 From the repository root in a regular PowerShell window with Python and the Codex CLI (`codex.cmd`) on PATH, run
