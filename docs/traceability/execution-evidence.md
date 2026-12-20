@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Single-file local chat
+
+[RG-EVAL-CW-CHAT](../../openspec/changes/nexus-cw-chat/verification.md) provides CW-03, CW-05, CW-06, CW-07 and CW-08 component evidence at 6bbf3f7. The actual offline generator received the reviewed request, returned file-linked answers and reported usage. The connected browser checked Stop, explicit retry, withdrawal and offline recovery at three sizes. The combined first-use journey and full production acceptance remain separate.
+
 ## Local model test
 
 [RG-EVAL-CW-MODELS](../../openspec/changes/nexus-cw-models/verification.md) verifies local CW-03, CW-04 and CW-08 behavior on e8ea143. The offline Qwen generator answered a fixed synthetic question while the workspace retained separate search access. Independent review, three viewport checks, timeout, disconnect and real shutdown are recorded. Hosted, production, credentials and distribution gates remain separate.

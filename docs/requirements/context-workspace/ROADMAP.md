@@ -2,7 +2,7 @@
 
 Start with one README. Import it, ask about a command and follow the answer to its source. Keep that path working with the network off. Add a second path for approved repositories and folders, then join it with real local model chat.
 
-**Current checkpoint.** L1 through L8 passed local verification. See the [offline generator check](../../../openspec/changes/nexus-cw-models/verification.md). L9 has separate owner approval for bounded local chat. L10 still requires a verified conversation and a cross-store review. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
+**Current checkpoint.** L1 through L9 passed local verification. See the [offline generator check](../../../openspec/changes/nexus-cw-models/verification.md) and [verified README conversation](../../../openspec/changes/nexus-cw-chat/verification.md). L10 requires owner approval for a joint Git and folder selection. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
 
 ## How to read this
 
@@ -33,15 +33,15 @@ L1 is the first user-visible fix. L2, L3 and L4 can start independently on fixtu
 
 ```powershell
 python -I -B scripts/sandbox.py
-openspec status --change nexus-cw-chat --json
-openspec instructions apply --change nexus-cw-chat --json
+openspec status --change nexus-cw-journey --json
+openspec instructions apply --change nexus-cw-journey --json
 ```
 
-For example, after approval of the L9 session-only chat and API, paste this into Codex.
+For example, after approval of the L10 cross-store session, paste this into Codex.
 
 ```text
-$poteto-mode $openspec-apply-change nexus-cw-chat
-Follow the local workspace roadmap. Verify an answer, follow-up, withdrawal and search fallback
+$poteto-mode $openspec-apply-change nexus-cw-journey
+Follow the local workspace roadmap. Verify a cross-store answer, citations, follow-up, parity and recovery
 on the actual connected launcher. Record evidence before checking off each task.
 Keep production gates closed.
 ```
@@ -182,10 +182,10 @@ Save sanitized captures under the change's evidence directory. Prefix each filen
 
 **Depends on** [L1](#import), [L4](#retrieval), [L7](#models), [L8](#budget). [RG-EVAL-CW-CHAT](../../../openspec/changes/nexus-cw-chat/design.md) covers CW-07, CW-03, CW-05, CW-06, CW-08.
 
-- [ ] Follow the [file scope](../../../openspec/changes/nexus-cw-chat/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-chat/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
-- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-chat/specs/nexus-cw-chat/spec.md). A supported answer opens its actual line and version, the outbound context matches the preview and reported usage reconciles without double counting.
-- [ ] **Live.** Ask, follow up and open the citation in the connected browser with a real offline generator. Compare permitted evidence IDs and token counts. Revoke the file and retry with the runtime stopped.
-- [ ] **Performance and review.** Measure Ask to visible answer with a verified citation. Complete the [review checklist](#review).
+- [x] Follow the [file scope](../../../openspec/changes/nexus-cw-chat/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-chat/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.
+- [x] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-chat/specs/nexus-cw-chat/spec.md). A supported answer opens its actual line and version, the outbound context matches the preview and reported usage reconciles without double counting.
+- [x] **Live.** Ask, follow up and open the citation in the connected browser with a real offline generator. Compare permitted evidence IDs and token counts. Revoke the file and retry with the runtime stopped.
+- [x] **Performance and review.** Measure Ask to visible answer with a verified citation. Complete the [review checklist](#review).
 
 <a id="journey"></a>
 

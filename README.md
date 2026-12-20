@@ -70,6 +70,26 @@ $config = @{roots = @($git, @{kind = 'folder'; root = $folder})}
 
 Git uses the saved commit. Folder edits appear after **Refresh preview** and **Index files**. **Withdraw** removes a file for this session. **Close session** clears the in-memory index. Stop the launcher with Ctrl+C and remove the temporary grant with `Remove-Item -LiteralPath $grant`. Read [limits and recovery](nexus/README.md#source-grants) before using a larger project.
 
+### Ask about a README
+
+For a short local chat, first [start the offline generator](nexus/README.md#offline-generator-check). In a second PowerShell terminal at the project root, create a disposable folder and grant access only to that folder.
+
+```powershell
+$folder = (New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("orchid-" + [guid]::NewGuid()))).FullName
+[IO.File]::WriteAllText((Join-Path $folder 'README.md'), "Release notes`nOrchid ships on Friday.`nOrchid uses the blue train.")
+$grant = Join-Path $env:TEMP ("grant-" + [guid]::NewGuid() + ".json")
+$config = @{roots = @(@{kind = 'folder'; root = $folder})}
+[IO.File]::WriteAllText($grant, ($config | ConvertTo-Json -Depth 4))
+$env:RAGGARD_LLAMA_PORT = '18181'
+try { node nexus/connect.mjs $grant } finally { Remove-Item Env:RAGGARD_LLAMA_PORT }
+```
+
+1. Pair at the printed address. Choose **Preview sources**, review the file, then **Index files**. In **Settings · Models** select local Qwen.
+2. Under **Ask about a file**, choose README.md. Ask “When does Orchid ship?” and choose **Preview**. Check the excerpts, context meter and **Review the exact request**. Preview sends nothing to Qwen.
+3. Choose **Ask**. Open the line 2 citation to check Friday against the file. Follow up with “Which train does Orchid use?” and preview again. Check the blue train on line 3.
+4. **Stop** discards the pending reply. **Retry** prepares another preview. If the model stops, search results remain available. [See limits and recovery](nexus/README.md#local-chat).
+5. Choose **Close session**, stop both processes with Ctrl+C and remove the temporary grant with `Remove-Item -LiteralPath $grant`. The example folder remains at `$folder`.
+
 ### Test a local chat model
 
 Use [the offline generator setup](nexus/README.md#offline-generator-check) for the pinned Qwen model and portable llama.cpp runtime. Start the model server first. Then use the grant from [the folder example](#search-a-folder-or-a-whole-git-checkout) in a private PowerShell terminal.

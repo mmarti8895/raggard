@@ -1,5 +1,11 @@
 # Raggard execution status
 
+## December 19, 2026. Resume after local chat verification
+
+[RG-EVAL-CW-CHAT](../openspec/changes/nexus-cw-chat/verification.md) passed all four tasks at 6bbf3f7. Local progress is 36/40. [Run a README chat](../README.md#ask-about-a-readme). The monitored session used a single selected source with pinned offline Qwen. All 230 tests and 43 agent parity cases passed.
+
+Next is [RG-EVAL-CW-JOURNEY 1.1](../openspec/changes/nexus-cw-journey/tasks.md). L6 and L9 are verified. The [design](../openspec/changes/nexus-cw-journey/design.md) awaits owner approval to select a Git and folder file together for a reviewed turn and test first use and common Git parity. No hosted disclosure or production gate changed. RG-P0-DEPS remains at 7/17 with the TLS-43 checkpoint.
+
 ## December 19, 2026. RG-EVAL-CW-CHAT
 
 Started at ff9fc07 after verified import, retrieval, budget and model tasks. Owner approval covers local Qwen and the session-only chat API. Codex owns integration and source authorization. Separate worktrees cover the UI, turn planning and live probe. Keep the offline tab separate. Verify disclosure, revocation, budget, citation checks, explicit retry and offline recovery.

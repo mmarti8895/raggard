@@ -3722,14 +3722,15 @@
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser",
-        "npm --prefix nexus run parity"
+        "npm --prefix nexus run parity",
+        "cd nexus && node tests/chat-browser.mjs"
       ],
-      "verification_status": "Approved session-only local Qwen chat and API. Verification in progress.",
+      "verification_status": "Local session chat verified with offline Qwen, 230 tests, full coverage, 43 agent parity cases and live review on three layouts. Production acceptance remains separate.",
       "specialization": "frontend",
       "completion_evidence": [
         "openspec/changes/nexus-cw-chat/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "in_progress",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3742,11 +3743,27 @@
         "nexus/workspace-openapi.json",
         "nexus/agents/query.mjs",
         "nexus/tests/connected.test.mjs",
+        "nexus/workspace.mjs",
+        "nexus/workspace.html",
+        "nexus/workspace.css",
+        "nexus/agents/conversation.mjs",
+        "nexus/agents/turn.mjs",
+        "nexus/agents/generator.mjs",
+        "nexus/agents/sources.mjs",
+        "nexus/tests/turn.test.mjs",
+        "nexus/tests/sources.test.mjs",
+        "nexus/tests/workspace.test.mjs",
+        "nexus/tests/generator.test.mjs",
+        "nexus/tests/chat-browser.mjs",
+        "nexus/tests/isolated-model.mjs",
         "openspec/changes/nexus-cw-chat/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-CHAT"
+      "full_requirement_verification_owner": "RG-CW-CHAT",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-chat/verification.md for implementation 6bbf3f7"
+      ]
     },
     {
       "id": "RG-EVAL-CW-JOURNEY",

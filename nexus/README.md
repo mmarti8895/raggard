@@ -52,6 +52,16 @@ node tests/models-browser.mjs
 
 The test closes the relay and server. The extracted and staged files remain operator-owned. Remove them when no longer needed.
 
+## Local chat
+
+Try the [README example](../README.md#ask-about-a-readme) with a fresh grant. An offline tab never transfers its imports. The connected session needs an indexed file and a selected local model. The connection test sends only its fixed question. **Ask** sends the reviewed excerpts, your question and at most the last supported question and answer for that selection. Selecting another file for preview or changing models clears that history. The workspace keeps it only in memory.
+
+- **Preview** shows the lines and the exact messages. It counts UTF-8 bytes including message framing as a conservative upper bound for this model. The meter includes the 32-token reply allowance out of 2,048 tokens. Actual usage appears separately after each attempt. Unknown usage is never counted as zero.
+- **Ask** uses a preview once. The model has eight seconds to respond. A supported answer must match an excerpt. Check the citation yourself because the model can pick an irrelevant line. Try more specific keywords for empty results or a shorter question if over budget.
+- **Stop** ignores late output. **Retry** makes a new preview for explicit confirmation. If the runtime is unavailable, check the destination and restart the pinned server before retrying. Keyword search works separately. After withdrawal or a revision change, review and index again. Close the session to discard its working state.
+
+See the [workspace API](workspace-openapi.json) and [live evidence](../openspec/changes/nexus-cw-chat/verification.md). Run `node tests/chat-browser.mjs` from nexus with the same isolated test environment as the generator check. The test uses temporary files and stops its servers.
+
 ## Source grants
 
 The [PowerShell example](../README.md#search-a-folder-or-a-whole-git-checkout) uses `node nexus/connect.mjs <grant.json>`. Use a trusted single-user machine and a private, unlogged terminal. Store the UTF-8 JSON grant outside the sources. The server accepts one or two non-overlapping absolute local directories. Each entry has exactly `kind` and `root`, plus a full lowercase 40- or 64-digit commit for Git. This Unix example grants two reviewed directories.
