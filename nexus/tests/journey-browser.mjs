@@ -36,7 +36,8 @@ async function manual({ origin, code, offline }) {
 
 async function review(device, width, height, full) {
   const started = performance.now();
-  await withJourney(async ({ origin, code, offline, runtime, pin, put }) => {
+  await withJourney(async (session) => {
+    const { origin, code, offline, runtime, pin, put, lab } = session;
     const browser = await chromium.launch({
       executablePath: process.env.CHROME,
     });
@@ -121,6 +122,7 @@ async function review(device, width, height, full) {
         return plan;
       }
       async function check(plan) {
+        const checked = [];
         const count = runtime.trace.length;
         const result = await submit("#ask", "ask");
         assert.equal(result.status, "answered");
@@ -157,6 +159,7 @@ async function review(device, width, height, full) {
             (await page.innerText("#chat-citation")).includes(row.commit),
           );
           assert.equal(row.commit, plan.evidence[index].commit);
+          checked.push(row);
         }
         console.log(
           device,
@@ -167,6 +170,7 @@ async function review(device, width, height, full) {
           "model ms",
           Math.round(data.timings.prompt_ms + data.timings.predicted_ms),
         );
+        return checked;
       }
       await page.goto(origin);
       await page.evaluate((value) => {
@@ -180,10 +184,17 @@ async function review(device, width, height, full) {
       await page.waitForSelector("#confirm");
       await press("#confirm");
       await wait("#status", "Index ready");
+      if (lab) {
+        await page.fill("#query", "Contact");
+        await press("#search");
+        await wait("#results", "Contact [email]");
+        assert.doesNotMatch(await page.innerText("body"), /@example\.invalid/);
+        await inspect("masked");
+      }
       await page.fill("#query", "automobile");
       await press("#search");
       if (mode === "lexical") {
-        await wait("main > p", "Embeddings are off");
+        await wait("main > p", "Embeddings are off for ranking");
         await wait("#status", "No matches");
         await inspect("lexical");
       } else {
@@ -197,7 +208,7 @@ async function review(device, width, height, full) {
         await page.waitForSelector("#confirm");
         await press("#confirm");
         await wait("#status", "Index ready");
-        await wait("#summary", "155 reused");
+        await wait("#summary", lab ? "2 reused" : "155 reused");
         await page.fill("#query", "automobile");
         await press("#search");
         await wait("#results", "Car.");
@@ -207,6 +218,7 @@ async function review(device, width, height, full) {
         await inspect("refresh");
         await press("#dismiss");
       }
+      if (lab) await lab.search(page, origin, mode);
       await press("#models summary");
       await page.selectOption("#model", await page.textContent("#model-id"));
       await wait("#model-status", "Ready to test");
@@ -216,11 +228,26 @@ async function review(device, width, height, full) {
       const first = await preview(initialQuestion);
       if (before) {
         await inspect("before");
+        if (lab) {
+          await lab.withdrawWorkspace();
+          const calls = runtime.trace.length;
+          const rejected = page.waitForResponse(origin + "/workspace/chat/ask");
+          await press("#ask");
+          assert.equal((await rejected).status(), 409);
+          await wait("#chat-status", "Source or session changed");
+          assert.equal(await page.textContent("#results"), "");
+          assert.equal(await page.textContent("#turn-request"), "");
+          await inspect("denied");
+          assert.equal(runtime.trace.length, calls);
+          assert.equal(await page.textContent("#answer"), "");
+          console.log(device, "SQL revocation blocked live dispatch");
+        }
         await press("#close");
         await wait("#status", "Session closed");
         return;
       }
-      await check(first);
+      const citations = await check(first);
+      await lab?.parity(citations, mode);
       if (full) {
         assert.equal(
           await page.textContent("#turn-heading"),
@@ -295,9 +322,16 @@ async function review(device, width, height, full) {
               });
               return response.status;
             },
-            { turn: last.turn, proof: previous.headers()["x-workspace-csrf"] },
+            {
+              turn: last.turn,
+              proof: previous.headers()["x-workspace-csrf"],
+            },
           );
         assert.equal(await checkLink(), 200);
+        if (lab) {
+          await lab.withdrawWorkspace();
+          assert.equal(await checkLink(), 409);
+        }
         await page.click("#files summary");
         await page
           .getByRole("button", { name: "Withdraw " + folder, exact: true })
@@ -307,6 +341,7 @@ async function review(device, width, height, full) {
         assert.doesNotMatch(await page.textContent("#chat"), /Orchid|Friday/);
         assert.equal(await checkLink(), 409);
         await inspect("withdrawn");
+        await lab?.withdrawAgent(mode);
         await page.selectOption("#chat-file", { label: git });
         await page.fill("#question", "When did Gitlast ship?");
         const single = await submit("#preview-turn", "preview");
@@ -340,6 +375,10 @@ async function review(device, width, height, full) {
   console.log(device, "cleanup passed");
 }
 if (process.argv.includes("--manual")) {
+  assert.ok(
+    !process.argv.includes("--database"),
+    "Database journeys require the synthetic driver.",
+  );
   if (!process.stdout.isTTY || !process.stdin.isTTY)
     throw Error("Use a private terminal.");
   await withJourney(manual);
@@ -349,6 +388,7 @@ if (process.argv.includes("--manual")) {
     ["tablet", 820, 1024],
     ["phone", 390, 844],
   ]) {
+    if (process.argv.includes("--desktop") && device !== "desktop") continue;
     await review(device, width, height, true);
     if (!before && device === "desktop" && !process.argv.includes("--quick"))
       for (let run = 1; run < 5; run++)

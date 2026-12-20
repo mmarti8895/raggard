@@ -10,7 +10,7 @@ import { createQueryServer } from "../agents/http.mjs";
 import { serveStdio } from "../agents/mcp.mjs";
 import { openCatalog } from "../agents/query.mjs";
 
-const questions = {
+export const questions = {
   lexical: "Gitlast shipped on Friday",
   hybrid: "Gitlast shipped on Friday",
   vector: "Gitlast shipped Orchid ships",
@@ -106,6 +106,7 @@ export async function checkAgents(
   writeFileSync(path, JSON.stringify({ principal: "reader", sources }));
   const catalog = openCatalog(path, { semantic: true });
   async function query(input) {
+    const deadline = performance.now() + 4000;
     const result = catalog.query(input);
     const approved = await release(input, result.evidence);
     if (approved === null)
@@ -115,6 +116,10 @@ export async function checkAgents(
       result.evidence.map((e) => e.text),
     );
     assert.deepEqual(catalog.query(input), result);
+    assert.ok(
+      performance.now() < deadline,
+      "Agent release exceeded the query budget",
+    );
     return result;
   }
   const token = randomBytes(32).toString("hex");

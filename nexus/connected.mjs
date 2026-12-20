@@ -119,7 +119,8 @@ export function createWorkspace(
     throw Error("Use a source grant for semantic search.");
   encoder(retrieval); // Verify local assets before opening the listener.
   const label = {
-    lexical: "Keyword search matches the words you enter. Embeddings are off.",
+    lexical:
+      "Keyword search matches the words you enter. Embeddings are off for ranking.",
     vector: "Vector search finds similar meanings using local embeddings.",
     hybrid:
       "Hybrid search looks for matching words and, when available, similar meanings.",

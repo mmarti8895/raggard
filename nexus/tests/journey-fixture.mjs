@@ -6,7 +6,16 @@ import { isolatedModel } from "./isolated-model.mjs";
 import { sourceFixture } from "./source-fixture.mjs";
 
 export async function withJourney(review) {
-  const fixture = sourceFixture();
+  if (process.argv.includes("--database")) {
+    const { withDatabase } = await import("../../database/tests/session.mjs");
+    const { journeyLab } = await import("./journey-lab.mjs");
+    return withDatabase((send) => serve(review, journeyLab(send)));
+  }
+  return serve(review);
+}
+
+async function serve(review, lab) {
+  const fixture = lab?.fixture ?? sourceFixture();
   let runtime, server;
   async function offline() {
     const current = runtime;
@@ -19,10 +28,11 @@ export async function withJourney(review) {
       "Release notes\nOrchid ships on Friday.\nOrchid uses the blue train.",
     );
     const retrieval = process.env.RAGGARD_RETRIEVAL;
-    fixture.put("a.md", "Vehicle.");
+    if (!lab) fixture.put("a.md", "Vehicle.");
     runtime = await isolatedModel();
     const workspace = createWorkspace(fixture.path, {
       generatorPort: runtime.port,
+      run: lab?.run,
       retrieval,
     });
     server = workspace.server;
@@ -35,6 +45,7 @@ export async function withJourney(review) {
       runtime,
       pin: fixture.roots[0].commit,
       put: fixture.put,
+      lab,
     });
   } finally {
     try {
