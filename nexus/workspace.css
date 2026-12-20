@@ -236,6 +236,13 @@ dd {
   font-size: 16px;
   white-space: pre-wrap;
 }
+#model-reply:not(:empty) {
+  background: #eaf8f2;
+  color: #11563e;
+  border-left: 4px solid #1b7958;
+  font-size: 17px;
+  font-weight: 600;
+}
 #model-status {
   font-weight: 600;
   color: #5630bd;

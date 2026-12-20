@@ -89,7 +89,7 @@ export function mount() {
             : "Model unavailable. Start llama.cpp with the approved model and retry.";
       }
     } else if (testing) {
-      modelStatus.textContent = "Connected. Model reply";
+      modelStatus.textContent = "Connected. Model reply received";
       reply.textContent = data.text;
     } else {
       modelStatus.textContent = model.value
