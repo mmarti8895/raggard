@@ -223,6 +223,16 @@ node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs
 
 Look for `hybrid`. If you see `lexical`, check the warning. Omit `mode` for regular keyword search. See [hybrid search in MCP, HTTP and Python](nexus/README.md#local-hybrid-search) for client commands, storage and refresh instructions.
 
+### Ask from a terminal or an agent
+
+Start the [agent server](nexus/README.md#http-and-python) with its own catalog and token. Before stopping the server, run this from `nexus` in that same PowerShell window.
+
+~~~powershell
+'{"query":"RAGFlow","source_ids":["requirements"],"retrieval":"lexical"}' | python -B nexus_eval.py query --port 8767
+~~~
+
+The command returns a JSON answer with the original lines and file hashes. You can [combine files from Git and a folder](nexus/README.md#search-files-together) or enable offline vector and hybrid search. Agent permissions come from the catalog. Connecting the browser grants agents no access.
+
 ### Find definitions and exact phrases
 
 [Navigate JavaScript and Python](nexus/README.md#navigate-code) to find named declarations, direct calls or other name reads in approved Git files. For example, the navigation catalog can locate both the definition of `planSearch` and the line where the engine calls it. No database or model is required.
@@ -302,9 +312,9 @@ Raggard can be used as the information layer behind an existing assistant or app
 
 The architecture direction is approved. Work is currently focused on evaluating the software components it would rely on, checking their licenses and security, and testing important access and execution boundaries. Passing an individual experiment does not mean the application is complete or ready for production.
 
-The next steps are to finish that evaluation, compare candidate platforms and workflow approaches, and obtain approval to begin production implementation. Development can then build up from a small working source-to-answer path to the connection manager, specialists and workflows.
+Local engineering can proceed alongside that evaluation. Try the [browser workspace](#run-raggard-nexus) or the [agent client](#ask-from-a-terminal-or-an-agent). PostgreSQL recovery and retrieval are tested in a separate disposable lab. The production service still needs platform and runtime decisions, release testing and approval.
 
-There is no application quick-start command yet. Technical contributors can follow the [development instructions](AGENTS.md) and [evaluation guide](evaluation/dependencies/README.md). The latest completed work, blockers and resume order are kept in [tasks/STATUS.md](tasks/STATUS.md).
+Technical contributors can follow the [development instructions](AGENTS.md) and [evaluation guide](evaluation/dependencies/README.md). The latest completed work, blockers and resume order are kept in [tasks/STATUS.md](tasks/STATUS.md).
 
 ## PostgreSQL evaluation
 

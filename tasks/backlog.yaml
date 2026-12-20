@@ -4047,7 +4047,8 @@
         "npm --prefix nexus run browser",
         "npm --prefix nexus run parity",
         "pwsh -NoProfile -File database/tests/verify.ps1",
-        "pwsh -NoProfile -File database/tests/verify.ps1 -CompareVectors"
+        "pwsh -NoProfile -File database/tests/verify.ps1 -CompareVectors",
+        "npm --prefix nexus run parity -- --semantic"
       ],
       "specialization": "backend",
       "completion_evidence": [
@@ -4063,14 +4064,15 @@
         "database"
       ],
       "acceptance_stage": "component",
-      "verification_status": "Tasks 1.1 to 1.3 verified. Mixed-source keyword and synthetic pgvector parity contribute to 1.4.",
+      "verification_status": "Tasks 1.1 to 1.3 verified. Explicit lexical, vector, hybrid and CLI parity plus synthetic pgvector comparison contribute to 1.4.",
       "partial_evidence": [
         "openspec/changes/rg-p0-local/ranking.md",
         "docs/phase0/local-storage/README.md",
-        "openspec/changes/rg-p0-local/parity.md"
+        "openspec/changes/rg-p0-local/parity.md",
+        "openspec/changes/rg-p0-mixed-retrieval/verification.md"
       ],
       "blockers": [
-        "Live browser storage is session-only. The current temporary database accepts synthetic data only. Mixed-mode agent and CLI authorization changes need explicit interface approval."
+        "Browser storage is session-only. The PostgreSQL lab accepts synthetic data only. Integrated authentication and grant lifecycle need an approved service profile."
       ]
     },
     {

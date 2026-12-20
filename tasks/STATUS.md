@@ -8,6 +8,7 @@ The [execution register](../docs/phase0/execution/parallel-tracks.md) and [ADR 0
 |---|---:|---|
 | rg-p0-tracks | 2/2 | Local graph checked. Keep all production edges. |
 | rg-p0-foundation | 2/3 | Full contract and transport approval, locked build and CI |
+| rg-p0-mixed-retrieval | 3/3 | Explicit ID retrieval and CLI verified with separate grants |
 | rg-p0-local | 3/4 | Connect the authorized service and storage to the full journey. Keep browser and agent credentials isolated. |
 | rg-p0-platform | 1/3 | Qualify candidates, frozen labels and reference inputs before scoring |
 | rg-p0-runtime | 1/3 | Durable transfer and controlled provider comparison |
@@ -15,7 +16,7 @@ The [execution register](../docs/phase0/execution/parallel-tracks.md) and [ADR 0
 
 The verified preliminary RG-EVAL-PLATFORM and RG-EVAL-RUNTIME rows cover only task 1.1. The final comparison tasks remain with RG-P0-PLATFORM and RG-P0-RUNTIME. Component checks cannot promote the production foundation.
 
-The owner approved the rg-p0-mixed-retrieval API and CLI extension with separate operator grants. Codex owns this portion of 1.4. Preserve session-only indexing until an approved service profile supplies current authorization and storage lifecycle guarantees. The temporary lab accepts synthetic data only. Start from [parity results](../openspec/changes/rg-p0-local/parity.md) and the [database comparison](../docs/phase0/local-storage/README.md#compare-pgvector-and-the-local-workspace). Do not replay unchanged qualification work.
+The [approved retrieval API and CLI](../openspec/changes/rg-p0-mixed-retrieval/verification.md) passed all 65 live interface cases. The next decision for task 1.4 is the database authentication and retention profile for the combined journey. Preserve session-only indexing until an approved service profile supplies current authorization and storage lifecycle guarantees. The temporary lab accepts synthetic data only. Start from [parity results](../openspec/changes/rg-p0-mixed-retrieval/parity.md) and the [database comparison](../docs/phase0/local-storage/README.md#compare-pgvector-and-the-local-workspace). Do not replay unchanged qualification work.
 
 ## December 20, 2026. Paused workflow transfer
 

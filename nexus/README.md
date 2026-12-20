@@ -134,7 +134,7 @@ Run `node nexus/tests/bridge-browser.mjs` from the repository root after install
 
 ## Local agent evaluation
 
-Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. Set `PYTHON` to a trusted Python executable path if needed. Follow [Verify](#verify) to install the locked dependencies and compare HTTP, MCP and Python. The parity script also compares two common Git keyword queries against Chromium. Folder selections, chat, hybrid and navigation are outside the browser comparison.
+Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. Set `PYTHON` to a trusted Python executable path if needed. Follow [Verify](#verify) to install the locked dependencies and compare HTTP, MCP and Python. The parity script checks Git and mixed-source queries against Chromium. Include `--semantic` with the verified local embedding model for vector and hybrid coverage. Chat and navigation are outside the browser comparison.
 
 The operator selects files in [example.json](example.json). Copy it for your own tests. Paths resolve relative to the catalog. The principal labels one local operator. Every client of that process can read every listed file. Use a separate catalog and process for each scope. Keep the catalog and source directory under your control. Use IDs of 1–64 ASCII letters, digits, underscores or hyphens. Clients select IDs or explicitly request keyword search over an indexed Git catalog.
 
@@ -172,6 +172,28 @@ Set-Location ..
 ```
 
 For a foreground server run `node http.mjs example.json 8767` from `nexus` with the token set. Use the same port in the HTTP URL and Python's `port=` argument. The server requires a bearer token of 32–128 URL-safe letters, digits, underscores or hyphens, an explicit IPv4 loopback host and port, and no Origin header. See the [OpenAPI contract](openapi.json). Python raises `NexusError` with a numeric `status` on failure. MCP uses tool errors for rejected queries.
+
+### Search files together
+
+Use a separate agent catalog. For a mixed selection, copy a reviewed Git entry from the [pinned catalog](example-git.json) into your own catalog and add an explicit local file. In this example `code` is that Git entry and `notes` is a path such as `notes/plan.md` relative to the catalog. Resolve the Git repository relative to the new catalog too. Each granted file is readable by every client of the process. Grant only files you have reviewed. A browser session, its exclusions and its withdrawals never change the agent catalog.
+
+Use the HTTP launch steps above with your catalog in place of `example.json`. For meaning-based search, [stage the pinned model](../README.md#search-by-meaning) first. In the launch shell set `$env:RAGGARD_AGENT_SEMANTIC = '1'` **before** starting the server. For MCP, pass the same setting to the stdio process. Keep it unset for keyword-only mixed retrieval. This setting is independent of the browser search setting.
+
+From `nexus`, while the loopback server is running, use the same request for all four interfaces.
+
+~~~powershell
+$body = '{"query":"release schedule","source_ids":["code","notes"],"retrieval":"hybrid"}'
+$body | python -B nexus_eval.py query --port 8767
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8767/eval/v1/query -Headers $headers -ContentType application/json -Body $body
+python -B -c "from nexus_eval import query; print(query('release schedule', ['code','notes'], retrieval='hybrid')['answer'])"
+~~~
+
+For MCP call `context_query` with that JSON object. For the CLI pipe one UTF-8 JSON object up to 16 KiB and close standard input. Only the environment supplies the HTTP token. Exit codes are 0 for a result including no matches, 2 for invalid input, 3 for denied or hidden sources and 4 for an unavailable service. Errors use standard error.
+
+- `lexical` matches keywords. `vector` uses local similarity alone. `hybrid` combines both and reports the lexical route with a warning when a query has no usable embedding. An unavailable model returns HTTP 503. Check the route and citations before using a result.
+- Select 1–20 unique IDs, up to 100,000 UTF-16 units and 1,000 passages combined. The agent builds temporary sections only for the selection and checks the files and catalog again before returning up to three distinct excerpts. The four-second deadline is checked before release. Synchronous computation may continue until that check.
+- For exact matching or code navigation omit `retrieval`. Do not combine it with `scope`, `mode` or `navigation`. The existing indexed repository mode remains separate.
+- To withdraw access, remove the entry from the agent catalog. Existing processes refuse changed catalogs. Restart each with the narrower file list. Clear the semantic setting with `Remove-Item Env:RAGGARD_AGENT_SEMANTIC` if set. Stop the HTTP process and clear the token as shown above.
 
 ### Create a catalog from a repository
 
