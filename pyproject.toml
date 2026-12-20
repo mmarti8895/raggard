@@ -1,0 +1,30 @@
+[project]
+name = "raggard"
+version = "0.1.0.dev0"
+description = "Raggard Phase 0 contract qualification"
+requires-python = "==3.12.*"
+dependencies = []
+
+[project.optional-dependencies]
+qualification = ["pydantic==2.14.4", "pyjwt[crypto]==2.15.1", "cryptography==51.0.1"]
+
+[dependency-groups]
+dev = [
+    "coverage==7.18.0",
+    "jsonschema==4.26.0",
+    "mypy==1.18.2",
+    "pytest==9.2.0",
+    "ruff==0.17.7",
+]
+
+[build-system]
+requires = ["uv_build==0.11.2"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/contracts", "tests/components"]
+
+[tool.mypy]
+check_untyped_defs = true
+explicit_package_bases = true
+mypy_path = "src"
