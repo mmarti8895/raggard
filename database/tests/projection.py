@@ -21,7 +21,7 @@ for which, bound in [
     (resource.RLIMIT_CORE, 0),
 ]:
     resource.setrlimit(which, (bound, bound))
-scripts, corpus = json.load(sys.stdin)
+scripts, corpus = json.loads(sys.stdin.readline())
 index = runpy.run_path(
     str(Path("evaluation/dependencies/postgres_controls/index.py").resolve())
 )
@@ -251,6 +251,19 @@ def compare(admin, reader, batch):
         result["checks"].append(item["id"])
     return observed
 
+
+if corpus == "journey":
+    from session import exercise
+
+    with server() as binding, connect() as admin:
+        admin.execute(
+            "CREATE ROLE rg_reader NOLOGIN; CREATE ROLE workspace LOGIN IN ROLE rg_reader; CREATE ROLE agent LOGIN IN ROLE rg_reader"
+        )
+        migrate(admin)
+        with connect("workspace") as workspace, connect("agent") as agent:
+            exercise(admin, workspace, agent, scripts, scope, result)
+    print(json.dumps(result), flush=True)
+    sys.exit(0)
 
 if corpus is not None:
     with server() as binding, connect() as admin:
