@@ -638,7 +638,7 @@
         "uv run pytest tests/components/test_foundation.py",
         "uv run python -m raggard.contracts.export --check"
       ],
-      "verification_status": "Private query, citation and handoff checks pass, including read-only schema drift verification. The remaining domain records, public transport contracts, accepted build lock and CI are outstanding.",
+      "verification_status": "Private query, citation and handoff checks pass. At f5c38bd, 23 contract tests and four offline component tests cover schema drift, invalid fixtures and live limits on disclosure. The remaining domain records, public transport contracts, accepted build lock and CI are outstanding.",
       "specialization": "architect",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",

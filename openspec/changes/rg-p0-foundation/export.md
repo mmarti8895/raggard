@@ -39,3 +39,36 @@ On Windows, both test runs passed 22 tests. Coverage included all 500 statements
 An additional offline check used the cached jsonschema 4.26.0 Draft 2020-12 validator on both schemas, the PRD query and the Unicode handoff citation. Both examples passed. All 12 modifications failed validation. They covered caller identity, empty and oversized IDs, extra fields, an incomplete digest, a trailing newline or non-UTC offset in a timestamp, an invalid source ID and four invalid locator fields. This check added no dependency.
 
 Task 1.3 remains open for the remaining domain records, public transport parity, frozen build and CI. The local command exercises the backlog module directly. It does not verify a locked uv environment.
+
+## Repeatable component tests
+
+RG-P0-FOUNDATION 1.3, f5c38bd, 20 December 2026. The [request regression](../../../tests/contracts/test_query.py) first showed that adding a request field left the exported schema unchanged. Schema generation now stops when the field names differ. The [component tests](../../../tests/components/test_foundation.py) validate both saved schemas with Draft 2020-12. The cached validator initially accepted February 30 without its optional date-time checker. A test-local calendar check now complements the schema's UTC pattern.
+
+- The PRD section 8 query passed. Both the schema and decoder rejected seven invalid variants. The decoder also rejected the valid example when the deadline or tool allowance fell below its request.
+- The Unicode citation passed with both UTC spellings. Eleven invalid variants failed. Disclosure returned the exact quote with a current grant and stopped on changed source bytes or a missing grant.
+- Independent Codex review found that the first source substitution also invalidated the byte range. The revised test changes one byte before the quote, preserving its bytes, offsets and line. The full suite passed again.
+
+Run from the checkout root with cached development tools on Windows. The validator is used only by the component tests.
+
+~~~powershell
+$env:PYTHONPATH='src'
+$env:MYPYPATH='src'
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:PYTHONUTF8='1'
+$env:COVERAGE_FILE="$env:TEMP/rg-foundation-parity.coverage"
+$files=@('src/raggard/contracts','tests/contracts','tests/components')
+$runner=@('run','-q','--offline','--python','3.13','--with','jsonschema==4.26.0','--with','coverage==7.18.0','--with','mypy==1.18.2')
+python3.12.exe -B -m unittest discover -s tests/contracts
+python3.12.exe -B -m raggard.contracts.export --check
+uv @runner coverage run --branch -m unittest discover -s tests/components
+uv @runner coverage run --append --branch -m unittest discover -s tests/contracts
+uv @runner coverage report -m --fail-under=100
+uv @runner mypy --cache-dir "$env:TEMP/rg-foundationcheck" --explicit-package-bases --check-untyped-defs @files
+uvx --offline ruff check @files
+uvx --offline ruff format --check @files
+openspec.cmd validate rg-p0-foundation --strict
+~~~
+
+All commands exited 0. Python 3.12.10 passed 23 contract tests and the read-only export check. The Windows cache lacked a Python 3.12 rpds-py wheel, so Python 3.13.2 ran the four component tests and 23 contract tests under coverage. All 580 statements and 120 branches across nine files ran. Ruff 0.17.7 and mypy passed. The saved schemas were byte-identical to d4cdac1. The database harness, Nexus, runtime checks and all 13 [live captures](../rg-p0-local/journey.md#live-results) were unchanged, so the prior five journeys and three revocation checks still apply.
+
+This verifies private examples only. Field names alone cannot establish type equivalence. Task 1.3 remains open for the other records, public transport parity, accepted build lock and CI.
