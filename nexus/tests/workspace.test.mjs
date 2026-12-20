@@ -479,3 +479,127 @@ for (const close of [false, true]) {
     },
   );
 }
+
+const question = "Where is orchid?";
+const plan = {
+  turn: "1".repeat(32),
+  status: "ready",
+  input: 510,
+  reserve: 32,
+  available: 1506,
+  percent: 26,
+  request: "<img> Orchid",
+  evidence: [
+    { ...row, rootLabel: "book", path: "docs/README.md", kind: "git" },
+  ],
+};
+const completed = {
+  status: "answered",
+  answer: "<img> Orchid.",
+  citations: [row.id],
+  usage: { input: 170, output: 3, total: 173 },
+};
+
+function editQuestion(value) {
+  $("#question").value = value;
+  $("#question").dispatchEvent(new window.Event("input"));
+}
+async function chat(t) {
+  const pending = await setup(t);
+  await reply(pair(pending), {
+    csrf: "nonce",
+    expiresIn: 900,
+    sources: true,
+    generator,
+  });
+  await showPreview(pending);
+  await reply(confirm(pending), indexed);
+  await reply(choose(pending, generator.id, 1), {});
+  assert.equal(
+    $("#chat")?.hidden,
+    false,
+    "chat available for active files and local generation",
+  );
+  assert.equal($("#chat-file").value, "");
+  $("#chat-file").value = "guide";
+  $("#chat-file").dispatchEvent(new window.Event("change"));
+  editQuestion(question);
+  return pending;
+}
+function prepare(pending, label = "preview-turn", text = question) {
+  $("#" + label).click();
+  return request(pending, "chat/preview", {
+    version: 1,
+    files: ["guide"],
+    question: text,
+  });
+}
+function ask(pending, turn = plan.turn) {
+  $("#ask").click();
+  return request(pending, "chat/ask", { turn });
+}
+test("Chat discloses the selected request, checks inline evidence and refreshes the budget for follow-ups", async (t) => {
+  const pending = await chat(t);
+  await reply(prepare(pending), plan);
+  assert.equal($("#turn-request").textContent, plan.request);
+  assert.match($("#turn-budget").textContent, /510.*32.*1,?506/);
+  assert.equal(pending.length, 0);
+  await reply(ask(pending), completed);
+  assert.ok($("#answer").textContent.includes(completed.answer));
+  assert.equal($("#chat img"), null);
+  assert.match($("#chat-usage").textContent, /173/);
+  $("#chat-evidence button").click();
+  await reply(
+    request(pending, "chat/citation", { turn: plan.turn, id: row.id }),
+    citation,
+  );
+  assert.match($("#chat-citation").textContent, /manual.md/);
+  editQuestion("And on Friday?");
+  assert.equal($("#turn-budget").textContent, "");
+  assert.equal($("#chat-citation"), null);
+  await reply(prepare(pending, "preview-turn", "And on Friday?"), {
+    ...plan,
+    turn: "next",
+  });
+  await reply(ask(pending, "next"), {
+    ...completed,
+    status: "unsupported",
+    answer: "",
+    citations: [],
+  });
+  assert.match($("#chat-status").textContent, /support|uncertain/i);
+});
+test("Source withdrawal interrupts a generation without releasing the late answer", async (t) => {
+  const pending = await chat(t);
+  await reply(prepare(pending), plan);
+  const late = ask(pending);
+  $("#files button[data-id=guide]").click();
+  assert.ok(late.options.signal.aborted);
+  await reply(request(pending, "withdraw", { id: "guide" }), empty);
+  await reply(late, completed);
+  assert.equal($("#chat").hidden, true);
+  assert.doesNotMatch($("#chat").textContent, /Orchid/);
+});
+test("Stop preserves the question and Retry requires a fresh preview before search fallback", async (t) => {
+  const pending = await chat(t);
+  await reply(prepare(pending), plan);
+  const first = ask(pending);
+  $("#stop-turn").click();
+  assert.ok(first.options.signal.aborted);
+  await reply(request(pending, "chat/stop", { turn: plan.turn }), {});
+  await reply(first, completed);
+  assert.equal($("#question").value, question);
+  assert.equal($("#answer").textContent, "");
+  assert.match($("#chat-status").textContent, /stopped/i);
+  await reply(prepare(pending, "retry"), { ...plan, turn: "again" });
+  assert.equal(pending.length, 0);
+  await reply(ask(pending, "again"), {
+    status: "offline",
+    answer: "",
+    citations: [],
+    usage: { input: null, output: null, total: null },
+  });
+  assert.match($("#chat-status").textContent, /search only/i);
+  assert.match($("#chat-evidence").textContent, /Read only/);
+  assert.equal($("#question").value, question);
+});
