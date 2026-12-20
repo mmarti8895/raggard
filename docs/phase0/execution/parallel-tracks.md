@@ -6,6 +6,7 @@
 |---|---|---|---|
 | rg-p0-tracks | RG-DEV-TRACKS | CORE-031, HUB-027 | Planning graph and negative checks |
 | rg-p0-foundation | RG-P0-FOUNDATION local | CORE-001, CORE-002, CORE-004, CORE-023, CORE-028, CORE-029, HUB-001, HUB-002, HUB-003, HUB-025 | Private typed input and evidence tests, no promotion |
+| rg-p0-mixed-retrieval | RG-DEV-LOCAL 1.4 | FR-04, FR-08, FR-09 | Agent catalog ranking and CLI parity under separate grants |
 | rg-p0-local | RG-DEV-LOCAL | FR-01 through FR-04, FR-08, FR-09, CW-06 through CW-08, CORE-017 | Local ranking, live review, private PostgreSQL and integrated journey |
 | rg-p0-platform | RG-EVAL-PLATFORM | CORE-010, FR-15, GOV-02 | Matched raw measurements and gate decisions |
 | rg-p0-runtime | RG-EVAL-RUNTIME | FR-10, FR-11, WF-01 through WF-03 | Paired approval, accounting and recovery |

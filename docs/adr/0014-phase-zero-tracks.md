@@ -10,6 +10,10 @@ Retain [architecture approval](../phase0/execution/architecture-approval.json) a
 - B. RG-EVAL-PLATFORM and RG-EVAL-RUNTIME can measure approved local subsets in parallel with RG-P0-DEPS. Candidate installation requires accepted inputs and isolation. Preserve the complete dependency review before final comparisons, scoring and adoption.
 - C. RG-GATE-IMPLEMENT still needs all qualifications and explicit approval. Keep production dependencies and acceptance owners unchanged. Local results cannot authorize implementation in production, distribution, merge or deployment.
 
+## Local interface amendment
+
+On 20 December the owner explicitly approved the [mixed retrieval API and CLI](../../openspec/changes/rg-p0-mixed-retrieval/design.md) with separate operator grants. Keep the existing browser boundary. Use explicit agent IDs and a separate semantic opt-in. No browser credentials, model chat permissions, shared revocation service or production approval are implied.
+
 ## Consequences
 
 A common production chain delayed independent local work. Simply opening the implementation gate would conflate evidence and permission. Instead check the local graph independently, keep release status separate and reverify any promoted implementation against accepted dependencies. Preserve read-only sources, current authorization, scope boundaries, private sessions, existing budgets and synthetic data for durable tests. No hosted calls, unreviewed workers, cache or recursive dispatch.
