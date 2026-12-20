@@ -3597,14 +3597,15 @@
         "openspec validate nexus-cw-models --strict",
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
-        "npm --prefix nexus run browser"
+        "npm --prefix nexus run browser",
+        "cd nexus && node tests/models-browser.mjs"
       ],
-      "verification_status": "Bridge verified. Owner approved portable llama.cpp and Qwen2.5-0.5B-Instruct Q4_K_M for a synthetic local connection test. Keep live acceptance pending until available.",
+      "verification_status": "Bridge verified. Owner approved portable llama.cpp and Qwen2.5-0.5B-Instruct Q4_K_M for a synthetic local connection test. Verified on e8ea143 in Chromium with an isolated CPU runtime.",
       "specialization": "backend",
       "completion_evidence": [
         "openspec/changes/nexus-cw-models/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "in_progress",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3616,11 +3617,23 @@
         "nexus/workspace-openapi.json",
         "nexus/agents/generator.mjs",
         "nexus/tests/generator.test.mjs",
+        "nexus/connect.mjs",
+        "nexus/workspace.html",
+        "nexus/workspace.css",
+        "nexus/workspace.mjs",
+        "nexus/tests/connected.test.mjs",
+        "nexus/tests/workspace.test.mjs",
+        "nexus/tests/isolated-model.mjs",
+        "nexus/tests/isolated_model.py",
+        "nexus/tests/models-browser.mjs",
         "openspec/changes/nexus-cw-models/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-MODELS"
+      "full_requirement_verification_owner": "RG-CW-MODELS",
+      "actual_evidence": [
+        "openspec/changes/nexus-cw-models/verification.md for implementation and live review e8ea143"
+      ]
     },
     {
       "id": "RG-EVAL-CW-BUDGET",

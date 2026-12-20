@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Raggard local connected workspace",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Single-operator evaluation on http://127.0.0.1 at the launcher port. Exact Host and same Origin required. POST application/json only, 4096 bytes maximum. No agent Authorization header. Pairing expires after 900 seconds. Later requests require the matching cookie and in-memory CSRF value."
   },
   "servers": [
@@ -67,6 +67,46 @@
                       "type": "boolean",
                       "const": true,
                       "description": "Present only with a local source grant. Enables preview, batch, progress, cancel and withdraw."
+                    },
+                    "generator": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "endpoint",
+                        "sha256",
+                        "contextTokens",
+                        "outputTokens",
+                        "prompt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "const": "qwen2.5-0.5b-instruct-q4_k_m"
+                        },
+                        "endpoint": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^http://127[.]0[.]0[.]1:[1-9][0-9]{3,4}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "const": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+                        },
+                        "contextTokens": {
+                          "type": "integer",
+                          "const": 2048
+                        },
+                        "outputTokens": {
+                          "type": "integer",
+                          "const": 32
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "const": "What color is the sky on a clear day? Reply with one word."
+                        }
+                      },
+                      "description": "Only present when the operator enables a local generator. Search only is the initial selection. No credentials, project text, model transfers outside the device or paid calls."
                     }
                   }
                 }
@@ -697,6 +737,163 @@
         },
         "description": "Requires a source grant. Roots and commits are supplied only by the local operator."
       }
+    },
+    "/workspace/model": {
+      "post": {
+        "summary": "Select a local model or disconnect",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "model",
+                  "version"
+                ],
+                "properties": {
+                  "model": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "const": "qwen2.5-0.5b-instruct-q4_k_m"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          }
+        },
+        "description": "Requires an operator-configured generator. Increment version on each change. A null selection restores search only. Every change aborts the pending model test."
+      }
+    },
+    "/workspace/model/test": {
+      "post": {
+        "summary": "Test the current model using the fixed synthetic prompt",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "text"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "description": "Requires an operator-configured generator. Use the current selection version. No automatic retries. Search remains available."
+      }
     }
   },
   "components": {
@@ -749,7 +946,7 @@
         }
       },
       "Error503": {
-        "description": "Lookup busy, timed out or unavailable",
+        "description": "Lookup busy or unavailable, or the generator did not return a valid response for the pinned model.",
         "content": {
           "application/json": {
             "schema": {
@@ -769,7 +966,27 @@
         }
       },
       "Error409": {
-        "description": "Source grant only. Incomplete scan, changed input, unavailable revision, stale citation or failed lookup. Preview again and retry.",
+        "description": "Source or revision unavailable, or a model selection is stale, missing or busy.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "error"
+              ],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "Request refused."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error504": {
+        "description": "Local test exceeded eight seconds. Check the runtime and retry explicitly.",
         "content": {
           "application/json": {
             "schema": {

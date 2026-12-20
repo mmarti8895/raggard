@@ -1,5 +1,9 @@
 # Execution evidence by requirement
 
+## Local model test
+
+[RG-EVAL-CW-MODELS](../../openspec/changes/nexus-cw-models/verification.md) verifies local CW-03, CW-04 and CW-08 behavior on e8ea143. The offline Qwen generator answered a fixed synthetic question while the workspace retained separate search access. Independent review, three viewport checks, timeout, disconnect and real shutdown are recorded. Hosted, production, credentials and distribution gates remain separate.
+
 ## Local checkout and folder search
 
 [RG-EVAL-CW-SOURCES](../../openspec/changes/nexus-cw-sources/verification.md) adds CW-01, CW-04, CW-06 and CW-08 component evidence on b32d365. A pinned 150-file Git tree and separate folder passed last-batch and final-line citations, withdrawal, cancellation, version drift and recovery in Chromium. This is a local, single-session keyword index. Generation and full production acceptance remain separate.

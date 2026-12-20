@@ -70,6 +70,17 @@ $config = @{roots = @($git, @{kind = 'folder'; root = $folder})}
 
 Git uses the saved commit. Folder edits appear after **Refresh preview** and **Index files**. **Withdraw** removes a file for this session. **Close session** clears the in-memory index. Stop the launcher with Ctrl+C and remove the temporary grant with `Remove-Item -LiteralPath $grant`. Read [limits and recovery](nexus/README.md#source-grants) before using a larger project.
 
+### Test a local chat model
+
+Use [the offline generator setup](nexus/README.md#offline-generator-check) for the pinned Qwen model and portable llama.cpp runtime. Start the model server first. Then use the grant from [the folder example](#search-a-folder-or-a-whole-git-checkout) in a private PowerShell terminal.
+
+```powershell
+$env:RAGGARD_LLAMA_PORT = '18181'
+try { node nexus/connect.mjs $grant } finally { Remove-Item Env:RAGGARD_LLAMA_PORT }
+```
+
+Pair in Chromium. Open **Settings · Models**, select **Local · Qwen2.5 0.5B Instruct** and check the destination. **Test connection** sends only the displayed test question. **Disconnect** returns to search only. Stopping the generator leaves search available. Stop both processes with Ctrl+C when finished. Omit the port to disable generation.
+
 ### Search a Git snapshot in the browser
 
 With the [Nexus dependencies](nexus/README.md#verify) installed, open a private PowerShell terminal in the repository root. Preview a single file. Review the committed text for sensitive material before granting access.

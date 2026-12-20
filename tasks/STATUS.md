@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. Resume after local model verification
+
+[RG-EVAL-CW-MODELS](../openspec/changes/nexus-cw-models/verification.md) passed all four tasks at e8ea143. Local progress is 32/40. The owner separately approved RG-EVAL-CW-CHAT for a fresh import, evidence links, bounded session history, Stop and Retry using only local Qwen. No hosted requests, persistent chat storage or production acceptance. The independent journey review remains downstream.
+
 ## December 19, 2026. Local generator evaluation
 
 Started RG-EVAL-CW-MODELS at b02f3ca. Approved portable llama.cpp CPU with Qwen2.5-0.5B-Instruct Q4_K_M for local synthetic connection tests. The bridge is verified. Codex owns session, adapter, evidence and live checks, with a separate rg7-ui worktree for controls. No grant for sending project content.

@@ -1,5 +1,57 @@
 # Raggard Nexus
 
+## Offline generator check
+
+Use a trusted single-user machine. The optional generator is a local process with no API key. Keep its listener isolated from other users and untrusted browser pages. The ordinary launcher assumes you manage that isolation. Only the test below creates a separate network namespace. The app never downloads weights.
+
+For the tested Linux x64 setup, use Ubuntu 24.04 and a new private directory. Read the [artifact list](../openspec/changes/nexus-cw-models/evidence/runtime.json). Download the four listed files there from their pinned URLs. Check all four file sizes and SHA-256 values before extracting. The following PowerShell commands run from this repository and create a new staging folder.
+
+```powershell
+$assets = Get-Content -Raw openspec/changes/nexus-cw-models/evidence/runtime.json | ConvertFrom-Json
+$stage = New-Item -ItemType Directory -Path (Join-Path $HOME ("rg-model-" + [guid]::NewGuid()))
+foreach ($asset in $assets.artifacts) {
+    $out = Join-Path $stage.FullName $asset.name
+    Invoke-WebRequest $asset.url -OutFile $out -TimeoutSec 300 -ErrorAction Stop
+    if ((Get-Item $out).Length -ne $asset.bytes -or (Get-FileHash $out).Hash -ne $asset.sha256) {
+        throw "Unexpected artifact. Stop setup."
+    }
+}
+wsl.exe -d Ubuntu-24.04 -- wslpath -a $stage.FullName
+```
+
+In Ubuntu, replace the first path with the printed staging path. This extracts the required OpenMP library locally. Nothing is installed. For a manual session, run as a regular user on the same host as Node, or use a WSL environment with working localhost forwarding.
+
+```sh
+set -eu
+src=/mnt/c/path/to/staging
+runtime=$(mktemp -d)
+cd "$runtime"
+tar -xzf "$src/llama-b13368-bin-ubuntu-x64.tar.gz" --no-same-owner
+for pkg in libgomp1 gcc-14-base; do
+  dpkg-deb -x "$src/${pkg}_14.2.0-4ubuntu2~24.04.2_amd64.deb" lib
+done
+cp "$src/qwen2.5-0.5b-instruct-q4_k_m.gguf" model.gguf
+digest=74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+echo "$digest  model.gguf" | sha256sum -c -
+echo "$runtime"
+LD_LIBRARY_PATH="$runtime/lib/usr/lib/x86_64-linux-gnu" \
+  ./llama-b13368/llama-server --offline --no-webui --no-cache-prompt \
+  --host 127.0.0.1 --port 18181 -m model.gguf -c 2048 -np 1 -t 4 \
+  --alias "qwen2.5-0.5b-instruct-q4_k_m-$digest"
+```
+
+In a second terminal follow the [workspace steps](../README.md#test-a-local-chat-model). The server accepts only a decimal port from 1024 to 65535. It checks the alias and 2,048-token context before sending a fixed question with a 32-token reply cap. An unavailable reply can mean the runtime is stopped, the pin differs or the context is wrong. Verify the command and explicitly retry. No redirect or provider fallback is allowed. A matching alias does not prove file integrity.
+
+To reproduce the [automated check](../openspec/changes/nexus-cw-models/verification.md), stop the manual server. Use the printed Linux runtime path. For a fresh directory containing only these public artifacts, run `chmod 755 "$runtime"` in Ubuntu so the unprivileged test process can traverse it. On the tested disposable WSL host the default user could create network namespaces. The test runs the model as UID 65534 with only loopback. Use an isolated fixture directory containing only the checked public files. Install Chromium as described in [Verify](#verify).
+
+```powershell
+Set-Location nexus
+$env:RAGGARD_TEST_RUNTIME = '/tmp/replace-with-the-runtime-directory'
+node tests/models-browser.mjs
+```
+
+The test closes the relay and server. The extracted and staged files remain operator-owned. Remove them when no longer needed.
+
 ## Source grants
 
 The [PowerShell example](../README.md#search-a-folder-or-a-whole-git-checkout) uses `node nexus/connect.mjs <grant.json>`. Use a trusted single-user machine and a private, unlogged terminal. Store the UTF-8 JSON grant outside the sources. The server accepts one or two non-overlapping absolute local directories. Each entry has exactly `kind` and `root`, plus a full lowercase 40- or 64-digit commit for Git. This Unix example grants two reviewed directories.

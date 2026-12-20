@@ -2,7 +2,7 @@
 
 Start with one README. Import it, ask about a command and follow the answer to its source. Keep that path working with the network off. Add a second path for approved repositories and folders, then join it with real local model chat.
 
-**Current checkpoint.** L1 through L6 and L8 passed local verification. See the [source review](../../../openspec/changes/nexus-cw-sources/verification.md) and [launch instructions](../../../README.md#search-a-folder-or-a-whole-git-checkout). L7 needs approval of the specific generator and adapter. L9 and L10 depend on it. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
+**Current checkpoint.** L1 through L8 passed local verification. See the [offline generator check](../../../openspec/changes/nexus-cw-models/verification.md). L9 has separate owner approval for bounded local chat. L10 still requires a verified conversation and a cross-store review. Check [execution status](../../../tasks/STATUS.md) before resuming. No production gates changed.
 
 ## How to read this
 
@@ -33,15 +33,15 @@ L1 is the first user-visible fix. L2, L3 and L4 can start independently on fixtu
 
 ```powershell
 python -I -B scripts/sandbox.py
-openspec status --change nexus-cw-models --json
-openspec instructions apply --change nexus-cw-models --json
+openspec status --change nexus-cw-chat --json
+openspec instructions apply --change nexus-cw-chat --json
 ```
 
-For example, after approval of the L7 runtime, model, license, downloads and adapter, paste this into Codex.
+For example, after approval of the L9 session-only chat and API, paste this into Codex.
 
 ```text
-$poteto-mode $openspec-apply-change nexus-cw-models
-Follow the local workspace roadmap. Verify a synthetic prompt, disconnect and offline search
+$poteto-mode $openspec-apply-change nexus-cw-chat
+Follow the local workspace roadmap. Verify an answer, follow-up, withdrawal and search fallback
 on the actual connected launcher. Record evidence before checking off each task.
 Keep production gates closed.
 ```
@@ -160,10 +160,10 @@ Save sanitized captures under the change's evidence directory. Prefix each filen
 
 **Depends on** [L5](#bridge). [RG-EVAL-CW-MODELS](../../../openspec/changes/nexus-cw-models/design.md) covers CW-03, CW-04, CW-08.
 
-- [ ] Follow the [file scope](../../../openspec/changes/nexus-cw-models/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-models/tasks.md). Obtain owner approval for the specific local generative runtime, model, license, adapter contract and any download or dependency first. Keep live acceptance pending until available.
-- [ ] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-models/specs/nexus-cw-models/spec.md). The UI shows the destination, model identity, capabilities and a genuine generated response to synthetic input without any source content.
-- [ ] **Live.** Run a real approved generator offline. Compare the observed synthetic request with the UI, then exercise timeout, disconnect and a keyword search while the runtime is down.
-- [ ] **Performance and review.** Measure synthetic request to visible completion. Complete the [review checklist](#review).
+- [x] Follow the [file scope](../../../openspec/changes/nexus-cw-models/proposal.md#impact) and [build steps](../../../openspec/changes/nexus-cw-models/tasks.md). Obtain owner approval for the specific local generative runtime, model, license, adapter contract and any download or dependency first. Keep live acceptance pending until available.
+- [x] **Unit and outcome.** Verify all [three scenarios](../../../openspec/changes/nexus-cw-models/specs/nexus-cw-models/spec.md). The UI shows the destination, model identity, capabilities and a genuine generated response to synthetic input without any source content.
+- [x] **Live.** Run a real approved generator offline. Compare the observed synthetic request with the UI, then exercise timeout, disconnect and a keyword search while the runtime is down.
+- [x] **Performance and review.** Measure synthetic request to visible completion. Complete the [review checklist](#review).
 
 <a id="budget"></a>
 
