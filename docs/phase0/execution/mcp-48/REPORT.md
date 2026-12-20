@@ -16,7 +16,7 @@ The [two tests](../../../../evaluation/dependencies/mcp_qualification/probe.py) 
 | Signed token without read permission | HTTP 403 with no tool execution |
 | Authorized read on the same initialized session | HTTP 200 and exactly one execution |
 | Revoke the current synthetic token ID | HTTP 401, execution count still one |
-| Two distinct live sessions using two subjects and the same client | Each read returned only its own marker |
+| Two distinct live sessions using two subjects and the same client | Each successful read had the expected first text item and dispatched under the matching principal |
 | Withdraw each grant, then read the withdrawn, foreign and absent sources | Six HTTP 200 tool calls with identical unavailable content. Neither marker appeared anywhere in the responses. |
 | Close both sessions | Both DELETE requests returned HTTP 200 |
 
@@ -24,7 +24,7 @@ Tool-level grants are fixture data. The SDK authenticates the caller before disp
 
 ## Evidence and limits
 
-[Exact commands](REPRODUCE.md) verified the lock and receipt with seven MCP-46 regressions, checked every archive digest and rejected automatic startup files. The private child had only a loopback interface, no effective capabilities and a 45-second process deadline. The fixture also denied network connections, binding, name resolution and process launch via a Python audit hook. Those controls are for this trusted experiment only. They do not qualify worker containment. No key, token or session identifier was persisted.
+[Exact commands](REPRODUCE.md) verified the lock and receipt with seven MCP-46 regressions, checked every archive digest and rejected .pth files. The private child had only a loopback interface, no effective capabilities and a 45-second process deadline. A Python audit hook rejected socket.connect, socket.bind, socket.getaddrinfo, subprocess.Popen and os.system events. Those controls are for this trusted experiment only. They do not qualify worker containment. No key, token or session identifier was persisted.
 
 The initial empty verifier rejected both positive initialization attempts with 401 instead of 200. Keeping each app lifespan inside its test fixed a separate cross-task cleanup error. With verification enabled both cases passed. The final LF source SHA-256 was `6643f828cd571aa4a9ec04a7fd4b63099329fe678a1bf2e443b1053325319165`. Coverage 7.18.0 measured 97 statements and 12 branches, zero misses. Ruff check and formatting passed. Mypy 1.18.2 passed on the fixture. A broader initial type check reported eight issues in third-party rpds stubs. They remain outside the fixture result. No upstream package was edited.
 
