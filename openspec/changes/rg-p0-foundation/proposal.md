@@ -18,4 +18,4 @@ None.
 
 ## Impact
 
-Local Python contracts, schema checks and tests. No live endpoints, new production dependencies or changed Nexus API.
+Under [ADR 0015](../../../docs/adr/0015-phase-zero-qualification.md), extend the local checks to v1 domain and transport contracts, a frozen development build and CI. Verify local issuer integration. Preserve existing Nexus API behavior and all production gates.

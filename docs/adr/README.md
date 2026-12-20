@@ -18,5 +18,6 @@ All records are proposed. The user has requested an architecture approval gate. 
 | [0012](0012-nexus-local-embeddings.md) | Pinned local embeddings for Nexus repository search evaluation |
 | [0013](0013-local-workspace-evaluation.md) | Proposed local workspace evaluation and unchanged production gates |
 | [0014](0014-phase-zero-tracks.md) | Parallel development, qualification and release |
+| [0015](0015-phase-zero-qualification.md) | Local contracts, distribution and qualification decisions |
 
 An accepted record must contain approver, timestamp, exact artifact digest and scope. A replacement record supersedes a prior decision with linked rationale. Security controls cannot be weakened through task convenience or upstream defaults.

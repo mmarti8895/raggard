@@ -4,7 +4,7 @@ Follow ADR 0014, docs/contracts/domain.md and docs/contracts/interfaces.md. Main
 
 ## Goals / Non-Goals
 
-Prove the bounded internal query and evidence boundaries with the existing PRD example and generated schemas. No new public API, connected identity provider or durable ledger.
+Prove the bounded internal query and evidence boundaries with the existing PRD example and generated schemas. The owner subsequently approved v1 interface implementation and local OpenID Connect under ADR 0015. Use one typed operation registry for HTTP, Python, MCP and CLI. Verify boundaries with synthetic inputs before activating any adapter. Fail closed for unavailable operations. Keep receipts and grants separate from wire inputs. No production trust or release decision.
 
 ## Decisions
 

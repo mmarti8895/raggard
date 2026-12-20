@@ -40,3 +40,13 @@ Task 1.1 precedes all other work. Sections 2 through 5 can proceed independently
 
 - [ ] 6.1 Obtain independent review of complete selected-artifact coverage, security dispositions, licenses, compatibility and replacement evidence. Resolve findings and run the affected regression checks. Keep this item pending while any required acceptance evidence remains missing.
 - [ ] 6.2 Update the canonical backlog, STATUS, traceability and decision trail with exact results and review evidence. Reconcile this checklist, validate OpenSpec and planning consistency, and report whether RG-P0-DEPS acceptance actually passes. Do not start downstream tasks or open RG-GATE-IMPLEMENT on artifact completeness alone.
+
+## 7. Independent preparation under ADR 0015
+
+These steps follow 1.1 and 2.1. Use the inherited requirements above. Keep sections 2 through 6 open until their original criteria pass.
+
+- [ ] 7.1 Prepare the Compose distribution candidate and inventory exact available inputs for 2.4 and 2.5, with configuration checks and a list of missing artifacts.
+- [ ] 7.2 Prepare and independently review the disposable Linux VM plan for 3.2. Require measured readiness before any execution.
+- [ ] 7.3 Exercise the 4.2 versioned handoff and test rollback, replay, access and budget outcomes in isolation.
+- [ ] 7.4 Generate a synthetic review package and verify automated grading, disjoint families and human review instructions for 5.1.
+- [ ] 7.5 Independently review the alternative local measurement protocol for 5.2 while keeping reference thresholds unchanged.

@@ -20,3 +20,10 @@ The production foundation SHALL retain the complete contract, traceability, CI a
 #### Scenario: Partial implementation
 - **WHEN** only local contract tests pass
 - **THEN** release and production readiness stay blocked
+
+### Requirement: Local interface qualification
+The foundation SHALL verify shared v1 contract shapes and transport controls in a locked development build without enabling unqualified operations.
+
+#### Scenario: Untrusted invocation
+- **WHEN** a request lacks the required scope, identity, revision or idempotency key
+- **THEN** the adapter rejects it before any operation runs and excludes privileged metadata from public results.

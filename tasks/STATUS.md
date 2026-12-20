@@ -2,6 +2,12 @@
 
 ## Parallel Phase 0 work
 
+Active claims, 20 December 2026 at 17:06 EST. Owner selected all eight A choices from the visible list. Keep production gates closed. The lead owns foundation 1.3 (src, tests, build and CI), ADR 0015, review and registers. Independent worktrees own these bounded units under RG-P0-DEPS. Require behavioral tests, coverage, review and a local report before integration.
+
+- 2.4/2.5 and 3.2. Compose candidate, pinned inventory, disposable VM preparation and containment prerequisites in evaluation/dependencies/distribution and docs/phase0/execution/distribution.
+- 4.2. Versioned PostgreSQL handoff with recovery, budget and access verification in evaluation/dependencies/recovery and docs/phase0/execution/recovery.
+- 5.1/5.2. Synthetic evaluation set, offline grading and human review package under evaluation/labels, plus local protocol in docs/phase0/execution/labels. No release scoring.
+
 The [execution register](../docs/phase0/execution/parallel-tracks.md) and [ADR 0014](../docs/adr/0014-phase-zero-tracks.md) govern local scheduling. The older entries below are historical checkpoints. Their stop instructions for independent local engineering and preliminary measurements were superseded by owner approval. All production gates remain closed.
 
 | OpenSpec change | Verified | Next boundary |
