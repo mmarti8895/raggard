@@ -393,6 +393,9 @@ test("no message overrides, invalid file choices, stale requests or unauthorized
   await post("chat/citation", { turn, id: "other" }, 400);
   await post("chat/other", { turn }, 400);
   await post("chat/ask", { turn: "stale" }, 409);
+  await post("chat/stop", { turn: "malformed" }, 400);
+  await post("chat/stop", { turn: [turn] }, 400);
+  await post("chat/stop", { turn, extra: true }, 400);
   assert.equal(requests.length, 0);
 });
 test("deny any changed stamp before dispatch and reject a late response if consent changes", async (t) => {

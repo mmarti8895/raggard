@@ -115,7 +115,13 @@ export function conversation({ local, complete, sources, valid, token, read }) {
         return fail(400);
       }
     } else {
-      if (action === "stop" && fields === 1 && typeof body.turn === "string") {
+      if (action === "stop") {
+        if (
+          fields !== 1 ||
+          typeof body.turn !== "string" ||
+          !/^[a-f0-9]{32}$/.test(body.turn)
+        )
+          return fail(400);
         if (draft?.turn === body.turn) {
           current = undefined;
           active?.abort();

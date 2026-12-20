@@ -386,6 +386,21 @@ main:has(#sources:not([hidden])) {
   margin-top: 16px;
   border-radius: 12px;
 }
+#turn-meter {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+#turn-excerpts strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #5231ab;
+}
+#turn-excerpts p {
+  color: #172142;
+  white-space: pre-wrap;
+}
 #disclosure summary {
   cursor: pointer;
   color: #5231ab;

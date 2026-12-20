@@ -41,6 +41,7 @@ export function mount() {
     question.readOnly = fileChoice.disabled = false;
     for (const item of [
       byId("turn-budget"),
+      byId("turn-excerpts"),
       byId("turn-request"),
       byId("answer"),
       evidence,
@@ -144,6 +145,16 @@ export function mount() {
     prepare.hidden = true;
     byId("turn-request").textContent = data.request;
     const { input, reserve, available, percent, omitted = [] } = data;
+    byId("turn-meter").value = percent;
+    for (const row of data.evidence) {
+      byId("turn-excerpts").append(
+        element(
+          "strong",
+          row.rootLabel + " / " + row.path + " · Line " + row.line,
+        ),
+        element("p", row.text),
+      );
+    }
     byId("turn-budget").textContent =
       input +
       " estimated input · " +

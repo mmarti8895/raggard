@@ -151,7 +151,14 @@
         </p>
         <section id="turn" hidden aria-labelledby="turn-heading">
           <h3 id="turn-heading">This turn</h3>
+          <meter
+            id="turn-meter"
+            min="0"
+            max="100"
+            aria-label="Allocated context percent"
+          ></meter>
           <p id="turn-budget"></p>
+          <div id="turn-excerpts"></div>
           <details id="disclosure">
             <summary>Review the exact request</summary>
             <pre id="turn-request" tabindex="0"></pre>

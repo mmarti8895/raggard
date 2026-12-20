@@ -542,6 +542,9 @@ test("Chat discloses the selected request, checks inline evidence and refreshes 
   const pending = await chat(t);
   await reply(prepare(pending), plan);
   assert.equal($("#turn-request").textContent, plan.request);
+  assert.equal($("#turn-meter").value, plan.percent);
+  assert.ok($("#turn-excerpts").textContent.includes(row.text));
+  assert.ok($("#turn-excerpts").textContent.includes("docs/README.md"));
   assert.match($("#turn-budget").textContent, /510.*32.*1,?506/);
   assert.equal(pending.length, 0);
   await reply(ask(pending), completed);
@@ -556,6 +559,7 @@ test("Chat discloses the selected request, checks inline evidence and refreshes 
   assert.match($("#chat-citation").textContent, /manual.md/);
   editQuestion("And on Friday?");
   assert.equal($("#turn-budget").textContent, "");
+  assert.equal($("#turn-excerpts").textContent, "");
   assert.equal($("#chat-citation"), null);
   await reply(prepare(pending, "preview-turn", "And on Friday?"), {
     ...plan,

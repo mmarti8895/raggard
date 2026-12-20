@@ -75,7 +75,12 @@ async function review(device, width, height) {
     };
     const wait = (selector, hasText) =>
       page.locator(selector, { hasText }).waitFor();
-    const press = (selector) => page.press(selector, "Enter");
+    let usePointer = false;
+    async function press(selector) {
+      if (usePointer) return page.locator(selector).click();
+      await page.waitForSelector(selector);
+      await page.press(selector, "Enter");
+    }
     async function submit(selector, route) {
       const pending = page.waitForResponse(origin + "/workspace/chat/" + route);
       await press(selector);
@@ -92,6 +97,12 @@ async function review(device, width, height) {
       await wait("#chat-status", "Ready to ask");
       assert.equal(await page.inputValue("#question"), text);
       assert.equal(await page.textContent("#turn-request"), plan.request);
+      assert.equal(
+        await page.locator("#turn-meter").evaluate((el) => el.value),
+        plan.percent,
+      );
+      for (const row of plan.evidence)
+        assert.ok((await page.innerText("#turn-excerpts")).includes(row.text));
       assert.ok(plan.input + plan.reserve <= 2048);
       assert.ok(plan.request.includes(text));
       assert.equal(runtime?.trace.length, count);
@@ -213,6 +224,7 @@ async function review(device, width, height) {
       await verify(plan, 2);
     }
     await inspect("checked");
+    usePointer = true;
     const follow = await preview("Which train does Orchid use?");
     assert.ok(
       JSON.parse(follow.request).some(
@@ -265,6 +277,7 @@ async function review(device, width, height) {
     await wait("#chat-status", "Search only");
     await wait("#chat-evidence", "Monday");
     assert.equal(await page.inputValue("#question"), other);
+    await wait("#chat-usage", "Usage unknown");
     await inspect("offline");
     await press("#close");
     await wait("#status", "Session closed");
@@ -274,6 +287,14 @@ async function review(device, width, height) {
       await page.close();
       await video.saveAs("screenshots/chat/desktop.webm");
     }
+  } catch (error) {
+    if (page)
+      console.error(
+        device,
+        await page.textContent("#status"),
+        await page.textContent("#chat-status"),
+      );
+    throw error;
   } finally {
     await page?.close();
     server?.close();
