@@ -226,6 +226,7 @@ try {
     repo.stage(file, body);
     files.set(file, { path: file, text: body });
   }
+  repo.stage("outside.md", "Zinnia grows.\r\nOrchid is outside the grant.");
   const latest = repo.commit("Different version.");
   const selection = onboard(
     "--indexed",
@@ -244,7 +245,9 @@ try {
     (s) => s.path === "docs/guide-20.md",
   ).id;
   assert.equal(target, all[20]);
+  const browserChecks = new Map();
   await verify(indexed, {
+    browserChecks,
     pin: latest,
     ids: all,
     programs: Object.fromEntries(
@@ -279,6 +282,11 @@ try {
       { query: "orchid", scope: "repository", mode: "invalid", status: 422 },
     ],
   });
+  assert.deepEqual(
+    [...browserChecks.keys()],
+    ["orchid", "zinnia"],
+    "expected both shared Git queries to run in Chromium",
+  );
   if (process.argv.includes("--workspace")) await verifyWorkspace();
   if (process.argv.includes("--semantic")) {
     const path = "manual/guide.md";
@@ -334,6 +342,7 @@ async function compare({
   original,
   pin,
   ids,
+  browserChecks,
 }) {
   const requests = cases.map(
     ({
@@ -530,6 +539,23 @@ for request in json.load(sys.stdin):
       assert.deepEqual(result.structuredContent, body);
       assert.deepEqual(JSON.parse(result.content[0].text), body);
       assert.deepEqual(python[i], body);
+      const { query, scope, mode } = requests[i];
+      if (browserChecks && scope === "repository" && !mode) {
+        assert.deepEqual(
+          browserChecks.get(query),
+          body.evidence.map(
+            ({ text, line, source_sha256, start_byte, end_byte, git }) => ({
+              text,
+              line,
+              source_sha256,
+              start_byte,
+              end_byte,
+              ...git,
+            }),
+          ),
+          "browser citation mismatch for " + query,
+        );
+      }
     } else {
       assert.equal(result.isError, true);
       assert.deepEqual(result.content, [{ type: "text", text: body.error }]);
