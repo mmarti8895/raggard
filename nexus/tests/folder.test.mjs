@@ -235,3 +235,38 @@ test("no source or matcher files remain after matching inside an operator-owned 
   assert.equal(readSelected(source, "README.md", deadline(), parent), "yes");
   assert.deepEqual(fs.readdirSync(parent), []);
 });
+test("withdrawn files are skipped before reads and cannot exhaust the next scan", (t) => {
+  const { source, write } = fixture(t);
+  write("gone.txt", "a".repeat(100001));
+  assert.deepEqual(
+    scan(source, deadline(), undefined, (path) => path === "gone.txt"),
+    { files: [], skipped: [{ reason: "withdrawn" }] },
+  );
+});
+test("a locked file is reported as unreadable and never indexed", (t) => {
+  const { write, source } = fixture(t);
+  write("locked.txt", "test");
+  t.mock.method(fs, "openSync", () => {
+    throw Object.assign(Error("busy"), { code: "EBUSY" });
+  });
+  assert.deepEqual(scan(source, deadline()).skipped, [
+    { reason: "unreadable" },
+  ]);
+});
+test("skip an inaccessible subtree without hiding a root or quota failure", (t) => {
+  const { source, root, write } = fixture(t);
+  fs.mkdirSync(join(root, "denied"));
+  write("yes.md", "available");
+  const open = fs.opendirSync;
+  let denied = join(root, "denied");
+  t.mock.method(fs, "opendirSync", (dir) => {
+    if (dir.startsWith(denied))
+      throw Object.assign(Error("Access denied"), { code: "EACCES" });
+    return open(dir);
+  });
+  assert.deepEqual(scan(source, deadline()).skipped, [
+    { reason: "unreadable" },
+  ]);
+  denied = root;
+  assert.throws(() => scan(source, deadline()), /Access denied/);
+});

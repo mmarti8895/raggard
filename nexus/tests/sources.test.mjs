@@ -4,12 +4,12 @@ import { once } from "node:events";
 import { join } from "node:path";
 import { unlinkSync, writeFileSync } from "node:fs";
 import { sourceFixture } from "./source-fixture.mjs";
-import { createWorkspace } from "../connected.mjs";
+import { createWorkspace, lookup } from "../connected.mjs";
 
-async function session(t) {
+async function session(t, options) {
   const fixture = sourceFixture();
   t.after(fixture.cleanup);
-  const { server, code } = createWorkspace(fixture.path);
+  const { server, code } = createWorkspace(fixture.path, options);
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
   t.after(() => server.close());
@@ -72,6 +72,7 @@ test("confirm all Git and folder batches and inspect the final Git file", async 
   const checked = await post("citation", { id: hit.id });
   assert.equal(checked.commit, roots[0].commit);
   assert.equal(checked.path, "z/README.md");
+  assert.equal(checked.rootLabel, "1. checkout");
   assert.equal(checked.line, 2);
 });
 
@@ -86,6 +87,7 @@ test("cancel refresh after edits, deletion and withdrawal without publishing a p
   await post("citation", { id: old.id }, 409);
   assert.equal(await find("withdrawthis"), undefined);
   const { revision, active: previous } = await post("preview");
+  assert.equal(previous, active.active);
   await post("batch", { revision });
   assert.equal((await post("cancel")).active, previous);
   assert.equal(await find("editeditem"), undefined);
@@ -116,4 +118,143 @@ test("later batch drift blocks publication, retry resolves the original line and
   await post("citation", { id: hit.id }, 409);
   writeFileSync(path, "{}");
   await post("preview", {}, 403);
+});
+test("invalid grants, linked or overlapping roots and incomplete pins fail before pairing", (t) => {
+  const f = sourceFixture();
+  t.after(f.cleanup);
+  const folder = f.roots[1],
+    git = f.roots[0];
+  for (const roots of [
+    null,
+    [],
+    [folder, folder, folder],
+    [folder, folder],
+    [folder, { ...folder, root: f.dir }],
+    [{ kind: "url", root: f.dir }],
+    [{ ...folder, extra: 1 }],
+    [{ ...git, commit: 123 }],
+    [{ ...git, commit: "HEAD" }],
+    [{ ...folder, root: "." }],
+    [{ ...folder, root: f.path }],
+  ]) {
+    writeFileSync(f.path, JSON.stringify({ roots }));
+    assert.throws(() => createWorkspace(f.path));
+  }
+});
+
+test("reject new paths, mismatched revisions and withdrawals outside a preview", async (t) => {
+  const { post, path } = await session(t);
+  await post("preview", { path: "outside" }, 400);
+  await post("batch", { revision: "invalid" }, 409);
+  await post("withdraw", { id: "unknown" }, 409);
+  const preview = await post("preview");
+  await post("batch", { revision: "invalid" }, 409);
+  const state = await post("withdraw", { id: preview.files[0].id });
+  assert.equal(state.active, "");
+  assert.equal((await post("preview")).skipped.withdrawn, 1);
+  unlinkSync(path);
+  await post("progress", {}, 403);
+});
+
+test("empty scans and an oversized index cannot be published", async (t) => {
+  const file = {
+    id: "first",
+    path: "test.md",
+    root: 0,
+    sha256: "original",
+    bytes: 1,
+  };
+  let files = [];
+  const { post } = await session(t, {
+    async run({ build }) {
+      if (build)
+        return { sections: new Map([["first", "x".repeat(16 * 1024 * 1024)]]) };
+      return { revision: "test", files };
+    },
+  });
+  await post("preview");
+  await post("batch", { revision: "test" }, 409);
+  files = [file];
+  await post("preview");
+  await post("batch", { revision: "test" }, 409);
+  await post("batch", { revision: "test" }, 409);
+  assert.equal((await post("progress")).active, "");
+});
+
+test("cancel or withdraw preempts a running batch and no late result can publish", async (t) => {
+  let started;
+  const { post } = await session(t, {
+    async run({ build }, signal) {
+      if (build) {
+        started.resolve();
+        await once(signal, "abort");
+        return { sections: new Map() };
+      }
+      return {
+        revision: "test",
+        files: [{ id: "one", path: "one.md", bytes: 4 }],
+      };
+    },
+  });
+  for (const action of ["cancel", "withdraw"]) {
+    await post("preview");
+    started = Promise.withResolvers();
+    const pending = post("batch", { revision: "test" }, 409);
+    await started.promise;
+    await post("preview", {}, 503);
+    await post(action, action === "withdraw" ? { id: "one" } : {});
+    await pending;
+    assert.equal((await post("progress")).active, "");
+  }
+});
+
+test("a withdrawn catalog withholds even a finished preview", async (t) => {
+  const { post, path } = await session(t, {
+    async run() {
+      writeFileSync(path, "{}");
+      return { revision: "test", files: [] };
+    },
+  });
+  await post("preview", {}, 403);
+});
+
+test("revoked grant and worker error during preview return a session denial", async (t) => {
+  const { post, path } = await session(t, {
+    async run() {
+      unlinkSync(path);
+      throw Error();
+    },
+  });
+  await post("preview", {}, 403);
+});
+test("the last withdrawal disables search until new sources are confirmed", async (t) => {
+  const { post } = await session(t, {
+    async run({ build }) {
+      if (build) return { sections: new Map([["one", []]]) };
+      return {
+        revision: "test",
+        files: [{ id: "one", path: "one.md", bytes: 4 }],
+      };
+    },
+  });
+  await post("preview");
+  await post("batch", { revision: "test" });
+  assert.equal((await post("withdraw", { id: "one" })).active, "");
+  await post("search", { query: "test" }, 409);
+});
+test("deny a folder result changed after lookup and an ignore change before citation delivery", async (t) => {
+  let change;
+  const { build, find, post, put } = await session(t, {
+    async run(data, signal) {
+      const value = await lookup(data, signal);
+      if (data.query) change?.();
+      return value;
+    },
+  });
+  await build();
+  const hit = await find("folderlast");
+  change = () => put(".gitignore", "z.txt\n");
+  await post("citation", { id: hit.id }, 409);
+  change = () => put("a.md", "new");
+  await post("search", { query: "original" }, 409);
 });

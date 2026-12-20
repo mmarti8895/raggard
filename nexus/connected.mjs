@@ -1,7 +1,9 @@
 import http from "node:http";
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
+import { sourceGrant } from "./agents/sources.mjs";
 import { Worker } from "node:worker_threads";
 import { openCatalog } from "./agents/query.mjs";
 import {
@@ -28,11 +30,15 @@ const lifetime = 900;
 // blob would invalidate its offsets and its keyword index. Reject it instead.
 function approve(path) {
   if (!validLocalPath(path)) throw Error("Expected a local catalog.");
-  const catalog = openCatalog(path);
   const original = read(path, indexedLimits.catalogBytes);
+  const config = JSON.parse(original);
+  if (Object.hasOwn(config, "roots")) {
+    const sources = sourceGrant(path, original, config);
+    return { sources, current: sources.current };
+  }
+  const catalog = openCatalog(path);
   if (!catalog.repository || digest(original) !== catalog.grantDigest)
     throw Error("Expected one indexed Git grant.");
-  const config = JSON.parse(original);
   const { records } = readSnapshot(path, config);
   const deadline = performance.now() + 60000;
   verifyGitIndex(dirname(path), config.sources, records, deadline);
@@ -48,7 +54,10 @@ function approve(path) {
 export function lookup(workerData, signal) {
   return new Promise((resolve, reject) => {
     const worker = new Worker(
-      new URL("./workspace-worker.mjs", import.meta.url),
+      new URL(
+        workerData.roots ? "./source-worker.mjs" : "./workspace-worker.mjs",
+        import.meta.url,
+      ),
       { workerData },
     );
     const stop = () => worker.terminate();
@@ -85,7 +94,7 @@ async function parse(req) {
 }
 
 export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
-  const { current, grantDigest } = approve(path);
+  const { current, grantDigest, sources } = approve(path);
   const code = token(),
     csrf = token(),
     cookie = "rg_" + token() + "=" + token();
@@ -94,9 +103,12 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
     closed = false,
     active;
   const citations = new Map();
+  const expiry = setTimeout(close, lifetime * 1000).unref();
   function close() {
+    clearTimeout(expiry);
     closed = true;
     citations.clear();
+    sources?.reset();
     active?.abort();
   }
   function valid() {
@@ -172,6 +184,7 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
       if (pairing) {
         if (paired || fields !== 1 || body.code !== code) return fail(403);
         paired = true;
+        expiry.refresh();
         expires = now() + lifetime * 1000;
         res.setHeader(
           "Set-Cookie",
@@ -179,7 +192,11 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
             "; Path=/workspace/; Secure; HttpOnly; SameSite=Strict; Max-Age=" +
             lifetime,
         );
-        return send({ csrf, expiresIn: lifetime });
+        return send({
+          csrf,
+          expiresIn: lifetime,
+          ...(sources ? { sources: true } : {}),
+        });
       }
       if (req.url === "/workspace/close" && !fields) {
         close();
@@ -190,10 +207,61 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
         );
         return send({});
       }
+      async function execute(data) {
+        const controller = new AbortController();
+        active = controller;
+        const stop = () => controller.abort();
+        res.once("close", stop);
+        const timeout = setTimeout(stop, data.query ? 5000 : 9000);
+        let temp;
+        try {
+          if (sources)
+            data.temp = temp = mkdtempSync(join(tmpdir(), "rg-import-"));
+          const value = await run(data, controller.signal);
+          controller.signal.throwIfAborted();
+          return value;
+        } finally {
+          clearTimeout(timeout);
+          res.off("close", stop);
+          active = undefined;
+          if (temp) rmSync(temp, { recursive: true, force: true });
+        }
+      }
+      if (
+        sources &&
+        req.url !== "/workspace/search" &&
+        req.url !== "/workspace/citation"
+      ) {
+        try {
+          if (req.url === "/workspace/progress" && !fields)
+            return send(sources.progress());
+          if (req.url === "/workspace/cancel" && !fields) {
+            active?.abort();
+            return send(sources.cancel());
+          }
+          if (req.url === "/workspace/withdraw" && fields === 1) {
+            const state = sources.withdraw(body.id);
+            citations.clear();
+            active?.abort();
+            return send(state);
+          }
+          if (active) return fail(503);
+          citations.clear();
+          let state;
+          if (req.url === "/workspace/preview" && !fields)
+            state = await sources.preview(execute);
+          else if (req.url === "/workspace/batch" && fields === 1)
+            state = await sources.batch(body.revision, execute);
+          else return fail(400);
+          return valid() ? send(state) : fail(403);
+        } catch {
+          return fail(valid() ? 409 : 403);
+        }
+      }
       if (fields !== 1) return fail(400);
       const checking = req.url === "/workspace/citation";
       const saved = citations.get(body.id);
-      if (checking && !saved) return fail(403);
+      if (checking && !saved) return fail(sources ? 409 : 403);
       if (!checking && req.url !== "/workspace/search") return fail(400);
       const query = checking ? saved.query : body.query;
       try {
@@ -203,26 +271,23 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
       }
       if (active) return fail(503);
       if (!checking) citations.clear();
-      const controller = new AbortController();
-      active = controller;
-      const stop = () => controller.abort();
-      res.once("close", stop);
-      const timeout = setTimeout(stop, 5000);
       let rows;
       try {
-        rows = await run({ path, grantDigest, query }, controller.signal);
+        rows = await (sources
+          ? sources.search(query, execute)
+          : execute({ path, grantDigest, query }));
       } catch {
-        return fail(valid() ? 503 : 403);
-      } finally {
-        clearTimeout(timeout);
-        res.off("close", stop);
-        active = undefined;
+        return fail(valid() ? (sources ? 409 : 503) : 403);
       }
       if (!valid()) return fail(403);
-      if (controller.signal.aborted) return fail(503);
       if (checking) {
         const row = rows[saved.index];
-        if (!row || row.source_sha256 !== saved.hash) return fail(403);
+        if (
+          !row ||
+          row.source_sha256 !== saved.hash ||
+          row.source_id !== saved.source
+        )
+          return fail(403);
         const {
           text,
           line,
@@ -233,6 +298,8 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
         } = row;
         return send({
           id: body.id,
+          kind: row.kind,
+          rootLabel: row.rootLabel,
           text,
           line,
           commit,
@@ -243,10 +310,26 @@ export function createWorkspace(path, { now = Date.now, run = lookup } = {}) {
         });
       }
       const evidence = rows.map(
-        ({ text, line, git: { commit }, source_sha256 }, index) => {
+        (
+          {
+            text,
+            line,
+            git: { commit },
+            source_sha256,
+            kind,
+            source_id,
+            rootLabel,
+          },
+          index,
+        ) => {
           const id = token();
-          citations.set(id, { query, index, hash: source_sha256 });
-          return { id, text, line, commit };
+          citations.set(id, {
+            query,
+            index,
+            hash: source_sha256,
+            source: source_id,
+          });
+          return { id, text, line, commit, kind, rootLabel };
         },
       );
       return send({ evidence });

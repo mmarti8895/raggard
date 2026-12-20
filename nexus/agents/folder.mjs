@@ -27,7 +27,15 @@ function folderEntries(root, deadline, selected) {
     const dir = join(root, prefix);
     const names = [];
     requireBudget(prefix.split("/").length <= 65);
-    const handle = fs.opendirSync(dir);
+    let handle;
+    try {
+      handle = fs.opendirSync(dir);
+    } catch (error) {
+      if (!prefix || !["EACCES", "EPERM", "EBUSY"].includes(error.code))
+        throw error;
+      entries.push({ reason: "unreadable" });
+      return;
+    }
     try {
       let next;
       while ((next = handle.readSync())) {
@@ -180,6 +188,7 @@ function scanTree(
   deadline,
   temporaryDirectory = tmpdir(),
   selected,
+  withdrawn,
 ) {
   timeLeft(deadline);
   requireBudget(
@@ -212,6 +221,9 @@ function scanTree(
       size += entry.size;
       requireBudget(entry.size <= limits.characters * 4 && size <= maxBytes);
       rules.push(entry);
+    } else if (withdrawn?.(path)) {
+      skip("withdrawn");
+      continue;
     } else if (!regular) {
       skip("link or non-regular");
       continue;
@@ -243,7 +255,7 @@ function scanTree(
     try {
       bytes = git ? entry.bytes : fileBytes(root, entry);
     } catch (e) {
-      if (!["EACCES", "EPERM"].includes(e.code)) throw e;
+      if (!["EACCES", "EPERM", "EBUSY"].includes(e.code)) throw e;
       skip("unreadable");
       continue;
     }
@@ -277,12 +289,36 @@ function scanTree(
   return { files, skipped };
 }
 
-export function scan(root, deadline, temporaryDirectory) {
-  return scanTree(root, deadline, temporaryDirectory);
+export function scan(root, deadline, temporaryDirectory, withdrawn) {
+  return scanTree(root, deadline, temporaryDirectory, undefined, withdrawn);
 }
 export function readSelected(root, path, deadline, temporaryDirectory) {
   requireBudget(validGitPath(path));
   const { files } = scanTree(root, deadline, temporaryDirectory, path);
   if (!files.length) throw Error("Source unavailable.");
   return files[0].text;
+}
+// Compare each winning file and its policy chain across the worker handoff.
+export function folderStamp(root, path) {
+  const parts = path.split("/");
+  const leaf = parts.pop();
+  const stamp = [];
+  const identity = (info) =>
+    [info.dev, info.ino, info.ctimeNs, info.mtimeNs, info.size, info.mode].join(
+      ":",
+    );
+  let dir = root;
+  for (const part of ["", ...parts]) {
+    dir = join(dir, part);
+    const directory = fs.lstatSync(dir, { bigint: true });
+    requireBudget(directory.isDirectory());
+    stamp.push(identity(directory));
+    const rule = fs.lstatSync(join(dir, ".gitignore"), {
+      bigint: true,
+      throwIfNoEntry: false,
+    });
+    if (rule) stamp.push(identity(rule));
+  }
+  stamp.push(identity(fs.lstatSync(join(dir, leaf), { bigint: true })));
+  return stamp.join("|");
 }

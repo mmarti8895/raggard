@@ -305,7 +305,7 @@ export function mount() {
     panel.id = "citation";
     const fields = document.createElement("dl");
     for (const [label, value] of [
-      ["File", row.path],
+      ["File", row.rootLabel ? row.rootLabel + " / " + row.path : row.path],
       ["Line", row.line],
       ["Bytes", row.start_byte + "–" + row.end_byte + " (end excluded)"],
       [row.kind === "folder" ? "Folder version" : "Commit", row.commit],
@@ -350,7 +350,7 @@ export function mount() {
       article.append(
         element(
           "h2",
-          (row.kind ? kind(row) + " · " : "") +
+          (row.kind ? row.rootLabel + " / " + kind(row) + " · " : "") +
             "Line " +
             row.line +
             " · " +

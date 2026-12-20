@@ -241,13 +241,17 @@ test("Preview counts and skipped reasons require confirmation before indexing mu
   assert.equal(document.activeElement, $("#query"));
   assert.match($("#summary").textContent, /1 reused/);
   assert.match($("#revision").textContent, /current1/);
-  await reply(search(pending), { evidence: [{ ...row, kind: "folder" }] });
+  await reply(search(pending), {
+    evidence: [{ ...row, kind: "folder", rootLabel: "2. docs" }],
+  });
   assert.match($("#results h2").textContent, /folder/i);
   $("#results button").click();
   await reply(request(pending, "citation", { id: row.id }), {
     ...citation,
     kind: "folder",
+    rootLabel: "2. docs",
   });
+  assert.match($("#citation").textContent, /2\. docs/);
   assert.match($("#citation").textContent, /version/i);
   $("#files button[data-id=notes]").click();
   assert.equal($("#results").textContent, "");
@@ -297,7 +301,9 @@ test("Empty imports and incomplete batches invite retry without claiming coverag
   assert.match($("#status").textContent, /incomplete/i);
   await showPreview(pending);
   await reply(confirm(pending), indexed);
-  await reply(search(pending), { evidence: [{ ...row, kind: "git" }] });
+  await reply(search(pending), {
+    evidence: [{ ...row, kind: "git", rootLabel: "1. book" }],
+  });
   assert.match($("#results h2").textContent, /Git/);
   t.mock.timers.tick(900000);
   assert.doesNotMatch(document.body.textContent, /README.md|book|abc777/);

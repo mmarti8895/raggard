@@ -16,7 +16,7 @@ export function launch() {
     });
   } catch {
     console.error(
-      "Run node nexus/connect.mjs <approved-indexed-catalog> in a private terminal. Check the pinned index and exclude private or generated content.",
+      "Run node nexus/connect.mjs <catalog-or-source-grant> in a private terminal. Check the approved roots, pinned commits and index.",
     );
     process.exitCode = 1;
   }
