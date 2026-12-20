@@ -156,6 +156,18 @@ test("reject new paths, mismatched revisions and withdrawals outside a preview",
   await post("progress", {}, 403);
 });
 
+test("a worker refuses to transfer sections over its remaining budget", async (t) => {
+  const { post } = await session(t, {
+    run(data, signal) {
+      if (data.build) data.remainingBytes = 1;
+      return lookup(data, signal);
+    },
+  });
+  const { revision } = await post("preview");
+  await post("batch", { revision }, 409);
+  assert.equal((await post("progress")).active, "");
+});
+
 test("empty scans and an oversized index cannot be published", async (t) => {
   const file = {
     id: "first",
@@ -177,6 +189,7 @@ test("empty scans and an oversized index cannot be published", async (t) => {
   files = [file];
   await post("preview");
   await post("batch", { revision: "test" }, 409);
+  assert.equal(file.sections === undefined, true);
   await post("batch", { revision: "test" }, 409);
   assert.equal((await post("progress")).active, "");
 });

@@ -43,7 +43,13 @@ function snapshot() {
     return { revision: next, roots: labels, files: metadata, skipped };
   if (next !== revision) throw Error("Source changed. Preview again.");
   const sections = new Map();
-  for (const id of build) sections.set(id, indexFile(texts.get(id)));
+  let remaining = workerData.remainingBytes;
+  for (const id of build) {
+    const indexed = indexFile(texts.get(id));
+    remaining -= Buffer.byteLength(JSON.stringify(indexed));
+    if (remaining < 0) throw Error("Narrow the selection.");
+    sections.set(id, indexed);
+  }
   return { sections };
 }
 

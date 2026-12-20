@@ -220,7 +220,7 @@ export function mount() {
     byId("revision").textContent = searchable
       ? "Searchable revision · " + searchable
       : "No searchable revision yet.";
-    byId("summary").textContent = [
+    const counts = [
       state.files.length + " eligible",
       bytes + " bytes",
       queued + " queued",
@@ -228,9 +228,12 @@ export function mount() {
       reused + " reused",
       omitted + " skipped",
       failed + " failed",
-    ].join(" · ");
+    ];
+    byId("summary").replaceChildren(
+      ...counts.map((count) => element("span", count)),
+    );
     byId("skipped").textContent = exclusions
-      .map(([reason, n]) => n + " " + reason)
+      .map(([reason, n]) => reason + " (" + n + ")")
       .join(" · ");
   }
 

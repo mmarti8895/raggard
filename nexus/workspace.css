@@ -252,6 +252,14 @@ main:has(#sources:not([hidden])) {
   accent-color: #6137ce;
 }
 #sources #summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#summary span {
+  border-radius: 6px;
+  padding: 3px 8px;
+  background: #f1f2f8;
   font-weight: 600;
   color: #26203c;
 }

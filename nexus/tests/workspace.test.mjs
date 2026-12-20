@@ -222,6 +222,7 @@ test("Preview counts and skipped reasons require confirmation before indexing mu
   assert.equal($("#confirm").hidden, false);
   assert.equal(document.activeElement, $("#confirm"));
   assert.match($("#roots").textContent, /book.*abc123.*docs.*abc777/);
+  assert.equal($("#summary").children.length, 7);
   assert.match($("#summary").textContent, /32 bytes/);
   assert.match($("#summary").textContent, /3 skipped/);
   assert.match($("#sources").textContent, /binary/);

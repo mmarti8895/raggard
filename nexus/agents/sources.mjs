@@ -162,7 +162,15 @@ export function sourceGrant(path, original, config) {
       slice.filter((file) => !previous.has(file.id)).map((f) => f.id),
     );
     try {
-      const { sections } = await run({ roots, withdrawn, revision, build });
+      const remainingBytes =
+        indexedLimits.indexBytes - Buffer.byteLength(JSON.stringify(files));
+      const { sections } = await run({
+        roots,
+        withdrawn,
+        revision,
+        build,
+        remainingBytes,
+      });
       for (const file of slice) {
         file.sections = build.has(file.id)
           ? sections.get(file.id)
@@ -178,6 +186,7 @@ export function sourceGrant(path, original, config) {
       }
       return progress();
     } catch (error) {
+      for (const file of files) delete file.sections;
       draft.failed = files.length - indexed;
       throw error;
     }
