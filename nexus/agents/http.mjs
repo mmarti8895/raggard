@@ -65,10 +65,12 @@ export function createQueryServer(query, token) {
         return fail(400, "Malformed JSON.");
       }
       try {
-        res.end(JSON.stringify(query(input)));
+        res.end(JSON.stringify(await query(input)));
       } catch (error) {
         if (error?.status === 404 || error?.status === 422)
           return fail(error.status, error.message);
+        if (error?.status === 503)
+          return fail(503, "Local embeddings unavailable.");
         fail(500, "Query failed.");
       }
     },

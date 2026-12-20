@@ -1,0 +1,205 @@
+{
+  "child_sha256": "71d6b4acf76e74c6e9f002fb18a555e5d4733352bf838eb4efdfa973aaf009c5",
+  "claims": [
+    1,
+    0,
+    2
+  ],
+  "cleanup": [
+    true,
+    true
+  ],
+  "client": {
+    "implementation": "python",
+    "libpq": 160016,
+    "loaded_libpq": [
+      "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "langgraph-checkpoint": "4.3.2",
+      "langgraph-checkpoint-postgres": "3.1.3",
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    }
+  },
+  "denied": [
+    1,
+    0
+  ],
+  "durability": [
+    "on",
+    "on",
+    "on"
+  ],
+  "import_counts": [
+    1,
+    0,
+    1,
+    0
+  ],
+  "invalid_decisions": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "malformed_rejections": 2,
+  "namespace": {
+    "generated_bootstrap_execution": false,
+    "selection_sha256": "7bb80a027cf295c383a8eef687a9edf622a45683f13a8851a8fe3ef7ddc6abc7",
+    "snapshot_members": 1992,
+    "snapshot_sha256": "718e1a0a9ba890983d4cc06c9ac3f4ce309ad7bb8ca953eb7942d2c3fb048af6",
+    "wheel_count": 38,
+    "wheel_payload_members": 1567
+  },
+  "outcomes": [
+    [
+      "rg_alpha",
+      2
+    ]
+  ],
+  "owner_rows": [
+    1,
+    1
+  ],
+  "pids": [
+    36,
+    52
+  ],
+  "preflights": [
+    "driver-pre",
+    "ns-pre",
+    "index-pre"
+  ],
+  "publication": {
+    "accepted": 1,
+    "cancelled": 0,
+    "changed_revision": 0,
+    "expired": 0,
+    "lease_expired": 0,
+    "replay": 0,
+    "revoked": 0,
+    "stale": 0,
+    "wrong_worker": 0
+  },
+  "recovered": [
+    {
+      "bytes": 305,
+      "record": {
+        "id": "010",
+        "scope": [
+          "rg_alpha",
+          "handoff",
+          "010"
+        ],
+        "state": {
+          "approval": "waiting",
+          "budget": {
+            "limit": 100,
+            "reserved": 7,
+            "spent": 21
+          },
+          "evidence": {
+            "bytes": [
+              8,
+              24
+            ],
+            "revision": "v3",
+            "source": "rg_alpha-guide"
+          }
+        },
+        "versions": {
+          "approval": "2",
+          "budget": "7",
+          "evidence": "3"
+        },
+        "writes": [
+          [
+            "review",
+            "pending",
+            "rg_alpha-proposal"
+          ]
+        ]
+      },
+      "remaining": 72,
+      "sha256": "5c249ea4b4a07ea4cb7f834e58974b73479f096e276ad87a1226bd4b44126655"
+    },
+    {
+      "bytes": 305,
+      "record": {
+        "id": "010",
+        "scope": [
+          "rg_bravo",
+          "handoff",
+          "010"
+        ],
+        "state": {
+          "approval": "waiting",
+          "budget": {
+            "limit": 100,
+            "reserved": 7,
+            "spent": 42
+          },
+          "evidence": {
+            "bytes": [
+              8,
+              24
+            ],
+            "revision": "v3",
+            "source": "rg_bravo-guide"
+          }
+        },
+        "versions": {
+          "approval": "2",
+          "budget": "7",
+          "evidence": "3"
+        },
+        "writes": [
+          [
+            "review",
+            "pending",
+            "rg_bravo-proposal"
+          ]
+        ]
+      },
+      "remaining": 51,
+      "sha256": "169f168c7157c6f0a38b1ab700ed18df372e3ac4ea79017a2a0e975cedcfd59a"
+    }
+  ],
+  "redo": true,
+  "replayed_decision": [
+    1,
+    1
+  ],
+  "revoked_rows": 0,
+  "rollback": [
+    0,
+    0
+  ],
+  "server": [
+    "160016",
+    null,
+    "raggard_eval",
+    "postgres",
+    "/tmp/raggard-resume-02/pgdg16-namespace-recovery50/data",
+    "55436",
+    "",
+    "off"
+  ],
+  "sql_sha256": "c9bcac3241937d7242fa99be17773a84b65d77f0efc99d76f40b489f6f2e9db7",
+  "started": "2026-12-20T15:42:32.816722+00:00",
+  "states": [
+    [
+      "rg_alpha",
+      "complete"
+    ],
+    [
+      "rg_bravo",
+      "cancelled"
+    ]
+  ],
+  "stop_modes": [
+    "immediate",
+    "fast"
+  ]
+}

@@ -121,11 +121,27 @@ test("reports expected domain errors and hides unexpected details", async (t) =>
   const send = await start(t, ({ query }) => {
     throw Object.assign(new Error("internal details"), { status: query });
   });
-  for (const status of [404, 422, 500]) {
+  for (const status of [404, 422, 500, 503]) {
     const response = await send({ body: JSON.stringify({ query: status }) });
     assert.equal(response.status, status);
     assert.deepEqual(response.data, {
-      error: status === 500 ? "Query failed." : "internal details",
+      error:
+        status === 503
+          ? "Local embeddings unavailable."
+          : status === 500
+            ? "Query failed."
+            : "internal details",
     });
   }
+});
+
+test("awaits the evidence handoff and masks its internal failures", async (t) => {
+  const request = await start(t, async () => ({ answer: "checked" }));
+  assert.deepEqual((await request()).data, { answer: "checked" });
+  const denied = await start(t, async () => {
+    throw new Error("private reason");
+  });
+  const result = await denied();
+  assert.equal(result.status, 500);
+  assert.deepEqual(result.data, { error: "Query failed." });
 });

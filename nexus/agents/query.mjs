@@ -15,6 +15,7 @@ import {
 import { openGitFile, verifyGitIndex } from "./git.mjs";
 import { read, readSnapshot, indexedLimits, digest } from "./keywords.mjs";
 import { navigate, roles } from "./navigation.mjs";
+import { encoder, indexFile, rankedFiles } from "./sections.mjs";
 import { openVectors } from "./vectors.mjs";
 
 export const catalogBytes = 16384;
@@ -55,7 +56,7 @@ function optionalIndex(path, config) {
   }
 }
 
-function selection(body, indexed) {
+function selection(body, indexed, semantic) {
   if (!object(body) || typeof body.query !== "string")
     throw invalid("Expected a query and source selection.");
   if (Object.hasOwn(body, "scope")) {
@@ -79,7 +80,8 @@ function selection(body, indexed) {
   const { source_ids: ids } = body;
   if (
     Object.keys(body).some(
-      (key) => !["query", "source_ids", "navigation"].includes(key),
+      (key) =>
+        !["query", "source_ids", "navigation", "retrieval"].includes(key),
     ) ||
     !Array.isArray(ids)
   )
@@ -99,6 +101,23 @@ function selection(body, indexed) {
     new Set(ids).size !== ids.length
   )
     throw invalid("Select 1 to 20 unique source IDs.");
+  if (Object.hasOwn(body, "retrieval")) {
+    const { retrieval } = body;
+    if (
+      navigation ||
+      !(
+        retrieval === "lexical" ||
+        (semantic && ["vector", "hybrid"].includes(retrieval))
+      )
+    )
+      throw invalid("Select an enabled retrieval method without navigation.");
+    try {
+      repositoryKeywords(body.query);
+    } catch (error) {
+      throw invalid(error.message);
+    }
+    return { ids, retrieval };
+  }
   return { ids, navigation };
 }
 
@@ -131,7 +150,45 @@ function verifiedPassages(matches, sources, counts, load) {
   };
 }
 
-export function openCatalog(path) {
+function rankedSelection(docs, question, method) {
+  passages(docs, limits.documents);
+  let ranked;
+  try {
+    const encode = encoder(method);
+    const files = docs.map((doc) => ({
+      id: doc.name,
+      sha256: doc.sha256,
+      text: doc.text,
+      sections: indexFile(doc.text, encode),
+    }));
+    ranked = rankedFiles(
+      files,
+      question,
+      (file) => file.text,
+      false,
+      method,
+      (file, source, start, text, reason) => ({
+        name: file.id,
+        start,
+        text,
+        reason,
+        selected: true,
+      }),
+      encode,
+    );
+  } catch {
+    throw Object.assign(Error("Local embeddings unavailable."), {
+      status: 503,
+    });
+  }
+  return {
+    strategy: ranked.fallback ? "lexical" : method,
+    ...ranked,
+    answer: ranked.evidence.map((row) => row.text).join("\n"),
+  };
+}
+
+export function openCatalog(path, { semantic = false } = {}) {
   const original = read(path, indexedLimits.catalogBytes);
   const config = JSON.parse(original);
   const indexed = object(config) && Object.hasOwn(config, "keywordIndex");
@@ -168,7 +225,11 @@ export function openCatalog(path) {
   }
 
   function query(body) {
-    const { ids, navigation, keywords, hybrid } = selection(body, indexed);
+    const { ids, navigation, keywords, hybrid, retrieval } = selection(
+      body,
+      indexed,
+      semantic,
+    );
     const sources = new Map();
     const deadline = performance.now() + 4000;
     if (!current()) throw unavailable();
@@ -219,18 +280,20 @@ export function openCatalog(path) {
     let result;
     try {
       const docs = [...sources.values()];
-      result = matches
-        ? verifiedPassages(matches, sources, counts, load)
-        : navigation
-          ? navigate(docs, body.query, body.navigation, deadline)
-          : run(
-              initialGraph(),
-              docs,
-              body.query,
-              ({ name, start }) => counts.get(name)?.[start],
-            );
+      result = retrieval
+        ? rankedSelection(docs, body.query, retrieval)
+        : matches
+          ? verifiedPassages(matches, sources, counts, load)
+          : navigation
+            ? navigate(docs, body.query, body.navigation, deadline)
+            : run(
+                initialGraph(),
+                docs,
+                body.query,
+                ({ name, start }) => counts.get(name)?.[start],
+              );
     } catch (error) {
-      if (error.status === 404) throw error;
+      if (error.status === 404 || error.status === 503) throw error;
       throw invalid(error.message);
     }
     const evidence = result.evidence
@@ -256,20 +319,41 @@ export function openCatalog(path) {
         }
         return citation;
       });
-    const matchType = fuse
-      ? "hybrid"
-      : result.strategy === "bm25"
-        ? "keyword"
-        : "exact " + result.strategy;
+    const route = retrieval
+      ? result.strategy
+      : navigation
+        ? "code_navigation"
+        : fuse
+          ? "hybrid"
+          : "lexical";
+    const matchType =
+      retrieval || fuse
+        ? route
+        : result.strategy === "bm25"
+          ? "keyword"
+          : "exact " + result.strategy;
     const fallback =
-      hybrid && !fuse
+      (hybrid && !fuse) || result.fallback
         ? "Semantic search unavailable. Used keyword search. "
         : "";
-    if (!current() || (keywords && performance.now() >= deadline))
+    if (retrieval) {
+      try {
+        for (const [id, doc] of sources) {
+          if (digest(catalog.get(id).load(deadline)) !== doc.sha256)
+            throw unavailable();
+        }
+      } catch {
+        throw unavailable();
+      }
+    }
+    if (
+      !current() ||
+      ((keywords || retrieval) && performance.now() >= deadline)
+    )
       throw unavailable();
     return {
       schema_version: "nexus-eval/1",
-      route: navigation ? "code_navigation" : fuse ? "hybrid" : "lexical",
+      route,
       status: evidence.length ? "complete" : "insufficient_evidence",
       answer: result.answer,
       claims: evidence.map(({ id, text }) => ({ text, evidence_ids: [id] })),
@@ -284,6 +368,7 @@ export function openCatalog(path) {
     };
   }
   return {
+    grantDigest: digest(original),
     sourceIds: [...catalog.keys()],
     query,
     current,

@@ -1,0 +1,144 @@
+{
+  "langgraph": {
+    "reads": [
+      {
+        "digest": "digest5",
+        "node": "reports",
+        "policy": "v4",
+        "reviewer": "lee",
+        "run": "job",
+        "tenant": "org",
+        "version": "node3",
+        "workflow": "wf2"
+      },
+      {
+        "digest": "digest9",
+        "node": "reports",
+        "policy": "v4",
+        "reviewer": "lee",
+        "run": "job",
+        "tenant": "bravo",
+        "version": "node3",
+        "workflow": "wf2"
+      },
+      {
+        "digest": "digest5",
+        "node": "reports",
+        "policy": "v4",
+        "reviewer": "lee",
+        "run": "job",
+        "tenant": "org",
+        "version": "node3",
+        "workflow": "wf2"
+      }
+    ],
+    "receipts": [
+      {
+        "evidence": null,
+        "key": "A",
+        "status": "denied"
+      },
+      {
+        "evidence": null,
+        "key": "A",
+        "status": "budget_exhausted"
+      },
+      {
+        "evidence": null,
+        "key": "A",
+        "status": "budget_exhausted"
+      },
+      {
+        "evidence": "citation:digest5",
+        "key": "A",
+        "status": "complete"
+      },
+      {
+        "evidence": null,
+        "key": "A",
+        "status": "budget_exhausted"
+      },
+      {
+        "evidence": "citation:digest9",
+        "key": "A",
+        "status": "complete"
+      },
+      {
+        "evidence": null,
+        "key": "C",
+        "status": "denied"
+      }
+    ]
+  },
+  "narrow": {
+    "reads": [
+      {
+        "digest": "digest5",
+        "node": "reports",
+        "policy": "v4",
+        "reviewer": "lee",
+        "run": "job",
+        "tenant": "org",
+        "version": "node3",
+        "workflow": "wf2"
+      },
+      {
+        "digest": "digest9",
+        "node": "reports",
+        "policy": "v4",
+        "reviewer": "lee",
+        "run": "job",
+        "tenant": "bravo",
+        "version": "node3",
+        "workflow": "wf2"
+      },
+      {
+        "digest": "digest5",
+        "node": "reports",
+        "policy": "v4",
+        "reviewer": "lee",
+        "run": "job",
+        "tenant": "org",
+        "version": "node3",
+        "workflow": "wf2"
+      }
+    ],
+    "receipts": [
+      {
+        "evidence": null,
+        "key": "A",
+        "status": "denied"
+      },
+      {
+        "evidence": null,
+        "key": "A",
+        "status": "budget_exhausted"
+      },
+      {
+        "evidence": null,
+        "key": "A",
+        "status": "budget_exhausted"
+      },
+      {
+        "evidence": "citation:digest5",
+        "key": "A",
+        "status": "complete"
+      },
+      {
+        "evidence": null,
+        "key": "A",
+        "status": "budget_exhausted"
+      },
+      {
+        "evidence": "citation:digest9",
+        "key": "A",
+        "status": "complete"
+      },
+      {
+        "evidence": null,
+        "key": "C",
+        "status": "denied"
+      }
+    ]
+  }
+}

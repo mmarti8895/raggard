@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "status": "proposed_pending_architecture_approval",
+  "status": "architecture_approved_local_engineering",
   "format": "JSON syntax, valid YAML 1.2",
   "rules": [
     "Topological order is execution priority, not permission to execute.",
     "All production tasks require transitive architecture, dependency, platform, runtime and implementation gates.",
-    "Verification commands other than planning validation are specified future commands.",
+    "Only engineering_dependencies govern the local implementation profile of a P0 component. Resolve them against isolated component evidence or architecture approval. Production dependencies and statuses remain separate.",
+    "Preliminary evaluation results do not qualify candidates for production.",
     "Parallel owners must not share writable paths."
   ],
   "tasks": [
@@ -315,7 +316,7 @@
         "env -i PATH=/usr/bin:/bin LANG=C.UTF-8 TMPDIR=/tmp timeout 45 /tmp/raggard-mcp/bin/python -I -B evaluation/dependencies/test_mcp_audience.py --validate-resource on",
         "python3 scripts/verify_planning.py --self-test"
       ],
-      "verification_status": "Partial observed evidence only. Integrated native, PostgreSQL and cache tools pass 24, 19 and 18 repository-path tests. Independent reviews close four verifier findings and verify the Python-only 71-component SBOM. Full security/license/runtime/model/reference qualification remains outstanding. OAuth issuer correction passes 54 OAuth plus 7 memory tests; live authorization/catalog succeeded without inference. No whole-task acceptance. Native advisory evidence is independently reproduced with eight version controls and six identical derived outputs; package-predicate candidates are not confirmed runtime vulnerabilities. The exact PostgreSQL CVE-2026-6460 source/packaging inquiry passed evidence review but did not establish fix-to-retained-binary provenance; adoption remains blocked. OpenSpec apply completes 4/17 bounded tasks (1.1, 2.1, 4.1, 5.3) after independent review; task 2.2 remains blocked after current primary-source check. Owner-authorized local PGDG 16.16 installation passes separate signed-artifact and 12-step smoke checks, including cleanup; old16.15 finding and full dependency acceptance remain open. Further source research establishes exact sqlite-vec initializer template correspondence and source-level MIT/Apache alternative intent. Historical generator executable identity, generated-output scope and distribution/native obligations remain unresolved; task2.3 stays pending. December13 apply recheck observes Ubuntu Noble fixed in16.16-0ubuntu0.24.04.1 after December9 update. Retained Pop mirror16.15 build equivalence remains unverified, so task2.2 stays pending and4/17 progress unchanged. PostgreSQL16.16 candidate preparation binds three authenticated archives and1944 installed members;13 unchanged oracle tests pass. Separate manifest/contract preserve historical guards; no profile implementation, baseline promotion or live qualification. Three exact driver/pool wheels restored in a separate isolatedPython3.12 environment;offline install,pipcheck and113 substantive-member comparisons pass. Exact libpq discovery returnsnull with the alias-free16.16 tree. Profile implementation pauses for the contract-required reviewed alias amendment;no driver import orDBstartup. Profile04 implements explicit candidate/trusted-host Python entry;25 candidate tests and13 observation oracles pass. Six historical provenance tests error on missing inputs. Independent security review identifies a critical pre-Python LD_LIBRARY_PATH boundary, so live13-case andsignal runs remain unexecuted. OpenSpec4/17 unchanged. Profile05 clean-loader correction passes31 candidate and13 oracle tests, independently repeated. Live11/13 expected observations match; both stalled children timeout without events at unchanged3s, so suite setup_failure. Owned shutdown passes;signal regressions pending. OpenSpec4/17 unchanged. Startup06 preserves all guards/limits and deduplicates ancestor checks per verification.37candidate tests and13oracles pass;independent6new regressions plus8synthetic checks pass. All13 live classifications andSIGTERM/SIGINT cleanup now pass with143/130 and no fallback. Historical sixprovenance cases remain blocked;History07 observesHEAD404 for allthree exact archiveURLs. No dependency/task3.3 acceptance;OpenSpec4/17. Recovery08 retrieves all three original 16.15 archives from the official Ubuntu snapshot with exact original hashes and sizes. Data-only restoration pauses on an overstrict symlink-target assertion; partial tree preserved, correction reviewed, historical tests not rerun. Source availability resolved; restoration and clean historical launcher pending. OpenSpec remains 4/17. Restore09 completes exact data restoration with 20 passing synthetic tests and independent actual-tree verification. History10 adds the separate clean launcher; 11 guard tests and all six unchanged historical provenance cases pass. Independent audit confirms unchanged 4,028-member retained inputs, empty unchanged process/socket inventories and exact historical libpq160015 mapping/SONAME reuse. No historical server launch or CVE clearance. OpenSpec stays 4/17. Namespace11 independently verifies 38 retained locked wheels and all1992 environment members, including1566 exact original wheel payloads. Generated-file inert policy is reviewed for implementation; clean namespace runtime entry remains pending. No new dependency import/install or namespace execution in preparation. Namespace12 completes bounded namespace qualification: 18 synthetic tests, all 128 unchanged matrix cases with128schemas and startup SIGTERM/SIGINT cleanup pass. Independent actual receipt/source/fixture/process audit passes. No forced kill/fallback. Signal evidence covers early child startup, not matrix mutations. Task3.3 and OpenSpec4/17 remain pending beyond this scope. Index13 completes exact pgvector0.8.7 candidate acquisition/static preparation and independently reviewed four-case design. Signed metadata/archive identity, all94 archive members and source-wheel correspondence pass. Current scoped advisory version observations and notice/ELF data are retained without full closure claims. No extension execution. Index14 implements separate combined-prefix proof and runtime against the frozen contract. Index14 and Credentials15 final source/pin reviews and 73 synthetic tests pass; both preflights pass. Actual Index14 exits2/setup_failure on sticky socket.bind audit violation with all six cleanup checks passing. Four case observations are unaccepted; event origin unverified. Index signals and corrected namespace live regression remain pending. Legacy qualifier live use remains excluded for its uncorrected default credential-file lookup gap. OpenSpec remains4/17. Bind16 adds reviewed bounded deny-preserving audit provenance;40 synthetic tests pass in worker, integration and independent review. Fresh diagnostic attributes the current denied AF_INET6 ::1:0 bind to selected urllib32.8.0 _has_ipv6 at line127 during import; sticky qualification still fails, all six cleanup checks pass. Credentials15 now completes bounded correction verification with128 passing namespace cases and both startup signal cleanup checks, independently audited. Probe17 is an unimplemented owner-approval proposal for expected-denied classification, not a bind allowance. OpenSpec remains4/17. Owner subsequently approved Probe17 with “Approved, apply”; exact contract digest recorded before implementation. Approval is no longer pending; code and native verification are in progress. Probe17 approved implementation now passes57 integrated/independent tests, source-pin review and all intended native observations:3 positive index cases, exact async-flat finding, retained singleton expected-denied bind and both extension-load SIGTERM143/SIGINT130 cleanup. Independent live audit passes. Index14/Probe17 bounded scopes complete, functional/dependency acceptance withheld. Credentials18 starts the documented normal/stalled qualifier credential correction with frozen prior evidence and full pin-cascade ownership. Credentials18 integrates reviewed two-site synthetic passwords and eight pin updates;167 affected tests, three preflights and six historical provenance cases pass. Actual candidate12/13 expected classifications match;managed stalled child times out at unchanged3s, overallsetup_failure/exit2 with clean shutdown. SIGTERM143 passes;SIGINT deferred after actual failure. Root cause unverified;OpenSpec remains4/17. Timing19 completes bounded diagnostic:18 tests, independent seven late-failure checks and three killed mutants. One exact-source diagnostic records verification2.194672s, activation0.351857s, close_begin2.671705s after first child marker, then unchanged3s termination with no live matching kernel socket. Canonical qualifier unchanged; qualification remains pending. Concrete candidate managed-only5s amendment requires owner approval; unclosed/historical3s preserved. Budget20 implements owner-approved candidate managed5s only; unclosed/historical3s retained.173 regression tests,3 preflights,6 historical provenance cases and all13 fresh expected observations pass. Managed exits0 untimed in3.153s with explicit_close/error_propagated;TERM143/INT130 and owned cleanup pass without fallback. Prior3s failure/diagnostic snapshots remain unchanged; current credential correction validation passes under amended budget. Full dependency acceptance/OpenSpec4/17 unchanged. AsyncFlat21 integrates a fifth sync-bootstrap/native-async-runtime fixture while preserving original four outcomes and the direct async-flat finding. Independent review identifies and corrects silent no-op connection-close acceptance, with synthetic regression evidence. Native preflight, revised full socket suite and normal/signals qualification are blocked by the managed terminal process-launch failure; no fifth-case runtime pass or task3.3 completion is claimed. December 17 supersedes the earlier 2.2 uncertainty. Signed Ubuntu metadata confirms the exact retained 16.15 server is affected and rejected. Only the pinned 16.16 candidate may run. Task 2.2 disposition verified, 5/17 complete. Live Linux requalification remains pending. December 18 supersedes the prior 2.3 distribution objective by owner-directed exclusion under ADR 0009. All 60 PostgreSQL profile pins verified. SQLite remains excluded, DSPy comparison separate, 6/17 complete.",
+      "verification_status": "Partial observed evidence only. Integrated native, PostgreSQL and cache tools pass 24, 19 and 18 repository-path tests. Independent reviews close four verifier findings and verify the Python-only 71-component SBOM. Full security/license/runtime/model/reference qualification remains outstanding. OAuth issuer correction passes 54 OAuth plus 7 memory tests; live authorization/catalog succeeded without inference. No whole-task acceptance. Native advisory evidence is independently reproduced with eight version controls and six identical derived outputs; package-predicate candidates are not confirmed runtime vulnerabilities. The exact PostgreSQL CVE-2026-6460 source/packaging inquiry passed evidence review but did not establish fix-to-retained-binary provenance; adoption remains blocked. OpenSpec apply completes 4/17 bounded tasks (1.1, 2.1, 4.1, 5.3) after independent review; task 2.2 remains blocked after current primary-source check. Owner-authorized local PGDG 16.16 installation passes separate signed-artifact and 12-step smoke checks, including cleanup; old16.15 finding and full dependency acceptance remain open. Further source research establishes exact sqlite-vec initializer template correspondence and source-level MIT/Apache alternative intent. Historical generator executable identity, generated-output scope and distribution/native obligations remain unresolved; task2.3 stays pending. December13 apply recheck observes Ubuntu Noble fixed in16.16-0ubuntu0.24.04.1 after December9 update. Retained Pop mirror16.15 build equivalence remains unverified, so task2.2 stays pending and4/17 progress unchanged. PostgreSQL16.16 candidate preparation binds three authenticated archives and1944 installed members;13 unchanged oracle tests pass. Separate manifest/contract preserve historical guards; no profile implementation, baseline promotion or live qualification. Three exact driver/pool wheels restored in a separate isolatedPython3.12 environment;offline install,pipcheck and113 substantive-member comparisons pass. Exact libpq discovery returnsnull with the alias-free16.16 tree. Profile implementation pauses for the contract-required reviewed alias amendment;no driver import orDBstartup. Profile04 implements explicit candidate/trusted-host Python entry;25 candidate tests and13 observation oracles pass. Six historical provenance tests error on missing inputs. Independent security review identifies a critical pre-Python LD_LIBRARY_PATH boundary, so live13-case andsignal runs remain unexecuted. OpenSpec4/17 unchanged. Profile05 clean-loader correction passes31 candidate and13 oracle tests, independently repeated. Live11/13 expected observations match; both stalled children timeout without events at unchanged3s, so suite setup_failure. Owned shutdown passes;signal regressions pending. OpenSpec4/17 unchanged. Startup06 preserves all guards/limits and deduplicates ancestor checks per verification.37candidate tests and13oracles pass;independent6new regressions plus8synthetic checks pass. All13 live classifications andSIGTERM/SIGINT cleanup now pass with143/130 and no fallback. Historical sixprovenance cases remain blocked;History07 observesHEAD404 for allthree exact archiveURLs. No dependency/task3.3 acceptance;OpenSpec4/17. Recovery08 retrieves all three original 16.15 archives from the official Ubuntu snapshot with exact original hashes and sizes. Data-only restoration pauses on an overstrict symlink-target assertion; partial tree preserved, correction reviewed, historical tests not rerun. Source availability resolved; restoration and clean historical launcher pending. OpenSpec remains 4/17. Restore09 completes exact data restoration with 20 passing synthetic tests and independent actual-tree verification. History10 adds the separate clean launcher; 11 guard tests and all six unchanged historical provenance cases pass. Independent audit confirms unchanged 4,028-member retained inputs, empty unchanged process/socket inventories and exact historical libpq160015 mapping/SONAME reuse. No historical server launch or CVE clearance. OpenSpec stays 4/17. Namespace11 independently verifies 38 retained locked wheels and all1992 environment members, including1566 exact original wheel payloads. Generated-file inert policy is reviewed for implementation; clean namespace runtime entry remains pending. No new dependency import/install or namespace execution in preparation. Namespace12 completes bounded namespace qualification: 18 synthetic tests, all 128 unchanged matrix cases with128schemas and startup SIGTERM/SIGINT cleanup pass. Independent actual receipt/source/fixture/process audit passes. No forced kill/fallback. Signal evidence covers early child startup, not matrix mutations. Task3.3 and OpenSpec4/17 remain pending beyond this scope. Index13 completes exact pgvector0.8.7 candidate acquisition/static preparation and independently reviewed four-case design. Signed metadata/archive identity, all94 archive members and source-wheel correspondence pass. Current scoped advisory version observations and notice/ELF data are retained without full closure claims. No extension execution. Index14 implements separate combined-prefix proof and runtime against the frozen contract. Index14 and Credentials15 final source/pin reviews and 73 synthetic tests pass; both preflights pass. Actual Index14 exits2/setup_failure on sticky socket.bind audit violation with all six cleanup checks passing. Four case observations are unaccepted; event origin unverified. Index signals and corrected namespace live regression remain pending. Legacy qualifier live use remains excluded for its uncorrected default credential-file lookup gap. OpenSpec remains4/17. Bind16 adds reviewed bounded deny-preserving audit provenance;40 synthetic tests pass in worker, integration and independent review. Fresh diagnostic attributes the current denied AF_INET6 ::1:0 bind to selected urllib32.8.0 _has_ipv6 at line127 during import; sticky qualification still fails, all six cleanup checks pass. Credentials15 now completes bounded correction verification with128 passing namespace cases and both startup signal cleanup checks, independently audited. Probe17 is an unimplemented owner-approval proposal for expected-denied classification, not a bind allowance. OpenSpec remains4/17. Owner subsequently approved Probe17 with “Approved, apply”; exact contract digest recorded before implementation. Approval is no longer pending; code and native verification are in progress. Probe17 approved implementation now passes57 integrated/independent tests, source-pin review and all intended native observations:3 positive index cases, exact async-flat finding, retained singleton expected-denied bind and both extension-load SIGTERM143/SIGINT130 cleanup. Independent live audit passes. Index14/Probe17 bounded scopes complete, functional/dependency acceptance withheld. Credentials18 starts the documented normal/stalled qualifier credential correction with frozen prior evidence and full pin-cascade ownership. Credentials18 integrates reviewed two-site synthetic passwords and eight pin updates;167 affected tests, three preflights and six historical provenance cases pass. Actual candidate12/13 expected classifications match;managed stalled child times out at unchanged3s, overallsetup_failure/exit2 with clean shutdown. SIGTERM143 passes;SIGINT deferred after actual failure. Root cause unverified;OpenSpec remains4/17. Timing19 completes bounded diagnostic:18 tests, independent seven late-failure checks and three killed mutants. One exact-source diagnostic records verification2.194672s, activation0.351857s, close_begin2.671705s after first child marker, then unchanged3s termination with no live matching kernel socket. Canonical qualifier unchanged; qualification remains pending. Concrete candidate managed-only5s amendment requires owner approval; unclosed/historical3s preserved. Budget20 implements owner-approved candidate managed5s only; unclosed/historical3s retained.173 regression tests,3 preflights,6 historical provenance cases and all13 fresh expected observations pass. Managed exits0 untimed in3.153s with explicit_close/error_propagated;TERM143/INT130 and owned cleanup pass without fallback. Prior3s failure/diagnostic snapshots remain unchanged; current credential correction validation passes under amended budget. Full dependency acceptance/OpenSpec4/17 unchanged. AsyncFlat21 integrates a fifth sync-bootstrap/native-async-runtime fixture while preserving original four outcomes and the direct async-flat finding. Independent review identifies and corrects silent no-op connection-close acceptance, with synthetic regression evidence. Native preflight, revised full socket suite and normal/signals qualification are blocked by the managed terminal process-launch failure; no fifth-case runtime pass or task3.3 completion is claimed. December 17 supersedes the earlier 2.2 uncertainty. Signed Ubuntu metadata confirms the exact retained 16.15 server is affected and rejected. Only the pinned 16.16 candidate may run. Task 2.2 disposition verified, 5/17 complete. Live Linux requalification remains pending. December 18 supersedes the prior 2.3 distribution objective by owner-directed exclusion under ADR 0009. All 60 PostgreSQL profile pins verified. SQLite remains excluded, DSPy comparison separate, 6/17 complete. December 19 closes the scoped PostgreSQL driver, pool and index cases with TLS-43 and independent review, 7/17 complete. Portability-44 passed 38 offline tests. Changed WSL interpreter and host file identities blocked the original profile. Portability-45 verified both checkpoints and six shutdown checks in a separate approved profile. MCP-46 reconciled 28 wheels. Document-47 verified two immutable exports. MCP-48 checked isolated signed requests. Assets-49 through 49B recorded eight assets, embedding attribution and local host identities. Recovery-50 and Contention-51 verified synthetic SQL restart and seven interleavings after correcting duplicate approval receipt handling in the controller. Schema-52, Migration-53 and Workflow-54 checked two exports, 60 selected migration paths and five in-memory decisions. The 60 integrated offline tests passed. Handoff-55, Cutover-56 and Switch-57 verified SCRAM reviewer retries, transactional accounting, a paused graph transfer, rollback and two cooperative lock orders. All 36 affected regressions passed. Tasks 2.4, 2.5, 3.1, 3.2, 3.4, 4.2, 5.1, 5.2, 6.1 and 6.2 remain open. ADR 0015 local preparation 7.1 through 7.6 passed. Compose configuration, static verification of 25 layers, worker plan, interrupted PostgreSQL settlement, draft labels and the alternative development protocol are partial evidence only.",
       "specialization": "dependency_evaluator",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -410,14 +411,43 @@
         "docs/phase0/execution/native-36/REPORT.md",
         "docs/phase0/execution/native-37/REPORT.md",
         "docs/phase0/execution/postgres-roles-38/REPORT.md",
-        "docs/phase0/execution/postgres-checkpoint-39/REPORT.md"
+        "docs/phase0/execution/postgres-checkpoint-39/REPORT.md",
+        "docs/phase0/execution/postgres-callers-40/REPORT.md",
+        "docs/phase0/execution/postgres-closure-41/REPORT.md",
+        "docs/phase0/execution/postgres-cancel-42/REPORT.md",
+        "docs/phase0/execution/postgres-tls-43/REPORT.md",
+        "docs/phase0/execution/postgres-portability-44/REPORT.md",
+        "docs/phase0/execution/postgres-portability-45/REPORT.md",
+        "docs/phase0/execution/mcp-closure-46/REPORT.md",
+        "docs/phase0/execution/document-portability-47/REPORT.md",
+        "docs/phase0/execution/mcp-48/REPORT.md",
+        "docs/phase0/execution/assets-49/REPORT.md",
+        "docs/phase0/execution/assets-49a/REPORT.md",
+        "docs/phase0/execution/assets-49b/REPORT.md",
+        "docs/phase0/execution/postgres-recovery-50/REPORT.md",
+        "docs/phase0/execution/postgres-contention-51/REPORT.md",
+        "docs/phase0/execution/schema-52/REPORT.md",
+        "docs/phase0/execution/migration-53/REPORT.md",
+        "docs/phase0/execution/workflow-54/REPORT.md",
+        "docs/phase0/execution/qualification-48-54.tsv",
+        "docs/phase0/execution/postgres-handoff-55/REPORT.md",
+        "docs/phase0/execution/postgres-cutover-56/REPORT.md",
+        "docs/phase0/execution/postgres-switch-57/REPORT.md",
+        "docs/phase0/execution/qualification-55-57.tsv",
+        "docs/phase0/execution/local-protocol.md",
+        "docs/phase0/execution/distribution/REPORT.md",
+        "docs/phase0/execution/distribution/worker.md",
+        "docs/phase0/execution/recovery/REPORT.md",
+        "docs/phase0/execution/labels/README.md",
+        "docs/phase0/execution/labels/protocol.md",
+        "docs/phase0/execution/layers/REPORT.md"
       ],
       "remaining_work": [
-        "WSL-29 passed PGDG 16.16 live and signal checks. Roles-38 verified scoped reads under trusted role selection. Checkpoint-39 verified owner-scoped reconnect and rollback. Keep 16.15 excluded. Prefer async HNSW per ADR 0010. Retain the direct async-flat finding and verify remaining authorization, authentication, transport, broader recovery and replacement contracts. Preserve all controls and Budget20 approval.",
+        "WSL-29 passed PGDG 16.16 live and signal checks. Roles-38 verified scoped reads under trusted role selection. Checkpoint-39 verified owner-scoped reconnect and rollback. Callers-40 checked synthetic caller grants and revocation on a shared backend. Cancel-42 verified a clean checkout and sibling read after cancelling a scoped query. Keep 16.15 excluded. Prefer async HNSW per ADR 0010. TLS-43 verified scoped SCRAM and authenticated loopback TLS. Retain direct async-flat exclusion. Product identity, broader recovery and replacement contracts remain separate. Preserve all controls and Budget20 approval. Portability-45 and Document-47 cover two synthetic owners in a separately reviewed profile. Preserve the old pins. Recovery-50 and Contention-51 cover database process restart and fenced publication in a synthetic target. Units 55 through 57 cover one synthetic approval and dispatch, two paused graph owners and cooperative serialization. Qualify the selected replacements across parent contracts, including arbitrary versioned state, concurrent same-ID writes, controller crash recovery, live policy freshness and outstanding usage. Preserve the separate transaction lock for identical concurrent decisions.",
         "Keep SQLite and sqlite-vec excluded per ADR 0009 and Pop provenance historical. Native-34 tested the staged Ubuntu replacements in isolation only. Resolve binary applicability, vendored build provenance and source and notice obligations for bundled wheels, PostgreSQL, pgvector and supporting libraries. Complete container, model and remaining runtime coverage. Preserve the historical sqlite-vec hold and isolated DSPy comparison.",
         "Resolve DiskCache advisory reachability beyond the tested response-cache paths, OS containment and runtime assets. Recursion and product caching remain disabled; no waiver.",
-        "Qualify remaining exact driver/pool/index and integration paths. PostgreSQL namespace red/green and seven DSPy response-cache/serializer scenarios now have measured evidence.",
-        "Freeze a permitted no-cost model/embedding configuration and common fixtures for the platform/runtime trials; paid evaluation spending is explicitly $0.",
+        "Closure-41 matched all 38 checkpoint wheels against the active profile. MCP-46 matched 28 current wheels to per-package lock hashes. MCP-48 adds in-process signed verification. Qualify live ingress, identity lifecycle, streaming, audit and remaining integration paths. PostgreSQL namespace red/green and seven DSPy response-cache/serializer scenarios have measured evidence.",
+        "After asset and billing review, freeze a permitted no-cost model/embedding configuration and common fixtures for the platform/runtime trials. The 15.58 GiB development guest cannot qualify as the 32 GiB reference host. Paid evaluation spending is explicitly $0.",
         "Specify owner-directed admin budget UI and all-data encryption in reviewed requirements/contracts before production. Preserve approved PRD snapshots.",
         "Complete maintenance/replacement proof and independent acceptance; do not infer whole-task completion from passing bounded experiments."
       ],
@@ -457,7 +487,7 @@
       "verification_commands": [
         "uv run python -m evaluation.platform_bakeoff --manifest eval/manifests/platforms.json"
       ],
-      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "verification_status": "Matched local retrieval only. The full comparison remains blocked by dependency acceptance, frozen inputs and reference qualification.",
       "specialization": "dependency_evaluator",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -475,6 +505,9 @@
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "blockers": [
         "RG-P0-DEPS incomplete; see docs/phase0/dependency-results/REPORT.md and tasks/STATUS.md."
+      ],
+      "partial_evidence": [
+        "docs/phase0/platform-results/README.md"
       ]
     },
     {
@@ -506,7 +539,7 @@
       "verification_commands": [
         "uv run pytest tests/evaluation/test_runtime_comparison.py"
       ],
-      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "verification_status": "Sequential broker comparison only. Durable checkpoints, provider mediation and deployment containment remain open.",
       "specialization": "context_engineer",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -527,7 +560,8 @@
       ],
       "partial_evidence": [
         "docs/phase0/execution/oauth-03/REPORT.md",
-        "docs/phase0/execution/oauth-04/REPORT.md"
+        "docs/phase0/execution/oauth-04/REPORT.md",
+        "docs/phase0/runtime-results/REPORT.md"
       ]
     },
     {
@@ -608,9 +642,13 @@
       ],
       "verification_commands": [
         "uv run pytest tests/components/test_foundation.py",
-        "uv run python -m raggard.contracts.export --check"
+        "uv run python -m raggard.contracts.export --check",
+        "uv sync --frozen --extra qualification --python 3.12.10",
+        "uv run --no-sync coverage run --branch --source=raggard -m pytest -q",
+        "uv run --no-sync coverage report --fail-under=100",
+        "uv build --wheel"
       ],
-      "verification_status": "Planned commands; product test modules do not exist yet. No pass claimed.",
+      "verification_status": "Private query, citation and handoff checks and local v1 preparation passed. See 48fc8ad for 47 HTTP operation types, ten MCP input parity checks, issuer mapping and frozen CI stages on Windows and Ubuntu. Exact build input acceptance and hosted CI remain open. Full service equivalence belongs to integration.",
       "specialization": "architect",
       "completion_evidence": [
         "Exact commands, exit codes, retained output, environment and artifact/commit hashes.",
@@ -631,7 +669,17 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-GATE-ARCH"
+      ],
+      "engineering_status": "partial",
+      "partial_evidence": [
+        "openspec/changes/rg-p0-foundation/query.md",
+        "openspec/changes/rg-p0-foundation/evidence.md",
+        "openspec/changes/rg-p0-foundation/export.md",
+        "openspec/changes/rg-p0-foundation/qualification.md"
+      ]
     },
     {
       "id": "RG-P0-DATABASE",
@@ -680,7 +728,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-FOUNDATION"
+      ]
     },
     {
       "id": "RG-P0-AUTHORITY",
@@ -730,7 +781,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-DATABASE"
+      ]
     },
     {
       "id": "RG-P0-BUDGET",
@@ -782,7 +836,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-AUTHORITY"
+      ]
     },
     {
       "id": "RG-P0-SOURCE",
@@ -831,7 +888,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-AUTHORITY"
+      ]
     },
     {
       "id": "RG-P0-SANDBOX",
@@ -877,7 +937,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-BUDGET"
+      ]
     },
     {
       "id": "RG-P0-CREDENTIALS",
@@ -926,7 +989,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-SOURCE"
+      ]
     },
     {
       "id": "RG-P0-CONNECTORS",
@@ -975,7 +1041,11 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-CREDENTIALS",
+        "RG-P0-SANDBOX"
+      ]
     },
     {
       "id": "RG-P0-INGESTION",
@@ -1023,7 +1093,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-CONNECTORS"
+      ]
     },
     {
       "id": "RG-P0-SQL",
@@ -1071,7 +1144,11 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-CONNECTORS",
+        "RG-P0-BUDGET"
+      ]
     },
     {
       "id": "RG-P0-SYNC",
@@ -1123,7 +1200,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-INGESTION"
+      ]
     },
     {
       "id": "RG-P0-CODE",
@@ -1169,7 +1249,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-INGESTION"
+      ]
     },
     {
       "id": "RG-P0-RETRIEVAL",
@@ -1216,7 +1299,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-SYNC"
+      ]
     },
     {
       "id": "RG-P0-EVIDENCE",
@@ -1268,7 +1354,13 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-RETRIEVAL",
+        "RG-P0-SQL",
+        "RG-P0-CODE",
+        "RG-P0-AUTHORITY"
+      ]
     },
     {
       "id": "RG-P0-ROUTING",
@@ -1318,7 +1410,12 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-EVIDENCE",
+        "RG-P0-BUDGET",
+        "RG-P0-SANDBOX"
+      ]
     },
     {
       "id": "RG-P0-INTERFACES",
@@ -1372,7 +1469,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-ROUTING"
+      ]
     },
     {
       "id": "RG-P0-RECURSION",
@@ -1422,7 +1522,11 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-INTERFACES",
+        "RG-P0-SANDBOX"
+      ]
     },
     {
       "id": "RG-P0-NODES",
@@ -1487,7 +1591,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-INTERFACES"
+      ]
     },
     {
       "id": "RG-P0-OPERATIONS",
@@ -1541,7 +1648,11 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-INTERFACES",
+        "RG-P0-AUTHORITY"
+      ]
     },
     {
       "id": "RG-P0-MEMORY",
@@ -1589,7 +1700,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-NODES"
+      ]
     },
     {
       "id": "RG-P0-UI",
@@ -1641,7 +1755,11 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-NODES",
+        "RG-P0-CONNECTORS"
+      ]
     },
     {
       "id": "RG-P0-WORKFLOW",
@@ -1697,7 +1815,11 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-NODES",
+        "RG-P0-MEMORY"
+      ]
     },
     {
       "id": "RG-P0-APPROVAL",
@@ -1745,7 +1867,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-WORKFLOW"
+      ]
     },
     {
       "id": "RG-P0-TEMPLATES",
@@ -1799,7 +1924,10 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-APPROVAL"
+      ]
     },
     {
       "id": "RG-P0-EVALUATION",
@@ -1881,7 +2009,13 @@
       ],
       "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
       "acceptance_stage": "evaluation",
-      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE"
+      "full_requirement_verification_owner": "RG-P0-ACCEPTANCE",
+      "engineering_dependencies": [
+        "RG-P0-TEMPLATES",
+        "RG-P0-UI",
+        "RG-P0-OPERATIONS",
+        "RG-P0-RECURSION"
+      ]
     },
     {
       "id": "RG-P0-SECURITY-REGRESSION",
@@ -1928,7 +2062,12 @@
         "tests/security/test_threat_catalog.py",
         "docs/threat-model/results"
       ],
-      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration."
+      "ownership_policy": "Claim this task in STATUS before work; overlapping paths require serialization or isolated worktrees and lead integration.",
+      "engineering_dependencies": [
+        "RG-P0-TEMPLATES",
+        "RG-P0-UI",
+        "RG-P0-OPERATIONS"
+      ]
     },
     {
       "id": "RG-P0-ACCEPTANCE",
@@ -3224,7 +3363,7 @@
         "RG-GATE-ARCH"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-import/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-import/tasks.md.",
         "Fix admission and selection checks, add a keyboard-accessible capacity preview and recoverable errors. Test both single and bulk selection."
       ],
       "non_goals": [
@@ -3245,7 +3384,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "frontend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-import/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-import/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3257,13 +3396,13 @@
         "nexus/tests/dom.test.mjs",
         "nexus/tests/engine.test.mjs",
         "nexus/tests/browser.mjs",
-        "openspec/changes/nexus-cw-import/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-import/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-PACKING",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-import/verification.md for implementation f7e1260"
+        "openspec/changes/archive/2026-12-19-nexus-cw-import/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3277,7 +3416,7 @@
         "RG-GATE-ARCH"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-privacy/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-privacy/tasks.md.",
         "Add settings, a masked preview and policy checks around input, retrieval, stored views, pending delivery and citation reopen. Test exclusion precedence and failure."
       ],
       "non_goals": [
@@ -3298,7 +3437,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "security",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-privacy/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-privacy/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3310,13 +3449,13 @@
         "nexus/tests/browser.mjs",
         "nexus/policy.mjs",
         "nexus/tests/policy.test.mjs",
-        "openspec/changes/nexus-cw-privacy/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-privacy/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-POLICY",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-privacy/verification.md for implementation f7e1260"
+        "openspec/changes/archive/2026-12-19-nexus-cw-privacy/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3330,7 +3469,7 @@
         "RG-GATE-ARCH"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-packing/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-packing/tasks.md.",
         "Implement the internal serializer and source mapping with a supplied counter. Cover malformed structured input, overlapping spans and masked records."
       ],
       "non_goals": [
@@ -3351,7 +3490,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "context_engineer",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-packing/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-packing/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3360,13 +3499,13 @@
         "nexus/engine.mjs",
         "nexus/tests/engine.test.mjs",
         "nexus/tests/query.test.mjs",
-        "openspec/changes/nexus-cw-packing/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-packing/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-PACKING",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-packing/verification.md for implementation f7e1260"
+        "openspec/changes/archive/2026-12-19-nexus-cw-packing/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3380,7 +3519,7 @@
         "RG-GATE-ARCH"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-retrieval/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-retrieval/tasks.md.",
         "Add the reproducible two-corpus support test, then implement bounded selection against current grants. Measure recall at three, support, calls, latency and serialized size."
       ],
       "non_goals": [
@@ -3402,7 +3541,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "backend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-retrieval/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-retrieval/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3413,13 +3552,13 @@
         "nexus/agents/keywords.mjs",
         "nexus/tests/query.test.mjs",
         "nexus/tests/parity.mjs",
-        "openspec/changes/nexus-cw-retrieval/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-retrieval/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-RETRIEVAL",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-retrieval/verification.md for implementation f7e1260"
+        "openspec/changes/archive/2026-12-19-nexus-cw-retrieval/verification.md for implementation f7e1260"
       ]
     },
     {
@@ -3434,7 +3573,7 @@
         "RG-EVAL-CW-PRIVACY"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-bridge/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-bridge/tasks.md.",
         "After contract approval, add the isolated launcher and read-only query adapter. Recheck permissions at release and on citation access. Document launch, teardown and failure handling."
       ],
       "non_goals": [
@@ -3451,14 +3590,15 @@
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser",
+        "node nexus/tests/bridge-browser.mjs",
         "npm --prefix nexus run parity"
       ],
-      "verification_status": "Privacy prerequisite verified. Awaiting explicit approval for the local session, authorization and interface design before implementation.",
+      "verification_status": "Approved December 19. Verified on 3272c62 with e8b848a browser checks. All three scenarios, 144 unit tests, 43 parity cases and three viewport reviews passed. See verification.md for bounds.",
       "specialization": "security",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-bridge/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-bridge/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "awaiting_approval",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3468,14 +3608,24 @@
         "nexus/tests/http.test.mjs",
         "nexus/tests/browser.mjs",
         "nexus/connected.mjs",
+        "nexus/connect.mjs",
+        "nexus/workspace-worker.mjs",
+        "nexus/workspace.mjs",
+        "nexus/workspace.css",
+        "nexus/workspace.html",
+        "nexus/tests/workspace.test.mjs",
+        "nexus/tests/bridge-browser.mjs",
         "nexus/workspace-openapi.json",
         "nexus/app.mjs",
         "nexus/tests/connected.test.mjs",
-        "openspec/changes/nexus-cw-bridge/"
+        "openspec/changes/archive/2026-12-20-nexus-cw-bridge/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-POLICY"
+      "full_requirement_verification_owner": "RG-CW-POLICY",
+      "actual_evidence": [
+        "openspec/changes/archive/2026-12-20-nexus-cw-bridge/verification.md for implementation 3272c62 and browser review e8b848a"
+      ]
     },
     {
       "id": "RG-EVAL-CW-SOURCES",
@@ -3490,7 +3640,7 @@
         "RG-EVAL-CW-BRIDGE"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-sources/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-sources/tasks.md.",
         "Implement confirmed preview, versioned batches, progress, cancellation, retry and safe invalidation. Test ranking across batches, duplicate paths, grant changes and folder refresh."
       ],
       "non_goals": [
@@ -3507,14 +3657,16 @@
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser",
-        "npm --prefix nexus run parity"
+        "npm --prefix nexus run parity",
+        "cd nexus && node tests/bridge-browser.mjs",
+        "cd nexus && node tests/sources-browser.mjs --timings"
       ],
-      "verification_status": "Proposed. Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation.",
+      "verification_status": "Approved December 19. At b32d365 all three local scenarios, 184 tests, 43 parity cases and three viewport reviews passed. See verification.md for limits.",
       "specialization": "data_engineer",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-sources/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "blocked",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3530,11 +3682,27 @@
         "nexus/workspace-openapi.json",
         "nexus/agents/folder.mjs",
         "nexus/tests/folder.test.mjs",
-        "openspec/changes/nexus-cw-sources/"
+        "nexus/agents/sections.mjs",
+        "nexus/agents/sources.mjs",
+        "nexus/connect.mjs",
+        "nexus/engine.mjs",
+        "nexus/source-worker.mjs",
+        "nexus/workspace.css",
+        "nexus/workspace.html",
+        "nexus/workspace.mjs",
+        "nexus/tests/sections.test.mjs",
+        "nexus/tests/source-fixture.mjs",
+        "nexus/tests/sources-browser.mjs",
+        "nexus/tests/sources.test.mjs",
+        "nexus/tests/workspace.test.mjs",
+        "openspec/changes/archive/2026-12-20-nexus-cw-sources/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-SOURCES"
+      "full_requirement_verification_owner": "RG-CW-SOURCES",
+      "actual_evidence": [
+        "openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md for implementation and browser review b32d365"
+      ]
     },
     {
       "id": "RG-EVAL-CW-MODELS",
@@ -3548,7 +3716,7 @@
         "RG-EVAL-CW-BRIDGE"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-models/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-models/tasks.md.",
         "Add the approved server-side adapter, connection settings, synthetic test and disconnect controls. Test deadlines, cancellation, destination policy and model changes."
       ],
       "non_goals": [
@@ -3564,14 +3732,15 @@
         "openspec validate nexus-cw-models --strict",
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
-        "npm --prefix nexus run browser"
+        "npm --prefix nexus run browser",
+        "cd nexus && node tests/models-browser.mjs"
       ],
-      "verification_status": "Proposed. Obtain owner approval for the specific local generative runtime, model, license, adapter contract and any download or dependency first. Keep live acceptance pending until available.",
+      "verification_status": "Bridge verified. Owner approved portable llama.cpp and Qwen2.5-0.5B-Instruct Q4_K_M for a synthetic local connection test. Verified on e8ea143 in Chromium with an isolated CPU runtime.",
       "specialization": "backend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-models/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "blocked",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3583,11 +3752,23 @@
         "nexus/workspace-openapi.json",
         "nexus/agents/generator.mjs",
         "nexus/tests/generator.test.mjs",
-        "openspec/changes/nexus-cw-models/"
+        "nexus/connect.mjs",
+        "nexus/workspace.html",
+        "nexus/workspace.css",
+        "nexus/workspace.mjs",
+        "nexus/tests/connected.test.mjs",
+        "nexus/tests/workspace.test.mjs",
+        "nexus/tests/isolated-model.mjs",
+        "nexus/tests/isolated_model.py",
+        "nexus/tests/models-browser.mjs",
+        "openspec/changes/archive/2026-12-20-nexus-cw-models/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-MODELS"
+      "full_requirement_verification_owner": "RG-CW-MODELS",
+      "actual_evidence": [
+        "openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md for implementation and live review e8ea143"
+      ]
     },
     {
       "id": "RG-EVAL-CW-BUDGET",
@@ -3601,7 +3782,7 @@
         "RG-EVAL-CW-PACKING"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-budget/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-19-nexus-cw-budget/tasks.md.",
         "Implement pure budget calculation and a keyboard-readable composer breakdown. Test overlapping stores, template overhead, smaller root budgets, missing usage, exact fit and cancellation."
       ],
       "non_goals": [
@@ -3622,7 +3803,7 @@
       "verification_status": "Local component verified. Full acceptance stays with the production owner.",
       "specialization": "frontend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-budget/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3633,13 +3814,13 @@
         "nexus/tests/engine.test.mjs",
         "nexus/tests/dom.test.mjs",
         "nexus/tests/browser.mjs",
-        "openspec/changes/nexus-cw-budget/"
+        "openspec/changes/archive/2026-12-19-nexus-cw-budget/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-BUDGET",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-budget/verification.md for implementation 8c5d154"
+        "openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md for implementation 8c5d154"
       ]
     },
     {
@@ -3659,7 +3840,7 @@
         "RG-EVAL-CW-BUDGET"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-chat/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-chat/tasks.md.",
         "Wire scoped history, evidence selection, model budget enforcement, local generation, Stop, Retry and citation inspection. Test cross-session isolation, unsupported answers and model switches."
       ],
       "non_goals": [
@@ -3676,14 +3857,15 @@
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser",
-        "npm --prefix nexus run parity"
+        "npm --prefix nexus run parity",
+        "cd nexus && node tests/chat-browser.mjs"
       ],
-      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "verification_status": "Local session chat verified with offline Qwen, 230 tests, full coverage, 43 agent parity cases and live review on three layouts. Production acceptance remains separate.",
       "specialization": "frontend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-chat/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "blocked",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
@@ -3696,11 +3878,27 @@
         "nexus/workspace-openapi.json",
         "nexus/agents/query.mjs",
         "nexus/tests/connected.test.mjs",
-        "openspec/changes/nexus-cw-chat/"
+        "nexus/workspace.mjs",
+        "nexus/workspace.html",
+        "nexus/workspace.css",
+        "nexus/agents/conversation.mjs",
+        "nexus/agents/turn.mjs",
+        "nexus/agents/generator.mjs",
+        "nexus/agents/sources.mjs",
+        "nexus/tests/turn.test.mjs",
+        "nexus/tests/sources.test.mjs",
+        "nexus/tests/workspace.test.mjs",
+        "nexus/tests/generator.test.mjs",
+        "nexus/tests/chat-browser.mjs",
+        "nexus/tests/isolated-model.mjs",
+        "openspec/changes/archive/2026-12-20-nexus-cw-chat/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-CHAT"
+      "full_requirement_verification_owner": "RG-CW-CHAT",
+      "actual_evidence": [
+        "openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md for implementation 6bbf3f7"
+      ]
     },
     {
       "id": "RG-EVAL-CW-JOURNEY",
@@ -3720,7 +3918,7 @@
         "RG-EVAL-CW-SOURCES"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-journey/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-journey/tasks.md.",
         "Integrate folder and Git selections with the local turn. Add a reproducible clean-start test, parity assertions, teardown checks and a short operator guide with prerequisites and limits."
       ],
       "non_goals": [
@@ -3737,30 +3935,247 @@
         "npm --prefix nexus test",
         "npm --prefix nexus run lint",
         "npm --prefix nexus run browser",
-        "npm --prefix nexus run parity"
+        "npm --prefix nexus run parity",
+        "cd nexus && node tests/journey-browser.mjs"
       ],
-      "verification_status": "Proposed. Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency.",
+      "verification_status": "Local Git and folder chat verified with offline Qwen, 239 tests, full coverage, independent first use on three layouts and common Git parity. Production acceptance remains separate.",
       "specialization": "regression_verifier",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-journey/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-journey/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "blocked",
+      "status": "verified",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [
-        "nexus/tests/browser.mjs",
-        "nexus/tests/parity.mjs",
-        "nexus/tests/repository.mjs",
         "nexus/README.md",
-        "nexus/connected.mjs",
-        "nexus/app.mjs",
+        "nexus/agents/conversation.mjs",
         "nexus/agents/query.mjs",
+        "nexus/agents/sections.mjs",
+        "nexus/agents/sources.mjs",
+        "nexus/agents/turn.mjs",
+        "nexus/app.mjs",
+        "nexus/connected.mjs",
+        "nexus/source-worker.mjs",
+        "nexus/tests/browser.mjs",
+        "nexus/tests/journey-browser.mjs",
+        "nexus/tests/journey-fixture.mjs",
+        "nexus/tests/parity.mjs",
         "nexus/tests/query.test.mjs",
-        "openspec/changes/nexus-cw-journey/"
+        "nexus/tests/repository.mjs",
+        "nexus/tests/sections.test.mjs",
+        "nexus/tests/sources.test.mjs",
+        "nexus/tests/turn.test.mjs",
+        "nexus/tests/workspace.test.mjs",
+        "nexus/workspace-openapi.json",
+        "nexus/workspace.css",
+        "nexus/workspace.html",
+        "nexus/workspace.mjs",
+        "openspec/changes/archive/2026-12-20-nexus-cw-journey/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
-      "full_requirement_verification_owner": "RG-CW-CHAT"
+      "full_requirement_verification_owner": "RG-CW-CHAT",
+      "actual_evidence": [
+        "openspec/changes/archive/2026-12-20-nexus-cw-journey/verification.md for implementation 215363e"
+      ]
+    },
+    {
+      "id": "RG-DEV-TRACKS",
+      "title": "Separate local progress from qualification and release",
+      "requirement_refs": [
+        "CORE-031",
+        "HUB-027"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH"
+      ],
+      "scope": [
+        "Define local component and preliminary evaluation records after architecture approval. Mirror the technical edges for deeper P0 engineering separately from production dependencies. Use a checked graph with explicit exceptions for the first local slice. Reject missing prerequisites even if both copies drift together. Existing implementation, acceptance, security and release owners retain all gates."
+      ],
+      "non_goals": [
+        "Release acceptance, production access, hosted inference or changed security controls."
+      ],
+      "acceptance_criteria": [
+        "Local components can run, while a production task without any mandatory prerequisite fails verification.",
+        "Its evidence links to the original requirement and the production owner remains blocked."
+      ],
+      "verification_commands": [
+        "openspec validate rg-p0-tracks --strict",
+        "python -I -B scripts/sandbox.py",
+        "python -B -m unittest scripts.test_tracks"
+      ],
+      "specialization": "architect",
+      "completion_evidence": [
+        "openspec/changes/rg-p0-tracks/tasks.md",
+        "docs/phase0/execution/parallel-tracks.md"
+      ],
+      "status": "verified",
+      "phase": "planning",
+      "priority": "P0",
+      "owned_paths": [
+        "openspec/changes/rg-p0-tracks",
+        "scripts/verify_planning.py",
+        "scripts/test_tracks.py"
+      ],
+      "acceptance_stage": "component",
+      "actual_evidence": [
+        "docs/phase0/execution/parallel-tracks.md"
+      ]
+    },
+    {
+      "id": "RG-DEV-LOCAL",
+      "title": "Integrate authorized local retrieval and persistence",
+      "requirement_refs": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-08",
+        "FR-09",
+        "CW-06",
+        "CW-07",
+        "CW-08",
+        "CORE-017"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH",
+        "RG-EVAL-CW-JOURNEY"
+      ],
+      "scope": [
+        "Use the existing workspace session, source worker, verified local encoder and evidence pipeline. Opt in at launch, keep vectors ephemeral and default to lexical. No new public API, prompts to hosted models or persistent private data. Independently implement a versioned PostgreSQL and pgvector projection in an isolated synthetic database. Require current grant checks at read time, bounded queries and atomic version updates. Connect only after parity and privacy verification."
+      ],
+      "non_goals": [
+        "Release acceptance, production access, hosted inference or changed security controls."
+      ],
+      "acceptance_criteria": [
+        "Results and chat use the selected mode, recheck current content and exclude withdrawn evidence.",
+        "Desktop, tablet and mobile evidence demonstrates usable selection, search and citation review.",
+        "The operation is repeatable, stale and cross-scope rows are unavailable and rollback and restore preserve authorized evidence.",
+        "All 18 journey steps pass on the integrated system with equivalent authorized identities."
+      ],
+      "verification_commands": [
+        "openspec validate rg-p0-local --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run browser",
+        "npm --prefix nexus run parity",
+        "pwsh -NoProfile -File database/tests/verify.ps1",
+        "pwsh -NoProfile -File database/tests/verify.ps1 -CompareVectors",
+        "npm --prefix nexus run parity -- --semantic",
+        "node --test database/tests/journey.test.mjs",
+        "cd nexus && node tests/journey-browser.mjs --database --quick --before",
+        "cd nexus && node tests/journey-browser.mjs --database --quick"
+      ],
+      "specialization": "backend",
+      "completion_evidence": [
+        "openspec/changes/rg-p0-local/tasks.md",
+        "docs/phase0/execution/parallel-tracks.md",
+        "openspec/changes/rg-p0-local/journey.md"
+      ],
+      "status": "verified",
+      "phase": "evaluation",
+      "priority": "P0",
+      "owned_paths": [
+        "openspec/changes/rg-p0-local",
+        "nexus",
+        "database"
+      ],
+      "acceptance_stage": "component",
+      "verification_status": "All four local tasks verified under the disposable synthetic profile. Five full journeys and three live pre-dispatch denials passed. No production acceptance.",
+      "actual_evidence": [
+        "openspec/changes/rg-p0-local/ranking.md",
+        "docs/phase0/local-storage/README.md",
+        "openspec/changes/rg-p0-local/parity.md",
+        "openspec/changes/rg-p0-mixed-retrieval/verification.md",
+        "openspec/changes/rg-p0-local/journey.md"
+      ]
+    },
+    {
+      "id": "RG-EVAL-PLATFORM",
+      "title": "Measure retrieval on matched authorized inputs",
+      "requirement_refs": [
+        "CORE-010",
+        "FR-15",
+        "GOV-02"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH"
+      ],
+      "scope": [
+        "Use the approved platform protocol and evaluation strategy. Keep a deterministic development corpus distinct from release labels. Reuse real retrieval with a fixed source snapshot and permission sets. Log raw per-case development data with identities, resource costs, timestamps or durations, denials and expected evidence. No scoring missing candidates. Require qualified artifacts, equivalent budgets, frozen inputs, reference hardware and reviewed labels for the final decision."
+      ],
+      "non_goals": [
+        "Release acceptance, production access, hosted inference or changed security controls."
+      ],
+      "acceptance_criteria": [
+        "The driver records raw results, recall, citation correctness, denials, latency and resources, with excluded dimensions disclosed."
+      ],
+      "verification_commands": [
+        "openspec validate rg-p0-platform --strict",
+        "node evaluation/platform_bakeoff/run.mjs"
+      ],
+      "specialization": "dependency_evaluator",
+      "completion_evidence": [
+        "openspec/changes/rg-p0-platform/tasks.md",
+        "docs/phase0/execution/parallel-tracks.md"
+      ],
+      "status": "verified",
+      "phase": "evaluation",
+      "priority": "P0",
+      "owned_paths": [
+        "openspec/changes/rg-p0-platform",
+        "evaluation/platform_bakeoff/run.mjs",
+        "eval/manifests/development.json"
+      ],
+      "acceptance_stage": "component",
+      "verification_status": "Verified the preliminary component in 1.1 only. Matched local retrieval only. The full comparison remains blocked by dependency acceptance, frozen inputs and reference qualification.",
+      "actual_evidence": [
+        "docs/phase0/platform-results/README.md"
+      ]
+    },
+    {
+      "id": "RG-EVAL-RUNTIME",
+      "title": "Compare bounded workflow execution",
+      "requirement_refs": [
+        "FR-10",
+        "FR-11",
+        "WF-01",
+        "WF-02",
+        "WF-03"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH"
+      ],
+      "scope": [
+        "Compare a versioned, synthetic approval and read workflow in a narrow typed engine and pinned LangGraph under existing qualified isolation. Independently count broker dispatches and receipts. In-memory tests establish only process-local semantics. Require qualified PostgreSQL checkpoints for durable claims. Keep DSPy behind a broker adapter and recursion and caching off. Do not retry prohibited paths."
+      ],
+      "non_goals": [
+        "Release acceptance, production access, hosted inference or changed security controls."
+      ],
+      "acceptance_criteria": [
+        "Each engine produces matching decisions and evidence, charges each permitted dispatch once and isolates tenants and nodes."
+      ],
+      "verification_commands": [
+        "openspec validate rg-p0-runtime --strict",
+        "Use both PowerShell blocks in docs/phase0/runtime-results/REPRODUCE.md in order with the reviewed WSL profile."
+      ],
+      "specialization": "context_engineer",
+      "completion_evidence": [
+        "openspec/changes/rg-p0-runtime/tasks.md",
+        "docs/phase0/execution/parallel-tracks.md"
+      ],
+      "status": "verified",
+      "phase": "evaluation",
+      "priority": "P0",
+      "owned_paths": [
+        "openspec/changes/rg-p0-runtime",
+        "evaluation/runtime",
+        "tests/evaluation/test_runtime_comparison.py"
+      ],
+      "acceptance_stage": "component",
+      "verification_status": "Verified the preliminary component in 1.1 only. Sequential broker comparison only. Durable checkpoints, provider mediation and deployment containment remain open.",
+      "actual_evidence": [
+        "docs/phase0/runtime-results/REPORT.md"
+      ]
     }
   ]
 }

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "acl_revision": {
+          "maxLength": 16384,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "classification": {
+          "maxLength": 16384,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "context_version": {
+          "maxLength": 16384,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "policy_revision": {
+          "maxLength": 16384,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "principal_id": {
+          "maxLength": 16384,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "not": {
+            "pattern": "[^A-Za-z0-9_-]"
+          },
+          "type": "string"
+        },
+        "source_version": {
+          "maxLength": 16384,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "tenant_id": {
+          "maxLength": 16384,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "principal_id",
+        "context_version",
+        "source_id",
+        "source_version",
+        "acl_revision",
+        "policy_revision",
+        "classification"
+      ],
+      "type": "object"
+    },
+    "content_sha256": {
+      "maxLength": 71,
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "excerpt_sha256": {
+      "maxLength": 71,
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 16384,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "locator": {
+      "additionalProperties": false,
+      "properties": {
+        "end_byte": {
+          "maximum": 400000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "line": {
+          "maximum": 400000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "path": {
+          "maxLength": 16384,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "start_byte": {
+          "maximum": 399999,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "line",
+        "start_byte",
+        "end_byte"
+      ],
+      "type": "object"
+    },
+    "retrieved_at": {
+      "format": "date-time",
+      "maxLength": 32,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?(?:Z|\\+00:00)(?![\\s\\S])",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "binding",
+    "locator",
+    "content_sha256",
+    "excerpt_sha256",
+    "retrieved_at"
+  ],
+  "type": "object"
+}

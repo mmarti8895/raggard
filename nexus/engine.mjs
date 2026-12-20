@@ -220,20 +220,24 @@ export function selectionSize(docs) {
   return enabled.length ? passages(enabled, enabled.length).length : 0;
 }
 
+export function splitPassages(name, text) {
+  let cursor = 0;
+  return text
+    .split(/\n|(?<=[.!?。！？])\s+/u)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((excerpt) => {
+      const start = text.indexOf(excerpt, cursor);
+      cursor = start + excerpt.length;
+      return { name, text: excerpt, start };
+    });
+}
+
 export function passages(docs, limit) {
   validateDocuments(docs);
-  const rows = docs.slice(0, limit).flatMap(({ name, text }) => {
-    let cursor = 0;
-    return text
-      .split(/\n|(?<=[.!?。！？])\s+/u)
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .map((excerpt) => {
-        const start = text.indexOf(excerpt, cursor);
-        cursor = start + excerpt.length;
-        return { name, text: excerpt, start };
-      });
-  });
+  const rows = docs
+    .slice(0, limit)
+    .flatMap(({ name, text }) => splitPassages(name, text));
   if (rows.length > limits.sentences)
     throw Error(
       "Select up to 1,000 passages. Shorten the text or deselect another source.",

@@ -68,10 +68,54 @@ def render_rtm(requirements, tasks):
     return "\n".join(rows) + "\n"
 
 
+def check_tracks(tasks, graph):
+    components = {
+        "RG-DEV-TRACKS": ["RG-GATE-ARCH"],
+        "RG-DEV-LOCAL": ["RG-GATE-ARCH", "RG-EVAL-CW-JOURNEY"],
+        "RG-EVAL-PLATFORM": ["RG-GATE-ARCH"],
+        "RG-EVAL-RUNTIME": ["RG-GATE-ARCH"],
+    }
+    errors = []
+    by_id = {task["id"]: task for task in tasks}
+    for name, dependencies in components.items():
+        task = by_id.get(name, {})
+        if (
+            task.get("dependencies") != dependencies
+            or task.get("acceptance_stage") != "component"
+        ):
+            errors.append(f"component track differs at {name}")
+    release = {
+        "RG-P0-FOUNDATION": ["RG-GATE-IMPLEMENT"],
+        "RG-P0-ACCEPTANCE": ["RG-P0-EVALUATION", "RG-P0-SECURITY-REGRESSION"],
+        "RG-P0-RELEASE": ["RG-P0-ACCEPTANCE"],
+    }
+    for name, required in release.items():
+        task = by_id.get(name, {})
+        if task.get("phase") != "implementation" or task.get("dependencies") != required:
+            errors.append(f"production track differs at {name}")
+    local = {}
+    for name, task in by_id.items():
+        if (
+            name.startswith("RG-P0-")
+            and task["phase"] == "implementation"
+            and name not in {"RG-P0-ACCEPTANCE", "RG-P0-RELEASE"}
+        ):
+            local[name] = [
+                "RG-GATE-ARCH" if dep == "RG-GATE-IMPLEMENT" else dep
+                for dep in task["dependencies"]
+            ]
+        if task.get("engineering_dependencies") != local.get(name):
+            errors.append(f"engineering track differs at {name}")
+    if graph.get("engineering_dependencies") != local:
+        errors.append("engineering track mirror differs")
+    return errors
+
+
 def validate(root, inventory, backlog, graph, check_render=True):
     errors = []
     requirements = inventory["requirements"]
     tasks = backlog["tasks"]
+    errors.extend(check_tracks(tasks, graph))
     req_ids = [item["id"] for item in requirements]
     task_ids = [task["id"] for task in tasks]
     if len(req_ids) != len(set(req_ids)):
@@ -172,6 +216,12 @@ def validate(root, inventory, backlog, graph, check_render=True):
             missing = mandatory_gates - ancestors(task["id"])
             if missing:
                 errors.append(f'{task["id"]}: implementation missing mandatory gates {sorted(missing)}')
+    covered = ancestors("RG-P0-ACCEPTANCE")
+    for name in graph.get("engineering_dependencies", {}):
+        if name not in covered:
+            errors.append(f"acceptance skips {name}")
+        if name != "RG-P0-FOUNDATION" and "RG-P0-FOUNDATION" not in ancestors(name):
+            errors.append(f"{name} skips foundation")
     order = {node: index for index, node in enumerate(task_ids)}
     for node, deps in prerequisites.items():
         if any(dep in order and order[dep] >= order[node] for dep in deps):

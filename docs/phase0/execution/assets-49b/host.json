@@ -1,0 +1,510 @@
+{
+  "linux": {
+    "cpus": 24,
+    "files": {
+      "ld-linux-x86-64.so.2": {
+        "file": "ld-linux-x86-64.so.2",
+        "needs": [],
+        "origin": "libc6:amd64 2.39-0ubuntu8.13",
+        "runpath": [],
+        "sha256": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64"
+      },
+      "libc.so.6": {
+        "file": "libc.so.6",
+        "needs": [
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "libc6:amd64 2.39-0ubuntu8.13",
+        "runpath": [],
+        "sha256": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514"
+      },
+      "libcrypto.so.3": {
+        "file": "libcrypto.so.3",
+        "needs": [
+          "libc.so.6"
+        ],
+        "origin": "libssl3t64:amd64 3.0.13-0ubuntu3.18",
+        "runpath": [],
+        "sha256": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e"
+      },
+      "libexpat.so.1": {
+        "file": "libexpat.so.1.9.1",
+        "needs": [
+          "libc.so.6"
+        ],
+        "origin": "libexpat1:amd64 2.6.1-2ubuntu0.9",
+        "runpath": [],
+        "sha256": "6bdc76c89ac6c39e0592f6597bc47413449ebedf9b66d05398b1e0855ab6f0ee"
+      },
+      "libgcc_s.so.1": {
+        "file": "libgcc_s.so.1",
+        "needs": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "libgcc-s1:amd64 14.2.0-4ubuntu2~24.04.2",
+        "runpath": [],
+        "sha256": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f"
+      },
+      "libggml-base.so.1": {
+        "file": "libggml-base.so.1.3.0",
+        "needs": [
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "7fa0705384a118153ba04a9d8a4c46dc340b3acf18a562fa846df1e0853c2157"
+      },
+      "libggml-cpu-alderlake.so": {
+        "file": "libggml-cpu-alderlake.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "e11749d92e874070a0c894d0eac27cb0a24aaba79e844606fe369d9119b32a34"
+      },
+      "libggml-cpu-cannonlake.so": {
+        "file": "libggml-cpu-cannonlake.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "7f7e7b63f74af75243b198abbf9cddc78861b58772c12de4da6118f969bbd991"
+      },
+      "libggml-cpu-cascadelake.so": {
+        "file": "libggml-cpu-cascadelake.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "aa204347a9064448cd5d1955efbd598a094ab90a141c109846d825fb92e97937"
+      },
+      "libggml-cpu-cooperlake.so": {
+        "file": "libggml-cpu-cooperlake.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "aaa4bd56e254dd91c4f7135a6524af4ff26113676e983e7280540c4c6aaba57e"
+      },
+      "libggml-cpu-haswell.so": {
+        "file": "libggml-cpu-haswell.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "7ab1392367056d0cedb1295921cc2ede1008a1a09e737c9145587a2387d4b225"
+      },
+      "libggml-cpu-icelake.so": {
+        "file": "libggml-cpu-icelake.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "27d43f6901cd3331731a6d1607229cda13f07157c114e31295d16d201e4860a7"
+      },
+      "libggml-cpu-ivybridge.so": {
+        "file": "libggml-cpu-ivybridge.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "a96fa8aec21e204d88b9808c027eab9519e1b701e6d2c64d59d9ce90837403f7"
+      },
+      "libggml-cpu-piledriver.so": {
+        "file": "libggml-cpu-piledriver.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "3a83046639132db64093f1fc489647d427f7c41c9b7c3dfd8e11f54ce847f095"
+      },
+      "libggml-cpu-sandybridge.so": {
+        "file": "libggml-cpu-sandybridge.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "10fe98b6184d28e913357becfcef3b1bc51b30a9f8a19165399a2ee875eb8e1a"
+      },
+      "libggml-cpu-sapphirerapids.so": {
+        "file": "libggml-cpu-sapphirerapids.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "bc950abf5b1a0f3510999d50d4162becf860300e0e3f7fff57ce05998fc59887"
+      },
+      "libggml-cpu-skylakex.so": {
+        "file": "libggml-cpu-skylakex.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "2d3a6b78d92e6caf958933a08f9fb1a28f6a68cf6fd62c138ae8ab05f115dbed"
+      },
+      "libggml-cpu-sse42.so": {
+        "file": "libggml-cpu-sse42.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "dbb6124f1d013927529bdd06ee5cb9079669f5c9c5d52efb386ee408d8fa41c1"
+      },
+      "libggml-cpu-x64.so": {
+        "file": "libggml-cpu-x64.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "a7320e83f7d55bd3b7cc105c94350ff0fb5f02a7b42a02d94da5954f8e13443b"
+      },
+      "libggml-cpu-zen4.so": {
+        "file": "libggml-cpu-zen4.so",
+        "needs": [
+          "libggml-base.so.1",
+          "libgomp.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "fcb1eb0149f3f6c1b603ecfb9a6a504564c953ffb913e876805cbcce073854eb"
+      },
+      "libggml.so.1": {
+        "file": "libggml.so.1.3.0",
+        "needs": [
+          "libggml-base.so.1",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "cfe565e41d23150d9ca766e40f915d1d6e0d8c45bce154ca53a2028dd39c8583"
+      },
+      "libgomp.so.1": {
+        "file": "libgomp.so.1.0.0",
+        "needs": [
+          "libc.so.6"
+        ],
+        "origin": "libgomp1 (staged)",
+        "runpath": [],
+        "sha256": "9764c1d108d206ca681320d9111fbba20797e85e021198354dbc75a256dd1402"
+      },
+      "libllama-common.so.1": {
+        "file": "libllama-common.so.1.2.0",
+        "needs": [
+          "libllama.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libggml.so.1",
+          "libggml-base.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "fcd41f3e8ee487af654396bb28123ebb09bb2e3724187b12510f2eb995ad0ab4"
+      },
+      "libllama-server-impl.so": {
+        "file": "libllama-server-impl.so",
+        "needs": [
+          "libllama-common.so.1",
+          "libmtmd.so.1",
+          "libllama.so.1",
+          "libggml.so.1",
+          "libggml-base.so.1",
+          "libssl.so.3",
+          "libcrypto.so.3",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "84da8ebaaa8967e452366da89032c6b95b60a2d5c9fa85bf184119fb17f0609a"
+      },
+      "libllama.so.1": {
+        "file": "libllama.so.1.2.0",
+        "needs": [
+          "libggml.so.1",
+          "libggml-base.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "464b1b49f8748b8408ac7500cce82712629c05467082b50f0c5fce991db1f33c"
+      },
+      "libm.so.6": {
+        "file": "libm.so.6",
+        "needs": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "libc6:amd64 2.39-0ubuntu8.13",
+        "runpath": [],
+        "sha256": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416"
+      },
+      "libmtmd.so.1": {
+        "file": "libmtmd.so.1.2.0",
+        "needs": [
+          "libllama.so.1",
+          "libggml.so.1",
+          "libggml-base.so.1",
+          "libstdc++.so.6",
+          "libm.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "46b73b0d12eb33fb598ebe1a3e2eb34306a844da90506a08c184cbbbdfdf58b4"
+      },
+      "libssl.so.3": {
+        "file": "libssl.so.3",
+        "needs": [
+          "libcrypto.so.3",
+          "libc.so.6"
+        ],
+        "origin": "libssl3t64:amd64 3.0.13-0ubuntu3.18",
+        "runpath": [],
+        "sha256": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f"
+      },
+      "libstdc++.so.6": {
+        "file": "libstdc++.so.6.0.33",
+        "needs": [
+          "libm.so.6",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2",
+          "libgcc_s.so.1"
+        ],
+        "origin": "libstdc++6:amd64 14.2.0-4ubuntu2~24.04.2",
+        "runpath": [],
+        "sha256": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1"
+      },
+      "libz.so.1": {
+        "file": "libz.so.1.3",
+        "needs": [
+          "libc.so.6"
+        ],
+        "origin": "zlib1g:amd64 1:1.3.dfsg-3.1ubuntu2.3",
+        "runpath": [],
+        "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242"
+      },
+      "llama-server": {
+        "file": "llama-server",
+        "needs": [
+          "libllama-server-impl.so",
+          "libstdc++.so.6",
+          "libgcc_s.so.1",
+          "libc.so.6"
+        ],
+        "origin": "b13368",
+        "runpath": [
+          "$ORIGIN"
+        ],
+        "sha256": "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006"
+      },
+      "python3.12": {
+        "file": "python3.12",
+        "needs": [
+          "libm.so.6",
+          "libz.so.1",
+          "libexpat.so.1",
+          "libc.so.6"
+        ],
+        "origin": "python3.12-minimal 3.12.3-1ubuntu0.19",
+        "runpath": [],
+        "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+      }
+    },
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "mem_kib": 16332960,
+    "os": "Ubuntu 24.04.5 LTS"
+  },
+  "node": {
+    "binary": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+    "license": "4573185d56580da2b890ba34a85a409257640f1c5632eade4300137266194d18",
+    "platform": [
+      "win32",
+      "x64"
+    ],
+    "source": "9fe025ef4028aba95d16e7810518bf4a5e8abfb0bdc07d8a3fdbb0afd538d77f",
+    "versions": {
+      "acorn": "8.15.0",
+      "ada": "3.4.2",
+      "amaro": "1.1.7",
+      "ares": "1.34.6",
+      "brotli": "1.2.0",
+      "cldr": "48.0",
+      "icu": "78.2",
+      "llhttp": "9.3.0",
+      "merve": "1.0.0",
+      "modules": "137",
+      "napi": "10",
+      "nbytes": "0.1.1",
+      "ncrypto": "0.0.1",
+      "nghttp2": "1.68.0",
+      "node": "24.14.0",
+      "openssl": "3.5.5",
+      "simdjson": "4.2.4",
+      "simdutf": "6.4.0",
+      "sqlite": "3.51.2",
+      "tz": "2025c",
+      "undici": "7.21.0",
+      "unicode": "17.0",
+      "uv": "1.51.0",
+      "uvwasi": "0.0.23",
+      "v8": "13.6.233.17-node.41",
+      "zlib": "1.3.1-e00f703",
+      "zstd": "1.5.7"
+    }
+  }
+}

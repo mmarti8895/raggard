@@ -29,6 +29,7 @@ async function session(
   highWaterMark = 65536,
   current,
   repository,
+  semantic,
 ) {
   const replies = [];
   const output = new Writable({
@@ -46,6 +47,7 @@ async function session(
     output,
     current,
     repository,
+    semantic,
   );
   return replies;
 }
@@ -212,15 +214,53 @@ test("tool errors expose safe query failures only", async () => {
     Object.assign(Error("Select a source."), { status: 422 }),
     Object.assign(Error("private path"), { status: 500 }),
     Error("private data"),
+    Object.assign(Error("private model"), { status: 503 }),
   ];
   const replies = await session(
-    [initialize, ready, call, call, call].map(line),
+    [initialize, ready, call, call, call, call].map(line),
     () => {
       throw failures.shift();
     },
   );
-  assert.equal(replies.length, 4);
+  assert.equal(replies.length, 5);
+  assert.equal(
+    replies[4].result.content[0].text,
+    "Local embeddings unavailable.",
+  );
   for (const r of replies.slice(1)) assert.equal(r.result.isError, true);
   assert.equal(replies[1].result.content[0].text, "Select a source.");
   assert.doesNotMatch(JSON.stringify(replies), /private/);
+});
+
+test("agent retrieval discovery reflects the server's model opt-in", async () => {
+  const frames = Buffer.from(
+    [initialize, ready, request(1, "tools/list")].map(line).join(""),
+  );
+  for (const enabled of [false, true]) {
+    const schema = (
+      await session([frames], assert.fail, 65536, () => true, false, enabled)
+    )[1].result.tools[0].inputSchema;
+    assert.deepEqual(
+      schema.properties.retrieval.enum,
+      enabled ? ["lexical", "vector", "hybrid"] : ["lexical"],
+    );
+    assert.deepEqual(schema.if, { required: ["retrieval"] });
+    assert.deepEqual(schema.then, {
+      required: ["source_ids"],
+      not: { required: ["navigation"] },
+    });
+  }
+});
+
+test("waits for each authorization result before writing a tool response", async () => {
+  const frames = [initialize, ready, call].map(line);
+  const replies = await session(frames, async () => ({ answer: "checked" }));
+  assert.deepEqual(replies[1].result.structuredContent, { answer: "checked" });
+  const denied = await session(frames, async () => {
+    throw new Error("private reason");
+  });
+  assert.deepEqual(denied[1].result, {
+    isError: true,
+    content: [{ type: "text", text: "Query failed" }],
+  });
 });

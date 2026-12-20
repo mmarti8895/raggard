@@ -238,6 +238,115 @@
     "RG-EVAL-CW-JOURNEY": [
       "RG-EVAL-CW-CHAT",
       "RG-EVAL-CW-SOURCES"
+    ],
+    "RG-DEV-TRACKS": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-DEV-LOCAL": [
+      "RG-GATE-ARCH",
+      "RG-EVAL-CW-JOURNEY"
+    ],
+    "RG-EVAL-PLATFORM": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-EVAL-RUNTIME": [
+      "RG-GATE-ARCH"
+    ]
+  },
+  "engineering_dependencies": {
+    "RG-P0-FOUNDATION": [
+      "RG-GATE-ARCH"
+    ],
+    "RG-P0-DATABASE": [
+      "RG-P0-FOUNDATION"
+    ],
+    "RG-P0-AUTHORITY": [
+      "RG-P0-DATABASE"
+    ],
+    "RG-P0-BUDGET": [
+      "RG-P0-AUTHORITY"
+    ],
+    "RG-P0-SOURCE": [
+      "RG-P0-AUTHORITY"
+    ],
+    "RG-P0-SANDBOX": [
+      "RG-P0-BUDGET"
+    ],
+    "RG-P0-CREDENTIALS": [
+      "RG-P0-SOURCE"
+    ],
+    "RG-P0-CONNECTORS": [
+      "RG-P0-CREDENTIALS",
+      "RG-P0-SANDBOX"
+    ],
+    "RG-P0-INGESTION": [
+      "RG-P0-CONNECTORS"
+    ],
+    "RG-P0-SQL": [
+      "RG-P0-CONNECTORS",
+      "RG-P0-BUDGET"
+    ],
+    "RG-P0-SYNC": [
+      "RG-P0-INGESTION"
+    ],
+    "RG-P0-CODE": [
+      "RG-P0-INGESTION"
+    ],
+    "RG-P0-RETRIEVAL": [
+      "RG-P0-SYNC"
+    ],
+    "RG-P0-EVIDENCE": [
+      "RG-P0-RETRIEVAL",
+      "RG-P0-SQL",
+      "RG-P0-CODE",
+      "RG-P0-AUTHORITY"
+    ],
+    "RG-P0-ROUTING": [
+      "RG-P0-EVIDENCE",
+      "RG-P0-BUDGET",
+      "RG-P0-SANDBOX"
+    ],
+    "RG-P0-INTERFACES": [
+      "RG-P0-ROUTING"
+    ],
+    "RG-P0-RECURSION": [
+      "RG-P0-INTERFACES",
+      "RG-P0-SANDBOX"
+    ],
+    "RG-P0-NODES": [
+      "RG-P0-INTERFACES"
+    ],
+    "RG-P0-OPERATIONS": [
+      "RG-P0-INTERFACES",
+      "RG-P0-AUTHORITY"
+    ],
+    "RG-P0-MEMORY": [
+      "RG-P0-NODES"
+    ],
+    "RG-P0-UI": [
+      "RG-P0-NODES",
+      "RG-P0-CONNECTORS"
+    ],
+    "RG-P0-WORKFLOW": [
+      "RG-P0-NODES",
+      "RG-P0-MEMORY"
+    ],
+    "RG-P0-APPROVAL": [
+      "RG-P0-WORKFLOW"
+    ],
+    "RG-P0-TEMPLATES": [
+      "RG-P0-APPROVAL"
+    ],
+    "RG-P0-EVALUATION": [
+      "RG-P0-TEMPLATES",
+      "RG-P0-UI",
+      "RG-P0-OPERATIONS",
+      "RG-P0-RECURSION"
+    ],
+    "RG-P0-SECURITY-REGRESSION": [
+      "RG-P0-TEMPLATES",
+      "RG-P0-UI",
+      "RG-P0-OPERATIONS"
     ]
   }
 }

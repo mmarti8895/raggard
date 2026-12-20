@@ -1,12 +1,108 @@
 # Execution evidence by requirement
 
+[Parallel Phase 0 register](../phase0/execution/parallel-tracks.md) maps local component checks to their original requirements. Production acceptance stays with the original owners. See also the [FR-04, FR-08 and FR-09 mixed-file proof](../../openspec/changes/rg-p0-mixed-retrieval/verification.md).
+
+## ADR 0015 qualification, December 20
+
+- RG-P0-FOUNDATION 2.1 through 2.3 contribute to CORE-001, CORE-002, CORE-004, CORE-023, CORE-028, CORE-029, HUB-001 through HUB-003 and HUB-025. [Frozen local verification](../../openspec/changes/rg-p0-foundation/qualification.md) covers request normalization, v1 schemas and issuer-bound identity. Live service parity remains open.
+- RG-P0-DEPS 7.1 through 7.6 contribute to CORE-009, CORE-011, CORE-012 and HUB-024. [Compose inputs and browser](../phase0/execution/distribution/REPORT.md), [static layers](../phase0/execution/layers/REPORT.md), [worker plan](../phase0/execution/distribution/worker.md) and [workflow recovery](../phase0/execution/recovery/REPORT.md) retain exact scope limits. The [draft labels](../phase0/execution/labels/README.md) and [measurement protocol](../phase0/execution/labels/protocol.md) also support FR-15 and GOV-02. No candidate score, worker admission or release decision.
+
+## Local journey and schema checks, December 20
+
+- RG-DEV-LOCAL 1.4 contributes to FR-01 through FR-04, FR-08, FR-09, CW-06 through CW-08 and CORE-017. See the [18-step journey](../../openspec/changes/rg-p0-local/journey.md) for source checks, private database access, original citations, separate grants and live browser evidence.
+- RG-P0-FOUNDATION 1.3 contributes [private schema drift and disclosure checks](../../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) for CORE-001, CORE-002, CORE-004, CORE-023, CORE-028, CORE-029 and HUB-001 through HUB-003 and HUB-025. This is partial local evidence only.
+
+## Dependency evidence 55 through 57, December 20
+
+CORE-009, CORE-011, CORE-012 and HUB-024. [Task 4.2](../../openspec/changes/rg-p0-deps/tasks.md) remains partial. [Handoff-55](../phase0/execution/postgres-handoff-55/REPORT.md) bound the reviewer to a SCRAM connection and checked decision replay, usage, audit failure and rollback. [Cutover-56](../phase0/execution/postgres-cutover-56/REPORT.md) joined the locked graph with the PostgreSQL saver and an independent SQL reader. [Switch-57](../phase0/execution/postgres-switch-57/REPORT.md) records two observed waits and the combined reproduction commands. The 36 affected offline tests covered 154 statements and 16 branches in three changed Python files with no misses. Scoped mypy, Ruff and formatting passed. Independent review added the unmatched dispatch check, strict receipt types and a separate inventory for three graph wheels. See the [decision trail](../phase0/execution/qualification-55-57.tsv) for the remaining limits.
+
+Strict change and repository validation passed. On Windows the direct planning command encountered the system code page, then CRLF-sensitive PRD hashes in UTF-8 mode. The documented `python -I -B scripts/sandbox.py` used the canonical LF representation and passed all nine negative controls and the 178-requirement, 60-task mapping. Neither PRD changed.
+
+## Dependency evidence 48 through 54, December 20
+
+CORE-009, CORE-011, CORE-012 and HUB-024. The [decision trail](../phase0/execution/qualification-48-54.tsv) and [execution state](../../tasks/STATUS.md) record partial evidence under RG-P0-DEPS. No production gate changed.
+
+| OpenSpec | Verified behavior and evidence |
+| --- | --- |
+| 2.5, 5.2 | [Inventory](../phase0/execution/assets-49/REPORT.md), [attribution](../phase0/execution/assets-49a/REPORT.md) and [host](../phase0/execution/assets-49b/REPORT.md) establish local identities. Reference memory is insufficient. |
+| 3.4 | [MCP](../phase0/execution/mcp-48/REPORT.md) passed two in-process SDK tests. Independent review narrowed successful-read claims to the checked text item and dispatch identity. |
+| 4.2 | [Recovery](../phase0/execution/postgres-recovery-50/REPORT.md) and [overlaps](../phase0/execution/postgres-contention-51/REPORT.md) preserved both records and only the replacement publication. Independent review identified three false passes. Regression checks now reject those mutations. The corrected controller returns success to both identical requests. |
+| 4.2 | [Schema](../phase0/execution/schema-52/REPORT.md) checked two canonical documents and 26 variants. [Selected routes](../phase0/execution/migration-53/REPORT.md) map 115 edges. Independent review confirmed the [workflow](../phase0/execution/workflow-54/REPORT.md) selected exactly the 42 reachable wheels. |
+
+Integrated offline rerun from the repository root, 60 tests passed with 366 statements and 42 branches covered in seven changed Python files. Ruff, formatting and scoped mypy passed. Isolated coverage separately measured 97 statements and 12 branches for MCP and 77 statements and eight branches for Workflow, both 100%. The broader upstream rpds stub diagnostics in MCP-48 remain unresolved. These figures exclude SQL and documented manual procedures.
+
+~~~powershell
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:COVERAGE_FILE="$env:TEMP/rg50.coverage"
+$files=@('evaluation/dependencies/postgres_controls/test_recovery.py','evaluation/dependencies/postgres_controls/test_contention.py','evaluation/dependencies/test_assets49.py','evaluation/dependencies/test_assets49a.py','evaluation/dependencies/test_assets49b.py','evaluation/dependencies/test_migration_routes.py','evaluation/dependencies/test_schema52.py')
+uvx --offline ruff check @files
+uvx --offline ruff format --check @files
+uvx --offline --python 3.13 mypy==1.18.2 --cache-dir "$env:TEMP/rg50-mypy" --explicit-package-bases --check-untyped-defs @files
+uvx --offline coverage run --branch -m unittest evaluation.dependencies.postgres_controls.test_recovery evaluation.dependencies.postgres_controls.test_contention evaluation.dependencies.postgres_controls.test_portability_profile evaluation.dependencies.postgres_controls.test_portability_cases evaluation.dependencies.postgres_controls.test_wsl_profile evaluation.dependencies.test_assets49 evaluation.dependencies.test_assets49a evaluation.dependencies.test_assets49b evaluation.dependencies.test_migration_routes evaluation.dependencies.test_schema52 evaluation.dependencies.test_mcp_closure evaluation.dependencies.test_document_portability
+uvx --offline coverage report --include='*test_recovery.py,*test_contention.py,*test_assets49*.py,*test_migration_routes.py,*test_schema52.py' -m --fail-under=100
+~~~
+
+## Dependency checks, December 20
+
+For CORE-009, CORE-011, CORE-012 and HUB-024, [Portability-45](../phase0/execution/postgres-portability-45/REPORT.md) and [Document-47](../phase0/execution/document-portability-47/REPORT.md) add live adapter and independent JSON replay evidence under 4.2. Both owners retained separate scope, source revision and byte spans. [MCP-46](../phase0/execution/mcp-closure-46/REPORT.md) joins 28 locked wheels to the historical package list for 3.4. The old receipt identifies only the SDK by digest. Live identity validation and complete replacement qualification remain pending.
+
+## Joint local workspace, December 20
+
+[RG-EVAL-CW-JOURNEY](../../openspec/changes/archive/2026-12-20-nexus-cw-journey/verification.md) records local component evidence for CW-01 through CW-08 at 215363e. The operator reviewed one Git file and one folder file in a shared budget. Offline Qwen returned checked quotations. Three browser layouts demonstrated follow-up, Stop, model loss, withdrawal, stale citation rejection and retry. The common Git grant agreed across Chromium and the three agent interfaces. Folder chat remains local to the browser. Production requirement ownership and release gates are unchanged.
+
+## Checkpoint portability, December 20
+
+[Portability-44](../phase0/execution/postgres-portability-44/REPORT.md) records partial RG-P0-DEPS 4.2 evidence for CORE-009, CORE-011, CORE-012 and HUB-024. At 24fa844, 38 offline tests passed, including scope, budget, pending review and evidence transfer into a JSON reader. The host failed the required identity check before live execution. The prior PostgreSQL observations remain historical. No dependency was accepted.
+
+## Single-file local chat
+
+[RG-EVAL-CW-CHAT](../../openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md) provides CW-03, CW-05, CW-06, CW-07 and CW-08 component evidence at 6bbf3f7. The actual offline generator received the reviewed request, returned file-linked answers and reported usage. The connected browser checked Stop, explicit retry, withdrawal and offline recovery at three sizes. The combined first-use journey and full production acceptance remain separate.
+
+## Local model test
+
+[RG-EVAL-CW-MODELS](../../openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md) verifies local CW-03, CW-04 and CW-08 behavior on e8ea143. The offline Qwen generator answered a fixed synthetic question while the workspace retained separate search access. Independent review, three viewport checks, timeout, disconnect and real shutdown are recorded. Hosted, production, credentials and distribution gates remain separate.
+
+## Local checkout and folder search
+
+[RG-EVAL-CW-SOURCES](../../openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md) adds CW-01, CW-04, CW-06 and CW-08 component evidence on b32d365. A pinned 150-file Git tree and separate folder passed last-batch and final-line citations, withdrawal, cancellation, version drift and recovery in Chromium. This is a local, single-session keyword index. Generation and full production acceptance remain separate.
+
+## Connected repository workspace
+
+[RG-EVAL-CW-BRIDGE](../../openspec/changes/archive/2026-12-20-nexus-cw-bridge/verification.md) verifies local CW-04, CW-06 and CW-08 controls on a single approved Git snapshot. The browser can check a citation without agent credentials. Expiry, withdrawal, close, interruption, keyboard and pointer recovery passed on the recorded Chromium fixture. Full policy, retrieval, provider and journey acceptance remain with the RTM owners.
+
+## PostgreSQL dependency verification, December 19
+
+RG-P0-DEPS 3.3 covers CORE-009, CORE-011, CORE-012 and HUB-024 for the pinned evaluation stack. The owner authorized only disposable isolated authentication and TLS checks. The [TLS-43 report](../phase0/execution/postgres-tls-43/REPORT.md) records the synthetic fixture, commands, negative controls, release of resources and unchanged input hashes.
+
+| Obligation | Evidence and disposition |
+| --- | --- |
+| Namespace, pool, preparation | [WSL-29](../phase0/execution/postgres-wsl-29/REPORT.md) passed 128 namespace cases. [Dispositions-30](../phase0/execution/postgres-dispositions-30/REPORT.md) classified all 13 observations. Disable preparation for empty and failing SQL, reset on return and explicitly close stalled pools within Budget20. Retain all four adverse cases. |
+| Five index paths | Sync flat, sync HNSW and async HNSW passed. Keep direct async flat excluded and sync bootstrap experimental under [ADR 0010](../adr/0010-async-hnsw.md). |
+| Scoped access | [Roles-38](../phase0/execution/postgres-roles-38/REPORT.md), [Callers-40](../phase0/execution/postgres-callers-40/REPORT.md) and [Cancel-42](../phase0/execution/postgres-cancel-42/REPORT.md) cover missing identity, role reuse, withdrawal and cancellation on a shared backend. |
+| Recovery | [Checkpoint-39](../phase0/execution/postgres-checkpoint-39/REPORT.md) covers rollback and reconnect under scoped ownership with [Closure-41](../phase0/execution/postgres-closure-41/REPORT.md) pins. |
+| Transport | TLS-43 on PostgreSQL 16.16 verified SCRAM with channel binding, TLS 1.3, certificate name and issuer, four denials and reconnect. Independent review checked the HBA digest and 20 guide tests plus five TLS tests. The lead repeated all 25 successfully. |
+
+This closes the bounded dependency cases. SEC-C13 remains open for RG-P0-DATABASE and RG-P0-ACCEPTANCE integration tests covering real identity, cross-tenant joins, views and partitions. Deployment PKI, full restore, leases and revocation recovery still need product evidence. Native distribution, adapter compatibility and replacement replay remain separate. Version 16.15 stays rejected.
+
+## PostgreSQL connection reuse after cancellation
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Cancel-42](../phase0/execution/postgres-cancel-42/REPORT.md). Cancelling an active read by the first synthetic caller cleared the transaction-local role before reuse. The next unscoped read returned zero rows and the second caller saw only its own row. Authentication and encrypted transport remain open under RG-P0-DEPS 3.3.
+
+## PostgreSQL checkpoint profile
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Closure-41](../phase0/execution/postgres-closure-41/REPORT.md). The active graph and 38 archived wheels match the retained checkpoint selection. This is partial compatibility evidence for RG-P0-DEPS 3.4.
+
+## Synthetic caller grants on PostgreSQL 16.16
+
+CORE-009, CORE-011, CORE-012 and HUB-024 gain [Callers-40](../phase0/execution/postgres-callers-40/REPORT.md). Eight cases on one backend distinguish denial before checkout, withdrawal before role selection and withholding results after grant replacement. The trusted synthetic identities leave authentication and transport open under RG-P0-DEPS 3.3.
+
 ## Local turn budget at 8c5d154
 
-CW-05, CW-02 and CW-08 have [offline and arithmetic evidence](../../openspec/changes/nexus-cw-budget/verification.md). The unit suite passed 127 tests with 100% reported coverage. A real browser imported the pinned workspace PRD, searched 266 passages and opened the expected exact citation on all three viewports. Token arithmetic used a labelled test counter. Model usage and connected delivery remain unverified.
+CW-05, CW-02 and CW-08 have [offline and arithmetic evidence](../../openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md). The unit suite passed 127 tests with 100% reported coverage. A real browser imported the pinned workspace PRD, searched 266 passages and opened the expected exact citation on all three viewports. Token arithmetic used a labelled test counter. Model usage and connected delivery remain unverified.
 
 ## Local evaluation at f7e1260
 
-CW-02, CW-04, CW-06 and CW-08 have component evidence for [import](../../openspec/changes/nexus-cw-import/verification.md), [privacy](../../openspec/changes/nexus-cw-privacy/verification.md), [packing](../../openspec/changes/nexus-cw-packing/verification.md) and [retrieval](../../openspec/changes/nexus-cw-retrieval/verification.md). The combined suite passed 119 JavaScript tests with full reported coverage and three live browser sizes. The shared engine passed 58 adapter comparisons and 18 Python tests. The original production backlog and acceptance gates remain unchanged.
+CW-02, CW-04, CW-06 and CW-08 have component evidence for [import](../../openspec/changes/archive/2026-12-19-nexus-cw-import/verification.md), [privacy](../../openspec/changes/archive/2026-12-19-nexus-cw-privacy/verification.md), [packing](../../openspec/changes/archive/2026-12-19-nexus-cw-packing/verification.md) and [retrieval](../../openspec/changes/archive/2026-12-19-nexus-cw-retrieval/verification.md). The combined suite passed 119 JavaScript tests with full reported coverage and three live browser sizes. The shared engine passed 58 adapter comparisons and 18 Python tests. The original production backlog and acceptance gates remain unchanged.
 
 ## Local workspace planning, 19 December 2026
 
@@ -22,21 +118,21 @@ CW-02, CW-05 and CW-08 have [local design evidence](../requirements/context-work
 
 CORE-011 and RG-P0-DEPS 3.1. [Dependabot #1](https://github.com/mmarti8895/raggard/security/dependabot/1) references the historical resume-05 lock. The [PostgreSQL staging check](../../evaluation/dependencies/README.md#active-postgresql-profile) verifies six roots and 60 wheel pins against the digest-bound Native-33 inventory before emitting install input. On 2026-12-19, eight profile and disposition tests passed with 100% statement and branch coverage on the new files. A uv 0.11.2 dry run for Linux CPython 3.12 resolved exactly those 60 pins. Independent review confirmed the DiskCache and DSPy exclusions. This verifies the documented staging path only. The alert, historical evidence and unresolved DSPy containment gate remain in place.
 
-FR-03, FR-04, FR-05, FR-08 and FR-09 gain [Nexus local hybrid search evidence](../../openspec/changes/nexus-semantic-retrieval/verification.md). Approved Git passages are ranked by keyword and local vector similarity, then combined by reciprocal rank fusion before the evidence cap. The pinned model found a paraphrase across all three clients. Production qualification, automatic routing and comparative retrieval benchmarks remain open.
+FR-03, FR-04, FR-05, FR-08 and FR-09 gain [Nexus local hybrid search evidence](../../openspec/changes/archive/2026-12-19-nexus-semantic-retrieval/verification.md). Approved Git passages are ranked by keyword and local vector similarity, then combined by reciprocal rank fusion before the evidence cap. The pinned model found a paraphrase across all three clients. Production qualification, automatic routing and comparative retrieval benchmarks remain open.
 
-FR-03, FR-04, FR-05, FR-08 and FR-09 gain [explicit repository keyword search evidence](../../openspec/changes/nexus-repository-search/verification.md). The shared reader verifies granted Git identities before ranking all indexed passages and checks winning evidence against the originals. This local lexical evaluation leaves production authorization, vector blending and production routing open.
+FR-03, FR-04, FR-05, FR-08 and FR-09 gain [explicit repository keyword search evidence](../../openspec/changes/archive/2026-12-19-nexus-repository-search/verification.md). The shared reader verifies granted Git identities before ranking all indexed passages and checks winning evidence against the originals. This local lexical evaluation leaves production authorization, vector blending and production routing open.
 
-FR-02, FR-03, FR-04, FR-08 and FR-09 gain [local incremental indexing evidence](../../openspec/changes/nexus-incremental-indexing/verification.md). The operator can reuse verified per-file keyword counts across Git pins and omit withdrawn paths. Active catalog checks apply before source loading and before evidence release. This covers the local Git evaluation. Production sync, tenant authorization, vector retrieval and automated deletion remain open.
+FR-02, FR-03, FR-04, FR-08 and FR-09 gain [local incremental indexing evidence](../../openspec/changes/archive/2026-12-19-nexus-incremental-indexing/verification.md). The operator can reuse verified per-file keyword counts across Git pins and omit withdrawn paths. Active catalog checks apply before source loading and before evidence release. This covers the local Git evaluation. Production sync, tenant authorization, vector retrieval and automated deletion remain open.
 
-FR-01, FR-07, FR-08 and RIH-01 gain [local repository onboarding evidence](../../openspec/changes/nexus-repository-onboarding/verification.md). An operator previews an explicit scope and creates a private pinned catalog. MCP, HTTP and Python agree on the original evidence and reject excluded IDs after branch movement. Production registration and tenant authorization remain separate requirements.
+FR-01, FR-07, FR-08 and RIH-01 gain [local repository onboarding evidence](../../openspec/changes/archive/2026-12-19-nexus-repository-onboarding/verification.md). An operator previews an explicit scope and creates a private pinned catalog. MCP, HTTP and Python agree on the original evidence and reject excluded IDs after branch movement. Production registration and tenant authorization remain separate requirements.
 
-FR-07, FR-08, FR-09 and CORE-101 gain [local syntax navigation evidence](../../openspec/changes/nexus-code-navigation/verification.md). JavaScript and Python name roles returned commit-pinned source lines through MCP, HTTP and Python. Cross-scope binding resolution and production authorization remain unverified.
+FR-07, FR-08, FR-09 and CORE-101 gain [local syntax navigation evidence](../../openspec/changes/archive/2026-12-19-nexus-code-navigation/verification.md). JavaScript and Python name roles returned commit-pinned source lines through MCP, HTTP and Python. Cross-scope binding resolution and production authorization remain unverified.
 
-FR-01, FR-07, FR-08, FR-09 and CORE-101 gain [local Git evidence](../../openspec/changes/nexus-repository-lookup/verification.md). The same pin returned the original symbol and bytes after the branch advanced. This evaluation covers explicitly approved files and lexical matches. Production connector and code navigation acceptance remain open.
+FR-01, FR-07, FR-08, FR-09 and CORE-101 gain [local Git evidence](../../openspec/changes/archive/2026-12-19-nexus-repository-lookup/verification.md). The same pin returned the original symbol and bytes after the branch advanced. This evaluation covers explicitly approved files and lexical matches. Production connector and code navigation acceptance remain open.
 
-FR-04, FR-05, FR-08 and FR-09 gain [local exact lookup evidence](../../openspec/changes/nexus-exact-lookup/verification.md). The prototype chooses whole-symbol, literal phrase or BM25 search within selected files. Production routing, hybrid search and authorization acceptance remain open.
+FR-04, FR-05, FR-08 and FR-09 gain [local exact lookup evidence](../../openspec/changes/archive/2026-12-19-nexus-exact-lookup/verification.md). The prototype chooses whole-symbol, literal phrase or BM25 search within selected files. Production routing, hybrid search and authorization acceptance remain open.
 
-FR-09 and SCN-07 gain [local Nexus query evidence](../../openspec/changes/nexus-agent-eval/verification.md). One tool returned equivalent extracts and denials over MCP, HTTP and Python. Production identity, catalog and acceptance checks remain open.
+FR-09 and SCN-07 gain [local Nexus query evidence](../../openspec/changes/archive/2026-12-19-nexus-agent-eval/verification.md). One tool returned equivalent extracts and denials over MCP, HTTP and Python. Production identity, catalog and acceptance checks remain open.
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Checkpoint-39](../phase0/execution/postgres-checkpoint-39/REPORT.md). Task 3.3 has live reconnect and rollback evidence for synthetic owners. Broader recovery and transport guarantees remain unverified.
 
@@ -54,7 +150,7 @@ CORE-009, CORE-011, CORE-012 and HUB-024 gain [Native-33](../phase0/execution/na
 
 CORE-009, CORE-011, CORE-012 and HUB-024 gain [Inventory-32](../phase0/execution/postgres-inventory-32/REPORT.md). The current CycloneDX graph covers Python wheels. Embedded inventory gaps remain under RG-P0-DEPS 2.4 and 2.5.
 
-[Nexus local evaluation](../../openspec/changes/nexus-workspace/verification.md) covers the local source, workflow, evidence and trace interactions for future RG-P0-UI integration. It grants no product acceptance.
+[Nexus local evaluation](../../openspec/changes/archive/2026-12-19-nexus-workspace/verification.md) covers the local source, workflow, evidence and trace interactions for future RG-P0-UI integration. It grants no product acceptance.
 
 This ledger supplements the generated RTM and canonical requirements records. No product acceptance status changes from `specified_not_implemented`. Partial upstream experiments do not fulfill integrated product requirements.
 

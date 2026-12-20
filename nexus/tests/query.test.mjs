@@ -267,3 +267,73 @@ test("invalid operator configuration prevents startup", (t) => {
   writeFileSync(path, " ".repeat(16385));
   assert.throws(() => openCatalog(path));
 });
+
+import { potion } from "../agents/potion.mjs";
+
+test("agent retrieval requires a fresh, explicit file grant and separate model consent", (t) => {
+  const { path, file, config } = fixture(t);
+  const legacy = openCatalog(path);
+  const { query } = openCatalog(path, { semantic: true });
+  const semantic = { ...request, query: "automobile", retrieval: "vector" };
+  writeFileSync(file, "Résumé.\nCar.");
+  assert.throws(() => legacy.query(semantic), { status: 422 });
+  assert.equal(
+    legacy.query({ ...request, query: "car", retrieval: "lexical" }).answer,
+    "Car.",
+  );
+  for (const patch of [
+    { retrieval: "bad" },
+    { retrieval: null },
+    { navigation: "call" },
+    { mode: "hybrid" },
+    { scope: "repository" },
+    { query: '"car"' },
+  ]) {
+    assert.throws(() => query({ ...semantic, ...patch }), { status: 422 });
+  }
+  assert.throws(() => query({ ...semantic, source_ids: ["missing"] }), {
+    status: 404,
+  });
+  const encode = (text) => {
+    const v = new Float32Array(256);
+    if (text !== "unknown") v[/automobile|car/i.test(text) ? 0 : 1] = 1;
+    return v;
+  };
+  const model = t.mock.method(potion, "load", () => encode);
+  const fallback = query({
+    ...semantic,
+    query: "unknown",
+    retrieval: "hybrid",
+  });
+  assert.equal(fallback.route, "lexical");
+  assert.match(fallback.warnings[0], /keyword search/);
+  assert.equal(model.mock.callCount(), 1);
+  for (const retrieval of ["vector", "hybrid"]) {
+    const out = query({ ...semantic, retrieval });
+    assert.equal(out.route, retrieval);
+    assert.equal(out.answer, "Car.");
+    assert.equal(out.evidence[0].start_byte, Buffer.byteLength("Résumé.\n"));
+    assert.match(out.evidence[0].reason, /cosine/);
+  }
+  assert.equal(
+    query({ ...semantic, query: "Résumé", source_ids: ["other"] }).answer,
+    "Launch tomorrow.\nHidden content.",
+  );
+  model.mock.mockImplementation(() => {
+    throw Error("private path");
+  });
+  assert.throws(() => query(semantic), {
+    status: 503,
+    message: "Local embeddings unavailable.",
+  });
+  model.mock.mockImplementation(() => {
+    writeFileSync(file, "changed.");
+    return encode;
+  });
+  assert.throws(() => query(semantic), { status: 404 });
+  model.mock.mockImplementation(() => {
+    writeFileSync(path, JSON.stringify({ ...config, principal: "new" }));
+    return encode;
+  });
+  assert.throws(() => query(semantic), { status: 404 });
+});

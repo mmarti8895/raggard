@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
-import { spawn, execFileSync } from "node:child_process";
+import { spawn, spawnSync, execFileSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { once } from "node:events";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
+import { chromium } from "playwright";
+import { createWorkspace } from "../connected.mjs";
 import { repository } from "./repository.mjs";
 
 const dir = mkdtempSync(join(tmpdir(), "nexus-parity-"));
@@ -20,7 +22,12 @@ function onboard(...args) {
 
 async function verify(path, inputs, onReady) {
   const token = randomBytes(32).toString("hex");
-  const env = { ...process.env, NEXUS_EVAL_TOKEN: token };
+  const agent = { ...process.env };
+  delete agent.NEXUS_EVAL_TOKEN;
+  delete agent.RAGGARD_AGENT_SEMANTIC;
+  if (inputs.semantic) agent.RAGGARD_AGENT_SEMANTIC = "1";
+  if (inputs.noModel) agent.LOCALAPPDATA = dir;
+  const env = { ...agent, NEXUS_EVAL_TOKEN: token };
   const server = spawn(process.execPath, ["http.mjs", path, "0"], {
     env,
     stdio: ["ignore", "pipe", "inherit"],
@@ -34,12 +41,167 @@ async function verify(path, inputs, onReady) {
     });
     assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/eval\/v1\/query$/);
     onReady?.();
-    await compare({ path, token, env, url, ...inputs });
+    await compare({ path, token, env, agent, url, ...inputs });
   } finally {
     lines.close();
     server.kill();
     await exited;
   }
+}
+
+async function checkedEvidence(path, mixed) {
+  const { server, code } = createWorkspace(path, {
+    retrieval: mixed?.retrieval,
+  });
+  const checked = new Map();
+  let browser;
+  try {
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening", { signal: AbortSignal.timeout(5000) });
+    const origin = "http://127.0.0.1:" + server.address().port;
+    browser = await chromium.launch({ executablePath: process.env.CHROME });
+    const page = await browser.newPage();
+    page.setDefaultTimeout(10000);
+    const status = (hasText) => page.locator("#status", { hasText }).waitFor();
+    await page.goto(origin);
+    await page.evaluate((value) => {
+      document.getElementById("code").value = value;
+    }, code);
+    await page.click("#connect");
+    await status("Connected");
+    if (mixed) {
+      await page.click("#preview");
+      await page.click("#confirm");
+      await status("Index ready");
+    }
+    for (const key of mixed ? ["both", "kept"] : ["orchid", "zinnia"]) {
+      if (key === "kept") {
+        await page.click("#files summary");
+        await page
+          .getByRole("button", {
+            name: "Withdraw 2. notes / plan.md",
+            exact: true,
+          })
+          .click();
+        await status("File withdrawn");
+      }
+      const query = mixed ? mixed.query : key;
+      await page.fill("#query", query);
+      const search = page.waitForResponse(origin + "/workspace/search");
+      await page.press("#query", "Enter");
+      const { evidence } = await (await search).json();
+      await status(evidence.length ? "Matching" : "No matches");
+      const hits = page.locator("#results article");
+      assert.equal(await hits.count(), evidence.length);
+      const rows = [];
+      for (const [index, hit] of evidence.entries()) {
+        const article = hits.nth(index);
+        assert.equal(await article.locator("pre").textContent(), hit.text);
+        const response = page.waitForResponse(origin + "/workspace/citation");
+        await article.getByRole("button").click();
+        const { id, ...row } = await (await response).json();
+        assert.equal(id, hit.id);
+        assert.equal(row.text, hit.text);
+        assert.equal(row.commit, hit.commit);
+        assert.equal(row.line, hit.line);
+        await status("Citation checked");
+        assert.deepEqual(
+          await article.locator("#citation dd").allTextContents(),
+          [
+            mixed ? row.rootLabel + " / " + row.path : row.path,
+            String(row.line),
+            row.start_byte + "–" + row.end_byte + " (end excluded)",
+            row.commit,
+            row.source_sha256,
+          ],
+        );
+        rows.push(row);
+        await page.click("#dismiss");
+      }
+      checked.set(key, rows);
+    }
+    await page.click("#close");
+    await status("Session closed");
+    return checked;
+  } finally {
+    await Promise.all([
+      browser?.close(),
+      new Promise((resolve) => server.close(resolve)),
+    ]);
+    assert.equal(server.listening, false);
+  }
+}
+
+async function verifyMixed(retrieval) {
+  const semantic = retrieval === "hybrid" || retrieval === "vector";
+  const query = semantic ? "automobile" : "orchid";
+  const base = mkdtempSync(join(dir, "mixed-"));
+  const repo = repository(base);
+  const original = semantic
+    ? "// Résumé.\r\nCar."
+    : "// Résumé.\r\nOrchid shipped.";
+  const pin = repo.commit(original);
+  const folder = join(base, "notes");
+  mkdirSync(folder);
+  const text = semantic ? "Café.\r\nVehicle." : "Café.\r\nOrchid tested.";
+  writeFileSync(join(folder, "plan.md"), text);
+  const grant = join(base, "grant.json");
+  writeFileSync(
+    grant,
+    JSON.stringify({
+      roots: [
+        { kind: "git", root: repo.root, commit: pin.commit },
+        { kind: "folder", root: folder },
+      ],
+    }),
+  );
+  const checked = await checkedEvidence(grant, { query, retrieval });
+  assert.equal(checked.size, 2);
+  const path = join(base, "catalog.json");
+  const both = ["code", "plan"];
+  for (const [key, sources] of [
+    ["both", { code: pin, plan: "notes/plan.md" }],
+    ["kept", { code: pin }],
+  ]) {
+    writeFileSync(path, JSON.stringify({ principal: "reader", sources }));
+    const ids = Object.keys(sources);
+    const cases = [{ query, retrieval, source_ids: ids }];
+    if (semantic && key === "both")
+      cases.push({
+        query: "x".repeat(128),
+        retrieval,
+        source_ids: ids,
+        line: null,
+        fallback: retrieval === "hybrid",
+      });
+    if (retrieval === "vector" && key === "both") {
+      cases.push({ query, retrieval: "lexical", source_ids: ids, line: null });
+      const request = { query, retrieval, source_ids: ids };
+      await verify(path, { ids, cases: [{ ...request, status: 422 }] });
+      await verify(path, {
+        ids,
+        semantic: true,
+        noModel: true,
+        cases: [{ ...request, status: 503 }],
+      });
+    }
+    if (key === "kept")
+      cases.push({ query, retrieval, source_ids: both, status: 404 });
+    await verify(path, {
+      ids,
+      cases,
+      pin,
+      original,
+      text,
+      semantic,
+      mixedRows: checked.get(key),
+    });
+  }
+  console.log(
+    retrieval ?? "default",
+    "mixed Git and folder citations agree before and after independent withdrawal at",
+    pin.commit,
+  );
 }
 
 async function verifyWorkspace() {
@@ -226,6 +388,7 @@ try {
     repo.stage(file, body);
     files.set(file, { path: file, text: body });
   }
+  repo.stage("outside.md", "Zinnia grows.\r\nOrchid is outside the grant.");
   const latest = repo.commit("Different version.");
   const selection = onboard(
     "--indexed",
@@ -244,7 +407,9 @@ try {
     (s) => s.path === "docs/guide-20.md",
   ).id;
   assert.equal(target, all[20]);
+  const browserChecks = await checkedEvidence(indexed);
   await verify(indexed, {
+    browserChecks,
     pin: latest,
     ids: all,
     programs: Object.fromEntries(
@@ -279,8 +444,16 @@ try {
       { query: "orchid", scope: "repository", mode: "invalid", status: 422 },
     ],
   });
+  assert.equal(browserChecks.size, 0, "uncompared browser evidence");
+  console.log(
+    "Chromium agrees on the allowed Git citation and the excluded-only keyword at",
+    latest.commit,
+  );
+  await verifyMixed();
   if (process.argv.includes("--workspace")) await verifyWorkspace();
   if (process.argv.includes("--semantic")) {
+    for (const retrieval of ["lexical", "vector", "hybrid"])
+      await verifyMixed(retrieval);
     const path = "manual/guide.md";
     const text = "Lunar eclipse\r\nVehicle repairs";
     repo.stage(path, text);
@@ -334,18 +507,23 @@ async function compare({
   original,
   pin,
   ids,
+  browserChecks,
+  mixedRows,
+  agent,
 }) {
   const requests = cases.map(
     ({
       query,
       scope,
       mode,
+      retrieval,
       source_ids = scope ? undefined : ["plan"],
       navigation,
     }) => ({
       query,
       scope,
       mode,
+      retrieval,
       source_ids,
       navigation,
     }),
@@ -366,16 +544,69 @@ async function compare({
     const body = await response.json();
     if (status === 404)
       assert.deepEqual(body, { error: "Source unavailable." });
-    if (status === 422) {
+    if (status === 503)
+      assert.deepEqual(body, { error: "Local embeddings unavailable." });
+    if (status === 422 || status === 503) {
       assert.deepEqual(Object.keys(body), ["error"]);
+      assert.ok(!body.error.includes(token));
+      assert.doesNotMatch(body.error, /Orchid|Résumé|Vehicle|Car\./);
       assert.doesNotMatch(body.error, /private detail|Traceback|checkout/);
+    }
+    if (input.retrieval) {
+      const cli = spawnSync(
+        process.env.PYTHON || "python",
+        ["-B", "nexus_eval.py", "query", "--port", new URL(url).port],
+        { env, input: JSON.stringify(input), timeout: 8000, encoding: "utf8" },
+      );
+      assert.equal(cli.status, { 200: 0, 422: 2, 404: 3, 503: 4 }[status]);
+      if (status === 200) {
+        assert.deepEqual(JSON.parse(cli.stdout), body);
+        assert.equal(cli.stderr, "");
+      } else {
+        assert.equal(cli.stdout, "");
+        assert.doesNotMatch(
+          cli.stderr,
+          /Traceback|checkout|Orchid|Vehicle|Résumé/,
+        );
+        assert.ok(!cli.stderr.includes(token));
+      }
+    } else if (mixedRows) {
+      const direct = JSON.parse(
+        execFileSync(
+          process.execPath,
+          [
+            "--input-type=module",
+            "-e",
+            `
+          import { openCatalog } from "./agents/query.mjs";
+          const catalog = openCatalog(process.argv[1]);
+          try {
+            const body = catalog.query(JSON.parse(process.argv[2]));
+            console.log(JSON.stringify({status: 200, body}));
+          } catch (e) {
+            console.log(JSON.stringify({status: e.status, body: {error: e.message}}));
+          }`,
+            path,
+            JSON.stringify(input),
+          ],
+          { encoding: "utf8", timeout: 5000 },
+        ),
+      );
+      assert.deepEqual(direct, { status, body });
     }
     responses.push({ status, body });
     if (status !== 200) continue;
     const hybrid = input.mode === "hybrid" && !cases[index].fallback;
     assert.equal(
       body.route,
-      input.navigation ? "code_navigation" : hybrid ? "hybrid" : "lexical",
+      cases[index].fallback
+        ? "lexical"
+        : (input.retrieval ??
+            (input.navigation
+              ? "code_navigation"
+              : hybrid
+                ? "hybrid"
+                : "lexical")),
     );
     if (cases[index].fallback) assert.match(body.warnings[0], /keyword search/);
     if (line === null) {
@@ -386,6 +617,53 @@ async function compare({
       continue;
     }
     assert.equal(body.status, "complete");
+    if (mixedRows) {
+      assert.deepEqual(
+        body.evidence.map((row) => row.source_id),
+        ids,
+      );
+      assert.equal(mixedRows.length, ids.length);
+      assert.equal(body.claims.length, ids.length);
+      assert.equal(body.answer, mixedRows.map((row) => row.text).join("\n"));
+      for (const [i, row] of mixedRows.entries()) {
+        const hit = body.evidence[i];
+        const git = hit.source_id === "code";
+        const source = git ? original : text;
+        assert.equal(row.kind, git ? "git" : "folder");
+        assert.equal(row.path, git ? pin.path : "plan.md");
+        assert.equal(row.rootLabel, git ? "1. checkout" : "2. notes");
+        if (git) {
+          assert.equal(row.commit, pin.commit);
+          assert.deepEqual(hit.git, { commit: pin.commit, path: pin.path });
+        } else {
+          assert.match(row.commit, /^[a-f0-9]{64}$/);
+          assert.equal(hit.git, undefined);
+        }
+        for (const k of [
+          "line",
+          "source_sha256",
+          "start_byte",
+          "end_byte",
+          "text",
+        ])
+          assert.equal(row[k], hit[k]);
+        assert.equal(hit.line, 2);
+        assert.equal(hit.text, source.split("\r\n")[1]);
+        assert.equal(
+          hit.source_sha256,
+          createHash("sha256").update(source).digest("hex"),
+        );
+        assert.equal(
+          Buffer.from(source).subarray(hit.start_byte, hit.end_byte).toString(),
+          hit.text,
+        );
+        assert.deepEqual(body.claims[i], {
+          text: hit.text,
+          evidence_ids: [hit.id],
+        });
+      }
+      continue;
+    }
     const support = cases[index].support;
     if (support) {
       const { target, commit, source } = support;
@@ -482,6 +760,7 @@ async function compare({
     })),
   ];
   const mcp = execFileSync(process.execPath, ["stdio.mjs", path], {
+    env: agent,
     timeout: 8000,
     encoding: "utf8",
     input: messages
@@ -503,6 +782,16 @@ async function compare({
     mcp[1].result.tools[0].inputSchema.properties.scope?.const,
     cases.some((c) => c.scope) ? "repository" : undefined,
   );
+  if (cases.some((c) => c.retrieval)) {
+    const enabled =
+      mcp[1].result.tools[0].inputSchema.properties.retrieval.enum;
+    assert.deepEqual(
+      enabled.toSorted(),
+      agent.RAGGARD_AGENT_SEMANTIC
+        ? ["hybrid", "lexical", "vector"]
+        : ["lexical"],
+    );
+  }
   const python = execFileSync(
     process.env.PYTHON || "python",
     [
@@ -530,6 +819,24 @@ for request in json.load(sys.stdin):
       assert.deepEqual(result.structuredContent, body);
       assert.deepEqual(JSON.parse(result.content[0].text), body);
       assert.deepEqual(python[i], body);
+      const { query, scope, mode } = requests[i];
+      if (browserChecks && scope === "repository" && !mode) {
+        assert.deepEqual(
+          browserChecks.get(query),
+          body.evidence.map(
+            ({ text, line, source_sha256, start_byte, end_byte, git }) => ({
+              text,
+              line,
+              source_sha256,
+              start_byte,
+              end_byte,
+              ...git,
+            }),
+          ),
+          "browser citation mismatch for " + query,
+        );
+        browserChecks.delete(query);
+      }
     } else {
       assert.equal(result.isError, true);
       assert.deepEqual(result.content, [{ type: "text", text: body.error }]);
@@ -538,6 +845,6 @@ for request in json.load(sys.stdin):
     }
   }
   console.log(
-    `HTTP, MCP stdio and Python agree on ${requests.length} cases for ${cases.some((c) => c.mode) ? "repository search including hybrid mode" : "source selection and retrieval"}.`,
+    `HTTP, MCP stdio and Python agree on ${requests.length} ${requests.length === 1 ? "case" : "cases"} for ${cases.some((c) => c.mode) ? "repository search including hybrid mode" : "source selection and retrieval"}.`,
   );
 }

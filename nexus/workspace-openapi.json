@@ -1,0 +1,1602 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Raggard local connected workspace",
+    "version": "1.4.0",
+    "description": "Single-operator evaluation on http://127.0.0.1 at the launcher port. Exact Host and same Origin required. POST application/json only, 4096 bytes maximum. No agent Authorization header. Pairing expires after 900 seconds. Later requests require the matching cookie and in-memory CSRF value."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/workspace/session": {
+      "post": {
+        "summary": "Exchange a single-use terminal code for a 15-minute browser session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["code"],
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Random per-process rg_<nonce> cookie. Secure, HttpOnly, SameSite=Strict, Path=/workspace/. Close sets Max-Age=0.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["csrf", "expiresIn"],
+                  "properties": {
+                    "csrf": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{32}$"
+                    },
+                    "expiresIn": {
+                      "type": "integer",
+                      "const": 900
+                    },
+                    "sources": {
+                      "type": "boolean",
+                      "const": true,
+                      "description": "Present only with a local source grant. Enables preview, batch, progress, cancel and withdraw."
+                    },
+                    "generator": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "endpoint",
+                        "sha256",
+                        "contextTokens",
+                        "outputTokens",
+                        "prompt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "const": "qwen2.5-0.5b-instruct-q4_k_m"
+                        },
+                        "endpoint": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^http://127[.]0[.]0[.]1:[1-9][0-9]{3,4}$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "const": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+                        },
+                        "contextTokens": {
+                          "type": "integer",
+                          "const": 2048
+                        },
+                        "outputTokens": {
+                          "type": "integer",
+                          "const": 32
+                        },
+                        "prompt": {
+                          "type": "string",
+                          "const": "What color is the sky on a clear day? Reply with one word."
+                        }
+                      },
+                      "description": "Only present when the operator enables a local generator. Search only is the initial selection. No credentials, project text, model transfers outside the device or paid calls."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/workspace/search": {
+      "post": {
+        "summary": "Search the server-approved snapshot",
+        "description": "Keyword search is the default. For source grants the operator may enable local vector or hybrid ranking at startup. This selection also applies to chat retrieval. Requests cannot change it.",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["query"],
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "description": "Plain search terms, up to 500 UTF-16 code units."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["evidence"],
+                  "properties": {
+                    "evidence": {
+                      "type": "array",
+                      "maxItems": 3,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["id", "text", "line", "commit"],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{32}$"
+                          },
+                          "text": {
+                            "type": "string"
+                          },
+                          "line": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "commit": {
+                            "type": "string",
+                            "pattern": "^[a-f0-9]{40}([a-f0-9]{24})?$",
+                            "description": "Full pinned Git commit or SHA-256 folder snapshot version."
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": ["git", "folder"]
+                          },
+                          "rootLabel": {
+                            "type": "string",
+                            "description": "Numbered local root label in source mode."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        }
+      }
+    },
+    "/workspace/citation": {
+      "post": {
+        "summary": "Recheck a match from the most recent search",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id"],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "text",
+                    "line",
+                    "commit",
+                    "path",
+                    "start_byte",
+                    "end_byte",
+                    "source_sha256"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{32}$"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "commit": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{40}([a-f0-9]{24})?$",
+                      "description": "Full pinned Git commit or SHA-256 folder snapshot version."
+                    },
+                    "path": {
+                      "type": "string",
+                      "description": "Path relative to the approved root."
+                    },
+                    "start_byte": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "end_byte": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Exclusive UTF-8 byte offset."
+                    },
+                    "source_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": ["git", "folder"]
+                    },
+                    "rootLabel": {
+                      "type": "string",
+                      "description": "Numbered local root label in source mode."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        }
+      }
+    },
+    "/workspace/close": {
+      "post": {
+        "summary": "Revoke the session and cancel active work",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Set-Cookie": {
+                "description": "Random per-process rg_<nonce> cookie. Secure, HttpOnly, SameSite=Strict, Path=/workspace/. Close sets Max-Age=0.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/workspace/preview": {
+      "post": {
+        "summary": "Scan the approved roots and invalidate changed files without publishing a new index",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceState"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Requires a source grant. Roots and commits are supplied only by the local operator."
+      }
+    },
+    "/workspace/batch": {
+      "post": {
+        "summary": "Confirm this revision and process up to 128 files. Repeat until queued is zero",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["revision"],
+                "properties": {
+                  "revision": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceState"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Requires a source grant. Roots and commits are supplied only by the local operator."
+      }
+    },
+    "/workspace/progress": {
+      "post": {
+        "summary": "Read pending or active source counts and file metadata",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceState"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Requires a source grant. Roots and commits are supplied only by the local operator."
+      }
+    },
+    "/workspace/cancel": {
+      "post": {
+        "summary": "Stop current work and discard unpublished indexing",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceState"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Requires a source grant. Roots and commits are supplied only by the local operator."
+      }
+    },
+    "/workspace/withdraw": {
+      "post": {
+        "summary": "Revoke a file for the session and invalidate pending work and citations",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id"],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceState"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Requires a source grant. Roots and commits are supplied only by the local operator."
+      }
+    },
+    "/workspace/model": {
+      "post": {
+        "summary": "Select a local model or disconnect",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["model", "version"],
+                "properties": {
+                  "model": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "const": "qwen2.5-0.5b-instruct-q4_k_m"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          }
+        },
+        "description": "Requires an operator-configured generator. Increment version on each change. A null selection restores search only. Every change aborts the pending model test."
+      }
+    },
+    "/workspace/model/test": {
+      "post": {
+        "summary": "Test the current model using the fixed synthetic prompt",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["version"],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["text"],
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1024
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "504": {
+            "$ref": "#/components/responses/Error504"
+          }
+        },
+        "description": "Requires an operator-configured generator. Use the current selection version. No automatic retries. Search remains available."
+      }
+    },
+    "/workspace/chat/preview": {
+      "post": {
+        "summary": "Prepare a one-use turn without contacting the model",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["version", "question", "files"],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "description": "One active file, or an explicitly selected Git file and folder file in either order. A pair requires one matching excerpt per file in the same budget. Duplicate, inactive and same-kind pairs return 409.",
+                    "uniqueItems": true,
+                    "minItems": 1,
+                    "maxItems": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatPreview"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Requires a source grant, active index and current local model selection. Refresh, model change or withdrawal invalidates the preview."
+      }
+    },
+    "/workspace/chat/ask": {
+      "post": {
+        "summary": "Send the reviewed messages once. Offline and unsupported replies retain the preview excerpts for search",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["turn"],
+                "properties": {
+                  "turn": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatAnswer"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Requires a source grant, active index and current local model selection. Refresh, model change or withdrawal invalidates the preview."
+      }
+    },
+    "/workspace/chat/citation": {
+      "post": {
+        "summary": "Recheck one current turn excerpt and its byte range",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["turn", "id"],
+                "properties": {
+                  "turn": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{32}$"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[123]$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatCitation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Requires a source grant, active index and current local model selection. Refresh, model change or withdrawal invalidates the preview."
+      }
+    },
+    "/workspace/chat/stop": {
+      "post": {
+        "summary": "Cancel this turn without changing a newer one",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["turn"],
+                "properties": {
+                  "turn": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{32}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          }
+        },
+        "description": "Requires a source grant, active index and current local model selection. Refresh, model change or withdrawal invalidates the preview."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "csrf": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Workspace-CSRF"
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "Invalid JSON, size, selection or keywords",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "Request refused."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "Request denied, grant withdrawn or session unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "Request refused."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "Lookup busy or unavailable, or the generator did not return a valid response for the pinned model.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "Request refused."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "Stale or missing model, turn or evidence, pending request or changed grant. Review and preview again.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "Request refused."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Error504": {
+        "description": "Local test exceeded eight seconds. Check the runtime and retry explicitly.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error"],
+              "properties": {
+                "error": {
+                  "type": "string",
+                  "const": "Request refused."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "SourceState": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "active",
+          "roots",
+          "files",
+          "skipped",
+          "bytes",
+          "queued",
+          "indexed",
+          "reused",
+          "failed"
+        ],
+        "properties": {
+          "revision": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{64})?$",
+            "description": "Pending or published snapshot digest, empty before preview."
+          },
+          "active": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{64})?$",
+            "description": "Last published revision with remaining searchable files, empty when unavailable. Revocation can narrow it immediately."
+          },
+          "roots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "kind", "version"],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": ["git", "folder"]
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{40}([a-f0-9]{24})?$",
+                  "description": "Full pinned Git commit or SHA-256 folder snapshot version."
+                }
+              }
+            },
+            "maxItems": 2
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "path", "root", "bytes"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "path": {
+                  "type": "string"
+                },
+                "root": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Zero-based index into roots."
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "maxItems": 4096
+          },
+          "skipped": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Omitted counts by safe reason. No excluded paths."
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "queued": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "indexed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reused": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Included in indexed."
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "ChatExcerpt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "line",
+          "commit",
+          "path",
+          "kind",
+          "rootLabel"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[123]$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}([a-f0-9]{24})?$",
+            "description": "Full pinned Git commit or SHA-256 folder snapshot version."
+          },
+          "path": {
+            "type": "string",
+            "description": "Path relative to the approved root."
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["git", "folder"]
+          },
+          "rootLabel": {
+            "type": "string",
+            "description": "Numbered local root label in source mode."
+          }
+        }
+      },
+      "ChatPreview": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["turn", "evidence", "omitted", "status"],
+            "properties": {
+              "turn": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ChatExcerpt"
+                },
+                "minItems": 0,
+                "maxItems": 3
+              },
+              "omitted": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[123]$"
+                },
+                "minItems": 0,
+                "maxItems": 3
+              },
+              "status": {
+                "type": "string",
+                "enum": ["empty", "blocked"]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "turn",
+              "evidence",
+              "omitted",
+              "status",
+              "input",
+              "reserve",
+              "available",
+              "percent",
+              "request"
+            ],
+            "properties": {
+              "turn": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ChatExcerpt"
+                },
+                "minItems": 0,
+                "maxItems": 3
+              },
+              "omitted": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[123]$"
+                },
+                "minItems": 0,
+                "maxItems": 3
+              },
+              "status": {
+                "type": "string",
+                "enum": ["ready"]
+              },
+              "input": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reserve": {
+                "type": "integer",
+                "const": 32
+              },
+              "available": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "percent": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "request": {
+                "type": "string",
+                "description": "Exact serialized message array. Input is an upper bound including ChatML framing."
+              }
+            }
+          }
+        ]
+      },
+      "ChatAnswer": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "answer", "citations", "usage"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["answered", "unsupported", "offline"]
+          },
+          "answer": {
+            "type": "string",
+            "description": "Supported answers quote a single passage or both selected passages in order, separated by a newline. Other results have an empty answer."
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[123]$"
+            },
+            "minItems": 0,
+            "maxItems": 3
+          },
+          "usage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["input", "output", "total"],
+            "properties": {
+              "input": {
+                "type": ["integer", "null"],
+                "minimum": 0
+              },
+              "output": {
+                "type": ["integer", "null"],
+                "minimum": 0
+              },
+              "total": {
+                "type": ["integer", "null"],
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "ChatCitation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text",
+          "line",
+          "commit",
+          "path",
+          "start_byte",
+          "end_byte",
+          "source_sha256",
+          "kind",
+          "rootLabel"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[123]$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}([a-f0-9]{24})?$",
+            "description": "Full pinned Git commit or SHA-256 folder snapshot version."
+          },
+          "path": {
+            "type": "string",
+            "description": "Path relative to the approved root."
+          },
+          "start_byte": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_byte": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Exclusive UTF-8 byte offset."
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["git", "folder"]
+          },
+          "rootLabel": {
+            "type": "string",
+            "description": "Numbered local root label in source mode."
+          }
+        }
+      }
+    }
+  }
+}

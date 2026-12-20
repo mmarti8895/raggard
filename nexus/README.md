@@ -1,8 +1,144 @@
 # Raggard Nexus
 
+## Offline generator check
+
+Use a trusted single-user machine. The optional generator is a local process with no API key. Keep its listener isolated from other users and untrusted browser pages. The ordinary launcher assumes you manage that isolation. Only the test below creates a separate network namespace. The app never downloads weights.
+
+For the tested Linux x64 setup, use Ubuntu 24.04 and a new private directory. Read the [artifact list](../openspec/changes/archive/2026-12-20-nexus-cw-models/evidence/runtime.json). Download the four listed files there from their pinned URLs. Check all four file sizes and SHA-256 values before extracting. The following PowerShell commands run from this repository and create a new staging folder.
+
+```powershell
+$assets = Get-Content -Raw openspec/changes/archive/2026-12-20-nexus-cw-models/evidence/runtime.json | ConvertFrom-Json
+$stage = New-Item -ItemType Directory -Path (Join-Path $HOME ("rg-model-" + [guid]::NewGuid()))
+foreach ($asset in $assets.artifacts) {
+    $out = Join-Path $stage.FullName $asset.name
+    Invoke-WebRequest $asset.url -OutFile $out -TimeoutSec 300 -ErrorAction Stop
+    if ((Get-Item $out).Length -ne $asset.bytes -or (Get-FileHash $out).Hash -ne $asset.sha256) {
+        throw "Unexpected artifact. Stop setup."
+    }
+}
+wsl.exe -d Ubuntu-24.04 -- wslpath -a $stage.FullName
+```
+
+In Ubuntu, replace the first path with the printed staging path. This extracts the required OpenMP library locally. Nothing is installed. For a manual session, run as a regular user on the same host as Node, or use a WSL environment with working localhost forwarding.
+
+```sh
+set -eu
+src=/mnt/c/path/to/staging
+runtime=$(mktemp -d)
+cd "$runtime"
+tar -xzf "$src/llama-b13368-bin-ubuntu-x64.tar.gz" --no-same-owner
+for pkg in libgomp1 gcc-14-base; do
+  dpkg-deb -x "$src/${pkg}_14.2.0-4ubuntu2~24.04.2_amd64.deb" lib
+done
+cp "$src/qwen2.5-0.5b-instruct-q4_k_m.gguf" model.gguf
+digest=74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db
+echo "$digest  model.gguf" | sha256sum -c -
+echo "$runtime"
+LD_LIBRARY_PATH="$runtime/lib/usr/lib/x86_64-linux-gnu" \
+  ./llama-b13368/llama-server --offline --no-webui --no-cache-prompt \
+  --host 127.0.0.1 --port 18181 -m model.gguf -c 2048 -np 1 -t 4 \
+  --alias "qwen2.5-0.5b-instruct-q4_k_m-$digest"
+```
+
+In a second terminal follow the [workspace steps](../README.md#test-a-local-chat-model). The server accepts only a decimal port from 1024 to 65535. It checks the alias and 2,048-token context before sending a fixed question with a 32-token reply cap. An unavailable reply can mean the runtime is stopped, the pin differs or the context is wrong. Verify the command and explicitly retry. No redirect or provider fallback is allowed. A matching alias does not prove file integrity.
+
+To reproduce the [automated check](../openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md), stop the manual server. Use the printed Linux runtime path. For a fresh directory containing only these public artifacts, run `chmod 755 "$runtime"` in Ubuntu so the unprivileged test process can traverse it. On the tested disposable WSL host the default user could create network namespaces. The test runs the model as UID 65534 with only loopback. Use an isolated fixture directory containing only the checked public files. Install Chromium as described in [Verify](#verify).
+
+```powershell
+Set-Location nexus
+$env:RAGGARD_TEST_RUNTIME = '/tmp/replace-with-the-runtime-directory'
+node tests/models-browser.mjs
+```
+
+The test closes the relay and server. The extracted and staged files remain operator-owned. Remove them when no longer needed.
+
+## Check database access with synthetic files
+
+On the [prepared lab host](../docs/phase0/local-storage/README.md), follow the [database journey](../openspec/changes/rg-p0-local/journey.md) to run the scripted browser against disposable PostgreSQL and offline Qwen. Run `node tests/journey-browser.mjs --database --quick` here after configuring the two local models. This test rejects manual mode. A source conflict clears both the current chat disclosure and search excerpts. Review the sources again before retrying.
+
+## First session with two sources
+
+This exercise runs the connected workspace and a real offline generator against two temporary sources. It needs Windows, Ubuntu 24.04 in WSL with the isolation support described above, Node 24+, Git, the [locked dependencies and Chromium](#verify), and the [verified CPU runtime](#offline-generator-check). Close any manual model server first. Use a private PowerShell terminal from the project root. Replace the example runtime path with the Linux directory printed during setup.
+
+```powershell
+Set-Location nexus
+$env:RAGGARD_TEST_RUNTIME = '/tmp/replace-with-the-runtime-directory'
+node tests/journey-browser.mjs --manual
+```
+
+1. Open the printed loopback address in Chromium. Enter the one-time code in that tab. Keep the terminal open. The demo has two minutes before automatic teardown.
+2. Select **Preview sources**. Review the pinned Git checkout and refreshable notes folder, then **Index files**. In **Settings · Models** select local Qwen.
+3. Under **Ask about your files**, choose **1. checkout / z/README.md** and add **2. notes / README.md**. Enter “When did Gitlast and Orchid ship?” Choose **Preview**. Check both lines, the reserve and the remaining space. Expand **Review the exact request** before sending.
+4. Choose **Ask**. Open each citation. Compare its line, file and version to the sources. Follow up with “Can you quote both shipping dates?” Preview again to check which history goes to Qwen. Ask again.
+5. Press Enter in the terminal to stop Qwen. Preview and ask again. Check the search extracts. Under **Review files**, withdraw the notes README. Select only the Git README and ask “When did Gitlast ship?” Use **Retry** and check that the new request contains only Git evidence. Try **Search approved files** for Gitlast and check the citation.
+6. Select **Close session**. Press Enter again in the terminal. The demo removes the temporary files. The verified runtime stays available.
+
+For an automated repeat, omit `--manual`. The [test fixture](tests/journey-fixture.mjs) also exposes `withJourney(async ({origin, code, offline}) => { ... })` for an independent browser driver. From nexus, run the driver with `node driver.mjs` or `node -`. Avoid `--input-type=module` because file workers inherit the option and indexing fails. The callback receives a private one-use pairing code. Call `await offline()` to stop generation and return from the callback to clean up. Keep pairing values out of logs and screenshots.
+
+## Choose how the workspace searches
+
+The connected [source grant](#source-grants) workspace starts in **keyword** mode. Search and chat use the same method. You can choose another method at launch on a trusted machine. The browser cannot switch methods or choose new roots.
+
+| RAGGARD_RETRIEVAL | When to use it |
+| --- | --- |
+| `lexical` (default) | Match words like a class name or project code. No embedding model is loaded. |
+| `hybrid` | Combine keyword matches and local similarity. If a question produces no usable vector, keyword matches still count. |
+| `vector` | Find similar meanings even with different words. For example, try `automobile` to find `Car.`. There is no keyword fallback. |
+
+From the repository root, prepare the [approved grant](../README.md#search-a-folder-or-a-whole-git-checkout) as `$grant` and install the locked packages. The setup command downloads and verifies the pinned [Potion model](../docs/adr/0012-nexus-local-embeddings.md) once. Search itself runs offline.
+
+```powershell
+node nexus/setup-model.mjs
+if ($LASTEXITCODE -ne 0) { throw "Check local model setup." }
+$env:RAGGARD_RETRIEVAL = 'hybrid'
+try { node nexus/connect.mjs $grant } finally { Remove-Item Env:RAGGARD_RETRIEVAL }
+```
+
+Check the description under **Local search**, then preview and approve indexing. The workspace embeds eligible passages only when you index. All vectors stay in the session index. Each uses the first 4,096 UTF-16 units of the passage. Similarity must reach 0.50 to count. Short questions may miss relevant excerpts. Check each citation. The [local chat generator](#offline-generator-check) is optional and separate.
+
+If setup or a search fails, check the model files and approved sources. Vectors share the 16 MiB index limit with keyword counts. Narrow the grant or restart without the variable to return to keyword search. The prebuilt Git catalog launcher only accepts keyword mode. Agent calls retain their separate [indexed Git options](#local-hybrid-search).
+
+## Local chat
+
+Try the [README example](../README.md#ask-about-a-readme) with a fresh grant. An offline tab never transfers its imports. The connected session needs an indexed file and a selected local model. You may add a second file of the opposite kind. A pair contributes one matching passage from each file in selection order. If either match is missing or the pair exceeds the budget, try a more specific question or select just one file. The connection test sends only its fixed question. **Ask** sends the reviewed excerpts, your question and at most the last supported question and answer for that selection. Selecting another file for preview or changing models clears that history. The workspace keeps it only in memory.
+
+- **Preview** shows the lines and the exact messages. It counts UTF-8 bytes including message framing as a conservative upper bound for this model. The meter includes the 32-token reply allowance out of 2,048 tokens. Actual usage appears separately after each attempt. Unknown usage is never counted as zero.
+- **Ask** uses a preview once. The model has eight seconds to respond. A supported answer must match one excerpt for a single file or both excerpts for a pair. A shortened answer, even a correct date on its own, falls back to search. Asking for an exact quote can help. Check the citation yourself because the model can pick an irrelevant line. Try more specific keywords for empty results or a shorter question if over budget.
+- **Stop** ignores late output. **Retry** makes a new preview for explicit confirmation. If the runtime is unavailable, check the destination and restart the pinned server before retrying. File search works separately. After withdrawal or a revision change, review and index again. Close the session to discard its working state.
+
+See the [workspace API](workspace-openapi.json) and [live evidence](../openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md). Run `node tests/chat-browser.mjs` from nexus with the same isolated test environment as the generator check. The test uses temporary files and stops its servers.
+
+## Source grants
+
+The [PowerShell example](../README.md#search-a-folder-or-a-whole-git-checkout) uses `node nexus/connect.mjs <grant.json>`. Use a trusted single-user machine and a private, unlogged terminal. Store the UTF-8 JSON grant outside the sources. The server accepts one or two non-overlapping absolute local directories. Each entry has exactly `kind` and `root`, plus a full lowercase 40- or 64-digit commit for Git. This Unix example grants two reviewed directories.
+
+```json
+{"roots":[{"kind":"folder","root":"/home/operator/notes"},{"kind":"folder","root":"/home/operator/manuals"}]}
+```
+
+- **Preview** reads the approved trees and shows eligible relative paths, bytes and counts by exclusion reason. It applies nested `.gitignore` rules and skips links, generated paths, hidden files, unreadable items, binaries and content matching private-data patterns. Review sensitive content yourself. Filters can miss secrets. Use only reviewed UTF-8 Markdown, text, JavaScript (.js, .mjs, .cjs) and Python files.
+- **Index files** checks the preview again in batches of 128. A complete revision replaces the prior index in memory. Search ranks sections across batches and verifies the winning sources before delivery. The folder version identifies the eligible snapshot. A Git commit ignores working-tree changes. Restart with a new pin to read a different commit.
+- **Refresh preview** removes access to files found changed or gone. **Cancel** discards the draft. The old revision can still search remaining unchanged files. **Withdraw** immediately drops a file and invalidates citations for the session. Close or stop the process to revoke the whole grant. Replacing the grant or root ends access on the next check. Previously delivered text cannot be recalled.
+- **Retry preview** after an interrupted batch or a file change. If indexing stays incomplete, narrow the roots. Each root allows 2,048 entries (including directories for folders), 8 MiB of candidates and ignore rules, and 100,000 UTF-16 units per file. Preview and individual batches have nine seconds each. The serialized index is capped at 16 MiB per revision. Process memory also includes working data and any active revision. Search has five seconds, 500 query units, up to three excerpts and 100,000 units of winning files combined. A file with over 1,000 passages can be searched in sections.
+- The [same local API](workspace-openapi.json) and session rules below apply. Pairing and the session each expire after 15 minutes. The grant remains on disk until removed. No keyword sidecar is required for this mode.
+
+From `nexus`, run `node tests/sources-browser.mjs --timings` with Playwright Chromium to reproduce [the live review](../openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md). It uses a disposable checkout and folder, a file lock on Windows or mode bits on Unix (run unprivileged), and writes captures to `screenshots/sources`.
+
+## Connected workspace
+
+Follow the [PowerShell walkthrough](../README.md#search-a-git-snapshot-in-the-browser) or run `node nexus/connect.mjs <catalog>` with one reviewed, indexed Git snapshot. Use a trusted single-user machine, an interactive terminal without logging and a private local directory. Never paste an agent token. The static UI and agent service keep their own launch commands.
+
+Before listening, the launcher checks up to 128 files and rejects the whole grant if a path is excluded or a file would require masking. This preserves exact byte offsets. The built-in patterns miss some sensitive data. Review source files yourself. For a startup failure check the pin, index and Git availability, narrow the selection, exclude sensitive files and create a fresh grant. The launch check has a 60-second Git budget.
+
+The [browser API](workspace-openapi.json) takes one keyword search at a time, with a 4 KiB body, 500-character question and up to three excerpts. Only the latest search's citations can be checked. A check runs the query again. Stop cancels a pending lookup. Retry after an interruption. Each lookup has five seconds including the engine's four-second Git budget. A slow or unavailable index can cause an unavailable response.
+
+To withdraw permission stop the process or withdraw its catalog. The server checks the original catalog at request time and before release. An observed withdrawal ends the session. Already delivered text cannot be recalled. Close the page and stop the server when finished. Reloading loses the in-memory session protection and requires restarting the launcher. A new process generates a new code and port. Keep both catalog files private.
+
+Run `node nexus/tests/bridge-browser.mjs` from the repository root after installing Chromium per [Verify](#verify). It checks a pinned architecture document, expiry, withdrawal and cancellation in a temporary workspace. Screenshots go under the working directory's `screenshots/bridge`. Run from `nexus` with `node tests/bridge-browser.mjs` to use the ignored screenshots folder.
+
 ## Local agent evaluation
 
-Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. Set `PYTHON` to a trusted Python executable path if needed. Follow [Verify](#verify) to install the locked dependencies and run the three-interface parity check.
+Use Node.js 24+ and a trusted local directory of non-sensitive UTF-8 files. Python examples use Python 3.10+ and its standard library. File-only queries need no Git installation. Git lookups, unit tests and the parity check require a local Git executable with `--no-lazy-fetch` support. Set `PYTHON` to a trusted Python executable path if needed. Follow [Verify](#verify) to install the locked dependencies and compare HTTP, MCP and Python. The parity script checks Git and mixed-source queries against Chromium. Include `--semantic` with the verified local embedding model for vector and hybrid coverage. Chat and navigation are outside the browser comparison.
 
 The operator selects files in [example.json](example.json). Copy it for your own tests. Paths resolve relative to the catalog. The principal labels one local operator. Every client of that process can read every listed file. Use a separate catalog and process for each scope. Keep the catalog and source directory under your control. Use IDs of 1–64 ASCII letters, digits, underscores or hyphens. Clients select IDs or explicitly request keyword search over an indexed Git catalog.
 
@@ -40,6 +176,28 @@ Set-Location ..
 ```
 
 For a foreground server run `node http.mjs example.json 8767` from `nexus` with the token set. Use the same port in the HTTP URL and Python's `port=` argument. The server requires a bearer token of 32–128 URL-safe letters, digits, underscores or hyphens, an explicit IPv4 loopback host and port, and no Origin header. See the [OpenAPI contract](openapi.json). Python raises `NexusError` with a numeric `status` on failure. MCP uses tool errors for rejected queries.
+
+### Search files together
+
+Use a separate agent catalog. For a mixed selection, copy a reviewed Git entry from the [pinned catalog](example-git.json) into your own catalog and add an explicit local file. In this example `code` is that Git entry and `notes` is a path such as `notes/plan.md` relative to the catalog. Resolve the Git repository relative to the new catalog too. Each granted file is readable by every client of the process. Grant only files you have reviewed. A browser session, its exclusions and its withdrawals never change the agent catalog.
+
+Use the HTTP launch steps above with your catalog in place of `example.json`. For meaning-based search, [stage the pinned model](../README.md#search-by-meaning) first. In the launch shell set `$env:RAGGARD_AGENT_SEMANTIC = '1'` **before** starting the server. For MCP, pass the same setting to the stdio process. Keep it unset for keyword-only mixed retrieval. This setting is independent of the browser search setting.
+
+From `nexus`, while the loopback server is running, use the same request for all four interfaces.
+
+~~~powershell
+$body = '{"query":"release schedule","source_ids":["code","notes"],"retrieval":"hybrid"}'
+$body | python -B nexus_eval.py query --port 8767
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8767/eval/v1/query -Headers $headers -ContentType application/json -Body $body
+python -B -c "from nexus_eval import query; print(query('release schedule', ['code','notes'], retrieval='hybrid')['answer'])"
+~~~
+
+For MCP call `context_query` with that JSON object. For the CLI pipe one UTF-8 JSON object up to 16 KiB and close standard input. Only the environment supplies the HTTP token. Exit codes are 0 for a result including no matches, 2 for invalid input, 3 for denied or hidden sources and 4 for an unavailable service. Errors use standard error.
+
+- `lexical` matches keywords. `vector` uses local similarity alone. `hybrid` combines both and reports the lexical route with a warning when a query has no usable embedding. An unavailable model returns HTTP 503. Check the route and citations before using a result.
+- Select 1–20 unique IDs, up to 100,000 UTF-16 units and 1,000 passages combined. The agent builds temporary sections only for the selection and checks the files and catalog again before returning up to three distinct excerpts. The four-second deadline is checked before release. Synchronous computation may continue until that check.
+- For exact matching or code navigation omit `retrieval`. Do not combine it with `scope`, `mode` or `navigation`. The existing indexed repository mode remains separate.
+- To withdraw access, remove the entry from the agent catalog. Existing processes refuse changed catalogs. Restart each with the narrower file list. Clear the semantic setting with `Remove-Item Env:RAGGARD_AGENT_SEMANTIC` if set. Stop the HTTP process and clear the token as shown above.
 
 ### Create a catalog from a repository
 
@@ -285,12 +443,12 @@ Run from the repository root. The lockfile pins Acorn, the local tokenizer and t
 npm --prefix nexus ci --ignore-scripts --no-audit --no-fund
 npm --prefix nexus test
 npm --prefix nexus run lint
-npm --prefix nexus run parity
 cd nexus
+npx playwright install chromium --only-shell
+npm run parity
 python -m pip install --user "coverage==7.16.2"
 python -m coverage run --branch -m unittest discover -s tests -p "test_*.py"
 python -m coverage report --include="*nexus_eval.py,*python_symbols.py" --fail-under=100
-npx playwright install chromium --only-shell
 npm run browser
 ```
 
@@ -302,4 +460,4 @@ Repeat the browser install after a Playwright version change. An older cached Ch
 
 The Nexus theme in [app.css](app.css) defines canvas and panel surfaces (`--bg`, `--panel`), boundaries (`--line`), text hierarchy (`--text`, `--muted`), interaction colors (`--accent`, `--soft`, `--hover`) and elevation (`--shadow`). Use 12px secondary labels, 14px controls, 16px reading text and 4px spacing increments. Use native buttons and labeled inputs. Keep text alternatives on icon actions. Keep the inspector beside the canvas on wide screens and below it or in a drawer on narrow screens. The theme respects reduced motion. Keep client text escaped or assign it to textContent.
 
-See the [execution record](../openspec/changes/nexus-workspace/verification.md) and [production work queue](../openspec/changes/rg-p0-deps/execution.md).
+See the [execution record](../openspec/changes/archive/2026-12-19-nexus-workspace/verification.md) and [production work queue](../openspec/changes/rg-p0-deps/execution.md).

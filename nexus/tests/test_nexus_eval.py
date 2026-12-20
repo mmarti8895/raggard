@@ -1,12 +1,17 @@
 """Contract checks for the local Nexus Python adapter."""
 
+import io
 import json
 import os
+import runpy
+import sys
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from http.client import BadStatusLine
+from pathlib import Path
 from unittest.mock import patch
 
-from nexus_eval import NexusError, query
+from nexus_eval import NexusError, main, query
 
 TOKEN = "synthetic-nexus-token_" * 2
 MAX_RESPONSE = 4 * 1024 * 1024
@@ -23,6 +28,118 @@ class QueryTests(unittest.TestCase):
         self.client = self.connection.return_value
         self.response = self.client.getresponse.return_value
         self.response.status = 200
+
+    def invoke(self, raw: bytes, status: int, *args: str) -> str:
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            self.assertEqual(
+                main(list(args or ("query", "--port", "8877")), io.BytesIO(raw)), status
+            )
+        self.assertNotIn(TOKEN, stderr.getvalue())
+        self.assertNotIn("private", stderr.getvalue())
+        self.assertEqual(bool(stderr.getvalue()), status != 0)
+        self.assertEqual(bool(stdout.getvalue()), status == 0)
+        return stdout.getvalue()
+
+    def test_cli_mixed(self) -> None:
+        expected = {"answer": "Café", "evidence": [{"id": "1"}]}
+        self.response.read.return_value = json.dumps(expected).encode()
+        for method in ("lexical", "vector", "hybrid"):
+            request = {
+                "query": "Café",
+                "source_ids": ["repo", "docs"],
+                "retrieval": method,
+            }
+            out = self.invoke(
+                json.dumps(request, ensure_ascii=False).encode().ljust(16384), 0
+            )
+            self.assertEqual(json.loads(out), expected)
+            self.assertEqual(
+                json.loads(self.client.request.call_args.kwargs["body"]), request
+            )
+            self.assertEqual(self.connection.call_args.args, ("127.0.0.1", 8877))
+
+    def test_cli_invalid(self) -> None:
+        base = {"query": "q", "source_ids": ["a"]}
+        for args in (
+            ("query",),
+            ("query", "--port", "65536"),
+            ("query", "--port", "0"),
+            ("query", "--port", "private"),
+            ("other", "--port", "80"),
+        ):
+            self.invoke(json.dumps(base).encode(), 2, *args)
+        for extra in (
+            {"port": 80},
+            {"bearer": TOKEN},
+            {"token": TOKEN},
+            {"scope": None},
+            {"source_ids": ["a", "a"]},
+            {"query": " "},
+            {"query": "\ud800"},
+            {"query": "🌍" * 251},
+            {"retrieval": "unknown"},
+            {"retrieval": "vector", "navigation": "call"},
+            {"retrieval": "vector", "mode": "hybrid"},
+            {"retrieval": True},
+        ):
+            self.invoke(json.dumps(base | extra).encode(), 2)
+        for raw in (
+            b"\xff",
+            b"[]",
+            b"{}",
+            b"[" * 1400 + b"]" * 1400,
+            b"{",
+            b'{"query":"private","query":"b","source_ids":["a"]}',
+            b'{"query":"a","scope":"repository","retrieval":"vector"}',
+            json.dumps(base).encode().ljust(16385),
+        ):
+            self.invoke(raw, 2)
+        self.connection.assert_not_called()
+
+    def test_cli_errors(self) -> None:
+        request = b'{"query":"private","source_ids":["a"]}'
+        for code, status in ((401, 3), (403, 3), (404, 3), (422, 2), (503, 4)):
+            self.response.status = code
+            self.invoke(request, status)
+        self.client.getresponse.side_effect = TimeoutError(TOKEN)
+        self.invoke(request, 4)
+        del os.environ["NEXUS_EVAL_TOKEN"]
+        self.invoke(request, 3)
+
+    def test_bounded_read(self) -> None:
+        stream = io.BytesIO(b" " * 65536)
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(main(["query", "--port", "8767"], stream), 2)
+        self.assertEqual(stream.tell(), 16385)
+        self.connection.assert_not_called()
+
+    def test_io_failure_and_invalid_server_data(self) -> None:
+        with (
+            patch.object(io, "BytesIO", autospec=True) as stream,
+            redirect_stderr(io.StringIO()) as errors,
+        ):
+            stream.return_value.read.side_effect = OSError(TOKEN)
+            self.assertEqual(main(["query", "--port", "8767"], stream.return_value), 4)
+            self.assertNotIn(TOKEN, errors.getvalue())
+        for invalid in (b'{"private":NaN}', b'{"private":1,"private":2}'):
+            self.response.read.return_value = invalid
+            self.invoke(b'{"query":"q","source_ids":["a"]}', 4)
+        del os.environ["NEXUS_EVAL_TOKEN"]
+        self.invoke(b'{"query":"q"}', 2)
+
+    def test_entrypoint(self) -> None:
+        with (
+            patch.object(sys, "argv", ["nexus_eval.py"]),
+            patch.object(sys, "stdin", io.TextIOWrapper(io.BytesIO())),
+            redirect_stderr(io.StringIO()),
+            self.assertRaises(SystemExit) as exit_code,
+        ):
+            runpy.run_path(
+                str(Path(__file__).resolve().parents[1] / "nexus_eval.py"),
+                run_name="__main__",
+            )
+        self.assertEqual(exit_code.exception.code, 2)
 
     def test_exact_request_and_result(self) -> None:
         result = {"status": "complete", "answer": "Café", "evidence": [{"line": 2}]}

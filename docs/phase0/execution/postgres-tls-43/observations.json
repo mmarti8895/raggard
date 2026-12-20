@@ -1,0 +1,71 @@
+{
+  "admin": [
+    "160016",
+    "127.0.0.1",
+    "off",
+    "/tmp/tls43/data",
+    "raggard"
+  ],
+  "fixture_sha256": "fcc1e55617ad25532fc9ab5e7978c41d2c4096019a4209f43f41d70c38c0e075",
+  "harness_sha256": "6f59f1f2963340832bcf811dfdbb70e396c81f361e211bdb775bed3f08abe8ec",
+  "hba_sha256": "07911638113f656b672d7e38cf99e9b24ebe86eef403c8028b609401cbfaf6f7",
+  "implementation": "python",
+  "libpq": 160016,
+  "libpq_sha256": "78f20132c3ce69cabb650274805295538f7896b46d646665a08b0bd3a95a59b7",
+  "namespace": {
+    "effective_capabilities": 0,
+    "gid": 989,
+    "interfaces": [
+      [
+        1,
+        "lo"
+      ]
+    ],
+    "uid": 999
+  },
+  "observations": {
+    "after": [
+      "160016",
+      "127.0.0.1",
+      "127.0.0.1",
+      "rg_reader",
+      "rg_reader",
+      false,
+      true,
+      "TLSv1.3",
+      "TLS_AES_256_GCM_SHA384",
+      256
+    ],
+    "before": [
+      "160016",
+      "127.0.0.1",
+      "127.0.0.1",
+      "rg_reader",
+      "rg_reader",
+      false,
+      true,
+      "TLSv1.3",
+      "TLS_AES_256_GCM_SHA384",
+      256
+    ],
+    "denied": [
+      "missing_password",
+      "hostname",
+      "issuer",
+      "plaintext"
+    ]
+  },
+  "openssl_sha256": "30cc7c491903d6d8bca54406889c0334a167777397458214b5bd498c51b6fd97",
+  "packages": {
+    "psycopg": "3.3.9",
+    "psycopg-pool": "3.3.3"
+  },
+  "postgres_sha256": "05a387c8d24d74465ca6f25edc85a5ab2b60e71016d77084438d4de0df8fed5e",
+  "python": "3.12.3",
+  "shutdown": {
+    "pidfile_absent": true,
+    "process_absent": true,
+    "socket_absent": true
+  },
+  "started_utc": "2026-12-19T23:16:04.017374+00:00"
+}

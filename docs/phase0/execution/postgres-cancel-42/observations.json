@@ -1,0 +1,207 @@
+{
+  "started_utc": "2026-12-19T23:03:32.616863+00:00",
+  "identity": {
+    "implementation": "python",
+    "libpq": 160016,
+    "libpq_sha256": "78f20132c3ce69cabb650274805295538f7896b46d646665a08b0bd3a95a59b7",
+    "loaded_libpq": [
+      "/home/raggard/pg29/.local/postgresql-16.16/root/usr/lib/x86_64-linux-gnu/libpq.so.5.16"
+    ],
+    "packages": {
+      "psycopg": "3.3.9",
+      "psycopg-pool": "3.3.3"
+    },
+    "postgres_sha256": "05a387c8d24d74465ca6f25edc85a5ab2b60e71016d77084438d4de0df8fed5e",
+    "python": "3.12.3 (main, Jul 15 2026, 23:46:41) [GCC 13.3.0]",
+    "python_executable": "/usr/bin/python3.12",
+    "server": [
+      "160016",
+      null,
+      "raggard_eval"
+    ]
+  },
+  "script_sha256": "bbfe354dfb0f377bda05021ebe1c2f5e770671bcd4548d197d2b2f26187558de",
+  "bounds": {
+    "address_space_bytes": 1073741824,
+    "command_output_bytes_per_stream": 65536,
+    "cpu_seconds": 60,
+    "file_bytes": 268435456,
+    "live_cases_seconds": 45,
+    "lock_timeout_ms": 2000,
+    "max_connections": 8,
+    "nproc": 73,
+    "open_files": 256,
+    "stalled_child_seconds": {
+      "stalled-managed": 5,
+      "stalled-unclosed": 3
+    },
+    "statement_timeout_ms": 5000,
+    "user_threads_observed": 9
+  },
+  "shutdown": {
+    "owned_process_absent": true,
+    "pidfile_absent": true,
+    "postgres_socket_absent": true
+  },
+  "role_cases": [
+    [
+      3378,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ],
+    [
+      3378,
+      "rg_pool",
+      "rg_a",
+      true,
+      [
+        "alpha"
+      ]
+    ],
+    [
+      3378,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ],
+    [
+      3378,
+      "rg_pool",
+      "rg_b",
+      true,
+      [
+        "bravo"
+      ]
+    ],
+    [
+      3378,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ]
+  ],
+  "scoped_cancel": {
+    "active": [
+      3378,
+      "rg_pool",
+      "rg_a",
+      "2s"
+    ],
+    "after": [
+      3378,
+      "rg_pool",
+      "rg_pool",
+      true,
+      []
+    ],
+    "before": [
+      3378,
+      "rg_pool",
+      "rg_a",
+      true,
+      [
+        "alpha"
+      ]
+    ],
+    "blocker": 3379,
+    "cancelled": true,
+    "elapsed_us": 4708,
+    "sibling": [
+      3378,
+      "rg_pool",
+      "rg_b",
+      true,
+      [
+        "bravo"
+      ]
+    ],
+    "waiting": [
+      3378,
+      "active",
+      "Lock",
+      "relation",
+      [
+        3379
+      ],
+      true
+    ]
+  },
+  "status": "expected_observations",
+  "dependency_acceptance": "withheld",
+  "cases": [
+    {
+      "id": "prepared-valid-0",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "prepared-empty-0",
+      "expected": "behavior_failure",
+      "status": "behavior_failure"
+    },
+    {
+      "id": "prepared-empty-None",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "prepared-error-0",
+      "expected": "behavior_failure",
+      "status": "behavior_failure"
+    },
+    {
+      "id": "prepared-error-None",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "pool-cancel-waiting",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "pool-cancel-query",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "marker-reset-False-normal",
+      "expected": "behavior_failure",
+      "status": "behavior_failure"
+    },
+    {
+      "id": "marker-reset-True-normal",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "marker-reset-True-error",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "marker-reset-True-cancel",
+      "expected": "pass",
+      "status": "pass"
+    },
+    {
+      "id": "stalled-unclosed",
+      "expected": "behavior_failure",
+      "status": "behavior_failure"
+    },
+    {
+      "id": "stalled-managed",
+      "expected": "pass",
+      "status": "pass"
+    }
+  ],
+  "original_sha256": "35f0cf5029b96f54d3addc93303946e71033e7035e999da60a7fddc1d7284934",
+  "roles_sha256": "fae37a37de11367d949c9f3877a0f5e4a4f35a17819733d2ce5721b95d8916e2",
+  "caller_sha256": "aaa38a322112ded06ec6fab658994b0507d38708ed05320d3420775730aafb6d",
+  "fixture_sha256": "dd7351acb344eafe28f6e6a3a54af6e60ffa4480753e9dc736f57756d1135e0f",
+  "raw_sha256": "a40806208a40ad364882f727a93903ee9785f41ddfa8a67a93e56dafb2beb09f"
+}

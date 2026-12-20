@@ -1,6 +1,6 @@
 ## Execution rules
 
-Use the [Poteto execution guide](execution.md) for prerequisites, deliverables and verification by task ID. Preserve historical observations and the existing acceptance rules. The [runnable Nexus change](../nexus-workspace/tasks.md) has separate tests and grants no dependency approval.
+Use the [Poteto execution guide](execution.md) for prerequisites, deliverables and verification by task ID. Preserve historical observations and the existing acceptance rules. The [runnable Nexus change](../archive/2026-12-19-nexus-workspace/tasks.md) has separate tests and grants no dependency approval.
 
 Every item inherits CORE-009, CORE-011, CORE-012 and HUB-024. Record owned files, prerequisites, acceptance checks, exact commands, outcomes and independent review in repository evidence. Split newly discovered work into bounded tasks before implementation. Do not check an acceptance item merely because a blocker report was written.
 
@@ -22,7 +22,7 @@ Task 1.1 precedes all other work. Sections 2 through 5 can proceed independently
 
 - [ ] 3.1 Review the remaining DiskCache caller-reachability and containment gaps against the recorded host rejection. Define an executable, permitted qualification scope without retrying blocked work through another tool. Retain disabled caching and recursion while unresolved.
 - [ ] 3.2 After the required execution environment is available, verify the accepted worker isolation and resource controls with permitted and denied behavioral cases, independent review and cleanup evidence. Leave this item pending if a required control cannot be satisfied.
-- [ ] 3.3 Verify the remaining PostgreSQL driver, pool and index contracts against pinned inputs. Reuse valid namespace, reset, cancellation and preparation receipts. Preserve all five index cases under ADR 0010. Define reviewed fixtures for scoped role reuse, authentication, encrypted transport and checkpoint recovery. Record each result, finding, resolution and regression before acceptance.
+- [x] 3.3 Verify the remaining PostgreSQL driver, pool and index contracts against pinned inputs. Reuse valid namespace, reset, cancellation and preparation receipts. Preserve all five index cases under ADR 0010. Define reviewed fixtures for scoped role reuse, authentication, encrypted transport and checkpoint recovery. Record each result, finding, resolution and regression before acceptance.
 - [ ] 3.4 Reconcile MCP audience verification, DSPy provenance, Singer/jsonschema compatibility, LangGraph checkpoint versions and Graphiti isolation against prior evidence. Retain passing checks, isolate unresolved selected paths, and verify only the missing or changed cases before acceptance.
 
 ## 4. Complete dependency governance
@@ -40,3 +40,15 @@ Task 1.1 precedes all other work. Sections 2 through 5 can proceed independently
 
 - [ ] 6.1 Obtain independent review of complete selected-artifact coverage, security dispositions, licenses, compatibility and replacement evidence. Resolve findings and run the affected regression checks. Keep this item pending while any required acceptance evidence remains missing.
 - [ ] 6.2 Update the canonical backlog, STATUS, traceability and decision trail with exact results and review evidence. Reconcile this checklist, validate OpenSpec and planning consistency, and report whether RG-P0-DEPS acceptance actually passes. Do not start downstream tasks or open RG-GATE-IMPLEMENT on artifact completeness alone.
+
+## 7. Independent preparation under ADR 0015
+
+These steps follow 1.1 and 2.1. Use the inherited requirements above. Keep sections 2 through 6 open until their original criteria pass.
+
+- [x] 7.1 Prepare the Compose distribution candidate and inventory exact available inputs for 2.4 and 2.5, with configuration checks and a list of missing artifacts.
+- [x] 7.2 Prepare and independently review the disposable Linux VM plan for 3.2. Require measured readiness before any execution.
+- [x] 7.3 Exercise the 4.2 versioned handoff and test rollback, replay, access and budget outcomes in isolation.
+- [x] 7.4 Generate a synthetic review package and verify automated grading, disjoint families and human review instructions for 5.1.
+- [x] 7.5 Independently review the alternative local measurement protocol for 5.2 while keeping reference thresholds unchanged.
+
+- [x] 7.6 After 7.1, verify the 25 pinned compressed image layers without execution. Record Debian package identities and inventory limitations for 2.5.

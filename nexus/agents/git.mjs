@@ -7,7 +7,7 @@ const maxBytes = limits.characters * 4;
 const metadata =
   "--batch-check=%(objectname) %(objecttype) %(objectmode) %(objectsize)";
 
-function runGit(gitDir, deadline, args, input) {
+export function runGit(gitDir, deadline, args, input, maxBuffer = maxBytes) {
   const timeout = Math.min(3000, Math.ceil(deadline - performance.now()));
   if (!(timeout > 0)) throw Error("Git read deadline expired.");
   return childProcess.execFileSync(
@@ -35,7 +35,7 @@ function runGit(gitDir, deadline, args, input) {
       stdio: "pipe",
       windowsHide: true,
       timeout,
-      maxBuffer: maxBytes,
+      maxBuffer,
       input,
     },
   );

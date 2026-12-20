@@ -1,0 +1,12 @@
+ts	phase	decision	why	evidence	result
+2026-12-20T10:42:41-05:00	2.5	Identify local model assets	Release inputs must be identified separately	assets-49/REPORT.md	8 measured, no release decision
+2026-12-20T10:43:15-05:00	3.4	Test signed SDK requests in memory	No production issuer or live provider	mcp-48/REPORT.md	2 passed, no ingress approval
+2026-12-20T10:46:07-05:00	4.2	Recover canonical bytes in an independent SQL representation	Keep previously verified adapter and host unchanged	postgres-recovery-50/REPORT.md	2 recovered, three receipt false positives corrected
+2026-12-20T10:47:56-05:00	2.5	Compare tokenizer and embedding sources	Distinguish published identities from signed build proof	assets-49a/REPORT.md	2 subject matches, attribution still incomplete
+2026-12-20T10:49:08-05:00	3.4	Narrow successful-read evidence	Independent review limited assertion to first text and dispatch	mcp-48/REPORT.md	Report corrected
+2026-12-20T10:49:08-05:00	2.5/5.2	Inspect local runtime files statically	Separate file declarations from runtime linkage	assets-49b/REPORT.md	32 files and Node release, reference host insufficient
+2026-12-20T15:51:20Z	4.2	Observe overlapping identical approvals	First run returned conflict to retry	postgres-contention-51/initial.json	Failed 1 of 7
+2026-12-20T15:51:43Z	4.2	Lock row before decision statement	Fresh snapshot under Read Committed	postgres-contention-51/observations.json	7 overlaps passed on controller path
+2026-12-20T10:55:08-05:00	4.2	Reconcile active migration graph	Exclude historical evaluation paths from active population	migration-53/REPORT.md	60 exact pins and 115 package edges
+2026-12-20T10:55:35-05:00	4.2	Compare strict and independent readers	Verify identical accepted and rejected cases	schema-52/REPORT.md	2 accepted and 26 rejected per reader
+2026-12-20T10:58:41-05:00	4.2	Recheck current grants after interruption	Initial synthetic run released a withdrawn marker	workflow-54/REPORT.md	5 resumed, 1 release and 5 charges
