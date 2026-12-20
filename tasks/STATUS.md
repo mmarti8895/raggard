@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## December 19, 2026. RG-EVAL-CW-SOURCES
+
+Started 21:13 EST at 5830cfe after the verified bridge. The owner approved local read-only Git and folder connectors, the workspace API, versioned grants and a private batched index. Codex owns integration, session and index state, browser probes, documentation, traceability and OpenSpec. Separate Codex worktrees cover workspace UI and UI tests (rg6-ui), discovery and exclusions (rg6-scan), and section ranking and evidence (rg6-rank). Verify last-batch access, safe refresh, withdrawal, large files and CW-08 before completion. Preserve existing query limits and production gates.
+
 ## December 19, 2026. Resume after bridge and TLS verification
 
 [RG-EVAL-CW-BRIDGE](../openspec/changes/nexus-cw-bridge/verification.md) passed all four component tasks at 3272c62 with e8b848a keyboard and pointer checks. Local workspace progress is 24/40. Use the [launch guide](../README.md#search-a-git-snapshot-in-the-browser). The next independent decisions are L6 local Git/folder connector, API and index approval and L7 specific local generator, license and adapter approval. Neither follows automatically from the single-catalog approval. Chat and the complete journey remain downstream.

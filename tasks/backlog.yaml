@@ -3524,12 +3524,12 @@
         "npm --prefix nexus run browser",
         "npm --prefix nexus run parity"
       ],
-      "verification_status": "Bridge verified. Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation.",
+      "verification_status": "Bridge verified. The owner approved local connectors, API and index on December 19, 2026. Verification in progress.",
       "specialization": "data_engineer",
       "completion_evidence": [
         "openspec/changes/nexus-cw-sources/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
-      "status": "awaiting_approval",
+      "status": "in_progress",
       "phase": "evaluation",
       "priority": "P1",
       "owned_paths": [

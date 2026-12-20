@@ -12,7 +12,7 @@ Expose only operator-approved local checkouts pinned to a full commit and explic
 
 ## Dependencies and approval
 
-Require accepted evidence from [bridge](../nexus-cw-bridge/tasks.md). Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation. The proposal is pending owner authorization. OpenSpec readiness reports artifact availability only.
+Require accepted evidence from [bridge](../nexus-cw-bridge/tasks.md). Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation. The owner approved this scope on December 19, 2026. OpenSpec readiness reports artifact availability only.
 
 ## Risks and verification
 
