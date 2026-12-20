@@ -12,11 +12,11 @@ Specify and test a separate opt-in loopback entry point that serves its own UI a
 
 ## Dependencies and approval
 
-Require accepted evidence from [privacy](../archive/2026-12-19-nexus-cw-privacy/tasks.md). Obtain explicit approval for the separate local interface, session and authorization design before adding routes or changing contracts. The owner approved this single-catalog loopback design on 2026-12-19. OpenSpec readiness reports artifact availability only.
+Require accepted evidence from [privacy](../2026-12-19-nexus-cw-privacy/tasks.md). Obtain explicit approval for the separate local interface, session and authorization design before adding routes or changing contracts. The owner approved this single-catalog loopback design on 2026-12-19. OpenSpec readiness reports artifact availability only.
 
 ## Risks and verification
 
-Start all three surfaces independently. Exercise an approved browser query, session expiry and a live policy change before delivery. Confirm agent parity and the static UI still works with the new launcher stopped. Record same-origin request to checked citation using the [shared review procedure](../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
+Start all three surfaces independently. Exercise an approved browser query, session expiry and a live policy change before delivery. Confirm agent parity and the static UI still works with the new launcher stopped. Record same-origin request to checked citation using the [shared review procedure](../../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
 
 ## Rollback
 

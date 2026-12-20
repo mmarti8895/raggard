@@ -125,7 +125,7 @@ print("Valid BOM, rejected invalid type")
 For the Qwen notice, compare the public text with the cached digest recorded in the inventory.
 
 ~~~powershell
-$uri=(Get-Content 'openspec/changes/nexus-cw-models/evidence/runtime.json' -Raw | ConvertFrom-Json).Qwen.licenseURL
+$uri=(Get-Content 'openspec/changes/archive/2026-12-20-nexus-cw-models/evidence/runtime.json' -Raw | ConvertFrom-Json).Qwen.licenseURL
 python -I -B -S -c "import subprocess,hashlib; d=subprocess.check_output(['curl.exe','-q','-fsSL','--max-time','12', '$uri'],timeout=15);print(len(d),hashlib.sha256(d).hexdigest())"
 Get-FileHash "$env:LOCALAPPDATA/Raggard/cw7/qwen.LICENSE" -Algorithm SHA256
 ~~~

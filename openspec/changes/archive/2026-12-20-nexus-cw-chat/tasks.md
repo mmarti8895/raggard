@@ -1,6 +1,6 @@
 ## 1. Ask a local model and check its evidence
 
-RG-EVAL-CW-CHAT contributes to CW-07, CW-03, CW-05, CW-06, CW-08. Follow the [local review procedure](../../../docs/requirements/context-workspace/ROADMAP.md#review). Keep tasks open until the stated evidence exists.
+RG-EVAL-CW-CHAT contributes to CW-07, CW-03, CW-05, CW-06, CW-08. Follow the [local review procedure](../../../../docs/requirements/context-workspace/ROADMAP.md#review). Keep tasks open until the stated evidence exists.
 
 - [x] 1.1 Confirm scope approval and verified prerequisites (RG-EVAL-CW-IMPORT, RG-EVAL-CW-RETRIEVAL, RG-EVAL-CW-MODELS, RG-EVAL-CW-BUDGET). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency. Reproduce the baseline, add a failing behavioral test for each delta scenario and retain the expected failures.
 - [x] 1.2 After 1.1, wire scoped history, evidence selection, model budget enforcement, local generation, Stop, Retry and citation inspection. Test cross-session isolation, unsupported answers and model switches. Verify all scenario assertions and existing bounds on the actual implementation.

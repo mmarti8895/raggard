@@ -2,7 +2,7 @@
 
 ## Task 1.1
 
-The owner approved a two-file preview for one explicitly selected pinned Git file and one folder file on December 20, 2026. The [sources](../nexus-cw-sources/verification.md) and [chat](../nexus-cw-chat/verification.md) prerequisites passed. The work starts at a7b0eef. Strict OpenSpec validation passed.
+The owner approved a two-file preview for one explicitly selected pinned Git file and one folder file on December 20, 2026. The [sources](../2026-12-20-nexus-cw-sources/verification.md) and [chat](../2026-12-20-nexus-cw-chat/verification.md) prerequisites passed. The work starts at a7b0eef. Strict OpenSpec validation passed.
 
 - `node --test --test-name-pattern "two approved|withdrawing the folder|joint request" nexus/tests/sources.test.mjs` returned 400 instead of 200 for the joint preview and offline recovery cases. It returned 400 instead of 409 for ineligible file pairs.
 - `node --test --test-name-pattern "joint lookup|two-source answers" nexus/tests/sections.test.mjs nexus/tests/turn.test.mjs` selected three hits from file A instead of one each from A and B. A completion quoting both sentences was unsupported.
@@ -17,11 +17,11 @@ At f442a49, `npm --prefix nexus test` passed 239/239 with 100% line, branch and 
 
 Independent review identified a ranking defect. When the first file supplied 1,000 orchid matches the other file disappeared. The reproducer returned only “Orchid.” before 518b319. Each selected file now contributes its own highest ranked match before the joint input check. The regression and reversed selection checks passed. An initial Qwen run returned a partial answer which was withheld. The updated prompt requests both numbered quotes. The checker accepts the exact two passages in order with or without correct numbering. It rejects wrong labels, extra assertions and partial answers. A short follow-up sometimes produced dates only and correctly fell back to search.
 
-The [operator guide](../../../nexus/README.md#first-session-with-two-sources) documents the temporary stack. The Chromium and three agent comparison at a173102 passed the two common Git queries alongside 53 agent cases with `npm --prefix nexus run parity -- --workspace`. Agent interfaces do not accept folder chat. The four-way comparison excludes navigation, hybrid and ID-specific requests. No agent API, public dependency or persisted chat format changed.
+The [operator guide](../../../../nexus/README.md#first-session-with-two-sources) documents the temporary stack. The Chromium and three agent comparison at a173102 passed the two common Git queries alongside 53 agent cases with `npm --prefix nexus run parity -- --workspace`. Agent interfaces do not accept folder chat. The four-way comparison excludes navigation, hybrid and ID-specific requests. No agent API, public dependency or persisted chat format changed.
 
 ## Task 1.3
 
-Run `node tests/journey-browser.mjs` from nexus with the [verified runtime setup](../../../nexus/README.md#first-session-with-two-sources). The test uses Windows, Node 24.14.0 and Chromium 148.0.7778.96 with a loopback workspace and the pinned Qwen CPU model isolated in Ubuntu 24.04 WSL. Each session creates a temporary checkout at cf7d96e1a4d3f6d33bf429cb44dc0ea4b386fa29 and a notes folder. Four exclusions include a synthetic private file and an ignored file. Automated checks cover 1440×900 desktop, 820×1024 tablet and 390×844 phone viewports. No physical device or screen reader speech testing.
+Run `node tests/journey-browser.mjs` from nexus with the [verified runtime setup](../../../../nexus/README.md#first-session-with-two-sources). The test uses Windows, Node 24.14.0 and Chromium 148.0.7778.96 with a loopback workspace and the pinned Qwen CPU model isolated in Ubuntu 24.04 WSL. Each session creates a temporary checkout at cf7d96e1a4d3f6d33bf429cb44dc0ea4b386fa29 and a notes folder. Four exclusions include a synthetic private file and an ignored file. Automated checks cover 1440×900 desktop, 820×1024 tablet and 390×844 phone viewports. No physical device or screen reader speech testing.
 
 [Evidence](evidence/) includes 27 screenshots and the [desktop recording](evidence/215363e-desktop.webm). The suffixes below apply to each size. No pairing values were retained. The real model generated the replies. The probe held one completed response for a deterministic cancellation check.
 
@@ -45,6 +45,6 @@ Final integrated checks on 9006e1a included the unchanged Nexus implementation f
 - `npm --prefix nexus run browser` and, from nexus, `node tests/bridge-browser.mjs` and `node tests/chat-browser.mjs` passed desktop, tablet and phone. The existing single-file flow still checked the answer, follow-up and retry.
 - `npm --prefix nexus run parity` passed 25 + 4 + 14 agent comparisons. At Git pin 0f078b04f53d11cd9b3250b3fb01dac54f7006b2, Chromium matched the agents on the allowed orchid citation (docs/guide-20.md line 2, bytes [11,25)) and returned no result for excluded-only zinnia.
 - A private Windows pseudoconsole smoke test of `node tests/journey-browser.mjs --manual` reached both Enter prompts and exited 0. First-use browser verification used separate fresh sessions with the same fixture. Redirected streams cannot run the interactive mode.
-- `openspec validate nexus-cw-journey --strict` and `openspec validate --all --strict` passed (20 items). The [workspace contract](../../../nexus/workspace-openapi.json) documents the optional second file. The agent contract is unchanged.
+- `openspec validate nexus-cw-journey --strict` and `openspec validate --all --strict` passed (20 items). The [workspace contract](../../../../nexus/workspace-openapi.json) documents the optional second file. The agent contract is unchanged.
 
 This qualifies a local evaluation with synthetic source content. A correct quote may still be irrelevant, and the small model may abstain. There is no hosted transfer, general multi-source synthesis, physical device certification or production approval.

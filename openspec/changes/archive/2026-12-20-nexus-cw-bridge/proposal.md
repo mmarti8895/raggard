@@ -14,7 +14,7 @@ After contract approval, add the isolated launcher and read-only query adapter. 
 
 ## Impact
 
-RG-EVAL-CW-BRIDGE contributes component evidence for CW-04, CW-06, CW-08 in the [workspace PRD](../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../docs/requirements/context-workspace/ROADMAP.md#bridge) for decisions, checks and exclusions.
+RG-EVAL-CW-BRIDGE contributes component evidence for CW-04, CW-06, CW-08 in the [workspace PRD](../../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../../docs/requirements/context-workspace/ROADMAP.md#bridge) for decisions, checks and exclusions.
 
 Expected starting points include `nexus/server.mjs`, `nexus/agents/query.mjs`, `nexus/tests/server.test.mjs`, `nexus/tests/http.test.mjs`, `nexus/tests/browser.mjs`.
 

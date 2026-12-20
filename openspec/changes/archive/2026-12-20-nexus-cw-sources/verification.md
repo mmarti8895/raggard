@@ -1,6 +1,6 @@
 # Local source verification
 
-RG-EVAL-CW-SOURCES covers CW-01, CW-04, CW-06 and CW-08. On December 19, 2026 the owner approved the read-only local Git and folder connectors, API, versioned grants and private index after [bridge verification](../nexus-cw-bridge/verification.md). Production and generative inference remain separate.
+RG-EVAL-CW-SOURCES covers CW-01, CW-04, CW-06 and CW-08. On December 19, 2026 the owner approved the read-only local Git and folder connectors, API, versioned grants and private index after [bridge verification](../2026-12-20-nexus-cw-bridge/verification.md). Production and generative inference remain separate.
 
 ## Task 1.1
 
@@ -44,7 +44,7 @@ Independent Codex review raised four lifecycle issues. The integrated implementa
 | `npm --prefix nexus run browser` | Offline desktop, tablet and mobile passed. |
 | `cd nexus` then `node tests/bridge-browser.mjs` | Existing connected catalog and citation regression passed at all three widths. |
 | `npm --prefix nexus run parity` | HTTP, MCP and Python agreed on 25 + 4 selection and retrieval cases and 14 repository cases. |
-| [Launcher example](../../../README.md#search-a-folder-or-a-whole-git-checkout) and [OpenAPI](../../../nexus/workspace-openapi.json) | Direct local smoke check using nexus/agents indexed 15 files and found remainingBytes in sources.mjs at lines 172 and 165. A separate shape check resolved local references and checked JSON request and success response fields on all nine routes. |
+| [Launcher example](../../../../README.md#search-a-folder-or-a-whole-git-checkout) and [OpenAPI](../../../../nexus/workspace-openapi.json) | Direct local smoke check using nexus/agents indexed 15 files and found remainingBytes in sources.mjs at lines 172 and 165. A separate shape check resolved local references and checked JSON request and success response fields on all nine routes. |
 | `openspec validate nexus-cw-sources --strict` and `openspec validate --all --strict` | Change valid, all 20 items passed. |
 | `python -I -B scripts/sandbox.py` | Passed, 178 requirements and 60 tasks, acyclic graph and preserved PRDs. |
 

@@ -2,7 +2,7 @@
 
 ## 1.1 Authorization and baseline
 
-RG-EVAL-CW-MODELS covers local CW-03, CW-04 and CW-08. The owner approved the portable CPU runtime, Q4_K_M weights, licenses, downloads and local synthetic test API on December 19, 2026. [Bridge verification](../nexus-cw-bridge/verification.md) is the sole required prerequisite.
+RG-EVAL-CW-MODELS covers local CW-03, CW-04 and CW-08. The owner approved the portable CPU runtime, Q4_K_M weights, licenses, downloads and local synthetic test API on December 19, 2026. [Bridge verification](../2026-12-20-nexus-cw-bridge/verification.md) is the sole required prerequisite.
 
 At b02f3ca, `node --test --test-name-pattern="operator enables|model failure|disconnect interrupts" nexus/tests/connected.test.mjs` failed all three added cases. Pairing omitted the approved model ID. The unavailable model test returned 400 instead of 503. Selection before interruption returned 400 instead of 200. The UI suite had 10 passes and three new failures on missing model settings. Strict change validation passed. No production approval is inferred.
 
@@ -14,7 +14,7 @@ Independent engineering review asked about cancellation during a partially recei
 
 ## 1.3 Live review and timing
 
-On Windows 11 and WSL Ubuntu 24.04, run the [offline check](../../../nexus/README.md#offline-generator-check). The locked Playwright browser was Chromium 148.0.7778.96. Each test launched the actual CPU server unprivileged in a fresh Linux network namespace with only lo. The Windows workspace used a test-only loopback relay over standard input and output to observe requests and delay delivery. The relay never synthesized a reply. The browser had no off-origin requests. This isolates the model process, not the whole Windows host.
+On Windows 11 and WSL Ubuntu 24.04, run the [offline check](../../../../nexus/README.md#offline-generator-check). The locked Playwright browser was Chromium 148.0.7778.96. Each test launched the actual CPU server unprivileged in a fresh Linux network namespace with only lo. The Windows workspace used a test-only loopback relay over standard input and output to observe requests and delay delivery. The relay never synthesized a reply. The browser had no off-origin requests. This isolates the model process, not the whole Windows host.
 
 The operator selected Qwen and saw the destination, 2,048-token context, 32-token output cap, local limits and prompt. The model received exactly one user message asking the color of a clear sky in one word. It replied “Blue” on all three layouts. Neither the pinned Git fixture cf7d96e1a4d3f6d33bf429cb44dc0ea4b386fa29 nor its search terms appeared in the request. Search retrieved gitlast and the UI checked its pinned commit after the model process and relay exited.
 
@@ -35,4 +35,4 @@ No comparable model launcher exists on origin/develop fecd167. Five desktop atte
 - `npm --prefix nexus run lint` passed after formatting. `uvx --offline ruff check` and `uvx --offline ruff format --check` passed on the Python test fixture. There is no configured ESM build or type-check step.
 - `npm --prefix nexus run browser` and `node tests/bridge-browser.mjs` (from nexus) passed all widths on the static and paired search paths.
 - `openspec validate nexus-cw-models --strict`, `openspec validate --all --strict` (20/20), `python -I -B scripts/sandbox.py` (178 requirements, 60 tasks) and diff checks passed.
-- [OpenAPI](../../../nexus/workspace-openapi.json) and the [launch guide](../../../README.md#test-a-local-chat-model) cover the optional selection and probe. No npm dependency was added. The [runtime manifest](evidence/runtime.json) pins llama.cpp b13368, Qwen GGUF revision 9217f5d and extracted Ubuntu OpenMP support. Verified upstream digests, Git LFS object hash and signed Ubuntu package metadata. This local evaluation does not qualify redistribution or production use. The portable runtime is credential-free and warns about permissive CORS. Keep it isolated. The test uses a separate network namespace. Ordinary launch requires operator isolation.
+- [OpenAPI](../../../../nexus/workspace-openapi.json) and the [launch guide](../../../../README.md#test-a-local-chat-model) cover the optional selection and probe. No npm dependency was added. The [runtime manifest](evidence/runtime.json) pins llama.cpp b13368, Qwen GGUF revision 9217f5d and extracted Ubuntu OpenMP support. Verified upstream digests, Git LFS object hash and signed Ubuntu package metadata. This local evaluation does not qualify redistribution or production use. The portable runtime is credential-free and warns about permissive CORS. Keep it isolated. The test uses a separate network namespace. Ordinary launch requires operator isolation.

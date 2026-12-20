@@ -14,7 +14,7 @@ Integrate folder and Git selections with the local turn. Add a reproducible clea
 
 ## Impact
 
-RG-EVAL-CW-JOURNEY contributes component evidence for CW-01, CW-02, CW-03, CW-04, CW-05, CW-06, CW-07, CW-08 in the [workspace PRD](../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../docs/requirements/context-workspace/ROADMAP.md#journey) for decisions, checks and exclusions.
+RG-EVAL-CW-JOURNEY contributes component evidence for CW-01, CW-02, CW-03, CW-04, CW-05, CW-06, CW-07, CW-08 in the [workspace PRD](../../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../../docs/requirements/context-workspace/ROADMAP.md#journey) for decisions, checks and exclusions.
 
 Expected starting points include `nexus/tests/browser.mjs`, `nexus/tests/parity.mjs`, `nexus/tests/repository.mjs`, `nexus/README.md`.
 

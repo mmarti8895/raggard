@@ -19,7 +19,8 @@ class LocalModelInventory(unittest.TestCase):
         self.assertEqual(len(self.bom["components"]), 8)
         self.runtime = json.loads(
             (
-                ROOT / "openspec/changes/nexus-cw-models/evidence/runtime.json"
+                ROOT
+                / "openspec/changes/archive/2026-12-20-nexus-cw-models/evidence/runtime.json"
             ).read_bytes()
         )
 

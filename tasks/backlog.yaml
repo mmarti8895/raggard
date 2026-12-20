@@ -3452,7 +3452,7 @@
         "RG-EVAL-CW-PRIVACY"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-bridge/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-bridge/tasks.md.",
         "After contract approval, add the isolated launcher and read-only query adapter. Recheck permissions at release and on citation access. Document launch, teardown and failure handling."
       ],
       "non_goals": [
@@ -3475,7 +3475,7 @@
       "verification_status": "Approved December 19. Verified on 3272c62 with e8b848a browser checks. All three scenarios, 144 unit tests, 43 parity cases and three viewport reviews passed. See verification.md for bounds.",
       "specialization": "security",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-bridge/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-bridge/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3497,13 +3497,13 @@
         "nexus/workspace-openapi.json",
         "nexus/app.mjs",
         "nexus/tests/connected.test.mjs",
-        "openspec/changes/nexus-cw-bridge/"
+        "openspec/changes/archive/2026-12-20-nexus-cw-bridge/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-POLICY",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-bridge/verification.md for implementation 3272c62 and browser review e8b848a"
+        "openspec/changes/archive/2026-12-20-nexus-cw-bridge/verification.md for implementation 3272c62 and browser review e8b848a"
       ]
     },
     {
@@ -3519,7 +3519,7 @@
         "RG-EVAL-CW-BRIDGE"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-sources/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-sources/tasks.md.",
         "Implement confirmed preview, versioned batches, progress, cancellation, retry and safe invalidation. Test ranking across batches, duplicate paths, grant changes and folder refresh."
       ],
       "non_goals": [
@@ -3543,7 +3543,7 @@
       "verification_status": "Approved December 19. At b32d365 all three local scenarios, 184 tests, 43 parity cases and three viewport reviews passed. See verification.md for limits.",
       "specialization": "data_engineer",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-sources/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3574,13 +3574,13 @@
         "nexus/tests/sources-browser.mjs",
         "nexus/tests/sources.test.mjs",
         "nexus/tests/workspace.test.mjs",
-        "openspec/changes/nexus-cw-sources/"
+        "openspec/changes/archive/2026-12-20-nexus-cw-sources/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-SOURCES",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-sources/verification.md for implementation and browser review b32d365"
+        "openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md for implementation and browser review b32d365"
       ]
     },
     {
@@ -3595,7 +3595,7 @@
         "RG-EVAL-CW-BRIDGE"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-models/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-models/tasks.md.",
         "Add the approved server-side adapter, connection settings, synthetic test and disconnect controls. Test deadlines, cancellation, destination policy and model changes."
       ],
       "non_goals": [
@@ -3617,7 +3617,7 @@
       "verification_status": "Bridge verified. Owner approved portable llama.cpp and Qwen2.5-0.5B-Instruct Q4_K_M for a synthetic local connection test. Verified on e8ea143 in Chromium with an isolated CPU runtime.",
       "specialization": "backend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-models/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3640,13 +3640,13 @@
         "nexus/tests/isolated-model.mjs",
         "nexus/tests/isolated_model.py",
         "nexus/tests/models-browser.mjs",
-        "openspec/changes/nexus-cw-models/"
+        "openspec/changes/archive/2026-12-20-nexus-cw-models/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-MODELS",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-models/verification.md for implementation and live review e8ea143"
+        "openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md for implementation and live review e8ea143"
       ]
     },
     {
@@ -3719,7 +3719,7 @@
         "RG-EVAL-CW-BUDGET"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-chat/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-chat/tasks.md.",
         "Wire scoped history, evidence selection, model budget enforcement, local generation, Stop, Retry and citation inspection. Test cross-session isolation, unsupported answers and model switches."
       ],
       "non_goals": [
@@ -3742,7 +3742,7 @@
       "verification_status": "Local session chat verified with offline Qwen, 230 tests, full coverage, 43 agent parity cases and live review on three layouts. Production acceptance remains separate.",
       "specialization": "frontend",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-chat/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3770,13 +3770,13 @@
         "nexus/tests/generator.test.mjs",
         "nexus/tests/chat-browser.mjs",
         "nexus/tests/isolated-model.mjs",
-        "openspec/changes/nexus-cw-chat/"
+        "openspec/changes/archive/2026-12-20-nexus-cw-chat/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-CHAT",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-chat/verification.md for implementation 6bbf3f7"
+        "openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md for implementation 6bbf3f7"
       ]
     },
     {
@@ -3797,7 +3797,7 @@
         "RG-EVAL-CW-SOURCES"
       ],
       "scope": [
-        "Local Nexus evaluation only. See openspec/changes/nexus-cw-journey/tasks.md.",
+        "Local Nexus evaluation only. See openspec/changes/archive/2026-12-20-nexus-cw-journey/tasks.md.",
         "Integrate folder and Git selections with the local turn. Add a reproducible clean-start test, parity assertions, teardown checks and a short operator guide with prerequisites and limits."
       ],
       "non_goals": [
@@ -3820,7 +3820,7 @@
       "verification_status": "Local Git and folder chat verified with offline Qwen, 239 tests, full coverage, independent first use on three layouts and common Git parity. Production acceptance remains separate.",
       "specialization": "regression_verifier",
       "completion_evidence": [
-        "openspec/changes/nexus-cw-journey/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
+        "openspec/changes/archive/2026-12-20-nexus-cw-journey/verification.md with prerequisite evidence, red and green results, live review, timings and limitations."
       ],
       "status": "verified",
       "phase": "evaluation",
@@ -3849,13 +3849,13 @@
         "nexus/workspace.css",
         "nexus/workspace.html",
         "nexus/workspace.mjs",
-        "openspec/changes/nexus-cw-journey/"
+        "openspec/changes/archive/2026-12-20-nexus-cw-journey/"
       ],
       "ownership_policy": "Serialize shared edits. Use separate worktrees for concurrent owners.",
       "acceptance_stage": "component",
       "full_requirement_verification_owner": "RG-CW-CHAT",
       "actual_evidence": [
-        "openspec/changes/nexus-cw-journey/verification.md for implementation 215363e"
+        "openspec/changes/archive/2026-12-20-nexus-cw-journey/verification.md for implementation 215363e"
       ]
     }
   ]

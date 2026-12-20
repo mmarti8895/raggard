@@ -14,7 +14,7 @@ Implement confirmed preview, versioned batches, progress, cancellation, retry an
 
 ## Impact
 
-RG-EVAL-CW-SOURCES contributes component evidence for CW-01, CW-04, CW-06, CW-08 in the [workspace PRD](../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../docs/requirements/context-workspace/ROADMAP.md#sources) for decisions, checks and exclusions.
+RG-EVAL-CW-SOURCES contributes component evidence for CW-01, CW-04, CW-06, CW-08 in the [workspace PRD](../../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../../docs/requirements/context-workspace/ROADMAP.md#sources) for decisions, checks and exclusions.
 
 Expected starting points include `nexus/agents/onboarding.mjs`, `nexus/agents/git.mjs`, `nexus/agents/keywords.mjs`, `nexus/agents/query.mjs`, `nexus/app.mjs`, `nexus/tests/onboard.test.mjs`, `nexus/tests/index.test.mjs`, `nexus/tests/browser.mjs`.
 

@@ -12,11 +12,11 @@ Keep Search only available. Offer separately labelled local generation and embed
 
 ## Dependencies and approval
 
-Require accepted evidence from [bridge](../nexus-cw-bridge/tasks.md). Obtain owner approval for the specific local generative runtime, model, license, adapter contract and any download or dependency first. Keep live acceptance pending until available. On December 19 the owner approved portable llama.cpp CPU (MIT), Qwen2.5-0.5B-Instruct Q4_K_M (Apache-2.0), downloads and the loopback-only synthetic test adapter and controls. OpenSpec readiness reports artifact availability only.
+Require accepted evidence from [bridge](../2026-12-20-nexus-cw-bridge/tasks.md). Obtain owner approval for the specific local generative runtime, model, license, adapter contract and any download or dependency first. Keep live acceptance pending until available. On December 19 the owner approved portable llama.cpp CPU (MIT), Qwen2.5-0.5B-Instruct Q4_K_M (Apache-2.0), downloads and the loopback-only synthetic test adapter and controls. OpenSpec readiness reports artifact availability only.
 
 ## Risks and verification
 
-Run a real approved generator offline. Compare the observed synthetic request with the UI, then exercise timeout, disconnect and a keyword search while the runtime is down. Record synthetic request to visible completion using the [shared review procedure](../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
+Run a real approved generator offline. Compare the observed synthetic request with the UI, then exercise timeout, disconnect and a keyword search while the runtime is down. Record synthetic request to visible completion using the [shared review procedure](../../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
 
 ## Rollback
 

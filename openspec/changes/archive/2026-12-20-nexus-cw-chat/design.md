@@ -12,11 +12,11 @@ Require an explicit move into the connected workspace and a fresh authorized imp
 
 ## Dependencies and approval
 
-Require accepted evidence from [import](../archive/2026-12-19-nexus-cw-import/tasks.md) and [retrieval](../archive/2026-12-19-nexus-cw-retrieval/tasks.md) and [models](../nexus-cw-models/tasks.md) and [budget](../archive/2026-12-19-nexus-cw-budget/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency. The owner approved the session-only API on December 19 for a fresh authorized import, selected text, bounded history, evidence, Stop and Retry with the approved local Qwen runtime. OpenSpec readiness reports artifact availability only.
+Require accepted evidence from [import](../2026-12-19-nexus-cw-import/tasks.md) and [retrieval](../2026-12-19-nexus-cw-retrieval/tasks.md) and [models](../2026-12-20-nexus-cw-models/tasks.md) and [budget](../2026-12-19-nexus-cw-budget/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency. The owner approved the session-only API on December 19 for a fresh authorized import, selected text, bounded history, evidence, Stop and Retry with the approved local Qwen runtime. OpenSpec readiness reports artifact availability only.
 
 ## Risks and verification
 
-Ask, follow up and open the citation in the connected browser with a real offline generator. Compare permitted evidence IDs and token counts. Revoke the file and retry with the runtime stopped. Record ask to visible answer with a verified citation using the [shared review procedure](../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
+Ask, follow up and open the citation in the connected browser with a real offline generator. Compare permitted evidence IDs and token counts. Revoke the file and retry with the runtime stopped. Record ask to visible answer with a verified citation using the [shared review procedure](../../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
 
 ## Rollback
 

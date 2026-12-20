@@ -14,7 +14,7 @@ Add the approved server-side adapter, connection settings, synthetic test and di
 
 ## Impact
 
-RG-EVAL-CW-MODELS contributes component evidence for CW-03, CW-04, CW-08 in the [workspace PRD](../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../docs/requirements/context-workspace/ROADMAP.md#models) for decisions, checks and exclusions.
+RG-EVAL-CW-MODELS contributes component evidence for CW-03, CW-04, CW-08 in the [workspace PRD](../../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../../docs/requirements/context-workspace/ROADMAP.md#models) for decisions, checks and exclusions.
 
 Expected starting points include `nexus/app.mjs`, `nexus/tests/dom.test.mjs`, `nexus/tests/server.test.mjs`, `nexus/tests/browser.mjs`.
 

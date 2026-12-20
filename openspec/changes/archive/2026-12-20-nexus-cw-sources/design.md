@@ -12,11 +12,11 @@ Expose only operator-approved local checkouts pinned to a full commit and explic
 
 ## Dependencies and approval
 
-Require accepted evidence from [bridge](../nexus-cw-bridge/tasks.md). Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation. The owner approved this scope on December 19, 2026. OpenSpec readiness reports artifact availability only.
+Require accepted evidence from [bridge](../2026-12-20-nexus-cw-bridge/tasks.md). Obtain owner approval for the connector scope, any new grant or index layout and local API changes before implementation. The owner approved this scope on December 19, 2026. OpenSpec readiness reports artifact availability only.
 
 ## Risks and verification
 
-Use a temporary real Git checkout and a separate folder. Search the last file, inspect its location, change and withdraw files and reopen a saved citation with the model off. Record confirmation to last eligible file searchable using the [shared review procedure](../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
+Use a temporary real Git checkout and a separate folder. Search the last file, inspect its location, change and withdraw files and reopen a saved citation with the model off. Record confirmation to last eligible file searchable using the [shared review procedure](../../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
 
 ## Rollback
 

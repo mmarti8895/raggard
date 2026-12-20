@@ -30,7 +30,7 @@ For CORE-009, CORE-011, CORE-012 and HUB-024, [Portability-45](../phase0/executi
 
 ## Joint local workspace, December 20
 
-[RG-EVAL-CW-JOURNEY](../../openspec/changes/nexus-cw-journey/verification.md) records local component evidence for CW-01 through CW-08 at 215363e. The operator reviewed one Git file and one folder file in a shared budget. Offline Qwen returned checked quotations. Three browser layouts demonstrated follow-up, Stop, model loss, withdrawal, stale citation rejection and retry. The common Git grant agreed across Chromium and the three agent interfaces. Folder chat remains local to the browser. Production requirement ownership and release gates are unchanged.
+[RG-EVAL-CW-JOURNEY](../../openspec/changes/archive/2026-12-20-nexus-cw-journey/verification.md) records local component evidence for CW-01 through CW-08 at 215363e. The operator reviewed one Git file and one folder file in a shared budget. Offline Qwen returned checked quotations. Three browser layouts demonstrated follow-up, Stop, model loss, withdrawal, stale citation rejection and retry. The common Git grant agreed across Chromium and the three agent interfaces. Folder chat remains local to the browser. Production requirement ownership and release gates are unchanged.
 
 ## Checkpoint portability, December 20
 
@@ -38,19 +38,19 @@ For CORE-009, CORE-011, CORE-012 and HUB-024, [Portability-45](../phase0/executi
 
 ## Single-file local chat
 
-[RG-EVAL-CW-CHAT](../../openspec/changes/nexus-cw-chat/verification.md) provides CW-03, CW-05, CW-06, CW-07 and CW-08 component evidence at 6bbf3f7. The actual offline generator received the reviewed request, returned file-linked answers and reported usage. The connected browser checked Stop, explicit retry, withdrawal and offline recovery at three sizes. The combined first-use journey and full production acceptance remain separate.
+[RG-EVAL-CW-CHAT](../../openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md) provides CW-03, CW-05, CW-06, CW-07 and CW-08 component evidence at 6bbf3f7. The actual offline generator received the reviewed request, returned file-linked answers and reported usage. The connected browser checked Stop, explicit retry, withdrawal and offline recovery at three sizes. The combined first-use journey and full production acceptance remain separate.
 
 ## Local model test
 
-[RG-EVAL-CW-MODELS](../../openspec/changes/nexus-cw-models/verification.md) verifies local CW-03, CW-04 and CW-08 behavior on e8ea143. The offline Qwen generator answered a fixed synthetic question while the workspace retained separate search access. Independent review, three viewport checks, timeout, disconnect and real shutdown are recorded. Hosted, production, credentials and distribution gates remain separate.
+[RG-EVAL-CW-MODELS](../../openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md) verifies local CW-03, CW-04 and CW-08 behavior on e8ea143. The offline Qwen generator answered a fixed synthetic question while the workspace retained separate search access. Independent review, three viewport checks, timeout, disconnect and real shutdown are recorded. Hosted, production, credentials and distribution gates remain separate.
 
 ## Local checkout and folder search
 
-[RG-EVAL-CW-SOURCES](../../openspec/changes/nexus-cw-sources/verification.md) adds CW-01, CW-04, CW-06 and CW-08 component evidence on b32d365. A pinned 150-file Git tree and separate folder passed last-batch and final-line citations, withdrawal, cancellation, version drift and recovery in Chromium. This is a local, single-session keyword index. Generation and full production acceptance remain separate.
+[RG-EVAL-CW-SOURCES](../../openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md) adds CW-01, CW-04, CW-06 and CW-08 component evidence on b32d365. A pinned 150-file Git tree and separate folder passed last-batch and final-line citations, withdrawal, cancellation, version drift and recovery in Chromium. This is a local, single-session keyword index. Generation and full production acceptance remain separate.
 
 ## Connected repository workspace
 
-[RG-EVAL-CW-BRIDGE](../../openspec/changes/nexus-cw-bridge/verification.md) verifies local CW-04, CW-06 and CW-08 controls on a single approved Git snapshot. The browser can check a citation without agent credentials. Expiry, withdrawal, close, interruption, keyboard and pointer recovery passed on the recorded Chromium fixture. Full policy, retrieval, provider and journey acceptance remain with the RTM owners.
+[RG-EVAL-CW-BRIDGE](../../openspec/changes/archive/2026-12-20-nexus-cw-bridge/verification.md) verifies local CW-04, CW-06 and CW-08 controls on a single approved Git snapshot. The browser can check a citation without agent credentials. Expiry, withdrawal, close, interruption, keyboard and pointer recovery passed on the recorded Chromium fixture. Full policy, retrieval, provider and journey acceptance remain with the RTM owners.
 
 ## PostgreSQL dependency verification, December 19
 

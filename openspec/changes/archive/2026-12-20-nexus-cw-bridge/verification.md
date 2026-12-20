@@ -1,6 +1,6 @@
 # Connected workspace verification
 
-RG-EVAL-CW-BRIDGE covers local CW-04, CW-06 and CW-08. On 2026-12-19 the owner approved an isolated loopback API with expiring sessions, exact Host and Origin, and read-only access to one operator-approved Git catalog. [Privacy evidence](../archive/2026-12-19-nexus-cw-privacy/verification.md) is verified. Production acceptance stays separate.
+RG-EVAL-CW-BRIDGE covers local CW-04, CW-06 and CW-08. On 2026-12-19 the owner approved an isolated loopback API with expiring sessions, exact Host and Origin, and read-only access to one operator-approved Git catalog. [Privacy evidence](../2026-12-19-nexus-cw-privacy/verification.md) is verified. Production acceptance stays separate.
 
 ## Baseline
 
@@ -14,7 +14,7 @@ Independent engineering review flagged redirected pairing output, unreadable ass
 
 ## Live review and timing
 
-Run `node tests/bridge-browser.mjs` from nexus after the [documented setup](../../../nexus/README.md#verify). The probe uses Playwright Chromium 148.0.7778.96 over IPv4 loopback on Windows and ARCHITECTURE.md at cdd3c1a17984dd1655328ba09eb8929b6a2db2c1. All requests stayed on that origin. No model was involved.
+Run `node tests/bridge-browser.mjs` from nexus after the [documented setup](../../../../nexus/README.md#verify). The probe uses Playwright Chromium 148.0.7778.96 over IPv4 loopback on Windows and ARCHITECTURE.md at cdd3c1a17984dd1655328ba09eb8929b6a2db2c1. All requests stayed on that origin. No model was involved.
 
 [Before](evidence/ed93dea-phone-before.png), checking a citation repeated the same excerpt and left a redundant button visible. A Playwright assertion saw two visible excerpts instead of one. The new style hides the summary while the citation is expanded. Independent review confirmed the corrected display and checked the source bytes and digest against Git. The final probe at e8b848a added actual Tab navigation and a separate successful pointer flow. The captures at 3272c62 show the same UI. All three widths passed both flows.
 
@@ -32,4 +32,4 @@ Five desktop runs from Enter to checked citation took 535, 624, 402, 420 and 515
 - `npm --prefix nexus test` passed 144/144, no skips, 100% lines, branches and functions. The focused 17 tests also passed. Node 24.14.0 runs native modules directly. There is no separate build or type compiler.
 - `npm --prefix nexus run browser` passed desktop, tablet and mobile on the independent static launcher after the connected instance stopped. Agent HTTP still rejects browser origins.
 - `npm --prefix nexus run parity` passed 25 + 4 + 14 cases across HTTP, MCP and Python.
-- `npm --prefix nexus run lint` and `openspec validate nexus-cw-bridge --strict` passed. [OpenAPI](../../../nexus/workspace-openapi.json) describes the four POST routes. [Run and stop](../../../README.md#search-a-git-snapshot-in-the-browser) from a private terminal.
+- `npm --prefix nexus run lint` and `openspec validate nexus-cw-bridge --strict` passed. [OpenAPI](../../../../nexus/workspace-openapi.json) describes the four POST routes. [Run and stop](../../../../README.md#search-a-git-snapshot-in-the-browser) from a private terminal.

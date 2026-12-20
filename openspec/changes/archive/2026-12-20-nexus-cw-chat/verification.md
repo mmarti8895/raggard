@@ -16,7 +16,7 @@ Independent review caught missing usage for unusable completions and missing con
 
 ## Task 1.3
 
-From nexus, set RAGGARD_TEST_RUNTIME as in the [offline setup](../../../nexus/README.md#offline-generator-check) and run `node tests/chat-browser.mjs`. Windows 11 Pro, Node 24.14.0, Chromium 148.0.7778.96, loopback server and the same WSL Ubuntu 24.04 network-isolated CPU generator as [L7](../nexus-cw-models/verification.md). The synthetic source grant used a 150-file Git fixture at cf7d96e1a4d3f6d33bf429cb44dc0ea4b386fa29 and six eligible folder files. The disconnected browser tab supplied no data.
+From nexus, set RAGGARD_TEST_RUNTIME as in the [offline setup](../../../../nexus/README.md#offline-generator-check) and run `node tests/chat-browser.mjs`. Windows 11 Pro, Node 24.14.0, Chromium 148.0.7778.96, loopback server and the same WSL Ubuntu 24.04 network-isolated CPU generator as [L7](../2026-12-20-nexus-cw-models/verification.md). The synthetic source grant used a 150-file Git fixture at cf7d96e1a4d3f6d33bf429cb44dc0ea4b386fa29 and six eligible folder files. The disconnected browser tab supplied no data.
 
 The [captures](evidence/) pair these assertions with each viewport (desktop 1440×900, tablet 820×1024, phone 390×844). See the [desktop recording](evidence/6bbf3f7-desktop.webm). The probe waits for the visible Index files control before pressing Enter. Its first run attempted to focus a hidden control.
 
@@ -40,6 +40,6 @@ Final checks at 6bbf3f7 on December 19, 2026.
 - `npm --prefix nexus test` passed 230/230 with 100% lines, branches and functions, no skips. Contract review reproduced HTTP 200 on a malformed Stop ID. It now rejects malformed IDs, arrays and extra fields with 400 while valid Stop stays idempotent. Three targeted regressions and the integrated suite passed.
 - `npm --prefix nexus run lint` passed. No separate type check or build script exists for the native JavaScript modules.
 - `npm --prefix nexus run browser` and `node tests/bridge-browser.mjs` from nexus passed the three layouts. `npm --prefix nexus run parity` passed 25 + 4 + 14 HTTP, MCP stdio and Python cases. This checks existing agent behavior. It does not establish cross-store chat or four-surface parity.
-- `openspec validate nexus-cw-chat --strict`, `openspec validate --all --strict` (20/20), `python -I -B scripts/sandbox.py` (178 requirements, 60 tasks) and diff checks passed. The [operator example](../../../README.md#ask-about-a-readme), [Nexus guide](../../../nexus/README.md#local-chat) and [OpenAPI](../../../nexus/workspace-openapi.json) cover disclosure, bounds and recovery.
+- `openspec validate nexus-cw-chat --strict`, `openspec validate --all --strict` (20/20), `python -I -B scripts/sandbox.py` (178 requirements, 60 tasks) and diff checks passed. The [operator example](../../../../README.md#ask-about-a-readme), [Nexus guide](../../../../nexus/README.md#local-chat) and [OpenAPI](../../../../nexus/workspace-openapi.json) cover disclosure, bounds and recovery.
 
 The interaction is ready for owner review. The model only selects short excerpts, can miss relevant text and has no streaming or hosted fallback. The local chat assessment does not clear production, redistribution or first-use journey gates.

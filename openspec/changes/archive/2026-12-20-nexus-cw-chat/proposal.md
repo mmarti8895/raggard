@@ -14,7 +14,7 @@ Wire scoped history, evidence selection, model budget enforcement, local generat
 
 ## Impact
 
-RG-EVAL-CW-CHAT contributes component evidence for CW-07, CW-03, CW-05, CW-06, CW-08 in the [workspace PRD](../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../docs/requirements/context-workspace/ROADMAP.md#chat) for decisions, checks and exclusions.
+RG-EVAL-CW-CHAT contributes component evidence for CW-07, CW-03, CW-05, CW-06, CW-08 in the [workspace PRD](../../../../docs/requirements/context-workspace/PRD.md). Full acceptance stays with the production owners. See the [roadmap](../../../../docs/requirements/context-workspace/ROADMAP.md#chat) for decisions, checks and exclusions.
 
 Expected starting points include `nexus/app.mjs`, `nexus/engine.mjs`, `nexus/tests/query.test.mjs`, `nexus/tests/dom.test.mjs`, `nexus/tests/browser.mjs`.
 

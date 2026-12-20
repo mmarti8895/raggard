@@ -24,7 +24,7 @@ RG-P0-DEPS remains blocked at 7/17. Do not rerun these observations for counts. 
 
 ## December 20, 2026. Local workspace verified
 
-[RG-EVAL-CW-JOURNEY](../openspec/changes/nexus-cw-journey/verification.md) completes L1 through L10, 40/40 local tasks. At 215363e, offline Qwen quoted both selected files and the connected browser checked their original locations. Independent first use passed on three layouts. All 239 Nexus tests passed with full coverage. Common Git evidence and exclusions agreed across Chromium, HTTP, MCP and Python. See the [operator guide](../nexus/README.md#first-session-with-two-sources).
+[RG-EVAL-CW-JOURNEY](../openspec/changes/archive/2026-12-20-nexus-cw-journey/verification.md) completes L1 through L10, 40/40 local tasks. At 215363e, offline Qwen quoted both selected files and the connected browser checked their original locations. Independent first use passed on three layouts. All 239 Nexus tests passed with full coverage. Common Git evidence and exclusions agreed across Chromium, HTTP, MCP and Python. See the [operator guide](../nexus/README.md#first-session-with-two-sources).
 
 No approved local workspace tasks remain. Next is the blocked RG-P0-DEPS checkpoint below. Keep production gates closed. Broader provider and platform support, hosted credentials, privacy qualification, physical device usability and release approval remain separate.
 
@@ -40,9 +40,9 @@ RG-EVAL-CW-JOURNEY starts from a7b0eef with L6 and L9 verified. Owner approval c
 
 ## December 19, 2026. Resume after local chat verification
 
-[RG-EVAL-CW-CHAT](../openspec/changes/nexus-cw-chat/verification.md) passed all four tasks at 6bbf3f7. Local progress is 36/40. [Run a README chat](../README.md#ask-about-a-readme). The monitored session used a single selected source with pinned offline Qwen. All 230 tests and 43 agent parity cases passed.
+[RG-EVAL-CW-CHAT](../openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md) passed all four tasks at 6bbf3f7. Local progress is 36/40. [Run a README chat](../README.md#ask-about-a-readme). The monitored session used a single selected source with pinned offline Qwen. All 230 tests and 43 agent parity cases passed.
 
-Next is [RG-EVAL-CW-JOURNEY 1.1](../openspec/changes/nexus-cw-journey/tasks.md). L6 and L9 are verified. The [design](../openspec/changes/nexus-cw-journey/design.md) awaits owner approval to select a Git and folder file together for a reviewed turn and test first use and common Git parity. No hosted disclosure or production gate changed. RG-P0-DEPS remains at 7/17 with the TLS-43 checkpoint.
+Next is [RG-EVAL-CW-JOURNEY 1.1](../openspec/changes/archive/2026-12-20-nexus-cw-journey/tasks.md). L6 and L9 are verified. The [design](../openspec/changes/archive/2026-12-20-nexus-cw-journey/design.md) awaits owner approval to select a Git and folder file together for a reviewed turn and test first use and common Git parity. No hosted disclosure or production gate changed. RG-P0-DEPS remains at 7/17 with the TLS-43 checkpoint.
 
 ## December 19, 2026. RG-EVAL-CW-CHAT
 
@@ -50,7 +50,7 @@ Started at ff9fc07 after verified import, retrieval, budget and model tasks. Own
 
 ## December 19, 2026. Resume after local model verification
 
-[RG-EVAL-CW-MODELS](../openspec/changes/nexus-cw-models/verification.md) passed all four tasks at e8ea143. Local progress is 32/40. The owner separately approved RG-EVAL-CW-CHAT for a fresh import, evidence links, bounded session history, Stop and Retry using only local Qwen. No hosted requests, persistent chat storage or production acceptance. The independent journey review remains downstream.
+[RG-EVAL-CW-MODELS](../openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md) passed all four tasks at e8ea143. Local progress is 32/40. The owner separately approved RG-EVAL-CW-CHAT for a fresh import, evidence links, bounded session history, Stop and Retry using only local Qwen. No hosted requests, persistent chat storage or production acceptance. The independent journey review remains downstream.
 
 ## December 19, 2026. Local generator evaluation
 
@@ -58,9 +58,9 @@ Started RG-EVAL-CW-MODELS at b02f3ca. Approved portable llama.cpp CPU with Qwen2
 
 ## December 19, 2026. Resume after local source verification
 
-[RG-EVAL-CW-SOURCES](../openspec/changes/nexus-cw-sources/verification.md) passed all four tasks on b32d365. Local workspace progress is 28/40. [Run the folder and checkout example](../README.md#search-a-folder-or-a-whole-git-checkout). Keep the local revision in memory and the existing indexed agent catalog separate.
+[RG-EVAL-CW-SOURCES](../openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md) passed all four tasks on b32d365. Local workspace progress is 28/40. [Run the folder and checkout example](../README.md#search-a-folder-or-a-whole-git-checkout). Keep the local revision in memory and the existing indexed agent catalog separate.
 
-Next is [RG-EVAL-CW-MODELS 1.1](../openspec/changes/nexus-cw-models/tasks.md). The bridge prerequisite passed. Wait for explicit runtime, model, license, adapter and download approval before implementation. Chat and the complete journey depend on it. The production gates and Phase 0 inputs below are unchanged.
+Next is [RG-EVAL-CW-MODELS 1.1](../openspec/changes/archive/2026-12-20-nexus-cw-models/tasks.md). The bridge prerequisite passed. Wait for explicit runtime, model, license, adapter and download approval before implementation. Chat and the complete journey depend on it. The production gates and Phase 0 inputs below are unchanged.
 
 ## December 19, 2026. RG-EVAL-CW-SOURCES
 
@@ -68,7 +68,7 @@ Started 21:13 EST at 5830cfe after the verified bridge. The owner approved local
 
 ## December 19, 2026. Resume after bridge and TLS verification
 
-[RG-EVAL-CW-BRIDGE](../openspec/changes/nexus-cw-bridge/verification.md) passed all four component tasks at 3272c62 with e8b848a keyboard and pointer checks. Local workspace progress is 24/40. Use the [launch guide](../README.md#search-a-git-snapshot-in-the-browser). The next independent decisions are L6 local Git/folder connector, API and index approval and L7 specific local generator, license and adapter approval. Neither follows automatically from the single-catalog approval. Chat and the complete journey remain downstream.
+[RG-EVAL-CW-BRIDGE](../openspec/changes/archive/2026-12-20-nexus-cw-bridge/verification.md) passed all four component tasks at 3272c62 with e8b848a keyboard and pointer checks. Local workspace progress is 24/40. Use the [launch guide](../README.md#search-a-git-snapshot-in-the-browser). The next independent decisions are L6 local Git/folder connector, API and index approval and L7 specific local generator, license and adapter approval. Neither follows automatically from the single-catalog approval. Chat and the complete journey remain downstream.
 
 [RG-P0-DEPS 3.3](../docs/traceability/execution-evidence.md#postgresql-dependency-verification-december-19) passed the approved dependency cases with [TLS-43](../docs/phase0/execution/postgres-tls-43/REPORT.md), reaching 7/17. Retain the adverse findings and all production gates. The next dependency work needs exact bundled artifact provenance and notices, frozen asset selections, approved containment and framework inputs, replacement fixtures, model authorization or the reference host. No existing WSL profile or installed package changed. Do not replay verified cases to substitute for missing inputs.
 
@@ -84,13 +84,13 @@ Separately approved RG-P0-PG-TLS-43 under RG-P0-DEPS 3.3 for disposable network-
 
 RG-P0-PG-CANCEL-42 started at 18:02 EST on 3ed9c5a. Codex owns the cancellation checks in evaluation/dependencies/postgres_controls, docs/phase0/execution/postgres-cancel-42 and related evidence links. This bounded part of RG-P0-DEPS 3.3 follows 1.1, Native-34, Roles-38 and Callers-40 for CORE-009, CORE-011, CORE-012 and HUB-024. Observe the scoped read blocked on the test table, cancel and require a clean unscoped checkout and a permitted sibling read on the same backend. Keep the private socket, pinned libraries and authorization design unchanged.
 
-[Cancel-42](../docs/phase0/execution/postgres-cancel-42/REPORT.md) passed live on PostgreSQL 16.16 and passed 28 offline checks and independent review. The original lab and host hashes matched after shutdown. Task 3.3 remains open at 6/17 pending a separately authorized authentication and encrypted transport fixture. The workspace remains at 20/40 pending [bridge approval](../openspec/changes/nexus-cw-bridge/design.md). Do not rerun these completed checks as a substitute for either approval.
+[Cancel-42](../docs/phase0/execution/postgres-cancel-42/REPORT.md) passed live on PostgreSQL 16.16 and passed 28 offline checks and independent review. The original lab and host hashes matched after shutdown. Task 3.3 remains open at 6/17 pending a separately authorized authentication and encrypted transport fixture. The workspace remains at 20/40 pending [bridge approval](../openspec/changes/archive/2026-12-20-nexus-cw-bridge/design.md). Do not rerun these completed checks as a substitute for either approval.
 
 ## December 19, 2026. PostgreSQL checkpoint dependency reconciliation
 
 RG-P0-PG-CLOSURE-41 started at 17:26 EST on 35f12bf. Codex owns evaluation/dependencies/postgres_controls/test_checkpoint_profile.py, docs/phase0/execution/postgres-closure-41 and linked tracking entries. Under RG-P0-DEPS 3.4 after 1.1, compare the Checkpoint-39 selection and all reachable adapter wheels against the verified Native-33 profile for CORE-009, CORE-011, CORE-012 and HUB-024. Check negative cases without installing or loading any candidate.
 
-[Closure-41](../docs/phase0/execution/postgres-closure-41/REPORT.md) matched all 38 archived wheels, the active dependency graph and four client versions. All 23 offline tests and independent review passed. Task 3.4 stays open for unresolved compatibility checks. No production gate changed. The [workspace bridge](../openspec/changes/nexus-cw-bridge/tasks.md) still needs explicit authorization for its API and session design.
+[Closure-41](../docs/phase0/execution/postgres-closure-41/REPORT.md) matched all 38 archived wheels, the active dependency graph and four client versions. All 23 offline tests and independent review passed. Task 3.4 stays open for unresolved compatibility checks. No production gate changed. The [workspace bridge](../openspec/changes/archive/2026-12-20-nexus-cw-bridge/tasks.md) still needs explicit authorization for its API and session design.
 
 ## December 19, 2026. PostgreSQL caller authorization
 
@@ -102,7 +102,7 @@ RG-P0-PG-CALLERS-40 started at 17:20 EST on 3dec264. Codex owns the new caller f
 
 Verified import, privacy, packing and retrieval at f7e1260 and the [turn budget](../openspec/changes/archive/2026-12-19-nexus-cw-budget/verification.md) at 8c5d154. Five local components have independent review and live evidence. OpenSpec progress is 20 of 40 tasks. Production gates remain unchanged.
 
-Resume with `$poteto-mode $openspec-apply-change nexus-cw-bridge` after explicit approval of the [connected interface and session](../openspec/changes/nexus-cw-bridge/design.md). Keep the static UI offline. Sources require connector and format approval. Models require a runtime and generator decision. Chat waits for the model and the integrated journey waits for chat and sources. No connected or hosted calls were enabled.
+Resume with `$poteto-mode $openspec-apply-change nexus-cw-bridge` after explicit approval of the [connected interface and session](../openspec/changes/archive/2026-12-20-nexus-cw-bridge/design.md). Keep the static UI offline. Sources require connector and format approval. Models require a runtime and generator decision. Chat waits for the model and the integrated journey waits for chat and sources. No connected or hosted calls were enabled.
 
 Started from 0a6b2b6. Codex owns RG-EVAL-CW-IMPORT and integration. Isolated worktrees own PRIVACY, PACKING and RETRIEVAL for their listed Nexus modules and tests. The execution request approves the local roadmap within existing boundaries. API, model, credential and schema decisions remain separate.
 

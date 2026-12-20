@@ -4,10 +4,10 @@
 
 Use a trusted single-user machine. The optional generator is a local process with no API key. Keep its listener isolated from other users and untrusted browser pages. The ordinary launcher assumes you manage that isolation. Only the test below creates a separate network namespace. The app never downloads weights.
 
-For the tested Linux x64 setup, use Ubuntu 24.04 and a new private directory. Read the [artifact list](../openspec/changes/nexus-cw-models/evidence/runtime.json). Download the four listed files there from their pinned URLs. Check all four file sizes and SHA-256 values before extracting. The following PowerShell commands run from this repository and create a new staging folder.
+For the tested Linux x64 setup, use Ubuntu 24.04 and a new private directory. Read the [artifact list](../openspec/changes/archive/2026-12-20-nexus-cw-models/evidence/runtime.json). Download the four listed files there from their pinned URLs. Check all four file sizes and SHA-256 values before extracting. The following PowerShell commands run from this repository and create a new staging folder.
 
 ```powershell
-$assets = Get-Content -Raw openspec/changes/nexus-cw-models/evidence/runtime.json | ConvertFrom-Json
+$assets = Get-Content -Raw openspec/changes/archive/2026-12-20-nexus-cw-models/evidence/runtime.json | ConvertFrom-Json
 $stage = New-Item -ItemType Directory -Path (Join-Path $HOME ("rg-model-" + [guid]::NewGuid()))
 foreach ($asset in $assets.artifacts) {
     $out = Join-Path $stage.FullName $asset.name
@@ -42,7 +42,7 @@ LD_LIBRARY_PATH="$runtime/lib/usr/lib/x86_64-linux-gnu" \
 
 In a second terminal follow the [workspace steps](../README.md#test-a-local-chat-model). The server accepts only a decimal port from 1024 to 65535. It checks the alias and 2,048-token context before sending a fixed question with a 32-token reply cap. An unavailable reply can mean the runtime is stopped, the pin differs or the context is wrong. Verify the command and explicitly retry. No redirect or provider fallback is allowed. A matching alias does not prove file integrity.
 
-To reproduce the [automated check](../openspec/changes/nexus-cw-models/verification.md), stop the manual server. Use the printed Linux runtime path. For a fresh directory containing only these public artifacts, run `chmod 755 "$runtime"` in Ubuntu so the unprivileged test process can traverse it. On the tested disposable WSL host the default user could create network namespaces. The test runs the model as UID 65534 with only loopback. Use an isolated fixture directory containing only the checked public files. Install Chromium as described in [Verify](#verify).
+To reproduce the [automated check](../openspec/changes/archive/2026-12-20-nexus-cw-models/verification.md), stop the manual server. Use the printed Linux runtime path. For a fresh directory containing only these public artifacts, run `chmod 755 "$runtime"` in Ubuntu so the unprivileged test process can traverse it. On the tested disposable WSL host the default user could create network namespaces. The test runs the model as UID 65534 with only loopback. Use an isolated fixture directory containing only the checked public files. Install Chromium as described in [Verify](#verify).
 
 ```powershell
 Set-Location nexus
@@ -79,7 +79,7 @@ Try the [README example](../README.md#ask-about-a-readme) with a fresh grant. An
 - **Ask** uses a preview once. The model has eight seconds to respond. A supported answer must match one excerpt for a single file or both excerpts for a pair. A shortened answer, even a correct date on its own, falls back to search. Asking for an exact quote can help. Check the citation yourself because the model can pick an irrelevant line. Try more specific keywords for empty results or a shorter question if over budget.
 - **Stop** ignores late output. **Retry** makes a new preview for explicit confirmation. If the runtime is unavailable, check the destination and restart the pinned server before retrying. Keyword search works separately. After withdrawal or a revision change, review and index again. Close the session to discard its working state.
 
-See the [workspace API](workspace-openapi.json) and [live evidence](../openspec/changes/nexus-cw-chat/verification.md). Run `node tests/chat-browser.mjs` from nexus with the same isolated test environment as the generator check. The test uses temporary files and stops its servers.
+See the [workspace API](workspace-openapi.json) and [live evidence](../openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md). Run `node tests/chat-browser.mjs` from nexus with the same isolated test environment as the generator check. The test uses temporary files and stops its servers.
 
 ## Source grants
 
@@ -95,7 +95,7 @@ The [PowerShell example](../README.md#search-a-folder-or-a-whole-git-checkout) u
 - **Retry preview** after an interrupted batch or a file change. If indexing stays incomplete, narrow the roots. Each root allows 2,048 entries (including directories for folders), 8 MiB of candidates and ignore rules, and 100,000 UTF-16 units per file. Preview and individual batches have nine seconds each. The serialized index is capped at 16 MiB per revision. Process memory also includes working data and any active revision. Search has five seconds, 500 query units, up to three excerpts and 100,000 units of winning files combined. A file with over 1,000 passages can be searched in sections.
 - The [same local API](workspace-openapi.json) and session rules below apply. Pairing and the session each expire after 15 minutes. The grant remains on disk until removed. No keyword sidecar is required for this mode.
 
-From `nexus`, run `node tests/sources-browser.mjs --timings` with Playwright Chromium to reproduce [the live review](../openspec/changes/nexus-cw-sources/verification.md). It uses a disposable checkout and folder, a file lock on Windows or mode bits on Unix (run unprivileged), and writes captures to `screenshots/sources`.
+From `nexus`, run `node tests/sources-browser.mjs --timings` with Playwright Chromium to reproduce [the live review](../openspec/changes/archive/2026-12-20-nexus-cw-sources/verification.md). It uses a disposable checkout and folder, a file lock on Windows or mode bits on Unix (run unprivileged), and writes captures to `screenshots/sources`.
 
 ## Connected workspace
 

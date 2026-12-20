@@ -12,11 +12,11 @@ Join the two verified flows using a pinned Git tree, a separately granted folder
 
 ## Dependencies and approval
 
-Require accepted evidence from [chat](../nexus-cw-chat/tasks.md) and [sources](../nexus-cw-sources/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency. On December 20, 2026, the owner authorized one explicitly selected Git file and one folder file in the existing preview array, one bounded offline Qwen turn, common Git parity and independent first-use review. Preserve single-file behavior, the agent APIs and all production gates. OpenSpec readiness reports artifact availability only.
+Require accepted evidence from [chat](../2026-12-20-nexus-cw-chat/tasks.md) and [sources](../2026-12-20-nexus-cw-sources/tasks.md). Use existing evaluation interfaces and dependencies. Seek approval before any new API, credential flow, stored schema or dependency. On December 20, 2026, the owner authorized one explicitly selected Git file and one folder file in the existing preview array, one bounded offline Qwen turn, common Git parity and independent first-use review. Preserve single-file behavior, the agent APIs and all production gates. OpenSpec readiness reports artifact availability only.
 
 ## Risks and verification
 
-Have an independent reviewer complete the first session without developer assistance. Record outcomes at all three sizes, refine failures, retest and confirm teardown releases resources. Record clean launch to first verifiable cross-store answer using the [shared review procedure](../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
+Have an independent reviewer complete the first session without developer assistance. Record outcomes at all three sizes, refine failures, retest and confirm teardown releases resources. Record clean launch to first verifiable cross-store answer using the [shared review procedure](../../../../docs/requirements/context-workspace/ROADMAP.md#review). Preserve the failing test, independent review disposition and repeatable verification in verification.md beside this design.
 
 ## Rollback
 
