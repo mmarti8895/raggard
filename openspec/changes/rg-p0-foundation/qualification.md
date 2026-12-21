@@ -4,7 +4,7 @@
 
 ## Reproduce
 
-Use uv 0.11.2 in a clean checkout. These are the [CI commands](../../../.github/workflows/foundation.yml). They use synthetic inputs. The first sync requires access to the pinned packages.
+Use uv 0.11.2 in a clean checkout. Set RUNNER_TEMP to a fresh private directory for local Bash runs. These are the [CI commands](../../../.github/workflows/foundation.yml). They use synthetic inputs. The first sync requires access to the pinned packages.
 
 ~~~sh
 uv lock --check
@@ -15,7 +15,9 @@ uv run --no-sync mypy src tests/components tests/contracts
 uv run --no-sync python -m raggard.contracts.export --check
 uv run --no-sync coverage run --branch --source=raggard -m pytest -q
 uv run --no-sync coverage report -m --fail-under=100
-uv build --wheel
+uv pip check
+uv build --offline --no-cache --wheel --out-dir "$RUNNER_TEMP/wheels"
+sha256sum pyproject.toml uv.lock .venv/bin/python "$(command -v uv)" "$RUNNER_TEMP"/wheels/*.whl
 ~~~
 
 - At 1fcf8b2 the previously absent build and lock became executable. The [lock](../../../uv.lock) has LF SHA-256 `973d7949d3a485dd800ad04eefee3e2bd99aac2aafd7058681ae99970dbe4c9f`. GitHub PR checks have a read-only token, no persisted checkout credential, no deployment step and a 12-minute timeout. Checkout is commit pinned. The Linux uv wheel is hash pinned.
@@ -37,6 +39,30 @@ Pydantic 2.14.4 generates bounded data shapes. PyJWT 2.15.1 and cryptography 51.
 ## Limits
 
 Task 1.3 remains open for acceptance of the exact build inputs and a CI result on the reviewed revision. The frozen local build is a candidate. No remote PR was submitted. Downstream transport and UI integration are separate from component acceptance. End-to-end service parity, scope-bound pagination, per-node input and output schemas, durable acceptance, cancellation, live issuer lifecycle and all adapter integrations still require their approved backends. The current contract uses a bounded scalar field map for node payloads and reviewed artifact references for drafts. The existing Nexus endpoints continue to serve their own evaluation profile. No new API is listening. No production lock, hosted CI result, release approval or downstream task completion follows from this run.
+
+## Reviewed local build and immutability
+
+December 20, 2026. Code e6bdfe4, task 1.3 under ADR 0015 after 2.1 through 2.3. Requirements and limits follow the [foundation register](../../../docs/phase0/execution/parallel-tracks.md). No public wire change.
+
+On d503976 the [first seven regressions](../../../tests/components/test_immutable_maps.py) reported missing TypeError or ValueError. Clearing a prepared one-call budget restored the 30-call default under the same key. SQL accepted two rows for a one-row calculation. The first repair blocked direct updates but independent review reproduced a changed budget during equality comparison and a leaked field in a masked dump. Another test reproduced rejection of a reused validated budget.
+
+The final records store scalar pairs in immutable tuples and delegate filtering to the Pydantic serializer. Validated budgets work in subsequent requests, including default budgets. Sequence pairs still fail validation. The checks cover SQL parameters, result rows, aliases, workflow inputs, copies, exclusions and declared row bounds. Revert the candidate locally by withholding the v1 adapter. Preserve the separate Nexus grants.
+
+The CI job previously built with the default cache and omitted build identities from its output. It now checks compatibility of installed packages and builds offline without cache through the pinned uv tool's built-in backend. The frozen sync is a separate stage. No new build package was resolved during the offline build. The hash report is evidence for review, not an approved allowlist.
+
+| Input or result | SHA-256 |
+|---|---|
+| pyproject.toml | `5c1798da49cc754aaf00237f8b871dbc731ec81881d2adaf70d677eba17debef` |
+| uv.lock | `973d7949d3a485dd800ad04eefee3e2bd99aac2aafd7058681ae99970dbe4c9f` |
+| Windows venv python.exe launcher | `0b471133e110cfb53a061cad528ce8e517d7b9ac41a0a396c39ad795a487fc14` |
+| Windows uv 0.11.2 | `0548e585d7030d3be5e23cbf32da0d510a4225d15b72c28b15cc7ee7187dbb59` |
+| Linux CPython 3.12.10 executable | `bb51835a056505237a67178912a78185ce18a378d65cc3a97f2bc1ed1629010c` |
+| Linux uv 0.11.2 executable in CI-pinned wheel | `5c339318bf969cb34848d7616a0c9e6ab27478a8b5cb46dd3ae94d182ea5aa8d` |
+| Both raggard-0.1.0.dev0-py3-none-any.whl builds | `df7eb01df937e7f3018ca49b656d5e3e62ad7736ce597ea018aeed82c36cd444` |
+
+The Windows 3.12.10 environment and a fresh unprivileged Linux checkout copy under Ubuntu 24.04 WSL passed 89 tests and 41 subtests each. Linux covered 713 source statements and 132 branches. The Windows run with `--source=raggard,tests/components,tests/contracts` covered 1,419 statements and 230 branches. Both measured 100%. Ruff lint and format, mypy, schema export and lock checks passed. The Linux frozen sync used 25 distributions and Windows pip check covered 26. The Linux run verified the exact embedded uv executable against its CI-pinned wheel and exercised the final job commands locally. Windows used Get-FileHash for the same checks.
+
+The packaged Python files matched the checkout. Executing the CLI from the wheel with isolated Python accepted a synthetic query and rejected caller tenant and paid-budget fields with exit 2. No input marker was echoed. The local Raggard menu help remained available. No interface was activated. Live identity, full service parity, accepted build inputs and a successful hosted run on the reviewed revision remain open.
 
 ## Integrated checkpoint
 

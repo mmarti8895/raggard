@@ -42,4 +42,6 @@ jobs:
           uv run --no-sync python -m raggard.contracts.export --check
           uv run --no-sync coverage run --branch --source=raggard -m pytest -q
           uv run --no-sync coverage report -m --fail-under=100
-          uv build --wheel
+          uv pip check
+          uv build --offline --no-cache --wheel --out-dir "$RUNNER_TEMP/wheels"
+          sha256sum pyproject.toml uv.lock .venv/bin/python "$(command -v uv)" "$RUNNER_TEMP"/wheels/*.whl
