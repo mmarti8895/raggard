@@ -205,12 +205,11 @@ export const workspace = {
     const { createWorkspace } = await import("./connected.mjs");
     if (!roots.every(({ root }, i) => same(root, identities[i])))
       invalid("Source changed. Review the roots again.");
-    const { path, release } = privateGrant(temp, roots, secure, io);
-    let server,
-      stopped = false;
+    let server, grant;
+    const shutdown = new AbortController();
     function stop() {
-      if (stopped) return;
-      stopped = true;
+      if (shutdown.signal.aborted) return;
+      shutdown.abort();
       signals.off("SIGINT", stop);
       signals.off("SIGTERM", stop);
       if (server?.listening) {
@@ -220,19 +219,22 @@ export const workspace = {
         ).unref();
         server.close(() => clearTimeout(force));
       }
-      release();
+      grant?.release();
     }
+    signals.once("SIGINT", stop);
+    signals.once("SIGTERM", stop);
     try {
-      const session = createWorkspace(path, {
+      grant = privateGrant(temp, roots, secure, io);
+      const session = createWorkspace(grant.path, {
         onClose: stop,
         generatorPort,
         retrieval,
       });
       server = session.server;
       server.listen(0, "127.0.0.1");
-      await once(server, "listening");
-      signals.once("SIGINT", stop);
-      signals.once("SIGTERM", stop);
+      await once(server, "listening", {
+        signal: AbortSignal.any([shutdown.signal, AbortSignal.timeout(5000)]),
+      });
       io.print(
         "Raggard workspace at http://127.0.0.1:" +
           server.address().port +
@@ -243,8 +245,10 @@ export const workspace = {
           session.code,
       );
       return { server };
-    } catch {
+    } catch (error) {
+      if (shutdown.signal.aborted) return;
       stop();
+      if (error instanceof CliError) throw error;
       throw new CliError(
         4,
         "Workspace unavailable. Check the approved roots and local tools. Vector and hybrid search require the prepared embedding model.",

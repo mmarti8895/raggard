@@ -434,3 +434,20 @@ test("explicit retrieval and model port still require Qwen selection", async (t)
   await session.post("close");
   await session.released();
 });
+
+test("an interrupt at bind time prevents pairing and releases the grant", async (t) => {
+  const ctx = launchContext(t);
+  const listen = http.Server.prototype.listen;
+  t.mock.method(http.Server.prototype, "listen", function (...args) {
+    t.after(() => this.close());
+    this.once("listening", () => ctx.signals.emit("SIGINT"));
+    return listen.apply(this, args);
+  });
+  const result = await workspace.run(
+    { io: ctx.io, values: { folder: ctx.folder } },
+    { temp: ctx.temp, signals: ctx.signals },
+  );
+  assert.equal(Boolean(result), false);
+  assert.deepEqual(readdirSync(ctx.temp), []);
+  assert.doesNotMatch(ctx.output.join(" "), /pairing code/);
+});
