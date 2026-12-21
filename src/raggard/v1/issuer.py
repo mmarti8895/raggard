@@ -63,6 +63,7 @@ class Issuer:
                 result["header"].get("typ") != "at+jwt"
                 or type(claims["exp"]) is not int
                 or type(claims["iat"]) is not int
+                or ("nbf" in claims and type(claims["nbf"]) is not int)
                 or not 0 < claims["exp"] - claims["iat"] <= 3600
                 or not claims["jti"]
                 or not isinstance(claims["scope"], str)
