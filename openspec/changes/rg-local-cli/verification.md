@@ -23,3 +23,11 @@ Before setup the redirect test returned Unknown command. Eleven CLI tests pass w
 ## 3.1  Check two candidate requests
 
 After the initial unknown command and exit 2, five validator tests passed. Windows and Linux compared both README examples with the original raggard-contract process and got identical JSON. Both direct and guided checks including separate node fields returned the two POST templates. The validator only receives bounded local request input and prints metadata. The next duplicate-key regression reproduced exit 0 on both platforms and is tracked in 3.2.
+
+## 3.2  Bound and cancel local checks
+
+Regression for repeated event_id changed from 0 to 2 on Windows and Ubuntu. The actual Python validator accepted a 65,536-byte UTF-8 request through the adapter on both platforms. The adapter rejected 65,537 before dispatch. Used the in-process entry point for this case because cmd.exe has a smaller command length limit. Nine behavioral tests cover malformed and unknown fields, unavailable tools, timeouts, process termination, private stdin and sanitized output. Original validator, direct and guided examples all passed.
+
+## 4.1  Search explicit approved catalogs
+
+Initial missing adapter and ambient Python selection failures were reproduced. Four tests compared the existing local engine and CLI over Git navigation, repository search and retrieval including statuses, hashes, lines and warnings. Windows raggard.cmd query RAGFlow --catalog nexus/example.json --source requirements returned the original passages. The prepared model also returned a complete hybrid result.

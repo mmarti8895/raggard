@@ -22,13 +22,13 @@ Requires 1.2. Covers first use and local prerequisites.
 Requires 2.3. Covers the candidate CLI boundary in FR-09 and SCN-07. No execution acceptance.
 
 - [x] 3.1 Test and add guided and explicit `check query` and `check node run`. Compare both sample requests and normalized results to the original validator. Exercise separate field name and value prompts. Verify no network, node execution, source reads or generated answer.
-- [ ] 3.2 After 3.1, verify duplicate and unknown inputs, UTF-8 size boundaries, unavailable validator, timeout and cancellation. Confirm safe errors and exit codes on both platforms. Keep the original stdin command working.
+- [x] 3.2 After 3.1, verify duplicate and unknown inputs, UTF-8 size boundaries, unavailable validator, timeout and cancellation. Confirm safe errors and exit codes on both platforms. Keep the original stdin command working.
 
 ## 4. Search approved files
 
 Requires 2.3. Can proceed independently of group 3. Covers local FR-04, FR-07, FR-08 and FR-09 behavior.
 
-- [ ] 4.1 Test and add `query` over explicit catalogs. Compare terminal and JSON results against the existing client for source IDs, code navigation, indexed scope and supported ranking modes. Check line, version, excerpt, status and warnings.
+- [x] 4.1 Test and add `query` over explicit catalogs. Compare terminal and JSON results against the existing client for source IDs, code navigation, indexed scope and supported ranking modes. Check line, version, excerpt, status and warnings.
 - [ ] 4.2 After 4.1, test no match, conflicting selectors, bounds, missing models, permission withdrawal and missing sources. Verify that explicit semantic failure cannot silently become keyword success. Confirm that denied output reveals no content.
 - [ ] 4.3 After 4.1, test and add Git catalog preview, confirmed save and refresh with reuse. Try changed HEAD, stale review, invalid destinations, interrupted writes and duplicate names. Query the saved selection and verify older catalogs remain independent.
 
