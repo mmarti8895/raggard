@@ -1,10 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+import fs, {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { main } from "../cli-core.mjs";
-import { query } from "../cli-search.mjs";
+import { query, catalog } from "../cli-search.mjs";
 import { openCatalog } from "../agents/query.mjs";
 import { onboard } from "../agents/onboarding.mjs";
 import { potion, dimensions } from "../agents/potion.mjs";
@@ -21,13 +29,13 @@ function fixture(t) {
 async function cli(argv, answers) {
   const output = [],
     errors = [];
-  const code = await main([query], argv, {
+  const code = await main([query, catalog], argv, {
     interactive: Boolean(answers),
     print: (line) => output.push(line),
     error: (line) => errors.push(line),
     read: async () => {
-      assert.ok(answers.length, "unexpected prompt");
-      return answers.shift();
+      const answer = answers.shift();
+      return typeof answer === "function" ? answer() : (answer ?? null);
     },
   });
   return { code, out: output.join("\n"), error: errors.join("\n") };
@@ -354,4 +362,214 @@ test("semantic failures, missing sources and withdrawn grants release no content
     return encode;
   });
   await fails(hybrid, 3);
+});
+
+test("catalog preview discloses reads, exclusions and counts, writing only after approval", async (t) => {
+  const { dir, file } = fixture(t);
+  const repo = repository(dir);
+  repo.stage("skip.md", "Skip me.");
+  const { commit } = repo.commit("// First release.");
+  const args = [
+    "catalog",
+    "--repo",
+    repo.root,
+    "--include",
+    ".",
+    "--exclude",
+    "skip.md",
+    "--indexed",
+  ];
+  const preview = onboard(args.slice(1));
+  const json = await cli([...args, "--json"], []);
+  assert.deepEqual(JSON.parse(json.out), preview);
+  const text = await cli(args);
+  assert.match(text.out, /reads.*files/i);
+  assert.match(text.out, /excluded 1/);
+  assert.match(text.out, /built 1/);
+  for (const value of [preview.sources[0].id, preview.sources[0].path, commit])
+    assert.ok(text.out.includes(value));
+  await cli(args, ["n"]);
+  assert.deepEqual(readdirSync(dir), ["checkout"]);
+  const guided = await cli(
+    [],
+    ["2", repo.root, ".", "", "skip.md", "", "y", "n", "", "y", file, "0"],
+  );
+  assert.equal(guided.error, "");
+  assert.match(guided.out, /previous catalogs remain active/i);
+  const saved = readFileSync(file);
+  const old = openCatalog(file);
+  assert.equal(old.sourceIds.length, 1);
+  const next = join(dir, "next.json");
+  repo.stage("more.md", "Next milestone.");
+  const newer = repo.commit("// First release.");
+  const publish = [
+    ...args,
+    "--commit",
+    newer.commit,
+    "--output",
+    next,
+    "--reuse",
+    file,
+  ];
+  const refresh = await cli([...publish, "--json"], []);
+  assert.deepEqual(JSON.parse(refresh.out).index, {
+    built: 1,
+    reused: 1,
+    removed: 0,
+  });
+  assert.deepEqual(readFileSync(file), saved);
+  const search = ["query", "milestone", "--repository", "--json", "--catalog"];
+  assert.equal(
+    JSON.parse((await cli([...search, file])).out).status,
+    "insufficient_evidence",
+  );
+  assert.equal(
+    JSON.parse((await cli([...search, next])).out).answer,
+    "Next milestone.",
+  );
+  assert.deepEqual(
+    old.query({ scope: "repository", query: "release" }).answer,
+    "// First release.",
+  );
+  assert.equal((await cli(publish)).code, 6);
+  assert.equal(openCatalog(next).sourceIds.length, 2);
+});
+
+test("interactive catalog save rejects a stale review and explicit saves honor old pins", async (t) => {
+  const { dir, file } = fixture(t);
+  const repo = repository(dir);
+  const { commit } = repo.commit("// First.");
+  const args = ["catalog", "--repo", repo.root, "--include", "src"];
+  const changed = await cli(args, [
+    "y",
+    () => {
+      repo.commit("// Second.");
+      return file;
+    },
+  ]);
+  assert.equal(changed.code, 6);
+  assert.equal(existsSync(file), false);
+  const pinned = await cli([...args, "--commit", commit, "--output", file]);
+  assert.equal(pinned.code, 0);
+  assert.ok(pinned.out.includes(commit));
+  assert.match(pinned.out, /previous catalogs remain active/i);
+  const scoped = await cli([], ["2", repo.root, "src", "", "", "n", ":cancel"]);
+  assert.equal(scoped.error, "");
+  assert.deepEqual(readdirSync(dir).sort(), ["checkout", "review.json"]);
+});
+
+test("catalog refusals leave existing grants and Git metadata intact", async (t) => {
+  const { dir, file } = fixture(t);
+  const repo = repository(dir);
+  const { commit } = repo.commit("// Authorized.");
+  const prefix = ["catalog", "--repo", repo.root, "--include", "."];
+  const save = ["--commit", commit, "--output", file];
+  for (const extra of [
+    ["--output", file],
+    ["--commit", commit, "--output", file + "/"],
+    ["--commit", "HEAD", "--output", file],
+    ["--semantic"],
+    ["--reuse", file],
+    ["--principal", "other"],
+    ["--tenant", "other"],
+    ["--include", "*"],
+    ["--exclude", "private.txt"],
+    ["--commit", commit, "--output", join(repo.root, ".git", "unauthorized")],
+    ["--commit", commit, "--output", join(dir, "private", "invalid")],
+    ["--commit", commit, "--output", "//private/share"],
+  ]) {
+    const result = await cli([...prefix, ...extra, "--json"]);
+    assert.equal(result.code, 2);
+    assert.equal(result.out, "");
+    assert.doesNotMatch(result.error, /private\.txt|checkout\\|unauthorized/);
+  }
+  assert.equal((await cli(["catalog"])).code, 2);
+  assert.equal(
+    (await cli([...prefix, "--commit", "f".repeat(40), "--json"])).code,
+    4,
+  );
+  assert.equal((await cli([], ["2", null])).error, "");
+  const injection = await cli(
+    [],
+    ["2", repo.root, "--principal=other", "", "", "n", "0"],
+  );
+  assert.match(injection.error, /literal Git paths/);
+  assert.equal(existsSync(join(repo.root, ".git", "unauthorized")), false);
+  assert.equal(existsSync(file), false);
+  writeFileSync(file + ".keywords", "existing");
+  assert.equal((await cli([...prefix, ...save, "--indexed"])).code, 6);
+  assert.equal(readFileSync(file + ".keywords", "utf8"), "existing");
+  assert.equal(existsSync(file), false);
+});
+
+test("interrupted publication removes the companion file and temporary directory", async (t) => {
+  const { dir, file } = fixture(t);
+  const repo = repository(dir);
+  const { commit } = repo.commit("// Eligible.");
+  const link = fs.linkSync;
+  const mock = t.mock.method(fs, "linkSync", (from, to) => {
+    if (to === file) throw Error("interrupted");
+    return link(from, to);
+  });
+  syncBuiltinESMExports();
+  try {
+    const failed = await cli([
+      "catalog",
+      "--repo",
+      repo.root,
+      "--include",
+      ".",
+      "--commit",
+      commit,
+      "--output",
+      file,
+      "--indexed",
+      "--json",
+    ]);
+    assert.equal(failed.code, 4);
+    assert.equal(failed.out, "");
+    assert.equal(mock.mock.callCount(), 2);
+    assert.deepEqual(readdirSync(dir), ["checkout"]);
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  }
+});
+
+test("guided semantic indexing supports optional reuse and reports model failure", async (t) => {
+  const { dir, file } = fixture(t);
+  const repo = repository(dir);
+  const { commit } = repo.commit("// Milestone.");
+  const loader = t.mock.method(potion, "load", () => {
+    throw Error("Local model unavailable.");
+  });
+  const args = [
+    "catalog",
+    "--repo",
+    repo.root,
+    "--include",
+    ".",
+    "--indexed",
+    "--semantic",
+    "--commit",
+    commit,
+    "--output",
+    file,
+  ];
+  assert.equal((await cli(args)).code, 4);
+  assert.equal(existsSync(file), false);
+  loader.mock.mockImplementation(() => encode);
+  assert.equal((await cli(args)).code, 0);
+  const guided = await cli(
+    [],
+    ["2", repo.root, ".", "", "", "y", "y", file, "n", "0"],
+  );
+  assert.match(guided.out, /reused 1/);
+  assert.equal(guided.error, "");
+  const result = await parity(
+    file,
+    { query: "Milestone", scope: "repository", mode: "hybrid" },
+    ["--repository", "--retrieval", "hybrid"],
+  );
+  assert.equal(result.route, "hybrid");
 });

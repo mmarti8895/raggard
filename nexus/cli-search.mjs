@@ -1,3 +1,6 @@
+import { lstatSync, realpathSync } from "node:fs";
+import { basename, dirname, join, sep } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import { safe, CliError, invalid } from "./cli-core.mjs";
 
 async function repeated(io, key, label) {
@@ -134,5 +137,159 @@ export const query = {
         "Semantic search unavailable. Check the local embedding model and query.",
       );
     return { data, text: describeQuery(data) };
+  },
+};
+
+async function guideCatalog(io) {
+  const args = [
+    "--repo=" + (await io.ask("Git checkout")),
+    ...(await repeated(io, "include", "Include a literal path or . for all")),
+    ...(await repeated(io, "exclude", "Exclude a literal path")),
+  ];
+  if (await io.confirm("Build a repository index?")) {
+    args.push("--indexed");
+    if (
+      await io.confirm("Add vectors with the prepared local embedding model?")
+    )
+      args.push("--semantic");
+    const reuse = await io.ask(
+      "Previous catalog for reuse (blank for a fresh index)",
+    );
+    if (reuse) args.push("--reuse=" + reuse);
+  }
+  return args;
+}
+
+function describeCatalog(data) {
+  const { commit, sources, skipped, index } = data;
+  const lines = ["Commit " + commit, "Eligible files " + sources.length];
+  for (const { id, path } of sources) lines.push(id + "  " + safe(path));
+  lines.push(
+    "Skipped " +
+      Object.entries(skipped)
+        .map(([reason, count]) => reason + " " + count)
+        .join(", "),
+  );
+  if (index)
+    lines.push(
+      "Index built " +
+        index.built +
+        ", reused " +
+        index.reused +
+        ", removed " +
+        index.removed,
+    );
+  return lines.join("\n");
+}
+
+function destination(path, validLocalPath) {
+  if (!validLocalPath(path) || /[\\/]$/.test(path))
+    invalid("Choose a new file in a private local directory.");
+  let output;
+  try {
+    output = join(realpathSync.native(dirname(path)), basename(path));
+  } catch {
+    invalid("Choose an existing private directory.");
+  }
+  if (output.split(sep).some((part) => /^\.git[ .]*$/i.test(part)))
+    invalid("Choose a destination outside Git metadata.");
+  if (
+    lstatSync(output, { throwIfNoEntry: false }) ||
+    lstatSync(output + ".keywords", { throwIfNoEntry: false })
+  )
+    throw new CliError(6, "Destination already exists. Choose a new name.");
+  return output;
+}
+
+function prepare(onboard, args) {
+  try {
+    return onboard(args);
+  } catch (e) {
+    if (e.message.startsWith("Local model unavailable"))
+      throw new CliError(
+        4,
+        "Check the local embedding model before using --semantic.",
+      );
+    if (e.message.startsWith("Could not create"))
+      throw new CliError(
+        4,
+        "Publication failed. Choose a writable private directory supporting hard links.",
+      );
+    if (e.message.startsWith("Git discovery failed"))
+      throw new CliError(
+        4,
+        "Check Git, the local checkout and the requested commit.",
+      );
+    invalid(
+      "Check the literal Git paths, selection limits and index options. See catalog --help.",
+    );
+  }
+}
+
+export const catalog = {
+  name: "catalog",
+  title: "Prepare a Git catalog for an assistant",
+  usage:
+    "catalog --repo PATH --include PATH ... [--exclude PATH ...] [--indexed [--semantic] [--reuse FILE]] [--commit FULL_ID [--output NEW_FILE]] [--json]\nPreview reads selected files. Save only to a new file in a private directory. Previous catalogs remain active.",
+  options: {
+    repo: "value",
+    include: "multi",
+    exclude: "multi",
+    indexed: "flag",
+    semantic: "flag",
+    reuse: "value",
+    commit: "value",
+    output: "value",
+    json: "flag",
+  },
+  guide: guideCatalog,
+  async run({ values, io }) {
+    const { output, json, ...selection } = values;
+    const { validLocalPath } = await import("./agents/git.mjs");
+    const { onboard } = await import("./agents/onboarding.mjs");
+    if (!validLocalPath(selection.repo) || !selection.include)
+      invalid("Provide --repo and one or more literal --include paths.");
+    if (
+      (output !== undefined || selection.commit !== undefined) &&
+      !/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/i.test(selection.commit)
+    )
+      invalid(
+        "Provide the full --commit for the reviewed selection before saving.",
+      );
+    const args = [];
+    for (const [key, value] of Object.entries(selection)) {
+      for (const item of [value].flat())
+        args.push("--" + key + (item === true ? "" : "=" + item));
+    }
+    if (!json)
+      io.print(
+        "Preview reads the selected Git files. Previous catalogs remain active.",
+      );
+    let path = output;
+    if (path === undefined) {
+      const data = prepare(onboard, args);
+      const text = describeCatalog(data);
+      if (!io.interactive) return { data, text };
+      io.print(text);
+      if (
+        !(await io.confirm(
+          "Save this exact selection and commit in a new private catalog?",
+        ))
+      )
+        return;
+      path = await io.ask("New file path in a private directory");
+      if (!isDeepStrictEqual(data, prepare(onboard, args)))
+        throw new CliError(
+          6,
+          "Selection changed. Preview again before saving.",
+        );
+      if (!selection.commit) args.push("--commit=" + data.commit);
+    }
+    args.push("--output=" + destination(path, validLocalPath));
+    const data = prepare(onboard, args);
+    return {
+      data,
+      text: "Saved. Previous catalogs remain active.\n" + describeCatalog(data),
+    };
   },
 };
