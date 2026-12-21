@@ -1,8 +1,22 @@
-# RG-EVAL-HERMES-STDIO offline evidence
+# RG-EVAL-HERMES-STDIO verification
+
+## Latest checkpoint · 2026-12-21
+
+Task 3.1 is **BLOCKED** at live Hermes discovery. [Host results, controls and replay](3.1/verification.md) and [input hashes](3.1/inputs.sha256) preserve partial evidence only. Windows needs verified OS containment. WSL read back and removed the disposable registration, but loading the connection module requires native Linux psutil. No runtime alias, protocol or tool list was observed. No grant survives. Tasks 3.1 through 3.3 remain open.
+
+## Historical interruption checkpoint · 2026-12-21
+
+Task 2.3 passed on Windows and WSL Ubuntu. See the [interruption and recovery proof](2.3/verification.md) and [input hashes](2.3/inputs.sha256). Tasks 1.1 through 1.3 and 2.1 through 2.3 have verified evidence. All disposable grants ended. The first open criterion is the no-consent stop in 3.1. Real discovery requires a separately authorized, isolated Hermes client and fresh fixture grant on each host. No profile or model authorization carries forward.
+
+## Historical SDK query checkpoint · 2026-12-21
+
+Task 2.2 passed on Windows and WSL Ubuntu. See the [live SDK matrix, review and reproduction](2.2/verification.md) and [integrated input hashes](2.2/inputs.sha256). Tasks 1.1 through 1.3 and 2.1 through 2.2 have verified evidence. The first open criterion is live SDK interruption in 2.3. Fresh authorization for local recovery, withdrawal and new synthetic retry grants is required. No grant survives this run. Tasks 3.1 through 3.3 remain blocked. The offline sections below describe the prior checkpoint and its original permissions.
+
+## Historical offline evidence
 
 The approved [planning inputs](../review.sha256) matched `46b0ae31bb5b988f83be4323dda23183f4776f879bfa29a433f2944471c1ac1b` on base `cc4dd04d3284f550206af38a1326a93bbb9369a3`. Only [tasks](../tasks.md) 1.1 through 1.3 and 2.1 are approved. [Verification commands and scenarios](../verification.md) apply. The lead owns integration, both guides, test changes and task records. Independent reviewers have read-only scope.
 
-## Availability
+### Availability at the offline checkpoint
 
 Task 2.2 is BLOCKED pending fresh narrow fixture authorization and an approved SDK environment on each host. The old grants ended. Tasks 2.3 and 3.1 through 3.3 remain blocked by dependency. Disposable profile use and a local model turn each require their own permission. No production gate changes.
 
@@ -47,7 +61,7 @@ Run `python -I -S -B -m unittest discover -s nexus/tests -p test_stdio_query.py`
 
 U passed 19 Node controls and 39 Python tests. Using coverage.py 7.16.2 with the [specified branch gate](../verification.md#commands-and-gates), the example covered 89 statements and 30 branches, its test covered 135 and 12, and every selected file reached 100%. Ruff initially flagged exception handling and dictionary construction. Mypy flagged a nested test dictionary. Corrected both. Run the project interpreter with `-B -m ruff check`, `-B -m ruff format --check` and `-B -m mypy` on the two Python files above. Ruff 0.17.7 and mypy 1.18.2 passed. A fresh engineering reviewer reran the 15 cases and independently confirmed coverage and all fixes. Native reviewers used the same model family. These results do not verify a live SDK, process cleanup or a Hermes conversation.
 
-## Offline checkpoint and resume
+## Historical offline checkpoint and original resume conditions
 
 The [input manifest](inputs.sha256) lists both guides, help and tests, example, unchanged lockfile and task records. Its raw SHA-256 is `29f24ca35d98b054c6a28d38e6c8fbf52a091ef1b066ea54f81d8a77a4ca2f08`. The other edits are the four task marks and this evidence directory. The two shared guides now include approved additions. Their current hashes supersede the two guide entries in the earlier [01 manifest](../../rg-eval-evidence-journey/evidence/3.1/inputs.sha256) for workspace comparisons. Keep the earlier manifest intact. The other four inputs and all previous proposal and evidence files are unchanged.
 
