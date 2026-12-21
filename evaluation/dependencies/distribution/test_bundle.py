@@ -1,6 +1,7 @@
 import json
 import os
 import runpy
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -53,6 +54,76 @@ class Candidate(unittest.TestCase):
         self.assertFalse((self.stage / "pg-password").exists())
         with self.assertRaises(FileExistsError):
             bundle.stage(self.stage)
+
+    def test_build_only_contracts(self):
+        with patch.object(
+            sys, "argv", ["bundle.py", "--build-only-contracts", str(self.stage)]
+        ):
+            runpy.run_path(str(bundle.HERE / "bundle.py"), run_name="__main__")
+        expected = json.loads(bundle.COMPOSE.read_bytes())
+        held = expected["services"].pop("contracts")
+        self.assertEqual(
+            json.loads((self.stage / "compose.json").read_bytes()), expected
+        )
+        receipt = json.loads((self.stage / "inventory.json").read_bytes())
+        self.assertEqual(set(receipt["images"]), {"nexus", "postgres"})
+        self.assertNotIn(held["image"], json.dumps(receipt))
+        self.assertFalse((self.stage / "contracts").exists())
+        self.assertEqual(len(receipt["files"]), 13)
+        self.assertEqual(
+            receipt["files"],
+            {
+                f.relative_to(self.stage).as_posix(): sha256(f.read_bytes()).hexdigest()
+                for f in self.stage.rglob("*")
+                if f.is_file() and f.name != "inventory.json"
+            },
+        )
+
+    def test_build_only_checks_inputs_before_execution_or_delivery(self):
+        with (
+            patch.object(bundle, "REVIEWED_INPUTS", "0" * 64),
+            patch.object(subprocess, "run") as run,
+            self.assertRaisesRegex(ValueError, "schema inputs"),
+        ):
+            bundle.stage(self.stage, build_only_contracts=True)
+        run.assert_not_called()
+        self.assertFalse(self.stage.exists())
+        with (
+            patch.object(
+                subprocess,
+                "run",
+                side_effect=subprocess.CalledProcessError(1, "python"),
+            ) as run,
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            bundle.stage(self.stage, build_only_contracts=True)
+        self.assertEqual(run.call_args.args[0][1:4], ["-E", "-S", "-B"])
+        self.assertFalse(self.stage.exists())
+        self.assertFalse(run.call_args.kwargs["cwd"].exists())
+
+    def test_changed_lock_or_contract_cannot_enter_build_only_variant(self):
+        lock = self.stage.parent / "postgres.lock"
+        original = (bundle.HERE.parent / lock.name).read_bytes()
+        lock.write_bytes(original.replace(b"annotated-doc==0.", b"annotated-doc==1."))
+        root = self.stage.parent / "checkout"
+        for name in ("src/raggard/contracts", "docs/contracts"):
+            shutil.copytree(bundle.ROOT / name, root / name)
+        (root / "nexus").mkdir()
+        for asset in bundle.ASSETS:
+            shutil.copyfile(bundle.ROOT / "nexus" / asset, root / "nexus" / asset)
+        for change in ("lock", "schema"):
+            with (
+                self.subTest(change=change),
+                patch.object(bundle, "HERE", lock.parent / "distribution"),
+                patch.object(bundle, "ROOT", root),
+                patch.object(subprocess, "run") as run,
+            ):
+                with self.assertRaises(ValueError):
+                    bundle.stage(self.stage, build_only_contracts=True)
+                run.assert_not_called()
+                self.assertFalse(self.stage.exists())
+            lock.write_bytes(original)
+            (root / "docs/contracts/local-query.schema.json").write_bytes(b"{}")
 
     def test_only_local_ui_and_isolated_checks(self):
         bundle.stage(self.stage)
