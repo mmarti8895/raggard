@@ -582,7 +582,7 @@ Live tests require their separate isolated environments. These results apply to 
 
 ## Run the planning sandbox on Windows
 
-From the repository root in a regular PowerShell window with Python and the Codex CLI (`codex.cmd`) on PATH, run
+Use a regular PowerShell window with Python and the Codex CLI on PATH. The checker accepts native `codex.exe` or legacy `codex.cmd` in an absolute PATH directory outside the checkout. It stops if the selected sandbox fails. From the repository root, run
 
 ```powershell
 python -I -B scripts/sandbox.py
@@ -592,7 +592,7 @@ The launcher copies only the planning inputs and checker to a temporary director
 
 Use this for trusted project checks only. The copy does not restrict what host files the process can read. The 60-second timeout applies to the launcher and may leave child processes running. Production worker isolation and dependency experiments remain separate.
 
-Run the launcher's unit tests with `python -B -m unittest scripts.test_sandbox`.
+Run the launcher's unit tests with `python -X utf8 -B -m unittest scripts.test_sandbox scripts.test_tracks`.
 
 ## Explore the project
 
