@@ -14,8 +14,8 @@ For each behavior, reproduce the missing result in a failing test first. Impleme
 Requires 1.2. Covers first use and local prerequisites.
 
 - [x] 2.1 Test and add the two checkout launchers and the shared menu in `nexus/cli.mjs`. Cover help, Back, Cancel, redirected input, missing Node, paths with spaces and quoted arguments on Windows and Linux. Verify the basic browser works with Node alone.
-- [ ] 2.2 After 2.1, test and implement read-only `doctor` with human and JSON output. Distinguish missing optional tools from failure of the requested feature. Verify no downloads, source reads or provider calls.
-- [ ] 2.3 After 2.2, test and implement consent-based `setup` and `setup --checks`. Exercise fresh, healthy, conflicting, concurrent, interrupted and offline installs in disposable checkouts. Launch from an unrelated project and try redirected install paths. Compare both projects' lockfiles and existing environments before and after. Verify repeat setup performs no install.
+- [x] 2.2 After 2.1, test and implement read-only `doctor` with human and JSON output. Distinguish missing optional tools from failure of the requested feature. Verify no downloads, source reads or provider calls.
+- [x] 2.3 After 2.2, test and implement consent-based `setup` and `setup --checks`. Exercise fresh, healthy, conflicting, concurrent, interrupted and offline installs in disposable checkouts. Launch from an unrelated project and try redirected install paths. Compare both projects' lockfiles and existing environments before and after. Verify repeat setup performs no install.
 
 ## 3. Replace the two piped JSON examples
 

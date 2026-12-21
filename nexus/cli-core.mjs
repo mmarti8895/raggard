@@ -98,7 +98,8 @@ export async function main(
     return 4;
   }
   const guided = !argv.length && io.interactive;
-  const menu = commands
+  const visible = commands.filter((c) => !c.hidden);
+  const menu = visible
     .map((c, i) => i + 1 + "  " + c.title + "  (" + c.name + ")")
     .join("\n");
   do {
@@ -112,17 +113,19 @@ export async function main(
         );
         const choice = await io.ask("Choose");
         if (choice === "0") return 0;
-        const selected = commands.find((c, i) => String(i + 1) === choice);
+        const selected = visible.find((c, i) => String(i + 1) === choice);
         if (!selected) invalid("Choose a listed number.");
-        args = [
-          ...selected.name.split(" "),
-          ...(selected.guide ? await selected.guide(io) : []),
-        ];
+        args = selected.choose
+          ? await selected.choose(io)
+          : [
+              ...selected.name.split(" "),
+              ...(selected.guide ? await selected.guide(io) : []),
+            ];
       }
       if (!args.length || ["help", "-h", "--help"].includes(args[0])) {
         io.print(
           "Raggard   Local workspace\n" +
-            menu +
+            commands.map((c) => c.name + "  " + c.title).join("\n") +
             "\nRun raggard COMMAND --help for options.",
         );
         return 0;

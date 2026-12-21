@@ -11,3 +11,11 @@ At e0547de on Windows with Node 24.14.0 both README examples returned validated 
 ## 2.1  Launch a shared menu
 
 Before implementation the redirected invocation test got empty output. Five Node tests now pass at 100% for cli and cli-core. In clean paths with spaces, both launchers returned 4 without Node, rejected an unexpected quoted argument containing an ampersand with 2 and showed command help. Windows ConPTY and Ubuntu 24.04 PTY both selected 1 and fetched the Raggard page over loopback without node_modules. Back, Cancel and EOF ran in the terminal tests. Remaining menu commands register with their owning tasks.
+
+## 2.2  Report feature readiness
+
+Red test saw Unknown command. node --test with CLI coverage passed 7 tests at 100%. Windows doctor reported installed models and both environments ready. Ubuntu seed reported both environments ready and optional model absent. The read-only probes use local package versions, isolated Python imports, offline uv discovery and local model hashes. No user catalog, network provider or installer is opened.
+
+## 2.3  Install only on explicit consent
+
+Before setup the redirect test returned Unknown command. Eleven CLI tests pass with 100% lines, branches and functions, including concurrent locks, conflicts, cancellation, timeout, missing child and partial output. Windows ConPTY and Ubuntu PTY ran setup then setup --checks from a different project with npm, UV and virtual environment redirects. Both first installs and both repeats passed on each OS. Compared lock bytes and directory snapshots including mtimes in the unrelated project and reused targets. Zero changes and zero repeat installs. A missing offline tarball in each disposable checkout failed with recovery instructions and released the lock.

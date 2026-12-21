@@ -1,5 +1,5 @@
 import { main, terminal } from "./cli-core.mjs";
-import { createServer } from "./server.mjs";
+import { doctor } from "./cli-tools.mjs";
 import { once } from "node:events";
 
 export const open = {
@@ -7,6 +7,7 @@ export const open = {
   title: "Start the sample workspace and show its address",
   usage: "open",
   async run({ io }) {
+    const { createServer } = await import("./server.mjs");
     const server = createServer();
     server.listen(0, "127.0.0.1");
     await once(server, "listening");
@@ -18,7 +19,16 @@ export const open = {
     return { server };
   },
 };
-export const commands = [open];
+import { setup, toolsMenu } from "./cli-setup.mjs";
+export const commands = [
+  open,
+  {
+    ...doctor,
+    title: "Check this computer or set up local tools",
+    choose: toolsMenu,
+  },
+  { ...setup, hidden: true },
+];
 
 if (import.meta.main !== false)
   process.exitCode = await main(commands, process.argv.slice(2), terminal());
