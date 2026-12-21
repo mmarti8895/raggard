@@ -4,7 +4,7 @@ Raggard helps you and your AI assistant **find answers in approved files and che
 
 **Phase 0 · Local evaluation.** You can try search and chat on your own machine. The production service is still in development.
 
-[Try your first search](#run-your-first-search) · [Connect a repository or folder](#search-a-folder-or-a-whole-git-checkout) · [Use an AI assistant](#choose-how-to-use-nexus) · [See the roadmap](#what-is-planned)
+[Start here](#start-here) · [Try your first search](#run-your-first-search) · [Connect a repository or folder](#search-a-folder-or-a-whole-git-checkout) · [Use an AI assistant](#choose-how-to-use-nexus) · [See the roadmap](#what-is-planned)
 
 ## Watch Raggard in action
 
@@ -56,7 +56,51 @@ In the demo, the model had room for 2,048 tokens. The preview allowed up to 380 
 
 Nexus searches files you approve and shows the lines that support each result. Keyword search runs without a model, database or cloud account. [Hybrid search](#search-by-meaning) adds an optional local model. Check the original before relying on an excerpt.
 
+### Start here
+
+From a trusted checkout with **Node.js 24 or newer**, open a private terminal in the project root. Run the command for your computer.
+
+| Windows PowerShell | Windows Command Prompt | Linux |
+| --- | --- | --- |
+| `.\raggard.ps1` | `raggard.cmd` | `./raggard` |
+
+**Choose 1** to try the sample browser immediately, or use the `open` command. Open the local address it prints. You don't need Python, a model or a database for this. Press Ctrl+C to stop it.
+
+| Menu | What happens |
+| --- | --- |
+| **2** Connect | Choose a folder, a Git checkout or both. Review the locations and pair in Chromium. |
+| **3** Search | Ask a question about files in a catalog you already have. |
+| **4** Prepare a catalog | Review committed Git files before saving a selection for an assistant. |
+| **5** Check a request | Fill in one field at a time. This checks the format locally without running the request. |
+| **6** Check this computer or set up tools | Choose **1** for a readiness report, **2** for search packages or **3** for request checks. |
+
+Use `:back` to return to the menu, `:cancel` to leave a prompt or **0** to quit. Enter paths without surrounding quotes at prompts. On the command line, quote paths with spaces. Use prompts for private questions so they stay out of shell history. Never enter credentials.
+
+**Direct commands** below use PowerShell syntax. PowerShell users should use the `.ps1` launcher to keep characters such as `&` out of the batch parser. If scripts are restricted, use the bare `.\raggard.cmd` menu or pass arguments directly to `node nexus/cli.mjs`. In Command Prompt use `raggard.cmd` and quote arguments containing shell characters. On Linux replace `.\raggard.ps1` with `./raggard`. Paths you select are relative to your terminal's current folder. Setup always targets this checkout.
+
+```text
+.\raggard.ps1 doctor
+.\raggard.ps1 setup
+```
+
+The report separates missing optional tools from what works now. Setup asks before using npm to download locked packages into `nexus/node_modules`. Use a regular Git checkout with a `.git` directory for Git sources. Git operations require Git with `--no-lazy-fetch` support. Request checks have their own [Python setup](#check-a-v1-request-without-sending-it). Repeating setup reuses a healthy installation. If setup reports a conflict, check for another install or a leftover `.raggard-setup.lock` in the target project. Inspect the existing environment or try a fresh checkout. Use a standalone checkout for Python setup if the repository sits inside another Python project. Setup won't repair or replace it.
+
+Use `--help` after a command for its options. Add `--json` to `doctor`, `query`, `catalog` or `check` for a single result without prompts. Errors go to standard error. Exit codes are 0 for success including no matches, 2 for invalid input, 3 for denied or hidden sources, 4 for unavailable tools, 5 for partial work and 6 for conflicts when reported.
+
 ### Run your first search
+
+After setup, choose **3**. Enter `nexus/example.json`, then `RAGFlow`, then **n** for whole-repository search. Enter `requirements` as the source ID. Press Enter twice to finish the list and keep keyword search.
+
+The same search in one command is
+
+```text
+.\raggard.ps1 query RAGFlow --catalog nexus/example.json --source requirements
+```
+
+A **catalog** lists files the client may read. This [example](nexus/example.json) maps `requirements` to [PRD.md](PRD.md). Compare a quoted passage with its line in that file. The hash identifies the file version. A match shows where a term appears. It doesn't prove the passage is correct.
+
+<details>
+<summary>Advanced browser and JavaScript examples</summary>
 
 For a visual test with Node.js 24 or newer, run `node nexus/start.mjs` and open [Ask Raggard](http://127.0.0.1:8766/). Deselect the guides, add a short Markdown file and search for a distinctive command. Click the citation to check it. The preview shows how many passages fit. Unchecked files still use tab storage. **Settings → Context privacy** controls exclusions and masking. Use non-sensitive data. The rules recognize a limited set of patterns.
 
@@ -73,6 +117,8 @@ node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs
 
 A **catalog** is a list of files a client may read. The example uses [a small catalog](nexus/example.json) that reads the latest files on disk. A **pinned catalog** reads a particular Git commit, so a later edit can't silently change the answer.
 
+</details>
+
 ### Choose how to use Nexus
 
 | Component | What it does | How to run it from the repository root |
@@ -87,6 +133,22 @@ A **catalog** is a list of files a client may read. The example uses [a small ca
 For Python coverage and browser tests, follow the [Nexus verification steps](nexus/README.md#verify) to install the coverage tool and the Chromium build expected by Playwright.
 
 ### Search a folder or a whole Git checkout
+
+After setup, try Raggard's own agent code in a private terminal.
+
+```text
+.\raggard.ps1 workspace --folder nexus/agents
+```
+
+1. Read the location and confirm with **y**. The CLI creates a private temporary permission file called a grant. It does not give an assistant access.
+2. Open the printed address in Chromium and enter the one-time code. Keep the terminal private. **Preview sources** reads files to check eligibility. Expand **Review files** and choose **Index files** only for approved content.
+3. Search for `remainingBytes`. Choose **Check citation** to inspect the lines in `sources.mjs`. After an edit use **Refresh preview** and index again. **Withdraw** removes a file for this session.
+4. Choose **Close session** to stop the server and remove its temporary grant. Closing a tab alone doesn't end the session. Ctrl+C or expiry also stops the launcher. Pair within 15 minutes. Pairing starts the 15-minute session.
+
+To use committed files, choose **2** and enter a Git checkout when asked. Review the full commit shown before confirming. The folder and checkout must be separate, with neither inside the other. Check [source limits and recovery](nexus/README.md#source-grants) before previewing large projects.
+
+<details>
+<summary>Advanced PowerShell grant files and manual cleanup</summary>
 
 With Node 24+, Git and the [locked packages](nexus/README.md#verify), open a private PowerShell terminal at the project root. A **grant** is a private file that tells Raggard which directories it may read. Review their contents first. Preview reads files to check eligibility, even before you choose to index them.
 
@@ -116,7 +178,16 @@ For keyword search, leave the default settings in place. For [vector or hybrid s
 
 Git uses the saved commit. Folder edits appear after **Refresh preview** and **Index files**. **Withdraw** removes a file for this session. **Close session** clears the in-memory index. Stop the launcher with Ctrl+C and remove the temporary grant with `Remove-Item -LiteralPath $grant`. Read [limits and recovery](nexus/README.md#source-grants) before using a larger project.
 
+</details>
+
 ### Ask about a README
+
+Prepare the [offline generator](nexus/README.md#offline-generator-check) first. If it's listening on loopback port 18181, choose **2**, enter your approved notes folder, skip Git, keep keyword search and enter `18181` for the model port. The equivalent `workspace` options are `--model-port 18181` for chat and, if you prepared embeddings, `--retrieval hybrid` for combined keyword and meaning search. For a small test, use a README.md with the sentence “Orchid ships on Friday.”
+
+Pair, preview and index the file. Select local Qwen in **Settings · Models**. Choose README.md and ask “When does Orchid ship?” Choose **Preview** to inspect the exact excerpts and token budget. Only **Ask** sends the reviewed request to Qwen. Check the citation. **Stop** discards a pending reply. **Retry** prepares another preview. Search remains available if the model stops. Close the session and stop the separate generator when finished.
+
+<details>
+<summary>Advanced disposable notes and manual chat grant</summary>
 
 For a short local chat, first [start the offline generator](nexus/README.md#offline-generator-check). In a second PowerShell terminal at the project root, create a disposable folder and grant access only to that folder.
 
@@ -136,11 +207,18 @@ try { node nexus/connect.mjs $grant } finally { Remove-Item Env:RAGGARD_LLAMA_PO
 4. **Stop** discards the pending reply. **Retry** prepares another preview. If the model stops, search results remain available. [See limits and recovery](nexus/README.md#local-chat).
 5. Choose **Close session**, stop both processes with Ctrl+C and remove the temporary grant with `Remove-Item -LiteralPath $grant`. The example folder remains at `$folder`.
 
+</details>
+
 ### Ask about a Git checkout and a folder together
 
-Try the [two-source demo](nexus/README.md#first-session-with-two-sources) with disposable release notes. For your own reviewed files, use the [two-root grant](#search-a-folder-or-a-whole-git-checkout) with the local model command below. Choose a file, then add one from the other source. Preview checks that a matching line from each fits. Only **Ask** sends the reviewed messages to local Qwen. Check both citations. The second file is optional.
+Try the [two-source demo](nexus/README.md#first-session-with-two-sources) with disposable release notes. For your own reviewed files, choose [both sources](#search-a-folder-or-a-whole-git-checkout) in option **2** and provide the prepared local generator port. Choose a file, then add one from the other source. Preview checks that a matching line from each fits. Only **Ask** sends the reviewed messages to local Qwen. Check both citations. The second file is optional.
 
 ### Test a local chat model
+
+For the prepared [local model](nexus/README.md#offline-generator-check), select Qwen in the paired browser and check the destination. **Test connection** sends only the displayed test question. **Disconnect** returns to search. Omit the port to keep generation off.
+
+<details>
+<summary>Advanced generator environment variable</summary>
 
 Use [the offline generator setup](nexus/README.md#offline-generator-check) for the pinned Qwen model and portable llama.cpp runtime. Start the model server first. Then use the grant from [the folder example](#search-a-folder-or-a-whole-git-checkout) in a private PowerShell terminal.
 
@@ -151,7 +229,14 @@ try { node nexus/connect.mjs $grant } finally { Remove-Item Env:RAGGARD_LLAMA_PO
 
 Pair in Chromium. Open **Settings · Models**, select **Local · Qwen2.5 0.5B Instruct** and check the destination. **Test connection** sends only the displayed test question. **Disconnect** returns to search only. Stopping the generator leaves search available. Stop both processes with Ctrl+C when finished. Omit the port to disable generation.
 
+</details>
+
 ### Search a Git snapshot in the browser
+
+Run `.\raggard.ps1 workspace --repo .` in a trusted checkout with a local commit. Check the revision before pairing. Browser preview and indexing are separate confirmations. For one Git file plus one folder file, use **2** with both paths and select one file from each in chat.
+
+<details>
+<summary>Advanced single-file Git grant</summary>
 
 With the [Nexus dependencies](nexus/README.md#verify) installed, open a private PowerShell terminal in the repository root. Preview a single file. Review the committed text for sensitive material before granting access.
 
@@ -172,7 +257,22 @@ if ($LASTEXITCODE -eq 0) { node nexus/connect.mjs $catalog }
 
 Open the printed loopback address in Chromium and paste the private one-time code. Search for **authoritative**, then choose **Check citation** to see the Git revision, file, line and exact byte range. Nothing goes to a model. Select **Close session** and stop the server with Ctrl+C. Pairing and sessions each expire after 15 minutes. Restart to reconnect. The catalog and its private `.keywords` file remain until you remove them. See [access limits and recovery](nexus/README.md#connected-workspace).
 
+</details>
+
 ### Index a larger Git project
+
+A saved index lets Raggard reuse work when files haven't changed. It can reveal words from those files. Use a private directory outside the checkout.
+
+```text
+.\raggard.ps1 catalog --repo . --include nexus/agents --indexed
+```
+
+Preview reads the committed files. Check the commit, eligible paths, IDs and skipped files. Decline to leave everything unchanged. To save, confirm and enter a new filename such as `../private/project.json` in an existing private directory. Keep its companion `.keywords` file with it. Scripts must supply both `--commit` with the full reviewed ID and `--output` with a new path.
+
+After a commit, repeat the preview with `--reuse ../private/project.json` to reuse unchanged work. Save to a different name. **The previous catalog remains active** until you [revoke it separately](nexus/README.md#refresh-and-revocation).
+
+<details>
+<summary>Advanced scripted indexing and refresh</summary>
 
 An **index** saves word counts so Nexus can reuse work when files stay the same. Git still supplies the text you see. Use a trusted local checkout and a private folder. The index can reveal words in your files. Only use material approved for indexing.
 
@@ -212,7 +312,20 @@ node nexus/onboard.mjs @scope --reuse $catalog --commit $next.commit --output $u
 
 Creating another catalog leaves previous grants active. **To revoke access, stop clients and withdraw the active catalog first.** See [refresh and revocation](nexus/README.md#refresh-and-revocation) for the exact steps and limits.
 
+</details>
+
 ### Search without picking files
+
+For the index saved above, search up to 128 approved Git files at once.
+
+```text
+.\raggard.ps1 query deadline --catalog ../private/project.json --repository
+```
+
+For exact phrases and code navigation, use `--source` instead. Repeat it for up to 20 unique IDs. To find a definition, call or reference, add `--navigation definition`, `--navigation call` or `--navigation reference` with a symbol name as the question. Python navigation requires a local Python interpreter.
+
+<details>
+<summary>Advanced JavaScript and MCP examples</summary>
 
 If you know the topic but don't know where to look, use `scope: "repository"`. Nexus ranks passages across **up to 128 approved Git files** and checks the top three against the original commit. It only searches files in the indexed catalog. Uncommitted edits and excluded files stay outside the search.
 
@@ -230,6 +343,8 @@ To ask the same question from an agent, start MCP with `node nexus/stdio.mjs "$c
 
 For an exact phrase, identifier or function definition, select **1–20 source IDs** instead. Use one selector per request. See [repository search from MCP, HTTP and Python](nexus/README.md#search-the-indexed-repository) for examples and troubleshooting.
 
+</details>
+
 ### Search by meaning
 
 Hybrid search looks for related wording alongside exact words. For example, the included test finds “Vehicle repairs” when you ask for “automobile repair”. It returns original passages you can check. The small English model can miss matches or suggest unrelated passages.
@@ -240,6 +355,11 @@ After installing the locked packages above, run these commands from the reposito
 node nexus/setup-model.mjs
 npm --prefix nexus run parity -- --semantic
 ```
+
+For a prepared model, add `--retrieval hybrid` or `--retrieval vector` to a source-ID query. If the model is missing, the explicit search stops. For whole-repository hybrid search, build the index with `--semantic` and choose `--repository --retrieval hybrid`. Check the warning if that route falls back to keywords.
+
+<details>
+<summary>Advanced PowerShell vector indexing example</summary>
 
 To try your own search, preview the committed files first. Only include files approved for both keyword and vector indexing.
 
@@ -259,7 +379,14 @@ node --input-type=module -e "import {openCatalog} from './nexus/agents/query.mjs
 
 Look for `hybrid`. If you see `lexical`, check the warning. Omit `mode` for regular keyword search. See [hybrid search in MCP, HTTP and Python](nexus/README.md#local-hybrid-search) for client commands, storage and refresh instructions.
 
+</details>
+
 ### Ask from a terminal or an agent
+
+Use [query](#run-your-first-search) for direct terminal results. For an assistant, connect [MCP or HTTP](#choose-how-to-use-nexus) to an approved catalog. Browser grants stay separate.
+
+<details>
+<summary>Advanced Python client using HTTP</summary>
 
 Start the [agent server](nexus/README.md#http-and-python) with its own catalog and token. Before stopping the server, run this from `nexus` in that same PowerShell window.
 
@@ -268,6 +395,8 @@ Start the [agent server](nexus/README.md#http-and-python) with its own catalog a
 ~~~
 
 The command returns a JSON answer with the original lines and file hashes. You can [combine files from Git and a folder](nexus/README.md#search-files-together) or enable offline vector and hybrid search. Agent permissions come from the catalog. Connecting the browser grants agents no access.
+
+</details>
 
 ### Find definitions and exact phrases
 
@@ -375,6 +504,19 @@ Run `python -I -B scripts/sandbox.py` on the Windows development host to verify 
 
 ### Check a v1 request without sending it
 
+Use Python 3.12 and uv 0.11.2. Choose **6**, then **3** to prepare the checkout's `.venv` after confirmation. Choose **5**, then **1** for a query or **2** for a node request. For the node example, enter `event_id` and `evt-123` at separate prompts. Choose **y** to check the request.
+
+```text
+.\raggard.ps1 setup --checks
+.\raggard.ps1 check query "Where is token redaction implemented?" --source repo-123
+.\raggard.ps1 check node run security.threat-analysis --version 1.2.0 --input event_id=evt-123
+```
+
+Look for **Validated locally. Nothing sent.** and `POST /v1/query` or `POST /v1/nodes/{id}/runs`. This only checks the format. It doesn't verify access, read the files or execute a node. Field values stay strings. The original validator below accepts structured input. Use [query](#run-your-first-search) to actually retrieve evidence.
+
+<details>
+<summary>Original stdin validator and additional request types</summary>
+
 Use PowerShell from the repository root with Python 3.12 and uv 0.11.2. The `qualification` extra supplies the optional validator and local token verification libraries. The base package alone supports only the private checks.
 
 ~~~powershell
@@ -384,6 +526,8 @@ uv sync --frozen --extra qualification
 ~~~
 
 Exit 0 reports the matching operation and route. Local validation commands such as `eval` and `workflow validate` have no route. Use `ingest` for a sync request, `doctor` for readiness, and `resource reauth` with `--resource` and `--expected-revision` for a credential reference change. Exit 2 means invalid input. This checks the [candidate interface](docs/contracts/README.md) without dispatching work. Use the [Nexus commands](#run-raggard-nexus) for a live search.
+
+</details>
 
 - [Stage the Compose candidate](docs/phase0/execution/distribution/REPORT.md) to inspect pinned service definitions and files. The [layer inventory](docs/phase0/execution/layers/REPORT.md) covers the downloaded image bytes. Container startup and redistribution remain pending.
 - [Review the synthetic evaluation cases](docs/phase0/execution/labels/README.md) and [30-question worksheet](docs/phase0/execution/labels/review.json). Two people should review independently before comparing labels.
