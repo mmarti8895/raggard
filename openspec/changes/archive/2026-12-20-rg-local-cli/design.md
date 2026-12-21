@@ -2,7 +2,7 @@
 
 ## Context
 
-[README](../../../README.md) mixes three jobs. The browser reads a grant file. The agent examples run a query over an independent catalog. The Python command checks proposed v1 requests. All three can succeed without the user receiving the same kind of result.
+[README](../../../../README.md) mixes three jobs. The browser reads a grant file. The agent examples run a query over an independent catalog. The Python command checks proposed v1 requests. All three can succeed without the user receiving the same kind of result.
 
 ## Goals / Non-Goals
 
@@ -52,9 +52,9 @@ Use a small Node 24 entry point in `nexus/cli.mjs`. Launchers locate it relative
 
 | Owner | Translation |
 | --- | --- |
-| [Python validator](../../../src/raggard/v1/cli.py) | Pass the verb and optional resource to the checkout's `raggard-contract`. Send bounded UTF-8 JSON over private stdin. Keep [from_cli](../../../src/raggard/v1/interfaces.py) as the authority. |
-| [Local catalog](../../../nexus/agents/query.mjs) | Use `openCatalog` in process for the operator's explicit local catalog. Reuse [onboard](../../../nexus/agents/onboarding.mjs) for Git preview and publication. |
-| [Connected workspace](../../../nexus/connected.mjs) | Reuse `createWorkspace` and the existing [pairing rules](../../../nexus/connect.mjs). Keep the [basic browser](../../../nexus/start.mjs) separate. |
+| [Python validator](../../../../src/raggard/v1/cli.py) | Pass the verb and optional resource to the checkout's `raggard-contract`. Send bounded UTF-8 JSON over private stdin. Keep [from_cli](../../../../src/raggard/v1/interfaces.py) as the authority. |
+| [Local catalog](../../../../nexus/agents/query.mjs) | Use `openCatalog` in process for the operator's explicit local catalog. Reuse [onboard](../../../../nexus/agents/onboarding.mjs) for Git preview and publication. |
+| [Connected workspace](../../../../nexus/connected.mjs) | Reuse `createWorkspace` and the existing [pairing rules](../../../../nexus/connect.mjs). Keep the [basic browser](../../../../nexus/start.mjs) separate. |
 
 Use one command description per action for help, flags and prompts. Convert both input paths to the same validated options before invoking an adapter. A Python-only command would make the basic browser depend on Python and still require Node. A PowerShell wrapper would duplicate prompts on Linux. A permanent background server would add credentials and lifecycle work to a local file search.
 
@@ -74,7 +74,7 @@ For live `query`, require `--catalog` and exactly one selection style. Map 1 to 
 
 ### Keep permissions visible
 
-Use [the existing source rules](../../../nexus/README.md#source-grants). A connected session takes one folder, one Git checkout or both, with disjoint roots. Resolve Git HEAD to a full commit and show it before confirmation. Never follow subsequent branch changes. Warn that preview reads files. Create a private temporary grant outside the selected roots, keep it for live rechecks and clean up only owned files on normal exit, failed launch, expiry or interruption. If privacy cannot be established, refuse launch. Retain the existing terminal, loopback, Host, Origin, one-time code and session checks. Only an explicit model port enables generation controls. Ignore ambient model settings for this new launcher.
+Use [the existing source rules](../../../../nexus/README.md#source-grants). A connected session takes one folder, one Git checkout or both, with disjoint roots. Resolve Git HEAD to a full commit and show it before confirmation. Never follow subsequent branch changes. Warn that preview reads files. Create a private temporary grant outside the selected roots, keep it for live rechecks and clean up only owned files on normal exit, failed launch, expiry or interruption. If privacy cannot be established, refuse launch. Retain the existing terminal, loopback, Host, Origin, one-time code and session checks. Only an explicit model port enables generation controls. Ignore ambient model settings for this new launcher.
 
 The current `createWorkspace` clears state when the session closes but leaves the HTTP listener active. Add an optional internal, once-only close notification for the CLI owner. After the close response finishes, stop accepting connections, bound the drain and release the grant. Handle expiry before and after pairing, detected revocation, startup errors and interrupts through the same cleanup path. Closing a tab alone need not send a close request. Preserve the existing launchers' behavior.
 
@@ -82,7 +82,7 @@ Catalog creation is a separate operator action. Reuse literal include and exclud
 
 ### Make output safe for people and scripts
 
-Provide command help and actionable errors. `doctor` returns 0 when basic startup works even if optional tools are absent. Report each optional feature separately. Only guided mode fills missing arguments. Explicit subcommands reject incomplete input except for documented confirmation steps. Without an interactive terminal, never prompt. Allow `--json` on doctor, catalog, query and check. It suppresses prompts. Emit a single success object on stdout, with the existing result schema for query, check and catalog. Send sanitized diagnostics to stderr. Escape terminal control characters in human output. Do not echo raw requests, credentials, pairing codes in logs or private paths in errors. Apply [contract exit codes](../../../docs/contracts/interfaces.md#python-sdk-and-cli) where applicable. Use 0 for a completed operation including an empty search, 2 for invalid input, 3 for denied or hidden sources and 4 for unavailable tools. Preserve 5 for partial work and 6 for conflicts when signaled. Cancel before approval without side effects. Bound subprocess startup, setup and checks, propagate cancellation and reap owned children. Use initial ceilings of 10 seconds for validation and 5 minutes per setup tool after consent. Keep the existing shorter source and query deadlines. Interactive servers live until stopped or expired.
+Provide command help and actionable errors. `doctor` returns 0 when basic startup works even if optional tools are absent. Report each optional feature separately. Only guided mode fills missing arguments. Explicit subcommands reject incomplete input except for documented confirmation steps. Without an interactive terminal, never prompt. Allow `--json` on doctor, catalog, query and check. It suppresses prompts. Emit a single success object on stdout, with the existing result schema for query, check and catalog. Send sanitized diagnostics to stderr. Escape terminal control characters in human output. Do not echo raw requests, credentials, pairing codes in logs or private paths in errors. Apply [contract exit codes](../../../../docs/contracts/interfaces.md#python-sdk-and-cli) where applicable. Use 0 for a completed operation including an empty search, 2 for invalid input, 3 for denied or hidden sources and 4 for unavailable tools. Preserve 5 for partial work and 6 for conflicts when signaled. Cancel before approval without side effects. Bound subprocess startup, setup and checks, propagate cancellation and reap owned children. Use initial ceilings of 10 seconds for validation and 5 minutes per setup tool after consent. Keep the existing shorter source and query deadlines. Interactive servers live until stopped or expired.
 
 ## Risks / Trade-offs
 

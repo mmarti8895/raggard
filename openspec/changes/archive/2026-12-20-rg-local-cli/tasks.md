@@ -51,8 +51,8 @@ Requires groups 3, 4 and 5.
 Run these checks from the root after the relevant component exists.
 
 - Run `npm --prefix nexus test` and `npm --prefix nexus run lint`. Include new CLI tests in the existing test glob. Require 100% changed line, branch and function coverage. Exercise both launchers in real shells.
-- Run `npm --prefix nexus run parity` and `npm --prefix nexus run browser`. Use the [prepared two-source session](../../../nexus/README.md#first-session-with-two-sources) through the proposed launcher. Verify the new entry point as well as the existing driver.
-- Use the [foundation checks](../rg-p0-foundation/qualification.md#reproduce) in the developer environment for validation parity, lint, type checks, coverage and wheel build. Preserve frozen inputs.
+- Run `npm --prefix nexus run parity` and `npm --prefix nexus run browser`. Use the [prepared two-source session](../../../../nexus/README.md#first-session-with-two-sources) through the proposed launcher. Verify the new entry point as well as the existing driver.
+- Use the [foundation checks](../../rg-p0-foundation/qualification.md#reproduce) in the developer environment for validation parity, lint, type checks, coverage and wheel build. Preserve frozen inputs.
 - Run `openspec validate rg-local-cli --strict`, `openspec validate --all --strict` and `git diff --check`.
 - Compare base and candidate on the same host and fixture. Alternate the original and new paths. Record time to a ready browser and a cited query, prompt count, subprocess count and installation attempts. Fail if existing deadlines are exceeded, repeat setup reinstalls anything or a normal query starts an extra service.
 - Record sanitized commands, exit codes, revision, platform and actual results. Capture the menu, first answer, source confirmation, denied request and recovery. Check desktop, tablet and mobile layouts, keyboard use and overflow. Redact private codes and paths. Record a short walkthrough for owner review. Keep merge, push, archive and release separate.

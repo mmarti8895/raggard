@@ -2,7 +2,7 @@
 
 ## Running locally
 
-Use a private terminal and the [existing agent catalog and local model setup](../../../nexus/README.md). The operator separately approves the catalog's explicit file IDs, the workspace roots and any local embedding use. The two grants never share a session or authorization. For semantic requests set `RAGGARD_AGENT_SEMANTIC=1` on the HTTP or MCP server before launch. Start the browser workspace with `RAGGARD_RETRIEVAL=hybrid` for the matching comparison. The keyword method needs no model.
+Use a private terminal and the [existing agent catalog and local model setup](../../../../nexus/README.md). The operator separately approves the catalog's explicit file IDs, the workspace roots and any local embedding use. The two grants never share a session or authorization. For semantic requests set `RAGGARD_AGENT_SEMANTIC=1` on the HTTP or MCP server before launch. Start the browser workspace with `RAGGARD_RETRIEVAL=hybrid` for the matching comparison. The keyword method needs no model.
 
 In the client terminal with its existing loopback `NEXUS_EVAL_TOKEN`, substitute approved IDs and the port of your HTTP server. For example, from the repository root in PowerShell
 
@@ -15,9 +15,9 @@ Send the same JSON to HTTP `POST /eval/v1/query` or the MCP `context_query` tool
 
 ## Verification, 20 December 2026
 
-From `nexus` run `npm run parity -- --semantic` after installing the pinned packages, browser and embedding files. The [driver](../../../nexus/tests/parity.mjs) creates disposable Git and folder fixtures. It checks original citations through Playwright in Chromium, invokes MCP over stdio and compares the complete structured results against loopback HTTP, Python and the JSON CLI. No hosted model or shared browser token is involved.
+From `nexus` run `npm run parity -- --semantic` after installing the pinned packages, browser and embedding files. The [driver](../../../../nexus/tests/parity.mjs) creates disposable Git and folder fixtures. It checks original citations through Playwright in Chromium, invokes MCP over stdio and compares the complete structured results against loopback HTTP, Python and the JSON CLI. No hosted model or shared browser token is involved.
 
-On a6b6563, the initial explicit lexical query failed with HTTP 422 instead of 200. The older implicit query still passed. The changed agent interfaces reuse the existing workspace search and UI. See [before and after browser captures](../rg-p0-local/ranking.md) for the layout review.
+On a6b6563, the initial explicit lexical query failed with HTTP 422 instead of 200. The older implicit query still passed. The changed agent interfaces reuse the existing workspace search and UI. See [before and after browser captures](../2026-12-20-rg-p0-local/ranking.md) for the layout review.
 
 With JavaScript commits 05057c7 and 80e7398 and Python commit 93df80b, the final run passed 65 agent request cases, including 14 new explicit retrieval cases with the Python CLI. The browser checks compare the two-source and Git-only positive results for each method. `npm run lint` passed.
 

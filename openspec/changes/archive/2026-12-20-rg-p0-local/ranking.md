@@ -2,7 +2,7 @@
 
 ## RG-DEV-LOCAL 1.1
 
-[Operator instructions](../../../nexus/README.md#choose-how-the-workspace-searches) cover the default keyword method, vector-only mode, hybrid ranking and recovery. The process fixes one method for chat previews, preflight checks, post-generation checks, file search and citation checks. Browser requests cannot change it. No new endpoint, automatic model download, permanent vector store or agent permission is needed.
+[Operator instructions](../../../../nexus/README.md#choose-how-the-workspace-searches) cover the default keyword method, vector-only mode, hybrid ranking and recovery. The process fixes one method for chat previews, preflight checks, post-generation checks, file search and citation checks. Browser requests cannot change it. No new endpoint, automatic model download, permanent vector store or agent permission is needed.
 
 The approved batch generates normalized vectors relative to each section. The 16 MiB serialized index cap includes the vectors. They expire with the session. Distinct section IDs avoid collisions when different files contain matches at the same offset. The original file digest, folder stamp, visible source check and byte offsets still govern delivery. Vector-only search supplies no lexical candidates. Hybrid retains keyword hits for an unencodable query. Missing model files at startup, incompatible vectors and changed sources fail closed.
 
@@ -16,7 +16,7 @@ From `nexus` on Windows, Node 24.14.0 and npm 11.9.0
 
 ## RG-DEV-LOCAL 1.2
 
-The baseline used `node tests/journey-browser.mjs --before` at c65cba4. To reproduce the final runs, use the [isolated model setup](../../../nexus/README.md#offline-generator-check) and [Potion pins](../../../docs/adr/0012-nexus-local-embeddings.md). In a fresh PowerShell at `nexus` set `RAGGARD_TEST_RUNTIME` to the verified Linux runtime directory. The test uses private disposable Git and folder data. It checks Qwen's digest, runs with only loopback in a private WSL network namespace and stops the server.
+The baseline used `node tests/journey-browser.mjs --before` at c65cba4. To reproduce the final runs, use the [isolated model setup](../../../../nexus/README.md#offline-generator-check) and [Potion pins](../../../../docs/adr/0012-nexus-local-embeddings.md). In a fresh PowerShell at `nexus` set `RAGGARD_TEST_RUNTIME` to the verified Linux runtime directory. The test uses private disposable Git and folder data. It checks Qwen's digest, runs with only loopback in a private WSL network namespace and stops the server.
 
 ```powershell
 foreach ($mode in 'hybrid','vector','lexical') {

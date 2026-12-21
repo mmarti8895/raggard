@@ -4,7 +4,7 @@ RG-DEV-LOCAL 1.4 · 20 December 2026 · FR-01 through FR-04, FR-08, FR-09, CW-06
 
 ## Reproduce on the prepared machine
 
-Use PowerShell 7, Node 24, the locked Nexus packages, Chromium, Git and Python. Follow the [database preflight](../../../docs/phase0/local-storage/README.md), [Potion pins](../../../docs/adr/0012-nexus-local-embeddings.md) and [offline model procedure](../../../nexus/README.md#offline-generator-check). Set `RAGGARD_TEST_RUNTIME` to the verified Linux directory containing the generator. Run from the repository root.
+Use PowerShell 7, Node 24, the locked Nexus packages, Chromium, Git and Python. Follow the [database preflight](../../../../docs/phase0/local-storage/README.md), [Potion pins](../../../../docs/adr/0012-nexus-local-embeddings.md) and [offline model procedure](../../../../nexus/README.md#offline-generator-check). Set `RAGGARD_TEST_RUNTIME` to the verified Linux directory containing the generator. Run from the repository root.
 
 ```powershell
 node --test database/tests/journey.test.mjs
@@ -26,9 +26,9 @@ Save captures from `nexus/screenshots/journey` between commands. The driver over
 
 ## What the profile connects
 
-The [launcher](../../../database/tests/session.mjs) checks the pinned isolation procedure and original inputs before and after a run. It starts the [existing cluster harness](../../../database/tests/projection.py) inside the private WSL namespaces. The [publisher](../../../database/tests/session.py) accepts just the three fixed synthetic files and a single approved refresh. Its command channel is an inherited pipe. It has no TCP endpoint or database URL option.
+The [launcher](../../../../database/tests/session.mjs) checks the pinned isolation procedure and original inputs before and after a run. It starts the [existing cluster harness](../../../../database/tests/projection.py) inside the private WSL namespaces. The [publisher](../../../../database/tests/session.py) accepts just the three fixed synthetic files and a single approved refresh. Its command channel is an inherited pipe. It has no TCP endpoint or database URL option.
 
-[Workspace retrieval](../../../nexus/tests/journey-lab.mjs) ranks with Nexus. The database projection always encodes the synthetic passages with Potion. Keyword ranking does not use embeddings. Each read joins current grants and matching evidence in one PostgreSQL statement under the corresponding read-only login. The [private adapter](../../../database/tests/dispatch.py) requires every selected source, rebuilds its exact bytes, validates the requested excerpts with `release_batch` and rejects a missing or stale grant even on an empty hit list. The workspace checks the original files again. [Agent retrieval](../../../nexus/tests/journey-agents.mjs) also rechecks the independent catalog before returning. Neither client supplies a database principal. The browser never receives an agent token.
+[Workspace retrieval](../../../../nexus/tests/journey-lab.mjs) ranks with Nexus. The database projection always encodes the synthetic passages with Potion. Keyword ranking does not use embeddings. Each read joins current grants and matching evidence in one PostgreSQL statement under the corresponding read-only login. The [private adapter](../../../../database/tests/dispatch.py) requires every selected source, rebuilds its exact bytes, validates the requested excerpts with `release_batch` and rejects a missing or stale grant even on an empty hit list. The workspace checks the original files again. [Agent retrieval](../../../../nexus/tests/journey-agents.mjs) also rechecks the independent catalog before returning. Neither client supplies a database principal. The browser never receives an agent token.
 
 | Steps | What the driver checks |
 | --- | --- |
@@ -41,7 +41,7 @@ The [launcher](../../../database/tests/session.mjs) checks the pinned isolation 
 | 16–17 | Withdraw the notes grant in SQL, reject a previously working browser citation, then withdraw in the UI. The independent agent pair still works. Revoke its SQL grant, verify denial with the unchanged catalog and again after narrowing the catalog. The retained Git result remains accessible. |
 | 18 | Compare browser evidence with the real HTTP endpoint, MCP initialization and tool frames over in-process streams, Python client and CLI. Test retrieval parity only. Agent grants do not authorize model chat. |
 
-The connected importer rejects raw private files. The mask is applied by the synthetic operator before import. Browser checkbox behavior is separately exercised by `npm run browser`. The existing [transport baseline](../rg-p0-mixed-retrieval/verification.md) covers a separate MCP stdio process. SQL controls disclosure here. See the [separate vector comparison](../../../docs/phase0/local-storage/README.md#compare-pgvector-and-the-local-workspace) for database ranking. Results do not qualify a production identity provider, persistent user data, hosted inference, model accuracy or a deployment.
+The connected importer rejects raw private files. The mask is applied by the synthetic operator before import. Browser checkbox behavior is separately exercised by `npm run browser`. The existing [transport baseline](../2026-12-20-rg-p0-mixed-retrieval/verification.md) covers a separate MCP stdio process. SQL controls disclosure here. See the [separate vector comparison](../../../../docs/phase0/local-storage/README.md#compare-pgvector-and-the-local-workspace) for database ranking. Results do not qualify a production identity provider, persistent user data, hosted inference, model accuracy or a deployment.
 
 ## Live results
 
@@ -59,7 +59,7 @@ Independent Codex review asked for the same search input on all interfaces, dead
 
 ## Regression checks
 
-From the repository root, with the same tooling as the [private contract checks](../rg-p0-foundation/export.md):
+From the repository root, with the same tooling as the [private contract checks](../../rg-p0-foundation/export.md):
 
 ~~~powershell
 $env:PYTHONPATH = 'src;database/tests'

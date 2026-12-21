@@ -1,6 +1,6 @@
 # Execution evidence by requirement
 
-[Parallel Phase 0 register](../phase0/execution/parallel-tracks.md) maps local component checks to their original requirements. Production acceptance stays with the original owners. See also the [FR-04, FR-08 and FR-09 mixed-file proof](../../openspec/changes/rg-p0-mixed-retrieval/verification.md).
+[Parallel Phase 0 register](../phase0/execution/parallel-tracks.md) maps local component checks to their original requirements. Production acceptance stays with the original owners. See also the [FR-04, FR-08 and FR-09 mixed-file proof](../../openspec/changes/archive/2026-12-20-rg-p0-mixed-retrieval/verification.md).
 
 ## ADR 0015 qualification, December 20
 
@@ -9,7 +9,7 @@
 
 ## Local journey and schema checks, December 20
 
-- RG-DEV-LOCAL 1.4 contributes to FR-01 through FR-04, FR-08, FR-09, CW-06 through CW-08 and CORE-017. See the [18-step journey](../../openspec/changes/rg-p0-local/journey.md) for source checks, private database access, original citations, separate grants and live browser evidence.
+- RG-DEV-LOCAL 1.4 contributes to FR-01 through FR-04, FR-08, FR-09, CW-06 through CW-08 and CORE-017. See the [18-step journey](../../openspec/changes/archive/2026-12-20-rg-p0-local/journey.md) for source checks, private database access, original citations, separate grants and live browser evidence.
 - RG-P0-FOUNDATION 1.3 contributes [private schema drift and disclosure checks](../../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) for CORE-001, CORE-002, CORE-004, CORE-023, CORE-028, CORE-029 and HUB-001 through HUB-003 and HUB-025. This is partial local evidence only.
 
 ## Dependency evidence 55 through 57, December 20

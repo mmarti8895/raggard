@@ -2,7 +2,7 @@
 
 ## Local CLI
 
-On 20 December 2026 RG-DEV-CLI passed local component verification on Windows and Ubuntu 24.04 under WSL. [Start with the menu](../README.md#start-here) or review [terminal results, screenshots and the recorded session](../openspec/changes/rg-local-cli/verification.md#live-evidence). The local request validator checks format only. Production interface acceptance, release, merge and archive remain separate.
+On 20 December 2026 RG-DEV-CLI passed local component verification on Windows and Ubuntu 24.04 under WSL. [Start with the menu](../README.md#start-here) or review [terminal results, screenshots and the recorded session](../openspec/changes/archive/2026-12-20-rg-local-cli/verification.md#live-evidence). The local request validator checks format only. The CLI change was synced and archived. Production interface acceptance, release and merge remain separate.
 
 ## Parallel Phase 0 work
 
@@ -22,9 +22,9 @@ The [execution register](../docs/phase0/execution/parallel-tracks.md) and [ADR 0
 
 The verified preliminary RG-EVAL-PLATFORM and RG-EVAL-RUNTIME rows cover only task 1.1. The final comparison tasks remain with RG-P0-PLATFORM and RG-P0-RUNTIME. Component checks cannot promote the production foundation.
 
-On 20 December 2026 the approved private PostgreSQL profile completed [RG-DEV-LOCAL 1.4](../openspec/changes/rg-p0-local/journey.md). The five full runs covered three modes and three layouts. Three additional live denials stopped disclosure before model dispatch and cleared stale results. At f5c38bd, [private schema tests](../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) passed 23 contract and four component cases with full statement and branch coverage. The exporter now detects changes to request field names. Foundation 1.3 remains partial. The local graph and all production dependencies are unchanged.
+On 20 December 2026 the approved private PostgreSQL profile completed [RG-DEV-LOCAL 1.4](../openspec/changes/archive/2026-12-20-rg-p0-local/journey.md). The five full runs covered three modes and three layouts. Three additional live denials stopped disclosure before model dispatch and cleared stale results. At f5c38bd, [private schema tests](../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) passed 23 contract and four component cases with full statement and branch coverage. The exporter now detects changes to request field names. Foundation 1.3 remains partial. The local graph and all production dependencies are unchanged.
 
-**Resume point**. 29/44 active checklist items verified. The original 20/35 and the nine new preparation checks are counted separately. Do not infer a release gate from the added checks.
+**Resume point**. Four completed changes were synced and archived on 20 December 2026, covering 23 tasks. The four active changes have 20 of 35 tasks verified. Start with [rg-p0-deps 2.4](../openspec/changes/rg-p0-deps/tasks.md) and follow its [execution guide](../openspec/changes/rg-p0-deps/execution.md). The nine preparation checks do not grant production acceptance.
 
 - [Foundation](../openspec/changes/rg-p0-foundation/qualification.md) passed local CI commands on Windows and Ubuntu, including 79 tests. The 47 HTTP contract entries and ten tool schemas are proposed operations. Retain 1.3 pending accepted build inputs and CI on the submitted revision. Live backend integration belongs to later tasks. No hosted workflow was triggered.
 - [Compose and live staged browser](../docs/phase0/execution/distribution/REPORT.md) and [25 verified layers](../docs/phase0/execution/layers/REPORT.md) advance 2.4 and 2.5. Finalize the exact installer contents, including non-package artifacts, publisher evidence, source delivery and reviewed notices. No approved engine or container run.

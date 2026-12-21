@@ -96,7 +96,7 @@ Implementation base e0547de, integrated code bae7f3b on initial-scaffolding. Win
 | Focused Node command below | Exit 0 on both systems. 54 tests passed, zero failed. 100% lines, branches and functions including the CLI test files. Shell launchers were exercised directly. |
 | `npm --prefix nexus run browser` | Exit 0 on desktop, tablet and mobile. |
 | `npm --prefix nexus run parity` and `npm --prefix nexus run parity -- --semantic` | Exit 0. HTTP, MCP and Python agreed. Chromium confirmed the allowed citation and excluded keyword. Covered mixed Git and folder withdrawal and hybrid repository lookup. |
-| [Foundation reproduction commands](../rg-p0-foundation/qualification.md#reproduce) | All nine exited 0. Frozen sync, lock check, Ruff lint and format, mypy and contract export passed. 79 tests and 41 subtests passed. 691 statements, 130 branches, none missed. Built raggard-0.1.0.dev0-py3-none-any.whl. |
+| [Foundation reproduction commands](../../rg-p0-foundation/qualification.md#reproduce) | All nine exited 0. Frozen sync, lock check, Ruff lint and format, mypy and contract export passed. 79 tests and 41 subtests passed. 691 statements, 130 branches, none missed. Built raggard-0.1.0.dev0-py3-none-any.whl. |
 | `python -I -B scripts/sandbox.py` | Exit 0. 178 requirements, 65 tasks, nine negative controls and exact RTM. |
 | `openspec validate rg-local-cli --strict` and `openspec validate --all --strict` | Exit 0. All 27 items passed. |
 | `git diff --check e0547de` | Exit 0. |

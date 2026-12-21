@@ -23,7 +23,7 @@ Did Gitlast ship on Friday? A search turns up two release notes. Watch Raggard s
 | 1:32 | See what happens when only one file matches. Stop a turn and keep searching after the model goes offline. |
 | 2:12 | In a fresh session, access is withdrawn after preview. Raggard clears the excerpts and blocks the request before it reaches Qwen. |
 
-The demo uses sample files, Potion for search by meaning, offline Qwen2.5 0.5B for chat and a temporary PostgreSQL database with pgvector. The browser, MCP, HTTP, Python and command line returned matching evidence. [Reproduce the database demo](openspec/changes/rg-p0-local/journey.md) on a prepared host. The [basic browser](#run-your-first-search) needs neither a database nor an AI model.
+The demo uses sample files, Potion for search by meaning, offline Qwen2.5 0.5B for chat and a temporary PostgreSQL database with pgvector. The browser, MCP, HTTP, Python and command line returned matching evidence. [Reproduce the database demo](openspec/changes/archive/2026-12-20-rg-p0-local/journey.md) on a prepared host. The [basic browser](#run-your-first-search) needs neither a database nor an AI model.
 
 ## What you can do today
 
@@ -496,7 +496,7 @@ Run `python -I -B scripts/sandbox.py` on the Windows development host to verify 
 
 ### Isolated development checks
 
-- [Run the integrated database journey](openspec/changes/rg-p0-local/journey.md) on the prepared Windows and WSL host. From `nexus`, set `RAGGARD_TEST_RUNTIME` to the verified Linux model directory, set `RAGGARD_RETRIEVAL=hybrid` and run `node tests/journey-browser.mjs --database --quick`. Chromium checks an offline answer against two synthetic files. PostgreSQL decides which excerpts can be shown. The test exercises independent agent grants and shuts down its private database. No personal files or database URL are accepted.
+- [Run the integrated database journey](openspec/changes/archive/2026-12-20-rg-p0-local/journey.md) on the prepared Windows and WSL host. From `nexus`, set `RAGGARD_TEST_RUNTIME` to the verified Linux model directory, set `RAGGARD_RETRIEVAL=hybrid` and run `node tests/journey-browser.mjs --database --quick`. Chromium checks an offline answer against two synthetic files. PostgreSQL decides which excerpts can be shown. The test exercises independent agent grants and shuts down its private database. No personal files or database URL are accepted.
 - [Test the database](docs/phase0/local-storage/README.md) on the prepared WSL host with `pwsh -NoProfile -File database/tests/verify.ps1`. This starts a temporary PostgreSQL and pgvector database, checks who can read each passage, restores a backup and shuts down. Add `-CompareVectors` to compare PostgreSQL and local search on the same synthetic files. Normal browser sessions keep their index in memory.
 - [Replay the search comparison](docs/phase0/platform-results/README.md) with `node evaluation/platform_bakeoff/run.mjs` after local model setup. This prints per-query measurements for synthetic documents. No account is needed.
 - [Check the query and citation contracts](openspec/changes/rg-p0-foundation/query.md) locally with `$env:PYTHONPATH='src'` and `python3.12.exe -B -m unittest discover -s tests/contracts`. Run `python3.12.exe -B -m raggard.contracts.export --check` in that shell to detect [private schema drift](openspec/changes/rg-p0-foundation/export.md). The [workflow experiment](docs/phase0/runtime-results/REPORT.md) uses a separate pinned lab.

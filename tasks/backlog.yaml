@@ -4006,14 +4006,14 @@
       ],
       "specialization": "architect",
       "completion_evidence": [
-        "openspec/changes/rg-p0-tracks/tasks.md",
+        "openspec/changes/archive/2026-12-20-rg-p0-tracks/tasks.md",
         "docs/phase0/execution/parallel-tracks.md"
       ],
       "status": "verified",
       "phase": "planning",
       "priority": "P0",
       "owned_paths": [
-        "openspec/changes/rg-p0-tracks",
+        "openspec/changes/archive/2026-12-20-rg-p0-tracks",
         "scripts/verify_planning.py",
         "scripts/test_tracks.py"
       ],
@@ -4067,26 +4067,26 @@
       ],
       "specialization": "backend",
       "completion_evidence": [
-        "openspec/changes/rg-p0-local/tasks.md",
+        "openspec/changes/archive/2026-12-20-rg-p0-local/tasks.md",
         "docs/phase0/execution/parallel-tracks.md",
-        "openspec/changes/rg-p0-local/journey.md"
+        "openspec/changes/archive/2026-12-20-rg-p0-local/journey.md"
       ],
       "status": "verified",
       "phase": "evaluation",
       "priority": "P0",
       "owned_paths": [
-        "openspec/changes/rg-p0-local",
+        "openspec/changes/archive/2026-12-20-rg-p0-local",
         "nexus",
         "database"
       ],
       "acceptance_stage": "component",
       "verification_status": "All four local tasks verified under the disposable synthetic profile. Five full journeys and three live pre-dispatch denials passed. No production acceptance.",
       "actual_evidence": [
-        "openspec/changes/rg-p0-local/ranking.md",
+        "openspec/changes/archive/2026-12-20-rg-p0-local/ranking.md",
         "docs/phase0/local-storage/README.md",
-        "openspec/changes/rg-p0-local/parity.md",
-        "openspec/changes/rg-p0-mixed-retrieval/verification.md",
-        "openspec/changes/rg-p0-local/journey.md"
+        "openspec/changes/archive/2026-12-20-rg-p0-local/parity.md",
+        "openspec/changes/archive/2026-12-20-rg-p0-mixed-retrieval/verification.md",
+        "openspec/changes/archive/2026-12-20-rg-p0-local/journey.md"
       ]
     },
     {
@@ -4127,12 +4127,12 @@
       ],
       "specialization": "backend",
       "completion_evidence": [
-        "openspec/changes/rg-local-cli/verification.md"
+        "openspec/changes/archive/2026-12-20-rg-local-cli/verification.md"
       ],
       "status": "verified",
       "verification_status": "Local CLI component only. Windows and Ubuntu launches, setup isolation, validation, retrieval and private workspace verified. No production acceptance.",
       "actual_evidence": [
-        "openspec/changes/rg-local-cli/verification.md"
+        "openspec/changes/archive/2026-12-20-rg-local-cli/verification.md"
       ],
       "phase": "evaluation",
       "acceptance_stage": "component",
@@ -4142,7 +4142,7 @@
         "raggard.ps1",
         "nexus/",
         "README.md",
-        "openspec/changes/rg-local-cli/"
+        "openspec/changes/archive/2026-12-20-rg-local-cli/"
       ]
     },
     {

@@ -54,7 +54,7 @@ The test closes the relay and server. The extracted and staged files remain oper
 
 ## Check database access with synthetic files
 
-On the [prepared lab host](../docs/phase0/local-storage/README.md), follow the [database journey](../openspec/changes/rg-p0-local/journey.md) to run the scripted browser against disposable PostgreSQL and offline Qwen. Run `node tests/journey-browser.mjs --database --quick` here after configuring the two local models. This test rejects manual mode. A source conflict clears both the current chat disclosure and search excerpts. Review the sources again before retrying.
+On the [prepared lab host](../docs/phase0/local-storage/README.md), follow the [database journey](../openspec/changes/archive/2026-12-20-rg-p0-local/journey.md) to run the scripted browser against disposable PostgreSQL and offline Qwen. Run `node tests/journey-browser.mjs --database --quick` here after configuring the two local models. This test rejects manual mode. A source conflict clears both the current chat disclosure and search excerpts. Review the sources again before retrying.
 
 ## First session with two sources
 

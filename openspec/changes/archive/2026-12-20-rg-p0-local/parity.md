@@ -1,6 +1,6 @@
 # RG-DEV-LOCAL 1.4 · Mixed-source keyword parity, 20 December 2026
 
-From `nexus`, run `npm run parity` with the locked packages, Chromium, Git, Node 24 and Python installed. The [parity driver](../../../nexus/tests/parity.mjs) builds a disposable checkout and notes folder with one file each. Chromium pairs with the loopback workspace, previews and indexes the two roots, searches for `orchid` and opens each original citation. An independent agent catalog grants the same two files to a synthetic reader. The workspace never receives the agent token.
+From `nexus`, run `npm run parity` with the locked packages, Chromium, Git, Node 24 and Python installed. The [parity driver](../../../../nexus/tests/parity.mjs) builds a disposable checkout and notes folder with one file each. Chromium pairs with the loopback workspace, previews and indexes the two roots, searches for `orchid` and opens each original citation. An independent agent catalog grants the same two files to a synthetic reader. The workspace never receives the agent token.
 
 The mixed query returned two lines in the same order. Both files use CRLF with non-ASCII characters before the hit. The driver checked source SHA-256, UTF-8 byte slices, lines, displayed citation fields and agent claim links.
 

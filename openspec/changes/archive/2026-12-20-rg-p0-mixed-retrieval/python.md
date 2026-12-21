@@ -1,6 +1,6 @@
 # Local Python and CLI selection
 
-Task 1.2, 20 December 2026. Base a6b6563. The [adapter](../../../nexus/nexus_eval.py)
+Task 1.2, 20 December 2026. Base a6b6563. The [adapter](../../../../nexus/nexus_eval.py)
 reuses the existing loopback client and its environment-only `NEXUS_EVAL_TOKEN`. With an
 authorized server and the corresponding catalog IDs, pipe one UTF-8 JSON object and close stdin.
 
@@ -24,7 +24,7 @@ hidden resources (3) and unavailable queries (4) print fixed messages on stderr.
 First review kept the CLI over the Python request path. Second review covered selector conflicts,
 oversized input, malformed responses and disclosure through errors. Initial tests failed on
 the missing entry point, then on misclassifying a malformed server response as a caller error.
-The corrected [suite](../../../nexus/tests/test_nexus_eval.py) passed all 20 cases on Python
+The corrected [suite](../../../../nexus/tests/test_nexus_eval.py) passed all 20 cases on Python
 3.12 and the coverage runner. All 106 adapter statements and 48 branches and all 188 test
 statements and 30 branches were covered. Ruff, formatting, mypy and strict OpenSpec passed.
 Two real Python subprocesses returned 2 for a JSON port and 3 for missing authentication.
