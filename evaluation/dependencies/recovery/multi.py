@@ -5,6 +5,7 @@ from hashlib import sha256
 
 from evaluation.dependencies.postgres_controls.portability_cases import (
     _encode,
+    import_record,
     read_record,
 )
 
@@ -42,6 +43,19 @@ class Balance:
     unresolved: tuple[str, ...]
 
 
+def import_and_reconcile(
+    records: dict[Scope, bytes],
+    key: Scope,
+    raw: bytes,
+    grants: dict[Scope, str],
+    receipts: tuple[Receipt, ...],
+) -> Balance:
+    """Publish a checkpoint only after its reads and receipts reconcile."""
+    balance = reconcile({key: raw}, key, grants, receipts)
+    import_record(records, key, raw, grants)
+    return balance
+
+
 def reconcile(
     records: dict[Scope, bytes],
     key: Scope,
@@ -71,13 +85,16 @@ def reconcile(
             channel != "read"
             or not isinstance(dispatch, str)
             or not dispatch
+            or b"\0" in dispatch.encode("utf-8")
             or dispatch in attempts
         ):
             raise ValueError("Ambiguous pending write")
         if not isinstance(request, dict) or request.keys() != {"fence", "units"}:
             raise ValueError("Unknown reservation")
         fence, units = request["fence"], request["units"]
-        if type(fence) is not int or type(units) is not int or min(fence, units) <= 0:
+        if type(fence) is not int or not 0 < fence <= 2**31 - 1:
+            raise ValueError("Invalid dispatch fence")
+        if type(units) is not int or units <= 0:
             raise ValueError("Invalid reservation")
         attempts[dispatch] = fence, units
         reserved += units
