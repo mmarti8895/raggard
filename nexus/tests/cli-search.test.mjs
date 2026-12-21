@@ -233,3 +233,125 @@ test("Python navigation uses the trusted platform command and restores the envir
   }
   assert.deepEqual(parsers, ["python3", "python"]);
 });
+
+test("invalid selectors, missing arguments and excess IDs cannot open or widen a grant", async () => {
+  const source = ["--source", "requirements"];
+  const path = ["--catalog", example];
+  const excess = Array.from({ length: 21 }, (_, i) => "--source=file" + i);
+  for (const args of [
+    [...path, ...source],
+    ["RAGFlow", "extra", ...path, ...source],
+    ["RAGFlow", ...source],
+    ["RAGFlow", ...path],
+    ["RAGFlow", ...path, ...source, "--repository"],
+    ["RAGFlow", ...path, ...excess],
+    ["RAGFlow", ...path, ...source, ...source],
+    [
+      "RAGFlow",
+      ...path,
+      ...source,
+      "--retrieval",
+      "hybrid",
+      "--navigation",
+      "definition",
+    ],
+    ["RAGFlow", ...path, "--repository", "--navigation", "call"],
+    ["RAGFlow", ...path, "--repository", "--retrieval", "vector"],
+    ["RAGFlow", ...path, "--repository"],
+    ["RAGFlow", ...path, ...source, "--retrieval", "other"],
+    ["RAGFlow", ...path, ...source, "--navigation", "definition"],
+    ["x".repeat(501), ...path, ...source],
+    [" ", "--catalog", "missing", ...source],
+    ["RAGFlow", "--catalog", "//private/share", ...source],
+  ]) {
+    const result = await cli(["query", ...args, "--json"]);
+    assert.equal(result.code, 2);
+    assert.equal(result.out, "");
+    assert.doesNotMatch(result.error, /RAGFlow|private|requirements/);
+  }
+  const guided = await cli(
+    [],
+    ["1", example, "--help", "n", "requirements", "", "", "0"],
+  );
+  assert.doesNotMatch(guided.out, /raggard query QUESTION/);
+});
+
+test("no match succeeds and human excerpts escape terminal controls", async (t) => {
+  const { dir, file } = fixture(t);
+  const ids = Array.from({ length: 20 }, (_, i) => "item" + i);
+  writeFileSync(
+    file,
+    JSON.stringify({
+      principal: "reader",
+      sources: Object.fromEntries(ids.map((id) => [id, "note.txt"])),
+    }),
+  );
+  writeFileSync(join(dir, "note.txt"), "Release \x1b[2Jnote.");
+  const result = await parity(
+    file,
+    { query: "unmatched", source_ids: ids },
+    ids.map((id) => "--source=" + id),
+  );
+  assert.equal(result.status, "insufficient_evidence");
+  assert.deepEqual(result.evidence, []);
+  const human = await cli([
+    "query",
+    "Release",
+    "--catalog",
+    file,
+    "--source",
+    ids[0],
+  ]);
+  assert.match(human.out, /Release \?\[2Jnote/);
+  assert.doesNotMatch(human.out, /\x1b/);
+});
+
+test("semantic failures, missing sources and withdrawn grants release no content", async (t) => {
+  const { dir, file } = fixture(t);
+  const input = join(dir, "private.txt");
+  const args = [
+    "query",
+    "Release",
+    "--catalog",
+    file,
+    "--source",
+    "private",
+    "--json",
+  ];
+  async function fails(argv, code) {
+    const result = await cli(argv);
+    assert.equal(result.code, code);
+    assert.equal(result.out, "");
+    assert.doesNotMatch(
+      result.error,
+      /Release|private|review.json|hidden|secret/,
+    );
+  }
+  await fails(args, 3);
+  writeFileSync(
+    file,
+    JSON.stringify({
+      principal: "reader",
+      sources: { private: "private.txt" },
+    }),
+  );
+  await fails(args, 3);
+  writeFileSync(input, "Release hidden secrets.");
+  await fails([...args, "--source", "hidden"], 3);
+  const model = t.mock.method(potion, "load", () => {
+    throw Error("secret path");
+  });
+  for (const mode of ["vector", "hybrid"])
+    await fails([...args, "--retrieval", mode], 4);
+  const hybrid = [...args, "--retrieval", "hybrid"];
+  model.mock.mockImplementation(
+    () => (text) =>
+      text === "Release" ? new Float32Array(dimensions) : encode(),
+  );
+  await fails(hybrid, 4);
+  model.mock.mockImplementation(() => {
+    writeFileSync(file, "{}");
+    return encode;
+  });
+  await fails(hybrid, 3);
+});

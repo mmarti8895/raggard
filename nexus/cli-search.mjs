@@ -1,4 +1,4 @@
-import { safe } from "./cli-core.mjs";
+import { safe, CliError, invalid } from "./cli-core.mjs";
 
 async function repeated(io, key, label) {
   const args = [];
@@ -78,16 +78,61 @@ export const query = {
   guide: guideQuery,
   async run({ values, positionals, platform = process.platform }) {
     const { catalog, source, repository, retrieval, navigation } = values;
-    const request = { query: positionals[0] };
+    const { validLocalPath } = await import("./agents/git.mjs");
+    const { limits } = await import("./engine.mjs");
+    const { openCatalog, identifier } = await import("./agents/query.mjs");
+    const question = positionals[0];
+    if (
+      positionals.length !== 1 ||
+      !question.trim() ||
+      question.length > limits.question ||
+      !validLocalPath(catalog)
+    )
+      invalid(
+        "Provide one question of up to 500 characters and a local --catalog file.",
+      );
+    if (repository) {
+      if (
+        source ||
+        navigation !== undefined ||
+        (retrieval !== undefined && retrieval !== "hybrid")
+      )
+        invalid("Use --repository alone or with --retrieval hybrid.");
+    } else if (
+      !source ||
+      source.length > limits.documents ||
+      !source.every(identifier) ||
+      new Set(source).size !== source.length
+    )
+      invalid("Select 1 to 20 unique --source IDs or use --repository.");
+    if (navigation !== undefined && retrieval !== undefined)
+      invalid("Choose --navigation or --retrieval.");
+    const request = { query: question };
     if (repository) request.scope = "repository";
     else request.source_ids = source;
     if (navigation !== undefined) request.navigation = navigation;
     if (retrieval !== undefined)
       request[repository ? "mode" : "retrieval"] = retrieval;
-
-    const { openCatalog } = await import("./agents/query.mjs");
     const semantic = ["vector", "hybrid"].includes(retrieval);
-    const data = search(openCatalog(catalog, { semantic }), request, platform);
+    let data;
+    try {
+      data = search(openCatalog(catalog, { semantic }), request, platform);
+    } catch (error) {
+      if (error.status === 422)
+        invalid(
+          "Check query syntax, mode and catalog compatibility. See query --help.",
+        );
+      if (error.status !== 503)
+        throw new CliError(
+          3,
+          "Catalog or source unavailable. Check the current grants and files.",
+        );
+    }
+    if (!data || (!repository && semantic && data.route !== retrieval))
+      throw new CliError(
+        4,
+        "Semantic search unavailable. Check the local embedding model and query.",
+      );
     return { data, text: describeQuery(data) };
   },
 };
