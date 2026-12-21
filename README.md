@@ -527,11 +527,14 @@ uv sync --frozen --extra qualification
 '{"version":"1.2.0","input":{"event_id":"evt-123"}}' | uv run --no-sync raggard-contract node run --resource security.threat-analysis
 ~~~
 
+The validator checks the request and any budget overrides against [local limits](src/raggard/v1/records.py). For example, add `"budget":{"max_tool_calls":4}` to the query to lower the default limit of 30 tool calls. A value of 31 returns exit 2. Local recursion depth and spending both stay at zero. A valid request still needs authorization before execution.
+
 Exit 0 reports the matching operation and route. Local validation commands such as `eval` and `workflow validate` have no route. Use `ingest` for a sync request, `doctor` for readiness, and `resource reauth` with `--resource` and `--expected-revision` for a credential reference change. Exit 2 means invalid input. This checks the [candidate interface](docs/contracts/README.md) without dispatching work. Use the [Nexus commands](#run-raggard-nexus) for a live search.
 
 </details>
 
-- [Stage the Compose candidate](docs/phase0/execution/distribution/REPORT.md) to inspect pinned service definitions and files. The [layer inventory](docs/phase0/execution/layers/REPORT.md) covers the downloaded image bytes. Container startup and redistribution remain pending.
+- [Stage the Compose candidate](docs/phase0/execution/distribution/REPORT.md) to inspect pinned service definitions and files. The stager rejects changes to the reviewed configuration. Keep the original Python image on hold. A [separate offline build](docs/phase0/execution/image-inventory/without-pip.md) removes pip and its bundled Requests copy for review. Container startup and redistribution remain pending.
+- [Review Phase 0 security checks and outstanding prerequisites](docs/phase0/execution/security-checkpoint.md).
 - [Review the synthetic evaluation cases](docs/phase0/execution/labels/README.md) and [30-question worksheet](docs/phase0/execution/labels/review.json). Two people should review independently before comparing labels.
 - [Inspect the recovery test](docs/phase0/execution/recovery/REPORT.md) to see how a paused workflow retains its budget through a PostgreSQL restart.
 

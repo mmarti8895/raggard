@@ -2,7 +2,15 @@
 
 ## Current Phase 0 checkpoint
 
-December 20, 2026. [All 15 remaining items and their prerequisites](../docs/phase0/execution/qualification-followup.md) are recorded. Four active changes have 20/35 checks verified. Including the archived rg-p0 work gives 29/44. No production gate moved.
+December 21, 2026. [Security fixes and next prerequisites](../docs/phase0/execution/security-checkpoint.md) extend the [15-item register](../docs/phase0/execution/qualification-followup.md). Four active changes have 20/35 checks verified. Including the archived rg-p0 work gives 29/44 (65.9%). No production gate moved.
+
+- 2.4 and 2.5. [Native-39](../docs/phase0/execution/native-39/REPORT.md) matched eight upstream wheel and source pairs. Keep both zstandard differences, three missing pairs, Ubuntu advisories and delivery review open. [The private pip-free layout](../docs/phase0/execution/image-inventory/without-pip.md) passed static inspection. Compose still references the held original.
+- 3.4 and 4.2. [Issuer checks](../docs/phase0/execution/mcp-sessions/times.md) denied 12 requests before dispatch. Offline imports validate before writing. Require reviewed ingress and durable dispatch mapping for further integration.
+- Foundation 1.3. Local issuer and CLI fixes passed 102 tests and 41 subtests per OS. The next proof requires reviewed build inputs and successful hosted CI for the submitted revision.
+
+## December 20 baseline
+
+The prior results below are historical. Use the December 21 checkpoint for resumption.
 
 - Start with 2.4 when vendor dispositions, exact wheel build inputs or the reviewed delivery manifest arrive. [Native-38](../docs/phase0/execution/native-38/REPORT.md) corrects the review ZIP. [Image inventory](../docs/phase0/execution/image-inventory/REPORT.md) includes a Requests advisory hold. Keep the historical server, optional extensions and rejected cache case excluded.
 - [MCP session ownership](../docs/phase0/execution/mcp-sessions/REPORT.md) and [PostgreSQL contention](../docs/phase0/execution/recovery-multi/CONTENTION.md) passed within synthetic limits. Retain separate grants and unresolved imported reservations. Live ingress and durable multi-dispatch mapping remain open.
@@ -10,7 +18,7 @@ December 20, 2026. [All 15 remaining items and their prerequisites](../docs/phas
 
 ## Local CLI
 
-On 20 December 2026 RG-DEV-CLI passed local component verification on Windows and Ubuntu 24.04 under WSL. [Start with the menu](../README.md#start-here) or review [terminal results, screenshots and the recorded session](../openspec/changes/archive/2026-12-20-rg-local-cli/verification.md#live-evidence). The local request validator checks format only. The CLI change was synced and archived. Production interface acceptance, release and merge remain separate.
+On 20 December 2026 RG-DEV-CLI passed local component verification on Windows and Ubuntu 24.04 under WSL. [Start with the menu](../README.md#start-here) or review [terminal results, screenshots and the recorded session](../openspec/changes/archive/2026-12-20-rg-local-cli/verification.md#live-evidence). The local validator checks format and budget ceilings without executing the request. The CLI change was synced and archived. Production interface acceptance, release and merge remain separate.
 
 ## Parallel Phase 0 work
 

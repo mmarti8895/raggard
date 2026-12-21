@@ -1,5 +1,13 @@
 # Local v1 qualification
 
+## Local token and budget boundaries
+
+December 21, 2026. Task 1.3 after 2.1 through 2.3. At `7b3c445` the fixed clock allowed a fractional future start time, a boolean and a numeric string. Six CLI cases accepted increases across query, node and workflow requests. At `b16831a` optional `nbf` must be an integer as required by the local time policy. A token starting at the current second succeeds. The stdin validator applies the existing trusted default ceilings before reporting success. No schema or grant changed.
+
+The [integrated verification](../../../docs/phase0/execution/security-checkpoint.md) includes the [real MCP fixture](../../../docs/phase0/execution/mcp-sessions/times.md) and matching locked builds. The Windows and WSL Linux wheel SHA-256 is `3e732fa89f53700f01ef6af865dfa5a6a51a8a52bbd9b9b196a572b4edb1cad9`. Preserve the reviewed build input and hosted CI requirements.
+
+## December 20 baseline
+
 20 December 2026. [ADR 0015](../../../docs/adr/0015-phase-zero-qualification.md) extends the private component under [ADR 0014](../../../docs/adr/0014-phase-zero-tracks.md). See [contracts](../../../docs/contracts/README.md) and [the execution register](../../../docs/phase0/execution/parallel-tracks.md) for the parent requirements.
 
 ## Reproduce

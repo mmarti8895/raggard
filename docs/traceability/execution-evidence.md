@@ -2,6 +2,10 @@
 
 [Parallel Phase 0 register](../phase0/execution/parallel-tracks.md) maps local component checks to their original requirements. Production acceptance stays with the original owners. See also the [FR-04, FR-08 and FR-09 mixed-file proof](../../openspec/changes/archive/2026-12-20-rg-p0-mixed-retrieval/verification.md).
 
+## December 21 security checks
+
+The [security checkpoint](../phase0/execution/security-checkpoint.md) extends CORE-009, CORE-011, CORE-012 and HUB-024 with exact native build comparisons (2.4), offline image remediation and staging controls (2.5), signed MCP session checks (3.4) and offline checkpoint rollback (4.2). The [foundation evidence](../../openspec/changes/rg-p0-foundation/qualification.md#local-token-and-budget-boundaries) covers 1.3 under the existing foundation mapping. The approved graph and acceptance owners are unchanged.
+
 ## December 20 follow-up
 
 The [qualification checkpoint](../phase0/execution/qualification-followup.md) maps each active checkbox to its remaining evidence. CORE-009, CORE-011, CORE-012 and HUB-024 have additional [native](../phase0/execution/native-38/REPORT.md), [image](../phase0/execution/image-inventory/REPORT.md), [tokenizer](../phase0/execution/assets-49a/signatures.md), [MCP](../phase0/execution/mcp-sessions/REPORT.md) and [recovery](../phase0/execution/recovery-multi/CONTENTION.md) results. The [v1 regressions and locked builds](../../openspec/changes/rg-p0-foundation/qualification.md#reviewed-local-build-and-immutability) extend the foundation mapping below. All contribute partial evidence only.

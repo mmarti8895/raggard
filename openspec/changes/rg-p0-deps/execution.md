@@ -1,5 +1,7 @@
 # Poteto execution guide for RG-P0-DEPS
 
+Resume from the [December 21 security checks](../../../docs/phase0/execution/security-checkpoint.md). Use the new receipts for 2.4, 2.5, 3.4 and 4.2. Revisit the remaining external prerequisites only when inputs change.
+
 Use `$poteto-mode $openspec-apply-change rg-p0-deps` with one task ID below. Read the [checklist](tasks.md) and linked prior evidence. Preserve completed cases. Write the missing behavioral oracle first, then make the smallest change that satisfies it. Record exact versions, checks, commands, failures, reviewer and evidence path. A blocked check stays open. Use synthetic inputs only.
 
 First read the [latest qualification checkpoint](../../../docs/phase0/execution/qualification-followup.md) for the 15 active blockers. Reuse the [corrected native notice evidence](../../../docs/phase0/execution/native-38/REPORT.md), [image checks](../../../docs/phase0/execution/image-inventory/REPORT.md), [MCP session cases](../../../docs/phase0/execution/mcp-sessions/REPORT.md) and [competing PostgreSQL transactions](../../../docs/phase0/execution/recovery-multi/CONTENTION.md). Keep each parent unchecked until its remaining acceptance criteria pass.
