@@ -11,6 +11,7 @@ on:
       - 'docs/requirements/resource-integration/PRD.md'
       - 'eval/manifests/development.json'
       - 'docs/phase0/platform-results/development.json'
+      - '.gitattributes'
       - '.github/workflows/foundation.yml'
 permissions:
   contents: read
