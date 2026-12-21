@@ -35,10 +35,8 @@ class Candidate(unittest.TestCase):
                 digest, sha256((self.stage / name).read_bytes()).hexdigest()
             )
         self.assertEqual(
-            receipt["images"],
-            json.loads((bundle.REGISTRY.parent / "inventory.json").read_bytes())[
-                "images"
-            ],
+            receipt,
+            json.loads((bundle.REGISTRY.parent / "inventory.json").read_bytes()),
         )
         self.assertEqual(len(receipt["files"]), 18)
         self.assertEqual(
@@ -100,6 +98,9 @@ class Candidate(unittest.TestCase):
         self.assertEqual(command[0], "python")
         cwd = self.stage / "contracts"
         marker = self.stage / "loaded"
+        shadow = self.stage / "raggard"
+        shadow.mkdir()
+        (shadow / "__init__.py").write_text("raise RuntimeError('shadow import')\n")
         (self.stage / "sitecustomize.py").write_text(
             "from pathlib import Path\nPath('../loaded').touch()\n"
         )
