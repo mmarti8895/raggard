@@ -4090,6 +4090,57 @@
       ]
     },
     {
+      "id": "RG-DEV-CLI",
+      "title": "Guide local search, workspace setup and request validation",
+      "requirement_refs": [
+        "FR-04",
+        "FR-07",
+        "FR-08",
+        "FR-09",
+        "SCN-07",
+        "CW-01",
+        "CW-03",
+        "CW-05",
+        "CW-06",
+        "CW-07",
+        "CW-08"
+      ],
+      "dependencies": [
+        "RG-GATE-ARCH",
+        "RG-DEV-LOCAL"
+      ],
+      "scope": [
+        "Implement the approved rg-local-cli command for Windows and Linux checkouts."
+      ],
+      "non_goals": [
+        "Production parity, hosted calls, global installation and release."
+      ],
+      "acceptance_criteria": [
+        "Guide users through setup, checks, local catalog retrieval and private workspace launch without manual JSON.",
+        "Verify consent, cancellation, live evidence and cross-platform access boundaries."
+      ],
+      "verification_commands": [
+        "openspec validate rg-local-cli --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run parity",
+        "npm --prefix nexus run browser"
+      ],
+      "specialization": "backend",
+      "completion_evidence": [
+        "openspec/changes/rg-local-cli/verification.md"
+      ],
+      "status": "in_progress",
+      "phase": "evaluation",
+      "acceptance_stage": "component",
+      "owned_paths": [
+        "raggard",
+        "raggard.cmd",
+        "nexus/",
+        "README.md",
+        "openspec/changes/rg-local-cli/"
+      ]
+    },
+    {
       "id": "RG-EVAL-PLATFORM",
       "title": "Measure retrieval on matched authorized inputs",
       "requirement_refs": [

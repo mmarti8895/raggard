@@ -6,8 +6,8 @@ For each behavior, reproduce the missing result in a failing test first. Impleme
 
 ## 1. Confirm the scope
 
-- [ ] 1.1 Record owner approval of the proposed local CLI, install behavior, temporary grants and command names under AGENTS.md. Map the approved work into the local backlog and traceability records under ADR 0014. Verify the production dependency graph and release gates are unchanged with `python -I -B scripts/sandbox.py`.
-- [ ] 1.2 After 1.1, record the baseline at the implementation base revision. Run the existing two README checks, the sample catalog query, a Git preview and the browser launch. Compare actual outcomes with the planning evidence in design.md. Keep private codes and inputs out of receipts.
+- [x] 1.1 Record owner approval of the proposed local CLI, install behavior, temporary grants and command names under AGENTS.md. Map the approved work into the local backlog and traceability records under ADR 0014. Verify the production dependency graph and release gates are unchanged with `python -I -B scripts/sandbox.py`.
+- [x] 1.2 After 1.1, record the baseline at the implementation base revision. Run the existing two README checks, the sample catalog query, a Git preview and the browser launch. Compare actual outcomes with the planning evidence in design.md. Keep private codes and inputs out of receipts.
 
 ## 2. Launch from a clean checkout
 
