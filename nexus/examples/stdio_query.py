@@ -6,7 +6,6 @@ import os
 import re
 import sys
 from contextlib import redirect_stderr
-from importlib import import_module
 from pathlib import Path, PureWindowsPath
 from typing import Any, TextIO
 
@@ -106,8 +105,10 @@ def checked_result(reply: Any) -> str:
 
 
 async def read(args: list[str], sink: TextIO) -> tuple[int, str]:
-    sdk = import_module("mcp")
-    clock = import_module("anyio")
+    # Only the optional client environment supplies these packages.
+    import anyio as clock  # type: ignore[import-not-found]
+    import mcp as sdk  # type: ignore[import-not-found]
+
     with clock.fail_after(20) as scope:
         result = await exchange(sdk, clock, scope, args, sink)
         if clock.current_time() >= scope.deadline:
