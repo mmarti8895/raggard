@@ -268,6 +268,16 @@ test("invalid selectors, missing arguments and excess IDs cannot open or widen a
     ["RAGFlow", ...path, "--repository"],
     ["RAGFlow", ...path, ...source, "--retrieval", "other"],
     [
+      "ab c",
+      "--catalog",
+      "missing.json",
+      ...source,
+      "--navigation",
+      "definition",
+    ],
+    ["???", "--catalog", "missing.json", ...source, "--retrieval", "lexical"],
+    ['"exact phrase"', "--catalog", "missing.json", "--repository"],
+    [
       "RAGFlow",
       "--catalog",
       "missing.json",

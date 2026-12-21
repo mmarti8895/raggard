@@ -84,7 +84,7 @@ export const query = {
     const { catalog, source, repository, retrieval, navigation } = values;
     const { validLocalPath } = await import("./agents/git.mjs");
     const { limits } = await import("./engine.mjs");
-    const { openCatalog, identifier } = await import("./agents/query.mjs");
+    const { openCatalog, selection } = await import("./agents/query.mjs");
     const question = positionals[0];
     if (
       positionals.length !== 1 ||
@@ -95,41 +95,17 @@ export const query = {
       invalid(
         "Provide one question of up to 500 characters and a local --catalog file.",
       );
-    if (repository) {
-      if (
-        source ||
-        navigation !== undefined ||
-        (retrieval !== undefined && retrieval !== "hybrid")
-      )
-        invalid("Use --repository alone or with --retrieval hybrid.");
-    } else if (
-      !source ||
-      source.length > limits.documents ||
-      !source.every(identifier) ||
-      new Set(source).size !== source.length
-    )
-      invalid("Select 1 to 20 unique --source IDs or use --repository.");
-    if (navigation !== undefined && retrieval !== undefined)
-      invalid("Choose --navigation or --retrieval.");
-    if (
-      retrieval !== undefined &&
-      !["lexical", "vector", "hybrid"].includes(retrieval)
-    )
-      invalid("Choose lexical, vector or hybrid retrieval.");
-    if (
-      navigation !== undefined &&
-      !(await import("./agents/navigation.mjs")).roles.includes(navigation)
-    )
-      invalid("Choose definition, call or reference for navigation.");
     const request = { query: question };
     if (repository) request.scope = "repository";
-    else request.source_ids = source;
+    if (source) request.source_ids = source;
     if (navigation !== undefined) request.navigation = navigation;
     if (retrieval !== undefined)
       request[repository ? "mode" : "retrieval"] = retrieval;
     const semantic = ["vector", "hybrid"].includes(retrieval);
     let data;
     try {
+      // Check syntax before opening the grant. The engine then checks the real index and permissions.
+      selection(request, true, semantic);
       data = search(openCatalog(catalog, { semantic }), request, platform);
     } catch (error) {
       if (error.status === 422)
