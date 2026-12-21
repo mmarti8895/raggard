@@ -104,3 +104,12 @@ test("private terminal accepts a line", async () => {
   input.write("Hello\r");
   assert.equal(await reply, "Hello");
 });
+test("help cannot disguise extra switches or break JSON output", async () => {
+  const action = { name: "doctor", options: { json: "flag" } };
+  const io = { interactive: false, print: assert.fail, error: () => {} };
+  for (const args of [
+    ["--help", "--token", "bad"],
+    ["doctor", "--json", "--help"],
+  ])
+    assert.equal(await main([action], args, io), 2);
+});

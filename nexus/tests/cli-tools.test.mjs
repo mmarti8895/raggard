@@ -81,7 +81,7 @@ test("setup rejects redirected installs", () => {
   assert.equal(result.status, 2);
   assert.match(result.stderr, /terminal/);
 });
-import { prepare, install, toolsMenu } from "../cli-setup.mjs";
+import { prepare, install, installEnv, toolsMenu } from "../cli-setup.mjs";
 import { EventEmitter } from "node:events";
 import { main } from "../cli-core.mjs";
 import { commands } from "../cli.mjs";
@@ -180,4 +180,40 @@ test("install reaps an interrupted, timed out or missing child", async () => {
     await install(process.execPath, ["--version"], process.cwd()),
     true,
   );
+});
+test("setup never joins a parent Python workspace, even after consent", async (t) => {
+  const parent = mkdtempSync(join(tmpdir(), "workspace "));
+  t.after(() => rmSync(parent, { force: true, recursive: true }));
+  const dir = join(parent, "child");
+  mkdirSync(dir);
+  assert.equal(
+    installEnv("uv", dir).UV_PROJECT_ENVIRONMENT,
+    join(dir, ".venv"),
+  );
+  for (const name of ["pyproject.toml", "uv.lock"])
+    writeFileSync(join(dir, name), "");
+  let count = 0;
+  const io = {
+    interactive: true,
+    print() {},
+    confirm() {
+      count++;
+      writeFileSync(
+        join(parent, "pyproject.toml"),
+        '[tool.uv.workspace]\nmembers = ["child"]',
+      );
+      return true;
+    },
+  };
+  const attempt = () =>
+    prepare(
+      { io, values: { checks: true } },
+      dir,
+      assert.fail,
+      undefined,
+      () => true,
+    );
+  await assert.rejects(attempt(), { code: 6 });
+  await assert.rejects(attempt(), { code: 6 });
+  assert.equal(count, 1);
 });

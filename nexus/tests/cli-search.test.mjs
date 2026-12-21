@@ -267,6 +267,22 @@ test("invalid selectors, missing arguments and excess IDs cannot open or widen a
     ["RAGFlow", ...path, "--repository", "--retrieval", "vector"],
     ["RAGFlow", ...path, "--repository"],
     ["RAGFlow", ...path, ...source, "--retrieval", "other"],
+    [
+      "RAGFlow",
+      "--catalog",
+      "missing.json",
+      ...source,
+      "--retrieval",
+      "unknown",
+    ],
+    [
+      "RAGFlow",
+      "--catalog",
+      "missing.json",
+      ...source,
+      "--navigation",
+      "unknown",
+    ],
     ["RAGFlow", ...path, ...source, "--navigation", "definition"],
     ["x".repeat(501), ...path, ...source],
     [" ", "--catalog", "missing", ...source],
@@ -572,4 +588,33 @@ test("guided semantic indexing supports optional reuse and reports model failure
     ["--repository", "--retrieval", "hybrid"],
   );
   assert.equal(result.route, "hybrid");
+});
+test("catalog publication stops before writing when private staging fails", async (t) => {
+  const { dir, file } = fixture(t);
+  const repo = repository(dir);
+  const { commit } = repo.commit("// Local only.");
+  let staged;
+  await assert.rejects(
+    catalog.run(
+      {
+        values: {
+          repo: repo.root,
+          include: ["."],
+          indexed: true,
+          json: true,
+          commit,
+          output: file,
+        },
+      },
+      {
+        secure(path) {
+          staged = readdirSync(path);
+          throw Error("private access unavailable");
+        },
+      },
+    ),
+    { code: 4 },
+  );
+  assert.deepEqual(staged, []);
+  assert.deepEqual(readdirSync(dir), ["checkout"]);
 });

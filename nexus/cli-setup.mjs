@@ -5,12 +5,17 @@ import {
   lstatSync,
   existsSync,
 } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { devNull } from "node:os";
 import { spawn } from "node:child_process";
 import { CliError, invalid, safe } from "./cli-core.mjs";
 import { inspect, root, environment, npmAt, probe } from "./cli-tools.mjs";
 
+export function installEnv(exe, cwd) {
+  const env = environment();
+  if (exe === "uv") env.UV_PROJECT_ENVIRONMENT = join(cwd, ".venv");
+  return env;
+}
 export async function install(
   exe,
   args,
@@ -18,9 +23,10 @@ export async function install(
   timeout = 300000,
   signals = process,
 ) {
+  const env = installEnv(exe, cwd);
   const child = spawn(exe, args, {
     cwd,
-    env: environment(),
+    env,
     stdio: "ignore",
     windowsHide: true,
   });
@@ -67,16 +73,31 @@ export async function prepare(
   if (state === "ready")
     return { text: name + " ready. No installation needed." };
   if (state !== "absent") throw conflict();
-  const inputs = checks
-    ? ["pyproject.toml", "uv.lock"]
-    : ["package.json", "package-lock.json"];
-  if (
-    !inputs.every((file) =>
-      lstatSync(join(cwd, file), { throwIfNoEntry: false })?.isFile(),
-    ) ||
-    (!checks && existsSync(join(cwd, ".npmrc")))
-  )
-    throw conflict();
+  function verifyOwner() {
+    if (checks) {
+      for (let parent = dirname(project); ; parent = dirname(parent)) {
+        if (
+          lstatSync(join(parent, "pyproject.toml"), { throwIfNoEntry: false })
+        )
+          throw new CliError(
+            6,
+            "Another Python project encloses this checkout. Use a standalone checkout for setup --checks.",
+          );
+        if (dirname(parent) === parent) break;
+      }
+    }
+    const inputs = checks
+      ? ["pyproject.toml", "uv.lock"]
+      : ["package.json", "package-lock.json"];
+    if (
+      !inputs.every((file) =>
+        lstatSync(join(cwd, file), { throwIfNoEntry: false })?.isFile(),
+      ) ||
+      (!checks && existsSync(join(cwd, ".npmrc")))
+    )
+      throw conflict();
+  }
+  verifyOwner();
   const exe = checks ? "uv" : process.execPath;
   const args = checks
     ? [
@@ -125,6 +146,7 @@ export async function prepare(
       safe(join(cwd, target)),
   );
   if (!(await io.confirm("Install now?"))) return;
+  verifyOwner();
   try {
     closeSync(openSync(lock, "wx", 0o600));
   } catch {

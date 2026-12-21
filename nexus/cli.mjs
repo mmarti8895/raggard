@@ -3,6 +3,7 @@ import { check } from "./cli-check.mjs";
 import { query, catalog } from "./cli-search.mjs";
 import { workspace } from "./cli-workspace.mjs";
 import { doctor } from "./cli-tools.mjs";
+import { setup, toolsMenu } from "./cli-setup.mjs";
 import { once } from "node:events";
 
 export const open = {
@@ -22,7 +23,6 @@ export const open = {
     return { server };
   },
 };
-import { setup, toolsMenu } from "./cli-setup.mjs";
 export const commands = [
   open,
   workspace,

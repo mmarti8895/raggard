@@ -37,7 +37,7 @@ Requires 2.3. Can proceed independently of group 3. Covers local FR-04, FR-07, F
 Requires 2.3. Independent of groups 3 and 4. Covers CW-01, CW-03 and CW-05 through CW-08 for existing local features.
 
 - [x] 5.1 Test and add folder, Git and combined workspace launch. Add an opt-in close notification to `nexus/connected.mjs`. Exercise the private terminal, disjoint roots, revision pin, pairing expiry, changed grant, Ctrl+C and startup failure. Verify the close response completes and the port and grant disappear after Close session, revocation and expiry both before and after pairing. Verify agent permissions stay unchanged.
-- [ ] 5.2 After 5.1, connect prepared model and retrieval options. Verify keyword-only operation, unavailable embeddings and explicit local Qwen selection. Check preview, Ask, Stop, Retry and withdrawal in a real browser. Confirm no disclosure before Ask or after withdrawal.
+- [x] 5.2 After 5.1, connect prepared model and retrieval options. Verify keyword-only operation, unavailable embeddings and explicit local Qwen selection. Check preview, Ask, Stop, Retry and withdrawal in a real browser. Confirm no disclosure before Ask or after withdrawal.
 
 ## 6. Verify the complete user journey
 

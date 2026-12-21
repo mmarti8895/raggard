@@ -15,7 +15,8 @@ import {
 import { tmpdir } from "node:os";
 import http from "node:http";
 import { connect } from "node:net";
-import { workspace, protect } from "../cli-workspace.mjs";
+import { protect } from "../cli-private.mjs";
+import { workspace } from "../cli-workspace.mjs";
 import { join } from "node:path";
 import { createWorkspace } from "../connected.mjs";
 import { repository } from "./repository.mjs";

@@ -122,7 +122,10 @@ export async function main(
               ...(selected.guide ? await selected.guide(io) : []),
             ];
       }
-      if (!args.length || ["help", "-h", "--help"].includes(args[0])) {
+      if (
+        !args.length ||
+        (args.length === 1 && ["help", "-h", "--help"].includes(args[0]))
+      ) {
         io.print(
           "Raggard   Local workspace\n" +
             commands.map((c) => c.name + "  " + c.title).join("\n") +
@@ -139,6 +142,7 @@ export async function main(
         args.slice(cmd.name.split(" ").length),
       );
       if (values.help) {
+        if (values.json) invalid("Use --help without --json.");
         io.print("raggard " + cmd.usage);
         return 0;
       }

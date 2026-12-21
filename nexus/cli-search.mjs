@@ -1,6 +1,7 @@
 import { lstatSync, realpathSync } from "node:fs";
 import { basename, dirname, join, sep } from "node:path";
 import { isDeepStrictEqual } from "node:util";
+import { protect } from "./cli-private.mjs";
 import { safe, CliError, invalid } from "./cli-core.mjs";
 
 async function repeated(io, key, label) {
@@ -110,6 +111,16 @@ export const query = {
       invalid("Select 1 to 20 unique --source IDs or use --repository.");
     if (navigation !== undefined && retrieval !== undefined)
       invalid("Choose --navigation or --retrieval.");
+    if (
+      retrieval !== undefined &&
+      !["lexical", "vector", "hybrid"].includes(retrieval)
+    )
+      invalid("Choose lexical, vector or hybrid retrieval.");
+    if (
+      navigation !== undefined &&
+      !(await import("./agents/navigation.mjs")).roles.includes(navigation)
+    )
+      invalid("Choose definition, call or reference for navigation.");
     const request = { query: question };
     if (repository) request.scope = "repository";
     else request.source_ids = source;
@@ -201,9 +212,9 @@ function destination(path, validLocalPath) {
   return output;
 }
 
-function prepare(onboard, args) {
+function prepare(onboard, args, secure) {
   try {
-    return onboard(args);
+    return onboard(args, { secure });
   } catch (e) {
     if (e.message.startsWith("Local model unavailable"))
       throw new CliError(
@@ -243,7 +254,7 @@ export const catalog = {
     json: "flag",
   },
   guide: guideCatalog,
-  async run({ values, io }) {
+  async run({ values, io }, { secure = protect } = {}) {
     const { output, json, ...selection } = values;
     const { validLocalPath } = await import("./agents/git.mjs");
     const { onboard } = await import("./agents/onboarding.mjs");
@@ -286,7 +297,7 @@ export const catalog = {
       if (!selection.commit) args.push("--commit=" + data.commit);
     }
     args.push("--output=" + destination(path, validLocalPath));
-    const data = prepare(onboard, args);
+    const data = prepare(onboard, args, secure);
     return {
       data,
       text: "Saved. Previous catalogs remain active.\n" + describeCatalog(data),
