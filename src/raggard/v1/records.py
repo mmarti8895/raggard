@@ -1,9 +1,20 @@
 """Bounded wire records and separate internal execution metadata for v1."""
 
+from collections.abc import Iterator, Mapping
+from dataclasses import dataclass
 from datetime import datetime
 from typing import Annotated, Literal, Self
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    ValidateAs,
+    WrapSerializer,
+    model_validator,
+)
 from typing_extensions import TypedDict
 
 
@@ -92,6 +103,34 @@ class Reductions(TypedDict, total=False):
     output_bytes: Count
 
 
+@dataclass(frozen=True, slots=True, eq=False)
+class _ScalarMap(Mapping[str, str | int]):
+    pairs: tuple[tuple[str, str | int], ...]
+
+    def __getitem__(self, key: str) -> str | int:
+        return dict(self.pairs)[key]
+
+    def __iter__(self) -> Iterator[str]:
+        return (key for key, _ in self.pairs)
+
+    def __len__(self) -> int:
+        return len(self.pairs)
+
+
+def snapshot(values: Mapping[str, str | int]) -> _ScalarMap:
+    return _ScalarMap(tuple(values.items()))
+
+
+READ_ONLY = AfterValidator(snapshot)
+AS_DICT = WrapSerializer(lambda values, handler: handler(dict(values.pairs)))
+BudgetOverrides = Annotated[
+    Mapping[str, int],
+    ValidateAs(Reductions, snapshot),
+    BeforeValidator(lambda value: dict(value) if isinstance(value, Mapping) else value),
+    AS_DICT,
+]
+
+
 class BudgetLimits(Record):
     max_tool_calls: Count = 30
     max_model_calls: Count = 12
@@ -104,7 +143,7 @@ class BudgetLimits(Record):
     memory_bytes: Count = 268435456
     output_bytes: Count = 4194304
 
-    def reduce(self, overrides: Reductions) -> Self:
+    def reduce(self, overrides: Mapping[str, int]) -> Self:
         proposed = type(self).model_validate(self.model_dump() | dict(overrides))
         if any(getattr(proposed, key) > getattr(self, key) for key in overrides):
             raise ValueError("Budget increase denied")
@@ -131,7 +170,7 @@ class QueryRequest(Record):
     mode: Literal["auto", "lexical", "vector", "hybrid"] = "auto"
     answer_mode: Literal["grounded_answer", "evidence_only"] = "grounded_answer"
     as_of: Timestamp | None = None
-    budget: Reductions = Field(default_factory=Reductions)
+    budget: BudgetOverrides = Field(default_factory=dict, validate_default=True)
 
 
 class NodePin(Record):
