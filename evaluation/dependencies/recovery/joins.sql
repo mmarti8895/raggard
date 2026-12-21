@@ -86,6 +86,7 @@ DECLARE
     source jsonb;
     rev integer;
 BEGIN
+    LOCK TABLE checkpoints, checkpoint_blobs, checkpoint_writes IN SHARE MODE;
     SELECT tick INTO STRICT now_tick FROM fixture_clock FOR SHARE;
     SELECT a.revision, convert_from(s.payload,'UTF8')::jsonb #> '{state,evidence}' INTO rev, source
         FROM access_state a JOIN decision d USING (owner_name, reviewer, revision)

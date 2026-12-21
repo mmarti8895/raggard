@@ -17,7 +17,7 @@ $scenario = @'
         from time import monotonic
         import shutil
         result["join_sql"]=hashlib.sha256(inputs["joins"].encode()).hexdigest()
-        assert result["join_sql"]=="07958b343c57b6f85cdc630d023fca09783fa20c7fa3f9aa19af3b84a0449885"
+        assert result["join_sql"]=="e506722cd2308f54327fb6b4d457ff8ad3fba78e97b00eed5084bf9fd69dc161"
         db.execute(inputs["joins"])
         roles=(alpha,bravo)
         pins=dict(zip(roles,[r["sha256"] for r in records],strict=True))
@@ -31,7 +31,10 @@ $scenario = @'
         def publications(c):
             return scalar(c,"SELECT count(*) FROM publication")
         def compete(c,mode):
-            rollback=mode=="rollback"
+            rollback=mode in ("rollback","join_first")
+            writer="""WITH changed AS (
+                UPDATE checkpoint_writes SET task_path='writer-'||task_path WHERE thread_id=%s RETURNING 1
+            ) SELECT (count(*)>0)::integer FROM changed"""
             with connect() as peer, ThreadPoolExecutor(max_workers=1) as pool:
                 holder,waiter=c.info.backend_pid,peer.info.backend_pid
                 with peer.transaction(force_rollback=rollback):
@@ -39,6 +42,10 @@ $scenario = @'
                         if mode=="cap":
                             first=read(c,alpha,"left","reserve",5)
                             future=pool.submit(read,peer,alpha,"right","reserve",68)
+                        elif mode=="writer_first":
+                            first=scalar(c,writer,alpha)
+                            assert scalar(c,"SELECT thread_seal(%s)",alpha)!=snapshots[alpha][2]
+                            future=pool.submit(read,peer,alpha,"right","settle",fence=2)
                         elif mode=="withdraw":
                             assert c.execute("UPDATE access_state SET active=false,revision=2 WHERE owner_name=%s",(alpha,)).rowcount==1
                             first=None
@@ -46,14 +53,24 @@ $scenario = @'
                         else:
                             first=read(c,alpha,"right","settle",fence=2)
                             assert publications(c)==1 and totals(c)[0]==(25,7,68)
-                            future=pool.submit(read,peer,alpha,"right","settle",fence=2)
+                            if mode=="join_first":
+                                result["source_locks"]=[r for r, in c.execute("""SELECT relation::regclass::text
+                                    FROM pg_locks WHERE pid=pg_backend_pid() AND mode='ShareLock'
+                                    AND locktype='relation' AND granted ORDER BY 1""")]
+                                assert result["source_locks"]==["checkpoint_blobs","checkpoint_writes","checkpoints"]
+                                future=pool.submit(scalar,peer,writer,alpha)
+                            else:
+                                future=pool.submit(read,peer,alpha,"right","settle",fence=2)
                         deadline=monotonic()+1.5
                         while not (blocked:=scalar(c,"SELECT pg_blocking_pids(%s)",waiter)):
-                            assert monotonic()<deadline and not future.done()
+                            assert monotonic()<deadline
+                            assert not future.done(),(mode,"completed before release",future.result(timeout=5))
                         assert blocked==[holder] and not future.done()
                     second=future.result(timeout=5)
-                    if rollback:
+                    if mode=="rollback":
                         assert publications(peer)==1 and totals(peer)[0]==(25,7,68)
+                    if mode=="join_first":
+                        assert scalar(peer,"SELECT thread_seal(%s)",alpha)!=snapshots[alpha][2]
                 result["races"].append([mode,first,second,publications(c),holder,waiter,blocked])
         for role in roles:
             with login(role) as owner:
@@ -157,6 +174,16 @@ with server("fast",log),connect() as db:
     else:
         raise AssertionError("Missing publication accepted")
     assert totals(db)==result["rollback"] and publications(db)==0
+    compete(db,"writer_first")
+    assert result["races"][-1][:4]==["writer_first",1,0,0]
+    assert totals(db)==result["rollback"]
+    assert db.execute("""UPDATE checkpoint_writes SET task_path=substring(task_path FROM 8)
+        WHERE thread_id=%s AND starts_with(task_path,'writer-')""",(alpha,)).rowcount>0
+    assert scalar(db,"SELECT thread_seal(%s)",alpha)==snapshots[alpha][2]
+    compete(db,"join_first")
+    assert result["races"][-1][:4]==["join_first",1,1,0]
+    assert scalar(db,"SELECT thread_seal(%s)",alpha)==snapshots[alpha][2]
+    assert totals(db)==result["rollback"]
     compete(db,"rollback")
     assert result["races"][-1][:4]==["rollback",1,1,0]
     assert totals(db)==result["rollback"]

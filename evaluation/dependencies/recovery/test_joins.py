@@ -44,9 +44,15 @@ class JoinDrill(unittest.TestCase):
 
     def test_serialized_competitors(self):
         self.assertEqual(
+            self.live["source_locks"],
+            ["checkpoint_blobs", "checkpoint_writes", "checkpoints"],
+        )
+        self.assertEqual(
             [entry[:4] for entry in self.live["races"]],
             [
                 ["cap", 1, 0, 0],
+                ["writer_first", 1, 0, 0],
+                ["join_first", 1, 1, 0],
                 ["rollback", 1, 1, 0],
                 ["commit", 1, 0, 1],
                 ["withdraw", None, "blocked", 1],
