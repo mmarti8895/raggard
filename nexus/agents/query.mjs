@@ -56,7 +56,7 @@ function optionalIndex(path, config) {
   }
 }
 
-function selection(body, indexed, semantic) {
+export function selection(body, indexed, semantic) {
   if (!object(body) || typeof body.query !== "string")
     throw invalid("Expected a query and source selection.");
   if (Object.hasOwn(body, "scope")) {

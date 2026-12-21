@@ -129,9 +129,10 @@ export function catalogPlan(
   return { commit, principal, sources, skipped, grants };
 }
 
-function createCatalog(output, config, snapshot) {
+function createCatalog(output, config, snapshot, secure) {
   const dir = mkdtempSync(join(dirname(output), ".nexus-"));
   try {
+    secure?.(dir);
     const file = join(dir, "catalog");
     const flags = { mode: 0o600, flag: "wx" };
     writeFileSync(file, JSON.stringify(config) + "\n", flags);
@@ -150,7 +151,7 @@ function createCatalog(output, config, snapshot) {
   }
 }
 
-export function onboard(args) {
+export function onboard(args, { secure } = {}) {
   const opts = options(args);
   const deadline = performance.now() + (opts.indexed ? 60000 : 15000);
   let tree;
@@ -187,7 +188,7 @@ export function onboard(args) {
     throw Error("Validation deadline expired. Narrow --include.");
   if (opts.output) {
     try {
-      createCatalog(opts.output, config, snapshot);
+      createCatalog(opts.output, config, snapshot, secure);
     } catch {
       throw Error(
         "Could not create --output. Choose a new path in a writable private directory with hard link support.",

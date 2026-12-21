@@ -1,0 +1,44 @@
+# Ubuntu guided menu and first answer
+
+Raggard   Local workspace
+
+1  Start the sample workspace and show its address  (open)
+2  Connect a folder or Git project  (workspace)
+3  Search an approved catalog  (query)
+4  Prepare a Git catalog for an assistant  (catalog)
+5  Check a request without sending it  (check)
+6  Check this computer or set up local tools  (doctor)
+0  Quit
+:back returns to the menu. :cancel exits.
+Choose > 3
+Approved catalog path > nexus/example.json
+Question or identifier > RAGFlow
+Search the entire indexed repository? [y/N] > n
+Source ID (blank to finish) > requirements
+Source ID (blank to finish) >
+Mode (Enter for default, lexical, vector, hybrid, definition, call or reference) >
+complete (lexical)
+requirements, line 286, SHA-256 48925c839dd57228b365cc83f20a7d1e8eba7e65ce93d448fe74d91f112d0d68
+- RAGFlow README and release chronology: https://github.com/infiniflow/ragflow
+requirements, line 68, SHA-256 48925c839dd57228b365cc83f20a7d1e8eba7e65ce93d448fe74d91f112d0d68
+Optional graph service and RAGFlow adapter enabled separately.
+requirements, line 94, SHA-256 48925c839dd57228b365cc83f20a7d1e8eba7e65ce93d448fe74d91f112d0d68
+Otherwise own the thin core and optionally use RAGFlow as backend.
+Verbatim keyword matches. Relevance and factual accuracy are unverified.
+
+# Windows denied source, then recovery
+
+.\raggard.ps1 query RAGFlow --catalog nexus/example.json --source missing --json
+Catalog or source unavailable. Check the current grants and files.
+Exit 3
+
+.\raggard.ps1 query RAGFlow --catalog nexus/example.json --source requirements
+complete (lexical)
+requirements, line 286, SHA-256 48925c839dd57228b365cc83f20a7d1e8eba7e65ce93d448fe74d91f112d0d68
+- RAGFlow README and release chronology: https://github.com/infiniflow/ragflow
+requirements, line 68, SHA-256 48925c839dd57228b365cc83f20a7d1e8eba7e65ce93d448fe74d91f112d0d68
+Optional graph service and RAGFlow adapter enabled separately.
+requirements, line 94, SHA-256 48925c839dd57228b365cc83f20a7d1e8eba7e65ce93d448fe74d91f112d0d68
+Otherwise own the thin core and optionally use RAGFlow as backend.
+Verbatim keyword matches. Relevance and factual accuracy are unverified.
+Exit 0

@@ -251,6 +251,10 @@
     ],
     "RG-EVAL-RUNTIME": [
       "RG-GATE-ARCH"
+    ],
+    "RG-DEV-CLI": [
+      "RG-GATE-ARCH",
+      "RG-DEV-LOCAL"
     ]
   },
   "engineering_dependencies": {

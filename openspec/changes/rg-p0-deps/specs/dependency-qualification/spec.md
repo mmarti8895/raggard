@@ -1,6 +1,8 @@
-## ADDED Requirements
+## Purpose
 
 These requirements represent existing RG-P0-DEPS obligations for CORE-009, CORE-011, CORE-012 and HUB-024 in OpenSpec. They do not replace either PRD or grant an existing approval gate.
+
+## ADDED Requirements
 
 ### Requirement: Exact artifact qualification
 
