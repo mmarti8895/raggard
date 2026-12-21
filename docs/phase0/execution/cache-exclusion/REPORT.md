@@ -40,3 +40,7 @@ This regression check does not establish runtime containment. It excludes test t
 ## Next security decision
 
 A safety reviewer must define an independently permitted executable qualification scope for 3.1. Preserve the rejection and keep product response caching and recursion disabled. For 3.2, the [guest preflight](../distribution/worker.md) verified the guest image and package list against signed checksums. Its unprivileged identity lacked KVM access and cgroup delegation. The hypervisor closure, controller, worker, deployment-specific boundary and approved host controls still need review. Require actual allowed and denied cases, inherited budgets, cancellation and cleanup before enabling workers under [SECURITY.md](../../../../SECURITY.md).
+
+## Integrated check
+
+The first Windows and WSL runs in the working checkout caught two ignored screenshot capture scripts loading automation modules. The guard now skips only the top-level Nexus test and screenshot directories for these cases. A nested application directory named screenshots stays in scope. The [foundation job](../../../../.github/workflows/foundation.yml) checks the application before dependency synchronization. All six tests passed on both systems and Windows coverage remains 81 statements and 36 branches at 100%. The trigger check initially missed eight representative inputs and now covers all eleven. No hosted result is implied.

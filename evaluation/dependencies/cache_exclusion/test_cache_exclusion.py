@@ -67,12 +67,15 @@ def check_source(path: Path, text: str) -> None:
         raise ValueError(f"{path}: review JavaScript module loading")
 
 
-def sources(entry: Path) -> Iterator[Path]:
+def sources(entry: Path, *, skip: frozenset[str] = frozenset()) -> Iterator[Path]:
     if entry.is_symlink() or entry.is_junction():
         raise ValueError(f"{entry}: unexpected link")
     if entry.is_dir():
         for path in sorted(entry.iterdir()):
-            if path.name not in {"node_modules", "tests", "__pycache__"}:
+            if path.name not in skip and path.name not in {
+                "node_modules",
+                "__pycache__",
+            }:
                 yield from sources(path)
     elif entry.suffix in JS_TYPES | {".py"}:
         yield entry
@@ -81,7 +84,7 @@ def sources(entry: Path) -> Iterator[Path]:
 def application_inputs(root: Path) -> Iterator[Path]:
     paths = {root / name for name in REQUIRED}
     paths.update(sources(root / "src"))
-    paths.update(sources(root / "nexus"))
+    paths.update(sources(root / "nexus", skip=frozenset({"tests", "screenshots"})))
     for path in sorted(paths):
         if path.is_symlink():
             raise ValueError(f"{path}: unexpected link")
@@ -135,11 +138,16 @@ class CacheExclusionTests(unittest.TestCase):
                 "agents/new/module.py",
                 "node_modules/x/index.js",
                 "tests/t.py",
+                "screenshots/demo.mjs",
+                "agents/screenshots/module.mjs",
             ):
                 path = root / name
                 path.parent.mkdir(parents=True)
                 path.touch()
-            self.assertEqual(list(sources(root)), [root / "agents/new/module.py"])
+            self.assertEqual(
+                list(sources(root, skip=frozenset({"tests", "screenshots"}))),
+                [root / "agents/new/module.py", root / "agents/screenshots/module.mjs"],
+            )
 
     def test_links_fail_closed(self) -> None:
         with patch.object(Path, "is_symlink", return_value=True):
