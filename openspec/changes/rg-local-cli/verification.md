@@ -31,3 +31,11 @@ Regression for repeated event_id changed from 0 to 2 on Windows and Ubuntu. The 
 ## 4.1  Search explicit approved catalogs
 
 Initial missing adapter and ambient Python selection failures were reproduced. Four tests compared the existing local engine and CLI over Git navigation, repository search and retrieval including statuses, hashes, lines and warnings. Windows raggard.cmd query RAGFlow --catalog nexus/example.json --source requirements returned the original passages. The prepared model also returned a complete hybrid result.
+
+## 4.2  Preserve denials and semantic failure
+
+Before the change invalid selection and denied IDs returned 4. Both launchers now passed live RAGFlow, no match, conflict (2), missing ID (3 with empty stdout) and the guided path. Seven tests cover limits, revocation, missing files, navigation and ranking. On Ubuntu an explicit hybrid query without the model returned 4 and no evidence. The same command with the verified Potion assets returned hybrid and line 286.
+
+## 5.1  Pair private workspaces and close owned resources
+
+The initial close notification test saw zero callbacks. 57 workspace, connected and source tests passed at 100% for changed modules. They cover root swaps, ACLs, grant changes, simulated expiry before and after pairing, interruption, startup failures and bounded drain. Real terminals on both platforms launched folder, Git, both and guided sessions. HTTP rejected incorrect Host or Origin, pairing replay and missing CSRF, returned the entire close response and released the port.

@@ -29,14 +29,14 @@ Requires 2.3. Covers the candidate CLI boundary in FR-09 and SCN-07. No executio
 Requires 2.3. Can proceed independently of group 3. Covers local FR-04, FR-07, FR-08 and FR-09 behavior.
 
 - [x] 4.1 Test and add `query` over explicit catalogs. Compare terminal and JSON results against the existing client for source IDs, code navigation, indexed scope and supported ranking modes. Check line, version, excerpt, status and warnings.
-- [ ] 4.2 After 4.1, test no match, conflicting selectors, bounds, missing models, permission withdrawal and missing sources. Verify that explicit semantic failure cannot silently become keyword success. Confirm that denied output reveals no content.
+- [x] 4.2 After 4.1, test no match, conflicting selectors, bounds, missing models, permission withdrawal and missing sources. Verify that explicit semantic failure cannot silently become keyword success. Confirm that denied output reveals no content.
 - [ ] 4.3 After 4.1, test and add Git catalog preview, confirmed save and refresh with reuse. Try changed HEAD, stale review, invalid destinations, interrupted writes and duplicate names. Query the saved selection and verify older catalogs remain independent.
 
 ## 5. Open the connected workspace
 
 Requires 2.3. Independent of groups 3 and 4. Covers CW-01, CW-03 and CW-05 through CW-08 for existing local features.
 
-- [ ] 5.1 Test and add folder, Git and combined workspace launch. Add an opt-in close notification to `nexus/connected.mjs`. Exercise the private terminal, disjoint roots, revision pin, pairing expiry, changed grant, Ctrl+C and startup failure. Verify the close response completes and the port and grant disappear after Close session, revocation and expiry both before and after pairing. Verify agent permissions stay unchanged.
+- [x] 5.1 Test and add folder, Git and combined workspace launch. Add an opt-in close notification to `nexus/connected.mjs`. Exercise the private terminal, disjoint roots, revision pin, pairing expiry, changed grant, Ctrl+C and startup failure. Verify the close response completes and the port and grant disappear after Close session, revocation and expiry both before and after pairing. Verify agent permissions stay unchanged.
 - [ ] 5.2 After 5.1, connect prepared model and retrieval options. Verify keyword-only operation, unavailable embeddings and explicit local Qwen selection. Check preview, Ask, Stop, Retry and withdrawal in a real browser. Confirm no disclosure before Ask or after withdrawal.
 
 ## 6. Verify the complete user journey
