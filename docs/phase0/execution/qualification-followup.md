@@ -1,5 +1,7 @@
 # Phase 0 qualification checkpoint
 
+**Historical checkpoint.** The [December 21 register](../PRODUCTION_READINESS.md) supersedes the next actions below. The [private staging option](image-inventory/runtime.md) omits the held checker. The [two-read controller](recovery-multi/JOINS.md) extends the single-dispatch lab and the [MCP stream test](mcp-sessions/stream.md) covers withdrawal before tool return. No production approvals changed.
+
 December 20, 2026, base d503976 on initial-scaffolding. [ADR 0014](../../adr/0014-phase-zero-tracks.md) and [ADR 0015](../../adr/0015-phase-zero-qualification.md) permit local work while retaining all [production dependencies](../../../tasks/dependencies.yaml). No change to those edges, the signed decisions or the approved requirements. The [parallel register](parallel-tracks.md) gives the original task owners and requirements. [Decisions](qualification-followup.tsv) record this pass.
 
 The four active spec-driven changes have **20 of 35** boxes checked. Including the nine archived rg-p0 tasks gives **29 of 44**. Counting the separate 14-task CLI change gives 43 of 58. These are checklist ratios. No production approval follows. The 15 open boxes still require the inputs below.

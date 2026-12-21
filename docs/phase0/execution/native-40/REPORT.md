@@ -1,6 +1,6 @@
 # Native-40 · Archive and source correspondence
 
-December 21, 2026 · RG-P0-DEPS 2.4 after 1.1 and 2.1 · CORE-009, CORE-011, CORE-012, HUB-024 · base 8020d3a · verifier 75313f4.
+December 21, 2026 · RG-P0-DEPS 2.4 after 1.1 and 2.1 · CORE-009, CORE-011, CORE-012, HUB-024 · base 8020d3a · integrated verifier c77a0fb.
 
 **Both zstandard differences are explained by timestamps and derived fields.** The selected CPython 3.12 Linux x86-64 archives still fail exact identity. Keep the eight exact build pairs in [Native-39](../native-39/REPORT.md) and the separate [Native-37 signature results](../native-37/REPORT.md). None of these checks installs or executes a candidate, changes a lock, qualifies a binary or authorizes redistribution.
 

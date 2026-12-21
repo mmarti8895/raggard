@@ -1,6 +1,6 @@
 # Two outstanding reads, one publication and a restored withdrawal
 
-RG-P0-DEPS 4.2 after 1.1 and 7.3, CORE-009, CORE-011, CORE-012 and HUB-024. The durable recovery agent ran the revised fixture at `dd3967d` from base `8020d3a` under [ADR 0014](../../../adr/0014-phase-zero-tracks.md) and [ADR 0015](../../../adr/0015-phase-zero-qualification.md). Keep 4.2 open for the other selected replacement contracts.
+RG-P0-DEPS 4.2 after 1.1 and 7.3, CORE-009, CORE-011, CORE-012 and HUB-024. The durable recovery agent ran the revised fixture integrated as `ec0781b` from base `8020d3a` under [ADR 0014](../../../adr/0014-phase-zero-tracks.md) and [ADR 0015](../../../adr/0015-phase-zero-qualification.md). Keep 4.2 open for the other selected replacement contracts.
 
 ## What changed
 

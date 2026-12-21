@@ -1,5 +1,7 @@
 # Compose candidate for local qualification
 
+For new offline inspection use [build-only contract checks](../image-inventory/runtime.md). Both the historical checker below and the pip-free derivative remain on hold. Preserve this three-service profile for historical receipts only.
+
 RG-P0-DEPS 2.4 and 2.5, 20 December 2026, base 2517eb2. CORE-009, CORE-011, CORE-012 and HUB-024. The owner chose a Docker Compose bundle. [Worker planning](worker.md) covers the separate 3.2 prerequisite.
 
 ## What the operator gets
