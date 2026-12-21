@@ -12,7 +12,7 @@ node evaluation/platform_bakeoff/run.mjs
 nexus/node_modules/.bin/prettier.cmd --check "evaluation/platform_bakeoff/*.mjs"
 ~~~
 
-The [input](../../../eval/manifests/development.json) is original synthetic development data. The runner verifies its LF SHA-256 before measurement. The [raw output](development.json) records the pin, machine profile, model, conditions, each ranked citation and per-query observations. The source versions here are synthetic content digests, including for the Git-shaped records. Real Git and folder behavior is tested [separately](../../../openspec/changes/rg-p0-local/ranking.md).
+The [input](../../../eval/manifests/development.json) is original synthetic development data. The runner verifies its LF SHA-256 before measurement. The [raw output](development.json) records the pin, machine profile, model, conditions, each ranked citation and per-query observations. The source versions here are synthetic content digests, including for the Git-shaped records. Real Git and folder behavior is tested [separately](../../../openspec/changes/archive/2026-12-20-rg-p0-local/ranking.md).
 
 ## Results
 

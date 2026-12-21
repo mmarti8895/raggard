@@ -290,6 +290,43 @@ def test_real_cli_validates_without_displaying_input(monkeypatch, capsys):
             assert err.strip() == "Invalid request"
 
 
+@pytest.mark.parametrize(
+    "command,body",
+    [
+        (["query"], REQUEST),
+        (
+            ["node", "run", "--resource", "node"],
+            {"version": "1.0.0", "input": {"id": 1}},
+        ),
+        (
+            ["workflow", "run"],
+            {"workflow_id": "wf", "version": "1.0.0", "input": {"id": 1}},
+        ),
+    ],
+)
+@pytest.mark.parametrize(
+    "budget,expected",
+    [({"max_tool_calls": 4}, 0), ({"max_tool_calls": 31}, 2), ({"max_depth": 1}, 2)],
+)
+def test_cli_enforces_local_budget(
+    monkeypatch, capsys, command, body, budget, expected
+):
+    import io
+    import sys
+
+    from raggard.v1.cli import main
+
+    raw = json.dumps(body | {"budget": budget}).encode()
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(raw)))
+    monkeypatch.setattr(sys, "argv", ["raggard-contract", *command])
+    assert main() == expected
+    out, err = capsys.readouterr()
+    if expected == 0:
+        assert json.loads(out)["validated"] is True and not err
+    else:
+        assert not out and err.strip() == "Invalid request"
+
+
 def test_all_http_operations_match_client_commands_and_reject_missing_controls():
     digest = "sha256:" + "f" * 64
     artifact = {"artifact_id": "draft", "version": "1.0.0", "digest": digest}

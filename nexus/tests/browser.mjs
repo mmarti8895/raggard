@@ -73,6 +73,52 @@ try {
     release();
     await opening;
     await inspect("ask");
+    const requests = [];
+    const observe = (request) => requests.push(request.resourceType());
+    p.on("request", observe);
+    if (width <= 900) {
+      await p.locator("#bar [data-action=rail]").focus();
+      await press("Enter");
+    }
+    await button("dark").focus();
+    await press("Tab");
+    const help = p.getByRole("button", { name: "Help & shortcuts" });
+    const focused = (target) =>
+      target.evaluate(
+        (el) =>
+          el.matches(":focus-visible") &&
+          getComputedStyle(el).outlineStyle !== "none",
+      );
+    assert.ok(await focused(help));
+    await press("Enter");
+    const guide = p.getByRole("dialog", { name: "Workspace guide" });
+    const summary = guide.locator("summary");
+    assert.equal(
+      await summary.count(),
+      1,
+      "No keyboard-accessible stdio preview",
+    );
+    await press("Tab");
+    assert.ok(await focused(summary));
+    await press("Enter");
+    await guide.locator("details[open]").waitFor();
+    assert.match(await guide.innerText(), /context_query/);
+    assert.ok(await guide.evaluate((el) => el.scrollWidth <= el.clientWidth));
+    await inspect("stdio");
+    if (await guide.evaluate((el) => el.scrollHeight > el.clientHeight)) {
+      await press("End");
+      await p.waitForFunction(() => {
+        const panel = document.querySelector("dialog[open]");
+        return panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1;
+      });
+      await inspect("stdio-recovery");
+    }
+    await press("Escape");
+    await guide.waitFor({ state: "hidden" });
+    assert.ok(await focused(help));
+    p.off("request", observe);
+    assert.deepEqual(requests, []);
+    if (width <= 900) await press("Escape");
     const budget = p.locator("#turn summary");
     await budget.focus();
     await press("Enter");

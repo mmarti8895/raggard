@@ -72,6 +72,11 @@ def test_only_operator_mapping_grants_local_access(key):
         policy(key, readers={}).verify(signed, "query")
 
 
+def test_token_is_valid_at_not_before_boundary(key):
+    signed = token(key, nbf=1800000010)
+    assert policy(key).verify(signed, "query").principal_id == "user"
+
+
 def test_rotation_requires_new_key_and_id(key):
     other = generate_private_key(public_exponent=65537, key_size=2048)
     rotated = policy(key, keys={"two": other.public_key()})
@@ -94,6 +99,9 @@ def test_rotation_requires_new_key_and_id(key):
         {"exp": 1800000010},
         {"exp": "1800000300"},
         {"nbf": 1800000060},
+        {"nbf": 1800000010.75},
+        {"nbf": True},
+        {"nbf": "1800000000"},
         {"iat": 1800000200},
         {"scope": "context:query2"},
         {"scope": ["context:query"]},

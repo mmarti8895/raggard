@@ -1,8 +1,40 @@
 # Raggard execution status
 
+## Optional stdio client
+
+2026-12-21. Codex lead verified RG-EVAL-HERMES-STDIO [offline tasks 1.1 through 1.3 and 2.1](../openspec/changes/rg-eval-hermes-stdio/tasks.md). Task 2.2 is blocked pending fresh fixture authorization and approved SDK environments. See [results and resume conditions](../openspec/changes/rg-eval-hermes-stdio/evidence/results.md). No profile or model approval. All production holds remain.
+
+## Local evidence journey
+
+2026-12-21. Codex lead claimed RG-EVAL-EVIDENCE-JOURNEY at 17:35 UTC and verified the [local checklist](../openspec/changes/rg-eval-evidence-journey/tasks.md) across the launcher, HTTP, Python, MCP and Chromium. See the [independent review](../openspec/changes/rg-eval-evidence-journey/evidence/results.md) and [candidate revision and limits](../openspec/changes/rg-eval-evidence-journey/evidence/3.1/verification.md). All 15 production parent holds remain.
+
+## Current Phase 0 checkpoint
+
+December 21, 2026, after `8020d3a`. [Resume by task and prerequisite](../docs/phase0/PRODUCTION_READINESS.md). Read [security holds](../docs/phase0/SECURITY_REMEDIATION.md) before the [verification matrix](../docs/phase0/VERIFICATION_MATRIX.md). 20/35 active and 29/44 overall (65.9%). All 15 parent tasks remain open. No production acceptance, push, hosted CI, merge, archive or deployment.
+
+- 2.4 and 2.5. Native-40 explains zstandard timestamps. Three build pairs remain unavailable. A new staging mode verifies the schemas at build time and omits the held checker. Both Python images remain on hold for Debian OpenSSL.
+- 3.1, 3.4 and 4.2. Preserve the static cache exclusion and rejected experiment. MCP calls with signed tokens rechecked access before tool return. The isolated database recovered two outstanding reads and serialized settlement with source writes. Remaining adapter contracts, identity and worker gates are in the register.
+- Foundation 1.3. Windows and WSL produced identical wheels. Both ran the installed package tests. Require accepted inputs and green hosted CI on the reviewed revision.
+
+## Earlier December 21 checkpoint
+
+December 21, 2026. [Security fixes and next prerequisites](../docs/phase0/execution/security-checkpoint.md) extend the [15-item register](../docs/phase0/execution/qualification-followup.md). Four active changes have 20/35 checks verified. Including the archived rg-p0 work gives 29/44 (65.9%). No production gate moved.
+
+- 2.4 and 2.5. [Native-39](../docs/phase0/execution/native-39/REPORT.md) matched eight upstream wheel and source pairs. Keep both zstandard differences, three missing pairs, Ubuntu advisories and delivery review open. [The private pip-free layout](../docs/phase0/execution/image-inventory/without-pip.md) passed static inspection. Compose still references the held original.
+- 3.4 and 4.2. [Issuer checks](../docs/phase0/execution/mcp-sessions/times.md) denied 12 requests before dispatch. Offline imports validate before writing. Require reviewed ingress and durable dispatch mapping for further integration.
+- Foundation 1.3. Local issuer and CLI fixes passed 102 tests and 41 subtests per OS. The next proof requires reviewed build inputs and successful hosted CI for the submitted revision.
+
+## December 20 baseline
+
+The prior results below are historical. Use the December 21 checkpoint for resumption.
+
+- Start with 2.4 when vendor dispositions, exact wheel build inputs or the reviewed delivery manifest arrive. [Native-38](../docs/phase0/execution/native-38/REPORT.md) corrects the review ZIP. [Image inventory](../docs/phase0/execution/image-inventory/REPORT.md) includes a Requests advisory hold. Keep the historical server, optional extensions and rejected cache case excluded.
+- [MCP session ownership](../docs/phase0/execution/mcp-sessions/REPORT.md) and [PostgreSQL contention](../docs/phase0/execution/recovery-multi/CONTENTION.md) passed within synthetic limits. Retain separate grants and unresolved imported reservations. Live ingress and durable multi-dispatch mapping remain open.
+- [Foundation 1.3](../openspec/changes/rg-p0-foundation/qualification.md#reviewed-local-build-and-immutability) passed 89 tests and 41 subtests per OS. Exact input acceptance and hosted CI are outstanding. The planning launcher now supports native Windows Codex. Preserve the reference machine, billing, review and owner gates.
+
 ## Local CLI
 
-On 20 December 2026 RG-DEV-CLI passed local component verification on Windows and Ubuntu 24.04 under WSL. [Start with the menu](../README.md#start-here) or review [terminal results, screenshots and the recorded session](../openspec/changes/rg-local-cli/verification.md#live-evidence). The local request validator checks format only. Production interface acceptance, release, merge and archive remain separate.
+On 20 December 2026 RG-DEV-CLI passed local component verification on Windows and Ubuntu 24.04 under WSL. [Start with the menu](../README.md#start-here) or review [terminal results, screenshots and the recorded session](../openspec/changes/archive/2026-12-20-rg-local-cli/verification.md#live-evidence). The local validator checks format and budget ceilings without executing the request. The CLI change was synced and archived. Production interface acceptance, release and merge remain separate.
 
 ## Parallel Phase 0 work
 
@@ -22,9 +54,9 @@ The [execution register](../docs/phase0/execution/parallel-tracks.md) and [ADR 0
 
 The verified preliminary RG-EVAL-PLATFORM and RG-EVAL-RUNTIME rows cover only task 1.1. The final comparison tasks remain with RG-P0-PLATFORM and RG-P0-RUNTIME. Component checks cannot promote the production foundation.
 
-On 20 December 2026 the approved private PostgreSQL profile completed [RG-DEV-LOCAL 1.4](../openspec/changes/rg-p0-local/journey.md). The five full runs covered three modes and three layouts. Three additional live denials stopped disclosure before model dispatch and cleared stale results. At f5c38bd, [private schema tests](../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) passed 23 contract and four component cases with full statement and branch coverage. The exporter now detects changes to request field names. Foundation 1.3 remains partial. The local graph and all production dependencies are unchanged.
+On 20 December 2026 the approved private PostgreSQL profile completed [RG-DEV-LOCAL 1.4](../openspec/changes/archive/2026-12-20-rg-p0-local/journey.md). The five full runs covered three modes and three layouts. Three additional live denials stopped disclosure before model dispatch and cleared stale results. At f5c38bd, [private schema tests](../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) passed 23 contract and four component cases with full statement and branch coverage. The exporter now detects changes to request field names. Foundation 1.3 remains partial. The local graph and all production dependencies are unchanged.
 
-**Resume point**. 29/44 active checklist items verified. The original 20/35 and the nine new preparation checks are counted separately. Do not infer a release gate from the added checks.
+**Earlier archive checkpoint**. Four completed changes were synced and archived on 20 December 2026, covering 23 tasks. The four active changes have 20 of 35 tasks verified. Start with [rg-p0-deps 2.4](../openspec/changes/rg-p0-deps/tasks.md) and follow its [execution guide](../openspec/changes/rg-p0-deps/execution.md). The nine preparation checks do not grant production acceptance.
 
 - [Foundation](../openspec/changes/rg-p0-foundation/qualification.md) passed local CI commands on Windows and Ubuntu, including 79 tests. The 47 HTTP contract entries and ten tool schemas are proposed operations. Retain 1.3 pending accepted build inputs and CI on the submitted revision. Live backend integration belongs to later tasks. No hosted workflow was triggered.
 - [Compose and live staged browser](../docs/phase0/execution/distribution/REPORT.md) and [25 verified layers](../docs/phase0/execution/layers/REPORT.md) advance 2.4 and 2.5. Finalize the exact installer contents, including non-package artifacts, publisher evidence, source delivery and reviewed notices. No approved engine or container run.

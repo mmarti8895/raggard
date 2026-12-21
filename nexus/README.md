@@ -1,5 +1,65 @@
 # Raggard Nexus
 
+## Check an indexed passage
+
+The evidence journey compares `docs/guide-20.md` at the approved Git commit with each client's result. Its first line ends in CRLF and contains two accented characters. The second line reads `Orchid blooms.` at UTF-8 bytes 11 through 24. The comparison checks the original blob hash, claim links and byte range even if every client reports the same answer.
+
+From the repository root, run `node --test nexus/tests/evidence-journey.test.mjs` for the deterministic controls. A missing client, unopened citation, changed revision or shifted byte must fail the comparison. The tests use synthetic observations. Live acceptance requires the separate transport runs.
+
+With Node 24+, the locked Nexus packages, a current Git supporting `--no-lazy-fetch`, Python 3.10+ on PATH and PowerShell 7 on Windows, run `npm --prefix nexus run parity -- --evidence-agents` from the root. Set `PYTHON=python3` on Linux if needed. This run uses only synthetic files. It checks the commit and 21 approved paths before writing each private catalog and its companion index. It removes the temporary checkout on exit.
+
+For a manual replay, start at the Raggard root in a private parent directory. This command creates a sibling folder named `Orchid lab` and a synthetic Git snapshot inside it. It stops if the folder already exists. It writes the Git objects directly, so the files appear in the commit without a populated working tree. Copy the full commit it prints. This standalone example has a different history than the automated suite.
+
+~~~sh
+node --input-type=module -e "import {mkdirSync} from 'node:fs';
+import {repository} from './nexus/tests/repository.mjs';
+const lab = '../Orchid lab';
+mkdirSync(lab, {mode:0o700});
+const repo = repository(lab);
+for (let i = 0; i < 21; i++) {
+  const name = 'docs/guide-' + String(i).padStart(2, '0') + '.md';
+  repo.stage(name, 'Résumé.\r\n' + (i === 20 ? 'Orchid blooms.' : 'Other guide.'));
+}
+repo.stage('outside.md', 'Zinnia grows.');
+console.log(repo.commit('Example').commit);"
+~~~
+
+Check `git -C "../Orchid lab/checkout" cat-file -s HEAD:docs/guide-20.md` reports 25 bytes. If it reports 24, Git or your editor converted the CRLF. If building the example by hand instead, preserve the line endings with `git -c core.autocrlf=false add -- docs outside.md` in the disposable checkout before committing.
+
+From the Raggard checkout, preview only `docs`. Preview reads the selected files. Check the full commit and file list. Save to a new private path only if they match. At the output prompt, enter `../Orchid lab/agent catalog.json` without quotes. Run the catalog command again for the browser, review the preview independently and enter `../Orchid lab/browser catalog.json` without quotes.
+
+~~~powershell
+.\raggard.ps1 catalog --repo "..\Orchid lab\checkout" --include docs --indexed
+.\raggard.cmd query orchid --catalog "..\Orchid lab\agent catalog.json" --repository --json
+~~~
+
+~~~sh
+./raggard catalog --repo "../Orchid lab/checkout" --include docs --indexed
+./raggard query orchid --catalog "../Orchid lab/agent catalog.json" --repository --json
+~~~
+
+Use `agent catalog.json` only for agent clients and `browser catalog.json` only for Nexus. Keep both outside the fixture checkout. Each file needs its own `.keywords` companion. The agent clients use the [existing evaluation protocol](../README.md#choose-how-to-use-nexus).
+
+### Open the citation with the keyboard
+
+Use a private, unlogged terminal with no model or retrieval override. From the repository root run `node nexus/connect.mjs "../Orchid lab/browser catalog.json"`. Open the loopback address, enter the one-time code and press Enter. Keyword search stays on this device. There is no model destination.
+
+1. Type `orchid` in **Search approved files** and press Enter. Look for the line 2 result.
+2. Press Tab to reach **Search**, then Tab to reach **Check citation**. Press Enter. Compare the line, full commit, path, SHA-256 and bytes 11 to 25 (end excluded) against the pinned file. A historical commit does not establish the current checkout.
+3. Press Enter on **Hide citation**. Focus returns to the citation button.
+4. Try `NoSuchIdentifierQWZT99` and `zinnia` as plain keywords. Both clear the old results and show **No matches**. The first is absent. The second appears only outside the approved selection. The command returns exit 0 and `insufficient_evidence` with an empty answer, claims and evidence. Search for `orchid` again.
+5. When done, choose **Close session**. Stop the manual connector with Ctrl+C in its terminal.
+
+Run `npm --prefix nexus run parity` with the Playwright 1.60.0 Chromium shell to repeat the comparison at three widths. Inspect the synthetic views in `nexus/screenshots/evidence-journey/`. Never record a pairing code or agent token.
+
+### Repair a search
+
+Try the same command with `missing catalog.json`. Exit 3 means the source or grant is unavailable. The launcher gives a diagnostic on stderr and leaves stdout empty. Use `query --help` and retry with the original authorized catalog and index. If either is gone, request a fresh review. Cancel before saving if the scope changed. An offline browser import never grants agent access.
+
+Use either `--source` or `--repository`. Mixing them gives exit 2. A hidden ID gives the same exit 3 as an unavailable source. The HTTP and Python clients report 404 and MCP returns a tool error. The browser uses its own session. Never paste the agent bearer into the browser.
+
+During a search, **Stop** cancels the request. If the connection fails, stop the old connector, confirm that the approved files and index still exist, then restart the connector and pair again. Check the pin before relying on a new result. Local help remains available while disconnected. After withdrawal, request a new approval for that audience. Do not restore the old file or borrow the other audience's grant. The parity test exercises withdrawal only on disposable copies.
+
 ## Offline generator check
 
 Use a trusted single-user machine. The optional generator is a local process with no API key. Keep its listener isolated from other users and untrusted browser pages. The ordinary launcher assumes you manage that isolation. Only the test below creates a separate network namespace. The app never downloads weights.
@@ -54,7 +114,7 @@ The test closes the relay and server. The extracted and staged files remain oper
 
 ## Check database access with synthetic files
 
-On the [prepared lab host](../docs/phase0/local-storage/README.md), follow the [database journey](../openspec/changes/rg-p0-local/journey.md) to run the scripted browser against disposable PostgreSQL and offline Qwen. Run `node tests/journey-browser.mjs --database --quick` here after configuring the two local models. This test rejects manual mode. A source conflict clears both the current chat disclosure and search excerpts. Review the sources again before retrying.
+On the [prepared lab host](../docs/phase0/local-storage/README.md), follow the [database journey](../openspec/changes/archive/2026-12-20-rg-p0-local/journey.md) to run the scripted browser against disposable PostgreSQL and offline Qwen. Run `node tests/journey-browser.mjs --database --quick` here after configuring the two local models. This test rejects manual mode. A source conflict clears both the current chat disclosure and search excerpts. Review the sources again before retrying.
 
 ## First session with two sources
 
@@ -151,6 +211,39 @@ Call `context_query` with the following arguments. The tool schema lists availab
 ```json
 {"query":"RAGFlow","source_ids":["requirements"]}
 ```
+
+### Preview a stdio client
+
+Run `.\raggard.ps1 query --help` or `.\raggard.cmd query --help` on Windows, or `./raggard query --help` on Linux. In the sample workspace, open the navigation menu on small screens. Tab to **Help & shortcuts** and press Enter. Tab to **Connect Hermes or another MCP client** and press Enter again. End scrolls to the recovery steps. Escape returns focus to Help.
+
+This preview is offline. It uses examples and makes no connection. The agent needs a separately approved catalog. Importing files in the browser gives the agent no access. Stdio needs no HTTP server or model.
+
+1. Check the trusted Node executable and the two absolute paths shown in help. Preserve spaces inside each argument. Pass the path to `nexus/stdio.mjs` first and the agent catalog second.
+2. Check the approved Git revision and selected files. For keyword search, verify the matching `.keywords` index. A missing repository selector means you should check the pair before continuing. If access expired or was withdrawn, request a fresh review.
+3. For a separately authorized evaluation, follow the [disposable configuration walkthrough](../openspec/changes/rg-eval-hermes-stdio/verification.md#connect-and-undo-after-separate-permission). Keep the ordinary profile outside the test environment. If the client is missing, check its path. If negotiation fails, check support for MCP `2025-06-18`. Stop if you cannot verify the destination or isolate the profile.
+4. Only `context_query` should be offered by this server. Tool discovery alone cannot verify a conversation. Sharing results with a model requires separate approval. Stop the session and remove only the disposable registration after testing. Verify that the child exited and the tool disappeared. Manage the catalog grant separately.
+
+#### Try the independent Python example offline
+
+[stdio_query.py](examples/stdio_query.py) is a standalone example for Python 3.10+ and the MCP Python SDK 2.3.0 interface. It does not use Hermes, the Python HTTP adapter or a model. The example has been checked with simulated SDK sessions. Live SDK and Hermes compatibility are unverified.
+
+Run these checks from the repository root without site packages. The first exercises simulated responses. The second shows the usage message on stderr and exits 2 without starting a server. On Linux use `python3` in place of `python`.
+
+~~~sh
+python -I -S -B -m unittest discover -s nexus/tests -p test_stdio_query.py
+python -I -S -B nexus/examples/stdio_query.py
+~~~
+
+For a separately approved live run, see [S1 and S2](../openspec/changes/rg-eval-hermes-stdio/verification.md#commands-and-gates). Supply the trusted absolute Node, server and agent catalog paths in that order, followed by one keyword query. Use an isolated environment with a trusted PATH and home. The SDK inherits selected host settings. A local path alone cannot establish trust. Review the executable, Git snapshot, grant, index and destination before launch.
+
+The example accepts one read-only repository tool and checks its text and structured results before printing one JSON value. Compare the citation with the original Git bytes separately. Treat excerpts as untrusted. A hit and a genuine miss both exit 0. Check the JSON status to tell them apart. Errors leave stdout empty.
+
+| Exit | Next step |
+|---|---|
+| 2 | Check the three local paths and use a keyword query. |
+| 3 | Verify the grant with the operator before retrying a refused read. |
+| 4 | Follow the stage diagnostic. Check the approved SDK environment, protocol, repository index or connection. Discard unverified responses. |
+| 130 | The read was cancelled. Confirm the old child exited before a new attempt. |
 
 ### HTTP and Python
 

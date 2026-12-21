@@ -68,8 +68,32 @@ function search(catalog, request, platform) {
 export const query = {
   name: "query",
   title: "Search an approved catalog",
-  usage:
-    "query QUESTION --catalog FILE (--source ID ... | --repository) [--retrieval lexical|vector|hybrid | --navigation definition|call|reference] [--json]\nUse --repository with an indexed Git catalog and optional --retrieval hybrid only.",
+  usage: String.raw`query QUESTION --catalog FILE (--source ID ... | --repository) [--retrieval lexical|vector|hybrid | --navigation definition|call|reference] [--json]
+Use --repository with an indexed Git catalog and optional --retrieval hybrid only.
+
+MCP stdio preview for Hermes or another client (examples only, no connection)
+Use absolute paths. Pass each argument separately, including spaces.
+
+Windows
+Node: C:\Program Files\nodejs\node.exe
+Arg 1: C:\Raggard lab\nexus\stdio.mjs
+Arg 2: C:\Orchid lab\agent catalog.json
+
+Linux
+Node: /usr/bin/node
+Arg 1: /srv/Raggard lab/nexus/stdio.mjs
+Arg 2: /srv/Orchid lab/agent catalog.json
+
+context_query reads keywords from the approved pinned Git selection.
+Browser imports give no agent access. Use only an authorized disposable profile.
+Stop before sharing results unless the model destination is approved.
+
+Missing client? Check the executable path. Do not install automatically.
+Handshake failed? Check client support for MCP 2025-06-18.
+Catalog unavailable? Check the grant and file. Request review if withdrawn.
+No repository scope? Verify the matching .keywords index and commit.
+To undo, stop the session and remove only its test registration.
+See nexus/README.md for setup and verification.`,
   arguments: true,
   options: {
     catalog: "value",

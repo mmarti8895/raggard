@@ -92,6 +92,27 @@ test("local documents, selection, commands, navigation and storage", async (t) =
   assert.match($("#diagnostics").textContent, /disconnected/);
   act("help");
   assert.match($("#modal").textContent, /backtick/i);
+  const preview = $("#modal details");
+  assert.ok(preview, "Missing stdio help");
+  assert.match(preview.textContent, /Hermes/);
+  assert.match(preview.textContent, /context_query/);
+  assert.match(preview.textContent, /imports.*no agent access/i);
+  assert.match(preview.textContent, /pinned.*keyword|keyword.*pinned/i);
+  assert.match(preview.textContent, /model destination/i);
+  assert.match(preview.textContent, /remove.*registration/i);
+  assert.match(preview.textContent, /2025-06-18/);
+  assert.match(preview.textContent, /\.keywords/);
+  assert.deepEqual(
+    [...preview.querySelectorAll("code")].map((path) => path.textContent),
+    [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Raggard lab\\nexus\\stdio.mjs",
+      "C:\\Orchid lab\\agent catalog.json",
+      "/usr/bin/node",
+      "/srv/Raggard lab/nexus/stdio.mjs",
+      "/srv/Orchid lab/agent catalog.json",
+    ],
+  );
   act("close");
   const grip = $("#resize");
   grip.onpointerdown({ pointerId: 3 });

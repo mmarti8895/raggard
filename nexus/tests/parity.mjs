@@ -1,16 +1,158 @@
 import assert from "node:assert/strict";
-import { spawn, spawnSync, execFileSync } from "node:child_process";
+import { fork, spawn, spawnSync, execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { createHash, randomBytes } from "node:crypto";
 import { once } from "node:events";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { chromium } from "playwright";
 import { createWorkspace } from "../connected.mjs";
 import { repository } from "./repository.mjs";
+import { checkJourney } from "./evidence-journey.mjs";
 
-const dir = mkdtempSync(join(tmpdir(), "nexus-parity-"));
+const agentsOnly = process.argv.includes("--evidence-agents");
+const misses = ["NoSuchIdentifierQWZT99", "zinnia"];
+if (process.send && process.argv[2] === "--browser-session") {
+  const observations = [];
+  if (process.argv[4] === "restart")
+    await checkedEvidence(process.argv[3], undefined, 1440, "interrupt");
+  for (const width of [1440, 820, 390]) {
+    const checked = await checkedEvidence(
+      process.argv[3],
+      undefined,
+      width,
+      process.argv[4],
+    );
+    observations.push([...checked]);
+  }
+  await new Promise((resolve, reject) =>
+    process.send(observations, (error) => (error ? reject(error) : resolve())),
+  );
+  process.exit(0);
+}
+
+async function browserSession(path, scenario) {
+  const child = fork(
+    import.meta.filename,
+    ["--browser-session", path, scenario],
+    {
+      env: cleanEnv,
+      timeout: 90000,
+      windowsHide: true,
+    },
+  );
+  let observations;
+  child.once("message", (message) => {
+    observations = message;
+  });
+  const [exit] = await once(child, "exit");
+  assert.equal(exit, 0, "Browser session failed");
+  assert.equal(observations.length, 3);
+  const [wide, tablet, phone] = observations;
+  assert.deepEqual(tablet, wide);
+  assert.deepEqual(phone, wide);
+  return new Map(wide);
+}
+const dir = mkdtempSync(join(tmpdir(), "nexus parity "));
+const launchers =
+  process.platform === "win32" ? ["raggard.cmd", "raggard.ps1"] : ["raggard"];
+const cleanEnv = Object.fromEntries(
+  Object.entries(process.env).filter(([key]) =>
+    /^(path|systemroot|temp|tmp|home|userprofile|pathext|comspec|python|lang|localappdata|playwright_browsers_path|chrome)$/i.test(
+      key,
+    ),
+  ),
+);
+
+function launch(name, args) {
+  const file = resolve("..", name);
+  const options = {
+    cwd: dir,
+    env: cleanEnv,
+    input: "",
+    encoding: "utf8",
+    timeout: 20000,
+    windowsHide: true,
+  };
+  if (name === "raggard.cmd") {
+    assert.ok([file, ...args].every((value) => !/["%\r\n]/.test(value)));
+    const command = [file, ...args].map((value) => '"' + value + '"').join(" ");
+    return spawnSync(
+      join(process.env.SystemRoot, "System32/cmd.exe"),
+      ["/d", "/v:off", "/s", "/c", '"' + command + '"'],
+      { ...options, windowsVerbatimArguments: true },
+    );
+  }
+  if (name === "raggard.ps1")
+    return spawnSync(
+      "pwsh.exe",
+      ["-NoProfile", "-NonInteractive", "-File", file, ...args],
+      options,
+    );
+  return spawnSync(file, args, options);
+}
+
+function json(name, args) {
+  const result = launch(name, [...args, "--json"]);
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, name + " " + args[0] + " failed");
+  assert.equal(result.stderr, "");
+  return JSON.parse(result.stdout);
+}
+
+function approvePair(file, commit, files) {
+  const args = [
+    "catalog",
+    "--repo",
+    "checkout",
+    "--include",
+    "docs",
+    "--indexed",
+  ];
+  const name = launchers.at(-1);
+  const preview = json(name, args);
+  assert.equal(preview.commit, commit);
+  assert.deepEqual(
+    preview.sources.map((s) => s.path),
+    [...files.keys()],
+  );
+  assert.ok(Object.values(preview.skipped).every((count) => count === 0));
+  assert.deepEqual(
+    json(name, [...args, "--commit", commit, "--output", file]),
+    preview,
+  );
+  return preview;
+}
+
+function refused(name, args, code) {
+  const result = launch(name, [
+    "query",
+    "orchid",
+    "--catalog",
+    ...args,
+    "--json",
+  ]);
+  assert.ifError(result.error);
+  assert.equal(result.status, code);
+  assert.equal(result.stdout, "");
+  assert.equal(
+    result.stderr.trim(),
+    code === 3
+      ? "Catalog or source unavailable. Check the current grants and files."
+      : "Check query syntax, mode and catalog compatibility. See query --help.",
+  );
+  return result.status;
+}
 function onboard(...args) {
   return JSON.parse(
     execFileSync(process.execPath, ["onboard.mjs", ...args], {
@@ -22,7 +164,7 @@ function onboard(...args) {
 
 async function verify(path, inputs, onReady) {
   const token = randomBytes(32).toString("hex");
-  const agent = { ...process.env };
+  const agent = { ...(inputs.journey ? cleanEnv : process.env) };
   delete agent.NEXUS_EVAL_TOKEN;
   delete agent.RAGGARD_AGENT_SEMANTIC;
   if (inputs.semantic) agent.RAGGARD_AGENT_SEMANTIC = "1";
@@ -42,6 +184,18 @@ async function verify(path, inputs, onReady) {
     assert.match(url, /^http:\/\/127\.0\.0\.1:\d+\/eval\/v1\/query$/);
     onReady?.();
     await compare({ path, token, env, agent, url, ...inputs });
+    if (inputs.journey) {
+      server.kill();
+      await exited;
+      await assert.rejects(
+        fetch(url, { signal: AbortSignal.timeout(5000) }),
+        (e) => e.cause?.code === "ECONNREFUSED",
+      );
+      const [code] = pythonQueries(env, url, [
+        { query: "orchid", scope: "repository" },
+      ]);
+      inputs.journey.disconnected = code;
+    }
   } finally {
     lines.close();
     server.kill();
@@ -49,7 +203,15 @@ async function verify(path, inputs, onReady) {
   }
 }
 
-async function checkedEvidence(path, mixed) {
+async function stopWorkspace(server) {
+  if (!server.listening) return;
+  const closed = once(server, "close", { signal: AbortSignal.timeout(5000) });
+  server.close();
+  server.closeAllConnections();
+  await closed;
+}
+
+async function checkedEvidence(path, mixed, width, scenario) {
   const { server, code } = createWorkspace(path, {
     retrieval: mixed?.retrieval,
   });
@@ -60,21 +222,91 @@ async function checkedEvidence(path, mixed) {
     await once(server, "listening", { signal: AbortSignal.timeout(5000) });
     const origin = "http://127.0.0.1:" + server.address().port;
     browser = await chromium.launch({ executablePath: process.env.CHROME });
-    const page = await browser.newPage();
+    const page = await browser.newPage(
+      width
+        ? {
+            viewport: {
+              width,
+              height: width === 390 ? 844 : width === 820 ? 1024 : 900,
+            },
+          }
+        : {},
+    );
     page.setDefaultTimeout(10000);
+    if (scenario === "interrupt") await page.clock.install();
+    const errors = [];
+    page.on("pageerror", () => errors.push("page error"));
+    page.on("request", (request) => {
+      if (!request.url().startsWith(origin + "/"))
+        errors.push("off-origin request");
+    });
+    if (width)
+      await page.addInitScript({
+        path: createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
+      });
+    async function inspect(state) {
+      const findings = await page.evaluate(async () => ({
+        overflow: document.documentElement.scrollWidth > innerWidth,
+        violations: (
+          await window.axe.run({
+            runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+          })
+        ).violations.map((v) => v.id),
+      }));
+      assert.deepEqual(
+        findings,
+        { overflow: false, violations: [] },
+        width + " " + state + " " + JSON.stringify(findings),
+      );
+      const output = join(
+        "screenshots",
+        "evidence-journey",
+        width + "-" + state + ".png",
+      );
+      if (state === "withdrawn") {
+        await page.locator("#status").screenshot({ path: output });
+        return;
+      }
+      await page.screenshot({
+        path: output,
+        fullPage: true,
+        animations: "disabled",
+      });
+    }
+    const focused = async (selector) =>
+      assert.ok(
+        await page
+          .locator(selector)
+          .evaluate(
+            (el) =>
+              el.matches(":focus-visible") &&
+              getComputedStyle(el).outlineStyle !== "none",
+          ),
+        selector + " visible focus",
+      );
     const status = (hasText) => page.locator("#status", { hasText }).waitFor();
     await page.goto(origin);
     await page.evaluate((value) => {
       document.getElementById("code").value = value;
     }, code);
-    await page.click("#connect");
+    await page.press("#code", "Enter");
     await status("Connected");
+    if (width) {
+      await focused("#query");
+      assert.equal(await page.getByLabel("Search approved files").count(), 1);
+      assert.equal(
+        await page.locator("#status").getAttribute("role"),
+        "status",
+      );
+    }
     if (mixed) {
       await page.click("#preview");
       await page.click("#confirm");
       await status("Index ready");
     }
-    for (const key of mixed ? ["both", "kept"] : ["orchid", "zinnia"]) {
+    for (const key of mixed
+      ? ["both", "kept"]
+      : ["orchid", ...misses, "orchid"]) {
       if (key === "kept") {
         await page.click("#files summary");
         await page
@@ -89,16 +321,43 @@ async function checkedEvidence(path, mixed) {
       await page.fill("#query", query);
       const search = page.waitForResponse(origin + "/workspace/search");
       await page.press("#query", "Enter");
-      const { evidence } = await (await search).json();
+      const responseBody = await (await search).json();
+      const { evidence } = responseBody;
       await status(evidence.length ? "Matching" : "No matches");
       const hits = page.locator("#results article");
       assert.equal(await hits.count(), evidence.length);
+      if (width) {
+        assert.equal(evidence.length, key === "orchid" ? 1 : 0);
+        if (!evidence.length) {
+          assert.deepEqual(responseBody, { evidence: [] });
+          assert.equal(
+            await page.locator("#status").textContent(),
+            "No matches. Try a different search.",
+          );
+        }
+        await inspect(
+          evidence.length
+            ? scenario === "restart"
+              ? "recovery"
+              : "match"
+            : key === "zinnia"
+              ? "excluded"
+              : "empty",
+        );
+      }
       const rows = [];
       for (const [index, hit] of evidence.entries()) {
         const article = hits.nth(index);
         assert.equal(await article.locator("pre").textContent(), hit.text);
         const response = page.waitForResponse(origin + "/workspace/citation");
-        await article.getByRole("button").click();
+        if (width) {
+          await focused("#query");
+          await page.keyboard.press("Tab");
+          await focused("#search");
+          await page.keyboard.press("Tab");
+          await focused("#results article button");
+          await page.keyboard.press("Enter");
+        } else await article.getByRole("button").click();
         const { id, ...row } = await (await response).json();
         assert.equal(id, hit.id);
         assert.equal(row.text, hit.text);
@@ -116,18 +375,61 @@ async function checkedEvidence(path, mixed) {
           ],
         );
         rows.push(row);
-        await page.click("#dismiss");
+        if (width) {
+          await focused("#dismiss");
+          assert.equal(
+            await article.locator("#citation pre").textContent(),
+            row.text,
+          );
+          await inspect("citation");
+          await page.keyboard.press("Enter");
+          await focused("#results article button");
+          await inspect("returned");
+        } else await page.click("#dismiss");
       }
+      if (checked.has(key)) assert.deepEqual(rows, checked.get(key));
       checked.set(key, rows);
     }
-    await page.click("#close");
-    await status("Session closed");
+    if (width === 390 && scenario === "withdraw") {
+      renameSync(path, path + ".withdrawn");
+      const response = page.waitForResponse(origin + "/workspace/citation");
+      await page.keyboard.press("Enter");
+      const denied = await response;
+      assert.equal(denied.status(), 403);
+      assert.deepEqual(await denied.json(), { error: "Request refused." });
+      await status("Access expired or withdrawn");
+      assert.equal(await page.locator("#results article").count(), 0);
+      await inspect("withdrawn");
+    } else if (scenario === "interrupt") {
+      for (const state of ["cancelled", "timeout"]) {
+        const pending = page.waitForRequest(origin + "/workspace/search");
+        await page.route(origin + "/workspace/search", () => {}, { times: 1 });
+        await page.press("#query", "Enter");
+        await pending;
+        await status("Working");
+        if (state === "cancelled") await page.press("#stop", "Enter");
+        else await page.clock.fastForward(10001);
+        await status(state === "cancelled" ? "Stopped" : "Request timed out");
+        assert.equal(await page.locator("#results article").count(), 0);
+        await inspect(state);
+      }
+      await stopWorkspace(server);
+      await assert.rejects(
+        fetch(origin, { signal: AbortSignal.timeout(5000) }),
+        (e) => e.cause?.code === "ECONNREFUSED",
+      );
+      await page.press("#query", "Enter");
+      await status("Could not reach the workspace");
+      assert.equal(await page.locator("#results article").count(), 0);
+      await inspect("offline");
+    } else {
+      await page.click("#close");
+      await status("Session closed");
+    }
+    assert.deepEqual(errors, []);
     return checked;
   } finally {
-    await Promise.all([
-      browser?.close(),
-      new Promise((resolve) => server.close(resolve)),
-    ]);
+    await Promise.all([browser?.close(), stopWorkspace(server)]);
     assert.equal(server.listening, false);
   }
 }
@@ -380,7 +682,7 @@ try {
     ],
   });
 
-  const indexed = join(dir, "indexed.json");
+  const indexed = join(dir, "agent catalog.json");
   const files = new Map();
   for (let i = 0; i < 21; i++) {
     const file = "docs/guide-" + String(i).padStart(2, "0") + ".md";
@@ -390,16 +692,11 @@ try {
   }
   repo.stage("outside.md", "Zinnia grows.\r\nOrchid is outside the grant.");
   const latest = repo.commit("Different version.");
-  const selection = onboard(
-    "--indexed",
-    "--repo",
-    repo.root,
-    "--include",
-    "docs",
-    "--commit",
-    latest.commit,
-    "--output",
-    indexed,
+  const selection = approvePair("agent catalog.json", latest.commit, files);
+  const browserPath = join(dir, "browser catalog.json");
+  assert.deepEqual(
+    approvePair("browser catalog.json", latest.commit, files),
+    selection,
   );
   const all = selection.sources.map((s) => s.id);
   assert.equal(all.length, 21);
@@ -407,22 +704,111 @@ try {
     (s) => s.path === "docs/guide-20.md",
   ).id;
   assert.equal(target, all[20]);
-  const browserChecks = await checkedEvidence(indexed);
+  const originalBlob = () =>
+    execFileSync(
+      "git",
+      ["cat-file", "blob", latest.commit + ":docs/guide-20.md"],
+      { cwd: repo.root, env: cleanEnv, timeout: 5000 },
+    );
+  const journey = {
+    observations: {},
+    misses: [],
+    empty: {},
+    repairs: {},
+    denials: {},
+    commit: latest.commit,
+    source: target,
+    blob: originalBlob(),
+  };
+  const snapshot = () => [
+    readdirSync(dir).sort(),
+    readFileSync(indexed),
+    readFileSync(indexed + ".keywords"),
+  ];
+  const before = snapshot();
+  for (const name of launchers) {
+    const help = launch(name, ["--help"]);
+    assert.equal(help.status, 0);
+    assert.match(help.stdout, /query/);
+    journey.observations[name] = json(name, [
+      "query",
+      "orchid",
+      "--catalog",
+      "agent catalog.json",
+      "--repository",
+    ]);
+    refused(name, ["missing catalog.json", "--repository"], 3);
+    const guidance = launch(name, ["query", "--help"]);
+    assert.equal(guidance.status, 0);
+    assert.match(guidance.stdout, /--catalog/);
+    journey.repairs[name] = json(name, [
+      "query",
+      "orchid",
+      "--catalog",
+      "agent catalog.json",
+      "--repository",
+    ]);
+    assert.deepEqual(snapshot(), before);
+    journey.empty[name] = Object.fromEntries(
+      misses.map((q) => [
+        q,
+        json(name, [
+          "query",
+          q,
+          "--catalog",
+          "agent catalog.json",
+          "--repository",
+        ]),
+      ]),
+    );
+    journey.denials[name] = [
+      refused(name, ["agent catalog.json", "--source", "hidden"], 3),
+      refused(
+        name,
+        ["agent catalog.json", "--source", target, "--repository"],
+        2,
+      ),
+    ];
+  }
+  const browserChecks = agentsOnly
+    ? undefined
+    : await browserSession(browserPath, "withdraw");
+  if (browserChecks) {
+    journey.observations.browser = browserChecks.get("orchid");
+    for (const name of launchers)
+      assert.deepEqual(
+        json(name, [
+          "query",
+          "orchid",
+          "--catalog",
+          "agent catalog.json",
+          "--repository",
+        ]),
+        journey.observations[name],
+      );
+    assert.deepEqual(
+      approvePair("browser retry.json", latest.commit, files),
+      selection,
+    );
+  }
+  const indexedPrograms = Object.fromEntries(
+    selection.sources.map((s) => [s.id, files.get(s.path)]),
+  );
   await verify(indexed, {
+    journey,
     browserChecks,
     pin: latest,
     ids: all,
-    programs: Object.fromEntries(
-      selection.sources.map((s) => [s.id, files.get(s.path)]),
-    ),
+    programs: indexedPrograms,
     cases: [
       { query: "orchid", source_ids: [target], line: 2 },
+      { query: "orchid", source_ids: ["hidden"], status: 404 },
       { query: "orchid", source_ids: [all[0]], line: null },
       { query: '"Orchid blooms"', source_ids: [target], line: 2 },
       { query: "orchid", source_ids: all, status: 422 },
       { query: "orchid", source_ids: [target, ids[0]], status: 404 },
       { query: "orchid", scope: "repository", expectedId: target, line: 2 },
-      { query: "zinnia", scope: "repository", line: null },
+      ...misses.map((query) => ({ query, scope: "repository", line: null })),
       {
         query: "orchid",
         scope: "repository",
@@ -444,53 +830,119 @@ try {
       { query: "orchid", scope: "repository", mode: "invalid", status: 422 },
     ],
   });
-  assert.equal(browserChecks.size, 0, "uncompared browser evidence");
-  console.log(
-    "Chromium agrees on the allowed Git citation and the excluded-only keyword at",
-    latest.commit,
-  );
-  await verifyMixed();
-  if (process.argv.includes("--workspace")) await verifyWorkspace();
-  if (process.argv.includes("--semantic")) {
-    for (const retrieval of ["lexical", "vector", "hybrid"])
-      await verifyMixed(retrieval);
-    const path = "manual/guide.md";
-    const text = "Lunar eclipse\r\nVehicle repairs";
-    repo.stage(path, text);
-    const pin = repo.commit("Automobile repair outside the grant.");
-    const catalog = join(dir, "semantic.json");
-    const plan = onboard(
-      "--repo",
-      repo.root,
-      "--include",
-      path,
-      "--commit",
-      pin.commit,
-      "--indexed",
-      "--semantic",
-      "--output",
-      catalog,
+  for (const name of launchers) {
+    assert.deepEqual(
+      journey.repairs[name],
+      journey.observations.http,
+      name + " repaired result",
     );
-    const id = plan.sources[0].id;
-    const base = { query: "automobile repair", scope: "repository" };
-    await verify(catalog, {
-      pin,
-      ids: [id],
-      programs: { [id]: { text, path } },
-      cases: [
-        { ...base, line: null },
-        { ...base, mode: "hybrid", line: 2, expectedId: id },
-        { ...base, mode: "hybrid", query: "physician", line: null },
-        {
-          ...base,
-          mode: "hybrid",
-          query: "x".repeat(128),
-          line: null,
-          fallback: true,
-        },
-        { ...base, mode: "hybrid", query: "vehicle", line: 2, expectedId: id },
-      ],
-    });
+    assert.deepEqual(
+      journey.denials[name],
+      [3, 2],
+      name + " hidden and invalid exits",
+    );
+  }
+  assert.deepEqual(journey.boundaries, [401, 403], "HTTP bearer and origin");
+  checkJourney(journey, process.platform, !agentsOnly);
+  assert.deepEqual(journey.misses, misses);
+  assert.deepEqual(journey.withdrawn, [404, 404, true]);
+  assert.equal(journey.disconnected, 0);
+  for (const name of launchers) {
+    refused(name, ["agent catalog.json", "--repository"], 3);
+    assert.equal(launch(name, ["--help"]).status, 0);
+  }
+  if (!agentsOnly) {
+    const recovered = await browserSession(
+      join(dir, "browser retry.json"),
+      "restart",
+    );
+    assert.deepEqual(recovered.get("orchid"), journey.observations.browser);
+  }
+  const retry = "agent retry.json";
+  assert.deepEqual(approvePair(retry, latest.commit, files), selection);
+  for (const name of launchers) {
+    assert.deepEqual(
+      json(name, ["query", "orchid", "--catalog", retry, "--repository"]),
+      journey.observations.http,
+    );
+  }
+  await verify(join(dir, retry), {
+    pin: latest,
+    ids: all,
+    programs: indexedPrograms,
+    cases: [
+      { query: "orchid", scope: "repository", expectedId: target, line: 2 },
+    ],
+  });
+  assert.deepEqual(originalBlob(), journey.blob);
+  console.log(
+    "Verified",
+    launchers.join(" + "),
+    "HTTP Python MCP |",
+    latest.commit,
+    "| docs/guide-20.md:2 [11,25) Orchid blooms. | 21 files per grant",
+  );
+  console.log(
+    "Absent and excluded queries empty. Live withdrawal refused. Disconnected Python status 0. Fresh agent pair verified.",
+  );
+  if (!agentsOnly) {
+    assert.equal(browserChecks.size, 0, "uncompared browser evidence");
+    console.log(
+      "Chromium 1440/820/390: citation, keyboard, empty, withdrawal, cancel, timeout, offline and recovery verified across the run.",
+    );
+    console.log(
+      "Chromium agrees on the allowed Git citation and the excluded-only keyword at",
+      latest.commit,
+    );
+    await verifyMixed();
+    if (process.argv.includes("--workspace")) await verifyWorkspace();
+    if (process.argv.includes("--semantic")) {
+      for (const retrieval of ["lexical", "vector", "hybrid"])
+        await verifyMixed(retrieval);
+      const path = "manual/guide.md";
+      const text = "Lunar eclipse\r\nVehicle repairs";
+      repo.stage(path, text);
+      const pin = repo.commit("Automobile repair outside the grant.");
+      const catalog = join(dir, "semantic.json");
+      const plan = onboard(
+        "--repo",
+        repo.root,
+        "--include",
+        path,
+        "--commit",
+        pin.commit,
+        "--indexed",
+        "--semantic",
+        "--output",
+        catalog,
+      );
+      const id = plan.sources[0].id;
+      const base = { query: "automobile repair", scope: "repository" };
+      await verify(catalog, {
+        pin,
+        ids: [id],
+        programs: { [id]: { text, path } },
+        cases: [
+          { ...base, line: null },
+          { ...base, mode: "hybrid", line: 2, expectedId: id },
+          { ...base, mode: "hybrid", query: "physician", line: null },
+          {
+            ...base,
+            mode: "hybrid",
+            query: "x".repeat(128),
+            line: null,
+            fallback: true,
+          },
+          {
+            ...base,
+            mode: "hybrid",
+            query: "vehicle",
+            line: 2,
+            expectedId: id,
+          },
+        ],
+      });
+    }
   }
 } finally {
   rmSync(dir, { recursive: true, force: true });
@@ -508,6 +960,7 @@ async function compare({
   pin,
   ids,
   browserChecks,
+  journey,
   mixedRows,
   agent,
 }) {
@@ -529,6 +982,25 @@ async function compare({
     }),
   );
   const responses = [];
+  if (journey) {
+    journey.boundaries = [];
+    for (const [headers, error] of [
+      [{}, "Authorization required."],
+      [
+        { Origin: "http://127.0.0.1", Authorization: "Bearer " + token },
+        "Local clients only.",
+      ],
+    ]) {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...headers },
+        body: JSON.stringify({ query: "orchid", scope: "repository" }),
+        signal: AbortSignal.timeout(5000),
+      });
+      assert.deepEqual(await response.json(), { error });
+      journey.boundaries.push(response.status);
+    }
+  }
   for (const [index, input] of requests.entries()) {
     const response = await fetch(url, {
       method: "POST",
@@ -774,6 +1246,14 @@ async function compare({
     mcp.map((m) => m.id),
     [1, 2, ...requests.map((_, i) => i + 3)],
   );
+  assert.equal(
+    mcp[0].result.protocolVersion,
+    messages[0].params.protocolVersion,
+  );
+  assert.deepEqual(
+    mcp[1].result.tools.map((tool) => tool.name),
+    ["context_query"],
+  );
   assert.deepEqual(
     mcp[1].result.tools[0].inputSchema.properties.source_ids.items.enum,
     ids,
@@ -792,26 +1272,7 @@ async function compare({
         : ["lexical"],
     );
   }
-  const python = execFileSync(
-    process.env.PYTHON || "python",
-    [
-      "-B",
-      "-c",
-      `import sys,json
-from nexus_eval import query,NexusError
-for request in json.load(sys.stdin):
-    try:
-        print(json.dumps(query(**request,port=int(sys.argv[1]))))
-    except NexusError as exc:
-        print(json.dumps(exc.status))
-`,
-      new URL(url).port,
-    ],
-    { env, encoding: "utf8", timeout: 10000, input: JSON.stringify(requests) },
-  )
-    .trim()
-    .split("\n")
-    .map((line) => JSON.parse(line));
+  const python = pythonQueries(env, url, requests);
   assert.equal(python.length, requests.length);
   for (const [i, { body, status }] of responses.entries()) {
     const { result } = mcp[i + 2];
@@ -820,6 +1281,27 @@ for request in json.load(sys.stdin):
       assert.deepEqual(JSON.parse(result.content[0].text), body);
       assert.deepEqual(python[i], body);
       const { query, scope, mode } = requests[i];
+      if (journey && scope === "repository" && misses.includes(query)) {
+        assert.deepEqual(body, {
+          schema_version: "nexus-eval/1",
+          route: "lexical",
+          status: "insufficient_evidence",
+          answer: "",
+          claims: [],
+          evidence: [],
+          warnings: ["No keyword match in the selected sources."],
+        });
+        for (const name of launchers)
+          assert.deepEqual(journey.empty[name][query], body);
+        journey.misses.push(query);
+      }
+      if (journey && scope === "repository" && !mode && query === "orchid") {
+        Object.assign(journey.observations, {
+          http: body,
+          python: python[i],
+          mcp: result.structuredContent,
+        });
+      }
       if (browserChecks && scope === "repository" && !mode) {
         assert.deepEqual(
           browserChecks.get(query),
@@ -844,7 +1326,101 @@ for request in json.load(sys.stdin):
       assert.equal(python[i], status);
     }
   }
+  if (journey)
+    journey.withdrawn = await withdrawAgent(
+      path,
+      env,
+      url,
+      agent,
+      messages.slice(0, 3),
+      journey.observations.http,
+    );
   console.log(
     `HTTP, MCP stdio and Python agree on ${requests.length} ${requests.length === 1 ? "case" : "cases"} for ${cases.some((c) => c.mode) ? "repository search including hybrid mode" : "source selection and retrieval"}.`,
   );
+}
+
+function pythonQueries(env, url, requests) {
+  return execFileSync(
+    process.env.PYTHON || "python",
+    [
+      "-B",
+      "-c",
+      `import sys,json
+from nexus_eval import query,NexusError
+for request in json.load(sys.stdin):
+    try:
+        print(json.dumps(query(**request,port=int(sys.argv[1]))))
+    except NexusError as exc:
+        print(json.dumps(exc.status))
+`,
+      new URL(url).port,
+    ],
+    { env, encoding: "utf8", timeout: 10000, input: JSON.stringify(requests) },
+  )
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+}
+
+async function withdrawAgent(path, env, url, agent, handshake, expected) {
+  const proc = spawn(process.execPath, ["stdio.mjs", path], {
+    env: agent,
+    stdio: ["pipe", "pipe", "inherit"],
+    timeout: 15000,
+  });
+  const exit = once(proc, "exit");
+  const lines = createInterface({ input: proc.stdout });
+  const ended = once(lines, "close");
+  let replies = 0;
+  lines.on("line", () => replies++);
+  const request = { query: "orchid", scope: "repository" };
+  const call = {
+    method: "tools/call",
+    params: { name: "context_query", arguments: request },
+  };
+  async function send(message) {
+    proc.stdin.write(JSON.stringify({ jsonrpc: "2.0", ...message }) + "\n");
+    if (!message.id) return;
+    const [line] = await once(lines, "line", {
+      signal: AbortSignal.timeout(5000),
+    });
+    const reply = JSON.parse(line);
+    assert.equal(reply.id, message.id);
+    return reply.result;
+  }
+  try {
+    for (const message of handshake) await send(message);
+    assert.deepEqual(
+      (await send({ ...call, id: 3 })).structuredContent,
+      expected,
+    );
+    renameSync(path, path + ".withdrawn");
+    assert.deepEqual((await send({ id: 4, method: "tools/list" })).tools, []);
+    const denial = await send({ ...call, id: 5 });
+    assert.deepEqual(denial, {
+      isError: true,
+      content: [{ type: "text", text: "Source unavailable." }],
+    });
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + env.NEXUS_EVAL_TOKEN,
+      },
+      body: JSON.stringify(request),
+      signal: AbortSignal.timeout(5000),
+    });
+    assert.deepEqual(await response.json(), { error: "Source unavailable." });
+    const [python] = pythonQueries(env, url, [request]);
+    proc.stdin.end();
+    assert.equal((await exit)[0], 0);
+    await ended;
+    assert.equal(replies, 5, "unexpected MCP message before EOF");
+    return [response.status, python, denial.isError];
+  } finally {
+    lines.close();
+    proc.kill();
+    await exit;
+  }
 }

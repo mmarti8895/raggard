@@ -8,6 +8,16 @@ Raggard helps you and your AI assistant **find answers in approved files and che
 
 ## Watch Raggard in action
 
+**Preview an agent connection.** Run `.\raggard.cmd query --help` on Windows or `./raggard query --help` on Linux. In the sample workspace, open **Help & shortcuts** and expand **Connect Hermes or another MCP client**. The preview shows example paths without reading a catalog or starting a client. [Check the stdio setup](nexus/README.md#preview-a-stdio-client) before sharing anything with a model.
+
+To check a real citation without a model, run `npm --prefix nexus run parity -- --evidence-agents` after [preparing the test tools](nexus/README.md#check-an-indexed-passage). It creates a disposable Git checkout and independently approves the fixture for two test audiences. Look for `docs/guide-20.md:2 [11,25) Orchid blooms.` The command checks your operating system's launchers, HTTP, Python and MCP. It skips the browser.
+
+If a catalog is unavailable, run `query --help` with your launcher. Check the original approved path and its `.keywords` file before retrying. Cancel the catalog prompt if the commit or selection differs. See [repair and permissions](nexus/README.md#repair-a-search).
+
+For the full comparison use `npm --prefix nexus run parity` with the locked Chromium shell. In the [keyboard walkthrough](nexus/README.md#open-the-citation-with-the-keyboard), search for `orchid`, press Tab twice and Enter, then compare the checked line to the original.
+
+Try `NoSuchIdentifierQWZT99` or `zinnia` next. Neither should return a passage. A successful empty search leaves the catalog usable. If the connection breaks, stop the old connector and start a fresh session with the approved browser pair. A withdrawn grant needs a new review.
+
 **[Watch or download the captioned demo](docs/demo/raggard-phase-0.mp4)** · 2 min 24 sec · MP4 · 5.5 MB · Silent with nine chapters
 
 Did Gitlast ship on Friday? A search turns up two release notes. Watch Raggard show that **Gitlast shipped on Monday** and **Orchid ships on Friday**, then open the exact line behind each answer.
@@ -23,7 +33,7 @@ Did Gitlast ship on Friday? A search turns up two release notes. Watch Raggard s
 | 1:32 | See what happens when only one file matches. Stop a turn and keep searching after the model goes offline. |
 | 2:12 | In a fresh session, access is withdrawn after preview. Raggard clears the excerpts and blocks the request before it reaches Qwen. |
 
-The demo uses sample files, Potion for search by meaning, offline Qwen2.5 0.5B for chat and a temporary PostgreSQL database with pgvector. The browser, MCP, HTTP, Python and command line returned matching evidence. [Reproduce the database demo](openspec/changes/rg-p0-local/journey.md) on a prepared host. The [basic browser](#run-your-first-search) needs neither a database nor an AI model.
+The demo uses sample files, Potion for search by meaning, offline Qwen2.5 0.5B for chat and a temporary PostgreSQL database with pgvector. The browser, MCP, HTTP, Python and command line returned matching evidence. [Reproduce the database demo](openspec/changes/archive/2026-12-20-rg-p0-local/journey.md) on a prepared host. The [basic browser](#run-your-first-search) needs neither a database nor an AI model.
 
 ## What you can do today
 
@@ -490,13 +500,15 @@ Encryption for stored and transmitted data, along with administrator controls fo
 
 The [Phase 0 progress report](tasks/STATUS.md) tracks completed checks and blockers. The [execution plan](docs/phase0/execution/parallel-tracks.md) separates local work from release requirements. Contributors can follow the [development instructions](AGENTS.md) and [evaluation guide](evaluation/dependencies/README.md).
 
+The [qualification checklist](docs/phase0/execution/qualification-followup.md) shows what still blocks production. The [container inventory](docs/phase0/execution/image-inventory/REPORT.md) describes images under review. Keep using the local CLI for evaluation. The Python container has an unresolved dependency advisory.
+
 ## Developer verification
 
 Run `python -I -B scripts/sandbox.py` on the Windows development host to verify the roadmap and its safeguards.
 
 ### Isolated development checks
 
-- [Run the integrated database journey](openspec/changes/rg-p0-local/journey.md) on the prepared Windows and WSL host. From `nexus`, set `RAGGARD_TEST_RUNTIME` to the verified Linux model directory, set `RAGGARD_RETRIEVAL=hybrid` and run `node tests/journey-browser.mjs --database --quick`. Chromium checks an offline answer against two synthetic files. PostgreSQL decides which excerpts can be shown. The test exercises independent agent grants and shuts down its private database. No personal files or database URL are accepted.
+- [Run the integrated database journey](openspec/changes/archive/2026-12-20-rg-p0-local/journey.md) on the prepared Windows and WSL host. From `nexus`, set `RAGGARD_TEST_RUNTIME` to the verified Linux model directory, set `RAGGARD_RETRIEVAL=hybrid` and run `node tests/journey-browser.mjs --database --quick`. Chromium checks an offline answer against two synthetic files. PostgreSQL decides which excerpts can be shown. The test exercises independent agent grants and shuts down its private database. No personal files or database URL are accepted.
 - [Test the database](docs/phase0/local-storage/README.md) on the prepared WSL host with `pwsh -NoProfile -File database/tests/verify.ps1`. This starts a temporary PostgreSQL and pgvector database, checks who can read each passage, restores a backup and shuts down. Add `-CompareVectors` to compare PostgreSQL and local search on the same synthetic files. Normal browser sessions keep their index in memory.
 - [Replay the search comparison](docs/phase0/platform-results/README.md) with `node evaluation/platform_bakeoff/run.mjs` after local model setup. This prints per-query measurements for synthetic documents. No account is needed.
 - [Check the query and citation contracts](openspec/changes/rg-p0-foundation/query.md) locally with `$env:PYTHONPATH='src'` and `python3.12.exe -B -m unittest discover -s tests/contracts`. Run `python3.12.exe -B -m raggard.contracts.export --check` in that shell to detect [private schema drift](openspec/changes/rg-p0-foundation/export.md). The [workflow experiment](docs/phase0/runtime-results/REPORT.md) uses a separate pinned lab.
@@ -525,11 +537,15 @@ uv sync --frozen --extra qualification
 '{"version":"1.2.0","input":{"event_id":"evt-123"}}' | uv run --no-sync raggard-contract node run --resource security.threat-analysis
 ~~~
 
+The validator checks the request and any budget overrides against [local limits](src/raggard/v1/records.py). For example, add `"budget":{"max_tool_calls":4}` to the query to lower the default limit of 30 tool calls. A value of 31 returns exit 2. Local recursion depth and spending both stay at zero. A valid request still needs authorization before execution.
+
 Exit 0 reports the matching operation and route. Local validation commands such as `eval` and `workflow validate` have no route. Use `ingest` for a sync request, `doctor` for readiness, and `resource reauth` with `--resource` and `--expected-revision` for a credential reference change. Exit 2 means invalid input. This checks the [candidate interface](docs/contracts/README.md) without dispatching work. Use the [Nexus commands](#run-raggard-nexus) for a live search.
 
 </details>
 
-- [Stage the Compose candidate](docs/phase0/execution/distribution/REPORT.md) to inspect pinned service definitions and files. The [layer inventory](docs/phase0/execution/layers/REPORT.md) covers the downloaded image bytes. Container startup and redistribution remain pending.
+- [Inspect the smaller Compose candidate](docs/phase0/execution/image-inventory/runtime.md). In the reviewed Python 3.12.10 environment run `python -I -S -B evaluation/dependencies/distribution/bundle.py --build-only-contracts NEW_PRIVATE_DIRECTORY`. Choose a new private directory outside the checkout. This verifies the two schemas on your computer and writes the workspace files, two pinned service definitions and an inventory. It starts no containers. Both the original and pip-free Python images remain on hold. Use the local Raggard CLI to try the product.
+- [Check release blockers](docs/phase0/PRODUCTION_READINESS.md), [security findings](docs/phase0/SECURITY_REMEDIATION.md) and [reproduce verification](docs/phase0/VERIFICATION_MATRIX.md). The staged files are for evaluation only.
+- [Review Phase 0 security checks and outstanding prerequisites](docs/phase0/execution/security-checkpoint.md).
 - [Review the synthetic evaluation cases](docs/phase0/execution/labels/README.md) and [30-question worksheet](docs/phase0/execution/labels/review.json). Two people should review independently before comparing labels.
 - [Inspect the recovery test](docs/phase0/execution/recovery/REPORT.md) to see how a paused workflow retains its budget through a PostgreSQL restart.
 
@@ -582,7 +598,7 @@ Live tests require their separate isolated environments. These results apply to 
 
 ## Run the planning sandbox on Windows
 
-From the repository root in a regular PowerShell window with Python and the Codex CLI (`codex.cmd`) on PATH, run
+Use a regular PowerShell window with Python and the Codex CLI on PATH. The checker accepts native `codex.exe` or legacy `codex.cmd` in an absolute PATH directory outside the checkout. It stops if the selected sandbox fails. From the repository root, run
 
 ```powershell
 python -I -B scripts/sandbox.py
@@ -592,7 +608,7 @@ The launcher copies only the planning inputs and checker to a temporary director
 
 Use this for trusted project checks only. The copy does not restrict what host files the process can read. The 60-second timeout applies to the launcher and may leave child processes running. Production worker isolation and dependency experiments remain separate.
 
-Run the launcher's unit tests with `python -B -m unittest scripts.test_sandbox`.
+Run the launcher's unit tests with `python -X utf8 -B -m unittest scripts.test_sandbox scripts.test_tracks`.
 
 ## Explore the project
 

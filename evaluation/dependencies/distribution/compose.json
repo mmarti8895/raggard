@@ -82,6 +82,8 @@
       ],
       "command": [
         "python",
+        "-E",
+        "-S",
         "-B",
         "-m",
         "raggard.contracts.export",

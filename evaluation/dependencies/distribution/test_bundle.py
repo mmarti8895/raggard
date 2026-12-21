@@ -1,5 +1,8 @@
 import json
+import os
 import runpy
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -33,10 +36,8 @@ class Candidate(unittest.TestCase):
                 digest, sha256((self.stage / name).read_bytes()).hexdigest()
             )
         self.assertEqual(
-            receipt["images"],
-            json.loads((bundle.REGISTRY.parent / "inventory.json").read_bytes())[
-                "images"
-            ],
+            receipt,
+            json.loads((bundle.REGISTRY.parent / "inventory.json").read_bytes()),
         )
         self.assertEqual(len(receipt["files"]), 18)
         self.assertEqual(
@@ -53,6 +54,76 @@ class Candidate(unittest.TestCase):
         self.assertFalse((self.stage / "pg-password").exists())
         with self.assertRaises(FileExistsError):
             bundle.stage(self.stage)
+
+    def test_build_only_contracts(self):
+        with patch.object(
+            sys, "argv", ["bundle.py", "--build-only-contracts", str(self.stage)]
+        ):
+            runpy.run_path(str(bundle.HERE / "bundle.py"), run_name="__main__")
+        expected = json.loads(bundle.COMPOSE.read_bytes())
+        held = expected["services"].pop("contracts")
+        self.assertEqual(
+            json.loads((self.stage / "compose.json").read_bytes()), expected
+        )
+        receipt = json.loads((self.stage / "inventory.json").read_bytes())
+        self.assertEqual(set(receipt["images"]), {"nexus", "postgres"})
+        self.assertNotIn(held["image"], json.dumps(receipt))
+        self.assertFalse((self.stage / "contracts").exists())
+        self.assertEqual(len(receipt["files"]), 13)
+        self.assertEqual(
+            receipt["files"],
+            {
+                f.relative_to(self.stage).as_posix(): sha256(f.read_bytes()).hexdigest()
+                for f in self.stage.rglob("*")
+                if f.is_file() and f.name != "inventory.json"
+            },
+        )
+
+    def test_build_only_checks_inputs_before_execution_or_delivery(self):
+        with (
+            patch.object(bundle, "REVIEWED_INPUTS", "0" * 64),
+            patch.object(subprocess, "run") as run,
+            self.assertRaisesRegex(ValueError, "schema inputs"),
+        ):
+            bundle.stage(self.stage, build_only_contracts=True)
+        run.assert_not_called()
+        self.assertFalse(self.stage.exists())
+        with (
+            patch.object(
+                subprocess,
+                "run",
+                side_effect=subprocess.CalledProcessError(1, "python"),
+            ) as run,
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            bundle.stage(self.stage, build_only_contracts=True)
+        self.assertEqual(run.call_args.args[0][1:4], ["-E", "-S", "-B"])
+        self.assertFalse(self.stage.exists())
+        self.assertFalse(run.call_args.kwargs["cwd"].exists())
+
+    def test_changed_lock_or_contract_cannot_enter_build_only_variant(self):
+        lock = self.stage.parent / "postgres.lock"
+        original = (bundle.HERE.parent / lock.name).read_bytes()
+        lock.write_bytes(original.replace(b"annotated-doc==0.", b"annotated-doc==1."))
+        root = self.stage.parent / "checkout"
+        for name in ("src/raggard/contracts", "docs/contracts"):
+            shutil.copytree(bundle.ROOT / name, root / name)
+        (root / "nexus").mkdir()
+        for asset in bundle.ASSETS:
+            shutil.copyfile(bundle.ROOT / "nexus" / asset, root / "nexus" / asset)
+        for change in ("lock", "schema"):
+            with (
+                self.subTest(change=change),
+                patch.object(bundle, "HERE", lock.parent / "distribution"),
+                patch.object(bundle, "ROOT", root),
+                patch.object(subprocess, "run") as run,
+            ):
+                with self.assertRaises(ValueError):
+                    bundle.stage(self.stage, build_only_contracts=True)
+                run.assert_not_called()
+                self.assertFalse(self.stage.exists())
+            lock.write_bytes(original)
+            (root / "docs/contracts/local-query.schema.json").write_bytes(b"{}")
 
     def test_only_local_ui_and_isolated_checks(self):
         bundle.stage(self.stage)
@@ -90,6 +161,58 @@ class Candidate(unittest.TestCase):
         ):
             bundle.stage(self.stage)
         self.assertFalse(self.stage.exists())
+
+    def test_schema_job_ignores_ambient_modules_and_detects_schema_drift(self):
+        bundle.stage(self.stage)
+        services = json.loads((self.stage / "compose.json").read_bytes())["services"]
+        command = services["contracts"]["command"]
+        self.assertEqual(command[0], "python")
+        cwd = self.stage / "contracts"
+        marker = self.stage / "loaded"
+        shadow = self.stage / "raggard"
+        shadow.mkdir()
+        (shadow / "__init__.py").write_text("raise RuntimeError('shadow import')\n")
+        (self.stage / "sitecustomize.py").write_text(
+            "from pathlib import Path\nPath('../loaded').touch()\n"
+        )
+
+        def check():
+            return subprocess.run(
+                [sys.executable, *command[1:]],
+                cwd=cwd,
+                check=False,
+                env={**os.environ, "PYTHONPATH": str(self.stage)},
+                capture_output=True,
+                timeout=10,
+            )
+
+        result = check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(marker.exists())
+        self.assertIn("-S", command)
+        (cwd / "docs/contracts/local-query.schema.json").write_bytes(b"{}")
+        result = check()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b"local-query.schema.json differs", result.stderr)
+
+    def test_rejects_changes_to_runtime_controls_before_writing(self):
+        original = bundle.COMPOSE.read_text()
+        changed = self.stage.parent / "changed.json"
+        for old, new in (
+            ('"none"', '"host"'),
+            ('"1000:1000"', '"0:0"'),
+            ('"read_only": true', '"read_only": false'),
+            ('"never"', '"always"'),
+            ("library/python@", "other/python@"),
+        ):
+            changed.write_text(original.replace(old, new))
+            with (
+                self.subTest(old=old),
+                patch.object(bundle, "COMPOSE", changed),
+                self.assertRaisesRegex(ValueError, "review"),
+            ):
+                bundle.stage(self.stage)
+            self.assertFalse(self.stage.exists())
 
     def test_wrong_platform_never_stages(self):
         with (

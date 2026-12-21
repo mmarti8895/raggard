@@ -12,13 +12,13 @@ Retain [architecture approval](../phase0/execution/architecture-approval.json) a
 
 ## Local interface amendment
 
-On 20 December the owner explicitly approved the [mixed retrieval API and CLI](../../openspec/changes/rg-p0-mixed-retrieval/design.md) with separate operator grants. Keep the existing browser boundary. Use explicit agent IDs and a separate semantic opt-in. No browser credentials, model chat permissions, shared revocation service or production approval are implied.
+On 20 December the owner explicitly approved the [mixed retrieval API and CLI](../../openspec/changes/archive/2026-12-20-rg-p0-mixed-retrieval/design.md) with separate operator grants. Keep the existing browser boundary. Use explicit agent IDs and a separate semantic opt-in. No browser credentials, model chat permissions, shared revocation service or production approval are implied.
 
 ## Disposable database profile for task 1.4
 
 The approved integrated journey uses only synthetic, disposable Git and folder sources. Start the reviewed PostgreSQL and pgvector inputs in the existing private WSL lab. Keep socket trust inside the isolated mount, network and PID namespaces. Use the lab administrator only for setup and grant changes. Bind workspace and agent reads to separate non-owner logins, even when their file selections match. The operator grants each selection independently. A browser session cannot create an agent grant.
 
-Keep ranking and live source checks in Nexus. Before disclosure, check the complete selected set against a single scoped SQL snapshot and the private Python evidence contract. Withdraw the two grants separately. Keep all rows on temporary memory-backed storage and require server cleanup and postflight verification. This profile cannot take personal files, enable interactive SQL or establish production authentication or retention. See the [integrated test](../../openspec/changes/rg-p0-local/journey.md).
+Keep ranking and live source checks in Nexus. Before disclosure, check the complete selected set against a single scoped SQL snapshot and the private Python evidence contract. Withdraw the two grants separately. Keep all rows on temporary memory-backed storage and require server cleanup and postflight verification. This profile cannot take personal files, enable interactive SQL or establish production authentication or retention. See the [integrated test](../../openspec/changes/archive/2026-12-20-rg-p0-local/journey.md).
 
 ## Consequences
 

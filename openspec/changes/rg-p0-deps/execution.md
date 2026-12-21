@@ -1,6 +1,10 @@
 # Poteto execution guide for RG-P0-DEPS
 
+Resume from the [Phase 0 register](../../../docs/phase0/PRODUCTION_READINESS.md). Check [remediation holds](../../../docs/phase0/SECURITY_REMEDIATION.md) before using the [verified inputs and commands](../../../docs/phase0/VERIFICATION_MATRIX.md) for 2.4, 2.5, 3.1, 3.4 and 4.2. Revisit the remaining external prerequisites only when inputs change.
+
 Use `$poteto-mode $openspec-apply-change rg-p0-deps` with one task ID below. Read the [checklist](tasks.md) and linked prior evidence. Preserve completed cases. Write the missing behavioral oracle first, then make the smallest change that satisfies it. Record exact versions, checks, commands, failures, reviewer and evidence path. A blocked check stays open. Use synthetic inputs only.
+
+First read the [latest qualification checkpoint](../../../docs/phase0/execution/qualification-followup.md) for the 15 active blockers. Reuse the [corrected native notice evidence](../../../docs/phase0/execution/native-38/REPORT.md), [image checks](../../../docs/phase0/execution/image-inventory/REPORT.md), [MCP session cases](../../../docs/phase0/execution/mcp-sessions/REPORT.md) and [competing PostgreSQL transactions](../../../docs/phase0/execution/recovery-multi/CONTENTION.md). Keep each parent unchecked until its remaining acceptance criteria pass.
 
 The [local Nexus workspace](../../../nexus/README.md) is an executable consumer example. Passing its tests cannot qualify PostgreSQL, authorize a model, or complete a production backlog item.
 

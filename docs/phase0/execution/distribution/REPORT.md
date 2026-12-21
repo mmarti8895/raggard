@@ -1,8 +1,12 @@
 # Compose candidate for local qualification
 
+For new offline inspection use [build-only contract checks](../image-inventory/runtime.md). Both the historical checker below and the pip-free derivative remain on hold. Preserve this three-service profile for historical receipts only.
+
 RG-P0-DEPS 2.4 and 2.5, 20 December 2026, base 2517eb2. CORE-009, CORE-011, CORE-012 and HUB-024. The owner chose a Docker Compose bundle. [Worker planning](worker.md) covers the separate 3.2 prerequisite.
 
 ## What the operator gets
+
+December 21 update. The [new receipt](inventory.json) has LF SHA-256 `ab66a117a891d371cbf920befd2c4ac219791105ea981dc07c3d00fcae5ebe3f`. Only the Compose file changed. The stager now rejects any change to the reviewed configuration. The schema check ignores Python environment overrides and skips site initialization. The previous results below describe the December 20 receipt at `7b3c445`. Keep the [original Python image on hold](../image-inventory/python.md). Staging does not load a replacement.
 
 The [stager](../../../../evaluation/dependencies/distribution/bundle.py) writes a fresh directory containing [Compose configuration](../../../../evaluation/dependencies/distribution/compose.json), the 12 files needed by the Nexus browser server, five private schema-check inputs and a [receipt](inventory.json). It normalizes text to LF. Choose a new private directory per run. Do not put private files or credentials into it. Discard incomplete staging directories. Compare the inventory to the reviewed snapshot before using a new build.
 
@@ -45,7 +49,7 @@ uvx --offline ruff check $d
 uvx --offline ruff format --check $d
 uvx --offline --python 3.13 mypy==1.18.2 --cache-dir "$env:TEMP/dist-mypy-2517" --check-untyped-defs $d
 Push-Location "$stage/contracts"
-python3.12.exe -B -m raggard.contracts.export --check
+python3.12.exe -E -S -B -m raggard.contracts.export --check
 Pop-Location
 ~~~
 
