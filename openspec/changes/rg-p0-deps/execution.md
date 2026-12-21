@@ -1,6 +1,6 @@
 # Poteto execution guide for RG-P0-DEPS
 
-Resume from the [December 21 security checks](../../../docs/phase0/execution/security-checkpoint.md). Use the new receipts for 2.4, 2.5, 3.4 and 4.2. Revisit the remaining external prerequisites only when inputs change.
+Resume from the [Phase 0 register](../../../docs/phase0/PRODUCTION_READINESS.md). Check [remediation holds](../../../docs/phase0/SECURITY_REMEDIATION.md) before using the [verified inputs and commands](../../../docs/phase0/VERIFICATION_MATRIX.md) for 2.4, 2.5, 3.1, 3.4 and 4.2. Revisit the remaining external prerequisites only when inputs change.
 
 Use `$poteto-mode $openspec-apply-change rg-p0-deps` with one task ID below. Read the [checklist](tasks.md) and linked prior evidence. Preserve completed cases. Write the missing behavioral oracle first, then make the smallest change that satisfies it. Record exact versions, checks, commands, failures, reviewer and evidence path. A blocked check stays open. Use synthetic inputs only.
 

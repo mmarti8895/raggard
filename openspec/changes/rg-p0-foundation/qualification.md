@@ -1,5 +1,7 @@
 # Local v1 qualification
 
+December 21 follow-up at `c572aed`. The [clean Windows and Linux runs](../../../docs/phase0/VERIFICATION_MATRIX.md#clean-build-replay) installed the same wheel in fresh qualification environments and ran the component and contract suites from the installed package. Both accepted a four-call budget and denied 31. The hosted review, full service prerequisites and exact production inputs remain unresolved for task 1.3.
+
 ## Local token and budget boundaries
 
 December 21, 2026. Task 1.3 after 2.1 through 2.3. At `7b3c445` the fixed clock allowed a fractional future start time, a boolean and a numeric string. Six CLI cases accepted increases across query, node and workflow requests. At `b16831a` optional `nbf` must be an integer as required by the local time policy. A token starting at the current second succeeds. The stdin validator applies the existing trusted default ceilings before reporting success. No schema or grant changed.

@@ -2,6 +2,14 @@
 
 ## Current Phase 0 checkpoint
 
+December 21, 2026, after `8020d3a`. [Resume by task and prerequisite](../docs/phase0/PRODUCTION_READINESS.md). Read [security holds](../docs/phase0/SECURITY_REMEDIATION.md) before the [verification matrix](../docs/phase0/VERIFICATION_MATRIX.md). 20/35 active and 29/44 overall (65.9%). All 15 parent tasks remain open. No production acceptance, push, hosted CI, merge, archive or deployment.
+
+- 2.4 and 2.5. Native-40 explains zstandard timestamps. Three build pairs remain unavailable. A new staging mode verifies the schemas at build time and omits the held checker. Both Python images remain on hold for Debian OpenSSL.
+- 3.1, 3.4 and 4.2. Preserve the static cache exclusion and rejected experiment. MCP calls with signed tokens rechecked access before tool return. The isolated database recovered two outstanding reads and serialized settlement with source writes. Remaining adapter contracts, identity and worker gates are in the register.
+- Foundation 1.3. Windows and WSL produced identical wheels. Both ran the installed package tests. Require accepted inputs and green hosted CI on the reviewed revision.
+
+## Earlier December 21 checkpoint
+
 December 21, 2026. [Security fixes and next prerequisites](../docs/phase0/execution/security-checkpoint.md) extend the [15-item register](../docs/phase0/execution/qualification-followup.md). Four active changes have 20/35 checks verified. Including the archived rg-p0 work gives 29/44 (65.9%). No production gate moved.
 
 - 2.4 and 2.5. [Native-39](../docs/phase0/execution/native-39/REPORT.md) matched eight upstream wheel and source pairs. Keep both zstandard differences, three missing pairs, Ubuntu advisories and delivery review open. [The private pip-free layout](../docs/phase0/execution/image-inventory/without-pip.md) passed static inspection. Compose still references the held original.

@@ -533,7 +533,8 @@ Exit 0 reports the matching operation and route. Local validation commands such 
 
 </details>
 
-- [Stage the Compose candidate](docs/phase0/execution/distribution/REPORT.md) to inspect pinned service definitions and files. The stager rejects changes to the reviewed configuration. Keep the original Python image on hold. A [separate offline build](docs/phase0/execution/image-inventory/without-pip.md) removes pip and its bundled Requests copy for review. Container startup and redistribution remain pending.
+- [Inspect the smaller Compose candidate](docs/phase0/execution/image-inventory/runtime.md). In the reviewed Python 3.12.10 environment run `python -I -S -B evaluation/dependencies/distribution/bundle.py --build-only-contracts NEW_PRIVATE_DIRECTORY`. Choose a new private directory outside the checkout. This verifies the two schemas on your computer and writes the workspace files, two pinned service definitions and an inventory. It starts no containers. Both the original and pip-free Python images remain on hold. Use the local Raggard CLI to try the product.
+- [Check release blockers](docs/phase0/PRODUCTION_READINESS.md), [security findings](docs/phase0/SECURITY_REMEDIATION.md) and [reproduce verification](docs/phase0/VERIFICATION_MATRIX.md). The staged files are for evaluation only.
 - [Review Phase 0 security checks and outstanding prerequisites](docs/phase0/execution/security-checkpoint.md).
 - [Review the synthetic evaluation cases](docs/phase0/execution/labels/README.md) and [30-question worksheet](docs/phase0/execution/labels/review.json). Two people should review independently before comparing labels.
 - [Inspect the recovery test](docs/phase0/execution/recovery/REPORT.md) to see how a paused workflow retains its budget through a PostgreSQL restart.
