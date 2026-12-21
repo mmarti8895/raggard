@@ -47,3 +47,7 @@ Initial missing export and a trailing directory separator both failed their test
 ## 5.2  Use prepared hybrid search and local Qwen
 
 Initial tests caught missing prompt flags and validation. 62 Windows CLI workspace, connected and source regressions passed with 100% changed coverage. Real Chromium through the new launcher passed desktop, tablet and phone using the verified Potion model and isolated loopback Qwen. Each first turn used 79 input and 19 output tokens. Trace checks saw no generation before Ask. The suite confirmed exact citation bytes, Stop, Retry, offline search and refusal of a withdrawn citation (409). The first port assertion used an inconclusive 250 ms timeout on Windows. Repeating with a four-second bound observed actual connection refusal on all three after Close session.
+
+## 6.1  Publish and exercise the quick start
+
+The README starts with the menu, setup and direct commands, keeping the existing manual examples under Advanced. Fresh Windows and Ubuntu checkouts covered both setup targets, readiness, a live query, guided and scripted catalogs, indexed search and all three root combinations. Both named check examples matched the original JSON without shell pipes. Reran the primary paths with Windows PowerShell 5.1 and the Linux launcher. PowerShell users have a dedicated .ps1 entry because a .cmd file can receive split arguments from PowerShell.
