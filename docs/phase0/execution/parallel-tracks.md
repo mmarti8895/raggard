@@ -29,6 +29,8 @@ The [integrated local journey](../../../openspec/changes/archive/2026-12-20-rg-p
 
 ## Qualification boundary
 
+[Current evidence and dependency decisions](qualification-followup.md) extend the baseline below. All production edges remain unchanged.
+
 [ADR 0015](../../adr/0015-phase-zero-qualification.md) adds nine verified local checks. [Foundation](../../../openspec/changes/rg-p0-foundation/qualification.md) reached 5/6. [RG-P0-DEPS](../../../openspec/changes/rg-p0-deps/tasks.md) reached 13/23 including preparation. Keep the original ten pending dependency tasks open.
 
 Independent Codex reviews checked the build, issuer and interfaces, the [Compose candidate](distribution/REPORT.md), [VM plan](distribution/worker.md), [layer evidence](layers/REPORT.md), [recovery](recovery/REPORT.md), [draft corpus](labels/README.md) and [protocol](labels/protocol.md). Fixes included invalid map keys, node pin requirements, cancellation replay, separate pipe directions, staging footprint and deleted evaluation IDs. Additional byte and count assertions cover the retained layer snapshots.

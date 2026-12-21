@@ -2,6 +2,8 @@
 
 Use `$poteto-mode $openspec-apply-change rg-p0-deps` with one task ID below. Read the [checklist](tasks.md) and linked prior evidence. Preserve completed cases. Write the missing behavioral oracle first, then make the smallest change that satisfies it. Record exact versions, checks, commands, failures, reviewer and evidence path. A blocked check stays open. Use synthetic inputs only.
 
+First read the [latest qualification checkpoint](../../../docs/phase0/execution/qualification-followup.md) for the 15 active blockers. Reuse the [corrected native notice evidence](../../../docs/phase0/execution/native-38/REPORT.md), [image checks](../../../docs/phase0/execution/image-inventory/REPORT.md), [MCP session cases](../../../docs/phase0/execution/mcp-sessions/REPORT.md) and [competing PostgreSQL transactions](../../../docs/phase0/execution/recovery-multi/CONTENTION.md). Keep each parent unchecked until its remaining acceptance criteria pass.
+
 The [local Nexus workspace](../../../nexus/README.md) is an executable consumer example. Passing its tests cannot qualify PostgreSQL, authorize a model, or complete a production backlog item.
 
 | Task | First deliverable and dependency | Observable completion evidence |

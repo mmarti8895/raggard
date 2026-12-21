@@ -1,5 +1,13 @@
 # Raggard execution status
 
+## Current Phase 0 checkpoint
+
+December 20, 2026. [All 15 remaining items and their prerequisites](../docs/phase0/execution/qualification-followup.md) are recorded. Four active changes have 20/35 checks verified. Including the archived rg-p0 work gives 29/44. No production gate moved.
+
+- Start with 2.4 when vendor dispositions, exact wheel build inputs or the reviewed delivery manifest arrive. [Native-38](../docs/phase0/execution/native-38/REPORT.md) corrects the review ZIP. [Image inventory](../docs/phase0/execution/image-inventory/REPORT.md) includes a Requests advisory hold. Keep the historical server, optional extensions and rejected cache case excluded.
+- [MCP session ownership](../docs/phase0/execution/mcp-sessions/REPORT.md) and [PostgreSQL contention](../docs/phase0/execution/recovery-multi/CONTENTION.md) passed within synthetic limits. Retain separate grants and unresolved imported reservations. Live ingress and durable multi-dispatch mapping remain open.
+- [Foundation 1.3](../openspec/changes/rg-p0-foundation/qualification.md#reviewed-local-build-and-immutability) passed 89 tests and 41 subtests per OS. Exact input acceptance and hosted CI are outstanding. The planning launcher now supports native Windows Codex. Preserve the reference machine, billing, review and owner gates.
+
 ## Local CLI
 
 On 20 December 2026 RG-DEV-CLI passed local component verification on Windows and Ubuntu 24.04 under WSL. [Start with the menu](../README.md#start-here) or review [terminal results, screenshots and the recorded session](../openspec/changes/archive/2026-12-20-rg-local-cli/verification.md#live-evidence). The local request validator checks format only. The CLI change was synced and archived. Production interface acceptance, release and merge remain separate.
@@ -24,7 +32,7 @@ The verified preliminary RG-EVAL-PLATFORM and RG-EVAL-RUNTIME rows cover only ta
 
 On 20 December 2026 the approved private PostgreSQL profile completed [RG-DEV-LOCAL 1.4](../openspec/changes/archive/2026-12-20-rg-p0-local/journey.md). The five full runs covered three modes and three layouts. Three additional live denials stopped disclosure before model dispatch and cleared stale results. At f5c38bd, [private schema tests](../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) passed 23 contract and four component cases with full statement and branch coverage. The exporter now detects changes to request field names. Foundation 1.3 remains partial. The local graph and all production dependencies are unchanged.
 
-**Resume point**. Four completed changes were synced and archived on 20 December 2026, covering 23 tasks. The four active changes have 20 of 35 tasks verified. Start with [rg-p0-deps 2.4](../openspec/changes/rg-p0-deps/tasks.md) and follow its [execution guide](../openspec/changes/rg-p0-deps/execution.md). The nine preparation checks do not grant production acceptance.
+**Earlier archive checkpoint**. Four completed changes were synced and archived on 20 December 2026, covering 23 tasks. The four active changes have 20 of 35 tasks verified. Start with [rg-p0-deps 2.4](../openspec/changes/rg-p0-deps/tasks.md) and follow its [execution guide](../openspec/changes/rg-p0-deps/execution.md). The nine preparation checks do not grant production acceptance.
 
 - [Foundation](../openspec/changes/rg-p0-foundation/qualification.md) passed local CI commands on Windows and Ubuntu, including 79 tests. The 47 HTTP contract entries and ten tool schemas are proposed operations. Retain 1.3 pending accepted build inputs and CI on the submitted revision. Live backend integration belongs to later tasks. No hosted workflow was triggered.
 - [Compose and live staged browser](../docs/phase0/execution/distribution/REPORT.md) and [25 verified layers](../docs/phase0/execution/layers/REPORT.md) advance 2.4 and 2.5. Finalize the exact installer contents, including non-package artifacts, publisher evidence, source delivery and reviewed notices. No approved engine or container run.

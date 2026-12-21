@@ -490,6 +490,8 @@ Encryption for stored and transmitted data, along with administrator controls fo
 
 The [Phase 0 progress report](tasks/STATUS.md) tracks completed checks and blockers. The [execution plan](docs/phase0/execution/parallel-tracks.md) separates local work from release requirements. Contributors can follow the [development instructions](AGENTS.md) and [evaluation guide](evaluation/dependencies/README.md).
 
+The [qualification checklist](docs/phase0/execution/qualification-followup.md) shows what still blocks production. The [container inventory](docs/phase0/execution/image-inventory/REPORT.md) describes images under review. Keep using the local CLI for evaluation. The Python container has an unresolved dependency advisory.
+
 ## Developer verification
 
 Run `python -I -B scripts/sandbox.py` on the Windows development host to verify the roadmap and its safeguards.

@@ -2,6 +2,10 @@
 
 [Parallel Phase 0 register](../phase0/execution/parallel-tracks.md) maps local component checks to their original requirements. Production acceptance stays with the original owners. See also the [FR-04, FR-08 and FR-09 mixed-file proof](../../openspec/changes/archive/2026-12-20-rg-p0-mixed-retrieval/verification.md).
 
+## December 20 follow-up
+
+The [qualification checkpoint](../phase0/execution/qualification-followup.md) maps each active checkbox to its remaining evidence. CORE-009, CORE-011, CORE-012 and HUB-024 have additional [native](../phase0/execution/native-38/REPORT.md), [image](../phase0/execution/image-inventory/REPORT.md), [tokenizer](../phase0/execution/assets-49a/signatures.md), [MCP](../phase0/execution/mcp-sessions/REPORT.md) and [recovery](../phase0/execution/recovery-multi/CONTENTION.md) results. The [v1 regressions and locked builds](../../openspec/changes/rg-p0-foundation/qualification.md#reviewed-local-build-and-immutability) extend the foundation mapping below. All contribute partial evidence only.
+
 ## ADR 0015 qualification, December 20
 
 - RG-P0-FOUNDATION 2.1 through 2.3 contribute to CORE-001, CORE-002, CORE-004, CORE-023, CORE-028, CORE-029, HUB-001 through HUB-003 and HUB-025. [Frozen local verification](../../openspec/changes/rg-p0-foundation/qualification.md) covers request normalization, v1 schemas and issuer-bound identity. Live service parity remains open.
