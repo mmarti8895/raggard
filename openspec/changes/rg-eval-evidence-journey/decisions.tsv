@@ -1,0 +1,6 @@
+ts	phase	decision	why	evidence	result
+2026-12-21T17:25:09Z	scope	Create only rg-eval-evidence-journey	Launcher tests and browser comparisons were separate	nexus/tests/parity.mjs:385-451, nexus/tests/cli-search.test.mjs:32-47	proposal only
+2026-12-21T17:25:56Z	contract	Extend nexus-agent-eval with additive requirements	The evaluator needs a repeatable comparison across independently granted clients	openspec/specs/nexus-agent-eval/spec.md, openspec/specs/nexus-cw-journey/spec.md	existing operations preserved
+2026-12-21T17:27:19Z	boundary	Keep product files and the canonical graph unchanged	The approved local track and the production gates are separate	docs/adr/0014-phase-zero-tracks.md, docs/phase0/PRODUCTION_READINESS.md	production held
+2026-12-21T17:28:53Z	sequence	Propose explicit stdio after 01 alongside lifecycle work	The existing tool accepts a verified pin without proving current HEAD	nexus/agents/mcp.mjs, nexus/cli-search.mjs, roadmap.md	04 waits for scope review and client proof
+2026-12-21T17:30:12Z	review	Separate session closure from shutdown and unit controls from live observations	Manual pairing has no listener shutdown callback and live records arrive later	nexus/connect.mjs:7-12, nexus/connected.mjs:158-168, tasks.md, verification.md	corrected and independently rechecked

@@ -41,6 +41,29 @@ async function cli(argv, answers) {
   return { code, out: output.join("\n"), error: errors.join("\n") };
 }
 
+test("query help previews a local stdio connection without prompting", async () => {
+  const { code, out, error } = await cli(["query", "--help"]);
+  assert.equal(code, 0);
+  assert.equal(error, "");
+  assert.match(out, /stdio preview.*example/i);
+  for (const line of [
+    "Node: /usr/bin/node",
+    "Arg 1: /srv/Raggard lab/nexus/stdio.mjs",
+    "Arg 2: /srv/Orchid lab/agent catalog.json",
+    "Node: C:\\Program Files\\nodejs\\node.exe",
+    "Arg 1: C:\\Raggard lab\\nexus\\stdio.mjs",
+    "Arg 2: C:\\Orchid lab\\agent catalog.json",
+  ])
+    assert.ok(out.split("\n").includes(line), line);
+  assert.match(out, /context_query.*keyword.*pinned/i);
+  assert.match(out, /missing client/i);
+  assert.match(out, /handshake.*2025-06-18/i);
+  assert.match(out, /catalog.*grant/i);
+  assert.match(out, /repository.*\.keywords/i);
+  assert.match(out, /model destination/i);
+  assert.match(out, /remove.*registration/i);
+});
+
 async function parity(path, request, flags) {
   const args = ["query", request.query, "--catalog", path, ...flags];
   const expected = openCatalog(path, { semantic: true }).query(request);

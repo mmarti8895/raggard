@@ -571,7 +571,27 @@ export function mountWorkspace() {
     else if (a === "help")
       dialog(
         "Workspace guide",
-        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 UTF-16 units per tab and 1,000 passages selected. Only the latest 20 executions are retained in memory. Reload to clear.</p>",
+        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 UTF-16 units per tab and 1,000 passages selected. Only the latest 20 executions are retained in memory. Reload to clear.</p>" +
+          String.raw`<details>
+            <summary>Connect Hermes or another MCP client</summary>
+            <p>Stdio preview only. No connection has been tested. Browser imports give no agent access.</p>
+            <p><strong>context_query</strong> reads keywords from a pinned Git selection. Use a separate, approved agent catalog and a disposable profile. Stop before sharing results unless the model destination is approved.</p>
+            <p>Use absolute paths. Pass each argument separately, including spaces. These are examples.</p>
+            <p><strong>Windows</strong><br>
+              Node: <code>C:\Program Files\nodejs\node.exe</code><br>
+              Arg 1: <code>C:\Raggard lab\nexus\stdio.mjs</code><br>
+              Arg 2: <code>C:\Orchid lab\agent catalog.json</code></p>
+            <p><strong>Linux</strong><br>
+              Node: <code>/usr/bin/node</code><br>
+              Arg 1: <code>/srv/Raggard lab/nexus/stdio.mjs</code><br>
+              Arg 2: <code>/srv/Orchid lab/agent catalog.json</code></p>
+            <p><strong>Troubleshooting</strong><br>
+              Missing client? Check the executable path.<br>
+              Handshake failed? Check MCP 2025-06-18 support.<br>
+              Catalog unavailable? Check the grant. Request a new review if withdrawn.<br>
+              No repository scope? Check the .keywords index and commit.</p>
+            <p>To undo, stop the session and remove only its test registration. See nexus/README.md for the walkthrough.</p>
+          </details>`,
       );
     else if (a === "add") addSource();
     else if (a === "doc") {

@@ -1,5 +1,13 @@
 # Raggard execution status
 
+## Optional stdio client
+
+2026-12-21. Codex lead verified RG-EVAL-HERMES-STDIO [offline tasks 1.1 through 1.3 and 2.1](../openspec/changes/rg-eval-hermes-stdio/tasks.md). Task 2.2 is blocked pending fresh fixture authorization and approved SDK environments. See [results and resume conditions](../openspec/changes/rg-eval-hermes-stdio/evidence/results.md). No profile or model approval. All production holds remain.
+
+## Local evidence journey
+
+2026-12-21. Codex lead claimed RG-EVAL-EVIDENCE-JOURNEY at 17:35 UTC and verified the [local checklist](../openspec/changes/rg-eval-evidence-journey/tasks.md) across the launcher, HTTP, Python, MCP and Chromium. See the [independent review](../openspec/changes/rg-eval-evidence-journey/evidence/results.md) and [candidate revision and limits](../openspec/changes/rg-eval-evidence-journey/evidence/3.1/verification.md). All 15 production parent holds remain.
+
 ## Current Phase 0 checkpoint
 
 December 21, 2026, after `8020d3a`. [Resume by task and prerequisite](../docs/phase0/PRODUCTION_READINESS.md). Read [security holds](../docs/phase0/SECURITY_REMEDIATION.md) before the [verification matrix](../docs/phase0/VERIFICATION_MATRIX.md). 20/35 active and 29/44 overall (65.9%). All 15 parent tasks remain open. No production acceptance, push, hosted CI, merge, archive or deployment.

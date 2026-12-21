@@ -8,6 +8,16 @@ Raggard helps you and your AI assistant **find answers in approved files and che
 
 ## Watch Raggard in action
 
+**Preview an agent connection.** Run `.\raggard.cmd query --help` on Windows or `./raggard query --help` on Linux. In the sample workspace, open **Help & shortcuts** and expand **Connect Hermes or another MCP client**. The preview shows example paths without reading a catalog or starting a client. [Check the stdio setup](nexus/README.md#preview-a-stdio-client) before sharing anything with a model.
+
+To check a real citation without a model, run `npm --prefix nexus run parity -- --evidence-agents` after [preparing the test tools](nexus/README.md#check-an-indexed-passage). It creates a disposable Git checkout and independently approves the fixture for two test audiences. Look for `docs/guide-20.md:2 [11,25) Orchid blooms.` The command checks your operating system's launchers, HTTP, Python and MCP. It skips the browser.
+
+If a catalog is unavailable, run `query --help` with your launcher. Check the original approved path and its `.keywords` file before retrying. Cancel the catalog prompt if the commit or selection differs. See [repair and permissions](nexus/README.md#repair-a-search).
+
+For the full comparison use `npm --prefix nexus run parity` with the locked Chromium shell. In the [keyboard walkthrough](nexus/README.md#open-the-citation-with-the-keyboard), search for `orchid`, press Tab twice and Enter, then compare the checked line to the original.
+
+Try `NoSuchIdentifierQWZT99` or `zinnia` next. Neither should return a passage. A successful empty search leaves the catalog usable. If the connection breaks, stop the old connector and start a fresh session with the approved browser pair. A withdrawn grant needs a new review.
+
 **[Watch or download the captioned demo](docs/demo/raggard-phase-0.mp4)** · 2 min 24 sec · MP4 · 5.5 MB · Silent with nine chapters
 
 Did Gitlast ship on Friday? A search turns up two release notes. Watch Raggard show that **Gitlast shipped on Monday** and **Orchid ships on Friday**, then open the exact line behind each answer.

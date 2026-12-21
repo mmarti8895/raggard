@@ -4255,6 +4255,84 @@
       "actual_evidence": [
         "docs/phase0/runtime-results/REPORT.md"
       ]
+    },
+    {
+      "id": "RG-EVAL-EVIDENCE-JOURNEY",
+      "title": "Verify a pinned citation across independently authorized clients",
+      "requirement_refs": [
+        "FR-04", "FR-08", "FR-09", "CW-04", "CW-06", "CW-07", "CW-08", "GOV-02"
+      ],
+      "dependencies": ["RG-GATE-ARCH", "RG-DEV-LOCAL", "RG-DEV-CLI"],
+      "scope": ["Repeat the indexed Git evaluation across the checkout launchers, HTTP, Python, MCP and connected Nexus."],
+      "non_goals": ["Production acceptance, runtime changes, model transfer and Hermes setup."],
+      "acceptance_criteria": [
+        "Check the opened passage against the original bytes and distinguish missing observations, empty results and denial.",
+        "Verify independent withdrawal, missing catalog recovery and restart using the documented local workflow."
+      ],
+      "verification_commands": [
+        "npm --prefix nexus test",
+        "npm --prefix nexus run parity -- --evidence-agents",
+        "npm --prefix nexus run parity",
+        "npm --prefix nexus run browser",
+        "openspec validate rg-eval-evidence-journey --strict"
+      ],
+      "specialization": "test_engineer",
+      "completion_evidence": ["openspec/changes/rg-eval-evidence-journey/evidence/results.md"],
+      "status": "verified",
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "openspec/changes/rg-eval-evidence-journey",
+        "nexus/tests/parity.mjs",
+        "nexus/tests/evidence-journey.mjs",
+        "nexus/tests/evidence-journey.test.mjs",
+        "README.md",
+        "nexus/README.md"
+      ],
+      "acceptance_stage": "component",
+      "verification_status": "Verified local indexed evidence and recovery on the synthetic fixture only. All Phase 0 parent holds remain.",
+      "actual_evidence": [
+        "openspec/changes/rg-eval-evidence-journey/evidence/results.md",
+        "openspec/changes/rg-eval-evidence-journey/evidence/3.1/verification.md"
+      ]
+    },
+    {
+      "id": "RG-EVAL-HERMES-STDIO",
+      "title": "Preview and verify an optional local stdio client",
+      "requirement_refs": ["FR-08", "FR-09", "SCN-07"],
+      "dependencies": ["RG-EVAL-EVIDENCE-JOURNEY"],
+      "scope": ["Offline help and independent client example. Live verification requires separate approval."],
+      "non_goals": ["Production acceptance, installs, default profile edits and automatic retrieval."],
+      "acceptance_criteria": [
+        "Preview the two arguments and recovery steps in query and Nexus help without side effects.",
+        "Verify the independent SDK and an authorized Hermes turn separately on each host, including refusal and cleanup."
+      ],
+      "verification_commands": [
+        "openspec validate rg-eval-hermes-stdio --strict",
+        "npm --prefix nexus test",
+        "npm --prefix nexus run browser",
+        "Follow openspec/changes/rg-eval-hermes-stdio/verification.md within current approvals."
+      ],
+      "specialization": "test_engineer",
+      "completion_evidence": ["openspec/changes/rg-eval-hermes-stdio/evidence/results.md"],
+      "status": "blocked",
+      "verification_status": "Offline tasks 1.1 through 1.3 and 2.1 passed. Task 2.2 needs fresh fixture approval and approved SDK environments.",
+      "actual_evidence": ["openspec/changes/rg-eval-hermes-stdio/evidence/results.md"],
+      "phase": "evaluation",
+      "priority": "P1",
+      "owned_paths": [
+        "openspec/changes/rg-eval-hermes-stdio",
+        "nexus/cli-search.mjs",
+        "nexus/tests/cli-search.test.mjs",
+        "nexus/app.mjs",
+        "nexus/tests/dom.test.mjs",
+        "nexus/tests/browser.mjs",
+        "nexus/examples/stdio_query.py",
+        "nexus/tests/test_stdio_query.py",
+        "README.md",
+        "nexus/README.md"
+      ],
+      "acceptance_stage": "component"
     }
   ]
 }

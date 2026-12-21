@@ -255,6 +255,14 @@
     "RG-DEV-CLI": [
       "RG-GATE-ARCH",
       "RG-DEV-LOCAL"
+    ],
+    "RG-EVAL-EVIDENCE-JOURNEY": [
+      "RG-GATE-ARCH",
+      "RG-DEV-LOCAL",
+      "RG-DEV-CLI"
+    ],
+    "RG-EVAL-HERMES-STDIO": [
+      "RG-EVAL-EVIDENCE-JOURNEY"
     ]
   },
   "engineering_dependencies": {
