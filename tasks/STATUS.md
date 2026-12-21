@@ -2,7 +2,7 @@
 
 ## Optional stdio client
 
-2026-12-21. Codex lead verified RG-EVAL-HERMES-STDIO [offline tasks 1.1 through 1.3 and 2.1](../openspec/changes/rg-eval-hermes-stdio/tasks.md). Task 2.2 is blocked pending fresh fixture authorization and approved SDK environments. See [results and resume conditions](../openspec/changes/rg-eval-hermes-stdio/evidence/results.md). No profile or model approval. All production holds remain.
+2026-12-21. Codex lead verified RG-EVAL-HERMES-STDIO [tasks 1.1 through 1.3 and 2.1 through 2.3](../openspec/changes/rg-eval-hermes-stdio/tasks.md) including the [Windows and WSL SDK checks](../openspec/changes/rg-eval-hermes-stdio/evidence/2.3/verification.md). Task 3.1 [registration and isolation checks](../openspec/changes/rg-eval-hermes-stdio/evidence/3.1/verification.md) are partial. Windows lacks verified containment. WSL stopped at native Linux psutil before discovery. See [results and resume conditions](../openspec/changes/rg-eval-hermes-stdio/evidence/results.md). No profile or grant retained. No model approval. All production holds remain.
 
 ## Local evidence journey
 

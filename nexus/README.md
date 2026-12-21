@@ -225,7 +225,7 @@ This preview is offline. It uses examples and makes no connection. The agent nee
 
 #### Try the independent Python example offline
 
-[stdio_query.py](examples/stdio_query.py) is a standalone example for Python 3.10+ and the MCP Python SDK 2.3.0 interface. It does not use Hermes, the Python HTTP adapter or a model. The example has been checked with simulated SDK sessions. Live SDK and Hermes compatibility are unverified.
+[stdio_query.py](examples/stdio_query.py) is a standalone example for Python 3.10+ and the MCP Python SDK 2.3.0 interface. It does not use Hermes, the Python HTTP adapter or a model. The [independent SDK example](../openspec/changes/rg-eval-hermes-stdio/evidence/2.2/verification.md) passed on Windows and WSL Ubuntu. Hermes discovery and conversations remain unverified.
 
 Run these checks from the repository root without site packages. The first exercises simulated responses. The second shows the usage message on stderr and exits 2 without starting a server. On Linux use `python3` in place of `python`.
 
@@ -244,6 +244,16 @@ The example accepts one read-only repository tool and checks its text and struct
 | 3 | Verify the grant with the operator before retrying a refused read. |
 | 4 | Follow the stage diagnostic. Check the approved SDK environment, protocol, repository index or connection. Discard unverified responses. |
 | 130 | The read was cancelled. Confirm the old child exited before a new attempt. |
+
+### Check the Hermes discovery prerequisites
+
+Run `python -I -B -m unittest discover -s nexus/tests -p test_hermes_discovery.py` from the repository root. This offline check exercises refusal before launch. It cannot establish host isolation. A registration shown by `hermes mcp list` only confirms configuration. See the [isolated discovery procedure and current blockers](../openspec/changes/rg-eval-hermes-stdio/evidence/3.1/verification.md) before attempting a connection. Never test against an ordinary profile.
+
+### Test interrupted reads with disposable grants
+
+From the repository root run `python -B -m unittest discover -s nexus/tests -p test_stdio_client_integration.py` for offline controls. The live [recovery walkthrough](../openspec/changes/rg-eval-hermes-stdio/evidence/2.3/verification.md#replay-in-a-newly-authorized-disposable-environment) requires the approved SDK environment and two independently reviewed synthetic grants. The test holds a reply, cancels or expires the wait, and checks that a fresh connection cannot restore withdrawn access.
+
+**The recovery test removes the first catalog and its index.** Only in the disposable test process set `RAGGARD_S2_WITHDRAW` to the exact approved first catalog path and `RAGGARD_S2_RETRY` to the second catalog in a different private checkout. Never use a browser grant or an ordinary project catalog.
 
 ### HTTP and Python
 
