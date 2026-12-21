@@ -2,6 +2,10 @@
 
 RG-P0-ASSETS-49D, 20 December 2026, base d503976. Partial evidence for [RG-P0-DEPS 2.5](../../../../openspec/changes/rg-p0-deps/tasks.md) under CORE-009, CORE-011, CORE-012 and HUB-024. The [staged candidate](../distribution/REPORT.md) and [layer observations](../layers/REPORT.md) supply the inputs from 7.1 and 7.6. No image downloads or execution.
 
+## Subsequent byte checks
+
+The [49E file inventory](members.md) records all delivered entries and the subset visible after replacements and removals. It includes the entrypoint check for 49D.4. Review the [Python and pip comparison](python.md), [Node release](node.md), [Yarn and gosu](tools.md), [PostgreSQL parent](postgres.md) and [pgvector sources](pgvector.md) against the seven original questions below. Do not infer publisher authentication from matching layers. Retain the Requests advisory and outstanding build, notice and delivery review.
+
 ## Package review scope
 
 [packages.tsv](packages.tsv) contains 206 distinct package, architecture and version combinations across 159 package and architecture pairs. Of those pairs, 27 have two versions and 10 have three. For example, `libc6` is `2.36-9+deb12u10` in contracts, `2.36-9+deb12u13` in nexus and `2.36-9+deb12u14` in postgres. Keep these builds separate for source, notice and advisory review. Matching version strings alone cannot establish identical archive bytes.
