@@ -44,7 +44,7 @@ Requires 2.3. Independent of groups 3 and 4. Covers CW-01, CW-03 and CW-05 throu
 Requires groups 3, 4 and 5.
 
 - [x] 6.1 Replace the README's primary shell recipes with the verified short commands and menu steps. Keep advanced and legacy commands accessible. Run every new example from fresh Windows and Linux checkouts. Verify the two check examples require neither a pipe nor manual JSON.
-- [ ] 6.2 Conduct independent engineering and regression review of the final diff. Run the checks below. Fix defects and repeat affected checks. Record results, screenshots, recording, limitations and remaining blockers in this change's verification.md. Update traceability and task status without advancing production acceptance.
+- [x] 6.2 Conduct independent engineering and regression review of the final diff. Run the checks below. Fix defects and repeat affected checks. Record results, screenshots, recording, limitations and remaining blockers in this change's verification.md. Update traceability and task status without advancing production acceptance.
 
 ## Verification
 

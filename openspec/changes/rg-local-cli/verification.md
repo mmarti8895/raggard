@@ -51,3 +51,62 @@ Initial tests caught missing prompt flags and validation. 62 Windows CLI workspa
 ## 6.1  Publish and exercise the quick start
 
 The README starts with the menu, setup and direct commands, keeping the existing manual examples under Advanced. Fresh Windows and Ubuntu checkouts covered both setup targets, readiness, a live query, guided and scripted catalogs, indexed search and all three root combinations. Both named check examples matched the original JSON without shell pipes. Reran the primary paths with Windows PowerShell 5.1 and the Linux launcher. PowerShell users have a dedicated .ps1 entry because a .cmd file can receive split arguments from PowerShell.
+
+## Live evidence
+
+The [terminal transcript](evidence/terminal.txt) shows the menu, a guided answer, a refused request and a successful retry. The [desktop walkthrough](evidence/desktop.webm) is the actual Chromium session launched from the new command. It uses disposable Git data and release notes. The pairing form was submitted and cleared in the same browser operation. No terminal pairing output is recorded.
+
+| Review point | Evidence |
+| --- | --- |
+| Existing two-source driver | [Baseline answer](evidence/baseline.png) |
+| Review before indexing | [Confirmation](evidence/desktop-confirm.png) |
+| First answer with two citations | [Desktop](evidence/desktop-checked.png) · [Tablet](evidence/tablet-checked.png) · [Phone](evidence/phone-checked.png) |
+| Withdraw a file and retry with the remaining access | [Withdrawal](evidence/desktop-withdrawn.png) · [Recovery](evidence/desktop-retry.png) |
+
+Ran `node tests/journey-browser.mjs --quick` from Nexus with the prepared isolated Qwen runtime and hybrid retrieval. Repeated with a disposable harness that replaced the fixture's in-process server with a ConPTY launch of `raggard.cmd workspace --repo CHECKOUT --folder NOTES --retrieval hybrid --model-port PORT`. Kept the existing browser assertions. The runtime verified its pinned model and loopback-only network namespace. This was the file-backed flow without PostgreSQL.
+
+The CLI journey passed at 1440 × 900, 820 × 1024 and 390 × 844. Chromium reported no page errors, off-origin requests, horizontal overflow or violations in the driver's axe checks. Enter, visible keyboard focus and click operations worked. Checked both line 2 citations against Git and folder versions. Each follow-up used 109 input and 19 output tokens. After Stop, Retry could preview with the generator offline. Withdrawal invalidated the old citation, cleared its excerpts and kept the remaining Git evidence usable. These automated checks do not establish full screen-reader accessibility.
+
+## Command comparison
+
+Windows, Node 24.14.0. Alternated the original direct server and catalog calls from the e0547de baseline with the checkout command three times on the same host. Used an assigned port for both browser paths, stopped each owned server and checked the same local page. Queried `RAGFlow` against `requirements` with the same sample catalog and compared entire JSON results. All pairs matched. The original server and local catalog search logic are unchanged.
+
+| Elapsed milliseconds from process start | Original | raggard.cmd |
+| --- | --- | --- |
+| Ready page, including loopback GET | 141, 141, 172 | 172, 187, 219 |
+| Cited result, including JSON read | 141, 141, 125 | 187, 219, 140 |
+
+Per direct operation the harness started one Node process on the original path, or one command shell plus one Node process on the Windows CLI path. Zero prompts, installers or additional services for these direct calls. The query starts no listener. Guided browser startup takes one choice. The sample guided query uses seven answers including the menu selection and two empty defaults. Each fresh setup target took one approval and one install, with none on repeat. These are local observations, not a performance guarantee.
+
+## Independent review and fixes
+
+- PowerShell could split a no-space ampersand when invoking a batch file and Windows PowerShell 5.1 could drop literal quotes. Added a direct PowerShell entry point. Ran `powershell.exe -NoProfile -File nexus/tests/cli-windows.ps1` and the equivalent with `pwsh.exe`. Both passed exact phrase, ampersand, empty argument and missing Node checks. Use the guided menu for private text. The shell can keep arguments in its own history.
+- Python setup pins the environment to the checkout and rejects an enclosing Python project, including one created while waiting for consent. Help rejects incompatible JSON output. Both new tests failed before the fixes.
+- Both Windows publication files inherited a single current-user access rule from the protected staging directory. Verified the actual catalog and companion with Get-Acl. Simulated failure to protect the empty directory now prevents publication. Keep catalogs in a trusted private directory with hard-link support.
+- A second review reproduced invalid navigation and ranking syntax returning 3 with a missing catalog. The CLI now reuses the engine's request selection validation before reading the catalog. Real catalog permissions and index checks remain in the engine.
+- OpenSpec 2.4.1 initially reported 26 of 27 items passing. Its strict archive warning concerned an existing introductory paragraph in rg-p0-deps. Put that paragraph under Purpose and compared all bytes starting at the first requirement. They are identical. No dependency approval or production status changed.
+
+## Verification matrix
+
+Implementation base e0547de, integrated code bae7f3b on initial-scaffolding. Windows and Ubuntu 24.04 in WSL both used Node 24.14.0 and uv 0.11.2. The Windows qualification environment used Python 3.12.10 and the isolated Ubuntu checkout used Python 3.12.3. No new runtime libraries or changed dependency locks.
+
+| Verification | Observed result |
+| --- | --- |
+| `npm --prefix nexus test` and `npm --prefix nexus run lint` | Exit 0 on Windows. 303 passed, zero failed, 100% lines, branches and functions. Prettier passed. |
+| Focused Node command below | Exit 0 on both systems. 54 tests passed, zero failed. 100% lines, branches and functions including the CLI test files. Shell launchers were exercised directly. |
+| `npm --prefix nexus run browser` | Exit 0 on desktop, tablet and mobile. |
+| `npm --prefix nexus run parity` and `npm --prefix nexus run parity -- --semantic` | Exit 0. HTTP, MCP and Python agreed. Chromium confirmed the allowed citation and excluded keyword. Covered mixed Git and folder withdrawal and hybrid repository lookup. |
+| [Foundation reproduction commands](../rg-p0-foundation/qualification.md#reproduce) | All nine exited 0. Frozen sync, lock check, Ruff lint and format, mypy and contract export passed. 79 tests and 41 subtests passed. 691 statements, 130 branches, none missed. Built raggard-0.1.0.dev0-py3-none-any.whl. |
+| `python -I -B scripts/sandbox.py` | Exit 0. 178 requirements, 65 tasks, nine negative controls and exact RTM. |
+| `openspec validate rg-local-cli --strict` and `openspec validate --all --strict` | Exit 0. All 27 items passed. |
+| `git diff --check e0547de` | Exit 0. |
+
+```sh
+node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-exclude="**/node_modules/**" --test-coverage-include="**/cli*.mjs" nexus/tests/cli*.test.mjs
+```
+
+Local component scope only. The real browser journey and full Nexus suite ran on Windows. Linux verification used WSL with independent checkout files and dependencies. No hosted model, production service or release action was exercised. Expiry was exercised with controlled time. A forced OS kill or power loss can leave temporary files requiring inspection. No new production claim or remote approval follows from this evidence.
+
+## 6.2  Complete independent review and regression gates
+
+All scoped findings resolved and retested through bae7f3b. The verification matrix and live evidence above record the commands, outputs and limitations. The local component is verified. Release gates, grants for existing clients and API contracts remain unchanged.

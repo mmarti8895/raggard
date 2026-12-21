@@ -1,5 +1,9 @@
 # Raggard execution status
 
+## Local CLI
+
+On 20 December 2026 RG-DEV-CLI passed local component verification on Windows and Ubuntu 24.04 under WSL. [Start with the menu](../README.md#start-here) or review [terminal results, screenshots and the recorded session](../openspec/changes/rg-local-cli/verification.md#live-evidence). The local request validator checks format only. Production interface acceptance, release, merge and archive remain separate.
+
 ## Parallel Phase 0 work
 
 On 20 December 2026 the owner selected the eight visible A choices. [ADR 0015](../docs/adr/0015-phase-zero-qualification.md) extends local engineering. The nine new preparation checks below are verified. All worktree claims are released.

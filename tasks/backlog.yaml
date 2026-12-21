@@ -4129,12 +4129,17 @@
       "completion_evidence": [
         "openspec/changes/rg-local-cli/verification.md"
       ],
-      "status": "in_progress",
+      "status": "verified",
+      "verification_status": "Local CLI component only. Windows and Ubuntu launches, setup isolation, validation, retrieval and private workspace verified. No production acceptance.",
+      "actual_evidence": [
+        "openspec/changes/rg-local-cli/verification.md"
+      ],
       "phase": "evaluation",
       "acceptance_stage": "component",
       "owned_paths": [
         "raggard",
         "raggard.cmd",
+        "raggard.ps1",
         "nexus/",
         "README.md",
         "openspec/changes/rg-local-cli/"
