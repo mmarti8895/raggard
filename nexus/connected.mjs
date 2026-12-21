@@ -103,6 +103,7 @@ async function parse(req) {
 export function createWorkspace(
   path,
   {
+    onClose,
     now = Date.now,
     run = lookup,
     generatorPort,
@@ -155,6 +156,7 @@ export function createWorkspace(
   const citations = new Map();
   const expiry = setTimeout(close, lifetime * 1000).unref();
   function close() {
+    if (closed) return;
     clearTimeout(expiry);
     closed = true;
     citations.clear();
@@ -162,6 +164,7 @@ export function createWorkspace(
     chat?.reset();
     probe?.abort();
     active?.abort();
+    onClose?.();
   }
   function valid() {
     if (closed || now() >= expires || !current()) {
