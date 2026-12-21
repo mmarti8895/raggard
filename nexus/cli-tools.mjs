@@ -44,7 +44,7 @@ export function directory(path) {
   if (!entry) return "absent";
   return entry.isDirectory() ? "present" : "conflict";
 }
-const checkPython = `
+export const checkPython = `
 import sys, tomllib, importlib.metadata as metadata, json
 from pathlib import Path
 root = Path.cwd()
