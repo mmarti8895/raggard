@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { isDeepStrictEqual } from "node:util";
 import { join } from "node:path";
 import { CliError, invalid } from "./cli-core.mjs";
 import {
@@ -36,7 +37,19 @@ async function guide(io) {
 }
 
 function request([command, target, id, ...extra], { source, version, input }) {
-  if (command === "query" && target && !id && source && !version && !input) {
+  if (
+    command === "query" &&
+    target &&
+    id === undefined &&
+    source &&
+    version === undefined &&
+    !input
+  ) {
+    if (
+      source.some((id) => !id.trim()) ||
+      new Set(source).size !== source.length
+    )
+      invalid("Provide unique nonempty source IDs.");
     return { verbs: ["query"], body: { query: target, source_ids: source } };
   }
   if (
@@ -51,7 +64,14 @@ function request([command, target, id, ...extra], { source, version, input }) {
     const fields = Object.create(null);
     for (const pair of input) {
       const separator = pair.indexOf("=");
-      fields[pair.slice(0, separator)] = pair.slice(separator + 1);
+      const key = pair.slice(0, separator);
+      const value = pair.slice(separator + 1);
+      if (separator < 1 || !key.trim() || !value.trim())
+        invalid("Use --input KEY=VALUE with a nonempty name and value.");
+      if (Object.hasOwn(fields, key)) invalid("Duplicate input field.");
+      if (/^(tenant|principal)([-_]?id)?$/i.test(key))
+        invalid("Identity overrides are not allowed.");
+      fields[key] = value;
     }
     return {
       verbs: ["node", "run", "--resource=" + id],
@@ -61,37 +81,78 @@ function request([command, target, id, ...extra], { source, version, input }) {
   invalid("Check the arguments with raggard check --help.");
 }
 
-async function run(
-  { positionals, values, guided },
-  { directory: state = directory, execFile: execute = execFile } = {},
+const unavailable = () =>
+  new CliError(4, "Validator unavailable. Run raggard setup --checks.");
+const script =
+  checkPython + "\nfrom raggard.v1.cli import main\nraise SystemExit(main())";
+
+async function validate(
+  verbs,
+  payload,
+  {
+    directory: state = directory,
+    execFile: execute = execFile,
+    signals = process,
+  },
 ) {
+  if (state(join(root, ".venv")) !== "present") throw unavailable();
+  let child,
+    stopped = false;
+  function stop() {
+    stopped = true;
+    child.kill("SIGKILL");
+  }
+  try {
+    const { error, stdout } = await new Promise((resolve) => {
+      child = execute(
+        pythonAt(root),
+        ["-I", "-B", "-c", script, ...verbs],
+        {
+          cwd: root,
+          env: environment(),
+          timeout: 10000,
+          maxBuffer: 4096,
+          killSignal: "SIGKILL",
+          windowsHide: true,
+        },
+        (error, stdout) => resolve({ error, stdout }),
+      );
+      signals.on("SIGINT", stop);
+      signals.on("SIGTERM", stop);
+      child.stdin.on("error", stop);
+      child.stdin.end(payload);
+    });
+    if (stopped)
+      throw new CliError(4, "Local validation interrupted. Retry the check.");
+    if (error?.killed)
+      throw new CliError(4, "Local validation timed out. Retry the check.");
+    if (error?.code === 2)
+      invalid("Invalid request. Check the fields and try again.");
+    if (error) throw unavailable();
+    return JSON.parse(stdout);
+  } finally {
+    signals.off("SIGINT", stop);
+    signals.off("SIGTERM", stop);
+  }
+}
+
+async function run({ positionals, values, guided }, tools = {}) {
   if (guided && !positionals.length) return;
   const { verbs, body } = request(positionals, values);
-  if (state(join(root, ".venv")) !== "present")
-    throw new CliError(4, "Validator unavailable. Run raggard setup --checks.");
-  const script =
-    checkPython + "\nfrom raggard.v1.cli import main\nraise SystemExit(main())";
-  const data = await new Promise((resolve, reject) => {
-    const child = execute(
-      pythonAt(root),
-      ["-I", "-B", "-c", script, ...verbs],
-      {
-        cwd: root,
-        env: environment(),
-        timeout: 10000,
-        maxBuffer: 4096,
-        killSignal: "SIGKILL",
-        windowsHide: true,
-      },
-      (error, stdout) => {
-        if (error) reject(error);
-        else resolve(stdout);
-      },
-    );
-    child.stdin.on("error", reject);
-    child.stdin.end(JSON.stringify(body));
-  });
-  const result = JSON.parse(data);
+  const payload = JSON.stringify(body);
+  if (Buffer.byteLength(payload) > 65536)
+    invalid("Request exceeds 65,536 UTF-8 bytes.");
+  const result = await validate(verbs, payload, tools);
+  const query = verbs[0] === "query";
+  if (
+    !isDeepStrictEqual(result, {
+      validated: true,
+      operation: query ? "query" : "node_run",
+      method: "POST",
+      path: query ? "/v1/query" : "/v1/nodes/{id}/runs",
+    })
+  )
+    throw unavailable();
   return {
     data: result,
     text:
