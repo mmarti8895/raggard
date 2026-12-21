@@ -1,5 +1,6 @@
 """Phase 0 transport vocabulary. Registration alone never enables execution."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Annotated, Literal, Self
 
@@ -13,7 +14,10 @@ from pydantic import (
 )
 
 from .records import (
+    AS_DICT,
+    READ_ONLY,
     SINGLE_LINE,
+    BudgetOverrides,
     CalculationEvidence,
     Count,
     Digest,
@@ -25,7 +29,6 @@ from .records import (
     NodePin,
     QueryRequest,
     Record,
-    Reductions,
     ResultEnvelope,
     Sources,
     Text,
@@ -37,8 +40,10 @@ MAP_KEYS = {
     "propertyNames": TypeAdapter(Identifier).json_schema(),
 }
 Fields = Annotated[
-    dict[Identifier, Text | Count | bool],
+    Mapping[Identifier, Text | Count | bool],
     Field(max_length=64, json_schema_extra=MAP_KEYS),
+    READ_ONLY,
+    AS_DICT,
 ]
 
 
@@ -77,7 +82,7 @@ class Symbols(Record):
 class NodeInvocation(Record):
     version: Version
     input: Fields
-    budget: Reductions = Field(default_factory=Reductions)
+    budget: BudgetOverrides = Field(default_factory=dict, validate_default=True)
 
 
 class WorkflowInvocation(NodeInvocation):
@@ -129,12 +134,14 @@ class Publication(Artifact):
 
 class Bindings(Record):
     aliases: Annotated[
-        dict[Identifier, Identifier],
+        Mapping[Identifier, Identifier],
         Field(
             min_length=1,
             max_length=32,
             json_schema_extra=MAP_KEYS,
         ),
+        READ_ONLY,
+        AS_DICT,
     ]
 
 
@@ -210,6 +217,12 @@ class EvidenceBatch(Record):
 class Rows(Record):
     calculation: CalculationEvidence
     rows: Annotated[tuple[Fields, ...], Field(max_length=10000)]
+
+    @model_validator(mode="after")
+    def bounded_rows(self) -> Self:
+        if len(self.rows) > self.calculation.row_limit:
+            raise ValueError("Calculation row limit exceeded")
+        return self
 
 
 class Preview(Record):

@@ -47,7 +47,7 @@ def digest(data: bytes) -> str:
     return "sha256:" + sha256(data).hexdigest()
 
 
-def inspect_layer(desc: dict, diff: str, blob: bytes) -> dict:
+def verified_tar(desc: dict, diff: str, blob: bytes) -> bytes:
     if (
         desc["mediaType"] != MEDIA
         or desc["size"] != len(blob)
@@ -58,6 +58,11 @@ def inspect_layer(desc: dict, diff: str, blob: bytes) -> dict:
         raw = stream.read(MAX_RAW + 1)
     if len(raw) > MAX_RAW or digest(raw) != diff:
         raise ValueError("Unexpected expanded layer")
+    return raw
+
+
+def inspect_layer(desc: dict, diff: str, blob: bytes) -> dict:
+    raw = verified_tar(desc, diff, blob)
     row = {
         "digest": desc["digest"],
         "bytes": len(blob),

@@ -6,6 +6,7 @@ import sys
 
 from .interfaces import from_cli
 from .operations import OPERATIONS
+from .records import BudgetLimits
 
 
 def main() -> int:
@@ -21,6 +22,7 @@ def main() -> int:
             resource=args.resource,
             revision=args.expected_revision,
         )
+        request.limits(BudgetLimits())
     except ValueError:
         print("Invalid request", file=sys.stderr)
         return 2

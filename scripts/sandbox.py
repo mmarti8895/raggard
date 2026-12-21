@@ -1,5 +1,6 @@
 """Run Raggard's planning checks under the Windows Codex sandbox."""
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -34,6 +35,20 @@ INPUTS = (
 )
 
 
+def sandbox_command() -> list[str]:
+    for directory in map(Path, os.get_exec_path()):
+        if not directory.is_absolute() or directory.resolve().is_relative_to(ROOT):
+            continue
+        for name, args in (
+            ("codex.exe", ["sandbox"]),
+            ("codex.cmd", ["sandbox", "windows"]),
+        ):
+            launcher = directory / name
+            if launcher.is_file() and not launcher.resolve().is_relative_to(ROOT):
+                return [str(launcher), *args]
+    raise FileNotFoundError("Install Codex on PATH outside the repository")
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="raggard-", dir=ROOT) as directory:
         snapshot = Path(directory)
@@ -44,9 +59,7 @@ def main():
             target.write_bytes((ROOT / name).read_bytes().replace(b"\r\n", b"\n"))
 
         command = [
-            "codex.cmd",
-            "sandbox",
-            "windows",
+            *sandbox_command(),
             "-c",
             "sandbox_mode=read-only",
             "--",

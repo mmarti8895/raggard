@@ -1,6 +1,6 @@
 # Test the disposable evidence database
 
-[RG-DEV-LOCAL, task 1.3](../../../openspec/changes/rg-p0-local/tasks.md) under [ADR 0014](../../adr/0014-phase-zero-tracks.md). This contributes evidence to CORE-017, CORE-019, HUB-018 and FR-04. It tests a derived projection of synthetic evidence. The [integrated journey](../../../openspec/changes/rg-p0-local/journey.md) runs the browser and agent interfaces against this private profile. Ordinary workspaces and agent catalogs remain independent of it.
+[RG-DEV-LOCAL, task 1.3](../../../openspec/changes/archive/2026-12-20-rg-p0-local/tasks.md) under [ADR 0014](../../adr/0014-phase-zero-tracks.md). This contributes evidence to CORE-017, CORE-019, HUB-018 and FR-04. It tests a derived projection of synthetic evidence. The [integrated journey](../../../openspec/changes/archive/2026-12-20-rg-p0-local/journey.md) runs the browser and agent interfaces against this private profile. Ordinary workspaces and agent catalogs remain independent of it.
 
 ## Operator procedure
 

@@ -1,6 +1,18 @@
 # Execution evidence by requirement
 
-[Parallel Phase 0 register](../phase0/execution/parallel-tracks.md) maps local component checks to their original requirements. Production acceptance stays with the original owners. See also the [FR-04, FR-08 and FR-09 mixed-file proof](../../openspec/changes/rg-p0-mixed-retrieval/verification.md).
+## Private qualification follow-up
+
+The [verification matrix](../phase0/VERIFICATION_MATRIX.md) binds CORE-009, CORE-011, CORE-012 and HUB-024 to RG-P0-DEPS 2.4 (archive correspondence), 2.5 (schema image and build-time omission), 3.1 (static exclusion), 3.4 (MCP authorization before output) and 4.2 (two-read PostgreSQL recovery). The installed-wheel runs extend RG-P0-FOUNDATION 1.3 under the [existing requirements](../phase0/execution/parallel-tracks.md). See [open gates by task](../phase0/PRODUCTION_READINESS.md) and [security findings](../phase0/SECURITY_REMEDIATION.md). No requirement, dependency edge, acceptance state or downstream authorization changed.
+
+[Parallel Phase 0 register](../phase0/execution/parallel-tracks.md) maps local component checks to their original requirements. Production acceptance stays with the original owners. See also the [FR-04, FR-08 and FR-09 mixed-file proof](../../openspec/changes/archive/2026-12-20-rg-p0-mixed-retrieval/verification.md).
+
+## December 21 security checks
+
+The [security checkpoint](../phase0/execution/security-checkpoint.md) extends CORE-009, CORE-011, CORE-012 and HUB-024 with exact native build comparisons (2.4), offline image remediation and staging controls (2.5), signed MCP session checks (3.4) and offline checkpoint rollback (4.2). The [foundation evidence](../../openspec/changes/rg-p0-foundation/qualification.md#local-token-and-budget-boundaries) covers 1.3 under the existing foundation mapping. The approved graph and acceptance owners are unchanged.
+
+## December 20 follow-up
+
+The [qualification checkpoint](../phase0/execution/qualification-followup.md) maps each active checkbox to its remaining evidence. CORE-009, CORE-011, CORE-012 and HUB-024 have additional [native](../phase0/execution/native-38/REPORT.md), [image](../phase0/execution/image-inventory/REPORT.md), [tokenizer](../phase0/execution/assets-49a/signatures.md), [MCP](../phase0/execution/mcp-sessions/REPORT.md) and [recovery](../phase0/execution/recovery-multi/CONTENTION.md) results. The [v1 regressions and locked builds](../../openspec/changes/rg-p0-foundation/qualification.md#reviewed-local-build-and-immutability) extend the foundation mapping below. All contribute partial evidence only.
 
 ## ADR 0015 qualification, December 20
 
@@ -9,7 +21,7 @@
 
 ## Local journey and schema checks, December 20
 
-- RG-DEV-LOCAL 1.4 contributes to FR-01 through FR-04, FR-08, FR-09, CW-06 through CW-08 and CORE-017. See the [18-step journey](../../openspec/changes/rg-p0-local/journey.md) for source checks, private database access, original citations, separate grants and live browser evidence.
+- RG-DEV-LOCAL 1.4 contributes to FR-01 through FR-04, FR-08, FR-09, CW-06 through CW-08 and CORE-017. See the [18-step journey](../../openspec/changes/archive/2026-12-20-rg-p0-local/journey.md) for source checks, private database access, original citations, separate grants and live browser evidence.
 - RG-P0-FOUNDATION 1.3 contributes [private schema drift and disclosure checks](../../openspec/changes/rg-p0-foundation/export.md#repeatable-component-tests) for CORE-001, CORE-002, CORE-004, CORE-023, CORE-028, CORE-029 and HUB-001 through HUB-003 and HUB-025. This is partial local evidence only.
 
 ## Dependency evidence 55 through 57, December 20

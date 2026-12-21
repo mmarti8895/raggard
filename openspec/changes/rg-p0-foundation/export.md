@@ -69,6 +69,6 @@ uvx --offline ruff format --check @files
 openspec.cmd validate rg-p0-foundation --strict
 ~~~
 
-All commands exited 0. Python 3.12.10 passed 23 contract tests and the read-only export check. The Windows cache lacked a Python 3.12 rpds-py wheel, so Python 3.13.2 ran the four component tests and 23 contract tests under coverage. All 580 statements and 120 branches across nine files ran. Ruff 0.17.7 and mypy passed. The saved schemas were byte-identical to d4cdac1. The database harness, Nexus, runtime checks and all 13 [live captures](../rg-p0-local/journey.md#live-results) were unchanged, so the prior five journeys and three revocation checks still apply.
+All commands exited 0. Python 3.12.10 passed 23 contract tests and the read-only export check. The Windows cache lacked a Python 3.12 rpds-py wheel, so Python 3.13.2 ran the four component tests and 23 contract tests under coverage. All 580 statements and 120 branches across nine files ran. Ruff 0.17.7 and mypy passed. The saved schemas were byte-identical to d4cdac1. The database harness, Nexus, runtime checks and all 13 [live captures](../archive/2026-12-20-rg-p0-local/journey.md#live-results) were unchanged, so the prior five journeys and three revocation checks still apply.
 
 This verifies private examples only. Field names alone cannot establish type equivalence. Task 1.3 remains open for the other records, public transport parity, accepted build lock and CI.
