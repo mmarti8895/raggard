@@ -150,13 +150,17 @@ function privateGrant(temp, roots, secure, io) {
 const prompts = {
   folder: "Folder path (blank to skip)",
   repo: "Git checkout path (blank to skip)",
+  retrieval: "Search method (lexical, vector or hybrid, blank for lexical)",
+  "model-port": "Local Qwen port (blank to disable generation)",
 };
 export const workspace = {
   name: "workspace",
   title: "Connect a folder or Git project",
   usage:
-    "workspace [--folder PATH] [--repo CHECKOUT]\nChoose at least one source. Requires a private terminal.",
-  options: { folder: "string", repo: "string" },
+    "workspace [--folder PATH] [--repo CHECKOUT] [--retrieval lexical|vector|hybrid] [--model-port PORT]\nChoose at least one source. Requires a private terminal.\nVector and hybrid require prepared embeddings. Set a local port from 1024 to 65535 to offer Qwen in the browser.",
+  options: Object.fromEntries(
+    Object.keys(prompts).map((key) => [key, "string"]),
+  ),
   async guide(io) {
     const args = [];
     for (const [key, label] of Object.entries(prompts)) {
@@ -171,12 +175,31 @@ export const workspace = {
   ) {
     if (!io.interactive)
       invalid("Workspace pairing requires a private terminal.");
+    const { retrieval = "lexical", "model-port": generatorPort } = values;
+    if (!["lexical", "vector", "hybrid"].includes(retrieval))
+      invalid("Choose lexical, vector or hybrid retrieval.");
+    const { generator } = await import("./agents/generator.mjs");
+    try {
+      generator(generatorPort);
+    } catch {
+      invalid("Choose a local model port from 1024 to 65535.");
+    }
     const roots = review(values);
     const identities = roots.map(({ root }) => stat(root));
     for (const { kind, root, commit } of roots)
       io.print(kind + " " + safe(root) + (commit ? " at " + commit : ""));
     io.print(
       "Browser preview reads files. Review before indexing. A private temporary grant will be written outside these roots. Agent permissions stay unchanged.",
+    );
+    io.print(
+      "Search method: " +
+        retrieval +
+        ". " +
+        (generatorPort
+          ? "Select Qwen on 127.0.0.1:" +
+            generatorPort +
+            " in the browser. Review excerpts before pressing Ask."
+          : "Generation is off."),
     );
     if (!(await io.confirm("Start private workspace?"))) return;
     const { createWorkspace } = await import("./connected.mjs");
@@ -200,7 +223,11 @@ export const workspace = {
       release();
     }
     try {
-      const session = createWorkspace(path, { onClose: stop });
+      const session = createWorkspace(path, {
+        onClose: stop,
+        generatorPort,
+        retrieval,
+      });
       server = session.server;
       server.listen(0, "127.0.0.1");
       await once(server, "listening");
@@ -220,7 +247,7 @@ export const workspace = {
       stop();
       throw new CliError(
         4,
-        "Workspace unavailable. Check the approved roots and local tools.",
+        "Workspace unavailable. Check the approved roots and local tools. Vector and hybrid search require the prepared embedding model.",
       );
     }
   },

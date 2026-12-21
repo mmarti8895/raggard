@@ -19,6 +19,7 @@ import { workspace, protect } from "../cli-workspace.mjs";
 import { join } from "node:path";
 import { createWorkspace } from "../connected.mjs";
 import { repository } from "./repository.mjs";
+import { potion } from "../agents/potion.mjs";
 import { main } from "../cli-core.mjs";
 
 function fixture(t) {
@@ -202,11 +203,11 @@ test("reject invalid, redirected or overlapping roots before creating any grant"
 
 test("guided paths stay values, and declining or backing out leaves nothing behind", async (t) => {
   const ctx = launchContext(t);
-  const answers = ["--repo=bad", ""];
+  const answers = ["--repo=bad", "", "", ""];
   assert.deepEqual(await workspace.guide({ ask: () => answers.shift() }), [
     "--folder=--repo=bad",
   ]);
-  const prompts = ["1", ctx.folder, "", "n", "0"];
+  const prompts = ["1", ctx.folder, "", "", "", "n", "0"];
   assert.equal(
     await main([workspace], [], { ...ctx.io, read: () => prompts.shift() }),
     0,
@@ -337,4 +338,99 @@ test("reject a root exchanged while waiting for confirmation", async (t) => {
     { code: 2 },
   );
   assert.deepEqual(readdirSync(ctx.temp), []);
+});
+
+test("keyword sessions ignore inherited model settings", async (t) => {
+  const ctx = launchContext(t);
+  const env = process.env;
+  t.mock.property(process, "env", {
+    ...env,
+    RAGGARD_RETRIEVAL: "hybrid",
+    RAGGARD_LLAMA_PORT: "18181",
+  });
+  const session = await start(t, ctx);
+  const page = await fetch(session.origin, {
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.match(await page.text(), /Keyword search/);
+  assert.equal((await session.pair()).generator, undefined);
+  assert.equal(
+    (await session.post("model", { model: null, version: 1 })).status,
+    400,
+  );
+  await session.post("close");
+  await session.released();
+});
+
+test("workspace rejects unsafe ports and unsupported retrieval before confirmation", async (t) => {
+  const ctx = launchContext(t);
+  const io = { ...ctx.io, read: t.mock.fn() };
+  for (const args of [
+    ["--model-port", "0"],
+    ["--model-port", "65536"],
+    ["--model-port", "18181x"],
+    ["--model-port", "127.0.0.1:18181"],
+    ["--retrieval", "remote"],
+  ]) {
+    assert.equal(
+      await main(
+        [workspace],
+        ["workspace", "--folder", ctx.folder, ...args],
+        io,
+      ),
+      2,
+    );
+  }
+  assert.equal(io.read.mock.callCount(), 0);
+  assert.deepEqual(readdirSync(ctx.temp), []);
+});
+
+test("semantic startup fails closed without prepared models", async (t) => {
+  const ctx = launchContext(t);
+  t.mock.method(potion, "load", () => {
+    throw Error("Unavailable");
+  });
+  for (const retrieval of ["hybrid", "vector"]) {
+    await assert.rejects(
+      workspace.run(
+        { io: ctx.io, values: { folder: ctx.folder, retrieval } },
+        { temp: ctx.temp },
+      ),
+      { code: 4, message: /embedding/i },
+    );
+  }
+  assert.doesNotMatch(ctx.output.join(" "), /pairing code/);
+  assert.deepEqual(readdirSync(ctx.temp), []);
+});
+
+test("explicit retrieval and model port still require Qwen selection", async (t) => {
+  const ctx = launchContext(t);
+  const calls = t.mock.method(potion, "load", () => true);
+  const answers = [ctx.folder, "", "hybrid", "18181"];
+  assert.deepEqual(await workspace.guide({ ask: () => answers.shift() }), [
+    "--folder=" + ctx.folder,
+    "--retrieval=hybrid",
+    "--model-port=18181",
+  ]);
+  const session = await start(t, ctx, {
+    folder: ctx.folder,
+    retrieval: "hybrid",
+    "model-port": "18181",
+  });
+  assert.equal(calls.mock.callCount(), 1);
+  const page = await fetch(session.origin, {
+    signal: AbortSignal.timeout(5000),
+  });
+  assert.match(await page.text(), /Hybrid search/);
+  const { generator } = await session.pair();
+  assert.equal(generator.endpoint, "http://127.0.0.1:18181");
+  assert.equal(generator.id, "qwen2.5-0.5b-instruct-q4_k_m");
+  assert.equal((await session.post("chat/preview")).status, 409);
+  assert.equal(
+    (await session.post("model", { model: generator.id, version: 1 })).status,
+    200,
+  );
+  assert.equal((await session.post("chat/preview")).status, 400);
+  await session.post("close");
+  await session.released();
 });
