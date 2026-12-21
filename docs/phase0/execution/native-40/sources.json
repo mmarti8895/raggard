@@ -1,0 +1,125 @@
+{
+  "cffi": {
+    "repository": "python-cffi/cffi",
+    "tag": "v2.1.1",
+    "revision": "fd33e7700f0ebafe6f30bd5053f13327221b77a2",
+    "commit_verification": "valid",
+    "root_tree": "dc954328517d7d06ee8ecf663ee61c8f7511b4d5",
+    "responses": {
+      "ref": "a407098d0b6a4f81a513e6766c75200c4e9824a9b3acd3dee7f4d73851d686b8",
+      "commit": "587f884dfe4c6bbdafe3f76b1eeba7c8569d373310039462b9e09ee6be42262c",
+      "tree": "d6e7fe2ba7b63ffa86a6255e7850ff9f837b0c24b34e4461134ebef732604a59"
+    },
+    "git_blobs": 225,
+    "sdist_files": 222,
+    "overlap": 213,
+    "sdist_only": [
+      "PKG-INFO",
+      "setup.cfg",
+      "src/cffi.egg-info/PKG-INFO",
+      "src/cffi.egg-info/SOURCES.txt",
+      "src/cffi.egg-info/dependency_links.txt",
+      "src/cffi.egg-info/entry_points.txt",
+      "src/cffi.egg-info/not-zip-safe",
+      "src/cffi.egg-info/requires.txt",
+      "src/cffi.egg-info/top_level.txt"
+    ],
+    "generator": "Generator: setuptools (83.0.0)",
+    "wheel_files": 31,
+    "wheel_only": [
+      "_cffi_backend.cpython-312-x86_64-linux-gnu.so",
+      "cffi-2.1.1.dist-info/RECORD",
+      "cffi-2.1.1.dist-info/WHEEL"
+    ]
+  },
+  "ormsgpack": {
+    "repository": "ormsgpack/ormsgpack",
+    "tag": "1.13.1",
+    "revision": "696df52d0811e5d72355e48518af49092b2120b6",
+    "commit_verification": "unsigned",
+    "root_tree": "c9df4ab69959a674f9e009689f99f94abcb0388d",
+    "responses": {
+      "ref": "0fa430405278a57adc79d325cc84e85d1948e38e24c26f05e45cab63c310ca05",
+      "commit": "6d444ad2dd989f835153d22c0dc005b48485169dd041c3e6b25bc847050e0eb9",
+      "tree": "0f2f306f03d8023836b725666d822ab5de5ad7e5b8dfad0f731e1a377a8b6a33",
+      "cargo": "63094d118d9d07768b7daea602cfdaff0c2efbbdb7de143cf8a98e11d72a404a"
+    },
+    "git_blobs": 180,
+    "sdist_files": 82,
+    "overlap": 81,
+    "sdist_only": [
+      "PKG-INFO"
+    ],
+    "generator": "Generator: maturin (1.16.0)",
+    "wheel_files": 13,
+    "wheel_only": [
+      "ormsgpack-1.13.1.dist-info/RECORD",
+      "ormsgpack-1.13.1.dist-info/WHEEL",
+      "ormsgpack-1.13.1.dist-info/entry_points.txt",
+      "ormsgpack-1.13.1.dist-info/sboms/ormsgpack.cyclonedx.json",
+      "ormsgpack/ormsgpack.cpython-312-x86_64-linux-gnu.so"
+    ],
+    "cargo_blob": "1c79eb4bceefd7be90cd01ba0263be2c8dd45a31"
+  },
+  "orjson": {
+    "repository": "ijl/orjson",
+    "tag": "3.13.0",
+    "revision": "bd00937c5c46ab20eb5d7fe1cfc034b906c4578f",
+    "commit_verification": "unsigned",
+    "root_tree": "48b5e5df86fbfddd828ced45d309069ce985ea46",
+    "responses": {
+      "ref": "68d2a54ad2b2e37330bf2a6266207aaeec40ab76e96c8cbe08ac146a39e48d5a",
+      "commit": "ea3b2498234b251a7f90065ee7c4875e465df8f9bcdbfcf57498236c360f7937",
+      "tree": "eb65bd85b9fc3834bab5a230c45a04fe476df0f858646d8c4fda6ccb75f799c1",
+      "cargo": "60f91b2a18cbb093f2509dad31c9d4713fb395738a9c91278a5e7dbe53f3f2a6"
+    },
+    "git_blobs": 585,
+    "sdist_files": 1285,
+    "overlap": 131,
+    "sdist_only": [
+      ".cargo/config.toml",
+      "PKG-INFO"
+    ],
+    "generator": "Generator: maturin (1.15.0)",
+    "wheel_files": 11,
+    "wheel_only": [
+      "orjson-3.13.0.dist-info/RECORD",
+      "orjson-3.13.0.dist-info/WHEEL",
+      "orjson-3.13.0.dist-info/sboms/orjson.cyclonedx.json",
+      "orjson/orjson.cpython-312-x86_64-linux-gnu.so"
+    ],
+    "cargo_blob": "7707fea954e55044d3970942d8d792047b43e762"
+  },
+  "zstandard": {
+    "repository": "indygreg/python-zstandard",
+    "tag": "0.26.0",
+    "revision": "bcb8355ec313b7c2653a9eb033572d27e33c06a3",
+    "commit_verification": "unsigned",
+    "root_tree": "bb43416b09969842d01fa46e02a39c67a7c64f47",
+    "responses": {
+      "ref": "5dff46cc713f5f167c0b49c2ee44dd9b4cffd3da28bfca3a8ca7449fd919f29b",
+      "commit": "725904aac654c011e0e8a4683f6673a100db62bf43608726e233ab51c4b8d2c4",
+      "tree": "8d8dfe1cc7a1008c40012c0c191be72c7e8c06150f56a6469b15d1a6f3905a92"
+    },
+    "git_blobs": 147,
+    "sdist_files": 104,
+    "overlap": 97,
+    "sdist_only": [
+      "PKG-INFO",
+      "setup.cfg",
+      "zstandard.egg-info/PKG-INFO",
+      "zstandard.egg-info/SOURCES.txt",
+      "zstandard.egg-info/dependency_links.txt",
+      "zstandard.egg-info/requires.txt",
+      "zstandard.egg-info/top_level.txt"
+    ],
+    "generator": "Generator: setuptools (84.2.1)",
+    "wheel_files": 11,
+    "wheel_only": [
+      "zstandard-0.26.0.dist-info/RECORD",
+      "zstandard-0.26.0.dist-info/WHEEL",
+      "zstandard/_cffi.cpython-312-x86_64-linux-gnu.so",
+      "zstandard/backend_c.cpython-312-x86_64-linux-gnu.so"
+    ]
+  }
+}
