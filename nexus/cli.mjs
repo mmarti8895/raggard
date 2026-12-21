@@ -1,6 +1,6 @@
 import { main, terminal } from "./cli-core.mjs";
 import { check } from "./cli-check.mjs";
-import { query } from "./cli-search.mjs";
+import { query, catalog } from "./cli-search.mjs";
 import { workspace } from "./cli-workspace.mjs";
 import { doctor } from "./cli-tools.mjs";
 import { once } from "node:events";
@@ -27,6 +27,7 @@ export const commands = [
   open,
   workspace,
   query,
+  catalog,
   check,
   {
     ...doctor,

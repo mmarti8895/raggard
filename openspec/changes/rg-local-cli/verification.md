@@ -39,3 +39,7 @@ Before the change invalid selection and denied IDs returned 4. Both launchers no
 ## 5.1  Pair private workspaces and close owned resources
 
 The initial close notification test saw zero callbacks. 57 workspace, connected and source tests passed at 100% for changed modules. They cover root swaps, ACLs, grant changes, simulated expiry before and after pairing, interruption, startup failures and bounded drain. Real terminals on both platforms launched folder, Git, both and guided sessions. HTTP rejected incorrect Host or Origin, pairing replay and missing CSRF, returned the entire close response and released the port.
+
+## 4.3  Publish reviewed Git selections
+
+Initial missing export and a trailing directory separator both failed their tests. 12 search and catalog tests now pass at 100% including stale HEAD, interrupted hard-link publication, duplicate destinations, metadata denial, independent older catalogs and refresh with one file reused. Both terminal platforms previewed and saved 19 committed nexus/agents files with --indexed and verified the deadline query against the pin. Both also completed a guided save.
