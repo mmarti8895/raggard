@@ -8,6 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 COMPOSE = HERE / "compose.json"
+REVIEWED_COMPOSE = "3a12702eedab01d7d7de9a5eab55826586ae0acf3f181a17f6d1d16da268b9fc"
 REGISTRY = ROOT / "docs/phase0/execution/distribution/registry"
 IMAGES = {"nexus": "node", "postgres": "pg", "contracts": "py"}
 ASSETS = (
@@ -55,6 +56,12 @@ def stage(destination: Path) -> None:
             "config": manifest["config"]["digest"],
             "layers": [item["digest"] for item in manifest["layers"]],
         }
+
+    if (
+        sha256(files["compose.json"].replace(b"\r\n", b"\n")).hexdigest()
+        != REVIEWED_COMPOSE
+    ):
+        raise ValueError("Compose configuration differs from reviewed profile")
 
     for asset in ASSETS:
         files[f"nexus/{asset}"] = (ROOT / "nexus" / asset).read_bytes()

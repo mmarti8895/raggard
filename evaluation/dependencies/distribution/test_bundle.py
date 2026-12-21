@@ -1,5 +1,7 @@
 import json
+import os
 import runpy
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -90,6 +92,55 @@ class Candidate(unittest.TestCase):
         ):
             bundle.stage(self.stage)
         self.assertFalse(self.stage.exists())
+
+    def test_schema_job_ignores_ambient_modules_and_detects_schema_drift(self):
+        bundle.stage(self.stage)
+        services = json.loads((self.stage / "compose.json").read_bytes())["services"]
+        command = services["contracts"]["command"]
+        self.assertEqual(command[0], "python")
+        cwd = self.stage / "contracts"
+        marker = self.stage / "loaded"
+        (self.stage / "sitecustomize.py").write_text(
+            "from pathlib import Path\nPath('../loaded').touch()\n"
+        )
+
+        def check():
+            return subprocess.run(
+                [sys.executable, *command[1:]],
+                cwd=cwd,
+                check=False,
+                env={**os.environ, "PYTHONPATH": str(self.stage)},
+                capture_output=True,
+                timeout=10,
+            )
+
+        result = check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(marker.exists())
+        self.assertIn("-S", command)
+        (cwd / "docs/contracts/local-query.schema.json").write_bytes(b"{}")
+        result = check()
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b"local-query.schema.json differs", result.stderr)
+
+    def test_rejects_changes_to_runtime_controls_before_writing(self):
+        original = bundle.COMPOSE.read_text()
+        changed = self.stage.parent / "changed.json"
+        for old, new in (
+            ('"none"', '"host"'),
+            ('"1000:1000"', '"0:0"'),
+            ('"read_only": true', '"read_only": false'),
+            ('"never"', '"always"'),
+            ("library/python@", "other/python@"),
+        ):
+            changed.write_text(original.replace(old, new))
+            with (
+                self.subTest(old=old),
+                patch.object(bundle, "COMPOSE", changed),
+                self.assertRaisesRegex(ValueError, "review"),
+            ):
+                bundle.stage(self.stage)
+            self.assertFalse(self.stage.exists())
 
     def test_wrong_platform_never_stages(self):
         with (
