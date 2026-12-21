@@ -1,6 +1,6 @@
 # Two outstanding reads, one publication and a restored withdrawal
 
-RG-P0-DEPS 4.2 after 1.1 and 7.3, CORE-009, CORE-011, CORE-012 and HUB-024. The durable recovery agent ran the revised fixture at `ae3eb8e` from base `8020d3a` under [ADR 0014](../../../adr/0014-phase-zero-tracks.md) and [ADR 0015](../../../adr/0015-phase-zero-qualification.md). Keep 4.2 open for the other selected replacement contracts.
+RG-P0-DEPS 4.2 after 1.1 and 7.3, CORE-009, CORE-011, CORE-012 and HUB-024. The durable recovery agent ran the revised fixture at `dd3967d` from base `8020d3a` under [ADR 0014](../../../adr/0014-phase-zero-tracks.md) and [ADR 0015](../../../adr/0015-phase-zero-qualification.md). Keep 4.2 open for the other selected replacement contracts.
 
 ## What changed
 
@@ -12,7 +12,7 @@ The graph still waits at the original review barrier. Its target executes a fixe
 
 ## Observations
 
-The [retained run](joins.json) began at 14:08:29 UTC on 21 December 2026. A separate fresh run at 14:08:50 matched every deterministic field. Both passed the driver, namespace and index preflights, six guarded stops and the host postflight. PostgreSQL 16.16 ran with fsync, synchronous commit, full-page writes and checksums. Each run had one immediate stop and five clean stops.
+The [retained run](joins.json) began at 14:15:23 UTC on 21 December 2026. A separate fresh run at 14:15:51 matched every deterministic field. Both passed the driver, namespace and index preflights, six guarded stops and the host postflight. PostgreSQL 16.16 ran with fsync, synchronous commit, full-page writes and checksums. Each run had one immediate stop and five clean stops.
 
 | Observation | Alpha spent / reserved / available | Bravo spent / reserved / available |
 |---|---|---|
@@ -28,10 +28,20 @@ The [retained run](joins.json) began at 14:08:29 UTC on 21 December 2026. A sepa
 
 Independent review identified a race between the source seal check and settlement. With the previous SQL, an overlapping writer held a changed checkpoint while settlement returned 1. The live regression failed with `('writer_first', 'completed before release', 1)`. The fixed procedure takes shared table locks on `checkpoints`, `checkpoint_blobs` and `checkpoint_writes` before it computes the seal.
 
-- With the writer first, backend 97 waited on 94. After the change committed, the waiting settlement returned zero and the account stayed at 24 / 11 / 65. The controller restored the synthetic task path and checked the original seal.
-- With settlement first, the controller observed all three granted locks. Backend 99 waited on 94. After settlement rolled back, the writer could change the source. It then rolled back too. The original seal, balance and zero publications were verified again. All six contention cases completed within the existing bounds without a deadlock. The shared table locks also delay unrelated source writers. This price applies to the fixture and needs evaluation before any production design.
+- With the writer first, backend 98 waited on 95. After the change committed, the waiting settlement returned zero and the account stayed at 24 / 11 / 65. The controller restored the synthetic task path and checked the original seal.
+- With settlement first, the controller observed all three granted locks. Backend 100 waited on 95. After settlement rolled back, the writer could change the source. It then rolled back too. The original seal, balance and zero publications were verified again. All six contention cases completed within the existing bounds without a deadlock. The shared table locks also delay unrelated source writers. This price applies to the fixture and needs evaluation before any production design.
 
 The first [replay check](../../../../evaluation/dependencies/recovery/test_joins.py) against historical observations failed on the single-dispatch balances. The first live result exposed a reconstruction error in the test. Its expected child digest omitted the parent SQL integrity assertion. Including that assertion reproduced the executed code. Fault-injection and revision-change tests also initially lacked observation fields. Subsequent live runs collected the required outcomes. The final SQL tests exercise both paths of each procedural decision, including invalid operations, a non-advancing grant revision and a transaction-local refusal of publication.
+
+## Withdrawal and the migration marker
+
+Independent review found that a withdrawn login could still select its checkpoint metadata. PostgreSQL reproduced the failure with `('withdrawn owner could select', 'seal')`. Filtering the entire migration row would have made the source visible again. The inherited source policies hide a graph only while the owner can see its migration marker.
+
+The two-read SQL now grants only the `owner_name` column on `migrated` to the two owner roles. Existing row security limits that column to their own marker. The `current_owner` security-barrier view exposes just the caller's name while reviewer, digest, revision, active status and expiry match. It relies on the fixture administrator's underlying table access and explicitly tests `current_user`. The saved payload and grant rows require this view. There is no new security-definer function. The historical one-read fixture and its results remain unchanged.
+
+The [visibility observations](joins.json) record stage, owner, marker count, source row count, denied metadata column count and visible grant count. At each of seven stages the SCRAM owner saw just its own marker, no rows from any of the three source tables and no source graph. All seven attempted source inserts failed with insufficient privilege. All 42 attempts to read checkpoint, versions, seal, revision or pin directly also failed with insufficient privilege.
+
+Both initially authorized owners could read their own saved row and grant. Bravo's cancellation closed work admission while its separate read grant remained current. Withdrawal, restored withdrawal, expiry and grant supersession each hid the grant, projection and saved row. The synthetic clock advanced to tick 20 for the expiry case, then returned to tick 7 for a positive approval retry before the separate revision test. The reviewer could use the original review function. Direct reads of seven relations and calls to all three functions added by the fixture were denied. These results apply to the pinned lab roles only.
 
 ## Reproduce
 
@@ -88,15 +98,15 @@ if($LASTEXITCODE){throw "OpenSpec"}
 git diff --check
 ```
 
-All 25 recovery tests and 11 adjacent tests passed. The Python replay file covered all 63 statements and four branches. Ruff lint and formatting, mypy, strict change validation and whitespace checks passed. These coverage.py figures cover the Python test file. The PostgreSQL functions and embedded scenario ran in the real lab without a SQL coverage extension.
+All 26 recovery tests and 11 adjacent tests passed. The Python replay file covered all 67 statements and four branches. Ruff lint and formatting, mypy, strict change validation and whitespace checks passed. These coverage.py figures cover the Python test file. The PostgreSQL functions and embedded scenario ran in the real lab without a SQL coverage extension.
 
 | Artifact | SHA-256 over UTF-8 with LF |
 |---|---|
-| joins.sql | e506722cd2308f54327fb6b4d457ff8ad3fba78e97b00eed5084bf9fd69dc161 |
-| JOIN-LAB.md | 37496bcabce369822001347c3713e439b99ca64668b35ea5381d1cc7472855a7 |
-| test_joins.py | 19c8a3793c0dae0e806b9a21d106d1b64ff8db00e9e09bb85443ff0f46c71618 |
-| joins.json | 6866945c6036165ab07d91a0ac0eacdc5b4c7b3836ae9e862ece5b56424cf027 |
-| Executed child | d3a0430e9c6d8a8faf8f6191e8d12f93f46df879f94558a43b2d584f61320b98 |
+| joins.sql | 79ab29d722e62222214043e2c80fb8eb151c125dd093d4f81d0f2e4fbfc23623 |
+| JOIN-LAB.md | c78487b397b6402a4f4025217a5adf6058f0900105d0aedd419cc206848e5f29 |
+| test_joins.py | c27efc0164d3826c32e0c77099f7a2db298ea94ca06e8aede0a403b5813ce13e |
+| joins.json | 3c753fe80c53bb59d1d1db5828a496e12a649c186435e6451e7499034a2f8c2b |
+| Executed child | 43d70b0da190d9846acd98874aa206689ad86d752d904d4d353257ddedd37cb4 |
 
 ## Migration costs and limits
 
