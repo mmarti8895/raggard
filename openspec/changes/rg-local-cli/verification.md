@@ -19,3 +19,7 @@ Red test saw Unknown command. node --test with CLI coverage passed 7 tests at 10
 ## 2.3  Install only on explicit consent
 
 Before setup the redirect test returned Unknown command. Eleven CLI tests pass with 100% lines, branches and functions, including concurrent locks, conflicts, cancellation, timeout, missing child and partial output. Windows ConPTY and Ubuntu PTY ran setup then setup --checks from a different project with npm, UV and virtual environment redirects. Both first installs and both repeats passed on each OS. Compared lock bytes and directory snapshots including mtimes in the unrelated project and reused targets. Zero changes and zero repeat installs. A missing offline tarball in each disposable checkout failed with recovery instructions and released the lock.
+
+## 3.1  Check two candidate requests
+
+After the initial unknown command and exit 2, five validator tests passed. Windows and Linux compared both README examples with the original raggard-contract process and got identical JSON. Both direct and guided checks including separate node fields returned the two POST templates. The validator only receives bounded local request input and prints metadata. The next duplicate-key regression reproduced exit 0 on both platforms and is tracked in 3.2.

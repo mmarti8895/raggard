@@ -1,4 +1,5 @@
 import { main, terminal } from "./cli-core.mjs";
+import { check } from "./cli-check.mjs";
 import { doctor } from "./cli-tools.mjs";
 import { once } from "node:events";
 
@@ -22,6 +23,7 @@ export const open = {
 import { setup, toolsMenu } from "./cli-setup.mjs";
 export const commands = [
   open,
+  check,
   {
     ...doctor,
     title: "Check this computer or set up local tools",
