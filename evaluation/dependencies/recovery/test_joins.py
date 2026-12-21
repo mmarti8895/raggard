@@ -62,6 +62,36 @@ class JoinDrill(unittest.TestCase):
             self.assertNotEqual(holder, peer)
             self.assertEqual(blockers, [holder])
 
+    def test_marker_preserves_source_isolation_without_disclosing_metadata(self):
+        self.assertEqual(self.live["source_inserts_denied"], 7)
+        self.assertEqual(
+            self.live["visibility"],
+            [
+                ["initial", "rg_alpha", 1, 0, 6, 1],
+                ["initial", "rg_bravo", 1, 0, 6, 1],
+                ["withdrawn", "rg_alpha", 1, 0, 6, 0],
+                ["restored", "rg_alpha", 1, 0, 6, 0],
+                ["cancelled", "rg_bravo", 1, 0, 6, 1],
+                ["expired", "rg_bravo", 1, 0, 6, 0],
+                ["superseded", "rg_bravo", 1, 0, 6, 0],
+            ],
+        )
+        self.assertEqual(
+            self.live["reviewer_denied"],
+            [
+                "migrated",
+                "current_owner",
+                "access_state",
+                "saved",
+                "read_slot",
+                "grant_history",
+                "join_balance",
+                "apply_read",
+                "track_grant",
+                "guard_join",
+            ],
+        )
+
     def test_refused_transitions(self):
         self.assertEqual(
             self.live["revision_change"],

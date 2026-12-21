@@ -17,11 +17,46 @@ $scenario = @'
         from time import monotonic
         import shutil
         result["join_sql"]=hashlib.sha256(inputs["joins"].encode()).hexdigest()
-        assert result["join_sql"]=="e506722cd2308f54327fb6b4d457ff8ad3fba78e97b00eed5084bf9fd69dc161"
+        assert result["join_sql"]=="79ab29d722e62222214043e2c80fb8eb151c125dd093d4f81d0f2e4fbfc23623"
         db.execute(inputs["joins"])
         roles=(alpha,bravo)
         pins=dict(zip(roles,[r["sha256"] for r in records],strict=True))
-        result.update(receipts=[],races=[],faults=[])
+        result.update(receipts=[],races=[],faults=[],visibility=[],reviewer_denied=[],source_inserts_denied=0)
+        def denied(conn,statement):
+            try:
+                with conn.transaction(force_rollback=True):
+                    conn.execute(statement)
+            except psycopg.errors.InsufficientPrivilege:
+                return
+            raise AssertionError("Expected insufficient privilege")
+        def visibility(owner,role,stage,allowed):
+            own=[{"owner_name":role}]
+            marker=owner.execute("SELECT owner_name FROM migrated").fetchall()
+            assert marker==own
+            hidden=("seal","checkpoint","pin","revision","source_version","target_version")
+            for column in hidden:
+                denied(owner,psycopg.sql.SQL("SELECT {} FROM migrated").format(psycopg.sql.Identifier(column)))
+            source=owner.execute("""SELECT thread_id FROM checkpoints UNION ALL
+                SELECT thread_id FROM checkpoint_blobs UNION ALL SELECT thread_id FROM checkpoint_writes""").fetchall()
+            assert not source and PostgresSaver(owner).get_tuple(config(role)) is None
+            denied(owner,"""INSERT INTO checkpoint_writes
+                (thread_id,checkpoint_ns,checkpoint_id,task_id,idx,channel,type,blob,task_path)
+                VALUES (current_user,'','test','owner-insert',0,'test','json',convert_to('{}','UTF8'),'')""")
+            result["source_inserts_denied"]+=1
+            rows=owner.execute("SELECT * FROM current_owner").fetchall()
+            assert rows==(own if allowed else [])
+            assert owner.execute("SELECT owner_name FROM saved").fetchall()==rows
+            assert owner.execute("SELECT owner_name FROM access_state").fetchall()==rows
+            result["visibility"].append([stage,role,len(marker),len(source),len(hidden),len(rows)])
+        with login("rg_review") as reviewer:
+            for name in ("migrated","current_owner","access_state","saved","read_slot","grant_history","join_balance"):
+                denied(reviewer,psycopg.sql.SQL("SELECT owner_name FROM {}").format(psycopg.sql.Identifier(name)))
+                result["reviewer_denied"].append(name)
+            denied(reviewer,"SELECT apply_read('rg_alpha','first',1,'','left','reserve',5)")
+            result["reviewer_denied"].append("apply_read")
+            for name in ("track_grant","guard_join"):
+                denied(reviewer,psycopg.sql.SQL("SELECT {}()").format(psycopg.sql.Identifier(name)))
+                result["reviewer_denied"].append(name)
         def read(c,role,branch,op,amount=None,fence=1,pin=None):
             worker={1:"first",2:"recovery"}[fence]
             return scalar(c,"SELECT apply_read(%s,%s,%s,%s,%s,%s,%s)",
@@ -74,8 +109,7 @@ $scenario = @'
                 result["races"].append([mode,first,second,publications(c),holder,waiter,blocked])
         for role in roles:
             with login(role) as owner:
-                assert owner.execute("SELECT owner_name FROM saved").fetchall()==[{"owner_name":role}]
-                assert PostgresSaver(owner).get_tuple(config(role)) is None
+                visibility(owner,role,"initial",True)
                 assert owner.execute("SELECT row_security_active('read_slot') AND row_security_active('grant_history') AS ok").fetchone()["ok"]
                 for table in ("read_slot","grant_history","join_balance"):
                     assert not owner.execute("SELECT has_table_privilege(%s,'SELECT') AS ok",(table,)).fetchone()["ok"]
@@ -239,6 +273,7 @@ with server("fast",run.root/"withdraw.log"),connect() as db:
     assert approve(alpha) is None
     with login(alpha) as owner:
         assert not owner.execute("SELECT * FROM saved").fetchall()
+        visibility(owner,alpha,"withdrawn",False)
 assert not (run.root/"post_backup").exists()
 run.data.rename(run.root/"post_backup")
 result["restored_bytes"]=clone(backup,run.data)
@@ -273,14 +308,20 @@ with server("fast",run.root/"reopen.log"),connect() as db:
     result["restored_reads"]=[]
     for role in roles:
         with login(role) as owner:
+            visibility(owner,role,"restored" if role==alpha else "cancelled",role==bravo)
             rows=owner.execute("SELECT owner_name,digest FROM saved").fetchall()
             assert rows==([] if role==alpha else [{"owner_name":bravo,"digest":pins[bravo]}])
             result["restored_reads"].append([r["owner_name"] for r in rows])
+    db.execute("UPDATE fixture_clock SET tick=20")
+    with login(bravo) as owner:
+        visibility(owner,bravo,"expired",False)
+    db.execute("UPDATE fixture_clock SET tick=7")
     assert approve(bravo)==result["receipts"][1]
     revision,pin=db.execute("""UPDATE access_state SET revision=2 WHERE owner_name=%s
         RETURNING revision,expected_digest""",(bravo,)).fetchone()
     assert pin==pins[bravo]
     with login("rg_review") as reviewer,login(bravo) as owner:
+        visibility(owner,bravo,"superseded",False)
         approval=reviewer.execute("SELECT review(%s,'case',%s,%s,'approve') AS id",
             (bravo,pin,revision)).fetchone()["id"]
         rows=owner.execute("SELECT owner_name FROM saved").fetchall()

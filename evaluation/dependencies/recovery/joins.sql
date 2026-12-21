@@ -1,4 +1,22 @@
 -- Disposable controller extension for two required read branches per saved root.
+-- Source RLS needs the migration marker even when the target becomes unreadable.
+REVOKE SELECT ON migrated FROM rg_alpha, rg_bravo;
+GRANT SELECT (owner_name) ON migrated TO rg_alpha, rg_bravo;
+
+CREATE VIEW current_owner WITH (security_barrier = true) AS
+SELECT m.owner_name
+FROM migrated m JOIN access_state a USING (owner_name, revision) CROSS JOIN fixture_clock f
+WHERE m.owner_name = current_user AND a.active AND a.expected_digest = m.pin
+  AND a.reviewer = 'rg_review' AND f.tick < a.expires;
+GRANT SELECT ON current_owner TO rg_alpha, rg_bravo;
+
+CREATE POLICY current_grant ON access_state AS RESTRICTIVE FOR SELECT USING (
+    EXISTS (SELECT FROM current_owner c WHERE c.owner_name = access_state.owner_name)
+);
+ALTER POLICY current_transfer ON saved USING (
+    EXISTS (SELECT FROM current_owner c WHERE c.owner_name = saved.owner_name)
+);
+
 CREATE TABLE grant_history (
     seq bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     owner_name text NOT NULL REFERENCES access_state,

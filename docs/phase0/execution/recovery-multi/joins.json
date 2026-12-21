@@ -13,7 +13,7 @@
     "rg_alpha",
     "rg_bravo"
   ],
-  "child_sha256": "d3a0430e9c6d8a8faf8f6191e8d12f93f46df879f94558a43b2d584f61320b98",
+  "child_sha256": "43d70b0da190d9846acd98874aa206689ad86d752d904d4d353257ddedd37cb4",
   "cleanup": [
     true,
     true,
@@ -135,7 +135,7 @@
       2
     ]
   ],
-  "join_sql": "e506722cd2308f54327fb6b4d457ff8ad3fba78e97b00eed5084bf9fd69dc161",
+  "join_sql": "79ab29d722e62222214043e2c80fb8eb151c125dd093d4f81d0f2e4fbfc23623",
   "journal": [
     [
       "rg_alpha",
@@ -165,10 +165,10 @@
   "pids": [
     36,
     63,
-    86,
-    109,
-    126,
-    142
+    87,
+    110,
+    127,
+    143
   ],
   "preflights": [
     "driver-pre",
@@ -194,7 +194,7 @@
       0,
       0,
       71,
-      79,
+      80,
       [
         71
       ]
@@ -204,10 +204,10 @@
       1,
       0,
       0,
-      94,
-      97,
+      95,
+      98,
       [
-        94
+        95
       ]
     ],
     [
@@ -215,10 +215,10 @@
       1,
       1,
       0,
-      94,
-      99,
+      95,
+      100,
       [
-        94
+        95
       ]
     ],
     [
@@ -226,10 +226,10 @@
       1,
       1,
       0,
-      94,
-      101,
+      95,
+      102,
       [
-        94
+        95
       ]
     ],
     [
@@ -237,10 +237,10 @@
       1,
       0,
       1,
-      94,
-      103,
+      95,
+      104,
       [
-        94
+        95
       ]
     ],
     [
@@ -248,10 +248,10 @@
       null,
       "blocked",
       1,
-      117,
       118,
+      119,
       [
-        117
+        118
       ]
     ]
   ],
@@ -266,6 +266,18 @@
     [
       "rg_bravo"
     ]
+  ],
+  "reviewer_denied": [
+    "migrated",
+    "current_owner",
+    "access_state",
+    "saved",
+    "read_slot",
+    "grant_history",
+    "join_balance",
+    "apply_read",
+    "track_grant",
+    "guard_join"
   ],
   "revision_change": {
     "approval": null,
@@ -342,6 +354,7 @@
       null
     ]
   ],
+  "source_inserts_denied": 7,
   "source_locks": [
     "checkpoint_blobs",
     "checkpoint_writes",
@@ -352,7 +365,7 @@
     "169f168c7157c6f0a38b1ab700ed18df372e3ac4ea79017a2a0e975cedcfd59a"
   ],
   "sql_sha256": "c9bcac3241937d7242fa99be17773a84b65d77f0efc99d76f40b489f6f2e9db7",
-  "started": "2026-12-21T14:08:29.771024+00:00",
+  "started": "2026-12-21T14:15:23.581302+00:00",
   "stop_modes": [
     "fast",
     "immediate",
@@ -369,6 +382,64 @@
     [
       "langgraph/1.2.25",
       "lightweight/1"
+    ]
+  ],
+  "visibility": [
+    [
+      "initial",
+      "rg_alpha",
+      1,
+      0,
+      6,
+      1
+    ],
+    [
+      "initial",
+      "rg_bravo",
+      1,
+      0,
+      6,
+      1
+    ],
+    [
+      "withdrawn",
+      "rg_alpha",
+      1,
+      0,
+      6,
+      0
+    ],
+    [
+      "restored",
+      "rg_alpha",
+      1,
+      0,
+      6,
+      0
+    ],
+    [
+      "cancelled",
+      "rg_bravo",
+      1,
+      0,
+      6,
+      1
+    ],
+    [
+      "expired",
+      "rg_bravo",
+      1,
+      0,
+      6,
+      0
+    ],
+    [
+      "superseded",
+      "rg_bravo",
+      1,
+      0,
+      6,
+      0
     ]
   ]
 }
