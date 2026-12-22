@@ -225,7 +225,7 @@ This preview is offline. It uses examples and makes no connection. The agent nee
 
 #### Try the independent Python example offline
 
-[stdio_query.py](examples/stdio_query.py) is a standalone example for Python 3.10+ and the MCP Python SDK 2.3.0 interface. It does not use Hermes, the Python HTTP adapter or a model. The [independent SDK example](../openspec/changes/rg-eval-hermes-stdio/evidence/2.2/verification.md) passed on Windows and WSL Ubuntu. Hermes discovery and conversations remain unverified.
+[stdio_query.py](examples/stdio_query.py) is a standalone example for Python 3.10+ and the MCP Python SDK 2.3.0 interface. It does not use Hermes, the Python HTTP adapter or a model. The [independent SDK example](../openspec/changes/rg-eval-hermes-stdio/evidence/2.2/verification.md) passed on Windows and WSL Ubuntu. Hermes 1.0.8 registered `mcp__raggard__context_query` on native Windows and WSL Ubuntu. Model conversations remain unverified.
 
 Run these checks from the repository root without site packages. The first exercises simulated responses. The second shows the usage message on stderr and exits 2 without starting a server. On Linux use `python3` in place of `python`.
 
@@ -247,7 +247,7 @@ The example accepts one read-only repository tool and checks its text and struct
 
 ### Check the Hermes discovery prerequisites
 
-Run `python -I -B -m unittest discover -s nexus/tests -p test_hermes_discovery.py` from the repository root. This offline check exercises refusal before launch. It cannot establish host isolation. A registration shown by `hermes mcp list` only confirms configuration. See the [isolated discovery procedure and current blockers](../openspec/changes/rg-eval-hermes-stdio/evidence/3.1/verification.md) before attempting a connection. Never test against an ordinary profile.
+Run `python -I -B -m unittest discover -s nexus/tests -p test_hermes_discovery.py` from the repository root. This offline check exercises refusal before launch. It cannot establish host isolation. A registration shown by `hermes mcp list` only confirms configuration. See the [isolated discovery procedure](../openspec/changes/rg-eval-hermes-stdio/evidence/3.1/verification.md) and [current host results](../openspec/changes/rg-eval-hermes-stdio/evidence/3.1/windows/verification.md) before attempting a connection. Never test against an ordinary profile.
 
 ### Test interrupted reads with disposable grants
 

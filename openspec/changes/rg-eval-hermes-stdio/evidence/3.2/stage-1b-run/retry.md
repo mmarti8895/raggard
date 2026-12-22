@@ -1,0 +1,7 @@
+# One replacement W1 Sandbox
+
+The first desktop management call exceeded startup and blocked cleanup. The supervisor detected an owned guest after the limit and stopped that exact ID externally. The only retry grant covers one replacement with the [same commands](commands.md) and limits. No further attempt. No new guest inputs or operations.
+
+Correct the Windows host invocation. Do not capture the desktop or exec output pipes. Use the new windows_isolation.py desktop and guarded_inventory functions. Independently verify only the fresh GUID exists in the returned inventory before the guard starts. The guard starts a timer with the remainder of the 20 s startup deadline. It stops only the tracked guest, even if the foreground command stalls. Use the original deadline for startup and the earlier of startup or 10 s for the request. Require the single report to appear. Use no automatic retries. Time cleanup from the earlier of inventory exit and startup expiry. In the enclosing finally check list, dispose any remaining owned ID and verify absence within the same 5 s cleanup window. Check staging identities, read only after disposal, remove only known files and verify absence.
+
+The trusted Windows CLI inputs are fixed apart from the unique run identifier, directory paths and challenge. Any guest error, missing or rejected report, missing token rights or unexplained WFP rule blocks role creation. A passing screen alone cannot authorize a mutation helper.

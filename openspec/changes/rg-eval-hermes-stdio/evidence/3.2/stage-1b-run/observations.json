@@ -1,0 +1,68 @@
+{
+  "scope": "rg-eval-hermes-stdio/3.2/stage-1b",
+  "preflight_command_sheet_sha256": "f37673a9ca1ebddb5ed1ba228ceb2d39809c7a8d21ab390df5d67d55fd38ccd5",
+  "execution_order": [
+    "L1",
+    "W1",
+    "W1-retry"
+  ],
+  "L1": {
+    "exit": 0,
+    "outer_seconds": 3.656,
+    "own_v2_visible": true,
+    "outer_cgroup_procs_writable": true,
+    "outer_seccomp_errno_available": true,
+    "inventory": {
+      "kernel": "6.6.87.2-microsoft-standard-WSL2",
+      "machine": "x86_64",
+      "landlock": 3,
+      "seccomp": 0,
+      "lsm": "unknown",
+      "cgroup_v2": true,
+      "delegation": "unknown",
+      "tools": [],
+      "binding": false,
+      "pid": 1,
+      "new_namespaces": 4,
+      "capabilities": 0,
+      "no_new_privs": 1,
+      "lo_only_idle": true,
+      "tcp_entries": 0
+    },
+    "unshare_reaped": true,
+    "parent_namespace_fds": 0,
+    "distro_final": "Stopped"
+  },
+  "W1": {
+    "client": "0.8.114.0",
+    "guest_command_sha256": "eaea9f6f5692321f8d1f70db35aeae2b298773d28444bb0e91a793fe248d4fa0",
+    "attempts": [
+      {
+        "config_sha256": "a61bad2ec388e279bff190e804aaf01b84f75575be004d2668354e557f143973",
+        "owned_at_seconds": 1.86,
+        "desktop_timeout_seconds": 18.14,
+        "startup": "FAIL",
+        "cleanup": "FAIL",
+        "manual_owned_stop": true,
+        "staging_absent": true,
+        "inventory": null
+      },
+      {
+        "config_sha256": "b94bb1372038b5d3fbaf187b8ba04edfbf1b1f7e5ff446d5b6530e0a464aad09",
+        "owned_at_seconds": 1.594,
+        "desktop_command_return_at_seconds": 2.141,
+        "existing_login_exit": 2147943712,
+        "hresult": "0x80070520",
+        "startup": "FAIL",
+        "guest_absent_after_seconds": 1.515,
+        "staging_absent": true,
+        "cleanup": "PASS",
+        "inventory": null
+      }
+    ],
+    "final_sandbox_count": 0,
+    "role_creation_attempts": 0,
+    "filter_mutations": 0
+  },
+  "endpoint_trials": 0
+}
