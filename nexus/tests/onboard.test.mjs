@@ -231,3 +231,29 @@ test("command reports preview JSON and a safe error on failure", async (t) => {
     /private text|nexus onboarding-/,
   );
 });
+
+test("indexed Git accepts the complete 999, 1000 and 1001 passage blobs", (t) => {
+  const { args, stage, commit, out } = fixture(t);
+  for (const n of [999, 1000, 1001]) {
+    stage("src/" + n + ".md", "Résumé.\r\n".repeat(n - 1) + "Finalmarker.");
+  }
+  const pin = commit("short");
+  const preview = onboard([
+    ...args,
+    "--indexed",
+    "--commit",
+    pin.commit,
+    "--output",
+    out,
+  ]);
+  const snapshot = JSON.parse(readFileSync(out + ".keywords", "utf8"));
+  assert.equal(snapshot.version, 1);
+  for (const n of [999, 1000, 1001]) {
+    const { id } = preview.sources.find((s) => s.path === "src/" + n + ".md");
+    const offsets = Object.keys(snapshot.records[id].counts).map(Number);
+    assert.deepEqual(
+      offsets,
+      Array.from({ length: n }, (_, i) => i * "Résumé.\r\n".length),
+    );
+  }
+});

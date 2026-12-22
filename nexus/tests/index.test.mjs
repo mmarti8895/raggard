@@ -6,6 +6,7 @@ import {
   writeFileSync,
   rmSync,
   readdirSync,
+  renameSync,
   existsSync,
 } from "node:fs";
 import childProcess from "node:child_process";
@@ -658,4 +659,162 @@ test("unusable previous snapshots cannot grant access or overwrite existing file
     "grant.json",
     "grant.json.keywords",
   ]);
+});
+
+test("section ranking verifies both sides, repeated offsets, late evidence and valid misses", (t) => {
+  const { stage, write, commit, out, git } = fixture(t);
+  const pre = "🏵 Résumé.\r\n".repeat(330);
+  const text =
+    pre +
+    "Beforemarker.\r\n## Overview\r\n" +
+    "Same.\r\n".repeat(668) +
+    "Finalmarker.";
+  stage("src/guide.md", text);
+  const pin = commit("Other.");
+  write(pin);
+  const { query } = openCatalog(out);
+  const blob = Buffer.from(
+    git(["cat-file", "blob", pin.commit + ":src/guide.md"]),
+  );
+  for (const [term, line] of [
+    ["Beforemarker", 331],
+    ["Overview", 332],
+    ["Finalmarker", 1001],
+  ]) {
+    const result = query({ scope: "repository", query: term });
+    assert.equal(result.status, "complete");
+    const [hit] = result.evidence;
+    assert.equal(hit.line, line);
+    assert.equal(hit.git.commit, pin.commit);
+    assert.equal(hit.source_sha256, digest(text));
+    assert.equal(hit.start_byte, blob.indexOf(hit.text));
+    assert.equal(
+      blob.subarray(hit.start_byte, hit.end_byte).toString(),
+      hit.text,
+    );
+    assert.deepEqual(
+      query({ scope: "repository", mode: "hybrid", query: term }).evidence,
+      result.evidence,
+    );
+  }
+  const miss = query({ scope: "repository", query: "absentkeyword" });
+  assert.equal(miss.status, "insufficient_evidence");
+  assert.deepEqual(miss.evidence, []);
+  assert.deepEqual(miss.claims, []);
+});
+test("section ranking keeps global ties and refills duplicate passages beyond three sections", (t) => {
+  const { stage, write, commit, out } = fixture(t);
+  stage("src/a.md", "## Orchid pink.\n".repeat(998) + "## Orchid gold.\n");
+  write(commit("## Orchid blue.\n## Orchid red."));
+  const hits = openCatalog(out).query(repositoryRequest).evidence;
+  assert.deepEqual(
+    hits.map((e) => e.text),
+    ["## Orchid pink.", "## Orchid gold.", "## Orchid blue."],
+  );
+});
+
+test("combined offset ceiling applies to preview, publish, reuse and supplied indexes", (t) => {
+  const { dir, stage, write, commit, out, args } = fixture(t);
+  stage("src/a.md", "a\n".repeat(50000));
+  stage("src/b.md", "a\n".repeat(50000));
+  const allowed = commit("a\n".repeat(27999) + "Finalmarker.");
+  const preview = onboard(args);
+  assert.deepEqual(write(allowed), preview);
+  assert.equal(
+    openCatalog(out).query({ scope: "repository", query: "Finalmarker" })
+      .evidence[0].line,
+    28000,
+  );
+  const extra = commit("a\n".repeat(28000) + "Finalmarker.");
+  const next = join(dir, "next.json");
+  assert.throws(() => onboard(args), /128,000/);
+  assert.throws(() => write(extra, next, "--reuse", out), /128,000/);
+  assert.ok(!existsSync(next) && !existsSync(next + ".keywords"));
+  const grant = json(out);
+  const snapshot = json(out + ".keywords");
+  Object.values(snapshot.records).find(
+    (r) => r.path === allowed.path,
+  ).counts[70000] = [];
+  const bytes = encodeSnapshot(snapshot);
+  writeFileSync(out + ".keywords", bytes);
+  writeFileSync(out, JSON.stringify({ ...grant, keywordIndex: digest(bytes) }));
+  assert.throws(() => openCatalog(out).query(repositoryRequest), {
+    status: 404,
+  });
+});
+
+test("stop opening blobs at the first aggregate overrun", (t) => {
+  const { args, stage, commit } = fixture(t);
+  stage("src/a.md", "a\n".repeat(50000));
+  stage("src/b.md", "b\n".repeat(50000));
+  stage("src/c.md", "c\n".repeat(28001));
+  commit("Must not load.");
+  let opened = 0;
+  const run = childProcess.execFileSync;
+  t.mock.method(childProcess, "execFileSync", (cmd, argv, opts) => {
+    if (argv.includes("blob")) opened++;
+    return run(cmd, argv, opts);
+  });
+  assert.throws(() => onboard(args), /128,000/);
+  assert.equal(opened, 3);
+});
+
+test("section cancellation stops between groups and a fresh retry preserves the snapshot", (t) => {
+  const { dir, args, out, commit, write } = fixture(t);
+  const pin = commit("orchid.\n".repeat(1000) + "Finalmarker.");
+  const controller = new AbortController();
+  const signal = controller.signal;
+  let checkpoints = 0;
+  const check = signal.throwIfAborted.bind(signal);
+  t.mock.method(signal, "throwIfAborted", () => {
+    if (++checkpoints === 2) controller.abort();
+    check();
+  });
+  assert.throws(
+    () =>
+      onboard([...args, "--commit", pin.commit, "--output", out], { signal }),
+    { name: "AbortError" },
+  );
+  assert.ok(!existsSync(out) && !existsSync(out + ".keywords"));
+  write(pin);
+  const clean = join(dir, "second.json");
+  write(pin, clean);
+  assert.deepEqual(
+    readFileSync(clean + ".keywords"),
+    readFileSync(out + ".keywords"),
+  );
+  assert.equal(
+    openCatalog(out).query({ query: "Finalmarker", scope: "repository" })
+      .evidence[0].line,
+    1001,
+  );
+});
+test("long refresh preserves clean equivalence and never restores a withdrawn grant", (t) => {
+  const { stage, write, commit, git, dir, out } = fixture(t);
+  stage("src/keep.md", "Same.\n".repeat(1001));
+  stage("src/removed.md", "gone");
+  stage("src/excluded.md", "ignored");
+  write(commit("old."));
+  const old = openCatalog(out);
+  const revoked = join(dir, "withdrawn.json");
+
+  renameSync(out, revoked);
+  renameSync(out + ".keywords", revoked + ".keywords");
+  git(["update-index", "--force-remove", "src/removed.md"]);
+  const next = commit("new.\n".repeat(1000) + "Orchid.");
+  const fresh = join(dir, "fresh.json");
+  const clean = join(dir, "clean.json");
+  const exclude = ["--exclude", "src/excluded.md"];
+  const preview = write(next, fresh, ...exclude, "--reuse", revoked);
+  assert.deepEqual(preview.index, { built: 1, reused: 1, removed: 2 });
+  write(next, clean, ...exclude);
+  assert.deepEqual(
+    readFileSync(clean + ".keywords"),
+    readFileSync(fresh + ".keywords"),
+  );
+  assert.throws(() => old.query(repositoryRequest), { status: 404 });
+  assert.equal(
+    openCatalog(fresh).query(repositoryRequest).evidence[0].line,
+    1001,
+  );
 });

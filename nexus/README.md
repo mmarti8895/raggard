@@ -329,6 +329,22 @@ Start MCP with `node nexus/stdio.mjs $catalog`. For HTTP and Python use the same
 - Git discovery and validation share a 15-second budget. Each Git command has a three-second and 400,000-byte output cap. Select 1–20 files fitting a 16 KiB catalog. Each must be nonblank UTF-8 without NUL bytes and fit the engine's individual limits. A query must also fit the combined 100,000-character and 1,000-passage lexical limits. Narrow the scope if validation fails.
 - The output directory must already exist and support hard links. The command links the completed file into place and refuses to replace an existing path. It never activates a catalog. Use a separate process per scope and restart to change grants.
 
+### Search a long guide
+
+For a committed file with more than 1,000 passages, preview with `catalog --indexed` and search with `query --repository`. A passage can be a sentence or a line. The lexical index splits at Markdown-style headings and at most every 333 passages. A hit still points to the original file, commit, line and UTF-8 byte range. The end byte is exclusive.
+
+Run these commands from the project root using an approved local Git checkout. Substitute the two paths, a word in the selected files and the full commit from the preview. Review all selected paths before saving. The destination must be new and in a private directory.
+
+~~~powershell
+.\raggard.cmd catalog --repo "C:\Guide lab" --include docs --indexed --json
+.\raggard.cmd catalog --repo "C:\Guide lab" --include docs --indexed --commit "<full commit>" --output "C:\Private lab\guide.json" --json
+.\raggard.cmd query Finalmarker --catalog "C:\Private lab\guide.json" --repository --json
+~~~
+
+The human preview counts sections in newly indexed files and reports reused files separately. Reused counts retain their original file offsets. The JSON summary still reports `built`, `reused` and `removed`. If coverage is incomplete, narrow the selection with `--include` or `--exclude`, then preview again. Cancelling before confirmation writes nothing. A failed refresh never authorizes a replacement.
+
+The lexical limit is 128,000 passages per indexed catalog including reused records. Each file must still fit 100,000 UTF-16 units, and all other byte and time limits apply. Ordinary catalogs, explicit source-ID requests and semantic indexing retain their existing limits. For a repeatable synthetic example see the [local verification guide](../openspec/changes/rg-eval-section-index/verification.md).
+
 ### Refresh and revocation
 
 Follow the [indexed Git walkthrough](../README.md#index-a-larger-git-project) for a complete first run. Add `--indexed` to both preview and write to explicitly allow storing keyword counts for approved Git files. The default onboarding limits above still apply without that flag.
@@ -366,7 +382,7 @@ The keyword ranker compares all approved passages together. Repeated terms and t
 
 - Send `query` and `scope` for keywords. Optionally add `mode: "hybrid"`. Underscores separate keywords. For exact syntax or code navigation omit `scope` and `mode` and provide `source_ids`. Missing selectors, mixed modes and unsupported requests return 422.
 - Missing or stale index coverage and withdrawn files block the whole repository search with 404. Rebuild from an approved commit and restart. The server loads the index at startup. To revoke access, withdraw the active catalog.
-- The four-second budget includes Git checks. The winning files together must fit 100,000 characters and 1,000 passages. If a selection exceeds those limits, narrow the catalog or choose specific files.
+- The four-second budget includes Git checks. Winning files must fit 100,000 UTF-16 units combined. Repository search verifies up to 1,000 ranked candidates and returns at most three distinct excerpts. Narrow the selection if the combined sources exceed the limit.
 
 ### Local hybrid search
 

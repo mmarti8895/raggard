@@ -11,11 +11,18 @@ import {
   repositoryKeywords,
   keywordCounts,
   passages,
+  validateDocuments,
 } from "../engine.mjs";
 import { openGitFile, verifyGitIndex } from "./git.mjs";
 import { read, readSnapshot, indexedLimits, digest } from "./keywords.mjs";
 import { navigate, roles } from "./navigation.mjs";
-import { encoder, indexFile, rankedFiles } from "./sections.mjs";
+import {
+  sourceSections,
+  sectionSize,
+  encoder,
+  indexFile,
+  rankedFiles,
+} from "./sections.mjs";
 import { openVectors } from "./vectors.mjs";
 
 export const catalogBytes = 16384;
@@ -121,18 +128,53 @@ export function selection(body, indexed, semantic) {
   return { ids, navigation };
 }
 
+function rankSections(catalog, index, keywords) {
+  const groups = new Map();
+  const names = [];
+  for (const name of catalog.keys()) {
+    const { counts } = index.get(name);
+    const offsets = Object.keys(counts);
+    for (let i = 0; i < offsets.length; i += sectionSize) {
+      groups.set(names.length, {
+        counts: Object.fromEntries(
+          offsets
+            .slice(i, i + sectionSize)
+            .map((start) => [start, counts[start]]),
+        ),
+      });
+      names.push(name);
+    }
+  }
+  return rankRepository(
+    groups.keys(),
+    groups,
+    keywords,
+    undefined,
+    limits.sentences,
+  ).map((row) => ({ ...row, name: names[row.name] }));
+}
+
 function verifiedPassages(matches, sources, counts, load) {
   const evidence = [];
   const seen = new Set();
-  let rows;
+  const rows = new Map();
   for (const match of matches) {
     const { name, start } = match;
     if (!sources.has(name)) {
       if (sources.size === defaultAnswers) continue;
       load(name);
-      rows = passages([...sources.values()], limits.documents);
+      validateDocuments([...sources.values()]);
+      const wanted = new Set(
+        matches.filter((m) => m.name === name).map((m) => m.start),
+      );
+      const selected = new Map();
+      for (const part of sourceSections(name, sources.get(name).text)) {
+        for (const row of part)
+          if (wanted.has(row.start)) selected.set(row.start, row);
+      }
+      rows.set(name, selected);
     }
-    const row = rows.find((r) => r.name === name && r.start === start);
+    const row = rows.get(name).get(start);
     if (
       !row ||
       !isDeepStrictEqual(keywordCounts(row.text), counts.get(name)[start])
@@ -266,13 +308,15 @@ export function openCatalog(path, { semantic = false } = {}) {
             fuse = undefined;
           }
         }
-        matches = rankRepository(
-          catalog.keys(),
-          index,
-          keywords,
-          fuse,
-          limits.sentences,
-        );
+        matches = !fuse
+          ? rankSections(catalog, index, keywords)
+          : rankRepository(
+              catalog.keys(),
+              index,
+              keywords,
+              fuse,
+              limits.sentences,
+            );
       } else ids.forEach(load);
     } catch {
       throw unavailable();

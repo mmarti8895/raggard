@@ -651,3 +651,73 @@ test("catalog publication stops before writing when private staging fails", asyn
   assert.deepEqual(staged, []);
   assert.deepEqual(readdirSync(dir), ["checkout"]);
 });
+
+test("section preview explains coverage and refuses oversized Git units without leaking contents", async (t) => {
+  const { dir, file } = fixture(t);
+  const repo = repository(dir);
+  const pin = repo.commit("x\n".repeat(1000) + "Topsecret.\n");
+  const args = [
+    "catalog",
+    "--repo",
+    repo.root,
+    "--include",
+    "src",
+    "--indexed",
+  ];
+  const ordinary = await cli(args.slice(0, -1));
+  assert.match(ordinary.error, /1,000 passages.*--indexed/);
+  const preview = await cli(args);
+  assert.match(preview.out, /4 sections indexed.*0 failed/);
+  const machine = await cli([...args, "--json"]);
+  assert.deepEqual(JSON.parse(machine.out), onboard(args.slice(1)));
+  assert.deepEqual(JSON.parse(machine.out).index, {
+    built: 1,
+    reused: 0,
+    removed: 0,
+  });
+  assert.equal((await cli(args, ["no"])).code, 0);
+  assert.ok(!existsSync(file));
+  const saved = await cli([...args, "--commit", pin.commit, "--output", file]);
+  assert.match(saved.out, /4 sections indexed/);
+  assert.match(
+    (await cli([...args, "--reuse", file])).out,
+    /reused 1[^]*Complete coverage.*0 sections indexed.*0 failed/,
+  );
+  repo.commit("x".repeat(100000));
+  assert.match(
+    (await cli(args)).out,
+    /1 section indexed in newly built files, 0 failed/,
+  );
+  repo.commit("Topsecret" + "z".repeat(100000));
+  const bad = await cli([...args, "--json"]);
+  assert.notEqual(bad.code, 0);
+  assert.equal(bad.out, "");
+  assert.match(bad.error, /incomplete.*100,000 UTF-16 units.*--exclude/i);
+  assert.doesNotMatch(bad.error, /Topsecret|sample file/);
+});
+
+test("oversized aggregate explains incomplete coverage with safe narrowing guidance", async (t) => {
+  const { dir } = fixture(t);
+  const repo = repository(dir);
+  repo.stage("src/a.md", "a\n".repeat(50000));
+  repo.stage("src/b.md", "b\n".repeat(50000));
+  repo.commit("c\n".repeat(28001));
+  const bad = await cli([
+    "catalog",
+    "--repo",
+    repo.root,
+    "--include",
+    "src",
+    "--indexed",
+    "--json",
+  ]);
+  assert.equal(bad.out, "");
+  assert.match(bad.error, /incomplete.*128,000.*--include/);
+});
+
+test("catalog help explains indexed section scope and aggregate budget", async () => {
+  const result = await cli(["catalog", "--help"]);
+  assert.equal(result.code, 0);
+  assert.match(result.out, /128,000 passages/);
+  assert.match(result.out, /--repository/);
+});
