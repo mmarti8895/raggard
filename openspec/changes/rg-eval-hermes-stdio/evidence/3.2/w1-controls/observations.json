@@ -1,0 +1,54 @@
+{
+  "launches": 1,
+  "retries": 0,
+  "interactive_commands": 1,
+  "markers": 1,
+  "limit_ms": {
+    "startup": 20000,
+    "command": 10000,
+    "cleanup": 5000
+  },
+  "elapsed_ms": {
+    "owned": 1922,
+    "desktop": 2656,
+    "dispatch": 9891,
+    "command": 5890,
+    "startup_including_command": 15781,
+    "guest_absent": 1641,
+    "cleanup": 1656
+  },
+  "report_bytes": 174,
+  "report": {
+    "stage": "controls",
+    "detail": 0,
+    "identity": 1,
+    "controls": 0,
+    "primary": -1,
+    "quota": -1,
+    "bytes": 0,
+    "layers": 0,
+    "filters": 0,
+    "hard": -1,
+    "redirects": -1,
+    "checks": [
+      1,
+      1,
+      4,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "inventory_verified": 0,
+  "export_attempts": 0,
+  "diagnostic_exit": 2,
+  "external_owned_count": 0,
+  "external_guest_count": 0,
+  "staging_count": 0
+}

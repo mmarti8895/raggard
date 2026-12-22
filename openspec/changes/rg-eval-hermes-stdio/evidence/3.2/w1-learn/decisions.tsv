@@ -1,0 +1,5 @@
+ts	phase	decision	why	evidence	result
+2026-12-22T08:23-05:00	E	Use the confirmed offline checkpoint	Require matching raw inputs before review	../w1-offline/inputs.sha256	129 matched
+2026-12-22T08:24-05:00	D	Distinguish conditional platform requirements from local gates	The caller-token exception does not provide distinct accounts	review.md	blocked
+2026-12-22T08:25-05:00	Review	Keep approval and all rejections unchanged	No candidate proves the full lifetime or resolves the home gate	review.md	no amendment
+2026-12-22T08:25-05:00	Verification	Require separate consent even for a synthetic follow-up	This review covers documentation only	verification.md	partial

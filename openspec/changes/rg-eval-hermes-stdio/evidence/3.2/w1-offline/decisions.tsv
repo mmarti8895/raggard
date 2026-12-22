@@ -1,0 +1,7 @@
+ts	phase	decision	why	evidence	result
+2026-12-22T07:55-05:00	E	Resume the confirmed W1 inputs	Preserve the archive and earlier work	../w1-controls/inputs.sha256	120 matched
+2026-12-22T07:56-05:00	Design	Keep role launch blocked	Two gates fail independently	assessment.md	blocked
+2026-12-22T07:57-05:00	D	Accept only explicit statuses in tests	A missing status could satisfy a negative assertion	verification.md	6 red
+2026-12-22T07:57-05:00	D	Classify synthetic flags outside the guest contract	Protect prior evidence and preserve raw count denial	observations.json	6 green
+2026-12-22T07:58-05:00	Security	Use underlying array dimensions	Shadowed properties could suppress denial or exceed the count bound	verification.md	3 red then 9 green
+2026-12-22T07:59-05:00	Review	Keep 3.2 and 3.3 open	Simulation cannot establish launch authority or home safety	assessment.md	partial

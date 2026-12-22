@@ -1,0 +1,47 @@
+# W1 decision for Task 3.2
+
+**Retain the disconnected Sandbox and the existing two-identity launch gate. Exclude the measured guest from further trials.** A replacement must already satisfy both Windows prerequisites. There is no qualified replacement in the checkpoint. The shortest next engineering step is to make the pre-export checks at least as strict as the diagnostic, offline. This prevents a different guest passing on evidence that the diagnostic would reject. It cannot supply missing privileges or remove unexpected entries.
+
+This review covers FR-08, FR-09 and SCN-07 under the [approved design](../../../design.md) and [Stage 1B](../stage-1b/proposal.md). It records a decision and proposed checks only. It confers no authority to change the baseline, launch a guest or start inference. [Tasks 3.2 and 3.3](../../../tasks.md) stay open.
+
+## Which environment can proceed?
+
+| Candidate | Evidence and cost | Disposition |
+| --- | --- | --- |
+| Same Sandbox configuration | The [latest measurement](../w1-measurement/observations.json) and [earlier controls](../w1-controls/observations.json) agree on two failures. A repeat adds no distinguishing evidence. | Stop before export. |
+| Different, already compliant Windows Sandbox | Reuses the existing supervisor, launch route, policy model and cleanup. Requires a documented change in environment and fresh qualification. | **Only candidate under the current route.** No claim that such an image is available. |
+| Switch launchers on the measured guest | The [API review](../w1-learn/review.md) leaves job membership at birth, exact pipe inheritance and protected objects unproved. Impersonation presence addresses only one prerequisite. Both unexpected directories would still block. | Reject. No fallback or privilege substitution. |
+| Generic disposable VM or privileged broker | Changes the approved guest or trust boundary. Requires new identity, attestation, failure, disposal and P evidence. | Outside this decision. No automatic substitution. |
+
+A 20-byte frame with values `[1,4,10,2,2,0,0,0,0]` establishes assignment absent, quota present, impersonation present and two ordinary unexpected directories. It identifies neither their owners nor their contents. Do not inspect, remove, rename or exempt them. Never convert this frame into the authorization report. No SYSTEM, rights changes, host policy changes or elevation.
+
+## Admission order
+
+1. **Evidence before a launch request.** Require a different candidate and a redacted record of what changed. Match the reviewed Sandbox launcher, guest build 26100, shell digest, interactive ExistingLogin identity, existing assignment and quota privileges, and zero unexpected top-level entries. A host build or group membership cannot establish guest rights. Reject missing, stale or contradictory evidence. Request a fresh run only for a qualifying candidate. Recheck every fact in the new guest.
+2. **Inventory before policy.** Retain all [twelve controls](../../../../../../nexus/tests/W1Controls.ps1), exclusions and the [protected marker and output procedure](../w1-measurement/commands.md). Use the marker for scheduling alone. Verify the independent token, immutable challenge, dedicated mappings, complete reads and trusted executable identities. Apply the [proposed tightening](admission.md) before any native export. Require separate authorization for export. Require the [host validator](../../../../../../nexus/tests/w1_control_report.py) to validate the full authorization report, require `stage == "ok"` explicitly, then separately check the [baseline](../../../../../../nexus/tests/windows_isolation.py) for both rights, eight layers, zero hard permits and zero redirects. The inventory-only run ends at disposal. A passing post-disposal report qualifies a candidate for review only.
+
+   **Same-guest release decision.** A future combined rehearsal requires a separately reviewed, trusted guest controller. It must repeat every prerequisite in that fresh guest and apply the complete baseline locally before any role creation. Recheck just before release. Use direct observations held by that controller. Never use an earlier report, the marker or the live output mapping to authorize execution. The host independently checks the evidence after disposal. Missing trusted run binding or any disagreement invalidates the run.
+3. **W1 rehearses custody without sockets.** In a separately approved rehearsal keep the controller outside both roles. Require two distinct restricted non-admin primary tokens, no repeat logon, explicit protected objects and disjoint noninteractive desktops. Jobs own each suspended inert process from creation. Verify token, binary, parent, handles and membership before resume. Keep both processes suspended until the policy and all protections in step 4 are verified. Without both approvals, create neither role. One active process per job, no children or breakaway, only reviewed control pipes. Deny image replacement, duplicate launch and token acquisition. Never widen the inert jobs to fit Hermes.
+4. **Enforce lifetime.** Under separate policy authorization require the [reviewed WFP conditions](../stage-1b/proposal.md) for assignment, listen, connect and accept. Match identity and image. Keep IPv6 blocked. Read back blocks and permits and stop on precedence conflicts. Only after successful readback may inert roles resume. Demonstrate interruption, permit loss and owner loss. Keep denial through reaping, then remove only owned objects, compare inventories and verify disposal externally. No BFE interruption. If service loss could expose live roles, withhold binding authority.
+5. **Prove the real process tree separately.** Review the design below before investing in policy implementation. A W1 pass cannot qualify this tree. Require the separately approved synthetic containment trials on both platforms before any model provisioning. Preserve all existing limits, including startup under 20 s, command under 10 s and cleanup under 5 s. No retry authority carries over.
+
+## Separate proof for genuine Hermes
+
+The [client contract](../../../design.md) starts Node directly over stdio. [Indexed queries](../../../../../../nexus/agents/query.mjs) validate the Git index. [runGit](../../../../../../nexus/agents/git.mjs) executes Git by name with an inherited search path and the Node executable directory as its working directory. A child-denied single-process job would break this path. Giving the process tree a shared endpoint permission would break isolation.
+
+| Process | Required authority in the later T design | Refusal test before model use |
+| --- | --- | --- |
+| Controller | Own policy, jobs and disposal. No endpoint access. | Controller exit strands no process or accessible socket. |
+| Model server | Separate identity. Exclusive ownership of the one guest endpoint. No outbound connections or children. | Duplicate image, wildcard owner, alternate port and competing listener all fail. |
+| Hermes | Only client allowed to connect to guest IPv4 `127.0.0.1:18181`. Only the reviewed direct MCP child path. | Duplicate client, changed parent, transfer of a role token or endpoint handle and other destinations fail. |
+| Node → Git | Stdio and reviewed read-only fixture access. Network denied at creation. Only the verified Git executable may service the required reads. | Substitute Git in working directory or search path, unapproved children, inherited sockets and re-entry into the client image fail. |
+
+The table specifies required authority. Enforcement remains unverified. A later T proposal must identify how to constrain descendants **before their first instruction** while preserving direct stdio. Post-launch inspection alone is insufficient. Verify actual resolved image digests, sealed search locations and runtime dependencies. No general interpreter exception. Require denial across process substitution, handle duplication, parent loss and restart. Prove all descendants are reaped before dropping policy.
+
+The [Windows P run](../../3.1/windows/verification.md) depended on an asyncio socketpair. Require a demonstrated private wakeup that needs no second TCP listener. If the pinned client cannot operate this way, stop for a separately reviewed design amendment. Preserve the P results as discovery evidence only.
+
+## Independent Linux prerequisite
+
+The [L1 observation](../stage-1b-run/verification.md) established ABI 3, unknown scoped delegation and no demonstrated address and listen guard. An upgrade alone does not meet the [Linux requirements](../stage-1b/proposal.md). First require evidence of already delegated enforcement for the original address, port, socket type, bind, connect and listen, scoped to the disposable roles with lifetime through reaping. Reject implicit listen, alternate destinations, role migration and cross-role descriptors. Keep private namespaces, zero capabilities, no-new-privileges, denied MCP/Git networking and no external routes. No update, attachment or WSL run is approved here.
+
+**Exit condition.** If no conforming environment is available, keep the live path closed. Do not spend another guest attempt on the same predicates. Changing the guest type, launch mechanism, endpoints or accepted home set requires separate review. Model approval and the [real tool-event matrix](../../../verification.md) remain downstream. No implementation or production readiness follows from this decision.

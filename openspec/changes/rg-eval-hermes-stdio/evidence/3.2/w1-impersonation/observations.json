@@ -1,0 +1,37 @@
+{
+  "sample_codes": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "unit": {
+    "red": 7,
+    "green": 7,
+    "review_red": 3,
+    "final_green": 10,
+    "covered": 28,
+    "missed": 0
+  },
+  "matrix": {
+    "comparisons": 16,
+    "identical": 16,
+    "blocked": 12,
+    "simulated_positive": 4,
+    "diagnostic_exports": 0
+  },
+  "validator": {
+    "unchanged": 2,
+    "rejected": 104
+  },
+  "regressions": {
+    "passed": 128,
+    "failed": 0
+  },
+  "live": {
+    "inventory": 0,
+    "guests": 0,
+    "exports": 0,
+    "launches": 0
+  }
+}
