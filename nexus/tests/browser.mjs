@@ -51,7 +51,13 @@ try {
         ),
       );
       await p.screenshot({
-        path: "screenshots/" + device + "-" + name + ".png",
+        path:
+          (process.env.NEXUS_BROWSER_SHOTS ?? "screenshots") +
+          "/" +
+          device +
+          "-" +
+          name +
+          ".png",
         animations: "disabled",
       });
     }
@@ -132,8 +138,10 @@ try {
     await press("Control+k");
     await p.fill("#query", "Add source");
     await press("Enter");
-    await button("save").click();
+    await p.check("[value=paste]");
+    assert.ok(await p.isDisabled(".sm-submit"));
     assert.match(await p.innerText("#feedback"), /name/);
+    await p.check("[value=files]");
     await p.setInputFiles("#file", {
       name: "brief.md",
       mimeType: "text/markdown",
@@ -141,7 +149,7 @@ try {
         "The kestrel arrives in April. <b>Harbor</b> permits are blue.",
       ),
     });
-    await button("save").click();
+    await p.click(".sm-submit");
     await p.fill("#question", "kestrel");
     await press("Enter");
     assert.equal(
@@ -219,28 +227,31 @@ try {
     assert.match(await budget.textContent(), /0 of 3.*0 passages/);
     const load = async (name, text) => {
       await button("add").click();
+      await p.check("[value=files]");
       await p.setInputFiles("#file", {
         name,
         mimeType: "text/markdown",
         buffer: Buffer.from(text),
       });
-      await p.locator("#modal [data-action=save]:enabled").waitFor();
+      await p.locator("#modal .sm-submit:enabled").waitFor();
       assert.equal(await p.inputValue("#name"), name);
     };
     await load("Archive.md", "Archived note\n".repeat(600));
-    await button("save").click();
+    await p.click(".sm-submit");
     await openSources();
     await p.getByLabel("Include Archive.md").uncheck();
     const command = '  avdmanager create avd -n Pixel7 -k "android-34"';
     const readme = command + "\n" + "Device checklist\n".repeat(599);
     await load("README.md", readme);
     await p.fill("#body", "row\n".repeat(1001));
-    await button("save").click();
+    assert.ok(await p.isDisabled(".sm-submit"));
     assert.match(await p.innerText("#feedback"), /1,000 passages/);
     await p.fill("#body", readme);
     assert.equal(await p.innerText("#remaining"), "400 passages left");
     await press("Tab");
-    assert.ok(await p.locator("[data-action=save]:focus").isVisible());
+    assert.ok(await p.locator(".sm-cancel:focus").count());
+    await press("Tab");
+    assert.ok(await p.locator(".sm-submit:focus").isVisible());
     await inspect("capacity");
     await press("Enter");
     await p.fill("#question", "How do I create a Pixel7 emulator?");
@@ -264,6 +275,7 @@ try {
     await p.uncheck("#personal");
     await button("applyPrivacy").click();
     await p.locator("#askForm [data-action=add]").click();
+    await p.check("[value=files]");
     const upload = async (name) => {
       await p.setInputFiles("#file", {
         name,
@@ -272,17 +284,18 @@ try {
           "Oriole team@example.test\napi_key=demo_synthetic_value",
         ),
       });
-      await p.locator("#modal [data-action=save]:enabled").waitFor();
+      await p.locator("#file:enabled").waitFor({ state: "attached" });
     };
     await upload(".env.txt");
     assert.match(await p.innerText("#feedback"), /Excluded/);
-    assert.equal(await p.inputValue("#body"), "");
+    assert.equal(await p.locator("#body").count(), 0);
+    assert.ok(await p.isDisabled(".sm-submit"));
     await upload("Oriole.md");
     assert.equal(
       await p.inputValue("#body"),
       "Oriole team@example.test\n[credential]",
     );
-    await button("save").click();
+    await p.click(".sm-submit");
     await p.fill("#question", "Oriole");
     await press("Enter");
     assert.match(await p.innerText(".nx-answer p"), /team@example/);

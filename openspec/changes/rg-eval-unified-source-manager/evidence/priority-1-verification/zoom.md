@@ -1,0 +1,17 @@
+# SM07 native zoom reproduction
+
+Verification only, using Windows Edge 159.0.4402.78 with Playwright 1.60.0. This supplementary check uses the browser's native profile preference in a disposable profile. It leaves the ordinary browser and system settings alone. The separate locked Chromium test remains unchanged.
+
+1. From the repository root start the existing createServer from nexus/server.mjs on port 0 at 127.0.0.1. Create two empty directories in a test-owned temporary directory. In each create Default/Preferences before launching the browser. Use `{"partition":{"default_zoom_level":{"x":0}}}` for the control, then 3.8017840169239308 in place of 0 for the 200% profile. This is log(2) divided by log(1.2).
+2. Run the two profiles serially using chromium.launchPersistentContext with channel msedge, headless true, viewport null, --window-size=1440,900, --disable-background-networking, --no-first-run, --disable-sync, --disable-component-update, --no-proxy-server, --force-renderer-accessibility and host resolver rules MAP * ~NOTFOUND, EXCLUDE 127.0.0.1. Abort requests outside the exact loopback origin. Go offline after initial load. Close each profile before starting the next. Dispose the temporary tree in finally.
+3. Record `[innerWidth,innerHeight,outerWidth,devicePixelRatio,visualViewport.scale,getComputedStyle(document.documentElement).zoom]`. Actual control was [1416,808,1440,1,1,"1"]. The zoomed profile returned [708,404,1440,2,1,"1"]. No CSS zoom, pinch or device emulation applied. All subsequent checks retained 200% zoom.
+4. For each theme, focus the composer add control and press Enter. Select Paste Text, enter Synthetic note as the name and three spaces as text. The action was disabled and “Enter a name and source text.” fit within the viewport. Correct the body to A test note. The action enabled. Escape restored the opener.
+5. Press Enter, focus Files and press Space. Supply one text/plain file named by repeating Long-document- seven times followed by light.txt or dark.txt, containing the 23 bytes of Synthetic orchard note. including the period. Wait for enabled confirmation. Inspect wrap and horizontal overflow in the document, dialog, fieldset, section, footer, div and summary. Both summaries were 54 CSS pixels tall with 21px line height. No check found horizontal overflow.
+6. Tab to confirmation. The focused button bottom was 374.875 within 404 CSS pixels. Press Enter. The dialog closed and source totals changed from three to four and then five. Sources had focus and the status contained “Source added to context” both times. The document width was 708. No page errors or post-load requests. The initial Playwright screenshot was cropped by zoom. Repeated with CDP Page.captureScreenshot fromSurface and checked 1416×808 physical output for all eight PNGs. Test profile deletion confirmed after each run. Visual status and keyboard results do not establish speech.
+
+| Theme | Invalid | Long filename | Keyboard focus | Result |
+|---|---|---|---|---|
+| Light | [Error](light-invalid.png) | [Review](light-review.png) | [Ready](light-ready.png) | [Added](light-success.png) |
+| Dark | [Error](dark-invalid.png) | [Review](dark-review.png) | [Ready](dark-ready.png) | [Added](dark-success.png) |
+
+Independent visual review confirmed visible focus, wrapping, reachable controls and Sources focus. Two copy issues remain for separate review. A single item shows “1 files” and the blank-text message asks for both fields even with a valid name. No application or test code edited.

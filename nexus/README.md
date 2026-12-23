@@ -576,7 +576,7 @@ Run `node nexus/start.mjs` from the repository root with Node 24 or later. Visit
 
 ## Try a verifiable question
 
-1. In **Ask Raggard**, deselect the three included guides. Choose **Add source**. Paste a paragraph with a distinctive fact or open a UTF-8 .txt or .md file.
+1. In **Ask Raggard**, deselect the three included guides. Choose **Add Source**, then **Paste Text**. Name a note, paste a paragraph with a distinctive fact and choose **+ Add to context**.
 2. Ask using a word in the paragraph. Enter runs the pipeline. Shift+Enter inserts a line break. Click the source name below an excerpt to see the matching terms.
 3. Open **Context Studio**. Click or drag **+ Filter** to insert a limit before Answer. Set the limit to 1 and apply. Save a snapshot, edit a node and inspect the difference. Saved filters can be reused together. Ctrl+Z undoes a graph edit and Ctrl+Shift+Z redoes it. Click Run to open the question composer. The question executes when you submit it.
 4. Open **Knowledge** to inspect passage origins, search the text and filter selected or excluded passages. **Executions** shows measured step durations, inputs and outputs. Compare two questions using the second selector.
@@ -588,7 +588,13 @@ This single-user evaluation supports exact lookups and local BM25 sentence ranki
 
 The browser server binds IPv4 loopback and serves only the bundled files. It runs independently of the agent catalog. No upload endpoint exists. Use non-sensitive test material on a trusted device. Reload clears the session and restores the included guides. Only layout and theme preferences use browser storage.
 
-**Add source** accepts UTF-8 Markdown or text files up to 400,000 bytes. The content count omits Unicode whitespace. Stored text keeps indentation and unedited file line endings, subject to masking. Up to 20 sources and 100,000 UTF-16 units fit in a tab, including unchecked sources. Remove a stored file to recover space. The separate 1,000-passage limit applies to the enabled selection. Lines and sentence boundaries can both start passages. Shorten an oversized draft or deselect another source. A failed save preserves the draft. A failed bulk or individual selection leaves the previous selection intact.
+Open **Add Source** from Sources, the composer plus or Ctrl+K (Command+K on Mac). Choose one type per addition. Switching types clears your draft. The close button, Cancel and Escape discard a pending addition. Cancelling the system picker keeps your previous review.
+
+Choose **Files** for one or more independent UTF-8 Markdown (.md) or text (.txt) documents. Select up to 20 at once, each at most 400,000 bytes and with a filename up to 1,024 UTF-8 bytes. Open each row to inspect or edit the text. Correct duplicate names, shorten long labels to 120 UTF-16 units and remove excluded items. Replacing pending files discards edits. Review the totals and choose **+ Add to context** once. All reviewed documents appear together or none do. Cancel during processing to stop before publication. After a timeout, reselect the files and review again.
+
+Choose [Folder](#add-a-folder-in-the-local-tab) for one named collection. Choose **Paste Text** for one note. Repeat to add other sources. New items are included, but **Only** and Studio limits can narrow search. Choose **All selected sources** to leave a folder-only search. The standalone tab cannot connect to a repository, database or website. Use a separately authorized paired workspace to review approved repositories. No browser selection creates an agent grant.
+
+**Capacity**. The content count omits Unicode whitespace. Stored text keeps indentation and unedited file line endings, subject to masking. Up to 20 document slots and 100,000 UTF-16 units fit in a tab. Each starter guide, individual note and eligible folder child uses a slot, even when unchecked. Remove a stored file to recover space. The separate 1,000-passage limit applies to the enabled selection. Lines and sentence boundaries can both start passages. Shorten an oversized draft or deselect another source. Correct a validation error in the editor. Uninspectable content is discarded. A failed bulk or individual selection leaves the previous selection intact.
 
 **Settings → Context privacy** lets you skip generated paths and mask email addresses. The local workspace locks private-file exclusions, recognized credential masking and device-only processing. These pattern checks cannot identify every secret. Review the preview before saving. A browser file picker supplies a basename, so it cannot identify a hidden parent directory. When workspace email masking is off, open a source and choose **Mask emails in this source** for stricter handling. Reimport to recover previously masked or excluded content when policy permits.
 
@@ -641,9 +647,11 @@ Only Markdown (.md) and text (.txt) are eligible, up to 400,000 bytes each. Hidd
 
 The tab holds 20 documents including the three starter guides, disabled children and reserved retry slots. Each group must fit 1,000 passages. All enabled files together must also fit 1,000. Deselect other sources for passage pressure. For the 100,000 UTF-16 unit storage limit remove sources or choose fewer files. Oversize selections never save a partial folder.
 
-Open **Add source → Folder**. Name the collection, confirm the reviewed export and use **Choose folder**. Compare paths, sizes, skip counts and remaining capacity. Expand a path for its hash. Choose again to correct the selection. A dismissed picker leaves the previous state intact. File and Paste remain available without directory support.
+Open **Add Source → Folder**. Enter a collection name and check **I checked this folder** after reviewing the export. Both steps are required in either order. The message beside **Choose folder** tells you what is missing. If the browser labels the button **Choose Files**, it selects a folder in this mode.
 
-Choose **Index reviewed files** once. The dialog shows inspection and indexing progress. Cancel or Escape discards a draft. Review is limited to eight seconds and indexing to nine, excluding your confirmation time. Retry by selecting again. Ready folders have one Include control and one palette entry.
+Compare paths, sizes, skip counts and remaining capacity. Expand a path for its hash. Choose again to correct the selection. A dismissed picker leaves the previous state intact. Files and Paste Text remain available without directory support.
+
+Choose **+ Add to context** once. The dialog shows inspection and indexing progress. Cancel or Escape discards a draft. Review is limited to eight seconds and indexing to nine, excluding your confirmation time. Retry by selecting again. Ready folders have one Include control and one palette entry.
 
 Open the folder and choose **Search only this folder**. Use **All selected sources** to leave that scope. If Studio's Document limit cannot cover every selected file, raise it or narrow the scope. Open a citation beneath an answer to check the child path, one-based line and original half-open UTF-8 byte range. Expand the details for its SHA-256, snapshot revision, times and search strategy.
 
@@ -651,4 +659,4 @@ Choose **Refresh by selecting again** for changes on disk. Dismissing the choose
 
 Uncheck Include to keep a folder while pausing its use. **Remove folder → Confirm removal** withdraws the entire snapshot, clears past results and cancels pending work. You can remove from a citation, during refresh or from an unavailable entry. Files on disk remain untouched. Saving privacy rules withdraws all folder snapshots in this tab. Re-selection and approval are required to restore access.
 
-Keyboard users can press Ctrl+K, enter Add source, press Enter, then choose Folder. Tab from the name to the acknowledgment and press Space. Tab to the folder picker and press Enter. Review paths and activate the confirmation. Use Ctrl+K and the collection name to reach scoped search. Escape dismisses the chooser or open dialog. Focus returns to the picker after chooser cancellation.
+Keyboard users can press Ctrl+K, enter Add Source and press Enter. Tab past Close to the source choices. Select Folder with the arrow keys. Tab to the name, then to the acknowledgment and press Space. Tab to the folder picker and press Enter. Review paths and activate the confirmation. Use Ctrl+K and the collection name to reach scoped search. Escape dismisses the chooser or open dialog. Focus returns to the picker after chooser cancellation.

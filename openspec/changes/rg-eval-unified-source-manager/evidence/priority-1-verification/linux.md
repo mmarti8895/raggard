@@ -1,0 +1,26 @@
+# Ubuntu verification prerequisite review
+
+2026-12-23, metadata only. No package, browser or application payload fetched, installed or executed. No staging authorization inferred.
+
+Ubuntu 24.04.5 x86_64 has Python 3.12.3 at /usr/bin/python3. From the repository root, `wsl.exe -d Ubuntu-24.04 --exec sh -c 'command -v node; command -v git; git --version; git --no-lazy-fetch --version; ./raggard --help'` found no native Node, Git 2.43.0 rejected the flag (129) and help exited 4. The npm path resolves to Windows. No compatible executable found in the examined native tool, temporary or Playwright cache locations. The checkout has Playwright JS 1.60.0. Its browsers.json pins revision 1223. The Windows headless shell cannot supply the native Linux test. Native query and full parity are BLOCKED. No synthetic permission created for them.
+
+## Separate temporary staging decision
+
+Use a private test-owned directory on the Linux filesystem. Recheck executable identity, release metadata, native library closure and package compatibility before use. Avoid system package installation or configuration. Do not substitute other versions silently. The prior [catalog run](../../../archive/2026-12-23-rg-eval-catalog-lifecycle/evidence/results.md) used two temporary tools and an agent-only comparison. Full parity additionally needs the Linux browser and libraries below.
+
+| Candidate | Source of the SHA-256 | SHA-256 |
+|---|---|---|
+| node-v24.14.0-linux-x64.tar.xz | [Node distribution checksums](https://nodejs.org/dist/v24.14.0/SHASUMS256.txt) and archive | `41cd79bb7877c81605a9e68ec4c91547774f46a40c67a17e34d7179ef11729df` |
+| git_2.56.1-0ppa1~ubuntu24.04.1_amd64.deb | [git-core PPA Noble Packages.gz](https://ppa.launchpadcontent.net/git-core/ppa/ubuntu/dists/noble/main/binary-amd64/Packages.gz) and archive | `393c26f55ca46ac58b8bdc193f254c0922ea690a98ebe96b3811295f7a10d754` |
+| libasound2t64_1.2.11-1ubuntu0.6_amd64.deb | [Noble updates](https://archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease) | `6a06c3182e0299803bc51b58ba0b00ebdc675913df537a1560b3b47c4054582f` |
+| libasound2-data_1.2.11-1ubuntu0.6_all.deb | [Noble updates](https://archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease), required by libasound2t64 | `502ad7fc6fa9d27a91a158ba08257a31dfab9fc26132aeb768dbc42db9c068c8` |
+| libnspr4_4.35-1.1build1_amd64.deb | [Noble](https://archive.ubuntu.com/ubuntu/dists/noble/InRelease), epoch 2 | `e579e72d091f6c7a13f5a756c31065b15aae5b81840d61b069355aa2283c07b4` |
+| libnss3_3.98-1ubuntu0.3_amd64.deb | [Noble updates](https://archive.ubuntu.com/ubuntu/dists/noble-updates/InRelease), epoch 2 | `e11fdf8c09a068d0f0c3fd90ed971253dfed7227cc20d3d487fd615d4771f1bb` |
+
+Compared the installed Playwright coreBundle Ubuntu 24.04 chromium list against dpkg-query. 18 of 21 direct packages present. ldconfig showed no matching ALSA, NSPR or NSS loader entries. Checked apt-cache show --no-all-versions for the four missing packages. libc6 2.39 and libsqlite3-0 3.45 satisfy declared minimums. gpgv using the Ubuntu archive keyring verified cached Noble and Noble updates InRelease files. The decompressed main amd64 Packages SHA-256 values matched the signed entries (`8f6f71ae839c8cba390a7643fcbbdacddb0bc7d12c1583a2dd80a1f8443a30e5` and `0da20e6746a793018d92d208b72263f60594654264b1b78df65645342d6af96a`). Official archive HEAD checks for the four filenames returned 200. The [Ubuntu web listing](https://packages.ubuntu.com/noble-updates/libasound2t64) showed an older ALSA revision. Use verified package indexes and recheck before staging.
+
+Git's declared native library and Perl dependencies are present. A system package install would also require matching git-man 1:2.56.1-0ppa1~ubuntu24.04.1 (PPA digest `783ac5f4cd3d9d01aa309441b6b1706eb311f73f840c4db24fbf1bb9fae5e2b8`). The installed documentation is older. Scope any approval to the archived executable-only extraction with no man-page use. No package manager transaction proposed.
+
+The [Playwright revision URL](https://cdn.playwright.dev/builds/cft/148.0.7778.96/linux64/chrome-headless-shell-linux64.zip) returned a 307 to Google storage. The [Chrome for Testing manifest](https://googlechromelabs.github.io/chrome-for-testing/148.0.7778.96.json) names linux64 chrome-headless-shell 148.0.7778.96. [Object metadata](https://storage.googleapis.com/storage/v1/b/chrome-for-testing-public/o/148.0.7778.96%2Flinux64%2Fchrome-headless-shell-linux64.zip) returned generation 1777416520095588, 118673688 bytes, MD5 and CRC32C. No independent SHA-256 was present. Browser approval remains open. Obtain an independently verified artifact or approve a separate acquisition and hash review before execution. No automatic fallback. Final dynamic linkage remains unverified until staging.
+
+Once separately approved and verified, supply native PATH and GIT_EXEC_PATH, PYTHON=/usr/bin/python3, test-only library search paths limited to the browser and the locked headless shell. Run the [Linux commands](../../verification.md#commands-from-the-repository-root) including protected fixture space, then full offline parity. Check test grants, child exits and temporary directory disposal. Keep ordinary user files and host configuration untouched.

@@ -1,0 +1,419 @@
+--- a/README.md
++++ b/README.md
+@@ -44,7 +44,6 @@
+ | If you want to… | How Raggard helps |
+ | --- | --- |
+ | Add multiple notes | Open **Add Source** in Nexus. Choose **Files** for independent Markdown or text documents, or **Paste Text** for one named note. Review, then choose **+ Add to context**. [Limits and privacy](nexus/README.md#limits-and-privacy) |
+-| Add a named folder | Choose **Folder**, enter a collection name and confirm the folder review. The browser's **Choose Files** button then selects a folder. [Folder walkthrough](nexus/README.md#add-a-folder-in-the-local-tab) |
+ | Search nested notes as one source | Run `./raggard open` (Windows `.\raggard.cmd open`). Choose **Add source**, then [Folder](nexus/README.md#add-a-folder-in-the-local-tab). Review and index a one-time copy of the selected Markdown and text files. Reload clears it. Connected folders and agent permissions are separate. |
+ | Find a command, phrase or identifier | [Search by keyword or exact text](#find-definitions-and-exact-phrases). This works offline without an AI model. |
+ | Find a concept when the wording differs | [Search by meaning](#search-by-meaning) with a local model. Hybrid search combines meaning and keyword matches. |
+--- a/nexus/README.md
++++ b/nexus/README.md
+@@ -647,9 +647,7 @@
+ 
+ The tab holds 20 documents including the three starter guides, disabled children and reserved retry slots. Each group must fit 1,000 passages. All enabled files together must also fit 1,000. Deselect other sources for passage pressure. For the 100,000 UTF-16 unit storage limit remove sources or choose fewer files. Oversize selections never save a partial folder.
+ 
+-Open **Add Source → Folder**. Enter a collection name and check **I checked this folder** after reviewing the export. Both steps are required in either order. The message beside **Choose folder** tells you what is missing. If the browser labels the button **Choose Files**, it selects a folder in this mode.
+-
+-Compare paths, sizes, skip counts and remaining capacity. Expand a path for its hash. Choose again to correct the selection. A dismissed picker leaves the previous state intact. Files and Paste Text remain available without directory support.
++Open **Add source → Folder**. Name the collection, confirm the reviewed export and use **Choose folder**. Compare paths, sizes, skip counts and remaining capacity. Expand a path for its hash. Choose again to correct the selection. A dismissed picker leaves the previous state intact. Files and Paste Text remain available without directory support.
+ 
+ Choose **+ Add to context** once. The dialog shows inspection and indexing progress. Cancel or Escape discards a draft. Review is limited to eight seconds and indexing to nine, excluding your confirmation time. Retry by selecting again. Ready folders have one Include control and one palette entry.
+ 
+--- a/nexus/app.css
++++ b/nexus/app.css
+@@ -1115,15 +1115,6 @@
+ #folder #directory {
+   min-width: 0;
+ }
+-#folderStep,
+-#folderHint {
+-  display: block;
+-  margin-top: 4px;
+-}
+-#folder #directory:disabled::file-selector-button {
+-  color: var(--muted);
+-  cursor: not-allowed;
+-}
+ #folder input::file-selector-button {
+   background: var(--soft);
+   color: var(--accent);
+--- a/nexus/app.mjs
++++ b/nexus/app.mjs
+@@ -11,7 +11,7 @@
+ } from "./collection.mjs";
+ import { initialGraph, run, selectionSize, validate } from "./engine.mjs";
+ import { defaults, inspectSource, project, redact } from "./policy.mjs";
+-import { chooser, fileNoun, notes, showTree } from "./source-manager.mjs";
++import { chooser, notes, showTree } from "./source-manager.mjs";
+ import { mountStudio } from "./studio.mjs";
+ import { planTurn } from "./budget.mjs";
+ import { mountExplore } from "./explore.mjs";
+@@ -193,7 +193,7 @@
+    sources(docs)
+      .map(
+        (d) =>
+-         `<div class="nx-source"><button data-action="doc:${d.i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${d.group ? d.group.count + " " + fileNoun(d.group.count) + " · Ready" : [...d.text.replace(/\p{White_Space}/gu, "")].length.toLocaleString() + " non-space characters"}</small></span></button><input type="checkbox" data-doc="${d.i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`,
++         `<div class="nx-source"><button data-action="doc:${d.i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${d.group ? d.group.count + " files · Ready" : [...d.text.replace(/\p{White_Space}/gu, "")].length.toLocaleString() + " non-space characters"}</small></span></button><input type="checkbox" data-doc="${d.i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`,
+      )
+      .join("") +
+      Array.from(
+@@ -479,17 +479,15 @@
+  ${target ? "<p>Choosing a replacement stops search in this folder immediately. Cancelling later keeps it unavailable.</p>" : ""}<p id="scopeInfo">One-time copy in this tab. Reload clears it. Changes on disk require selecting the folder again. No model or agent access.</p>
+  <label>Collection name<input id="folderName" autocomplete="off" placeholder="Field notes"></label>
+  <label class="nx-rule"><input type="checkbox" id="curated">I checked this folder. It has no links, repositories or files excluded by rules in parent folders.</label>
+- <label><span id="folderLabel">Choose folder</span>
+- <strong id="folderStep"></strong>
+- <span id="folderHint">In folder mode, Choose Files selects a folder.</span>
+- <input type="file" webkitdirectory multiple id="directory" aria-labelledby="folderLabel" aria-describedby="folderStep folderHint" disabled></label>
++ <label>Choose folder<input type="file" webkitdirectory multiple id="directory" disabled></label>
+  <div role="status" id="scanStatus"></div><div role="alert" tabindex="-1" id="problem"></div>
+  <div id="review"></div><button type="button" id="again" class="nx-btn" hidden>Choose again</button>${target ? removal(target.id) + btn("close", "close", "Cancel") : ""}</section>`;
+-    if (add) add.panel.innerHTML = form;
+-    else dialog("Refresh " + target.label, form);
++    if (add) {
++      add.panel.innerHTML = form;
++      add.reason.textContent = "Name your folder and review the export first.";
++    } else dialog("Refresh " + target.label, form);
+     const name = $("folderName"),
+       picker = $("directory"),
+-      step = $("folderStep"),
+       consent = $("curated"),
+       review = $("review"),
+       problem = $("problem"),
+@@ -512,6 +510,10 @@
+         add.save.removeAttribute("id");
+         add.save.onclick = null;
+         add.busy(false);
++        add.reason.textContent =
++          consent.checked && name.value.trim()
++            ? "Choose a folder to review."
++            : "Name your folder and review the export first.";
+       }
+       name.readOnly = Boolean(target);
+       consent.disabled = false;
+@@ -523,7 +525,6 @@
+       review.replaceChildren();
+       status.textContent = problem.textContent = "";
+       picker.disabled = true;
+-      step.hidden = true;
+     }
+     function dispose() {
+       modal.removeAttribute("aria-describedby");
+@@ -537,7 +538,7 @@
+         modal.replaceChildren();
+       };
+     function fail(error) {
+-      resetPicker();
++      edit();
+       problem.textContent =
+         error instanceof FolderError
+           ? error.message
+@@ -546,25 +547,10 @@
+         add.reason.textContent = "Correct the selection and review again.";
+       problem.focus();
+     }
+-    function resetPicker() {
++    function edit() {
+       reset();
+-      const missing = !name.value.trim()
+-        ? consent.checked
+-          ? "Enter a collection name."
+-          : "Enter a collection name and check the folder review box above."
+-        : consent.checked
+-          ? ""
+-          : "Check the folder review box above.";
+-      picker.disabled = Boolean(missing);
+-      step.hidden = false;
+-      step.textContent = missing || "Choose a folder to review.";
+-    }
+-    function edit() {
+-      resetPicker();
+-      if (add && add.reason.textContent !== step.textContent)
+-        add.reason.textContent = step.textContent;
+-    }
+-    edit();
++      if (consent.checked && name.value.trim()) picker.disabled = false;
++    }
+     name.oninput = consent.onchange = edit;
+     picker.oncancel = (event) => {
+       event.stopPropagation();
+@@ -596,7 +582,7 @@
+       };
+       function progress(done) {
+         check();
+-        status.innerHTML = `Inspecting ${done} of ${total} ${fileNoun(total)} <progress aria-label="Inspecting files" max="${total}" value="${done}"></progress>`;
++        status.innerHTML = `Inspecting ${done} of ${total} files <progress aria-label="Inspecting files" max="${total}" value="${done}"></progress>`;
+       }
+       const total = files.length;
+       if (add) add.reason.textContent = "Checking folder…";
+@@ -644,19 +630,20 @@
+         token.signal.addEventListener("abort", () => kept.clear(), {
+           once: true,
+         });
+-        status.textContent = `${children.length} eligible ${fileNoun(children.length)} · ${bytes} bytes · ${total - children.length} skipped · ${selection.entries.reduce((n, e) => n + e.file.size, 0)} bytes total`;
++        status.textContent = `${children.length} eligible files · ${bytes} bytes · ${total - children.length} skipped · ${selection.entries.reduce((n, e) => n + e.file.size, 0)} bytes total`;
+         review.innerHTML = `<h3 tabindex="-1">Review ${escape(label)}</h3><strong>Folder · ${escape(root)}</strong>
+  <p>${reasons}</p>${target ? `<p>${diff}</p>` : ""}
+- <p>${summary.slots} document slots left after import · ${summary.active} active ${fileNoun(summary.active)} · ${summary.passages}/1,000 passages · ${summary.units}/100,000 units (${100000 - summary.units} left)</p>
++ <p>${summary.slots} document slots left after import · ${summary.active} active files · ${summary.passages}/1,000 passages · ${summary.units}/100,000 units (${100000 - summary.units} left)</p>
+  <div class="sm-tree"></div>
+  <details><summary>Snapshot details</summary><code>${revision}</code></details>
+- ${target ? `<button type="button" class="nx-btn primary" id="approve">Replace ${escape(label)} with ${children.length} reviewed ${fileNoun(children.length)}</button>` : ""}`;
++ ${target ? `<button type="button" class="nx-btn primary" id="approve">Replace ${escape(label)} with ${children.length} reviewed files</button>` : ""}`;
+         showTree(review.querySelector(".sm-tree"), children);
+         check();
+         if (add) {
+           add.save.id = "approve";
+           add.save.disabled = false;
+-          add.reason.textContent = `Add one collection with ${children.length} ${fileNoun(children.length)}.`;
++          add.reason.textContent =
++            "Add one collection with " + children.length + " files.";
+         }
+         const approval = $("approve");
+         const version = docs;
+@@ -851,7 +838,7 @@
+     const target = suspended.get(id) ?? children[0].group;
+     dialog(
+       "Remove " + target.label + "?",
+-      `<p>${children.length} ${fileNoun(children.length)} available. Removal clears old answers and stops pending work. Your disk files stay unchanged.</p>` +
++      `<p>${children.length} files available. Removal clears old answers and stops pending work. Your disk files stay unchanged.</p>` +
+         btn("keep:" + id, "left", "Keep folder") +
+         btn("confirm:" + id, "close", "Confirm removal"),
+     );
+@@ -871,7 +858,7 @@
+       ) +
+         btn("refresh:" + group.id, "add", "Refresh by selecting again") +
+         removal(group.id) +
+-        `<p>${group.count} ${fileNoun(group.count)} · Ready · This tab only</p><details><summary>Snapshot</summary>${group.time} · ${group.revision}</details>` +
++        `<p>${group.count} files · Ready · This tab only</p><details><summary>Snapshot</summary>${group.time} · ${group.revision}</details>` +
+         docs
+           .filter((d) => d.group === group)
+           .map(
+--- a/nexus/source-manager.mjs
++++ b/nexus/source-manager.mjs
+@@ -144,10 +144,6 @@
+   }
+ }
+ 
+-export function fileNoun(count) {
+-  return count === 1 ? "file" : "files";
+-}
+-
+ export function fileList(files, policy) {
+   if (files.length > limits.documents)
+     throw Error("Choose up to 20 files at a time.");
+@@ -299,7 +295,8 @@
+       };
+     }
+     get("batch").textContent = entries.length
+-      ? `${entries.length} ${fileNoun(entries.length)} · ` +
++      ? entries.length +
++        " files · " +
+         entries.reduce((n, e) => n + e.size, 0).toLocaleString("en-US") +
+         " bytes total · Each file becomes a separate source."
+       : "";
+@@ -410,12 +407,8 @@
+       [...text.replace(/\p{White_Space}/gu, "")].length.toLocaleString(
+         "en-US",
+       ) + " non-space characters";
+-    const missingName = docsToAdd.some((d) => !d.name);
+-    const missingText = docsToAdd.some((d) => !d.text.trim());
+-    if (missingName && missingText)
++    if (docsToAdd.some((d) => !d.name || !d.text.trim()))
+       throw Error("Enter a name and source text.");
+-    if (missingName) throw Error("Enter a source name.");
+-    if (missingText) throw Error("Enter source text.");
+     const count = selectionSize(all);
+     get("capacity").value = count;
+     get("used").textContent =
+--- a/nexus/tests/collection-browser.mjs
++++ b/nexus/tests/collection-browser.mjs
+@@ -63,48 +63,13 @@
+       await p.check('[value="folder"]');
+       await el("#folderName").fill(name);
+       await el("#curated").check();
+-      const [chooser] = await Promise.all([
+-        p.waitForEvent("filechooser"),
+-        el("#directory").press("Enter"),
+-      ]);
+-      assert.equal(await chooser.element().getAttribute("id"), "directory");
+-      await chooser.setFiles(dir);
++      await el("#directory").setInputFiles(dir);
+       await el("#approve").waitFor();
+     }
+     await act("add");
+     await p.check('[value="folder"]');
+-    const picker = el("#directory");
+-    async function checkPicker(missing, disabled = true) {
+-      const message = await el("#sm-reason").textContent();
+-      assert.match(message, missing);
+-      assert.equal(await picker.isDisabled(), disabled);
+-      const described = await picker.evaluate((input) =>
+-        input.ariaDescribedByElements
+-          .filter(
+-            (e) => e.checkVisibility() && input.closest("label").contains(e),
+-          )
+-          .map((e) => e.innerText)
+-          .join(" "),
+-      );
+-      assert.ok(described.includes(message));
+-      assert.match(described, /Choose Files.*folder/);
+-      assert.ok(await el(".sm-submit").isDisabled());
+-    }
+-    await checkPicker(/collection name and check/);
+     await el("#folderName").fill("Cancelled");
+-    await checkPicker(/^Check the folder review box/);
+-    await el("#folderName").fill("   ");
+-    await checkPicker(/collection name and check/);
+-    await el("#curated").press("Space");
+-    await checkPicker(/^Enter a collection name\.$/);
+-    await el("#folderName").fill("Cancelled");
+-    await checkPicker(/^Choose a folder/, false);
+-    await el("#curated").press("Space");
+-    await checkPicker(/^Check the folder review box/);
+-    await el("#curated").press("Space");
+-    await checkPicker(/^Choose a folder/, false);
+-    await p.keyboard.press("Tab");
+-    assert.ok(await picker.evaluate((e) => e === document.activeElement));
++    await el("#curated").check();
+     const session = await p.context().newCDPSession(p);
+     await session.send("Page.enable");
+     await session.send("Page.setInterceptFileChooserDialog", {
+--- a/nexus/tests/dom.test.mjs
++++ b/nexus/tests/dom.test.mjs
+@@ -178,36 +178,6 @@
+   act("add");
+   click('[value="files"]');
+ }
+-test("a file count follows the remaining review rows", async () => {
+-  await setup();
+-  openFiles();
+-  await pick([note(), note("Second.txt")]);
+-  assert.match($("#batch").textContent, /^2 files /);
+-  click(".sm-remove");
+-  assert.match($("#batch").textContent, /^1 file /);
+-});
+-test("blank drafts identify only the missing fields", async () => {
+-  await setup();
+-  act("add");
+-  click("[value=paste]");
+-  function blocked(message) {
+-    assert.ok($(".sm-submit").disabled);
+-    assert.equal($("#feedback").textContent, message);
+-    assert.equal($("#sm-reason").textContent, message);
+-  }
+-  blocked("Enter a name and source text.");
+-  input("#name", "Notes");
+-  input("#body", "   ");
+-  blocked("Enter source text.");
+-  input("#body", "Orchid.");
+-  assert.ok(!$(".sm-submit").disabled);
+-  input("#name", "  ");
+-  blocked("Enter a source name.");
+-  click("[value=files]");
+-  await pick([note()]);
+-  input("#body", " ");
+-  blocked("Enter source text.");
+-});
+ test("multiple files review a complete batch and publish two independent documents once", async () => {
+   await setup();
+   openFiles();
+@@ -1080,75 +1050,6 @@
+   Object.defineProperty(picker, "files", { value: files, configurable: true });
+   return picker.onchange();
+ }
+-test("folder picker describes the missing prerequisite in either order", async () => {
+-  await setup();
+-  openFolder();
+-  const picker = $("#directory");
+-  function guidance(message, disabled = true) {
+-    assert.equal(picker.disabled, disabled);
+-    assert.equal($("#sm-reason").textContent, message);
+-    const ids = picker.getAttribute("aria-describedby").split(" ");
+-    const description = ids.map(
+-      (id) => document.getElementById(id).textContent,
+-    );
+-    assert.ok(description.includes(message));
+-    assert.match(description.join(" "), /Choose Files.*folder/);
+-    assert.ok($(".sm-submit").disabled);
+-  }
+-  const name = "Enter a collection name.";
+-  const confirm = "Check the folder review box above.";
+-  const ready = "Choose a folder to review.";
+-  click("#curated");
+-  guidance(confirm);
+-  input("#folderName", "  ");
+-  guidance("Enter a collection name and check the folder review box above.");
+-  click("#curated");
+-  guidance(name);
+-  input("#folderName", "Field notes");
+-  guidance(ready, false);
+-  input("#folderName", "");
+-  guidance(name);
+-  input("#folderName", "Field notes");
+-  click("#curated");
+-  guidance(confirm);
+-  click("#curated");
+-  guidance(ready, false);
+-  await choose();
+-  click("#again");
+-  guidance(ready, false);
+-  assert.equal(document.activeElement, picker);
+-});
+-test("failed scans never announce a ready picker before the correction", async () => {
+-  await setup();
+-  openFolder();
+-  const notices = [];
+-  const observer = new window.MutationObserver((changes) => {
+-    for (const change of changes)
+-      for (const node of change.addedNodes) notices.push(node.textContent);
+-  });
+-  observer.observe($("#sm-reason"), { childList: true });
+-  await choose([[".git/x", "bad"]]);
+-  observer.disconnect();
+-  assert.deepEqual(notices, [
+-    "Checking folder…",
+-    "Correct the selection and review again.",
+-  ]);
+-  assert.equal(document.activeElement, $("#problem"));
+-  assert.ok(!$("#directory").disabled);
+-});
+-test("one child stays singular through folder approval and inspection", async () => {
+-  await setup();
+-  act("all");
+-  openFolder();
+-  await choose([["leaf.md", "Orchid."]]);
+-  assert.match($("#scanStatus").textContent, /^1 eligible file /);
+-  assert.match($("#review").textContent, /1 active file /);
+-  assert.match($("#sm-reason").textContent, /1 file\./);
+-  await $("#approve").onclick();
+-  assert.match($('[data-action="doc:3"]').textContent, /1 file /);
+-  act("doc:3");
+-  assert.match($("#modal").textContent, /1 file /);
+-});
+ test("folder review requires acknowledgement, valid naming and full hierarchy before confirmation", async () => {
+   await setup();
+   act("add");
+--- a/nexus/tests/source-manager-browser.mjs
++++ b/nexus/tests/source-manager-browser.mjs
+@@ -105,10 +105,6 @@
+   await p.fill("#name", "Draft");
+   await p.fill("#body", "   ");
+   assert.ok(await submit.isDisabled());
+-  assert.equal(
+-    await p.locator("#sm-reason").textContent(),
+-    "Enter source text.",
+-  );
+   await audit("invalid");
+   await p.fill("#body", "A note.");
+   const feedback = (await tree()).find(
+@@ -207,7 +203,6 @@
+   assert.doesNotMatch(await modal.textContent(), /secret.md/);
+   await audit("excluded");
+   await p.getByRole("button", { name: "Remove pending file 1" }).click();
+-  assert.match(await p.locator("#batch").textContent(), /^1 file /);
+   assert.ok(await submit.isEnabled());
+   await choose();
+   await p.locator(".sm-submit:enabled").waitFor();

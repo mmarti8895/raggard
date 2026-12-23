@@ -1,0 +1,6 @@
+ts	phase	decision	why	evidence	result
+2026-12-23T13:09:23-05:00	design	Model the Domain	Keep one disposable draft per selection and publish through app.mjs	SM01 SM05 SM06	Stale actions rejected
+2026-12-23T13:09:23-05:00	tests	Test Behavior, Not Implementation	Make the last file fail and compare actual documents	SM02 SM06	No partial publication
+2026-12-23T13:09:23-05:00	integration	Serialize shared UI writes	Keep one handler owner while native agents inspect separate risks	results.md	Reviewed locally
+2026-12-23T13:09:23-05:00	verification	Prove It Works	Exercise Chromium, launchers and independent readers	SM07 SM09	Windows automated checks passed, speech and Linux open
+2026-12-23T13:09:23-05:00	acceptance	Keep tasks open	B needs actual speech, P needs Linux and cleanup is incomplete	results.md	No later group started
