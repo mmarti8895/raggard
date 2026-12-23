@@ -230,8 +230,7 @@ function rankedSelection(docs, question, method) {
   };
 }
 
-export function openCatalog(path, { semantic = false } = {}) {
-  const original = read(path, indexedLimits.catalogBytes);
+export function parseCatalog(original) {
   const config = JSON.parse(original);
   const indexed = object(config) && Object.hasOwn(config, "keywordIndex");
   if (
@@ -249,11 +248,19 @@ export function openCatalog(path, { semantic = false } = {}) {
   const maxFiles = indexed ? indexedLimits.files : limits.documents;
   if (!entries.length || entries.length > maxFiles)
     throw Error("Configure 1 to " + maxFiles + " sources.");
-  const catalog = new Map();
   for (const [id, entry] of entries) {
     if (!identifier(id)) throw Error("Invalid source ID.");
     if (indexed && !object(entry))
       throw Error("Indexing requires pinned Git sources.");
+  }
+  return { config, indexed, entries };
+}
+
+export function openCatalog(path, { semantic = false } = {}) {
+  const original = read(path, indexedLimits.catalogBytes);
+  const { config, indexed, entries } = parseCatalog(original);
+  const catalog = new Map();
+  for (const [id, entry] of entries) {
     catalog.set(id, openSource(dirname(path), entry));
   }
   const index = indexed ? optionalIndex(path, config) : new Map();

@@ -80,7 +80,7 @@ function describe(snapshot, active) {
   };
 }
 
-export function sourceGrant(path, original, config) {
+export function sourceGrant(path, original, config, valid) {
   const roots = checkRoots(config);
   const identities = JSON.stringify(config.roots.map((r) => identify(r.root)));
   const withdrawn = new Set();
@@ -96,13 +96,41 @@ export function sourceGrant(path, original, config) {
       return false;
     }
   }
+  // A retry can have exactly the same revision. Invalidate workers by
+  // operation identity, independently of the content being reviewed.
+  let generation = 0;
+  const authorized = valid ?? current;
+  async function execute(run, data, publish, fail) {
+    const operation = generation;
+    function check() {
+      if (operation !== generation || !authorized())
+        throw Error("Preview again.");
+    }
+    try {
+      const value = await run(data);
+      check();
+      return publish(value);
+    } catch (error) {
+      check();
+      fail?.();
+      throw error;
+    }
+  }
   function reset() {
+    generation++;
     pending = undefined;
     active = empty();
     withdrawn.clear();
   }
-  function progress() {
-    return describe(pending ?? active, active);
+  function progress(review = false) {
+    const state = describe(pending ?? active, active);
+    if (!review) return state;
+    return {
+      review: 1,
+      state,
+      searchable: active.files.length,
+      changes: pending?.changes ?? null,
+    };
   }
   function prune(keep) {
     const files = active.files.filter(keep);
@@ -124,6 +152,7 @@ export function sourceGrant(path, original, config) {
       : empty();
   }
   function cancel() {
+    generation++;
     pending = undefined;
     return progress();
   }
@@ -138,13 +167,28 @@ export function sourceGrant(path, original, config) {
     prune((file) => file.id !== id);
     return cancel();
   }
-  async function preview(run) {
+  function preview(run) {
+    generation++;
     pending = undefined;
-    const snapshot = await run({ roots, withdrawn });
-    const hashes = new Map(snapshot.files.map((f) => [f.id, f.sha256]));
-    prune((file) => hashes.get(file.id) === file.sha256);
-    pending = { ...empty(), ...snapshot };
-    return progress();
+    return execute(run, { roots, withdrawn }, (snapshot) => {
+      const previous = new Map(active.files.map((f) => [f.id, f.sha256]));
+      const retained = new Set();
+      const rows = snapshot.files.map(({ id, sha256 }) => {
+        if (!previous.has(id)) return "added";
+        const old = previous.get(id);
+        previous.delete(id);
+        if (old !== sha256) return "changed";
+        retained.add(id);
+        return "unchanged";
+      });
+      prune((file) => retained.has(file.id));
+      pending = {
+        ...empty(),
+        ...snapshot,
+        changes: { rows, removed: previous.size },
+      };
+      return progress();
+    });
   }
   async function batch(revision, run) {
     const draft = pending;
@@ -161,35 +205,40 @@ export function sourceGrant(path, original, config) {
     const build = new Set(
       slice.filter((file) => !previous.has(file.id)).map((f) => f.id),
     );
-    try {
-      const remainingBytes =
-        indexedLimits.indexBytes - Buffer.byteLength(JSON.stringify(files));
-      const { sections } = await run({
+    generation++;
+    const remainingBytes =
+      indexedLimits.indexBytes - Buffer.byteLength(JSON.stringify(files));
+    return execute(
+      run,
+      {
         roots,
         withdrawn,
         revision,
         build,
         remainingBytes,
-      });
-      for (const file of slice) {
-        file.sections = build.has(file.id)
-          ? sections.get(file.id)
-          : previous.get(file.id).sections;
-      }
-      if (Buffer.byteLength(JSON.stringify(files)) > indexedLimits.indexBytes)
-        throw Error("Narrow the selection.");
-      draft.indexed += slice.length;
-      draft.reused += slice.length - build.size;
-      if (draft.indexed === files.length) {
-        active = draft;
-        pending = undefined;
-      }
-      return progress();
-    } catch (error) {
-      for (const file of files) delete file.sections;
-      draft.failed = files.length - indexed;
-      throw error;
-    }
+      },
+      ({ sections }) => {
+        for (const file of slice) {
+          file.sections = build.has(file.id)
+            ? sections.get(file.id)
+            : previous.get(file.id).sections;
+        }
+        if (Buffer.byteLength(JSON.stringify(files)) > indexedLimits.indexBytes)
+          throw Error("Narrow the selection.");
+        draft.indexed += slice.length;
+        draft.reused += slice.length - build.size;
+        if (draft.indexed === files.length) {
+          delete draft.changes;
+          active = draft;
+          pending = undefined;
+        }
+        return progress();
+      },
+      () => {
+        for (const file of files) delete file.sections;
+        draft.failed = files.length - indexed;
+      },
+    );
   }
   async function search(query, run, ids) {
     const files = ids
@@ -200,17 +249,18 @@ export function sourceGrant(path, original, config) {
     const paired = ids?.length === 2;
     if (paired && files[0].kind === files[1].kind)
       throw Error("Select one Git file and one folder file.");
-    const rows = await run({ roots, query, files, paired });
-    for (const row of rows) {
-      const file = active.files.find((f) => f.id === row.source_id);
-      if (
-        file.kind === "folder" &&
-        row.stamp !== folderStamp(roots[file.root].root, file.path)
-      )
-        throw Error("Source changed.");
-      row.rootLabel = active.roots[file.root].name;
-    }
-    return rows;
+    return execute(run, { roots, query, files, paired }, (rows) => {
+      for (const row of rows) {
+        const file = active.files.find((f) => f.id === row.source_id);
+        if (
+          file.kind === "folder" &&
+          row.stamp !== folderStamp(roots[file.root].root, file.path)
+        )
+          throw Error("Source changed.");
+        row.rootLabel = active.roots[file.root].name;
+      }
+      return rows;
+    });
   }
   return { current, reset, progress, cancel, withdraw, preview, batch, search };
 }

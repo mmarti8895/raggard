@@ -50,8 +50,10 @@ async function review(device, width, height, iteration) {
     symlinkSync(dir, join(folder, "outside"), "junction");
     let interrupt = false,
       drift = false;
-    let batchNumber = 0;
+    let batchNumber = 0,
+      clock = 0;
     const workspace = createWorkspace(path, {
+      now: () => clock,
       async run(data, signal) {
         if (!data.query && !data.build) batchNumber = 0;
         if (data.build && ++batchNumber === 2) {
@@ -82,6 +84,8 @@ async function review(device, width, height, iteration) {
     const status = (text) => p.locator("#status", { hasText: text }).waitFor();
     const click = (id) => p.click("#" + id);
     const press = (key) => p.keyboard.press(key);
+    const focus = async (id) =>
+      assert.equal(await p.evaluate(() => document.activeElement.id), id);
     async function capture(name) {
       assert.equal(await p.inputValue("#code"), "");
       assert.equal(
@@ -153,6 +157,10 @@ async function review(device, width, height, iteration) {
     await press("Enter");
     await status("Connected");
     assert.ok(await p.isDisabled("#query"));
+    assert.match(
+      await p.innerText("#prune"),
+      /Changed or missing files leave search immediately\. Cancel keeps them out\./,
+    );
     if (!iteration) await capture("empty");
     assert.equal(await p.evaluate(() => document.activeElement.id), "preview");
     await press("Enter");
@@ -167,6 +175,11 @@ async function review(device, width, height, iteration) {
       await p.locator("#files li", { hasText: "Same name" }).count(),
       3,
     );
+    assert.match(
+      await p.innerText("#changes"),
+      /156 added.*0 changed.*0 unchanged.*0 removed/,
+    );
+    assert.match(await p.innerText("#revision"), /0 files searchable/);
     if (!iteration) await capture("preview");
     const start = performance.now();
     await press("Enter");
@@ -190,33 +203,77 @@ async function review(device, width, height, iteration) {
     await capture("focus");
     await press("Enter");
     await search("withdrawthis", "Matching");
-    await p.click("#files summary");
-    await p.getByRole("button", { name: /Withdraw .*c\.md$/ }).click();
+    await p.click("#files > summary");
+    const withdraw = p.getByRole("button", { name: /Withdraw .*c\.md$/ });
+    await withdraw.focus();
+    await capture("files");
+    await press("Enter");
     await status("File withdrawn");
+    await focus("sources-title");
     assert.equal(await p.textContent("#results"), "");
     await p.click("#files summary");
     await search("withdrawthis", "No matches");
     await capture("denied");
-    const active = await p.textContent("#revision");
+    const active = await p.textContent("#revision code");
+    if (device === "desktop") {
+      await p.route(
+        origin + "/workspace/progress",
+        (route) => route.abort("internetdisconnected"),
+        { times: 1 },
+      );
+      await click("preview");
+      await status("Workspace offline");
+      await focus("preview");
+      assert.ok(await p.isHidden("#confirm"));
+      assert.equal(await p.textContent("#files ul"), "");
+      await capture("offline");
+    }
     put("a.md", "Editeditem.");
     unlinkSync(join(folder, "b.md"));
     await preview();
+    assert.match(
+      await p.innerText("#changes"),
+      /0 added.*1 changed.*153 unchanged.*1 removed/,
+    );
+    assert.match(await p.innerText("#revision"), /153 files searchable/);
+    assert.equal(await p.locator("#files li", { hasText: "b.md" }).count(), 0);
+    await capture("comparison");
+    if (device === "desktop") {
+      await p.evaluate(() => {
+        document.documentElement.style.zoom = "2";
+      });
+      await capture("zoom");
+      await p.evaluate(() => {
+        document.documentElement.style.zoom = "";
+      });
+    }
     interrupt = true;
-    await click("confirm");
+    await focus("confirm");
+    await press("Enter");
     await p.locator("#progress").waitFor();
     assert.match(await p.textContent("#summary"), /128 indexed/);
     await capture("progress");
-    await click("cancel");
+    await focus("cancel");
+    assert.ok(
+      await p.locator("#cancel").evaluate((b) => b.matches(":focus-visible")),
+    );
+    await press("Enter");
     await status("Indexing cancelled");
     interrupt = false;
-    assert.equal(await p.textContent("#revision"), active);
+    await focus("preview");
+    assert.match(await p.innerText("#status"), /153 files searchable/);
+    assert.equal(await p.textContent("#revision code"), active);
     await capture("stopped");
     await preview();
     drift = true;
     await click("confirm");
     await status("Index incomplete");
     drift = false;
-    assert.equal(await p.textContent("#revision"), active);
+    await focus("preview");
+    assert.ok(await p.isHidden("#confirm"));
+    assert.equal(await p.textContent("#files ul"), "");
+    assert.equal(await p.textContent("#revision code"), active);
+    assert.match(await p.innerText("#revision"), /153 files searchable/);
     await capture("failed");
     await preview();
     await click("confirm");
@@ -230,8 +287,17 @@ async function review(device, width, height, iteration) {
     await press("Enter");
     await check("folderlast", 1001, "folder");
     await capture("rechecked");
-    await click("close");
-    await status("Session closed");
+    if (device === "phone") {
+      clock = 900000;
+      await click("preview");
+      await status("Access expired");
+      await focus("code");
+      assert.ok(await p.isHidden("#sources"));
+      await capture("expired");
+    } else {
+      await click("close");
+      await status("Session closed");
+    }
     assert.equal(await p.textContent("#results"), "");
     assert.deepEqual(errors, []);
   } catch (error) {

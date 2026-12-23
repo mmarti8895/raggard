@@ -57,6 +57,15 @@ async function start(t, options) {
   return { connect, post, path, pin, code, origin };
 }
 const terms = { query: "orchid" };
+test("paired prebuilt catalogs cannot enable source management through review", async (t) => {
+  const { connect, post } = await start(t);
+  const review = { review: 1 };
+  assert.equal((await post("progress", review)).status, 403);
+  await connect();
+  const result = await post("progress", review);
+  assert.equal(result.status, 400);
+  assert.deepEqual(await result.json(), { error: "Request refused." });
+});
 test("paired browser searches the approved commit and checks its citation", async (t) => {
   const { connect, post, pin } = await start(t);
   await connect();

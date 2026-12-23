@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -817,4 +819,125 @@ test("long refresh preserves clean equivalence and never restores a withdrawn gr
     openCatalog(fresh).query(repositoryRequest).evidence[0].line,
     1001,
   );
+});
+
+test("sources validates the full lexical snapshot and keeps independent ID reads", async (t) => {
+  const { out, stage, commit, write } = fixture(t);
+  stage("src/other.md", "Topsecret.");
+  write(commit("orchid.\n".repeat(1000) + "Tail."));
+  const { manage } = await import("../cli-sources.mjs");
+  const check = async () => (await manage({ catalog: out })).data.index;
+  assert.equal(await check(), "ready");
+  const grant = json(out),
+    snapshot = json(out + ".keywords"),
+    id = Object.keys(snapshot.records)[0];
+  for (const [mutate, expected] of [
+    [(r) => (r[id].counts[99999] = []), "invalid"],
+    [(r) => (r[id].counts[0] = [["wrong", 1]]), "invalid"],
+    [(r) => delete r[id], "invalid"],
+    [(r) => (r.extra = r[id]), "invalid"],
+    [(r) => (r[id].sha256 = "0".repeat(64)), "invalid"],
+    [(r) => (r[id].objectId = "0".repeat(40)), "invalid"],
+    [(r) => (r[id].vectors = []), "unchecked"],
+  ]) {
+    const draft = structuredClone(snapshot);
+    mutate(draft.records);
+    const bytes = encodeSnapshot(draft);
+    writeFileSync(out + ".keywords", bytes);
+    writeFileSync(
+      out,
+      JSON.stringify({ ...grant, keywordIndex: digest(bytes) }),
+    );
+    assert.equal(await check(), expected);
+  }
+  await assert.rejects(manage({ catalog: out, include: ["src"] }), { code: 3 });
+  await assert.rejects(manage({ catalog: out, "withdraw-to": "other" }), {
+    code: 3,
+  });
+  writeFileSync(out, JSON.stringify(grant));
+  renameSync(out + ".keywords", out + ".gone");
+  assert.equal(await check(), "invalid");
+  assert.equal(
+    openCatalog(out).query({ query: "Topsecret", source_ids: [id] }).status,
+    "complete",
+  );
+});
+test("publisher leaves a competing companion untouched when the grant link fails", (t) => {
+  const { out, commit, write } = fixture(t);
+  const link = fs.linkSync;
+  const mock = t.mock.method(fs, "linkSync", (from, to) => {
+    if (to !== out) return link(from, to);
+    renameSync(out + ".keywords", out + ".aside");
+    writeFileSync(out + ".keywords", "other writer");
+    throw Error("conflict");
+  });
+  syncBuiltinESMExports();
+  t.after(() => {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  });
+  assert.throws(() => write(commit("Orchid.")), /Could not create/);
+  assert.equal(existsSync(out), false);
+  assert.equal(readFileSync(out + ".keywords", "utf8"), "other writer");
+});
+test("sources refuses readiness if the companion changes during verification", async (t) => {
+  const { out, commit, write } = fixture(t);
+  write(commit("Orchid."));
+  const { manage } = await import("../cli-sources.mjs");
+  const key = out + ".keywords";
+  const read = fs.readSync;
+  t.mock.method(fs, "readSync", (...args) => {
+    const n = read(...args);
+    if (args[1].toString().includes('"records"')) {
+      renameSync(key, key + ".old");
+      writeFileSync(key, args[1]);
+    }
+    return n;
+  });
+  assert.equal((await manage({ catalog: out })).data.index, "invalid");
+});
+
+test("sources refuses a rehashed index beyond the character limit", async (t) => {
+  const { out, commit, write, git } = fixture(t);
+  const text = "Orchid.".padEnd(100000);
+  write(commit(text));
+  const grant = json(out),
+    snap = json(out + ".keywords");
+  const [id] = Object.keys(grant.sources);
+  const pin = commit(text + " ");
+  grant.sources[id].commit = pin.commit;
+  snap.records[id].sha256 = digest(text + " ");
+  snap.records[id].objectId = git(["rev-parse", pin.commit + ":" + pin.path]);
+  const bytes = encodeSnapshot(snap);
+  writeFileSync(out + ".keywords", bytes);
+  writeFileSync(out, JSON.stringify({ ...grant, keywordIndex: digest(bytes) }));
+  const { manage } = await import("../cli-sources.mjs");
+  assert.equal((await manage({ catalog: out })).data.index, "invalid");
+});
+
+test("in-flight repository hits and misses refuse withdrawal at the final authority read", (t) => {
+  const { out, write, commit } = fixture(t);
+  const pin = commit("Orchid.");
+  const open = fs.openSync;
+  for (const query of ["Orchid", "Absent"]) {
+    const path = out + query;
+    write(pin, path);
+    const reader = openCatalog(path);
+    let reads = 0;
+    const mock = t.mock.method(fs, "openSync", (target, ...args) => {
+      if (target === path && ++reads === 2) renameSync(path, path + ".retired");
+      return open(target, ...args);
+    });
+    syncBuiltinESMExports();
+    try {
+      assert.throws(() => reader.query({ query, scope: "repository" }), {
+        status: 404,
+      });
+      assert.equal(reads, 2);
+      assert.equal(reader.current(), false);
+    } finally {
+      mock.mock.restore();
+      syncBuiltinESMExports();
+    }
+  }
 });

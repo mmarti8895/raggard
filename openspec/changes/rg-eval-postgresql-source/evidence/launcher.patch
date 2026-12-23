@@ -1,0 +1,78 @@
+--- a/README.md
++++ b/README.md
+@@ -146,4 +146,8 @@
+ For Python coverage and browser tests, follow the [Nexus verification steps](nexus/README.md#verify) to install the coverage tool and the Chromium build expected by Playwright.
+ 
++### Check PostgreSQL workspace availability
++
++Run `.\raggard.cmd workspace --help` or `./raggard workspace --help`. The optional `workspace --postgres-profile ALIAS` accepts one approved alias in a private terminal. Never enter a password or connection string. This evaluation has no live profiles. A valid alias exits 4 before pairing or database access. Invalid arguments, mixed source modes and redirected input exit 2.
++
+ ### Search a folder or a whole Git checkout
+ 
+--- a/nexus/cli-workspace.mjs
++++ b/nexus/cli-workspace.mjs
+@@ -119,7 +119,7 @@
+   title: "Connect a folder or Git project",
+   usage:
+-    "workspace [--folder PATH] [--repo CHECKOUT] [--retrieval lexical|vector|hybrid] [--model-port PORT]\nChoose at least one source. Requires a private terminal.\nVector and hybrid require prepared embeddings. Set a local port from 1024 to 65535 to offer Qwen in the browser.",
++    "workspace [--folder PATH] [--repo CHECKOUT] [--retrieval lexical|vector|hybrid] [--model-port PORT]\nChoose at least one source. Requires a private terminal.\nVector and hybrid require prepared embeddings. Set a local port from 1024 to 65535 to offer Qwen in the browser.\nraggard workspace --postgres-profile ALIAS\nUse one approved PostgreSQL profile alone. Live profiles are unavailable in this evaluation.",
+   options: Object.fromEntries(
+-    Object.keys(prompts).map((key) => [key, "string"]),
++    [...Object.keys(prompts), "postgres-profile"].map((key) => [key, "string"]),
+   ),
+   async guide(io) {
+@@ -137,4 +137,15 @@
+     if (!io.interactive)
+       invalid("Workspace pairing requires a private terminal.");
++    if (Object.hasOwn(values, "postgres-profile")) {
++      if (
++        Object.keys(values).length !== 1 ||
++        !/^[a-z][a-z0-9-]{0,31}$/.test(values["postgres-profile"])
++      )
++        invalid("Supply one approved PostgreSQL profile alias alone.");
++      throw new CliError(
++        4,
++        "PostgreSQL profile unavailable. Check approved prerequisites.",
++      );
++    }
+     const { retrieval = "lexical", "model-port": generatorPort } = values;
+     if (!["lexical", "vector", "hybrid"].includes(retrieval))
+--- a/nexus/tests/cli-workspace.test.mjs
++++ b/nexus/tests/cli-workspace.test.mjs
+@@ -453,2 +453,36 @@
+   assert.doesNotMatch(ctx.output.join(" "), /pairing code/);
+ });
++
++test("exclusive PostgreSQL aliases require a real approved profile before pairing", async (t) => {
++  const { io, output, temp } = launchContext(t);
++  const args = ["workspace", "--postgres-profile", "lab-export"];
++  assert.equal(await main([workspace], args, io), 4);
++  assert.deepEqual(output, [
++    "PostgreSQL profile unavailable. Check approved prerequisites.",
++  ]);
++  for (const values of [
++    [...args, "--folder", temp],
++    [...args, "--repo", temp],
++    [...args, "--model-port", "3000"],
++    [...args, "--retrieval", "lexical"],
++    [...args, "--json"],
++    [...args, "--postgres-profile", "lab-export"],
++    ["workspace", "--postgres-profile", "secret://untrusted"],
++    ["workspace", "--postgres-profile="],
++  ])
++    assert.equal(await main([workspace], values, io), 2);
++  assert.equal(await main([workspace], args, { ...io, interactive: false }), 2);
++  assert.equal(await main([workspace], ["workspace", "--help"], io), 0);
++  assert.match(output.at(-1), /^raggard workspace --postgres-profile ALIAS$/m);
++  assert.doesNotMatch(output.join(" "), /secret|pairing code/);
++  const secure = t.mock.fn();
++  await assert.rejects(
++    workspace.run(
++      { io, values: { "postgres-profile": "lab-export" } },
++      { temp, secure },
++    ),
++    { code: 4 },
++  );
++  assert.equal(secure.mock.callCount(), 0);
++  assert.deepEqual(readdirSync(temp), []);
++});

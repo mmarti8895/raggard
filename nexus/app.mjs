@@ -1,4 +1,17 @@
 import {
+  compare,
+  slots,
+  citation,
+  build,
+  sources,
+  checkLabel,
+  tree,
+  scan,
+  capacity,
+  storedUnits,
+  FolderError,
+} from "./collection.mjs";
+import {
   initialGraph,
   limits,
   run,
@@ -168,15 +181,33 @@ export function mountWorkspace() {
           btn("new", "new", "New question", "New question", "nx-new")
         : "");
   }
+  const suspended = new Map();
+  function reservations(except) {
+    return Array.from(suspended.values())
+      .filter((g) => g !== except)
+      .map((g) => ({ name: g.label }));
+  }
   function sourcePanel() {
     const panel = $("sources");
     panel.hidden = view !== "ask";
     if (panel.hidden) return;
     panel.innerHTML = `<div id="resize" role="separator" tabindex="0" aria-label="Resize sources" aria-orientation="vertical" aria-valuemin="248" aria-valuemax="460" aria-valuenow="${prefs.width}"></div>
- <div class="nx-row"><h2>${icon("layers")} Sources <small>${docs.length}</small></h2>${btn("sources", "close", "", "Close sources")}</div>
+ <div class="nx-row"><h2>${icon("layers")} Sources <small>${sources(docs).length + suspended.size}</small></h2>${btn("sources", "close", "", "Close sources")}</div>
  ${btn("add", "add", "Add source", "Add source", "nx-add")}
  <div class="nx-row"><h3>In context</h3><button data-action="all" class="nx-link" ${docs.length ? "" : "hidden"}>${docs.every((d) => d.enabled) ? "Deselect all" : "Select all"}</button></div>
- <div class="nx-docs">${docs.map((d, i) => `<div class="nx-source"><button data-action="doc:${i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${[...d.text.replace(/\p{White_Space}/gu, "")].length.toLocaleString()} non-space characters</small></span></button><input type="checkbox" data-doc="${i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`).join("") || "<p>Add a document to get started.</p>"}</div>
+ <div class="nx-docs">${
+   sources(docs)
+     .map(
+       (d) =>
+         `<div class="nx-source"><button data-action="doc:${d.i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${d.group ? d.group.count + " files · Ready" : [...d.text.replace(/\p{White_Space}/gu, "")].length.toLocaleString() + " non-space characters"}</small></span></button><input type="checkbox" data-doc="${d.i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`,
+     )
+     .join("") +
+     Array.from(
+       suspended.values(),
+       (g) =>
+         `<section class="nx-retry"><strong>${escape(g.label)}</strong> · Unavailable${btn("retry:" + g.id, "add", "Select folder again")}${removal(g.id)}</section>`,
+     ).join("") || "<p>Add a document to get started.</p>"
+ }</div>
  <div class="nx-foot">${icon("lock")}<span>Sources stay in this tab.<br>Reload to clear your session.</span></div>`;
     const grip = $("resize");
     function width(n) {
@@ -209,18 +240,24 @@ export function mountWorkspace() {
       "</svg>"
     );
   }
+  let scope = null;
+  function authorized() {
+    return docs.filter((d) => d.enabled && (!scope || d.group?.id === scope));
+  }
   function composer() {
-    const count = docs.filter((d) => d.enabled).length;
-    return `<form id="askForm"><textarea id="question" maxlength="500" rows="2" aria-label="Ask a question" placeholder="Ask a question about your sources…">${escape(draft)}</textarea><div class="nx-compose">${btn("add", "add", "", "Add source")}${btn("sources", "layers", count + (count === 1 ? " source" : " sources"), "Choose sources", "nx-count")}<div class="nx-spacer"></div>${btn("pipeline", "studio", "Pipeline", "Inspect pipeline", "nx-pipe")}<button type="submit" class="nx-send" title="Ask (Enter)" aria-label="Ask">${icon("send")}</button></div></form><p role="alert" id="askError"></p>`;
+    const count = sources(authorized()).length;
+    return `${scope ? `<div id="scope">Only · ${escape(authorized()[0]?.group.label ?? "Folder unavailable")} ${btn("unScope", "layers", "All selected sources")}</div>` : ""}<form id="askForm"><textarea id="question" maxlength="500" rows="2" aria-label="Ask a question" placeholder="Ask a question about your sources…">${escape(draft)}</textarea><div class="nx-compose">${btn("add", "add", "", "Add source")}${btn("sources", "layers", count + (count === 1 ? " source" : " sources"), "Choose sources", "nx-count")}<div class="nx-spacer"></div>${btn("pipeline", "studio", "Pipeline", "Inspect pipeline", "nx-pipe")}<button type="submit" class="nx-send" title="Ask (Enter)" aria-label="Ask">${icon("send")}</button></div></form><p role="alert" id="askError"></p>`;
   }
   function turnPanel() {
-    const selected = docs.filter((d) => d.enabled);
+    const selected = authorized();
     const source = graph.nodes.find((node) => node.type === "source");
-    const active = selected.slice(0, source?.limit);
+    const blocked =
+      selected.some((d) => d.group) && source?.limit < selected.length;
+    const active = blocked ? [] : selected.slice(0, source?.limit);
     const size = active.length ? selectionSize(active) : 0;
     const plan = planTurn(null);
     return `<details id="turn">
-      <summary><strong>This turn</strong> <span>${selected.length} of ${docs.length} selected${active.length < selected.length ? " · searching " + active.length : ""} · ${size.toLocaleString("en-US")} passages</span></summary>
+      <summary><strong>This turn</strong> <span>${sources(selected).length} of ${sources(docs).length + suspended.size} selected${blocked ? " · raise Studio Document limit" : active.length < selected.length ? " · searching " + active.length : ""} · ${size.toLocaleString("en-US")} passages</span></summary>
       <div class="nx-turn-info"><div role="status"><strong>${plan.summary}</strong> · ${plan.detail}</div>
       <div><span id="length"></span> characters in question · No persistent index</div></div>
     </details>`;
@@ -263,13 +300,33 @@ export function mountWorkspace() {
   }
   function submit() {
     try {
-      if (!docs.some((d) => d.enabled))
+      const chosen = authorized();
+      if (scope && !chosen.length)
+        throw Error(
+          "Folder unavailable. Include it or choose All selected sources.",
+        );
+      if (
+        chosen.some((d) => d.group) &&
+        graph.nodes.find((n) => n.type === "source")?.limit < chosen.length
+      )
+        throw Error(
+          "Increase the Studio Document limit to " +
+            chosen.length +
+            " to search complete folders.",
+        );
+      if (!chosen.length)
         throw Error("Select a source or add a document before asking.");
       const result = run(
         graph,
-        docs.filter((d) => d.enabled).map((d) => inspectSource(d, policy)),
+        chosen.map((d) => inspectSource(d, policy)),
         redact($("question").value.trim(), policy.personal),
+        (row) => chosen.find((d) => d.name === row.name).counts?.get(row.start),
       );
+      for (const hit of result.evidence) {
+        const child = chosen.find((d) => d.name === hit.name);
+        if (child.group) hit.origin = { group: child.group, path: child.path };
+      }
+      result.retrieved = new Date().toISOString();
       result.graph = JSON.stringify(graph);
       runs = [result, ...runs].slice(0, 20);
       selected = result;
@@ -313,12 +370,14 @@ export function mountWorkspace() {
       );
     else mountExplore(main, view, runs, Math.max(0, runs.indexOf(selected)));
   }
-  function invalidate() {
+  function invalidate(keepReview = false) {
     runs = [];
     selected = null;
     draft = "";
-    modal.close();
-    modal.replaceChildren();
+    if (!keepReview) {
+      modal.close();
+      modal.replaceChildren();
+    }
     $("sources").replaceChildren();
     render();
   }
@@ -327,7 +386,11 @@ export function mountWorkspace() {
     policy = next;
     revision++;
     changed = "Local operator · " + new Date().toLocaleString();
-    const result = project(docs, policy);
+    suspended.clear();
+    const result = project(
+      docs.filter((d) => !d.group),
+      policy,
+    );
     docs = result.accepted;
     invalidate();
     notify(
@@ -356,7 +419,7 @@ export function mountWorkspace() {
       <section class="nx-impact" aria-label="Preview changes">
         <strong>Preview changes</strong>
         <div role="status" id="impact"></div>
-        <small>Saving clears past results. To restore excluded or masked text, change the rule and import again.</small>
+        <small>Saving withdraws all folder snapshots and clears past results. To restore excluded or masked text, change the rule and import again.</small>
       </section>
       <p class="nx-revision">Revision ${revision} · ${escape(changed)}</p>
       ${btn("applyPrivacy", "lock", "Save settings", "Save settings", "primary")}
@@ -367,7 +430,10 @@ export function mountWorkspace() {
       personal: $("personal").checked,
     });
     function preview() {
-      const { accepted, excluded, failed } = project(docs, choices());
+      const { accepted, excluded, failed } = project(
+        docs.filter((d) => !d.group),
+        choices(),
+      );
       const masked = accepted.filter((d) =>
         /\[(?:email|credential)\]/.test(d.text),
       ).length;
@@ -379,10 +445,261 @@ export function mountWorkspace() {
     modal.querySelector('[data-action="applyPrivacy"]').onclick = () =>
       updatePolicy(choices());
   }
+  let sequence = 0,
+    cancelReview,
+    serial = Promise.resolve();
+  function closeReview() {
+    cancelReview?.();
+    cancelReview = undefined;
+  }
+  function fileRead(file, signal) {
+    return new Promise((resolve, reject) => {
+      const reader = new window.FileReader();
+      const abort = () => {
+        reader.abort();
+        reject(Error());
+      };
+      signal.addEventListener("abort", abort, { once: true });
+      reader.onloadend = () => {
+        signal.removeEventListener("abort", abort);
+        setTimeout(() => resolve(reader.result), 0);
+      };
+      reader.onerror = () => reject(Error());
+
+      reader.readAsArrayBuffer(file);
+    });
+  }
+  function folderDialog(target) {
+    const enabled = target?.enabled ?? true;
+    const previous = new Map();
+    function suspend() {
+      if (!target || suspended.has(target.id)) return;
+      for (const d of docs)
+        if (d.group?.id === target.id)
+          previous.set(d.path, { counts: d.counts, digest: d.digest });
+      docs = docs.filter((d) => d.group?.id !== target.id);
+      suspended.set(target.id, target);
+      invalidate(true);
+    }
+    dialog(
+      target ? "Refresh " + target.label : "Add a folder",
+      `<section id="folder">
+ ${target ? "<p>Choosing a replacement stops search in this folder immediately. Cancelling later keeps it unavailable.</p>" : ""}<p id="scopeInfo">One-time copy in this tab. Reload clears it. Changes on disk require selecting the folder again. No model or agent access.</p>
+ <label>Collection name<input id="folderName" autocomplete="off" placeholder="Field notes"></label>
+ <label class="nx-rule"><input type="checkbox" id="curated">I checked this folder. It has no links, repositories or files excluded by rules in parent folders.</label>
+ <label>Choose folder<input type="file" webkitdirectory multiple id="directory" disabled></label>
+ <div role="status" id="scanStatus"></div><div role="alert" tabindex="-1" id="problem"></div>
+ <div id="review"></div><button type="button" id="again" class="nx-btn" hidden>Choose again</button>${target ? removal(target.id) : ""}${btn("close", "close", "Cancel")}</section>`,
+    );
+    const name = $("folderName"),
+      picker = $("directory"),
+      consent = $("curated"),
+      review = $("review"),
+      problem = $("problem"),
+      status = $("scanStatus");
+    if (target) {
+      name.value = target.label;
+      name.readOnly = true;
+    }
+    modal.setAttribute("aria-describedby", "scopeInfo");
+    const again = $("again");
+    again.onclick = () => {
+      edit();
+      picker.focus();
+    };
+    let operation;
+    function reset() {
+      previous.clear();
+      name.readOnly = Boolean(target);
+      consent.disabled = false;
+      operation?.abort();
+      operation = null;
+      again.hidden = true;
+      picker.closest("label").hidden = false;
+      consent.closest("label").hidden = false;
+      review.replaceChildren();
+      status.textContent = problem.textContent = "";
+      picker.disabled = true;
+    }
+    cancelReview = () => {
+      modal.removeAttribute("aria-describedby");
+      reset();
+      modal.replaceChildren();
+    };
+    function fail(error) {
+      edit();
+      problem.textContent =
+        error instanceof FolderError
+          ? error.message
+          : "Cannot verify this selection. Check permission and select folder again.";
+      problem.focus();
+    }
+    function edit() {
+      reset();
+      if (consent.checked && name.value.trim()) picker.disabled = false;
+    }
+    name.oninput = consent.onchange = edit;
+    picker.oncancel = (event) => {
+      event.stopPropagation();
+      picker.focus();
+      status.textContent = "Selection dismissed.";
+    };
+    picker.onchange = async () => {
+      if (!picker.isConnected || !modal.open) return;
+      const files = picker.files;
+      if (!files.length) {
+        status.textContent = "No files selected.";
+        return;
+      }
+      reset();
+      suspend();
+      const reserved = reservations(target);
+      const token = (operation = new AbortController());
+      const end = performance.now() + 8000;
+      const timeout = () =>
+        fail(new FolderError("Review timed out. Select folder again."));
+      const timer = setTimeout(timeout, 8000);
+      token.signal.addEventListener("abort", () => clearTimeout(timer), {
+        once: true,
+      });
+      const check = () => {
+        token.signal.throwIfAborted();
+        if (performance.now() >= end)
+          throw new FolderError("Review timed out. Select folder again.");
+      };
+      function progress(done) {
+        check();
+        status.innerHTML = `Inspecting ${done} of ${total} files <progress aria-label="Inspecting files" max="${total}" value="${done}"></progress>`;
+      }
+      const total = files.length;
+      try {
+        if (!consent.checked) throw new FolderError("Review the export first.");
+        const captured = new Date().toISOString();
+        const selection = tree(files, target?.label ?? name.value, [
+          ...docs,
+          ...reserved,
+        ]);
+        picker.value = "";
+        progress(0);
+        const pending = serial.then(() => {
+          check();
+          return scan(
+            selection,
+            {
+              progress,
+              read: (f) => fileRead(f, token.signal),
+              hash: (bytes) => {
+                check();
+                return crypto.subtle.digest("SHA-256", bytes);
+              },
+            },
+            docs.length + reserved.length,
+            storedUnits(docs),
+          );
+        });
+        serial = pending.then(
+          () => {},
+          () => {},
+        );
+        const result = await pending;
+        check();
+        const { children, root, skips, label, bytes, revision } = result;
+        const reasons = Object.entries(skips)
+          .map(([reason, n]) => n + " " + reason)
+          .join(" · ");
+        if (!children.length)
+          throw new FolderError(
+            "No eligible files. " + reasons + ". Select folder again.",
+          );
+        const summary = capacity(children, docs, enabled, reserved.length);
+        const { kept, summary: diff } = compare(children, previous);
+        token.signal.addEventListener("abort", () => kept.clear(), {
+          once: true,
+        });
+        status.textContent = `${children.length} eligible files · ${bytes} bytes · ${total - children.length} skipped`;
+        review.innerHTML = `<h3 tabindex="-1">Review ${escape(label)}</h3><strong>Folder · ${escape(root)}</strong>
+ <p>${reasons}</p>${target ? `<p>${diff}</p>` : ""}
+ <p>${summary.slots} document slots left after import · ${summary.active} active files · ${summary.passages}/1,000 passages · ${summary.units}/100,000 units (${100000 - summary.units} left)</p>
+ ${children.map((c) => `<details><summary>${escape(c.path)} · ${c.size} bytes</summary><code>${c.digest}</code></details>`).join("")}
+ <details><summary>Snapshot details</summary><code>${revision}</code></details>
+ <button type="button" class="nx-btn primary" id="approve">${target ? "Replace " + escape(label) + " with" : "Index"} ${children.length} reviewed files</button>`;
+        const approval = $("approve");
+        const version = docs;
+        approval.onclick = async () => {
+          if (token.signal.aborted || approval.disabled) return;
+          approval.disabled = true;
+          again.hidden = true;
+          name.readOnly = consent.disabled = true;
+          const deadline = performance.now() + 9000;
+          const expired = () =>
+            new FolderError("Index timed out. Select folder again.");
+          const alarm = setTimeout(() => fail(expired()), 9000);
+          token.signal.addEventListener("abort", () => clearTimeout(alarm), {
+            once: true,
+          });
+          function current() {
+            token.signal.throwIfAborted();
+            if (performance.now() >= deadline) throw expired();
+            if (
+              docs !== version ||
+              name.value.trim() !== label ||
+              !consent.checked
+            )
+              throw new FolderError("Review changed. Select folder again.");
+          }
+          const group = {
+            id: target?.id ?? ++sequence,
+            label,
+            revision,
+            root,
+            time: captured,
+            count: children.length,
+          };
+          const step = async (n) => {
+            current();
+            status.innerHTML = `Indexing ${n} of ${children.length} · ${n} complete · ${children.length - n} queued · ${children.slice(0, n).filter((c) => kept.has(c.path)).length} reused · ${total - children.length} skipped · 0 failed <progress aria-label="Indexing" value="${n}" max="${children.length}"></progress>`;
+            await new Promise((resolve) => setTimeout(resolve, 0));
+            current();
+          };
+          try {
+            await step(0);
+            const indexed = await build(children, group, step, kept, enabled);
+            current();
+            capacity(children, docs, enabled, reserved.length);
+            current();
+            const reused = kept.size;
+            suspended.delete(group.id);
+            docs = [...docs, ...indexed];
+            closeReview();
+            invalidate();
+            notify(
+              `Ready · ${children.length - reused} indexed · ${reused} reused`,
+            );
+            ($("question") ?? main).focus();
+          } catch (error) {
+            if (!token.signal.aborted) fail(error);
+          } finally {
+            clearTimeout(alarm);
+          }
+        };
+        picker.closest("label").hidden = consent.closest("label").hidden = true;
+        again.hidden = false;
+        review.querySelector("h3").focus();
+      } catch (error) {
+        if (!token.signal.aborted) {
+          picker.value = "";
+          fail(error);
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+    name.focus();
+  }
   function addSource() {
     dialog(
       "Add source",
-      `<p>Choose a Markdown or text file, or paste text. It stays in this tab.</p>
+      `${"webkitdirectory" in document.createElement("input") ? btn("folder", "layers", "Folder") : "<p>Folder selection unavailable. Use File or Paste.</p>"}<p>Choose a Markdown or text file, or paste text. It stays in this tab.</p>
  <label>Choose file<input type="file" id="file" accept=".md,.txt,text/plain,text/markdown"></label>
  <label>Source name<input id="name" maxlength="120" placeholder="Project notes"></label>
  <label>Source preview<textarea id="body" rows="7" spellcheck="false" aria-describedby="contentCount feedback"></textarea></label>
@@ -429,6 +746,11 @@ export function mountWorkspace() {
         $("contentCount").textContent =
           count.toLocaleString("en-US") + " non-space characters";
         if (!candidate.name || !candidate.text.trim()) return;
+        checkLabel(candidate.name, [
+          ...docs.filter((d) => d.group),
+          ...reservations(),
+        ]);
+        slots(docs.length + suspended.size + 1);
         const used = selectionSize([...docs, candidate]);
         $("capacity").hidden = false;
         $("capacity").value = used;
@@ -500,10 +822,25 @@ export function mountWorkspace() {
   }
   function selectSources(enabled, index) {
     const next = docs.map((d, i) =>
-      index === undefined || i === index ? { ...d, enabled } : d,
+      index === undefined ||
+      i === index ||
+      (d.group && d.group === docs[index].group)
+        ? { ...d, enabled }
+        : d,
     );
     try {
       selectionSize(next);
+      if (
+        !enabled &&
+        docs.some((d, i) => d.group && d.enabled && !next[i].enabled)
+      ) {
+        runs = [];
+        selected = null;
+        draft = "";
+        modal.replaceChildren();
+        rail();
+        diagnostics();
+      }
       docs = next;
       return true;
     } catch (e) {
@@ -511,7 +848,46 @@ export function mountWorkspace() {
       return false;
     }
   }
+  function removal(id) {
+    return btn("withdraw:" + id, "close", "Remove folder");
+  }
+  function removeFolder(id) {
+    const children = docs.filter((d) => d.group?.id === id);
+    const target = suspended.get(id) ?? children[0].group;
+    dialog(
+      "Remove " + target.label + "?",
+      `<p>${children.length} files available. Removal clears old answers and stops pending work. Your disk files stay unchanged.</p>` +
+        btn("keep:" + id, "left", "Keep folder") +
+        btn("confirm:" + id, "close", "Confirm removal"),
+    );
+    modal.querySelector("[data-action^='keep:']").focus();
+  }
+  function returnFocus() {
+    const add = main.querySelector("[data-action=add]");
+    (add ?? main).focus();
+  }
+  function details(group) {
+    dialog(
+      group.label,
+      btn(
+        "only:" + docs.findIndex((d) => d.group === group),
+        "find",
+        "Search only this folder",
+      ) +
+        btn("refresh:" + group.id, "add", "Refresh by selecting again") +
+        removal(group.id) +
+        `<p>${group.count} files · Ready · This tab only</p><details><summary>Snapshot</summary>${group.time} · ${group.revision}</details>` +
+        docs
+          .filter((d) => d.group === group)
+          .map(
+            (d) =>
+              `<details><summary>${escape(d.path)} · ${d.size} bytes</summary>${d.digest}</details>`,
+          )
+          .join(""),
+    );
+  }
   function palette() {
+    closeReview();
     dialog(
       "Search workspace",
       '<input id="query" aria-label="Search workspace" placeholder="Find a page, source or question"><div id="results"></div>',
@@ -521,7 +897,12 @@ export function mountWorkspace() {
       ["add", "add", "Add source"],
       ["dark", "moon", "Toggle theme"],
       ["privacy", "lock", "Settings · Context privacy"],
-      ...docs.map((d, i) => ["doc:" + i, "file", d.name]),
+      ...Array.from(suspended.values(), (g) => [
+        "retry:" + g.id,
+        "file",
+        g.label + " · Unavailable",
+      ]),
+      ...sources(docs).map((d) => ["doc:" + d.i, "file", d.name]),
       ...runs.map((r, i) => ["recent:" + i, "chat", r.question]),
     ];
     const q = $("query");
@@ -533,14 +914,49 @@ export function mountWorkspace() {
           .join("") || "<p>No matches</p>";
     };
     q.onkeydown = (e) => {
-      if (e.key === "Enter") $("results").querySelector("button")?.click();
+      if (e.key === "Enter") {
+        e.preventDefault();
+        $("results").querySelector("button")?.click();
+      }
     };
     q.oninput();
     q.focus();
   }
   function action(command) {
     const [a, index] = command.split(":");
+    closeReview();
     modal.close();
+    if (a === "only" || a === "unScope") {
+      scope = a === "only" ? docs[index].group.id : null;
+      invalidate();
+      if (view !== "ask") navigate("ask");
+      else $("question").focus();
+      return;
+    }
+    if (a === "withdraw") return removeFolder(Number(index));
+    if (a === "confirm") {
+      docs = docs.filter((d) => d.group?.id !== Number(index));
+      suspended.delete(Number(index));
+      invalidate();
+      returnFocus();
+      notify("Folder removed. Past answers cleared.");
+      return;
+    }
+    if (a === "keep") {
+      modal.replaceChildren();
+      returnFocus();
+      return;
+    }
+    if (a === "refresh") {
+      const d = docs.find((d) => d.group?.id === Number(index));
+      return folderDialog({
+        id: d.group.id,
+        label: d.group.label,
+        enabled: d.enabled,
+      });
+    }
+    if (a === "retry") return folderDialog(suspended.get(Number(index)));
+    if (a === "folder") return folderDialog();
     if (Object.hasOwn(pages, a)) return navigate(a);
     if (a === "rail" || a === "sources") {
       if (mobile.matches) {
@@ -596,6 +1012,7 @@ export function mountWorkspace() {
     else if (a === "add") addSource();
     else if (a === "doc") {
       const d = docs[index];
+      if (d.group) return details(d.group);
       dialog(
         d.name,
         "<pre></pre>" +
@@ -615,9 +1032,24 @@ export function mountWorkspace() {
       notify("Source removed. Cleared earlier results.");
     } else if (a === "cite") {
       const e = selected.evidence.filter((e) => e.selected)[index];
+
+      let info = "";
+      if (e.origin) {
+        const child = authorized().find(
+          (d) => d.group === e.origin.group && d.path === e.origin.path,
+        );
+        const { line, start, end } = citation(child, e);
+        info = `<p>Line ${line} · bytes [${start},${end})</p><details><summary>Original UTF-8 · ${escape(selected.strategy)}</summary>Snapshot ${child.group.time}<br>Retrieved ${selected.retrieved}<br>Revision ${child.group.revision}<br>Child SHA-256 ${child.digest}</details>`;
+      }
       dialog(
         e.name,
-        "<pre>" + escape(e.text) + "</pre><p>" + escape(e.reason) + "</p>",
+        "<pre>" +
+          escape(e.text) +
+          "</pre><p>" +
+          escape(e.reason) +
+          "</p>" +
+          info +
+          (e.origin ? removal(e.origin.group.id) : ""),
       );
     } else if (a === "all") {
       const enabled = !docs.every((d) => d.enabled);
@@ -657,7 +1089,21 @@ export function mountWorkspace() {
       ? "Deselect all"
       : "Select all";
   };
-  window.addEventListener("hashchange", render);
+  window.addEventListener("pagehide", () => {
+    closeReview();
+    docs = docs.filter((d) => !d.group);
+    suspended.clear();
+    invalidate();
+    $("notice").textContent = "";
+  });
+  modal.oncancel = closeReview;
+  window.addEventListener("hashchange", () => {
+    if (cancelReview) {
+      closeReview();
+      modal.close();
+    }
+    render();
+  });
   document.querySelector(".skip").onclick = (e) => {
     e.preventDefault();
     main.focus();

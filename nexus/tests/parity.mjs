@@ -20,6 +20,7 @@ import { createWorkspace } from "../connected.mjs";
 import { repository } from "./repository.mjs";
 import { splitPassages } from "../engine.mjs";
 import { checkJourney } from "./evidence-journey.mjs";
+import { protect } from "../cli-private.mjs";
 
 const agentsOnly = process.argv.includes("--evidence-agents");
 const edgeLines = new Map([
@@ -308,6 +309,7 @@ async function checkedEvidence(path, mixed, width, scenario, term = "orchid") {
       : [
           term,
           ...(term === "Finalmarker" ? edgeLines.keys() : []),
+          ...(term === "Freshmarker" ? ["orchid"] : []),
           ...misses,
           term,
         ]) {
@@ -893,6 +895,7 @@ try {
     "Absent and excluded queries empty. Live withdrawal refused. Disconnected Python status 0. Fresh agent pair verified.",
   );
   await verifySections();
+  await verifyLifecycle();
   if (!agentsOnly) {
     assert.equal(browserChecks.size, 0, "uncompared browser evidence");
     console.log(
@@ -954,6 +957,208 @@ try {
   }
 } finally {
   rmSync(dir, { recursive: true, force: true });
+}
+
+async function verifyLifecycle() {
+  const lab = mkdtempSync(join(dir, "Private lab "));
+  protect(lab);
+  const repo = repository(lab);
+  const name = launchers[0];
+  const guide = "docs/guide.md",
+    retained = join(lab, "Retained");
+  const old = join(lab, "Agent A.json"),
+    prior = join(retained, "Agent A.json");
+  const browser = join(lab, "Browser A.json");
+  const short = "Préface.\r\nOrchid.";
+  repo.stage(guide, short);
+  repo.stage("docs/stable.md", "Kept.");
+  const a = repo.commit("Outside.");
+  const files = new Map([
+    [guide, { path: guide, text: short }],
+    ["docs/stable.md", { path: "docs/stable.md", text: "Kept." }],
+  ]);
+  const first = approvePair(old, a.commit, files, repo.root);
+  if (!agentsOnly)
+    assert.deepEqual(approvePair(browser, a.commit, files, repo.root), first);
+  const next = "Révision.\r\n".repeat(1000) + "Freshmarker.";
+  repo.stage(guide, next);
+  const b = repo.commit("Current.");
+  const args = ["sources", "--catalog", old];
+  const retire = [...args, "--withdraw-to", retained];
+  const review = json(name, retire);
+  assert.equal(review.operation, "withdraw_preview");
+  assert.equal(review.count, 2);
+  const journey = {
+    observations: {},
+    misses: [],
+    retire() {
+      assert.deepEqual(
+        json(launchers.at(-1), [...retire, "--confirm", review.review]),
+        { v: 1, operation: "withdraw", status: "withdrawn", reusable: true },
+      );
+      assert.deepEqual(readdirSync(retained).sort(), [
+        "Agent A.json",
+        "Agent A.json.keywords",
+      ]);
+    },
+  };
+  for (const launcher of launchers) {
+    const check = json(launcher, args);
+    assert.equal(check.index, "ready");
+    assert.ok(
+      check.files.every(
+        (row) => row.head === "different" && row.pin === a.commit,
+      ),
+    );
+    const result = launch(launcher, args);
+    assert.equal(result.status, 0);
+    assert.match(result.stdout, /Different commit/);
+    assert.ok(!result.stdout.includes(lab));
+    const proposal = json(launcher, [...args, "--include", "docs"]);
+    assert.equal(proposal.commit, b.commit);
+    assert.deepEqual(
+      proposal.files.map((f) => f.change),
+      ["changed", "unchanged"],
+    );
+    assert.deepEqual(json(launcher, retire), review);
+    journey.observations[launcher] = json(launcher, [
+      "query",
+      "orchid",
+      "--catalog",
+      old,
+      "--repository",
+    ]);
+  }
+  const ids = first.sources.map((s) => s.id);
+  const programs = () =>
+    Object.fromEntries(first.sources.map((s) => [s.id, files.get(s.path)]));
+  const hit = (query, line) => ({
+    query,
+    scope: "repository",
+    expectedId: ids[0],
+    line,
+  });
+  if (!agentsOnly) {
+    const { checkCollection } = await import("./collection-browser.mjs");
+    const { checkPostgres } = await import("./postgres-browser.mjs");
+    async function compare(check, sentinel, source) {
+      const phases = [];
+      await check(async (phase) => {
+        for (const launcher of launchers) {
+          const query = (term) =>
+            json(launcher, ["query", term, "--catalog", old, "--repository"]);
+          assert.deepEqual(query("orchid"), journey.observations[launcher]);
+          const miss = query(sentinel);
+          assert.equal(miss.status, "insufficient_evidence");
+          assert.deepEqual(miss.evidence, []);
+          refused(launcher, [old, "--source", source], 3, sentinel);
+        }
+        await verify(old, {
+          pin: a,
+          ids,
+          programs: programs(),
+          cases: [
+            hit("orchid", 2),
+            { query: sentinel, scope: "repository", line: null },
+            { query: sentinel, source_ids: [source], status: 404 },
+          ],
+        });
+        phases.push(phase);
+      });
+      assert.deepEqual(phases, ["before", "during", "after"]);
+      console.log(
+        source + " isolation verified before, during and after withdrawal.",
+      );
+    }
+    await compare(checkCollection, "Spare", "browser-folder");
+    await compare(checkPostgres, "Cedar", "browser-postgres");
+  }
+  await verify(old, {
+    journey,
+    pin: a,
+    ids,
+    programs: programs(),
+    cases: [hit("orchid", 2)],
+  });
+  assert.deepEqual(journey.withdrawn, [404, 404, true]);
+  const retainedPair = () =>
+    [prior, prior + ".keywords"].map((file) => readFileSync(file));
+  const protectedBytes = retainedPair();
+  const replay = launch(name, [
+    ...retire,
+    "--confirm",
+    review.review,
+    "--json",
+  ]);
+  assert.equal(replay.status, 3);
+  assert.equal(replay.stdout, "");
+  assert.match(replay.stderr, /^REFUSED/);
+  assert.deepEqual(retainedPair(), protectedBytes);
+  for (const launcher of launchers) {
+    refused(launcher, [old, "--repository"], 3);
+    assert.deepEqual(journey.observations[launcher], journey.observations.http);
+  }
+  if (!agentsOnly) {
+    const allowed = await checkedEvidence(browser, undefined, 0, "independent");
+    assert.equal(allowed.get("orchid")[0].commit, a.commit);
+  }
+  files.set(guide, { path: guide, text: next });
+  const fresh = join(lab, "Agent B.json"),
+    clean = join(lab, "Browser B.json");
+  const publish = [
+    "catalog",
+    "--repo",
+    repo.root,
+    "--indexed",
+    "--include",
+    "docs",
+    "--commit",
+    b.commit,
+    "--reuse",
+    prior,
+  ];
+  const preview = json(name, publish);
+  assert.deepEqual(preview.index, { built: 1, reused: 1, removed: 0 });
+  assert.deepEqual(preview.sources, first.sources);
+  assert.deepEqual(json(name, [...publish, "--output", fresh]), preview);
+  approvePair(clean, b.commit, files, repo.root);
+  assert.deepEqual(
+    readFileSync(fresh + ".keywords"),
+    readFileSync(clean + ".keywords"),
+  );
+  const blob = execFileSync(
+    "git",
+    ["cat-file", "blob", b.commit + ":" + guide],
+    { cwd: repo.root, env: cleanEnv, timeout: 5000 },
+  );
+  assert.deepEqual(blob, Buffer.from(next));
+  const browserChecks = agentsOnly
+    ? undefined
+    : await checkedEvidence(clean, undefined, 0, "independent", "Freshmarker");
+  for (const launcher of launchers) {
+    const run = (q) =>
+      json(launcher, ["query", q, "--repository", "--catalog", fresh]);
+    assert.equal(run("Freshmarker").evidence[0].git.commit, b.commit);
+    assert.deepEqual(run("orchid").claims, []);
+    refused(launcher, [old, "--repository"], 3);
+  }
+  await verify(fresh, {
+    pin: b,
+    ids,
+    programs: programs(),
+    browserChecks,
+    cases: [
+      hit("Freshmarker", 1001),
+      ...misses.map((q) => hit(q, null)),
+      hit("orchid", null),
+    ],
+  });
+  if (browserChecks) assert.equal(browserChecks.size, 0);
+  console.log(
+    "Lifecycle",
+    launchers.join(" + "),
+    "A withdrawn with open readers, B verified from raw blob at line 1001, 1 rebuilt, 1 reused, old term absent.",
+  );
 }
 
 async function verifySections() {
@@ -1109,6 +1314,13 @@ async function compare({
   const responses = [];
   if (journey) {
     journey.boundaries = [];
+    const management = await fetch(new URL("/eval/v1/sources", url), {
+      method: "POST",
+      headers: { Authorization: "Bearer " + token },
+      signal: AbortSignal.timeout(5000),
+    });
+    assert.equal(management.status, 404);
+    assert.deepEqual(await management.json(), { error: "Not found." });
     for (const [headers, error] of [
       [{}, "Authorization required."],
       [
@@ -1471,6 +1683,7 @@ async function compare({
       messages.slice(0, 3),
       journey.observations.http,
       journey.term,
+      journey.retire,
     );
   console.log(
     `HTTP, MCP stdio and Python agree on ${requests.length} ${requests.length === 1 ? "case" : "cases"} for ${cases.some((c) => c.mode) ? "repository search including hybrid mode" : "source selection and retrieval"}.`,
@@ -1508,6 +1721,7 @@ async function withdrawAgent(
   handshake,
   expected,
   term = "orchid",
+  retire,
 ) {
   const proc = spawn(process.execPath, ["stdio.mjs", path], {
     env: agent,
@@ -1540,7 +1754,8 @@ async function withdrawAgent(
       (await send({ ...call, id: 3 })).structuredContent,
       expected,
     );
-    renameSync(path, path + ".withdrawn");
+    if (retire) retire();
+    else renameSync(path, path + ".withdrawn");
     assert.deepEqual((await send({ id: 4, method: "tools/list" })).tools, []);
     const denial = await send({ ...call, id: 5 });
     assert.deepEqual(denial, {

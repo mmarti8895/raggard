@@ -62,7 +62,7 @@ function checkOffsets(total) {
   return total;
 }
 
-export function readSnapshot(path, grant) {
+export function readSnapshot(path, grant, strict = false) {
   const bytes = read(path + ".keywords", indexedLimits.indexBytes);
   if (digest(bytes) !== grant.keywordIndex)
     throw Error("Index digest mismatch.");
@@ -81,8 +81,10 @@ export function readSnapshot(path, grant) {
       !entry ||
       entry.repository !== snapshot.repository ||
       entry.path !== record.path
-    )
+    ) {
+      if (strict) throw Error("Unexpected snapshot entry.");
       continue;
+    }
     if (
       !/^[a-f0-9]{64}$/.test(record.sha256) ||
       !/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(record.objectId) ||

@@ -423,11 +423,464 @@ export function mount() {
     files.open = false;
     files.querySelector("ul").replaceChildren();
     files.querySelector("summary").textContent = "Review files";
-    for (const id of ["revision", "summary", "skipped", "roots"])
+    for (const id of ["revision", "summary", "skipped", "roots", "changes"])
       byId(id).replaceChildren();
   }
 
+  let disposeRecords;
+  function records(profile) {
+    const get = (id) => byId("pg-" + id);
+    const show = (id, visible) => (get(id).hidden = !visible);
+    const output = get("output"),
+      name = get("name"),
+      notice = get("status"),
+      error = get("error");
+    const heading = document.querySelector("main h1");
+    const text = heading.nextElementSibling;
+    const original = [heading.textContent, text.textContent];
+    let work,
+      choice,
+      columns,
+      review,
+      target,
+      hits,
+      returnTo,
+      terminal = false;
+    function reset() {
+      output.replaceChildren();
+      show("page", false);
+      show("approve", false);
+      show("back", false);
+      review = hits = returnTo = null;
+      error.textContent = "";
+    }
+    function erase() {
+      work?.controller.abort();
+      work = null;
+      reset();
+      get("work").disabled = false;
+      for (const id of [
+        "work",
+        "cancel",
+        "withdraw",
+        "decision",
+        "setup",
+        "selection",
+        "source",
+        "find",
+        "check",
+      ])
+        show(id, false);
+      for (const id of ["name", "query"]) get(id).value = "";
+      for (const id of [
+        "tested",
+        "scope",
+        "version",
+        "fields",
+        "title",
+        "schema",
+        "table",
+        "view",
+        "limits",
+        "confirm",
+      ])
+        get(id).replaceChildren();
+      target = choice = columns = null;
+      notice.textContent = "";
+    }
+    heading.textContent = "PostgreSQL source";
+    text.textContent =
+      "Search locally · No model · Browser session only · 15 minutes";
+    status.textContent = "";
+    byId("find").hidden = true;
+    byId("pg").hidden = false;
+    get("profile").textContent = profile.label;
+    notice.textContent = "Choose a name and review the permitted fields.";
+    get("add").focus();
+    function expired() {
+      erase();
+      byId("pg").hidden = true;
+      heading.textContent = original[0];
+      text.textContent = original[1];
+      get("profile").textContent = "";
+    }
+    function warn(message) {
+      notice.textContent = "";
+      error.textContent = message;
+      error.focus();
+    }
+    function retired(confirmed) {
+      terminal = true;
+      erase();
+      if (confirmed) {
+        notice.textContent = "Access withdrawn. Close the session.";
+        notice.focus();
+      } else {
+        warn("Withdrawal unconfirmed. Check status or close the session.");
+        show("check", true);
+        show("withdraw", true);
+      }
+    }
+    function retry(op, code) {
+      reset();
+      if (terminal || op === "withdraw") return retired(false);
+      if (op === "approve" && ["OFFLINE", "TIMEOUT"].includes(code)) {
+        erase();
+        show("check", true);
+        show("withdraw", true);
+        return warn(
+          "Approval unconfirmed. Check status, withdraw and close before restarting.",
+        );
+      }
+      const errors = {
+        STALE: "Source changed. Check for changes or preview again.",
+        DENIED:
+          "Access denied. Review your permissions or start a new session.",
+        INVALID: "Check the name and use plain keywords.",
+        LIMIT: "Limit reached. Narrow your selection or start a new session.",
+        TIMEOUT: "Time limit reached. Check cleanup before retrying.",
+        OFFLINE: "Workspace offline. Check the local connection and retry.",
+        BUSY: "Workspace busy. Wait for the operation to finish.",
+        CANCELLED: "Operation cancelled. Review the source before retrying.",
+        CLEANUP_UNCONFIRMED:
+          "Cleanup unconfirmed. Close the session and check the reader.",
+      };
+      const correcting = op === "search" && code === "INVALID";
+      if (target && !correcting) show("find", false);
+      if (code === "DENIED") clearChoices();
+      if (code === "CLEANUP_UNCONFIRMED") show("work", false);
+      warn(
+        errors[code] ??
+          "Source unavailable. Check the local reader and try again.",
+      );
+      if (correcting) get("query").focus();
+    }
+    async function send(op, body, done) {
+      const operationId = crypto.randomUUID().replaceAll("-", "");
+      const controller = new AbortController();
+      work?.controller.abort();
+      const job = (work = { controller, operationId });
+      const control = ["cancel", "withdraw", "status"].includes(op);
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      show("cancel", !control);
+      get("work").disabled = true;
+      if (!control) get("cancel").focus();
+      notice.textContent =
+        {
+          approve: "Verifying and indexing…",
+          refresh: "Checking for changes…",
+          preview: "Checking records…",
+          search: "Searching records…",
+        }[op] ?? "Checking access…";
+      error.textContent = "";
+      let data;
+      try {
+        const response = await fetch("/workspace/postgres/v1", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Workspace-CSRF": csrf,
+          },
+          body: JSON.stringify({
+            op,
+            ...(control ? {} : { operationId }),
+            ...body,
+          }),
+          signal: controller.signal,
+        });
+        data = await response.json();
+        controller.signal.throwIfAborted();
+        if (!response.ok && !data.code) data = { code: "DENIED" };
+      } catch {
+        data = { code: controller.signal.aborted ? "TIMEOUT" : "OFFLINE" };
+      } finally {
+        clearTimeout(timeout);
+      }
+      if (work !== job) return;
+      work = null;
+      get("work").disabled = false;
+      show("cancel", false);
+      if (data.code) return retry(op, data.code);
+      done(data);
+      if (!get("decision").hidden) get("keep").focus();
+    }
+    get("add").onclick = () => {
+      show("add", false);
+      show("work", true);
+      show("setup", true);
+      show("withdraw", true);
+      name.focus();
+    };
+    get("test").onclick = () => {
+      reset();
+      clearChoices();
+      show("browse", false);
+      get("tested").textContent = "";
+      if (!name.value.trim()) {
+        warn("Enter a source name.");
+        name.focus();
+        return;
+      }
+      send("test", {}, (data) => {
+        notice.textContent = "Test passed for the synthetic reader.";
+        get("tested").textContent = "Checked " + data.checkedAt;
+        show("browse", true);
+        get("browse").focus();
+      });
+    };
+    name.oninput = () => {
+      reset();
+      notice.textContent = "Review this source before approval.";
+    };
+    function clearChoices() {
+      show("selection", false);
+      for (const key of ["schema", "table", "view", "limits", "fields"])
+        get(key).replaceChildren();
+      choice = columns = null;
+    }
+    function select(data) {
+      if (!data.choices.length) {
+        notice.textContent =
+          "No permitted views. Check your profile permissions.";
+        return;
+      }
+      choice = data.choices[0];
+      show("selection", true);
+      get("schema").textContent = choice.schema;
+      get("table").textContent = choice.table + " (via approved view)";
+      const view = element("select", "");
+      view.setAttribute("aria-label", "Approved view");
+      view.append(element("option", choice.label));
+      get("view").replaceChildren(view);
+      get("limits").textContent =
+        "Preview reads up to " +
+        data.limits.rows +
+        " records and shows " +
+        data.limits.pageRows +
+        " at a time.";
+      const fields = get("fields");
+      fields.replaceChildren(element("legend", "Fields to include"));
+      for (const { id, label } of choice.columns) {
+        const control = element("input", "");
+        control.type = "checkbox";
+        control.id = "pg-" + id;
+        control.disabled = control.checked = choice.projections.every((p) =>
+          p.includes(id),
+        );
+        control.onchange = () => {
+          reset();
+          notice.textContent = "Fields changed. Preview again.";
+        };
+        const line = element("label", label);
+        line.prepend(control);
+        fields.append(line);
+      }
+      show("preview", data.actions.includes("preview"));
+      notice.textContent = "Review the approved view and choose its fields.";
+      view.focus();
+    }
+    get("browse").onclick = () => {
+      reset();
+      clearChoices();
+      send("discover", {}, select);
+    };
+    function card(title, message) {
+      const article = element("article", "");
+      article.append(element("h3", title), element("p", message));
+      output.append(article);
+      return article;
+    }
+    function sample(data) {
+      review = { ...review, ...data };
+      const article = card(
+        name.value + " · " + choice.label,
+        "Observed " + review.observedAt + " · Session only",
+      );
+      if (data.sample.length) {
+        const table = element("table", "");
+        table.createCaption().textContent = "Sample records";
+        const header = table.createTHead().insertRow();
+        const keys = ["record", ...columns];
+        for (const key of keys) header.append(element("th", key));
+        const rows = table.createTBody();
+        for (const row of data.sample) {
+          const line = rows.insertRow();
+          for (const key of keys) {
+            const cell = line.insertCell();
+            cell.dataset.label = key;
+            cell.textContent = row[key];
+          }
+        }
+        article.append(table);
+      } else article.append(element("p", "No visible rows."));
+      notice.textContent =
+        (review.total === undefined
+          ? "Sample reviewed"
+          : review.total + " visible records") +
+        " · Check the scope before indexing.";
+      show("page", !!review.next);
+      show("approve", review.actions.includes("approve"));
+      get("approve").textContent = "Approve and index for this session";
+      output.focus();
+    }
+    get("preview").onclick = () => {
+      reset();
+      columns = choice.columns.map((c) => c.id).filter((id) => get(id).checked);
+      send(
+        "preview",
+        { name: name.value.trim(), view: choice.view, columns },
+        sample,
+      );
+    };
+    get("page").onclick = () =>
+      send("page", { page: review.next, review: review.review }, sample);
+    get("approve").onclick = () => {
+      const approval = review.review;
+      reset();
+      send("approve", { review: approval }, (data) => {
+        target = { source: data.source, snapshot: data.snapshot };
+        show("setup", false);
+        show("source", true);
+        show("find", true);
+        show("count", data.actions.includes("count"));
+        get("title").textContent = name.value;
+        get("scope").textContent =
+          choice.label +
+          " · " +
+          columns.join(", ") +
+          " · Checked " +
+          data.observedAt;
+        get("version").textContent = data.snapshot;
+        notice.textContent =
+          "Indexed for this session. Search checks the current view.";
+        get("query").focus();
+      });
+    };
+    function matches(data) {
+      hits = data.hits;
+      notice.textContent = hits.length
+        ? "Matching fields · Open a citation to verify the source."
+        : "No matching records. Try other keywords.";
+      for (const hit of hits) {
+        const article = card(hit.record + " · " + hit.field, hit.excerpt);
+        const button = element(
+          "button",
+          "Inspect " + hit.field + " for " + hit.record,
+        );
+        article.append(button);
+        button.onclick = () => {
+          returnTo = button;
+          send("cite", { ...target, citation: hit.citation }, (data) => {
+            for (const item of output.children) item.hidden = true;
+            const detail = card(
+              name.value +
+                " / " +
+                data.view +
+                " / " +
+                data.record +
+                " / " +
+                data.field,
+              data.excerpt,
+            );
+            detail.append(
+              element(
+                "p",
+                "UTF-8 bytes " +
+                  data.range[0] +
+                  " to " +
+                  data.range[1] +
+                  " (end excluded) · Verified " +
+                  data.observedAt,
+              ),
+            );
+            show("back", true);
+            notice.textContent = "Citation verified.";
+            output.focus();
+          });
+        };
+      }
+      output.focus();
+    }
+    get("find").onsubmit = (e) => {
+      e.preventDefault();
+      reset();
+      send("search", { ...target, query: get("query").value }, matches);
+    };
+    get("back").onclick = () => {
+      output.lastElementChild.remove();
+      for (const item of output.children) item.hidden = false;
+      show("back", false);
+      returnTo.focus();
+    };
+    get("count").onclick = () => {
+      reset();
+      send("count", target, (data) => {
+        card(
+          data.value + " visible records",
+          "Complete view · " + data.observedAt,
+        ).append(
+          disclosure(
+            "Calculation evidence",
+            data.operation + " · " + data.snapshot + " · " + data.proof,
+          ),
+        );
+        notice.textContent = "Count verified.";
+        output.focus();
+      });
+    };
+    get("refresh").onclick = () => {
+      reset();
+      show("find", false);
+      send("refresh", target, (data) => {
+        review = data;
+        const c = data.changes;
+        card(
+          "Review changes",
+          c
+            ? c.added +
+                " added · " +
+                c.changed +
+                " changed · " +
+                c.missing +
+                " no longer visible · " +
+                c.unchanged +
+                " unchanged"
+            : "Totals require additional permission.",
+        );
+        notice.textContent =
+          "Checked " + data.observedAt + ". Confirm to replace this snapshot.";
+        get("approve").textContent = "Approve refresh";
+        show("approve", true);
+        output.focus();
+      });
+    };
+    get("cancel").onclick = () => {
+      const operationId = work.operationId;
+      reset();
+      send("cancel", { operationId }, () => retry("cancel", "CANCELLED"));
+    };
+    get("withdraw").onclick = () => {
+      get("confirm").textContent =
+        "Withdraw access to " + (name.value.trim() || profile.label) + "?";
+      show("decision", true);
+      get("keep").focus();
+    };
+    get("keep").onclick = () => {
+      show("decision", false);
+      get("withdraw").focus();
+    };
+    get("retire").onclick = () => {
+      terminal = true;
+      erase();
+      send("withdraw", {}, () => retired(true));
+    };
+    get("check").onclick = () =>
+      send("status", {}, (data) => retired(data.state === "withdrawn"));
+    return expired;
+  }
   function clear() {
+    disposeRecords?.();
+    disposeRecords = undefined;
     clearTimeout(expiry);
     active?.abort();
     active = null;
@@ -495,7 +948,12 @@ export function mount() {
       results.replaceChildren();
       active = null;
       busy(false);
-      if (source) return incomplete();
+      if (source)
+        return incomplete(
+          controller.signal.aborted
+            ? "Request timed out."
+            : "Workspace offline. Check the local server.",
+        );
       status.textContent = controller.signal.aborted
         ? "Request timed out. Try again."
         : "Could not reach the workspace. Check the local server.";
@@ -512,10 +970,14 @@ export function mount() {
         : "Check the one-time code or restart the workspace.";
       clear();
     } else if (response.status === 409 && route === "batch") {
-      sourceAction("progress");
+      review();
     } else if (!response.ok && source) {
-      incomplete();
+      incomplete(response.status === 503 ? "Workspace busy." : "");
     } else if (response.status === 409) {
+      if (!sources.hidden) {
+        resetChat();
+        return incomplete();
+      }
       resetTurn();
       status.textContent = "Check your sources, then preview again and retry.";
     } else if (response.status === 400)
@@ -558,6 +1020,10 @@ export function mount() {
       byId("pair").hidden = byId("mode").hidden = true;
       sources.hidden = !session.sources;
       byId("search").disabled = query.disabled = !sources.hidden;
+      if (session.postgres) {
+        disposeRecords = records(session.postgres);
+        return;
+      }
       if (session.sources) {
         status.textContent = "Connected. Preview your sources before indexing.";
         byId("revision").textContent =
@@ -579,7 +1045,14 @@ export function mount() {
 
   const kind = (source) => (source.kind === "folder" ? "Folder" : "Git");
 
-  function showFiles(state) {
+  function disclosure(title, value) {
+    const item = document.createElement("details");
+    item.append(element("summary", title), element("code", value));
+    return item;
+  }
+
+  const labels = { added: "Added", changed: "Changed", unchanged: "Unchanged" };
+  function showFiles(state, rows) {
     const roots = byId("roots");
     roots.replaceChildren();
     for (const root of state.roots) {
@@ -588,10 +1061,17 @@ export function mount() {
         element("strong", root.name),
         element(
           "span",
-          kind(root) +
-            (root.kind === "folder" ? " · Refreshable" : " · Pinned"),
+          root.kind === "folder" ? "Folder snapshot" : "Pinned Git commit",
         ),
-        element("code", root.version),
+        disclosure("Revision details", root.version),
+      );
+      item.lastChild.append(
+        element(
+          "p",
+          root.kind === "folder"
+            ? "Refresh to check the folder again. Reselect browser imports after reconnecting."
+            : "Start a fresh workspace to use a different commit.",
+        ),
       );
       roots.append(item);
     }
@@ -601,18 +1081,27 @@ export function mount() {
       const name = basename(file);
       names.set(name, (names.get(name) ?? 0) + 1);
     }
-    const items = state.files.map((file) => {
+    const items = state.files.map((file, i) => {
       const item = document.createElement("li");
       const label = state.roots[file.root].name + " / " + file.path;
       const button = element("button", "Withdraw");
       button.dataset.id = file.id;
       button.setAttribute("aria-label", "Withdraw " + label);
+      button.setAttribute("aria-describedby", "withdraw-help");
       button.onclick = () => interrupt("withdraw", { id: file.id });
       const duplicate = names.get(basename(file)) > 1 ? " · Same name" : "";
-      item.append(
-        element("span", label + " · " + file.bytes + " bytes" + duplicate),
-        button,
+      const info = document.createElement("div");
+      const badge = element("strong", rows ? labels[rows[i]] : "Searchable");
+      if (rows) badge.dataset.change = rows[i];
+      info.append(
+        badge,
+        element(
+          "span",
+          " · " + label + " · " + file.bytes + " bytes" + duplicate,
+        ),
+        disclosure("File ID", file.id),
       );
+      item.append(info, button);
       return item;
     });
     files.querySelector("ul").replaceChildren(...items);
@@ -621,7 +1110,7 @@ export function mount() {
       "Review files (" + items.length + ")";
   }
 
-  function showProgress(state) {
+  function showProgress(state, count) {
     const {
       active: searchable,
       indexed,
@@ -632,11 +1121,14 @@ export function mount() {
       skipped,
     } = state;
     byId("search").disabled = query.disabled = !searchable;
+    if (count !== undefined) {
+      const revision = byId("revision");
+      revision.replaceChildren(element("strong", coverage(count)));
+      if (searchable)
+        revision.append(disclosure("Searchable revision", searchable));
+    }
     const exclusions = Object.entries(skipped);
     const omitted = Object.values(skipped).reduce((n, v) => n + v, 0);
-    byId("revision").textContent = searchable
-      ? "Searchable revision · " + searchable
-      : "No searchable revision yet.";
     const counts = [
       state.files.length + " eligible",
       bytes + " bytes",
@@ -654,12 +1146,97 @@ export function mount() {
       .join(" · ");
   }
 
-  function incomplete() {
-    confirm.hidden = cancel.hidden = byId("progress").hidden = true;
-    preview.textContent = "Retry preview";
-    status.textContent =
-      "Index incomplete. Review the sources and retry the preview.";
+  const coverage = (count) =>
+    count + (count === 1 ? " file" : " files") + " searchable now";
+  function incomplete(reason = "") {
+    resetSources();
+    byId("search").disabled = query.disabled = true;
+    preview.textContent = reason ? "Retry preview" : "Review again";
+    status.textContent = [
+      "Index incomplete.",
+      reason,
+      "Check the sources and preview again before indexing.",
+    ]
+      .filter(Boolean)
+      .join(" ");
     preview.focus();
+  }
+
+  function review(expected) {
+    post(
+      "progress",
+      { review: 1 },
+      (data) => {
+        const state = data?.state;
+        const changes = data?.changes;
+        const rows = changes?.rows;
+        if (
+          data?.review !== 1 ||
+          !Array.isArray(rows) ||
+          !Array.isArray(state?.files) ||
+          rows.length !== state.files.length ||
+          rows.length > 4096 ||
+          Boolean(data.searchable) !== Boolean(state.active) ||
+          rows.some(
+            (row) => typeof row !== "string" || !Object.hasOwn(labels, row),
+          ) ||
+          data.searchable !==
+            rows.filter((row) => row === "unchanged").length ||
+          !Number.isSafeInteger(changes.removed) ||
+          changes.removed < 0 ||
+          changes.removed > 4096
+        )
+          return incomplete();
+
+        if (!expected) {
+          incomplete();
+          showProgress(state, data.searchable);
+          return;
+        }
+        if (
+          state.revision !== expected.revision ||
+          state.active !== expected.active ||
+          state.failed ||
+          state.indexed ||
+          state.files.length !== expected.files.length ||
+          expected.files.some((file, i) => file.id !== state.files[i]?.id)
+        )
+          return incomplete();
+        showProgress(expected, data.searchable);
+        showFiles(expected, rows);
+        byId("changes").textContent =
+          "Proposed · " +
+          [
+            ...Object.keys(labels).map(
+              (key) => rows.filter((row) => row === key).length + " " + key,
+            ),
+            changes.removed + " removed",
+          ].join(" · ");
+        const count = rows.length;
+        const available = coverage(data.searchable);
+        if (!count) {
+          cancel.hidden = true;
+          status.textContent =
+            "No eligible files. " +
+            available +
+            ". Check the approved sources and preview again.";
+          preview.focus();
+          return;
+        }
+        preview.textContent = "Refresh preview";
+        confirm.textContent =
+          "Index " +
+          count +
+          (count === 1 ? " reviewed file" : " reviewed files");
+        confirm.hidden = false;
+        confirm.onclick = () =>
+          sourceAction("batch", { revision: state.revision });
+        status.textContent =
+          "Review these files before indexing. " + available + ".";
+        confirm.focus();
+      },
+      true,
+    );
   }
 
   function sourceAction(route, body = {}) {
@@ -667,22 +1244,28 @@ export function mount() {
     fileChoice.length = 1;
     results.replaceChildren();
     const batching = route === "batch";
+    if (route === "preview") resetSources();
     if (route === "withdraw") query.value = "";
     confirm.hidden = true;
     confirm.onclick = null;
-    cancel.hidden = !batching;
-    if (batching) cancel.focus();
+    cancel.hidden = !batching && route !== "preview";
+    cancel.textContent = batching ? "Cancel indexing" : "Cancel";
+    if (!cancel.hidden) cancel.focus();
     post(
       route,
       body,
       (state) => {
+        if (route === "preview") return review(state);
         const { revision, active: searchable, queued, indexed, failed } = state;
-        showProgress(state);
-        if (!batching) showFiles(state);
-        if (failed || route === "progress") return incomplete();
+        if (failed) {
+          incomplete();
+          showProgress(state);
+          return;
+        }
         const meter = byId("progress");
         meter.hidden = !batching || !queued;
         if (!meter.hidden) {
+          showProgress(state);
           meter.max = state.files.length;
           meter.value = indexed;
           sourceAction("batch", { revision });
@@ -692,24 +1275,28 @@ export function mount() {
         preview.textContent = searchable
           ? "Refresh preview"
           : "Preview sources";
-        if (route !== "preview") activeFiles(state);
-        if (route === "preview") {
-          confirm.hidden = !state.files.length;
-          confirm.onclick = () => sourceAction("batch", { revision });
-          status.textContent = confirm.hidden
-            ? "No eligible files. Check the approved sources and try again."
-            : "Review these files, then index them for this session.";
-        } else if (route === "withdraw") {
+        byId("changes").replaceChildren();
+        const count = state.files.length;
+        showProgress(state, count);
+        showFiles(state);
+        activeFiles(state);
+        if (route === "withdraw") {
           status.textContent =
-            "File withdrawn. Preview again to check your selection.";
+            "File withdrawn. " +
+            coverage(count) +
+            ". Preview again to check your selection.";
+          byId("sources-title").focus();
         } else if (route === "cancel") {
-          status.textContent = "Indexing cancelled. Preview again to retry.";
+          status.textContent =
+            "Indexing cancelled. " +
+            coverage(count) +
+            ". Preview again to retry.";
+          preview.focus();
         } else {
-          status.textContent = "Index ready. Search the approved files.";
+          status.textContent =
+            "Index ready. " + coverage(count) + ". Search the approved files.";
           query.focus();
-          return;
         }
-        (confirm.hidden ? preview : confirm).focus();
       },
       true,
     );

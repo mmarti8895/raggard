@@ -1,3 +1,4 @@
+import { pairedOperations } from "./postgres.mjs";
 import http from "node:http";
 import { conversation, citation } from "./agents/conversation.mjs";
 import {
@@ -35,12 +36,12 @@ const lifetime = 900;
 
 // Validate the whole pinned snapshot once, before listening. Masking a Git
 // blob would invalidate its offsets and its keyword index. Reject it instead.
-function approve(path) {
+function approve(path, valid) {
   if (!validLocalPath(path)) throw Error("Expected a local catalog.");
   const original = read(path, indexedLimits.catalogBytes);
   const config = JSON.parse(original);
   if (Object.hasOwn(config, "roots")) {
-    const sources = sourceGrant(path, original, config);
+    const sources = sourceGrant(path, original, config, valid);
     return { sources, current: sources.current };
   }
   const catalog = openCatalog(path);
@@ -84,7 +85,7 @@ export function lookup(workerData, signal) {
   });
 }
 
-async function parse(req) {
+async function parse(req, strict) {
   const chunks = [];
   let total = 0;
   for await (const chunk of req) {
@@ -92,9 +93,19 @@ async function parse(req) {
     if (total > 4096) throw Error("Too large.");
     chunks.push(chunk);
   }
-  const value = JSON.parse(
-    new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)),
+  const raw = new TextDecoder("utf-8", { fatal: true }).decode(
+    Buffer.concat(chunks),
   );
+  const value = JSON.parse(raw);
+  if (strict) {
+    const names = new Set();
+    for (const [literal, colon] of raw.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?/g)) {
+      if (!colon) continue;
+      const key = JSON.parse(literal.slice(0, -colon.length));
+      if (names.has(key)) throw Error("Repeated field");
+      names.add(key);
+    }
+  }
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw Error("Object required.");
   return value;
@@ -103,6 +114,7 @@ async function parse(req) {
 export function createWorkspace(
   path,
   {
+    postgres,
     onClose,
     now = Date.now,
     run = lookup,
@@ -112,10 +124,20 @@ export function createWorkspace(
     complete = completeTurn,
   } = {},
 ) {
+  if (
+    postgres &&
+    (path !== undefined ||
+      generatorPort !== undefined ||
+      retrieval !== "lexical")
+  )
+    throw Error("PostgreSQL mode is exclusive.");
+  const dispatch = postgres && pairedOperations(postgres);
   const local = generator(generatorPort);
   let selection = { version: 0, model: null },
     probe;
-  const { current, grantDigest, sources } = approve(path);
+  const { current, grantDigest, sources } = postgres
+    ? { current: () => true }
+    : approve(path, valid);
   if (!sources && retrieval !== "lexical")
     throw Error("Use a source grant for semantic search.");
   encoder(retrieval); // Verify local assets before opening the listener.
@@ -159,6 +181,7 @@ export function createWorkspace(
     if (closed) return;
     clearTimeout(expiry);
     closed = true;
+    postgres?.close();
     citations.clear();
     sources?.reset();
     chat?.reset();
@@ -226,7 +249,7 @@ export function createWorkspace(
         return fail(403);
       let body;
       try {
-        body = await parse(req);
+        body = await parse(req, postgres);
       } catch {
         return fail(400);
       }
@@ -250,6 +273,9 @@ export function createWorkspace(
         return send({
           csrf,
           expiresIn: lifetime,
+          ...(postgres
+            ? { postgres: { version: 1, label: postgres.label } }
+            : {}),
           ...(local ? { generator: local } : {}),
           ...(sources ? { sources: true } : {}),
         });
@@ -262,6 +288,19 @@ export function createWorkspace(
             "; Path=/workspace/; Secure; HttpOnly; SameSite=Strict; Max-Age=0",
         );
         return send({});
+      }
+      if (dispatch) {
+        if (req.url !== "/workspace/postgres/v1") return fail(403);
+        const disconnect = () => postgres.disconnect(body);
+        res.once("close", disconnect);
+        const reply = await dispatch(body, valid);
+        res.off("close", disconnect);
+        const [status, result] = postgres.finish
+          ? postgres.finish(body, ...reply)
+          : reply;
+        return res
+          .writeHead(status, { "Content-Type": "application/json" })
+          .end(JSON.stringify(result));
       }
       if (local && req.url === "/workspace/model") {
         const { model, version } = body;
@@ -338,14 +377,15 @@ export function createWorkspace(
         req.url !== "/workspace/citation"
       ) {
         try {
-          if (req.url === "/workspace/progress" && !fields)
-            return send(sources.progress());
-          if (req.url === "/workspace/cancel" && !fields) {
-            active?.abort();
-            return send(sources.cancel());
+          if (req.url === "/workspace/progress") {
+            if (!fields) return send(sources.progress());
+            if (fields === 1 && body.review === 1)
+              return send(sources.progress(true));
+            return fail(400);
           }
-          if (req.url === "/workspace/withdraw" && fields === 1) {
-            const state = sources.withdraw(body.id);
+          const cancel = req.url === "/workspace/cancel" && !fields;
+          if (cancel || (req.url === "/workspace/withdraw" && fields === 1)) {
+            const state = cancel ? sources.cancel() : sources.withdraw(body.id);
             chat?.reset();
             citations.clear();
             active?.abort();

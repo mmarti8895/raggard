@@ -1,0 +1,152 @@
+--- a/design.md
++++ b/design.md
+@@ -37,4 +37,40 @@
+ | Search, cite or count | Bind current scope, exact snapshot, whole projection and audience. Verify read and individual display rights. Count requires its own computation and result permission. A search hit conveys neither. |
+ | Cancel, withdraw or inspect status | Keep same-session controls reachable while busy. Always invalidate locally on withdrawal. Never condition local denial on audit availability. Expose only bounded status. |
++
++### Q1. Qualify the preflight supervisor only
++
++Keep the existing Authority and lab.preflight unchanged. Add one test-only Python entry point with Windows initiator and Linux guardian, controller and inspection roles. Restrict it to preflight, test rights and one synthetic scope. No listener, user-facing command, database credential resolution, candidate import, database execution or product storage. The issuer, protected bootstrap and exact executable closure must exist independently before use. No privileged work under development approval.
++
++#### Verify the launch before trusting input
++
++- Security, database and resource owners designate one external custodian and approve the immutable digests out of band. Before execution the custodian verifies and protects the exact OS images, interpreter, loader, imports, supervisor and harness outside the checkout. Recheck identities, owners, effective rights, stable handles, environment and actual maps at entry and after waits. No user-writable bootstrap, script search, inherited loader settings, shell or fallback. Only the pinned private code root may augment isolated imports after verification.
++- Use the protected Windows package interpreter with -I -S -B. The initiator checks the real non-impersonated Windows process token, approved SID, interactive logon session and console confirmation against an issuer-controlled mapping. Recheck current authority at dispatch and release. Trust Windows administrators, the exclusive distro owner and all root-equivalent actors, including WSL interop, only by explicit decision. Deny a shared identity or unexcluded interference. Linux UID, caller labels and wsl.exe arguments confer no authority.
++- The issuer separately provisions a private one-use random launch value of at least 128 bits for the protected initiator and its SHA-256 commitment in a root-only permit on Linux. Bind both to the exact host, distro, operator mapping, issuer, principal, tenant, revisions, run, nonce, channel, scope, input and executable pins, limits, observer, expiry and disposal owner. Keep this proof separate from public labels and evidence. Compare the commitment in constant time. Use only dedicated inherited anonymous pipes to the tracked wsl.exe child and descendants, one framed exchange per direction and sequence, no ambient handles. Prove exclusive endpoints and the WSL relay or refuse. Reject stale, substituted, duplicate, truncated and extra data. Treat this one-use proof as a credential. Require separate issuance, delivery and destruction permission, protected processes excluding same-user reads and dumps, no propagation past the guardian, and no argv, environment, logs or checkout. Consume in the guardian before starting clean child images. Never accept a reusable secret.
++- The guardian is the first Linux role in Ubuntu-24.04. It owns custody and observation. The controller is the staging custodian and the dropped worker is the runner. Require distinct protected role bindings and prove the controller cannot tamper with observation or custody even if privileged. Constrain the root-owned controller to the disposable subtree and pinned read handles before processing inputs. Drop capabilities, isolate mount visibility and deny signaling, tracing, network, exec and further forks with reviewed process-local controls after the worker is held. No inherited custody descriptor. No host-wide policy changes. Independently check the owner-protected permit and current revocation state. Bind the actual controller and worker by pidfd, start time and private descriptors. Recheck both hosts after waits and through final acceptance. Relay loss, clock discontinuity, missing current evidence or a changed pin fences release. Run only the sealed controller with /usr/bin/python3.12 -I -S -B and ordinary static imports. No untrusted startup files. The lab script itself always refuses direct execution.
++
++#### Own one slot across crashes
++
++Use one owner-provisioned root-only directory on a local Linux filesystem at /var/lib/raggard-q21. Keep separate protected code, permit, custody, observer report and disposable run directories. Owner is root, with 0700 directories and 0600 mutable records. Reject writable ancestors, foreign ACLs, mount changes, links, aliases, hard links or uncertain durability. This slot records external test custody only. No Raggard grants, audit database or application state.
++
++1. Before staging candidate bytes, take a nonblocking exclusive lock on a stable slot. Under that lock compare the externally pinned generation and burn the nonce by committing RESERVED with a monotonically increasing generation. Use exclusive creation, bounded records, file fsync, atomic same-directory replacement and directory fsync. Preserve the high-water mark and consumed binding across success. Require a fresh issuer generation and unique run and nonce for every new permit. Missing, rolled back, torn, occupied or uncertain state blocks admission, including on restart. No automatic initialization or reclamation.
++2. Stage only under this reservation. The controller's Supervisor.reserve advances that exact held claim once to INSPECTING. Keep RootGate. An independent guardian holds the outer lock through cleanup, final authority checks, durable result and acknowledgment. Harness release acknowledges only inner disposal. A crash before terminal confirmation leaves a blocking claim. Reconcile uncertainty independently under separate approval, never replay.
++3. The controller creates one new protected run tree from the owner-pinned projection. Bound every read and expansion before allocation. Before issuance the custodian independently verifies offline signatures and seals a current receipt over signer, signed indexes, exact package hashes and expiry. During Q verify this pinned receipt, retained raw bytes and complete membership before materialization. No signature or package subprocess during Q. Copy only individually verified regular data from stable handles, create only the three exact reviewed native links without following them and reject collisions or partial roots. No bulk restore, package scripts, ambient paths or in-place mutation. A smaller or relocated projection requires a separate profile pin. Verify the relocated projection against an independently sealed path map. Keep immutable input root 0500 and files 0400, distinct scratch 0700. Validate effective access by role. Pin the external supervisor separately from the 1,945 native entries and 21 auxiliary groups.
++4. Measure files through no-follow directory-relative handles. Give the single dropped-privilege inspection worker only bounded measured facts over private pipes. No access to the protected directory, custody, Windows interop, sockets, writable host paths, process inspection, child creation or exec. Require a demonstrably isolated existing identity, empty groups and capabilities, no new privileges and reviewed per-process restrictions. The worker compares measurements to independent pins and returns one bounded result bound to the launch and sequence. Reject a missing, stale or mismatched result. The trusted controller assembles the snapshot from actual measurements. Record the Python driver selection, libpq.so.5.16 and 160016 as verified static identities. Prove clean host maps and zero candidate loads separately. Preserve later runtime and peer checks.
++5. On any exit, including failed staging or denial before inner reserve, fence output and dispose exact owned resources. Never touch any run without its outer reservation. The guardian independently watches deadlines and owner loss. Stop dispatch immediately, interrupt then terminate only proven owned processes within the authorized bounds. Reap and close handles. Remove only verified run contents by identity. On controller loss the guardian contains the run and quarantines any self-cleanup pending independent reconciliation. Never report success from a killed worker.
++6. After disposal bind a fresh unpredictable challenge to the lab challenge on the private channel. The guardian independently checks the pinned parent, run identity, device and inode, worker absence, open descriptors, mappings, mounts and residual files. Verify observer identity, liveness, sequence, time and zero remaining. Recheck after controller exit. Commit PENDING_ACK durably before guardian exit. Windows must witness guardian exit and the matching final receipt. Only the independent issuer can reconcile that exact generation and acknowledgment before allowing another permit. Loss at this boundary stays blocked, even after reboot. Any uncertain ownership, loss, failed sync or absent acknowledgment keeps the slot blocked or externally fenced pending reconciliation. Keep only bounded redacted evidence and custody metadata. No automatic retry.
++
++#### Owner ceilings for one preflight
++
++Use the tighter applicable limit. No grant renewal. Verify enforceability before admitting a run. Use monotone deadlines including suspend with absolute expiry checks. Restrict all work to the following ceilings, including failed operations and cleanup.
++
++| Measure | Ceiling and enforcement |
++|---|---|
++| Time | Permit 300 s. Staging at most 120 s outside the lab bootstrap. Bootstrap 60 s including 5 s cleanup, ordinary work stops by 55 s. Reserve cleanup also on staging failure. Interrupt within 1 s inside cleanup. Require decision, snapshot and proof ages strictly below 2 s at their checks, including snapshot age after disposal. |
++| Processes | One initiator, one WSL relay, one guardian, one controller, one inspection worker, one queued item. Preapprove the exact OS relay topology. No other helpers during Q. At most 64 open descriptors per Linux process. Close all extraneous handles. Zero cluster starts, connections or retries. |
++| Compute | 30 CPU seconds and 512 MiB aggregate RSS. Preallocate conservative nontransferable per-process caps with startup, watchdog and disposal margin. Use Windows Job limits and Linux hard CPU and address-space limits with external deadlines and measured resident peaks. Reject gaps in initial process coverage, including relay overhead. Apply before work, monitor independently, record CPU and sum of resident high-water marks. Require a proved upper bound including shared mappings. Virtual size, polling or cgroup charges alone cannot attest RSS. |
++| Bytes | Precharge at most 2 GiB cumulative logical file I/O, 512 MiB staged allocation including filesystem overhead, 1 MiB aggregate pipe payload, 4 MiB metadata and 64 KiB redacted evidence. Charge short, repeated and failed operations. Bound files, links and expansion by exact inventory. Record physical I/O separately. Require separate owner acceptance of logical accounting. Block if a required device bound cannot be enforced. |
++| Custody | Reconcile redacted reports within 24 h and require separately authorized disposal. Expiry never releases quarantine or resets the high-water mark. |
++
++Do not rely on watchdog polling for a hard cap. Require independent measurement of all roles, proof of enforcement and separately approved containment or refuse before staging. Unknown limits, dispositions or resource ownership block Q.
+
+ ### A2. Make admission durable
+--- a/review.md
++++ b/review.md
+@@ -12,4 +12,10 @@
+
+ Q is a new **proposed** lab permission, limited to qualification outside the product. It cannot authorize the source reader. No new trusted provider was found. Owners must identify the issuer and protected runner binding before Q. An offline mock has no authority. The security review covers separate control storage, even though the database is disposable.
++
++## Task 2.1 supervisor decision
++
++Approve Q1 design and offline development separately from operational custody. Require security, database and resource owners to accept the trust assumptions, independent pins, per-run proof delivery, protected relocation, process restrictions, custody records, budget semantics and disposal. Treat launch proof issuance and use as a separate credential permission. Require a separate sealed permit for each execution with the operator. No fixture permissions apply to preflight. Open security findings remain governed by [security remediation](../../../docs/phase0/SECURITY_REMEDIATION.md). No alternate loading profile or waiver.
++
++Preserve review.sha256 as the original record. Verify the amended ten-file aggregate separately using the same algorithm. In a disposable copy reverse the approved evidence/2.1-amendment/proposed.patch relative to this change root to recover the original plan and 347-entry checkpoint before earlier reversals. Later implementation edits need their own evidence and recovery. Never reverse in the working tree.
+
+ ## Proposed scope amendment for the source change
+--- a/specs/nexus-postgresql-authority/spec.md
++++ b/specs/nexus-postgresql-authority/spec.md
+@@ -18,4 +18,12 @@
+ - **WHEN** an alias, pin, executable, profile, role or approval is missing, changed or supplied solely by the requester
+ - **THEN** no pairing, reader, credential resolution or source connection occurs
++
++#### Scenario: Consume a preflight permit before staging
++- **WHEN** the custodian authenticates the confirmed operator, single scope, protected pins, current approval and enforceable limits
++- **THEN** one durable reservation consumes the permit before staging and only its bound controller can enter inspection once
++
++#### Scenario: Refuse a replay or uncertain reservation
++- **WHEN** a second client races, a used permit returns after restart or current custody or operator proof is unavailable
++- **THEN** the supervisor refuses the attempt before staging and preserves every unresolved claim
+
+ ### Requirement: PA02 Enforce current authority per transfer
+@@ -67,4 +75,8 @@
+ - **THEN** new dispatch and late release are denied, the old revision stays fenced and no secret reaches diagnostics
+
++#### Scenario: Verify inactive artifacts
++- **WHEN** the preflight inspects the approved protected projection
++- **THEN** it verifies every member and host map without executing candidate code, opening a connection or starting a cluster and rejects any substitution or unapproved load
++
+ ### Requirement: PA05 Prove independent row and field enforcement
+
+@@ -111,4 +123,12 @@
+ - **THEN** a fresh operation consumes the remaining budget without replaying prior publication or restoring withdrawn access
+
++#### Scenario: Fence interrupted staging and uncertain cleanup
++- **WHEN** staging fails, the controller disappears, a limit is reached or the observer cannot prove disposal
++- **THEN** the guardian stops work, rejects late results and keeps uncertain ownership quarantined across restarts until separate independent reconciliation
++
++#### Scenario: Accept a fresh preflight receipt
++- **WHEN** the worker exits normally and the observer answers a fresh post-disposal challenge with independently measured zero occupancy
++- **THEN** acceptance still requires final current authority, fresh observations, verified process exits, a durable result and acknowledged custody within budget
++
+ ### Requirement: PA08 Hand off verifiable gate evidence
+
+--- a/tasks.md
++++ b/tasks.md
+@@ -12,5 +12,5 @@
+ ## 2. Qualify the disposable lab under separate authority
+
+-- [ ] 2.1 PA01, PA04, PA07. After 1.4 and separate Q development approval, verify the trusted runner, user-to-tenant binding, artifacts, temporary restoration and finite lab limits. Add fail-closed preflight and deterministic disposal to tests/postgres_authority_lab.py with tests in tests/test_postgres_authority_lab.py. Run O, seal the resulting executable inputs and obtain per-run approval before Q preflight. No cluster start. Security and regression review.
++- [ ] 2.1 PA01, PA04, PA07. After 1.4 and separate Q development approval, verify the trusted runner, user-to-tenant binding, artifacts, temporary restoration and finite lab limits. Add fail-closed preflight and deterministic disposal to tests/postgres_authority_lab.py with tests in tests/test_postgres_authority_lab.py. Retain that harness and add only tests/postgres_authority_supervisor.py and tests/test_postgres_authority_supervisor.py under separate Q1 development approval. Prove the [Q1 design](design.md#q1-qualify-the-preflight-supervisor-only) with O and V, seal exact inputs and obtain separate per-run approval before any staging or Q. Require genuine supervised preflight, interruption, independent disposal and zero cluster starts. Security, architecture and regression review.
+ - [ ] 2.2 PA01–PA05. After 2.1 and separate fixture development permission, implement the approved private control transactions in postgres_authority.py and fixture setup in tests/postgres_authority_lab.py and tests/postgres_authority_fixture.sql. Prove socket, rotation, protected audit, grant inspection, RLS and negative cases. Run O and obtain new exact-artifact permission before Q fixture checks. Database and security review.
+ - [ ] 2.3 PA02, PA06, PA07. After 2.2 and separate observation development approval, complete the closed metadata and control statement inventory, qualify the actual driver translation, admission protocol, interruption and independent cleanup with the same harness. Run O and obtain fresh exact-artifact approval for Q observations. Architecture and engineering review.
+--- a/verification.md
++++ b/verification.md
+@@ -20,5 +20,5 @@
+ ## O. Offline verification
+
+-Use existing tools from the repository root. Test pure policies, fixed byte vectors and in-memory doubles only. No profile activation, connections, runtime staging or implicit tool installation. Include new files as introduced. From 2.1 include tests/postgres_authority_lab.py in lint, typing and coverage and require both test modules.
++Use existing tools from the repository root. Test pure policies, fixed byte vectors and in-memory doubles only. No profile activation, connections, runtime staging or implicit tool installation. Include new files as introduced. From 2.1 include tests/postgres_authority_lab.py in lint, typing and coverage and require all three test modules after Q1 approval.
+
+ ~~~powershell
+@@ -26,9 +26,11 @@
+ $targets = @('nexus/postgres_authority.py')
+ $tests = @('nexus/tests/test_postgres_authority.py')
+-# From 2.1 both additional files are mandatory. Set this to the approved task.
++# From amended 2.1 include the lab and supervisor pairs. Set the approved task.
+ $task = '1.1'
+ if ($task.StartsWith('2.')) {
+   $targets += 'nexus/tests/postgres_authority_lab.py'
+   $tests += 'nexus/tests/test_postgres_authority_lab.py'
++  $targets += 'nexus/tests/postgres_authority_supervisor.py'
++  $tests += 'nexus/tests/test_postgres_authority_supervisor.py'
+ }
+ $includes = ($targets | ForEach-Object { "*/$_" }) -join ','
+@@ -47,4 +49,14 @@
+ Run commands individually and stop on nonzero exit. Set the task before evaluating the target list. Require every named module in the report, including the lab entry point from 2.1. Use an isolated COVERAGE_FILE and temporary caches. Verify the actual imported module path and a nonempty report. Require 100% lines, branches and functions for every changed module including harness code. Check each function and error path explicitly. Include SQL allow and deny behavior in Q. Never remove coverage targets or suppress findings. Preserve existing Nexus thresholds. Run V on every task.
+
++### Q1 controls for Task 2.1
++
++| Requirement | Red then green under O with controlled clocks and synthetic ports | Evidence required under separate Q authority |
++|---|---|---|
++| PA01 | Wrong token, shared identity, replayed or relayed proof, changed issuer or revision, substituted bootstrap, launch proof leak to descendants, loss of either owner, concurrent attempts, crash before and after each durable transition, rollback and restart. | A current confirmed launch and authenticated channel, independent pins and effective rights, rejected unauthorized invocation and consumed permit across restart. |
++| PA04 | Changed or oversized input, link or mount swap, writable ancestor, extra member, missing worker comparison, stale signer receipt, loader injection, missing security disposition or unexpected map. Apply the existing cache exclusion check_source directly to the new entry point too. | Independently measured relocated projection, exact bytes, membership and loaded closure. Zero candidate execution, sockets and cluster starts. |
++| PA07 | Below, at and above each cap. Stage denial, blocked worker, observer loss, stale snapshot after cleanup, forged zero, surviving descriptor, failed sync and lost acknowledgment after guardian exit. Prove durable exclusion and fresh observation. | Measure ordinary and interrupted runs separately. Witness a held inspection before controlled interruption. Confirm fencing, process exits, exact disposal and post-restart quarantine on uncertainty. No sleeps or automatic retry. |
++
++Require distinct one-use grants for distinct admitted attempts. Use synthetic faults for destructive crash cases. No real interruption without exact process and cleanup authorization. Missing enforcement or proof keeps 2.1 open. Run O and V after independent review and record coverage by module and named function including both platform paths.
++
+ ## Q. Separately approved qualification
+
+@@ -54,10 +66,10 @@
+
+ ~~~text
+-/usr/bin/python3.12 -I -S -B LAB/nexus/tests/postgres_authority_lab.py preflight
++/usr/bin/python3.12 -I -S -B LAB/nexus/tests/postgres_authority_supervisor.py preflight
+ /usr/bin/python3.12 -I -S -B LAB/nexus/tests/postgres_authority_lab.py fixture
+ /usr/bin/python3.12 -I -S -B LAB/nexus/tests/postgres_authority_lab.py observations
+ ~~~
+
+-A separate missing-channel test must refuse each mode without a connection. Never credit this as supervised success. Require actual preflight receipts, observed starts and stops for the live modes, and independent positive data and negative controls. Test connections, data reads and audit effects independently. Repeat the [source oracle](../rg-eval-postgresql-source/verification.md#reproduce-the-synthetic-oracle) and both allowed projections, zero, denial, overflow sentinel and cross-tenant cases. Include an outage of the control database, old credential denial after rotation, swapped login, PUBLIC and template privilege checks, and process death with an unacknowledged transaction. Use control transactions and observable lock barriers, never sleeps. Prove the observer recognizes a held operation before interruption. Compare server Parse/Describe, translated bytes, actual backend identity, schema, settings, effective grants and loaded libraries with the independent profile. Bound metadata, sample, response and worker bytes before allocating. Test below, at and above each independently enforced cap, cumulative operation IDs and samples across workers, and changed nonwinning rows before release. Count source, worker, control, cancellation and observer resources separately. Measure peak RSS, CPU, I/O, time by phase, maximum policy age, worker and connection counts for ordinary and maximum cases. The lab envelope itself requires preapproved finite bounds. Keep the final profile blocked without representative measurements and owner approval.
++Only the protected Q1 supervisor may call lab.preflight through the verified private import. Require direct lab exit 4 with empty output in all three modes and refusal by the new entry point without its trusted channel. Fixture and observations remain future targets. Apply the remaining live checks only to their separately authorized tasks. A separate missing-channel test must refuse each mode without a connection. Never credit this as supervised success. Require actual preflight receipts, observed starts and stops for the live modes, and independent positive data and negative controls. Test connections, data reads and audit effects independently. Repeat the [source oracle](../rg-eval-postgresql-source/verification.md#reproduce-the-synthetic-oracle) and both allowed projections, zero, denial, overflow sentinel and cross-tenant cases. Include an outage of the control database, old credential denial after rotation, swapped login, PUBLIC and template privilege checks, and process death with an unacknowledged transaction. Use control transactions and observable lock barriers, never sleeps. Prove the observer recognizes a held operation before interruption. Compare server Parse/Describe, translated bytes, actual backend identity, schema, settings, effective grants and loaded libraries with the independent profile. Bound metadata, sample, response and worker bytes before allocating. Test below, at and above each independently enforced cap, cumulative operation IDs and samples across workers, and changed nonwinning rows before release. Count source, worker, control, cancellation and observer resources separately. Measure peak RSS, CPU, I/O, time by phase, maximum policy age, worker and connection counts for ordinary and maximum cases. The lab envelope itself requires preapproved finite bounds. Keep the final profile blocked without representative measurements and owner approval.
+
+ Repeat the existing source G, U and P groups under separately approved loopback, synthetic file grants and compatible runtimes. Ordinary launcher refusal must remain intact. Source W, L and live B require the subsequent approved source change. Its reviewers must repeat actual operator and transport checks. Qualification here cannot substitute for them.

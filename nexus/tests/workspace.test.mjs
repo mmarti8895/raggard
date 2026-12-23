@@ -207,10 +207,200 @@ async function sources(t) {
   assert.equal(document.activeElement, $("#preview"));
   return pending;
 }
-async function showPreview(pending, data = preview) {
+function review(
+  state = preview,
+  rows = state.files.map(() => "added"),
+  removed = 0,
+) {
+  return {
+    review: 1,
+    state,
+    changes: { rows, removed },
+    searchable: rows.filter((r) => r === "unchanged").length,
+  };
+}
+async function beginReview(pending, data = preview) {
   $("#preview").click();
   await reply(request(pending, "preview", {}), data);
+  assert.equal(
+    $("#confirm").hidden,
+    true,
+    "wait for reviewed rows before confirmation",
+  );
+  assert.equal($("#confirm").onclick, null);
+  return request(pending, "progress", { review: 1 });
 }
+async function showPreview(pending, data = preview) {
+  const rows = data.files.map(() => (data.active ? "unchanged" : "added"));
+  await reply(await beginReview(pending, data), review(data, rows));
+}
+test("Source review distinguishes the searchable subset and proposed files before confirmation", async (t) => {
+  const pending = await sources(t);
+  assert.match(
+    $("#sources").textContent,
+    /Changed or missing files leave search immediately\. Cancel keeps them\s+out\./,
+  );
+  const state = { ...preview, active: "previous" };
+  await reply(
+    await beginReview(pending, state),
+    review(state, ["changed", "unchanged"], 1),
+  );
+  assert.match($("#revision").textContent, /1 file searchable/i);
+  assert.match(
+    $("#changes").textContent,
+    /0 added.*1 changed.*1 unchanged.*1 removed/,
+  );
+  assert.match($("#status").textContent, /1 file searchable/);
+  assert.match($("#files li").textContent, /Changed/);
+  assert.match($("#files li:nth-child(2)").textContent, /Unchanged/);
+  assert.equal($("#files details code").textContent, "guide");
+  assert.match($("#roots details").textContent, /abc123/);
+  assert.equal($("#preview").getAttribute("aria-describedby"), "prune");
+  assert.equal($("#confirm").textContent, "Index 2 reviewed files");
+  assert.equal($("#cancel").hidden, false);
+  $("#cancel").click();
+  await reply(request(pending, "cancel", {}), {
+    ...indexed,
+    files: [preview.files[1]],
+    indexed: 1,
+  });
+  assert.match($("#status").textContent, /1 file searchable/);
+  assert.equal($("#changes").textContent, "");
+  assert.equal($("#files li").textContent.includes("guide"), false);
+  assert.equal(document.activeElement, $("#preview"));
+});
+for (const route of ["search", "citation"]) {
+  test(`A ${route} conflict invalidates a pending review and focuses Review again`, async (t) => {
+    const pending = await sources(t);
+    await showPreview(pending, { ...preview, active: "previous" });
+    assert.equal($("#confirm").hidden, false);
+    assert.equal($("#search").disabled, false);
+    if (route === "citation") {
+      await reply(search(pending), { evidence: [row] });
+      const button = $("#results article button");
+      button.focus();
+      button.click();
+      await reply(request(pending, "citation", { id: row.id }), {}, 409);
+    } else await reply(search(pending), {}, 409);
+    assert.equal($("#confirm").hidden, true);
+    assert.equal($("#confirm").onclick, null);
+    assert.equal($("#files ul").textContent, "");
+    assert.equal($("#results").textContent, "");
+    assert.equal($("#preview").textContent, "Review again");
+    assert.equal(document.activeElement, $("#preview"));
+    assert.equal(pending.length, 0);
+  });
+}
+test("Search-only conflicts keep paired management hidden", async (t) => {
+  const pending = await connect(t);
+  await reply(search(pending), {}, 409);
+  assert.equal($("#sources").hidden, true);
+  assert.equal($("#query").disabled, false);
+  assert.equal(document.activeElement, $("#query"));
+  assert.match($("#status").textContent, /Check your sources/);
+});
+test("A failed batch discloses only the remaining search count and requires fresh review", async (t) => {
+  const pending = await sources(t);
+  const state = { ...preview, active: "previous" };
+  await reply(
+    await beginReview(pending, state),
+    review(state, ["changed", "unchanged"], 1),
+  );
+  await reply(confirm(pending), {}, 409);
+  await reply(
+    request(pending, "progress", { review: 1 }),
+    review({ ...state, failed: 2, queued: 0 }, ["changed", "unchanged"], 1),
+  );
+  assert.equal($("#revision code").textContent, "previous");
+  assert.match($("#revision").textContent, /1 file searchable/);
+  assert.equal($("#files ul").textContent, "");
+  assert.equal($("#confirm").onclick, null);
+  assert.equal($("#search").disabled, false);
+  assert.equal(document.activeElement, $("#preview"));
+});
+test("Search precedes the long review list and invalid failure telemetry cannot restore active access", async (t) => {
+  const pending = await sources(t);
+  await showPreview(pending);
+  await reply(confirm(pending), {}, 409);
+  await reply(request(pending, "progress", { review: 1 }), {
+    ...review(indexed),
+    searchable: 4097,
+  });
+  assert.equal($("#search").disabled, true);
+  assert.equal($("#revision").textContent, "");
+  assert.equal($("#files ul").textContent, "");
+  assert.equal(document.activeElement, $("#preview"));
+  await showPreview(pending);
+  await reply(confirm(pending), indexed);
+  assert.ok(
+    $("#find").compareDocumentPosition($("#sources")) &
+      window.Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+});
+test("A superseded review cannot enable a stale confirmation or move focus even with the same digest", async (t) => {
+  const pending = await sources(t);
+  const old = await beginReview(pending);
+  $("#cancel").click();
+  assert.ok(old.options.signal.aborted);
+  await reply(request(pending, "cancel", {}), empty);
+  const fresh = await beginReview(pending);
+  await reply(old, review());
+  assert.equal($("#confirm").hidden, true);
+  assert.notEqual(document.activeElement, $("#confirm"));
+  await reply(fresh, review());
+  assert.equal(document.activeElement, $("#confirm"));
+  assert.equal($("#confirm").hidden, false);
+});
+test("A mismatched or failed review clears the draft until the next explicit preview", async (t) => {
+  const pending = await sources(t);
+  for (const data of [
+    null,
+    { ...review(), review: 2 },
+    { ...review(), state: { ...preview, revision: "other" } },
+    { ...review(), changes: null },
+    { ...review(), state: { ...preview, files: preview.files.slice(1) } },
+    { ...review(), state: { ...preview, files: preview.files.toReversed() } },
+    review(preview, ["changed"]),
+    review(preview, ["unchanged", "injected"]),
+    { ...review(), searchable: 2 },
+    { ...review(), changes: { rows: ["added", "added"], removed: -1 } },
+    review({ ...preview, failed: 1 }),
+    review(preview, ["changed", "changed"], 4097),
+    review(preview, [["added"], "added"]),
+    review({ ...preview, active: "unexpected" }),
+  ]) {
+    await reply(await beginReview(pending), data);
+    assert.equal($("#confirm").hidden, true);
+    assert.equal($("#confirm").onclick, null);
+    assert.equal($("#files ul").textContent, "");
+    assert.equal($("#query").disabled, true);
+    assert.equal(document.activeElement, $("#preview"));
+    assert.match($("#preview").textContent, /review again/i);
+    assert.equal(pending.length, 0);
+  }
+  await reply(await beginReview(pending), {}, 409);
+  assert.equal($("#confirm").onclick, null);
+  assert.equal($("#preview").textContent, "Review again");
+  const read = await beginReview(pending);
+  t.mock.timers.tick(10000);
+  await reply(read, review());
+  assert.match($("#status").textContent, /timed out/i);
+  assert.match($("#preview").textContent, /retry/i);
+  const offline = await beginReview(pending);
+  offline.reject(Error("private"));
+  await settle();
+  assert.match($("#status").textContent, /offline/i);
+  assert.doesNotMatch($("#status").textContent, /private/);
+  assert.equal(document.activeElement, $("#preview"));
+  await showPreview(pending);
+  await reply(confirm(pending), indexed);
+  const stale = await beginReview(pending);
+  assert.equal($("#files ul").textContent, "");
+  await reply(stale, {}, 403);
+  assert.equal(document.activeElement, $("#code"));
+  assert.equal($("#sources").hidden, true);
+  assert.doesNotMatch(document.body.textContent, /README.md|book|abc777/);
+});
 function confirm(pending, revision = preview.revision) {
   $("#confirm").click();
   return request(pending, "batch", { revision });
@@ -317,7 +507,10 @@ test("Refresh failure reconciles failed counts and expiry interrupts requests", 
   await showPreview(pending, { ...preview, files: [preview.files[0]] });
   assert.doesNotMatch($("#files").textContent, /same name/i);
   await reply(confirm(pending), {}, 409);
-  await reply(request(pending, "progress", {}), { ...preview, failed: 1 });
+  await reply(
+    request(pending, "progress", { review: 1 }),
+    review({ ...preview, failed: 1 }),
+  );
   assert.match($("#status").textContent, /incomplete/i);
   assert.match($("#summary").textContent, /1 failed/);
   $("#preview").click();
@@ -349,6 +542,19 @@ test("Withdraw interrupts a query and cannot leak a late result", async (t) => {
   assert.equal($("#files button[data-id=guide]"), null);
 });
 
+test("Withdrawal returns focus to the review heading and clears stale file controls", async (t) => {
+  const pending = await sources(t);
+  await showPreview(pending);
+  const batch = confirm(pending);
+  $("#files button").click();
+  assert.equal(batch.options.signal.aborted, true);
+  await reply(request(pending, "withdraw", { id: "guide" }), empty);
+  assert.equal(document.activeElement, $("#sources-title"));
+  assert.equal($("#files ul").textContent, "");
+  assert.match($("#status").textContent, /0 files searchable/);
+  await reply(batch, indexed);
+  assert.equal($("#query").disabled, true);
+});
 const generator = {
   id: "qwen2.5-0.5b-instruct-q4_k_m",
   endpoint: "http://127.0.0.1:8077",
@@ -868,4 +1074,279 @@ test("Joint chat requires a match in both files and forgets the pair on disconne
   assert.equal($("#chat-file").value, "");
   assert.equal($("#chat-second").value, "");
   assert.ok($("#chat-second").closest("[hidden]"));
+});
+
+async function pg(t) {
+  const q = await setup(t);
+  await reply(pair(q), {
+    csrf: "nonce",
+    expiresIn: 900,
+    postgres: { version: 1, label: "Lab export" },
+  });
+  assert.equal(document.activeElement.id, "pg-add");
+  assert.equal($("#find").hidden, true);
+  $("#pg-add").click();
+  $("#pg-name").value = "Lab notes";
+  $("#pg-test").click();
+  async function next(op, data) {
+    const req = q.shift();
+    assert.equal(req.url, "/workspace/postgres/v1");
+    const body = JSON.parse(req.options.body);
+    assert.equal(body.op, op);
+    assert.equal(
+      new Headers(req.options.headers).get("x-workspace-csrf"),
+      "nonce",
+    );
+    await reply(req, { status: "ok", ...data }, data.code ? 409 : 200);
+    return body;
+  }
+  return { next, q };
+}
+const choice = {
+  schema: "Reporting",
+  table: "Orders",
+  view: "notes",
+  label: "Public notes",
+  columns: [
+    { id: "note", label: "Note" },
+    { id: "area", label: "Area" },
+  ],
+  projections: [["note"], ["note", "area"]],
+};
+async function readyPg(t) {
+  const page = await pg(t);
+  await page.next("test", { availability: "available", checkedAt: "now" });
+  $("#pg-browse").click();
+  await page.next("discover", {
+    choices: [choice],
+    actions: ["preview"],
+    limits: { rows: 4, pageRows: 2 },
+  });
+  return page;
+}
+const sample = {
+  source: "s",
+  review: "r",
+  observedAt: "now",
+  sample: [{ record: "Record A", note: "<img>" }],
+  actions: ["approve"],
+  total: 1,
+  next: null,
+  exclusions: [],
+};
+const activated = {
+  state: "active",
+  source: "s",
+  snapshot: "v1",
+  observedAt: "now",
+  actions: ["search", "count", "refresh", "withdraw"],
+};
+async function approvedPg(t) {
+  const page = await readyPg(t);
+  $("#pg-preview").click();
+  const body = await page.next("preview", sample);
+  assert.deepEqual(body.columns, ["note"]);
+  assert.equal($("#pg img"), null);
+  assert.match($("#pg-output").textContent, /<img>/);
+  $("#pg-approve").click();
+  await page.next("approve", activated);
+  assert.equal(document.activeElement.id, "pg-query");
+  return page;
+}
+test("paired record journey inspects, counts, refreshes and clears on withdrawal", async (t) => {
+  const { next } = await approvedPg(t);
+  $("#pg-query").value = "Orchid";
+  $("#pg-search").click();
+  const hit = {
+    record: "Record B",
+    field: "Note",
+    excerpt: "Orchid.",
+    citation: "c",
+  };
+  await next("search", { hits: [hit] });
+  $("#pg-output button").click();
+  await next("cite", {
+    ...hit,
+    range: [7, 14],
+    observedAt: "now",
+    snapshot: "v1",
+    view: "Public notes",
+  });
+  assert.match($("#pg-output").textContent, /7.*14/);
+  $("#pg-back").click();
+  assert.equal(document.activeElement.textContent, "Inspect Note for Record B");
+  $("#pg-count").click();
+  await next("count", {
+    value: 0,
+    snapshot: "v1",
+    observedAt: "now",
+    proof: "p",
+    operation: "count-visible-v1",
+  });
+  assert.match($("#pg-output").textContent, /0 visible/);
+  $("#pg-refresh").click();
+  await next("refresh", {
+    review: "r2",
+    changes: { added: 1, changed: 1, missing: 1, unchanged: 1 },
+    observedAt: "then",
+  });
+  assert.match($("#pg-output").textContent, /no longer visible/i);
+  $("#pg-approve").click();
+  await next("approve", { ...activated, snapshot: "v2" });
+  $("#pg-search").click();
+  await next("search", { status: "insufficient_evidence", hits: [] });
+  assert.match($("#pg-status").textContent, /No matching/);
+  $("#pg-withdraw").click();
+  $("#pg-keep").click();
+  $("#pg-withdraw").click();
+  $("#pg-retire").click();
+  await next("withdraw", { state: "withdrawn", cleanup: "confirmed" });
+  assert.equal($("#pg-output").textContent, "");
+  assert.equal($("#pg-name").value, "");
+  assert.match($("#pg-status").textContent, /Access withdrawn/);
+});
+
+test("review pages, selection change, empty view and refusal stay distinct", async (t) => {
+  const { next } = await readyPg(t);
+  $("#pg-area").click();
+  $("#pg-preview").click();
+  assert.deepEqual(
+    (
+      await next("preview", {
+        ...sample,
+        actions: ["page"],
+        next: "p",
+        total: undefined,
+      })
+    ).columns,
+    ["note", "area"],
+  );
+  $("#pg-page").click();
+  await next("page", { sample: [], next: null });
+  assert.ok($("#pg-approve").hidden);
+  $("#pg-area").click();
+  assert.equal($("#pg-output").textContent, "");
+  $("#pg-preview").click();
+  await next("preview", { status: "error", code: "DENIED" });
+  assert.match($("#pg-error").textContent, /denied/i);
+  $("#pg-test").click();
+  await next("test", { checkedAt: "then" });
+  $("#pg-browse").click();
+  await next("discover", { choices: [], actions: [] });
+  assert.match($("#pg-status").textContent, /No permitted/);
+});
+test("cancellation fences late completion and keeps withdrawal usable when status is uncertain", async (t) => {
+  const { q, next } = await approvedPg(t);
+  $("#pg-refresh").click();
+  const late = q.shift();
+  $("#pg-cancel").click();
+  const cancel = await next("cancel", {
+    state: "cancelled",
+    cleanup: "confirmed",
+  });
+  assert.equal(cancel.operationId, JSON.parse(late.options.body).operationId);
+  await reply(late, { review: "r2" });
+  assert.equal($("#pg-approve").hidden, true);
+  $("#pg-refresh").click();
+  const held = q.shift();
+  $("#pg-withdraw").click();
+  $("#pg-retire").click();
+  await next("withdraw", { status: "error", code: "WITHDRAWAL_UNCONFIRMED" });
+  await reply(held, { review: "r2" });
+  assert.match($("#pg-error").textContent, /unconfirmed/);
+  $("#pg-check").click();
+  await next("status", { state: "unconfirmed" });
+  assert.ok($("#pg-find").hidden);
+  $("#pg-check").click();
+  await next("status", { state: "withdrawn" });
+  assert.match($("#pg-status").textContent, /Access withdrawn/);
+});
+test("offline, stale, timeout, late expiry and cleanup require explicit recovery", async (t) => {
+  const { q, next } = await approvedPg(t);
+  $("#pg-query").value = "phrase";
+  $("#pg-search").click();
+  await next("search", { status: "error", code: "STALE" });
+  assert.ok($("#pg-find").hidden);
+  $("#pg-refresh").click();
+  q.shift().reject(new Error("unsafe"));
+  await settle();
+  assert.doesNotMatch($("#pg-error").textContent, /unsafe/);
+  $("#pg-refresh").click();
+  t.mock.timers.tick(10000);
+  q.shift().reject(new Error("unsafe"));
+  await settle();
+  assert.match($("#pg-error").textContent, /time/i);
+  $("#pg-refresh").click();
+  await next("refresh", { review: "r2", observedAt: "now" });
+  $("#pg-approve").click();
+  q.shift().reject(new Error("unsafe"));
+  await settle();
+  assert.ok(!$("#pg-check").hidden);
+  $("#pg-check").click();
+  await next("status", { state: "active" });
+  t.mock.timers.tick(900000);
+  assert.equal($("#pg").hidden, true);
+});
+
+test("blank names, refused sessions and unconfirmed cleanup have safe focus and recovery", async (t) => {
+  const { next, q } = await pg(t);
+  await reply(q.shift(), { error: "unsafe" }, 403);
+  assert.match($("#pg-error").textContent, /denied/i);
+  $("#pg-name").value = "";
+  $("#pg-name").dispatchEvent(new window.Event("input"));
+  $("#pg-test").click();
+  assert.equal(document.activeElement, $("#pg-name"));
+  $("#pg-withdraw").click();
+  assert.match($("#pg-confirm").textContent, /Lab export/);
+  $("#pg-keep").click();
+  $("#pg-name").value = "Notes";
+  $("#pg-test").click();
+  await next("test", { code: "UNAVAILABLE" });
+  assert.match($("#pg-error").textContent, /unavailable/);
+  $("#pg-test").click();
+  await next("test", { code: "CLEANUP_UNCONFIRMED" });
+  assert.equal($("#pg-work").hidden, true);
+});
+
+test("pending connection and withdrawal confirmation have stable focus", async (t) => {
+  const { q } = await pg(t);
+  assert.equal(document.activeElement.id, "pg-cancel");
+  $("#pg-withdraw").click();
+  assert.equal(document.activeElement.id, "pg-keep");
+  await reply(q.shift(), { checkedAt: "now" });
+  assert.equal(document.activeElement.id, "pg-keep");
+});
+
+test("lost approval permits withdrawal, rediscovery drops hidden labels, and late success is ignored", async (t) => {
+  const { q, next } = await readyPg(t);
+  $("#pg-browse").click();
+  await next("discover", { choices: [], actions: [] });
+  assert.doesNotMatch($("#pg-selection").textContent, /Public notes|Orders/);
+  $("#pg-browse").click();
+  await next("discover", {
+    choices: [choice],
+    actions: ["preview"],
+    limits: { rows: 4, pageRows: 2 },
+  });
+  $("#pg-preview").click();
+  await next("preview", sample);
+  $("#pg-approve").click();
+  t.mock.timers.tick(10000);
+  await reply(q.shift(), activated);
+  assert.equal($("#pg-check").hidden, false);
+  $("#pg-check").click();
+  await next("status", { state: "active" });
+  assert.equal($("#pg-withdraw").hidden, false);
+  $("#pg-withdraw").click();
+  $("#pg-retire").click();
+  await next("withdraw", { state: "withdrawn" });
+  assert.equal($("#pg-withdraw").hidden, true);
+});
+test("invalid search retains focus for correction", async (t) => {
+  const { next } = await approvedPg(t);
+  $("#pg-query").value = '"exact"';
+  $("#pg-search").click();
+  await next("search", { code: "INVALID" });
+  assert.equal($("#pg-find").hidden, false);
+  assert.equal(document.activeElement.id, "pg-query");
 });

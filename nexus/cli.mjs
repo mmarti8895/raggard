@@ -1,6 +1,6 @@
 import { main, terminal } from "./cli-core.mjs";
 import { check } from "./cli-check.mjs";
-import { query, catalog } from "./cli-search.mjs";
+import { query, catalog, sources } from "./cli-search.mjs";
 import { workspace } from "./cli-workspace.mjs";
 import { doctor } from "./cli-tools.mjs";
 import { setup, toolsMenu } from "./cli-setup.mjs";
@@ -35,6 +35,7 @@ export const commands = [
     choose: toolsMenu,
   },
   { ...setup, hidden: true },
+  sources,
 ];
 
 if (import.meta.main !== false)

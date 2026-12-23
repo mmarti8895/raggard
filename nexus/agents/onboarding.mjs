@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   linkSync,
+  lstatSync,
   mkdtempSync,
   rmSync,
   unlinkSync,
@@ -84,6 +85,7 @@ function sourceId(path) {
 export function catalogPlan(
   { repository, commit, entries },
   { include, exclude, principal, indexed },
+  allowEmpty = false,
 ) {
   for (const scope of [...include, ...exclude]) {
     if (!entries.some(({ path }) => inside(path, scope)))
@@ -109,7 +111,7 @@ export function catalogPlan(
       sources.push({ id, path });
     }
   }
-  if (!sources.length)
+  if (!sources.length && !allowEmpty)
     throw Error("No eligible files. Check --include and --exclude.");
   const maxFiles = indexed ? indexedLimits.files : limits.documents;
   if (sources.length > maxFiles)
@@ -144,7 +146,15 @@ function createCatalog(output, config, snapshot, secure) {
     try {
       linkSync(file, output);
     } catch (error) {
-      if (snapshot) unlinkSync(output + ".keywords");
+      if (snapshot) {
+        const staged = lstatSync(file + ".keywords", { bigint: true });
+        const target = lstatSync(output + ".keywords", {
+          bigint: true,
+          throwIfNoEntry: false,
+        });
+        if (target && target.ino === staged.ino && target.dev === staged.dev)
+          unlinkSync(output + ".keywords");
+      }
       throw error;
     }
   } finally {

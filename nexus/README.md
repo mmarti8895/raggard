@@ -60,6 +60,52 @@ Use either `--source` or `--repository`. Mixing them gives exit 2. A hidden ID g
 
 During a search, **Stop** cancels the request. If the connection fails, stop the old connector, confirm that the approved files and index still exist, then restart the connector and pair again. Check the pin before relying on a new result. Local help remains available while disconnected. After withdrawal, request a new approval for that audience. Do not restore the old file or borrow the other audience's grant. The parity test exercises withdrawal only on disposable copies.
 
+## Inspect and refresh an agent catalog
+
+Run `npm --offline --prefix nexus run parity` from the repository root for a disposable example. It checks the native launchers, HTTP, MCP, Python and Chromium. The lifecycle test withdraws A while readers are open, verifies independent browser access and builds B into a fresh path. Look for one rebuilt file, one reused file, the line 1,001 citation and the absence of the old term. The test removes its grant directories on exit. On Unix use `PYTHON=python3 npm --offline --prefix nexus run parity -- --evidence-agents` to exercise the same agent path without Chromium.
+
+For a manual inspection, start with the private [Orchid fixture](#check-an-indexed-passage). Use `./raggard` on Unix. Select only a trusted local grant that you are authorized to inspect. Verification reads approved data.
+
+```powershell
+$lab = (Resolve-Path -LiteralPath '../Orchid lab').Path
+$old = "$lab/agent catalog.json"
+.\raggard.cmd sources --catalog "$old"
+.\raggard.ps1 sources --catalog "$old" --include docs --json
+```
+
+Inspection lists approved IDs, availability, Git paths, full pins and HEAD comparisons. A different commit can be intentional. HEAD equality says nothing about staged, unstaged or untracked changes. A live file is identified by ID. A byte comparison needs a separately authorized live copy and one matching current Git pin in the same grant. Even a line-ending change can produce a difference. Unknown means no verified comparison.
+
+| Index | What to do |
+| --- | --- |
+| `ready` | This fresh check verified the lexical companion against every pinned file, including hashes, offsets and term counts. Recheck after any change. |
+| `none` | Use approved source IDs. Repository search requires an indexed grant. |
+| `invalid` | Stop relying on repository results. Check the checkout and companion. Rebuild cleanly. Explicit ID reads retain their own checks. |
+| `unchecked` | Semantic readiness was left unverified. No model was loaded. Stop readers and manage the file manually. |
+
+Comparison uses literal, repeatable `--include` and `--exclude` rules. It resolves the proposed HEAD once, or accepts an explicit full historical `--commit`. Review added, changed, unchanged, removed and skipped counts. A rename appears as removal plus addition. An unmatched path is an error. A verified empty selection permits withdrawal alone. No comparison publishes or authorizes anything.
+
+### Withdraw before replacing
+
+Only the operator with exclusive control of a private local directory should proceed. Use one writer. Automated replacement supports publisher-generated, absolute, single-checkout, single-pin lexical Git catalogs for `local-reader` only. The principal does not identify the audience. Select the agent file explicitly. Keep other grants separate. On Windows use a private fixed local drive with owner-only full control. On Unix use an owner-only directory and files. Never change existing permissions to make a check pass. If the grant or storage is unsupported, stop readers and arrange manual review with the owner.
+
+1. Check the exact proposed pin and selection above. Run the next command in an interactive terminal. Decline if anything differs. A redirected or JSON invocation only previews the move. In automation, keep the review value private and require separate approval before supplying it via `--confirm` to the identical request. See the [two-step example](../openspec/changes/rg-eval-catalog-lifecycle/interfaces.md#example-withdrawal).
+
+   ```powershell
+   .\raggard.cmd sources --catalog "$old" --withdraw-to "$lab/Retired A"
+   ```
+
+2. Verify the old path is absent and the old readers refuse requests. Stop them. Leave that path vacant. Restoring it can reactivate readers. Keep the retained files private because anyone with access could use them. Withdrawal cannot recall previously received text or revoke independent copies.
+3. Only after successful verified retirement with reuse available, run the following preview. Otherwise omit `--reuse`. Confirm the exact approved full commit, paths, exclusions and principal on screen. If HEAD moved, review again. Save to an unused path such as `agent B.json` in the private parent. Ordinary publication preserves previous grants.
+
+   ```powershell
+   .\raggard.cmd catalog --repo "$lab/checkout" --include docs --indexed --reuse "$lab/Retired A/agent catalog.json"
+   .\raggard.cmd sources --catalog "$lab/agent B.json"
+   ```
+
+4. Explicitly start readers on the approved new file. Verify a changed citation against the Git blob and confirm removed content is absent. To roll back, review the earlier pin again and publish to another fresh path.
+
+For `sources`, successful diagnostics exit 0 even when unavailable entries are listed. Exit 2 means correct the arguments, 3 means access refused, 4 means unavailable or timed out, 5 means withdrawal occurred with reuse or protection uncertain, and 6 means conflict. On interruption, lost response or error, stop and reconcile both locations privately before retrying. Leave suspect companions untouched. Never steal a `.withdraw-lock` reservation. Check ownership and the absence of any active writer before manual cleanup. Re-preview and obtain fresh approval before retrying a cancelled build. Never start a reader on a retained copy.
+
 ## Offline generator check
 
 Use a trusted single-user machine. The optional generator is a local process with no API key. Keep its listener isolated from other users and untrusted browser pages. The ordinary launcher assumes you manage that isolation. Only the test below creates a separate network namespace. The app never downloads weights.
@@ -169,6 +215,10 @@ Try the [README example](../README.md#ask-about-a-readme) with a fresh grant. An
 See the [workspace API](workspace-openapi.json) and [live evidence](../openspec/changes/archive/2026-12-20-nexus-cw-chat/verification.md). Run `node tests/chat-browser.mjs` from nexus with the same isolated test environment as the generator check. The test uses temporary files and stops its servers.
 
 ## Source grants
+
+In a paired source session, Tab from search to **Preview sources**. Review the warning before scanning. Changed and missing files immediately leave search. Compare **searchable now** with proposed totals, expand revision details, then expand **Review files** to check individual paths and changes. Removed names stay hidden. Confirm only the reviewed files. Follow progress or cancel with the keyboard. Cancellation keeps pruned files out. Use **Review again** or **Retry preview** after a conflict or failure. A fresh review is required. Pair again after expiry. A prebuilt browser catalog exposes search only.
+
+The paired [progress API](workspace-openapi.json) keeps `POST /workspace/progress` with `{}` unchanged. A paired source client can send `{"review":1}` with the same session cookie, origin and CSRF proof. Read `state.files` and `changes.rows` in the same order. `changes.removed` is a count, `changes:null` means no pending review, and `searchable` counts active files. Use one operator and one change at a time. Discard stale responses even if the revision repeats. The agent REST endpoint, Python SDK and MCP tool remain read-only.
 
 The [PowerShell example](../README.md#search-a-folder-or-a-whole-git-checkout) uses `node nexus/connect.mjs <grant.json>`. Use a trusted single-user machine and a private, unlogged terminal. Store the UTF-8 JSON grant outside the sources. The server accepts one or two non-overlapping absolute local directories. Each entry has exactly `kind` and `root`, plus a full lowercase 40- or 64-digit commit for Git. This Unix example grants two reviewed directories.
 
@@ -343,7 +393,7 @@ Run these commands from the project root using an approved local Git checkout. S
 
 The human preview counts sections in newly indexed files and reports reused files separately. Reused counts retain their original file offsets. The JSON summary still reports `built`, `reused` and `removed`. If coverage is incomplete, narrow the selection with `--include` or `--exclude`, then preview again. Cancelling before confirmation writes nothing. A failed refresh never authorizes a replacement.
 
-The lexical limit is 128,000 passages per indexed catalog including reused records. Each file must still fit 100,000 UTF-16 units, and all other byte and time limits apply. Ordinary catalogs, explicit source-ID requests and semantic indexing retain their existing limits. For a repeatable synthetic example see the [local verification guide](../openspec/changes/rg-eval-section-index/verification.md).
+The lexical limit is 128,000 passages per indexed catalog including reused records. Each file must still fit 100,000 UTF-16 units, and all other byte and time limits apply. Ordinary catalogs, explicit source-ID requests and semantic indexing retain their existing limits. For a repeatable synthetic example see the [local verification guide](../openspec/changes/archive/2026-12-22-rg-eval-section-index/verification.md).
 
 ### Refresh and revocation
 
@@ -580,3 +630,25 @@ Repeat the browser install after a Playwright version change. An older cached Ch
 The Nexus theme in [app.css](app.css) defines canvas and panel surfaces (`--bg`, `--panel`), boundaries (`--line`), text hierarchy (`--text`, `--muted`), interaction colors (`--accent`, `--soft`, `--hover`) and elevation (`--shadow`). Use 12px secondary labels, 14px controls, 16px reading text and 4px spacing increments. Use native buttons and labeled inputs. Keep text alternatives on icon actions. Keep the inspector beside the canvas on wide screens and below it or in a drawer on narrow screens. The theme respects reduced motion. Keep client text escaped or assign it to textContent.
 
 See the [execution record](../openspec/changes/archive/2026-12-19-nexus-workspace/verification.md) and [production work queue](../openspec/changes/rg-p0-deps/execution.md).
+
+## Add a folder in the local tab
+
+Use a curated export without links, repository controls or inherited exclusions. The browser exposes selected files only. Empty directories and files omitted by the picker are invisible. For a host folder that needs ignore rules, use the separate authorized workspace workflow.
+
+Give the collection a unique name of up to 120 UTF-16 units. Equal filenames in different directories are fine. Ambiguous paths, conflicting normalized names and visible Git controls block the whole selection before reads. Include skipped files when counting the 2,048 entries and 8 MiB selection budget. Paths including the root must fit 1,024 UTF-8 bytes each and 128 KiB together.
+
+Only Markdown (.md) and text (.txt) are eligible, up to 400,000 bytes each. Hidden, generated, private, empty, invalid UTF-8 and binary files are skipped. Review counts before approval. A read failure or size change blocks the entire import. No file is uploaded.
+
+The tab holds 20 documents including the three starter guides, disabled children and reserved retry slots. Each group must fit 1,000 passages. All enabled files together must also fit 1,000. Deselect other sources for passage pressure. For the 100,000 UTF-16 unit storage limit remove sources or choose fewer files. Oversize selections never save a partial folder.
+
+Open **Add source → Folder**. Name the collection, confirm the reviewed export and use **Choose folder**. Compare paths, sizes, skip counts and remaining capacity. Expand a path for its hash. Choose again to correct the selection. A dismissed picker leaves the previous state intact. File and Paste remain available without directory support.
+
+Choose **Index reviewed files** once. The dialog shows inspection and indexing progress. Cancel or Escape discards a draft. Review is limited to eight seconds and indexing to nine, excluding your confirmation time. Retry by selecting again. Ready folders have one Include control and one palette entry.
+
+Open the folder and choose **Search only this folder**. Use **All selected sources** to leave that scope. If Studio's Document limit cannot cover every selected file, raise it or narrow the scope. Open a citation beneath an answer to check the child path, one-based line and original half-open UTF-8 byte range. Expand the details for its SHA-256, snapshot revision, times and search strategy.
+
+Choose **Refresh by selecting again** for changes on disk. Dismissing the chooser leaves the current snapshot intact. Once a new list arrives, the old folder stops serving results. Check additions, changes, removals and unchanged files before approving replacement. Only equal paths and bytes in the same authorized collection can reuse keyword counts. Cancelling or failing after handoff leaves the folder unavailable. **Select folder again** starts a clean review.
+
+Uncheck Include to keep a folder while pausing its use. **Remove folder → Confirm removal** withdraws the entire snapshot, clears past results and cancels pending work. You can remove from a citation, during refresh or from an unavailable entry. Files on disk remain untouched. Saving privacy rules withdraws all folder snapshots in this tab. Re-selection and approval are required to restore access.
+
+Keyboard users can press Ctrl+K, enter Add source, press Enter, then choose Folder. Tab from the name to the acknowledgment and press Space. Tab to the folder picker and press Enter. Review paths and activate the confirmation. Use Ctrl+K and the collection name to reach scoped search. Escape dismisses the chooser or open dialog. Focus returns to the picker after chooser cancellation.

@@ -1,0 +1,9 @@
+phase	reviewer	finding	decision	verification
+C	Architecture	Shared OS account cannot bind tenants	Require single-use independent operator binding and control-only login	1.1 and 2.2
+C	Database	Owner view policy differs from invoker rights	Require session login mapping, tenant-key uniqueness and Parse/Describe on translated bytes	2.2 and 2.3
+C	Security	Revocation can occur between commit and delivery	Fence every recipient including worker credentials, hold output and charge uncertain transfers	1.2 and 2.3
+C	Engineering	Future bytes cannot be approved in advance	Split lab development permission from sealed per-mode execution, pin interpreter and import boundary	1.4 and 2.1
+C	UX	Both modes contain synthetic records	Server selects wording and shows verification time independently of connectivity	1.4 and source 3.3
+C	Regression	One module could be omitted from coverage and refusal could masquerade as success	Require both targets, check positive supervised receipts and keep loader exclusions	2.1 through 2.4
+C	Lead	No approved live provider or confirmed live resource ceilings	Approve offline work only and request current authority before lab access	review.md
+C	Lead	Independent review used six native Codex roles	No separate gstack certification or live tests	Prompt C only

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Raggard local connected workspace",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "description": "Single-operator evaluation on http://127.0.0.1 at the launcher port. Exact Host and same Origin required. POST application/json only, 4096 bytes maximum. No agent Authorization header. Pairing expires after 900 seconds. Later requests require the matching cookie and in-memory CSRF value."
   },
   "servers": [
@@ -102,6 +102,33 @@
                         }
                       },
                       "description": "Only present when the operator enables a local generator. Search only is the initial selection. No credentials, project text, model transfers outside the device or paid calls."
+                    },
+                    "postgres": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["version", "label"],
+                      "properties": {
+                        "version": {
+                          "const": 1
+                        },
+                        "label": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "dependentSchemas": {
+                    "postgres": {
+                      "not": {
+                        "anyOf": [
+                          {
+                            "required": ["sources"]
+                          },
+                          {
+                            "required": ["generator"]
+                          }
+                        ]
+                      }
                     }
                   }
                 }
@@ -557,8 +584,22 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "additionalProperties": false
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["review"],
+                    "properties": {
+                      "review": {
+                        "const": 1
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -569,7 +610,14 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SourceState"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SourceState"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SourceReview"
+                    }
+                  ]
                 }
               }
             }
@@ -587,7 +635,7 @@
             "$ref": "#/components/responses/Error409"
           }
         },
-        "description": "Requires a source grant. Roots and commits are supplied only by the local operator."
+        "description": "Requires a source grant. Send {} for SourceState or {\"review\":1} for SourceReview. Review never starts a scan or changes the session."
       }
     },
     "/workspace/cancel": {
@@ -1143,6 +1191,216 @@
         },
         "description": "Requires a source grant, active index and current local model selection. Refresh, model change or withdrawal invalidates the preview."
       }
+    },
+    "/workspace/postgres/v1": {
+      "post": {
+        "summary": "Review one approved PostgreSQL view in a paired operator session",
+        "description": "Exclusive capability. Same origin, HttpOnly session cookie and CSRF required. Strict 4096-byte UTF-8 object, unique keys, single-use operation IDs. Cancel targets an operation. Withdrawal invalidates the session source even while busy. Five seconds for search, count or cite, nine for other work. Retry only manually when retryable and cleanup confirmed. No agent access.",
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Cookie",
+            "required": true,
+            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
+            "schema": {
+              "type": "string",
+              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/PgCommand_test"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_discover"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_preview"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_page"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_approve"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_search"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_cite"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_count"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_refresh"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_status"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_cancel"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PgCommand_withdraw"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed operation or empty search",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PgReply_test"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_discover"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_preview"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_page"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_approve"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_search"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_empty"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_cite"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_count"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_refresh"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_status"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_cancel"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PgReply_withdraw"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid command or refused body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PgError"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["error"],
+                      "properties": {
+                        "error": {
+                          "const": "Request refused."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Denied or unpaired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/PgError"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["error"],
+                      "properties": {
+                        "error": {
+                          "const": "Request refused."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale, busy or cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PgError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PgError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable or cleanup or withdrawal unconfirmed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PgError"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Time budget exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PgError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1594,6 +1852,802 @@
           "rootLabel": {
             "type": "string",
             "description": "Numbered local root label in source mode."
+          }
+        }
+      },
+      "SourceReview": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["review", "state", "searchable", "changes"],
+        "properties": {
+          "review": {
+            "const": 1
+          },
+          "state": {
+            "$ref": "#/components/schemas/SourceState"
+          },
+          "searchable": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096,
+            "description": "Number of active files still searchable after pruning."
+          },
+          "changes": {
+            "description": "Null without a pending preview. Rows follow state.files in order and compare against the active files before pruning. Removed files are counted only.",
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["rows", "removed"],
+                "properties": {
+                  "rows": {
+                    "type": "array",
+                    "maxItems": 4096,
+                    "items": {
+                      "enum": ["added", "changed", "unchanged"]
+                    }
+                  },
+                  "removed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4096
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "PgCommand_test": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId"],
+        "properties": {
+          "op": {
+            "const": "test"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      },
+      "PgCommand_discover": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId"],
+        "properties": {
+          "op": {
+            "const": "discover"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      },
+      "PgCommand_preview": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId", "name", "view", "columns"],
+        "properties": {
+          "op": {
+            "const": "preview"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Trimmed display name without controls, formatting characters or lone surrogates."
+          },
+          "view": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        }
+      },
+      "PgCommand_page": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId", "review", "page"],
+        "properties": {
+          "op": {
+            "const": "page"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "review": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "page": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          }
+        }
+      },
+      "PgCommand_approve": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId", "review"],
+        "properties": {
+          "op": {
+            "const": "approve"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "review": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          }
+        }
+      },
+      "PgCommand_search": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId", "source", "snapshot", "query"],
+        "properties": {
+          "op": {
+            "const": "search"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "PgCommand_cite": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId", "source", "snapshot", "citation"],
+        "properties": {
+          "op": {
+            "const": "cite"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "citation": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          }
+        }
+      },
+      "PgCommand_count": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId", "source", "snapshot"],
+        "properties": {
+          "op": {
+            "const": "count"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          }
+        }
+      },
+      "PgCommand_refresh": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId", "source", "snapshot"],
+        "properties": {
+          "op": {
+            "const": "refresh"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          }
+        }
+      },
+      "PgCommand_status": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op"],
+        "properties": {
+          "op": {
+            "const": "status"
+          }
+        }
+      },
+      "PgCommand_cancel": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "operationId"],
+        "properties": {
+          "op": {
+            "const": "cancel"
+          },
+          "operationId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        }
+      },
+      "PgCommand_withdraw": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op"],
+        "properties": {
+          "op": {
+            "const": "withdraw"
+          }
+        }
+      },
+      "PgLimits": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rows", "pageRows"],
+        "properties": {
+          "rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pageRows": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "PgSample": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["record"],
+          "properties": {
+            "record": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "PgActions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "PgError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "code", "retryable"],
+        "properties": {
+          "status": {
+            "const": "error"
+          },
+          "code": {
+            "enum": [
+              "INVALID",
+              "DENIED",
+              "STALE",
+              "BUSY",
+              "CANCELLED",
+              "LIMIT",
+              "UNAVAILABLE",
+              "CLEANUP_UNCONFIRMED",
+              "WITHDRAWAL_UNCONFIRMED",
+              "TIMEOUT"
+            ]
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PgReply_test": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "checkedAt", "availability"],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "availability": {
+            "const": "available"
+          }
+        }
+      },
+      "PgReply_discover": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "choices", "actions", "limits"],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "schema",
+                "table",
+                "view",
+                "label",
+                "columns",
+                "projections"
+              ],
+              "properties": {
+                "schema": {
+                  "type": "string"
+                },
+                "table": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "view": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "columns": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["id", "label"],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                      },
+                      "label": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "projections": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "actions": {
+            "$ref": "#/components/schemas/PgActions"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/PgLimits"
+          }
+        }
+      },
+      "PgReply_preview": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "source",
+          "review",
+          "observedAt",
+          "sample",
+          "next",
+          "actions",
+          "limits",
+          "exclusions"
+        ],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "review": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sample": {
+            "$ref": "#/components/schemas/PgSample"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actions": {
+            "$ref": "#/components/schemas/PgActions"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/PgLimits"
+          },
+          "exclusions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "PgReply_page": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "sample", "next"],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "sample": {
+            "$ref": "#/components/schemas/PgSample"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "PgReply_approve": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "source",
+          "snapshot",
+          "observedAt",
+          "state",
+          "actions"
+        ],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "state": {
+            "const": "active"
+          },
+          "actions": {
+            "$ref": "#/components/schemas/PgActions"
+          }
+        }
+      },
+      "PgReply_search": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "hits"],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["record", "field", "excerpt", "citation"],
+              "properties": {
+                "record": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "excerpt": {
+                  "type": "string"
+                },
+                "citation": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                }
+              }
+            },
+            "minItems": 1,
+            "maxItems": 3
+          }
+        }
+      },
+      "PgReply_empty": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "hits"],
+        "properties": {
+          "status": {
+            "const": "insufficient_evidence"
+          },
+          "hits": {
+            "type": "array",
+            "maxItems": 0
+          }
+        }
+      },
+      "PgReply_cite": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "record",
+          "view",
+          "field",
+          "excerpt",
+          "range",
+          "snapshot",
+          "observedAt"
+        ],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "record": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "range": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "UTF-8 bytes, zero based, end exclusive"
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PgReply_count": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "status",
+          "value",
+          "operation",
+          "snapshot",
+          "observedAt",
+          "proof"
+        ],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "value": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "operation": {
+            "type": "string"
+          },
+          "snapshot": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "proof": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          }
+        }
+      },
+      "PgReply_refresh": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "review", "observedAt"],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "review": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "changes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["added", "changed", "missing", "unchanged"],
+            "properties": {
+              "added": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unchanged": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      },
+      "PgReply_status": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "state", "phase", "cleanup", "checkedAt"],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "state": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "cleanup": {
+            "type": "string"
+          },
+          "checkedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "PgReply_cancel": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "state", "cleanup"],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "state": {
+            "const": "cancelled"
+          },
+          "cleanup": {
+            "const": "confirmed"
+          }
+        }
+      },
+      "PgReply_withdraw": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "state", "cleanup"],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "state": {
+            "const": "withdrawn"
+          },
+          "cleanup": {
+            "const": "confirmed"
           }
         }
       }

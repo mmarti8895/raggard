@@ -1,0 +1,300 @@
+--- a/nexus/tests/postgres_authority_lab.py
++++ b/nexus/tests/postgres_authority_lab.py
+@@ -8,6 +8,7 @@
+     from contextlib import suppress
+     from dataclasses import astuple, dataclass, fields
+     from hashlib import sha256
++    from threading import Lock
+     from typing import Protocol
+
+     from nexus import postgres_authority as pg
+@@ -106,10 +107,20 @@
+     root: str
+     observer: str
+     remaining: int
++    observed: int
++    challenge: object
++
++
++class RootGate:
++    """Shared by every adapter for one root for the supervisor owner's lifetime."""
++
++    def __init__(self, root: str):
++        self.root = root
++        self.lock = Lock()
+
+ 
+ class Supervisor(pg.Provider, Protocol):
+-    quarantined: bool
++    gate: RootGate
+
+     def quarantine(self, launch: pg.Launch, root: str) -> None:
+         """Synchronously block reuse under the supervisor lock, without touching assets."""
+@@ -125,7 +136,9 @@
+
+     def inspect(self, launch: pg.Launch, deadline: int) -> Snapshot: ...
+     def dispose(self, launch: pg.Launch, deadline: int) -> None: ...
+-    def confirm_empty(self, launch: pg.Launch, deadline: int) -> Disposal: ...
++    def confirm_empty(
++        self, launch: pg.Launch, deadline: int, challenge: object
++    ) -> Disposal: ...
+
+ 
+ _LIB = "native/usr/lib/x86_64-linux-gnu/libpq.so"
+@@ -203,6 +216,10 @@
+                 and re.fullmatch("[0-9a-f]{64}", item.digest) is not None
+             )
+     _require(_GROUPS.union(_NATIVE) <= names)
++    for name in names:
++        _require(
++            all(name[:i] not in names for i, char in enumerate(name) if char == "/")
++        )
+
+ 
+ class _Run:
+@@ -210,6 +227,7 @@
+
+     def __init__(self, supervisor: Supervisor, request: Request):
+         self.source = supervisor
++        self.gate = supervisor.gate
+         self.request = request
+         self.last = 0
+         self.observed = 0
+@@ -241,13 +259,16 @@
+
+     def consume(self, launch: pg.Launch) -> bool:
+         _require(self.last < self.cutoff)
+-        _require(self.source.quarantined is False)
+-        self.source.quarantined = True
++        _require(
++            self.gate.root == self.request.inputs.root
++            and self.gate.lock.acquire(blocking=False)
++        )
+         self.reserved = None
+         result = self.source.reserve(launch, self.request.inputs.root, self.cutoff)
+         _require(type(result) is bool)
+         self.reserved = result
+-        self.source.quarantined = result
++        if not result:
++            self.gate.lock.release()
+         return result
+
+ 
+@@ -328,24 +349,35 @@
+     supervisor = channel.source
+     launch = request.launch
+     deadline = min(deadline, channel.last + request.limits.cleanup_ms)
+-    disposed = True
+     try:
+         _call(supervisor.dispose, launch, deadline)
+-        channel.time()
++        disposed_at = channel.time()
+     except pg.Denied:
+-        disposed = False
++        disposed_at = None
+     try:
+-        proof = _call(supervisor.confirm_empty, launch, deadline)
++        challenge = object()
++        proof = _call(supervisor.confirm_empty, launch, deadline, challenge)
+         now = channel.time()
+         _require(
+-            disposed
++            disposed_at is not None
+             and now <= deadline
+             and type(proof) is Disposal
++            and proof.challenge is challenge
++            and type(proof.observed) is int
++            and disposed_at <= proof.observed <= now
++            and now - proof.observed < request.limits.freshness_ms
+             and type(proof.remaining) is int
+             and type(proof.launch) is pg.Launch
+             and type(proof.launch.expires) is int
+             and proof
+-            == Disposal(launch, request.inputs.root, request.profile.disposal_owner, 0)
++            == Disposal(
++                launch,
++                request.inputs.root,
++                request.profile.disposal_owner,
++                0,
++                proof.observed,
++                challenge,
++            )
+         )
+         return (
+             _call(supervisor.release, proof, deadline) is True
+@@ -360,7 +392,6 @@
+     if supervisor is None or type(request) is not Request:
+         return "DENIED"
+     try:
+-        _require(supervisor.quarantined is False)
+         channel = _Run(supervisor, request)
+         start = channel.time()
+         _validate(request)
+@@ -392,7 +423,7 @@
+                 _call(supervisor.quarantine, request.launch, request.inputs.root)
+             return "CLEANUP_UNCONFIRMED"
+         if channel.reserved:
+-            supervisor.quarantined = False
++            channel.gate.lock.release()
+         if snapshot is None:
+             return "DENIED"
+         auth.check(("test",), request.inputs.runner)
+--- a/nexus/tests/test_postgres_authority_lab.py
++++ b/nexus/tests/test_postgres_authority_lab.py
+@@ -97,9 +97,11 @@
+         )
+         self.events = []
+         self.available = True
+-        self.quarantined = False
++        self.gate = lab.RootGate(self.inputs.root)
+         self.scratch = set()
+-        self.proof_record = lab.Disposal(self.launch, "owned-root", "observer", 0)
++        self.proof_record = lab.Disposal(
++            self.launch, "owned-root", "observer", 0, 0, None
++        )
+
+     def pin(self):
+         self.profile = replace(
+@@ -144,8 +146,16 @@
+         self.events.append(("dispose", deadline))
+         self.scratch.discard(launch)
+
+-    def confirm_empty(self, launch, deadline):
++    def confirm_empty(self, launch, deadline, challenge):
+         self.events.append(("confirm", deadline))
++        self.proof_record = replace(
++            self.proof_record,
++            observed=self.now,
++            challenge=challenge,
++            remaining=len(self.scratch)
++            if self.scratch
++            else self.proof_record.remaining,
++        )
+         return self.proof_record
+
+     def check(self):
+@@ -359,6 +369,7 @@
+             def inspect(self, *args):
+                 snap = super().inspect(*args)
+                 self.now = 500
++                self.live = replace(self.live, observed=self.now)
+                 return replace(snap, observed=self.now)
+
+         class Missing(Supervisor):
+@@ -465,7 +476,8 @@
+             times = iter((100, 120, 120, 120, 100))
+
+             def clock(self):
+-                return next(self.times, 120)
++                self.now = next(self.times, 120)
++                return self.now
+
+         s = Rewind()
+         self.assertEqual(s.check(), "DENIED")
+@@ -615,3 +627,106 @@
+         s.proof_record = replace(s.proof_record, launch=s.launch)
+         self.assertEqual(s.check(), "DENIED")
+         self.assertEqual(len(s.events), 6)
++
++    def test_member_cannot_be_an_ancestor_even_if_repinned(self):
++        for name in ("native/usr", LIB + "/child"):
++            s = Supervisor()
++            s.inputs = replace(s.inputs, members=(file(name),) + s.inputs.members[1:])
++            s.pin()
++            s.snapshot = replace(s.snapshot, inputs=s.inputs, launch=s.launch)
++            s.proof_record = replace(s.proof_record, launch=s.launch)
++            with self.subTest(kind=name):
++                self.assertEqual(s.check(), "DENIED")
++                self.assertFalse(s.events)
++                self.assertFalse(s.used)
++
++    def test_silent_cleanup_failure_reports_actual_occupancy(self):
++        class NoOp(Supervisor):
++            def dispose(self, *args):
++                pass
++
++        s = NoOp()
++        self.assertEqual(s.check(), "CLEANUP_UNCONFIRMED")
++        self.assertEqual(s.proof_record.remaining, 1)
++        self.assertFalse(s.available)
++        self.assertEqual(reopen(s, "later").check(), "DENIED")
++
++    def test_a_precomputed_empty_proof_cannot_release_an_occupied_root(self):
++        class Stale(Supervisor):
++            def dispose(self, *args):
++                self.now += 1
++
++            def confirm_empty(self, *args):
++                return self.proof_record
++
++        s = Stale()
++        self.assertEqual(s.check(), "CLEANUP_UNCONFIRMED")
++        self.assertFalse(s.available)
++        self.assertEqual(s.scratch, {s.launch})
++
++    def test_independent_challenge_and_observation_time(self):
++        class Untrusted(Supervisor):
++            def confirm_empty(self, *args):
++                proof = super().confirm_empty(*args)
++                self.proof_record = replace(proof, **altered)
++                return self.proof_record
++
++        for altered in ({"observed": 99}, {"observed": 101}, {"challenge": object()}):
++            s = Untrusted()
++            with self.subTest(field=next(iter(altered))):
++                self.assertEqual(s.check(), "CLEANUP_UNCONFIRMED")
++                self.assertFalse(s.available)
++
++    def test_mismatched_root_gate_cannot_reserve(self):
++        self.s.gate = lab.RootGate("other")
++        self.assertEqual(self.s.check(), "DENIED")
++        self.assertFalse(self.s.events)
++        self.assertFalse(self.s.used)
++
++    def test_ack_loss_blocks_a_competing_and_a_reconstructed_supervisor(self):
++        attempts = []
++
++        class Lost(Supervisor):
++            def release(self, *args):
++                super().release(*args)
++                attempts.append(reopen(self, "racing").check())
++                raise OSError("private")
++
++            def quarantine(self, *args):
++                raise OSError("private")
++
++        s = Lost()
++        self.assertEqual(s.check(), "CLEANUP_UNCONFIRMED")
++        self.assertEqual(attempts, ["DENIED"])
++        other = reopen(s, "later")
++        self.assertEqual(other.check(), "DENIED")
++        self.assertFalse(other.events)
++
++    def test_owner_interruption_preserves_the_guard(self):
++        class Stopped(Supervisor):
++            def release(self, *args):
++                super().release(*args)
++                raise KeyboardInterrupt
++
++        s = Stopped()
++        with self.assertRaises(KeyboardInterrupt):
++            s.check()
++        other = reopen(s, "later")
++        self.assertEqual(other.check(), "DENIED")
++        self.assertFalse(other.events)
++
++    def test_ordinary_proven_disposal_allows_new_admission(self):
++        self.assertEqual(self.s.check(), "CHECKED")
++        self.assertEqual(reopen(self.s, self.s.launch.nonce).check(), "DENIED")
++        self.assertEqual(reopen(self.s, "new").check(), "CHECKED")
++
++
++def reopen(previous, nonce):
++    s = Supervisor()
++    s.gate = previous.gate
++    s.used = previous.used
++    s.launch = replace(s.launch, nonce=nonce)
++    s.live = replace(s.live, launch=s.launch)
++    s.snapshot = replace(s.snapshot, launch=s.launch)
++    s.proof_record = replace(s.proof_record, launch=s.launch)
++    return s

@@ -88,7 +88,11 @@ import { commands } from "../cli.mjs";
 import { existsSync } from "node:fs";
 test("tools menu covers both targets and returns to main", async () => {
   const options = commands.filter((x) => !x.hidden);
-  const answers = [String(options.length), "1", "0"];
+  const answers = [
+    String(options.findIndex((x) => x.name === "doctor") + 1),
+    "1",
+    "0",
+  ];
   const logs = [];
   assert.equal(
     await main(commands, [], {

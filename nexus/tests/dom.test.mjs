@@ -639,3 +639,497 @@ test("tightening fails closed when a masked projection would exceed limits", asy
   assert.match($("#notice").textContent, /Inspection failed/);
   assert.equal(document.querySelectorAll("[data-doc]").length, 3);
 });
+
+function openFolder() {
+  Object.defineProperty(window.HTMLInputElement.prototype, "webkitdirectory", {
+    value: false,
+    configurable: true,
+  });
+  act("add");
+  assert.ok($('[data-action="folder"]'), "Folder choice");
+  act("folder");
+  input("#folderName", "Field notes");
+  click("#curated");
+}
+const original = [
+  ["south/README.md", "\ufeffCafé 🍐.\r\n  Orchid opens.\r\n  Orchid opens."],
+  ["north/README.md", "North only."],
+  ["south/guide.txt", "Spare note."],
+  ["secret.md", "blocked"],
+];
+function choose(list = original) {
+  const picker = $("#directory");
+  const files = list.map(([path, text]) =>
+    Object.assign(new window.File([text], path.split("/").at(-1)), {
+      webkitRelativePath: "Lab/" + path,
+    }),
+  );
+  Object.defineProperty(picker, "files", { value: files, configurable: true });
+  return picker.onchange();
+}
+test("folder review requires acknowledgement, valid naming and full hierarchy before confirmation", async () => {
+  await setup();
+  act("add");
+  assert.match($("#modal").textContent, /folder selection unavailable/i);
+  openFolder();
+  assert.equal(document.activeElement.id, "folderName");
+  click("#curated");
+  assert.ok($("#directory").disabled);
+  click("#curated");
+  await choose([]);
+  assert.match($("#modal").textContent, /No files/);
+  await choose([[".git/x", "bad"]]);
+  assert.match($("#modal").textContent, /repository controls/);
+  await choose([["a.txt", " "]]);
+  assert.match($("#modal").textContent, /No eligible/);
+  await choose();
+  assert.match($("#modal").textContent, /70 bytes/);
+  assert.match($("#modal").textContent, /north\/README.md/);
+  assert.doesNotMatch($("#modal").textContent, /secret.md/);
+  assert.equal($(".nx-docs").children.length, 3);
+  click("#again");
+  assert.equal(document.activeElement.id, "directory");
+  await choose();
+  input("#folderName", "");
+  assert.equal($("#approve"), null);
+  assert.ok($("#directory").disabled);
+});
+test("late reads and denied reads never disclose a draft", async (t) => {
+  await setup();
+  openFolder();
+  const reader = window.FileReader.prototype;
+  const m = t.mock.method(reader, "readAsArrayBuffer", function () {
+    this.onerror();
+  });
+  await choose();
+  assert.match($("#modal").textContent, /Cannot verify/);
+  m.mock.mockImplementation(function () {});
+  const pending = choose();
+  act("close");
+  await pending;
+  assert.equal($("#approve"), null);
+});
+test("folder inspection aborts on timeout, supersession and navigation", async (t) => {
+  await setup();
+  openFolder();
+  $("#directory").dispatchEvent(new window.Event("cancel", { bubbles: true }));
+  assert.match($("#scanStatus").textContent, /dismissed/);
+  click("#curated");
+  await choose();
+  assert.match($("#problem").textContent, /export/);
+  click("#curated");
+  const held = Promise.withResolvers();
+  const read = t.mock.method(
+    window.FileReader.prototype,
+    "readAsArrayBuffer",
+    function () {
+      held.resolve();
+    },
+  );
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const pending = choose();
+  await held.promise;
+  t.mock.timers.tick(8000);
+  await pending;
+  assert.match($("#problem").textContent, /timed out/);
+  assert.equal($("#directory").disabled, false);
+  page("ask");
+  assert.ok(!$("#modal").open);
+  openFolder();
+  let time = 0;
+  t.mock.method(performance, "now", () => time++ * 9000);
+  await choose();
+  assert.match($("#problem").textContent, /timed out/);
+  read.mock.restore();
+});
+test("folder size rejection identifies the limiting capacity", async () => {
+  await setup();
+  openFolder();
+  await choose([["x.md", "One. ".repeat(1001)]]);
+  assert.match($("#problem").textContent, /1,000 passages/);
+});
+test("folder dismiss clears consent and metadata", async () => {
+  await setup();
+  openFolder();
+  $("#modal").oncancel();
+  assert.equal($("#folderName"), null);
+});
+async function publish(list = original) {
+  openFolder();
+  await choose(list);
+  assert.equal($("#approve").disabled, false);
+  await $("#approve").onclick();
+}
+test("folder publishes once as one toggle and palette entry", async () => {
+  await setup();
+  await publish();
+  assert.equal($(".nx-docs").children.length, 4);
+  assert.match($("#notice").textContent, /Ready/);
+  click("[data-doc='3']");
+  assert.match($(".nx-count").textContent, /3 sources/);
+  act("all");
+  assert.match($(".nx-count").textContent, /4 sources/);
+  act("palette");
+  input("#query", "Field notes");
+  assert.equal($("#results").children.length, 1);
+  $("#results button").click();
+  assert.match($("#modal").textContent, /3 files/);
+  act("add");
+  input("#name", "field NOTES");
+  input("#body", "safe");
+  act("save");
+  assert.match($("#feedback").textContent, /in use/);
+});
+test("folder approval and completion are bound to the current operation", async (t) => {
+  await setup();
+  openFolder();
+  await choose();
+  const approve = $("#approve");
+  $("#folderName").value = "Different";
+  await approve.onclick();
+  assert.match($("#problem").textContent, /changed/);
+  await choose();
+  let time = 0;
+  t.mock.method(performance, "now", () => time);
+  const pending = $("#approve").onclick();
+  time = 10000;
+  await pending;
+  assert.match($("#problem").textContent, /timed out/);
+  await choose();
+  const cancelled = $("#approve").onclick();
+  act("close");
+  await cancelled;
+  assert.equal($(".nx-docs").children.length, 3);
+});
+test("folder final indexing wait blocked by watchdog cannot publish twice", async (t) => {
+  await setup();
+  openFolder();
+  await choose();
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const button = $("#approve");
+  const pending = button.onclick();
+  await button.onclick();
+  t.mock.timers.tick(9000);
+  await pending;
+  assert.match($("#problem").textContent, /timed out/);
+  assert.equal($(".nx-docs").children.length, 3);
+});
+test("folder from a different page returns focus to main", async () => {
+  await setup();
+  page("knowledge");
+  await publish();
+  assert.equal(document.activeElement.id, "main");
+});
+function only(i = 3) {
+  act("doc:" + i);
+  assert.ok($("[data-action^='only:']"), "exclusive search");
+  act("only:" + i);
+  page("ask");
+}
+function question(text) {
+  input("#question", text);
+  key($("#question"), "Enter");
+}
+test("folder scope prevents fallback and preserves both repeated byte slices", async () => {
+  await setup();
+  await publish();
+  only();
+  question("Orchid");
+  act("cite:0");
+  assert.match($("#modal").textContent, /Line 2 · bytes \[18,31\)/);
+  act("close");
+  act("cite:1");
+  assert.match($("#modal").textContent, /Line 3 · bytes \[35,48\)/);
+  act("close");
+  question("MissingQWZT99");
+  assert.match($(".nx-answer").textContent, /No matching/);
+  click("[data-doc='3']");
+  question("source");
+  assert.match($("#askError").textContent, /unavailable/);
+  click("[data-doc='3']");
+  page("studio");
+  click(".st-source");
+  input(".st-config input[type=number]", "1");
+  click(".st-config form button");
+  page("ask");
+  question("Orchid");
+  assert.match($("#askError").textContent, /Document limit/);
+  act("unScope");
+  question("source");
+  assert.match($("#askError").textContent, /Document limit/);
+});
+test("folder with unrelated selected files uses both ordinary and indexed ranking", async () => {
+  await setup();
+  await publish();
+  question("Spare");
+  assert.match($(".nx-answer").textContent, /Spare note/);
+  only();
+  question('"Orchid opens."');
+  assert.ok($("[data-action='cite:1']"));
+});
+test("folder deselection clears answers before any attempt to reopen", async () => {
+  await setup();
+  await publish();
+  only();
+  question("Orchid");
+  click("[data-doc='3']");
+  assert.equal($(".nx-answer"), null);
+});
+test("folder exclusive search from Knowledge navigates to Ask", async () => {
+  await setup();
+  await publish();
+  page("knowledge");
+  act("palette");
+  act("doc:3");
+  act("only:3");
+  assert.equal(location.hash, "#ask");
+});
+const revised = [
+  original[1],
+  ["south/README.md", original[0][1].replaceAll("Orchid", "Violet")],
+  ["south/new.txt", "New note."],
+];
+function replaceFolder() {
+  act("doc:3");
+  assert.ok($("[data-action='refresh:1']"), "refresh by selecting again");
+  act("refresh:1");
+  click("#curated");
+}
+test("folder replacement revokes immediately and rebuilds only changes", async () => {
+  await setup();
+  await publish();
+  only();
+  question("Orchid");
+  replaceFolder();
+  await choose([]);
+  assert.ok($(".nx-answer"));
+  const pending = choose(revised);
+  assert.equal($(".nx-answer"), null);
+  await pending;
+  assert.match(
+    $("#review").textContent,
+    /1 added · 1 changed · 1 removed · 1 unchanged/,
+  );
+  await $("#approve").onclick();
+  assert.match($("#notice").textContent, /2 indexed · 1 reused/);
+  question("Orchid");
+  assert.match($(".nx-answer").textContent, /No matching/);
+  question("Violet");
+  assert.match($(".nx-answer").textContent, /Violet/);
+});
+test("folder failed refresh reserves the name, retry starts clean", async () => {
+  await setup();
+  await publish();
+  only();
+  replaceFolder();
+  await choose([[".git/x", "x"]]);
+  act("close");
+  question("source");
+  assert.match($("#askError").textContent, /unavailable/);
+  openFolder();
+  await choose();
+  assert.match($("#problem").textContent, /in use/);
+  act("close");
+  act("palette");
+  act("retry:1");
+  click("#curated");
+  await choose(revised);
+  act("close");
+  act("retry:1");
+  click("#curated");
+  await choose(revised);
+  await $("#approve").onclick();
+  assert.match($("#notice").textContent, /3 indexed · 0 reused/);
+});
+function withdraw(id = 1) {
+  assert.ok($("[data-action='withdraw:" + id + "']"), "withdraw folder");
+  act("withdraw:" + id);
+  act("confirm:" + id);
+}
+test("withdraw a folder from an open citation and leave identical siblings searchable", async () => {
+  await setup();
+  await publish();
+  openFolder();
+  input("#folderName", "Other");
+  await choose();
+  await $("#approve").onclick();
+  only();
+  question("Orchid");
+  act("cite:0");
+  withdraw();
+  assert.doesNotMatch(document.body.innerHTML, /Field notes|Orchid opens/);
+  question("Orchid");
+  assert.match($("#askError").textContent, /unavailable/);
+  only();
+  question("Orchid");
+  assert.match($(".nx-answer").textContent, /Other/);
+  page("knowledge");
+  act("palette");
+  act("doc:3");
+  withdraw(2);
+  for (const v of ["runs", "studio", "ask"]) {
+    page(v);
+    assert.doesNotMatch(
+      document.body.innerHTML,
+      /Orchid opens|Field notes|Other\/south/,
+    );
+  }
+});
+test("folder removal during refresh, decline and policy or page exit invalidate derived views", async () => {
+  await setup();
+  await publish();
+  replaceFolder();
+  await choose(revised);
+  assert.ok($("#modal [data-action='withdraw:1']"), "withdraw from review");
+  act("withdraw:1");
+  act("keep:1");
+  assert.ok($(".nx-retry"));
+  act("retry:1");
+  click("#curated");
+  await choose();
+  const wait = $("#approve").onclick();
+  withdraw();
+  await wait;
+  assert.doesNotMatch(document.body.innerHTML, /Field notes/);
+  await publish();
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  assert.doesNotMatch(document.body.innerHTML, /Field notes/);
+  await publish();
+  only();
+  question("Orchid");
+  window.dispatchEvent(new window.Event("pagehide"));
+  assert.doesNotMatch(document.body.innerHTML, /Orchid|Field notes/);
+});
+test("folder removal confirmation can be declined before refresh", async () => {
+  await setup();
+  await publish();
+  act("doc:3");
+  act("withdraw:1");
+  act("keep:1");
+  assert.equal($(".nx-docs").children.length, 4);
+});
+test("folder picker delivering after withdrawal cannot recreate authority", async (t) => {
+  await setup();
+  await publish();
+  replaceFolder();
+  const picker = $("#directory");
+  Object.defineProperty(picker, "files", {
+    value: [
+      Object.assign(new window.File(["text"], "a.md"), {
+        webkitRelativePath: "Lab/a.md",
+      }),
+    ],
+  });
+  withdraw();
+  const read = t.mock.method(window.FileReader.prototype, "readAsArrayBuffer");
+  await picker.onchange();
+  assert.equal(read.mock.callCount(), 0);
+  assert.equal($(".nx-retry"), null);
+});
+test("closed folder dialog ignores a queued selection", async () => {
+  await setup();
+  openFolder();
+  $("#modal").close();
+  await choose();
+  assert.equal($("#approve"), null);
+});
+test("folder preview replaces empty picker, explains review and supports keyboard correction", async () => {
+  await setup();
+  openFolder();
+  await choose();
+  assert.equal($("#directory").closest("label").hidden, true);
+  assert.equal($("#modal").getAttribute("aria-describedby"), "scopeInfo");
+  assert.equal(document.activeElement.tagName, "H3");
+  click("#again");
+  assert.equal(document.activeElement.id, "directory");
+  await choose();
+  act("close");
+  assert.equal($("#modal").hasAttribute("aria-describedby"), false);
+});
+test("folder chooser cancellation keeps the dialog usable and labelled", async () => {
+  await setup();
+  openFolder();
+  $("#directory").dispatchEvent(new window.Event("cancel", { bubbles: true }));
+  assert.ok($("#directory"), "picker still connected");
+  assert.match($("#scanStatus").textContent, /dismissed/);
+});
+test("folder waits for read termination before starting the next child", async (t) => {
+  await setup();
+  openFolder();
+  const methods = [];
+  const proto = window.FileReader.prototype;
+  const read = proto.readAsArrayBuffer;
+  t.mock.method(proto, "readAsArrayBuffer", function (f) {
+    methods.push("start");
+    this.addEventListener("loadend", () => methods.push("end"), {
+      capture: true,
+    });
+    read.call(this, f);
+  });
+  await choose();
+  assert.deepEqual(methods, ["start", "end", "start", "end", "start", "end"]);
+});
+test("a cancelled folder digest never overlaps the identical retry or reopens the old review", async (t) => {
+  await setup();
+  openFolder();
+  const subtle = crypto.subtle;
+  const real = subtle.digest.bind(subtle);
+  for (const reject of [true, false]) {
+    const started = Promise.withResolvers(),
+      release = Promise.withResolvers();
+    let count = 0;
+    const dig = t.mock.method(subtle, "digest", function (...args) {
+      if (++count === 1) {
+        started.resolve();
+        return release.promise;
+      }
+      return real(...args);
+    });
+    const old = choose();
+    await started.promise;
+    act("close");
+    openFolder();
+    const retry = choose();
+    assert.equal(count, 1);
+    if (reject) release.reject(Error("private sentinel"));
+    else release.resolve(new ArrayBuffer(32));
+    await Promise.all([old, retry]);
+    assert.equal(count, 5);
+    assert.ok($("#approve"));
+    assert.doesNotMatch($("#modal").textContent, /private sentinel/);
+    dig.mock.restore();
+    click("#again");
+  }
+});
+test("folder authorization does not inherit a decoy note, policy or disabled state from another review", async () => {
+  await setup();
+  act("add");
+  input("#name", "Extra");
+  input("#body", "Orchid decoy.");
+  act("save");
+  await publish();
+  only(4);
+  question("decoy");
+  assert.match($(".nx-answer").textContent, /No matching/);
+  question("Orchid");
+  assert.doesNotMatch($(".nx-answer").textContent, /decoy/);
+  click("[data-doc='4']");
+  act("doc:4");
+  act("refresh:1");
+  click("#curated");
+  await choose(revised);
+  await $("#approve").onclick();
+  assert.ok(!$("[data-doc='4']").checked);
+  question("Violet");
+  assert.match($("#askError").textContent, /unavailable/);
+  act("unScope");
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  act("privacy");
+  click("#personal");
+  act("applyPrivacy");
+  assert.equal($(".nx-docs").children.length, 4);
+});

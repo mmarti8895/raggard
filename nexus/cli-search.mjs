@@ -322,3 +322,27 @@ export const catalog = {
     };
   },
 };
+
+export const sources = {
+  name: "sources",
+  title: "Review access to a local catalog",
+  usage:
+    "sources --catalog FILE [--include PATH ... [--exclude PATH ...] [--commit FULL_ID] | --withdraw-to NEW_SIBLING_DIR [--confirm REVIEW]] [--json]\nInspect read-only sources or compare a literal selection without saving. Verification reads approved data. Git pins exclude uncommitted edits.\nWithdraw only a private agent grant. Retained files can restore access. Review before confirming.",
+  options: {
+    catalog: "value",
+    json: "flag",
+    include: "multi",
+    exclude: "multi",
+    commit: "value",
+    "withdraw-to": "value",
+    confirm: "value",
+  },
+  guide: async (io) => [
+    "--catalog=" + (await io.ask("Approved local catalog")),
+  ],
+  async run({ values, io }) {
+    if (!values.catalog) invalid("Select a catalog with --catalog.");
+    const { manage } = await import("./cli-sources.mjs");
+    return manage(values, io);
+  },
+};
