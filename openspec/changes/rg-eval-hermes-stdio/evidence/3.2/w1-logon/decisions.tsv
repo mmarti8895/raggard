@@ -1,0 +1,6 @@
+ts	phase	decision	why	evidence	result
+2026-12-21T19:50:25-05:00	E	Resume W1 only	Operator confirmed all 88 inputs	../stage-1b-run/inputs.sha256	matched
+2026-12-21T19:52:03-05:00	D	Wait for marker metadata	Early dispatch reproduced Windows 1312 in a controlled test	verification.md	18 passed
+2026-12-21T19:53:55-05:00	Preflight	Keep the owned ID outside the supervisor	Verify disposal even on child failure	commands.md	three reviews complete
+2026-12-21T19:54:19-05:00	W1	Stop after one inventory	Rules stage failed and consumed the only launch	observations.json	guest absent
+2026-12-21T19:54:54-05:00	Review	Separate XML load and count diagnostics next	A single code cannot locate the failed operation	verification.md	blocked

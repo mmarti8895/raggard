@@ -2,6 +2,18 @@
 
 ## Latest checkpoint · 2026-12-21
 
+Task 3.2 is **blocked**. [Offline controls and local runtime inspection](3.2/verification.md) found no verified tool-capable destination inside either isolated environment. The operator kept live testing on hold. No Hermes turn, tool event or new grant. The [partial manifest](3.2/inputs.sha256) is for recovery only. Task 3.3 remains blocked.
+
+## Completed discovery · 2026-12-21
+
+Task 3.1 passed on native Windows and WSL Ubuntu. See the [cross-host results and reproduction](3.1/windows/verification.md), [Windows observations](3.1/windows/observations.jsonl) and [candidate hashes](3.1/windows/inputs.sha256). Both registered `mcp__raggard__context_query`. All grants ended. Task 3.2 requires separate approval of the model, local destinations and budget. Task 3.3 depends on verified conversation evidence. No production acceptance.
+
+## Historical WSL discovery checkpoint · 2026-12-21
+
+Task 3.1 remains **BLOCKED on Windows**. [Recovery and WSL discovery](3.1/recheck/verification.md) verified live Hermes negotiation, the alias, tool filtering and cleanup. The [partial checkpoint](3.1/recheck/inputs.sha256) includes the rechecked SDK import change. The approved Windows Sandbox activation returned 3010. Resume Windows P after an operator restart and isolated guest verification. No grant or model authorization carries forward.
+
+## Historical first discovery attempt · 2026-12-21
+
 Task 3.1 is **BLOCKED** at live Hermes discovery. [Host results, controls and replay](3.1/verification.md) and [input hashes](3.1/inputs.sha256) preserve partial evidence only. Windows needs verified OS containment. WSL read back and removed the disposable registration, but loading the connection module requires native Linux psutil. No runtime alias, protocol or tool list was observed. No grant survives. Tasks 3.1 through 3.3 remain open.
 
 ## Historical interruption checkpoint · 2026-12-21

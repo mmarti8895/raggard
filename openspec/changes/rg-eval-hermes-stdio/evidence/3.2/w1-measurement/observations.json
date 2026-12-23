@@ -1,0 +1,56 @@
+{
+  "launches": 1,
+  "retries": 0,
+  "interactive_commands": 1,
+  "markers": 1,
+  "limit_ms": {
+    "startup": 20000,
+    "command": 10000,
+    "cleanup": 5000
+  },
+  "elapsed_ms": {
+    "owned": 2218,
+    "desktop": 4062,
+    "dispatch": 11984,
+    "command": 3906,
+    "startup_including_command": 15890,
+    "guest_absent": 1672,
+    "cleanup": 1688
+  },
+  "report_bytes": 20,
+  "measurement": [
+    1,
+    4,
+    10,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0
+  ],
+  "diagnostic_exit": 3,
+  "external_owned_count": 0,
+  "external_guest_count": 0,
+  "staging_count": 0,
+  "inventory_verified": 0,
+  "export_attempts": 0,
+  "roles_launched": 0,
+  "unit": {
+    "initial_ps_red": 5,
+    "initial_python_red": 4,
+    "review_ps_red": 1,
+    "ps_green": 6,
+    "python_green": 5,
+    "commands": 32,
+    "statements": 57,
+    "branches": 24,
+    "missed": 0
+  },
+  "regressions": {
+    "ps": 38,
+    "python": 81,
+    "node": 19,
+    "failed": 0
+  }
+}

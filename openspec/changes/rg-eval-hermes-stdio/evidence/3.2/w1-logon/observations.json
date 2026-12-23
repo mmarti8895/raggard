@@ -1,0 +1,39 @@
+{
+  "change": "rg-eval-hermes-stdio",
+  "scope": "3.2 W1 logon and read-only inventory",
+  "sandbox_client": "0.8.114.0",
+  "launches": 1,
+  "retries": 0,
+  "existing_login_dispatches": 1,
+  "configuration_sha256": "527d4fe984bd5b528f4dd928e414fb9b726bc7fb083f37f31998faed51d51f12",
+  "supervisor_stdin_sha256": "f20fae86ff915bdc7cbb3eada250658a584f8648bc1d6bc1d3ce53291c7be3f7",
+  "command_sheet_sha256": "b24fb6c4080e4a6f2412c4ea163ad9aee3577d750a387cb1c3fdbc73ce384ff8",
+  "seconds": {
+    "owned_id": 1.812,
+    "desktop_return": 2.531,
+    "marker_dispatch": 10.078,
+    "existing_login_duration": 5.078,
+    "startup_including_command": 15.156,
+    "guest_absence_from_cleanup": 1.578,
+    "cleanup": 1.578
+  },
+  "marker": {
+    "fresh_nonce": true,
+    "bytes": 0,
+    "identity_rechecked_after_disposal": true
+  },
+  "report": {
+    "bytes": 19,
+    "failure": "rules",
+    "strict_validation": "rejected",
+    "operator_exit": 1
+  },
+  "external_check": {
+    "owned_id_absent": true,
+    "total_sandboxes": 0,
+    "staging_roots": 0
+  },
+  "policy_changes": 0,
+  "identities_created": 0,
+  "inventory_verified": false
+}

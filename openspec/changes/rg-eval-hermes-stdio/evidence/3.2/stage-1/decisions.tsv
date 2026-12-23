@@ -1,0 +1,6 @@
+ts	phase	decision	why	evidence	result
+2026-12-21T19:16:00-05:00	Recovery	Adopt approved delta once	Verified original and 51 inputs with no drift	../prerequisites/candidate.sha256	7/7
+2026-12-21T19:17:30-05:00	WSL	Stop before binding	TCP port policy unavailable on ABI 3	verification.md	blocked
+2026-12-21T19:19:01-05:00	Windows	Stop before binding	Role enforcement unverified in disposable guest	windows.jsonl	blocked
+2026-12-21T19:20:13-05:00	Negative control	Restrict synthetic child	Namespace alone allowed unbound socket creation	verification.md	EPERM on three families
+2026-12-21T19:20:40-05:00	Regression	Run only offline cases	Host listeners and new grants are out of scope	verification.md	partial

@@ -1,0 +1,11 @@
+# W1 pre-use review
+
+One diagnostic. Reuse the approved disconnected Sandbox client, disabled sharing controls, 16 GiB limit, sole challenge file in a dedicated read-only input and empty writable report directory, logon marker, real ExistingLogin, independent external observer and 20/10/5 second clocks. No second invocation. Neither an error nor success permits a policy change.
+
+The inventory uses the tested PowerShell function in the same process as the prior operator checks. The operator embeds that function as one line, with no additional files staged. Keep the input count at one. Verify the expected synthetic challenge and digest in the guest. Validate the real interactive non-system token, local SID, user and shell as before. Check write denial without writing, interfaces, routes, TCP/UDP owners, absence of unexpected home directories, service status, library presence and build. Only flags and counts are returned. A false or failing control prevents export.
+
+Export to a fresh guest-only file using the same local netsh operation as the previous inventory. Never inspect host WFP policy. Retain only the compact record, with no state, session, identity, private pathname or error text. The state file is destroyed with the guest. Use a 32 MiB ceiling on both the input stream and XML reader characters, prohibit DTDs and external resolution. A missing or ambiguous object stops its stage. On a stage other than ok discard any inference of complete policy or authorization. Check successful counts with the prior Windows baseline helper.
+
+The parent retains the fresh ID outside its supervised child. It checks the exact parsed inventory before release and stops only the matching owned guest even if the child fails. A separate observer repeats the ID check. Only after disposal verify both directory and marker identities, remove the marker and use the existing bounded report reader. Require the new strict report validator before logging any field. Keep raw management streams private. No network operation or WSL command.
+
+The lead owns the guest and native tests. The worker owns only the Python validator and tests. Reviewers have no write or execution authority over guests.

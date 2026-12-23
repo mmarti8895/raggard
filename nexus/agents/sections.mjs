@@ -7,6 +7,7 @@ import {
   rankRepository,
   repositoryKeywords,
   splitPassages,
+  passageRows,
 } from "../engine.mjs";
 import { digest } from "./keywords.mjs";
 import { potion } from "./potion.mjs";
@@ -19,7 +20,26 @@ export function encoder(mode) {
   return potion.load();
 }
 
-const sectionSize = Math.floor(limits.sentences / defaultAnswers);
+export const sectionSize = Math.floor(limits.sentences / defaultAnswers);
+
+export function* sourceSections(name, text) {
+  let part = [];
+  for (const row of passageRows(name, text)) {
+    if (
+      part.length === sectionSize ||
+      (part.length &&
+        /^#{1,6}(?:[ \t]|$)/.test(row.text) &&
+        /(?:^|\n)[ \t]{0,3}$/.test(
+          text.slice(Math.max(0, row.start - 4), row.start),
+        ))
+    ) {
+      yield part;
+      part = [];
+    }
+    part.push(row);
+  }
+  yield part;
+}
 
 export function indexFile(text, encode) {
   if (text.length > limits.characters)

@@ -193,7 +193,7 @@ function containsIdentifier(text, symbol) {
   return false;
 }
 
-function validateDocuments(docs) {
+export function validateDocuments(docs) {
   if (!Array.isArray(docs) || !docs.length || docs.length > limits.documents)
     throw Error(
       "Keep 1 to 20 documents. Remove a source before adding another.",
@@ -220,17 +220,18 @@ export function selectionSize(docs) {
   return enabled.length ? passages(enabled, enabled.length).length : 0;
 }
 
-export function splitPassages(name, text) {
+export function* passageRows(name, text) {
   let cursor = 0;
-  return text
-    .split(/\n|(?<=[.!?。！？])\s+/u)
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .map((excerpt) => {
-      const start = text.indexOf(excerpt, cursor);
-      cursor = start + excerpt.length;
-      return { name, text: excerpt, start };
-    });
+  for (const separator of text.matchAll(/\n|(?<=[.!?。！？])\s+|$/gu)) {
+    const excerpt = text.slice(cursor, separator.index).trim();
+    if (excerpt)
+      yield { name, text: excerpt, start: text.indexOf(excerpt, cursor) };
+    cursor = separator.index + separator[0].length;
+  }
+}
+
+export function splitPassages(name, text) {
+  return Array.from(passageRows(name, text));
 }
 
 export function passages(docs, limit) {

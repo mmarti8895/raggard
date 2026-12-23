@@ -50,6 +50,13 @@ On Windows and Linux the evaluation SHALL demonstrate a local stdio connection u
 - **THEN** the evaluator marks that stage blocked and identifies the missing prerequisite without attempting an unauthorized transfer or borrowing a different grant
 - **AND** the independent Raggard interfaces remain usable without Hermes
 
+#### Scenario: Isolate a separately provisioned inference process for a genuine turn
+
+- **WHEN** the evaluator proposes a temporary inference listener for the conversation check
+- **THEN** the listener MUST be confined to one approved guest-loopback destination with all external routes and unauthorized access denied, while the Raggard server retains only stdio
+- **AND** the evaluator MUST block model requests until runtime, model identity, effective context, tool support, containment, exact destination and separate operator consent are verified
+- **AND** failure or completion MUST end the owned listener and disposable state with verified cleanup, without changing the discovery-only policy
+
 ### Requirement: End and restore an optional client session
 
 The evaluation MUST bound waits, prevent late results from being used after cancellation and preserve the operator's existing setup.

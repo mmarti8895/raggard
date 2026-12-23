@@ -1,0 +1,5 @@
+ts	phase	decision	why	evidence	result
+2026-12-22T11:07-05:00	E	Use measured checkpoint	Preserve prior raw evidence	../w1-measurement/inputs.sha256	154 matched
+2026-12-22T11:08-05:00	Architecture	Exclude unchanged guest	Two independent refusals	decision.md	No eligible guest
+2026-12-22T11:09-05:00	Security	Require complete home and canonical privilege checks	Historical readers differ	admission.md	Offline test proposal
+2026-12-22T11:10-05:00	Review	Require a trusted same-guest release decision	Post-disposal evidence and marker cannot authorize execution	decision.md	Implementation pending approval

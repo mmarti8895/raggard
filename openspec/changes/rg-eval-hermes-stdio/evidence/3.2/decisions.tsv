@@ -1,0 +1,7 @@
+ts	phase	decision	why	evidence	result
+2026-12-21T18:48:48-05:00	Recovery	Preserve both P records	Verified 7 planning files and 46 inputs	../3.1/windows/inputs.sha256	passed
+2026-12-21T18:48:48-05:00	Metadata	Stop before disclosure	No verified tool interface inside either boundary	verification.md	blocked
+2026-12-21T18:48:48-05:00	Guard	Require an exact approved target	Discovery consent alone let the sentinel run	verification.md	passed offline
+2026-12-21T18:48:48-05:00	Pair	Match assistant, callbacks and transcript	Return text alone accepted unpaired events	verification.md	passed offline
+2026-12-21T18:48:48-05:00	Review	Retire interrupted IDs and require explicit rendering	Late replay and missing wrapper checks failed	verification.md	resolved offline
+2026-12-21T18:48:48-05:00	Regression	Preserve the live hold	All offline checks passed but no conversation was authorized	verification.md	T blocked

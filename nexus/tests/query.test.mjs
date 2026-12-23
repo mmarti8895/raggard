@@ -6,6 +6,7 @@ import { mkdtempSync, rmSync, writeFileSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { openCatalog } from "../agents/query.mjs";
+import { onboard } from "../agents/onboarding.mjs";
 import { repository } from "./repository.mjs";
 
 function fixture(t) {
@@ -336,4 +337,38 @@ test("agent retrieval requires a fresh, explicit file grant and separate model c
     return encode;
   });
   assert.throws(() => query(semantic), { status: 404 });
+});
+
+test("long repository queries keep explicit-ID limits and reject unavailable grants even for misses", (t) => {
+  const { root } = fixture(t);
+  const repo = repository(root);
+  const pin = repo.commit("x\n".repeat(1000) + "Orchid.");
+  const dest = join(root, "long.json");
+  const {
+    sources: [{ id }],
+  } = onboard([
+    "--repo",
+    repo.root,
+    "--include",
+    "src",
+    "--indexed",
+    "--commit",
+    pin.commit,
+    "--output",
+    dest,
+  ]);
+  const { query } = openCatalog(dest);
+  assert.throws(() => query({ query: "Orchid", source_ids: [id] }), {
+    status: 422,
+  });
+  assert.throws(
+    () => query({ query: "Orchid", scope: "repository", source_ids: [id] }),
+    { status: 422 },
+  );
+  const absent = { query: "neverfound", scope: "repository" };
+  assert.equal(query(absent).status, "insufficient_evidence");
+  unlinkSync(dest + ".keywords");
+  assert.throws(() => openCatalog(dest).query(absent), { status: 404 });
+  unlinkSync(dest);
+  assert.throws(() => query(absent), { status: 404 });
 });

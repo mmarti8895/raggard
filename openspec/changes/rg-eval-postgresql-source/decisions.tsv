@@ -1,0 +1,8 @@
+date	phase	decision	why	evidence	result
+2026-12-22	recover	Keep folder work intact	Roadmap prerequisite	219 raw manifest entries and original plan	Verified
+2026-12-22	scope	Select tables only through views	FR-06 and resource PRD	Existing SQL contract and role boundaries	Proposed
+2026-12-22	design	Reuse paired local workspace	Keep independent audiences	Existing CLI, bridge, ranking and review flows	Proposed
+2026-12-22	proof	Keep exact records beside lexical hits	Match count differs from row count	Synthetic A and B with independent byte oracle	Observed on existing engine
+2026-12-22	review	Separate scan, sample and index rights	A bounded fingerprint sees more than a sample	Engineering and security findings in review.md	Proposed gate
+2026-12-22	review	Use session withdrawal and verified cleanup	Busy and lost responses can strand handles	UX and database findings in review.md	Proposed gate
+2026-12-22	verify	Split offline and live proof	Synthetic tests cannot prove database rights	Strict OpenSpec change and tree with six review scopes	Awaiting O, A and L

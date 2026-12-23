@@ -1,0 +1,8 @@
+ts	phase	decision	why	evidence	result
+2026-12-21T19:37:01-05:00	E	Preserve approved inputs	The plan and both checkpoint sets matched	../stage-1b/verification.md	7/7, 51/51, 69/69
+2026-12-21T19:40:15-05:00	G1	Reject partial or ambiguous evidence	Duplicate fields and array pairs can conceal invalid reports	verification.md	RED then GREEN
+2026-12-21T19:43:15-05:00	L1	Inventory only	No authorization to load any BPF filter or release a role	observations.json	ABI 3, delegation unknown
+2026-12-21T19:44:40-05:00	W1	Stop only the owned Sandbox externally	Management timeout delayed cleanup	observations.json	FAIL
+2026-12-21T19:46:08-05:00	G1	Add independent stop timer and discard launcher streams	One separately authorized replacement after correction	retry.md	25 tests pass
+2026-12-21T19:46:46-05:00	W1	Stop without further attempts	No active logon for ExistingLogin	observations.json	BLOCKED, disposal verified
+2026-12-21T19:47:02-05:00	Regression	Run only offline suites	No binding, grants, agents or models	verification.md	PASS

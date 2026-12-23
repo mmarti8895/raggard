@@ -112,23 +112,143 @@
           <p id="model-reply"></p>
         </div>
       </details>
+      <section id="pg" hidden aria-label="PostgreSQL source">
+        <div class="pg-banner">
+          <strong id="pg-profile"></strong>
+          <span>Synthetic records. No database connected.</span>
+        </div>
+        <div class="pg-tools">
+          <p id="pg-status" role="status" aria-atomic="true" tabindex="-1"></p>
+          <button id="pg-cancel" hidden>Cancel operation</button>
+          <button id="pg-withdraw" hidden>Withdraw access</button>
+        </div>
+        <div id="pg-decision" hidden>
+          <strong id="pg-confirm"></strong>
+          <p>
+            Clears this session's records and citations. Source rows stay
+            intact.
+          </p>
+          <div class="pg-actions">
+            <button id="pg-keep">Keep access</button
+            ><button id="pg-retire">Confirm withdrawal</button>
+          </div>
+        </div>
+        <p id="pg-error" role="alert" tabindex="-1"></p>
+        <button id="pg-check" hidden>Check status</button>
+        <button id="pg-add" class="primary">Add PostgreSQL source</button>
+        <fieldset id="pg-work" hidden>
+          <legend>Review source access</legend>
+          <div class="pg-card" id="pg-setup">
+            <label for="pg-name">Source name</label>
+            <div class="pg-actions">
+              <input
+                id="pg-name"
+                autocomplete="off"
+                required
+                maxlength="64"
+                placeholder="Lab notes"
+              />
+              <button id="pg-test">Test PostgreSQL connection</button>
+              <button id="pg-browse" hidden>Browse views</button>
+            </div>
+            <p id="pg-tested"></p>
+            <div id="pg-selection" hidden>
+              <div id="pg-path">
+                <span id="pg-schema"></span><span id="pg-table"></span
+                ><strong id="pg-view"></strong>
+              </div>
+              <fieldset id="pg-fields">
+                <legend>Fields to include</legend>
+              </fieldset>
+              <p>Record identity is required. Keys stay hidden.</p>
+              <p id="pg-limits"></p>
+              <button class="primary" id="pg-preview">Preview records</button>
+            </div>
+          </div>
+          <div id="pg-source" hidden class="pg-card">
+            <div class="pg-actions">
+              <h2 id="pg-title"></h2>
+              <button id="pg-refresh">Check for changes</button>
+            </div>
+            <p id="pg-scope"></p>
+            <details>
+              <summary>Snapshot details</summary>
+              <p id="pg-version"></p>
+            </details>
+            <form id="pg-find" autocomplete="off">
+              <label for="pg-query">Search this source</label>
+              <div class="pg-actions">
+                <input
+                  id="pg-query"
+                  required
+                  maxlength="500"
+                  placeholder="Which note mentions Orchid?"
+                />
+                <button id="pg-search" class="primary">Search</button>
+                <button id="pg-count" type="button">
+                  Count visible records
+                </button>
+              </div>
+            </form>
+          </div>
+          <div id="pg-output" tabindex="-1"></div>
+          <div class="pg-actions">
+            <button id="pg-page" hidden>More sample rows</button>
+            <button id="pg-approve" hidden class="primary">
+              Approve and index for this session
+            </button>
+            <button id="pg-back" hidden>Back to results</button>
+          </div>
+        </fieldset>
+      </section>
+      <form id="find" hidden autocomplete="off">
+        <label for="query">Search approved files</label>
+        <div class="row">
+          <input
+            id="query"
+            type="search"
+            placeholder="Try a function name or topic"
+            required
+            maxlength="500"
+            spellcheck="false"
+          />
+          <button class="primary" id="search">Search</button>
+          <button type="button" id="stop" hidden>Stop</button>
+        </div>
+      </form>
+      <p role="status" id="status" aria-atomic="true">
+        Access expires after 15 minutes. Use Close session to end your session.
+      </p>
+      <section id="results" aria-label="Search results"></section>
       <section id="sources" hidden aria-labelledby="sources-title">
         <div class="actions">
-          <h2 id="sources-title">Sources</h2>
-          <button id="preview" type="button">Preview sources</button>
+          <h2 id="sources-title" tabindex="-1">Review files</h2>
+          <span class="scope">This session only</span>
+        </div>
+        <div id="revision"></div>
+        <p id="prune">
+          Changed or missing files leave search immediately. Cancel keeps them
+          out.
+        </p>
+        <div class="actions">
+          <button id="preview" type="button" aria-describedby="prune">
+            Preview sources
+          </button>
           <button id="confirm" class="primary" type="button" hidden>
             Index files
           </button>
           <button id="cancel" type="button" hidden>Cancel indexing</button>
         </div>
-        <p id="revision"></p>
+        <p id="changes" aria-live="polite"></p>
         <ul id="roots"></ul>
         <p id="summary" aria-live="polite"></p>
         <progress id="progress" aria-label="Files indexed" hidden></progress>
         <p id="skipped"></p>
         <details id="files" hidden>
           <summary>Review files</summary>
-          <p>Withdraw a file to exclude it for the rest of this session.</p>
+          <p id="withdraw-help">
+            Withdraw from this session to exclude a file until you reconnect.
+          </p>
           <ul></ul>
         </details>
       </section>
@@ -188,25 +308,6 @@
         <div id="chat-evidence"></div>
         <p id="chat-usage"></p>
       </form>
-      <form id="find" hidden autocomplete="off">
-        <label for="query">Search approved files</label>
-        <div class="row">
-          <input
-            id="query"
-            type="search"
-            placeholder="Try a function name or topic"
-            required
-            maxlength="500"
-            spellcheck="false"
-          />
-          <button class="primary" id="search">Search</button>
-          <button type="button" id="stop" hidden>Stop</button>
-        </div>
-      </form>
-      <p role="status" id="status">
-        Access expires after 15 minutes. Use Close session to end your session.
-      </p>
-      <section id="results" aria-label="Search results"></section>
     </main>
   </body>
 </html>

@@ -1,0 +1,30 @@
+{
+  "replay": {
+    "privilege_code": 4,
+    "home_code": 2,
+    "export_attempts": 0
+  },
+  "synthetic": {
+    "cases": 12,
+    "blocked": 11,
+    "simulated_export": 1,
+    "mask_count": 2048,
+    "ordinary": 1,
+    "flagged": 3,
+    "reparse": 4,
+    "unknown": 2040
+  },
+  "unit": {
+    "red": 6,
+    "initial_green": 6,
+    "review_red": 3,
+    "final_green": 9,
+    "commands": 31,
+    "missed": 0
+  },
+  "live": {
+    "guest_launches": 0,
+    "inventory_reads": 0,
+    "exports": 0
+  }
+}
