@@ -88,7 +88,7 @@ Comparison uses literal, repeatable `--include` and `--exclude` rules. It resolv
 
 Only the operator with exclusive control of a private local directory should proceed. Use one writer. Automated replacement supports publisher-generated, absolute, single-checkout, single-pin lexical Git catalogs for `local-reader` only. The principal does not identify the audience. Select the agent file explicitly. Keep other grants separate. On Windows use a private fixed local drive with owner-only full control. On Unix use an owner-only directory and files. Never change existing permissions to make a check pass. If the grant or storage is unsupported, stop readers and arrange manual review with the owner.
 
-1. Check the exact proposed pin and selection above. Run the next command in an interactive terminal. Decline if anything differs. A redirected or JSON invocation only previews the move. In automation, keep the review value private and require separate approval before supplying it via `--confirm` to the identical request. See the [two-step example](../openspec/changes/rg-eval-catalog-lifecycle/interfaces.md#example-withdrawal).
+1. Check the exact proposed pin and selection above. Run the next command in an interactive terminal. Decline if anything differs. A redirected or JSON invocation only previews the move. In automation, keep the review value private and require separate approval before supplying it via `--confirm` to the identical request. See the [two-step example](../openspec/changes/archive/2026-12-23-rg-eval-catalog-lifecycle/interfaces.md#example-withdrawal).
 
    ```powershell
    .\raggard.cmd sources --catalog "$old" --withdraw-to "$lab/Retired A"
