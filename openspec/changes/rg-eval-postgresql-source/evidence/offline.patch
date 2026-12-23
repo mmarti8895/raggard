@@ -1,0 +1,2350 @@
+--- a/README.md
++++ b/README.md
+@@ -146,4 +146,25 @@
+ For Python coverage and browser tests, follow the [Nexus verification steps](nexus/README.md#verify) to install the coverage tool and the Chromium build expected by Playwright.
+ 
++### Check PostgreSQL workspace availability
++
++Run `.\raggard.cmd workspace --help` or `./raggard workspace --help`. The optional `workspace --postgres-profile ALIAS` accepts one approved alias in a private terminal. Never enter a password or connection string. This evaluation has no live profiles. A valid alias exits 4 before pairing or database access. Invalid arguments, mixed source modes and redirected input exit 2.
++
++To try the browser journey from the repository root with the existing Nexus test tools and Chromium, run the synthetic demonstration. It opens a temporary paired loopback workspace, drives the interface and closes it. The optional screenshot directory lets you inspect the steps afterwards.
++
++```powershell
++$env:PG_SHOTS = Join-Path $env:TEMP ("raggard-pg-" + [guid]::NewGuid())
++try {
++  node nexus/tests/postgres-browser.mjs
++  $env:PG_SHOTS
++} finally {
++  Remove-Item Env:PG_SHOTS
++}
++npm.cmd --offline --prefix nexus run parity
++```
++
++The test names the source **Lab notes**, checks the available profile, chooses an approved view and reviews its sample before indexing. Ask **Which note mentions Orchid?** to find Record B and inspect the original Note field at UTF-8 bytes 7 through 13. The separately authorized count is three. When records change, review the differences and approve the refresh. Cancel a pending refresh and retry manually, or withdraw to clear the session and stop further reads.
++
++Only the test harness supplies the synthetic reader and permission checks. The sample, search results and citations belong to one paired session. There is no persistent database catalog, live connection or agent grant. The parity check compares a separate file catalog before approval, during use and after withdrawal.
++
+ ### Search a folder or a whole Git checkout
+ 
+--- a/nexus/cli-workspace.mjs
++++ b/nexus/cli-workspace.mjs
+@@ -119,7 +119,7 @@
+   title: "Connect a folder or Git project",
+   usage:
+-    "workspace [--folder PATH] [--repo CHECKOUT] [--retrieval lexical|vector|hybrid] [--model-port PORT]\nChoose at least one source. Requires a private terminal.\nVector and hybrid require prepared embeddings. Set a local port from 1024 to 65535 to offer Qwen in the browser.",
++    "workspace [--folder PATH] [--repo CHECKOUT] [--retrieval lexical|vector|hybrid] [--model-port PORT]\nChoose at least one source. Requires a private terminal.\nVector and hybrid require prepared embeddings. Set a local port from 1024 to 65535 to offer Qwen in the browser.\nraggard workspace --postgres-profile ALIAS\nUse one approved PostgreSQL profile alone. Live profiles are unavailable in this evaluation.",
+   options: Object.fromEntries(
+-    Object.keys(prompts).map((key) => [key, "string"]),
++    [...Object.keys(prompts), "postgres-profile"].map((key) => [key, "string"]),
+   ),
+   async guide(io) {
+@@ -137,4 +137,15 @@
+     if (!io.interactive)
+       invalid("Workspace pairing requires a private terminal.");
++    if (Object.hasOwn(values, "postgres-profile")) {
++      if (
++        Object.keys(values).length !== 1 ||
++        !/^[a-z][a-z0-9-]{0,31}$/.test(values["postgres-profile"])
++      )
++        invalid("Supply one approved PostgreSQL profile alias alone.");
++      throw new CliError(
++        4,
++        "PostgreSQL profile unavailable. Check approved prerequisites.",
++      );
++    }
+     const { retrieval = "lexical", "model-port": generatorPort } = values;
+     if (!["lexical", "vector", "hybrid"].includes(retrieval))
+--- a/nexus/connected.mjs
++++ b/nexus/connected.mjs
+@@ -1,2 +1,3 @@
++import { pairedOperations } from "./postgres.mjs";
+ import http from "node:http";
+ import { conversation, citation } from "./agents/conversation.mjs";
+@@ -85,5 +86,5 @@
+ }
+ 
+-async function parse(req) {
++async function parse(req, strict) {
+   const chunks = [];
+   let total = 0;
+@@ -93,7 +94,17 @@
+     chunks.push(chunk);
+   }
+-  const value = JSON.parse(
+-    new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)),
++  const raw = new TextDecoder("utf-8", { fatal: true }).decode(
++    Buffer.concat(chunks),
+   );
++  const value = JSON.parse(raw);
++  if (strict) {
++    const names = new Set();
++    for (const [literal, colon] of raw.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?/g)) {
++      if (!colon) continue;
++      const key = JSON.parse(literal.slice(0, -colon.length));
++      if (names.has(key)) throw Error("Repeated field");
++      names.add(key);
++    }
++  }
+   if (!value || typeof value !== "object" || Array.isArray(value))
+     throw Error("Object required.");
+@@ -104,4 +115,5 @@
+   path,
+   {
++    postgres,
+     onClose,
+     now = Date.now,
+@@ -113,8 +125,18 @@
+   } = {},
+ ) {
++  if (
++    postgres &&
++    (path !== undefined ||
++      generatorPort !== undefined ||
++      retrieval !== "lexical")
++  )
++    throw Error("PostgreSQL mode is exclusive.");
++  const dispatch = postgres && pairedOperations(postgres);
+   const local = generator(generatorPort);
+   let selection = { version: 0, model: null },
+     probe;
+-  const { current, grantDigest, sources } = approve(path, valid);
++  const { current, grantDigest, sources } = postgres
++    ? { current: () => true }
++    : approve(path, valid);
+   if (!sources && retrieval !== "lexical")
+     throw Error("Use a source grant for semantic search.");
+@@ -160,4 +182,5 @@
+     clearTimeout(expiry);
+     closed = true;
++    postgres?.close();
+     citations.clear();
+     sources?.reset();
+@@ -227,5 +250,5 @@
+       let body;
+       try {
+-        body = await parse(req);
++        body = await parse(req, postgres);
+       } catch {
+         return fail(400);
+@@ -251,4 +274,7 @@
+           csrf,
+           expiresIn: lifetime,
++          ...(postgres
++            ? { postgres: { version: 1, label: postgres.label } }
++            : {}),
+           ...(local ? { generator: local } : {}),
+           ...(sources ? { sources: true } : {}),
+@@ -263,4 +289,17 @@
+         );
+         return send({});
++      }
++      if (dispatch) {
++        if (req.url !== "/workspace/postgres/v1") return fail(403);
++        const disconnect = () => postgres.disconnect(body);
++        res.once("close", disconnect);
++        const reply = await dispatch(body, valid);
++        res.off("close", disconnect);
++        const [status, result] = postgres.finish
++          ? postgres.finish(body, ...reply)
++          : reply;
++        return res
++          .writeHead(status, { "Content-Type": "application/json" })
++          .end(JSON.stringify(result));
+       }
+       if (local && req.url === "/workspace/model") {
+--- a/nexus/tests/cli-workspace.test.mjs
++++ b/nexus/tests/cli-workspace.test.mjs
+@@ -453,2 +453,36 @@
+   assert.doesNotMatch(ctx.output.join(" "), /pairing code/);
+ });
++
++test("exclusive PostgreSQL aliases require a real approved profile before pairing", async (t) => {
++  const { io, output, temp } = launchContext(t);
++  const args = ["workspace", "--postgres-profile", "lab-export"];
++  assert.equal(await main([workspace], args, io), 4);
++  assert.deepEqual(output, [
++    "PostgreSQL profile unavailable. Check approved prerequisites.",
++  ]);
++  for (const values of [
++    [...args, "--folder", temp],
++    [...args, "--repo", temp],
++    [...args, "--model-port", "3000"],
++    [...args, "--retrieval", "lexical"],
++    [...args, "--json"],
++    [...args, "--postgres-profile", "lab-export"],
++    ["workspace", "--postgres-profile", "secret://untrusted"],
++    ["workspace", "--postgres-profile="],
++  ])
++    assert.equal(await main([workspace], values, io), 2);
++  assert.equal(await main([workspace], args, { ...io, interactive: false }), 2);
++  assert.equal(await main([workspace], ["workspace", "--help"], io), 0);
++  assert.match(output.at(-1), /^raggard workspace --postgres-profile ALIAS$/m);
++  assert.doesNotMatch(output.join(" "), /secret|pairing code/);
++  const secure = t.mock.fn();
++  await assert.rejects(
++    workspace.run(
++      { io, values: { "postgres-profile": "lab-export" } },
++      { temp, secure },
++    ),
++    { code: 4 },
++  );
++  assert.equal(secure.mock.callCount(), 0);
++  assert.deepEqual(readdirSync(temp), []);
++});
+--- a/nexus/tests/parity.mjs
++++ b/nexus/tests/parity.mjs
+@@ -1041,31 +1041,36 @@
+   if (!agentsOnly) {
+     const { checkCollection } = await import("./collection-browser.mjs");
+-    const phases = [];
+-    await checkCollection(async (phase) => {
+-      for (const launcher of launchers) {
+-        const query = (term) =>
+-          json(launcher, ["query", term, "--catalog", old, "--repository"]);
+-        assert.deepEqual(query("orchid"), journey.observations[launcher]);
+-        const miss = query("Spare");
+-        assert.equal(miss.status, "insufficient_evidence");
+-        assert.deepEqual(miss.evidence, []);
+-        refused(launcher, [old, "--source", "browser-folder"], 3, "Spare");
+-      }
+-      await verify(old, {
+-        pin: a,
+-        ids,
+-        programs: programs(),
+-        cases: [
+-          hit("orchid", 2),
+-          { query: "Spare", scope: "repository", line: null },
+-          { query: "Spare", source_ids: ["browser-folder"], status: 404 },
+-        ],
++    const { checkPostgres } = await import("./postgres-browser.mjs");
++    async function compare(check, sentinel, source) {
++      const phases = [];
++      await check(async (phase) => {
++        for (const launcher of launchers) {
++          const query = (term) =>
++            json(launcher, ["query", term, "--catalog", old, "--repository"]);
++          assert.deepEqual(query("orchid"), journey.observations[launcher]);
++          const miss = query(sentinel);
++          assert.equal(miss.status, "insufficient_evidence");
++          assert.deepEqual(miss.evidence, []);
++          refused(launcher, [old, "--source", source], 3, sentinel);
++        }
++        await verify(old, {
++          pin: a,
++          ids,
++          programs: programs(),
++          cases: [
++            hit("orchid", 2),
++            { query: sentinel, scope: "repository", line: null },
++            { query: sentinel, source_ids: [source], status: 404 },
++          ],
++        });
++        phases.push(phase);
+       });
+-      phases.push(phase);
+-    });
+-    assert.deepEqual(phases, ["before", "during", "after"]);
+-    console.log(
+-      "Browser collection isolation verified before, during and after withdrawal.",
+-    );
++      assert.deepEqual(phases, ["before", "during", "after"]);
++      console.log(
++        source + " isolation verified before, during and after withdrawal.",
++      );
++    }
++    await compare(checkCollection, "Spare", "browser-folder");
++    await compare(checkPostgres, "Cedar", "browser-postgres");
+   }
+   await verify(old, {
+--- a/nexus/tests/workspace.test.mjs
++++ b/nexus/tests/workspace.test.mjs
+@@ -1076,2 +1076,277 @@
+   assert.ok($("#chat-second").closest("[hidden]"));
+ });
++
++async function pg(t) {
++  const q = await setup(t);
++  await reply(pair(q), {
++    csrf: "nonce",
++    expiresIn: 900,
++    postgres: { version: 1, label: "Lab export" },
++  });
++  assert.equal(document.activeElement.id, "pg-add");
++  assert.equal($("#find").hidden, true);
++  $("#pg-add").click();
++  $("#pg-name").value = "Lab notes";
++  $("#pg-test").click();
++  async function next(op, data) {
++    const req = q.shift();
++    assert.equal(req.url, "/workspace/postgres/v1");
++    const body = JSON.parse(req.options.body);
++    assert.equal(body.op, op);
++    assert.equal(
++      new Headers(req.options.headers).get("x-workspace-csrf"),
++      "nonce",
++    );
++    await reply(req, { status: "ok", ...data }, data.code ? 409 : 200);
++    return body;
++  }
++  return { next, q };
++}
++const choice = {
++  schema: "Reporting",
++  table: "Orders",
++  view: "notes",
++  label: "Public notes",
++  columns: [
++    { id: "note", label: "Note" },
++    { id: "area", label: "Area" },
++  ],
++  projections: [["note"], ["note", "area"]],
++};
++async function readyPg(t) {
++  const page = await pg(t);
++  await page.next("test", { availability: "available", checkedAt: "now" });
++  $("#pg-browse").click();
++  await page.next("discover", {
++    choices: [choice],
++    actions: ["preview"],
++    limits: { rows: 4, pageRows: 2 },
++  });
++  return page;
++}
++const sample = {
++  source: "s",
++  review: "r",
++  observedAt: "now",
++  sample: [{ record: "Record A", note: "<img>" }],
++  actions: ["approve"],
++  total: 1,
++  next: null,
++  exclusions: [],
++};
++const activated = {
++  state: "active",
++  source: "s",
++  snapshot: "v1",
++  observedAt: "now",
++  actions: ["search", "count", "refresh", "withdraw"],
++};
++async function approvedPg(t) {
++  const page = await readyPg(t);
++  $("#pg-preview").click();
++  const body = await page.next("preview", sample);
++  assert.deepEqual(body.columns, ["note"]);
++  assert.equal($("#pg img"), null);
++  assert.match($("#pg-output").textContent, /<img>/);
++  $("#pg-approve").click();
++  await page.next("approve", activated);
++  assert.equal(document.activeElement.id, "pg-query");
++  return page;
++}
++test("paired record journey inspects, counts, refreshes and clears on withdrawal", async (t) => {
++  const { next } = await approvedPg(t);
++  $("#pg-query").value = "Orchid";
++  $("#pg-search").click();
++  const hit = {
++    record: "Record B",
++    field: "Note",
++    excerpt: "Orchid.",
++    citation: "c",
++  };
++  await next("search", { hits: [hit] });
++  $("#pg-output button").click();
++  await next("cite", {
++    ...hit,
++    range: [7, 14],
++    observedAt: "now",
++    snapshot: "v1",
++    view: "Public notes",
++  });
++  assert.match($("#pg-output").textContent, /7.*14/);
++  $("#pg-back").click();
++  assert.equal(document.activeElement.textContent, "Inspect Note for Record B");
++  $("#pg-count").click();
++  await next("count", {
++    value: 0,
++    snapshot: "v1",
++    observedAt: "now",
++    proof: "p",
++    operation: "count-visible-v1",
++  });
++  assert.match($("#pg-output").textContent, /0 visible/);
++  $("#pg-refresh").click();
++  await next("refresh", {
++    review: "r2",
++    changes: { added: 1, changed: 1, missing: 1, unchanged: 1 },
++    observedAt: "then",
++  });
++  assert.match($("#pg-output").textContent, /no longer visible/i);
++  $("#pg-approve").click();
++  await next("approve", { ...activated, snapshot: "v2" });
++  $("#pg-search").click();
++  await next("search", { status: "insufficient_evidence", hits: [] });
++  assert.match($("#pg-status").textContent, /No matching/);
++  $("#pg-withdraw").click();
++  $("#pg-keep").click();
++  $("#pg-withdraw").click();
++  $("#pg-retire").click();
++  await next("withdraw", { state: "withdrawn", cleanup: "confirmed" });
++  assert.equal($("#pg-output").textContent, "");
++  assert.equal($("#pg-name").value, "");
++  assert.match($("#pg-status").textContent, /Access withdrawn/);
++});
++
++test("review pages, selection change, empty view and refusal stay distinct", async (t) => {
++  const { next } = await readyPg(t);
++  $("#pg-area").click();
++  $("#pg-preview").click();
++  assert.deepEqual(
++    (
++      await next("preview", {
++        ...sample,
++        actions: ["page"],
++        next: "p",
++        total: undefined,
++      })
++    ).columns,
++    ["note", "area"],
++  );
++  $("#pg-page").click();
++  await next("page", { sample: [], next: null });
++  assert.ok($("#pg-approve").hidden);
++  $("#pg-area").click();
++  assert.equal($("#pg-output").textContent, "");
++  $("#pg-preview").click();
++  await next("preview", { status: "error", code: "DENIED" });
++  assert.match($("#pg-error").textContent, /denied/i);
++  $("#pg-test").click();
++  await next("test", { checkedAt: "then" });
++  $("#pg-browse").click();
++  await next("discover", { choices: [], actions: [] });
++  assert.match($("#pg-status").textContent, /No permitted/);
++});
++test("cancellation fences late completion and keeps withdrawal usable when status is uncertain", async (t) => {
++  const { q, next } = await approvedPg(t);
++  $("#pg-refresh").click();
++  const late = q.shift();
++  $("#pg-cancel").click();
++  const cancel = await next("cancel", {
++    state: "cancelled",
++    cleanup: "confirmed",
++  });
++  assert.equal(cancel.operationId, JSON.parse(late.options.body).operationId);
++  await reply(late, { review: "r2" });
++  assert.equal($("#pg-approve").hidden, true);
++  $("#pg-refresh").click();
++  const held = q.shift();
++  $("#pg-withdraw").click();
++  $("#pg-retire").click();
++  await next("withdraw", { status: "error", code: "WITHDRAWAL_UNCONFIRMED" });
++  await reply(held, { review: "r2" });
++  assert.match($("#pg-error").textContent, /unconfirmed/);
++  $("#pg-check").click();
++  await next("status", { state: "unconfirmed" });
++  assert.ok($("#pg-find").hidden);
++  $("#pg-check").click();
++  await next("status", { state: "withdrawn" });
++  assert.match($("#pg-status").textContent, /Access withdrawn/);
++});
++test("offline, stale, timeout, late expiry and cleanup require explicit recovery", async (t) => {
++  const { q, next } = await approvedPg(t);
++  $("#pg-query").value = "phrase";
++  $("#pg-search").click();
++  await next("search", { status: "error", code: "STALE" });
++  assert.ok($("#pg-find").hidden);
++  $("#pg-refresh").click();
++  q.shift().reject(new Error("unsafe"));
++  await settle();
++  assert.doesNotMatch($("#pg-error").textContent, /unsafe/);
++  $("#pg-refresh").click();
++  t.mock.timers.tick(10000);
++  q.shift().reject(new Error("unsafe"));
++  await settle();
++  assert.match($("#pg-error").textContent, /time/i);
++  $("#pg-refresh").click();
++  await next("refresh", { review: "r2", observedAt: "now" });
++  $("#pg-approve").click();
++  q.shift().reject(new Error("unsafe"));
++  await settle();
++  assert.ok(!$("#pg-check").hidden);
++  $("#pg-check").click();
++  await next("status", { state: "active" });
++  t.mock.timers.tick(900000);
++  assert.equal($("#pg").hidden, true);
++});
++
++test("blank names, refused sessions and unconfirmed cleanup have safe focus and recovery", async (t) => {
++  const { next, q } = await pg(t);
++  await reply(q.shift(), { error: "unsafe" }, 403);
++  assert.match($("#pg-error").textContent, /denied/i);
++  $("#pg-name").value = "";
++  $("#pg-name").dispatchEvent(new window.Event("input"));
++  $("#pg-test").click();
++  assert.equal(document.activeElement, $("#pg-name"));
++  $("#pg-withdraw").click();
++  assert.match($("#pg-confirm").textContent, /Lab export/);
++  $("#pg-keep").click();
++  $("#pg-name").value = "Notes";
++  $("#pg-test").click();
++  await next("test", { code: "UNAVAILABLE" });
++  assert.match($("#pg-error").textContent, /unavailable/);
++  $("#pg-test").click();
++  await next("test", { code: "CLEANUP_UNCONFIRMED" });
++  assert.equal($("#pg-work").hidden, true);
++});
++
++test("pending connection and withdrawal confirmation have stable focus", async (t) => {
++  const { q } = await pg(t);
++  assert.equal(document.activeElement.id, "pg-cancel");
++  $("#pg-withdraw").click();
++  assert.equal(document.activeElement.id, "pg-keep");
++  await reply(q.shift(), { checkedAt: "now" });
++  assert.equal(document.activeElement.id, "pg-keep");
++});
++
++test("lost approval permits withdrawal, rediscovery drops hidden labels, and late success is ignored", async (t) => {
++  const { q, next } = await readyPg(t);
++  $("#pg-browse").click();
++  await next("discover", { choices: [], actions: [] });
++  assert.doesNotMatch($("#pg-selection").textContent, /Public notes|Orders/);
++  $("#pg-browse").click();
++  await next("discover", {
++    choices: [choice],
++    actions: ["preview"],
++    limits: { rows: 4, pageRows: 2 },
++  });
++  $("#pg-preview").click();
++  await next("preview", sample);
++  $("#pg-approve").click();
++  t.mock.timers.tick(10000);
++  await reply(q.shift(), activated);
++  assert.equal($("#pg-check").hidden, false);
++  $("#pg-check").click();
++  await next("status", { state: "active" });
++  assert.equal($("#pg-withdraw").hidden, false);
++  $("#pg-withdraw").click();
++  $("#pg-retire").click();
++  await next("withdraw", { state: "withdrawn" });
++  assert.equal($("#pg-withdraw").hidden, true);
++});
++test("invalid search retains focus for correction", async (t) => {
++  const { next } = await approvedPg(t);
++  $("#pg-query").value = '"exact"';
++  $("#pg-search").click();
++  await next("search", { code: "INVALID" });
++  assert.equal($("#pg-find").hidden, false);
++  assert.equal(document.activeElement.id, "pg-query");
++});
+--- a/nexus/workspace-openapi.json
++++ b/nexus/workspace-openapi.json
+@@ -3,5 +3,5 @@
+   "info": {
+     "title": "Raggard local connected workspace",
+-    "version": "1.4.0",
++    "version": "1.5.0",
+     "description": "Single-operator evaluation on http://127.0.0.1 at the launcher port. Exact Host and same Origin required. POST application/json only, 4096 bytes maximum. No agent Authorization header. Pairing expires after 900 seconds. Later requests require the matching cookie and in-memory CSRF value."
+   },
+@@ -103,4 +103,31 @@
+                       },
+                       "description": "Only present when the operator enables a local generator. Search only is the initial selection. No credentials, project text, model transfers outside the device or paid calls."
++                    },
++                    "postgres": {
++                      "type": "object",
++                      "additionalProperties": false,
++                      "required": ["version", "label"],
++                      "properties": {
++                        "version": {
++                          "const": 1
++                        },
++                        "label": {
++                          "type": "string"
++                        }
++                      }
++                    }
++                  },
++                  "dependentSchemas": {
++                    "postgres": {
++                      "not": {
++                        "anyOf": [
++                          {
++                            "required": ["sources"]
++                          },
++                          {
++                            "required": ["generator"]
++                          }
++                        ]
++                      }
+                     }
+                   }
+@@ -1164,4 +1191,214 @@
+         },
+         "description": "Requires a source grant, active index and current local model selection. Refresh, model change or withdrawal invalidates the preview."
++      }
++    },
++    "/workspace/postgres/v1": {
++      "post": {
++        "summary": "Review one approved PostgreSQL view in a paired operator session",
++        "description": "Exclusive capability. Same origin, HttpOnly session cookie and CSRF required. Strict 4096-byte UTF-8 object, unique keys, single-use operation IDs. Cancel targets an operation. Withdrawal invalidates the session source even while busy. Five seconds for search, count or cite, nine for other work. Retry only manually when retryable and cleanup confirmed. No agent access.",
++        "security": [
++          {
++            "csrf": []
++          }
++        ],
++        "parameters": [
++          {
++            "in": "header",
++            "name": "Cookie",
++            "required": true,
++            "description": "Browser-managed HttpOnly cookie. Both this cookie and the CSRF proof are required.",
++            "schema": {
++              "type": "string",
++              "pattern": "(^|; *)rg_[0-9a-f]{32}=[0-9a-f]{32}(;|$)"
++            }
++          }
++        ],
++        "requestBody": {
++          "required": true,
++          "content": {
++            "application/json": {
++              "schema": {
++                "oneOf": [
++                  {
++                    "$ref": "#/components/schemas/PgCommand_test"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_discover"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_preview"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_page"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_approve"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_search"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_cite"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_count"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_refresh"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_status"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_cancel"
++                  },
++                  {
++                    "$ref": "#/components/schemas/PgCommand_withdraw"
++                  }
++                ]
++              }
++            }
++          }
++        },
++        "responses": {
++          "200": {
++            "description": "Completed operation or empty search",
++            "content": {
++              "application/json": {
++                "schema": {
++                  "oneOf": [
++                    {
++                      "$ref": "#/components/schemas/PgReply_test"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_discover"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_preview"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_page"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_approve"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_search"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_empty"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_cite"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_count"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_refresh"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_status"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_cancel"
++                    },
++                    {
++                      "$ref": "#/components/schemas/PgReply_withdraw"
++                    }
++                  ]
++                }
++              }
++            }
++          },
++          "400": {
++            "description": "Invalid command or refused body",
++            "content": {
++              "application/json": {
++                "schema": {
++                  "oneOf": [
++                    {
++                      "$ref": "#/components/schemas/PgError"
++                    },
++                    {
++                      "type": "object",
++                      "additionalProperties": false,
++                      "required": ["error"],
++                      "properties": {
++                        "error": {
++                          "const": "Request refused."
++                        }
++                      }
++                    }
++                  ]
++                }
++              }
++            }
++          },
++          "403": {
++            "description": "Denied or unpaired",
++            "content": {
++              "application/json": {
++                "schema": {
++                  "oneOf": [
++                    {
++                      "$ref": "#/components/schemas/PgError"
++                    },
++                    {
++                      "type": "object",
++                      "additionalProperties": false,
++                      "required": ["error"],
++                      "properties": {
++                        "error": {
++                          "const": "Request refused."
++                        }
++                      }
++                    }
++                  ]
++                }
++              }
++            }
++          },
++          "409": {
++            "description": "Stale, busy or cancelled",
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/PgError"
++                }
++              }
++            }
++          },
++          "413": {
++            "description": "Limit exceeded",
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/PgError"
++                }
++              }
++            }
++          },
++          "503": {
++            "description": "Unavailable or cleanup or withdrawal unconfirmed",
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/PgError"
++                }
++              }
++            }
++          },
++          "504": {
++            "description": "Time budget exhausted",
++            "content": {
++              "application/json": {
++                "schema": {
++                  "$ref": "#/components/schemas/PgError"
++                }
++              }
++            }
++          }
++        }
+       }
+     }
+@@ -1664,4 +1901,754 @@
+           }
+         }
++      },
++      "PgCommand_test": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId"],
++        "properties": {
++          "op": {
++            "const": "test"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          }
++        }
++      },
++      "PgCommand_discover": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId"],
++        "properties": {
++          "op": {
++            "const": "discover"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          }
++        }
++      },
++      "PgCommand_preview": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId", "name", "view", "columns"],
++        "properties": {
++          "op": {
++            "const": "preview"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          },
++          "name": {
++            "type": "string",
++            "minLength": 1,
++            "maxLength": 64,
++            "description": "Trimmed display name without controls, formatting characters or lone surrogates."
++          },
++          "view": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "columns": {
++            "type": "array",
++            "items": {
++              "type": "string",
++              "pattern": "^[A-Za-z0-9_-]{1,64}$"
++            },
++            "uniqueItems": true,
++            "minItems": 1
++          }
++        }
++      },
++      "PgCommand_page": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId", "review", "page"],
++        "properties": {
++          "op": {
++            "const": "page"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          },
++          "review": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "page": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          }
++        }
++      },
++      "PgCommand_approve": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId", "review"],
++        "properties": {
++          "op": {
++            "const": "approve"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          },
++          "review": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          }
++        }
++      },
++      "PgCommand_search": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId", "source", "snapshot", "query"],
++        "properties": {
++          "op": {
++            "const": "search"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          },
++          "source": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "snapshot": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "query": {
++            "type": "string",
++            "minLength": 1,
++            "maxLength": 500
++          }
++        }
++      },
++      "PgCommand_cite": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId", "source", "snapshot", "citation"],
++        "properties": {
++          "op": {
++            "const": "cite"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          },
++          "source": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "snapshot": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "citation": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          }
++        }
++      },
++      "PgCommand_count": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId", "source", "snapshot"],
++        "properties": {
++          "op": {
++            "const": "count"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          },
++          "source": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "snapshot": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          }
++        }
++      },
++      "PgCommand_refresh": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId", "source", "snapshot"],
++        "properties": {
++          "op": {
++            "const": "refresh"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          },
++          "source": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "snapshot": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          }
++        }
++      },
++      "PgCommand_status": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op"],
++        "properties": {
++          "op": {
++            "const": "status"
++          }
++        }
++      },
++      "PgCommand_cancel": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op", "operationId"],
++        "properties": {
++          "op": {
++            "const": "cancel"
++          },
++          "operationId": {
++            "type": "string",
++            "pattern": "^[a-f0-9]{32}$"
++          }
++        }
++      },
++      "PgCommand_withdraw": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["op"],
++        "properties": {
++          "op": {
++            "const": "withdraw"
++          }
++        }
++      },
++      "PgLimits": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["rows", "pageRows"],
++        "properties": {
++          "rows": {
++            "type": "integer",
++            "minimum": 0
++          },
++          "pageRows": {
++            "type": "integer",
++            "minimum": 0
++          }
++        }
++      },
++      "PgSample": {
++        "type": "array",
++        "items": {
++          "type": "object",
++          "required": ["record"],
++          "properties": {
++            "record": {
++              "type": "string"
++            }
++          },
++          "additionalProperties": {
++            "type": "string"
++          }
++        }
++      },
++      "PgActions": {
++        "type": "array",
++        "items": {
++          "type": "string"
++        }
++      },
++      "PgError": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "code", "retryable"],
++        "properties": {
++          "status": {
++            "const": "error"
++          },
++          "code": {
++            "enum": [
++              "INVALID",
++              "DENIED",
++              "STALE",
++              "BUSY",
++              "CANCELLED",
++              "LIMIT",
++              "UNAVAILABLE",
++              "CLEANUP_UNCONFIRMED",
++              "WITHDRAWAL_UNCONFIRMED",
++              "TIMEOUT"
++            ]
++          },
++          "retryable": {
++            "type": "boolean"
++          }
++        }
++      },
++      "PgReply_test": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "checkedAt", "availability"],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "checkedAt": {
++            "type": "string",
++            "format": "date-time"
++          },
++          "availability": {
++            "const": "available"
++          }
++        }
++      },
++      "PgReply_discover": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "choices", "actions", "limits"],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "choices": {
++            "type": "array",
++            "items": {
++              "type": "object",
++              "additionalProperties": false,
++              "required": [
++                "schema",
++                "table",
++                "view",
++                "label",
++                "columns",
++                "projections"
++              ],
++              "properties": {
++                "schema": {
++                  "type": "string"
++                },
++                "table": {
++                  "anyOf": [
++                    {
++                      "type": "string"
++                    },
++                    {
++                      "type": "null"
++                    }
++                  ]
++                },
++                "view": {
++                  "type": "string",
++                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
++                },
++                "label": {
++                  "type": "string"
++                },
++                "columns": {
++                  "type": "array",
++                  "items": {
++                    "type": "object",
++                    "additionalProperties": false,
++                    "required": ["id", "label"],
++                    "properties": {
++                      "id": {
++                        "type": "string",
++                        "pattern": "^[A-Za-z0-9_-]{1,64}$"
++                      },
++                      "label": {
++                        "type": "string"
++                      }
++                    }
++                  }
++                },
++                "projections": {
++                  "type": "array",
++                  "items": {
++                    "type": "array",
++                    "items": {
++                      "type": "string",
++                      "pattern": "^[A-Za-z0-9_-]{1,64}$"
++                    }
++                  }
++                }
++              }
++            }
++          },
++          "actions": {
++            "$ref": "#/components/schemas/PgActions"
++          },
++          "limits": {
++            "$ref": "#/components/schemas/PgLimits"
++          }
++        }
++      },
++      "PgReply_preview": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": [
++          "status",
++          "source",
++          "review",
++          "observedAt",
++          "sample",
++          "next",
++          "actions",
++          "limits",
++          "exclusions"
++        ],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "source": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "review": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "observedAt": {
++            "type": "string",
++            "format": "date-time"
++          },
++          "sample": {
++            "$ref": "#/components/schemas/PgSample"
++          },
++          "next": {
++            "anyOf": [
++              {
++                "type": "string",
++                "pattern": "^[A-Za-z0-9_-]{1,64}$"
++              },
++              {
++                "type": "null"
++              }
++            ]
++          },
++          "actions": {
++            "$ref": "#/components/schemas/PgActions"
++          },
++          "limits": {
++            "$ref": "#/components/schemas/PgLimits"
++          },
++          "exclusions": {
++            "type": "array",
++            "items": {
++              "type": "string"
++            }
++          },
++          "total": {
++            "type": "integer",
++            "minimum": 0
++          }
++        }
++      },
++      "PgReply_page": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "sample", "next"],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "sample": {
++            "$ref": "#/components/schemas/PgSample"
++          },
++          "next": {
++            "anyOf": [
++              {
++                "type": "string",
++                "pattern": "^[A-Za-z0-9_-]{1,64}$"
++              },
++              {
++                "type": "null"
++              }
++            ]
++          }
++        }
++      },
++      "PgReply_approve": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": [
++          "status",
++          "source",
++          "snapshot",
++          "observedAt",
++          "state",
++          "actions"
++        ],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "source": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "snapshot": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "observedAt": {
++            "type": "string",
++            "format": "date-time"
++          },
++          "state": {
++            "const": "active"
++          },
++          "actions": {
++            "$ref": "#/components/schemas/PgActions"
++          }
++        }
++      },
++      "PgReply_search": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "hits"],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "hits": {
++            "type": "array",
++            "items": {
++              "type": "object",
++              "additionalProperties": false,
++              "required": ["record", "field", "excerpt", "citation"],
++              "properties": {
++                "record": {
++                  "type": "string"
++                },
++                "field": {
++                  "type": "string"
++                },
++                "excerpt": {
++                  "type": "string"
++                },
++                "citation": {
++                  "type": "string",
++                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
++                }
++              }
++            },
++            "minItems": 1,
++            "maxItems": 3
++          }
++        }
++      },
++      "PgReply_empty": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "hits"],
++        "properties": {
++          "status": {
++            "const": "insufficient_evidence"
++          },
++          "hits": {
++            "type": "array",
++            "maxItems": 0
++          }
++        }
++      },
++      "PgReply_cite": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": [
++          "status",
++          "record",
++          "view",
++          "field",
++          "excerpt",
++          "range",
++          "snapshot",
++          "observedAt"
++        ],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "record": {
++            "type": "string"
++          },
++          "view": {
++            "type": "string"
++          },
++          "field": {
++            "type": "string"
++          },
++          "excerpt": {
++            "type": "string"
++          },
++          "range": {
++            "type": "array",
++            "items": {
++              "type": "integer",
++              "minimum": 0
++            },
++            "minItems": 2,
++            "maxItems": 2,
++            "description": "UTF-8 bytes, zero based, end exclusive"
++          },
++          "snapshot": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "observedAt": {
++            "type": "string",
++            "format": "date-time"
++          }
++        }
++      },
++      "PgReply_count": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": [
++          "status",
++          "value",
++          "operation",
++          "snapshot",
++          "observedAt",
++          "proof"
++        ],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "value": {
++            "type": "integer",
++            "minimum": 0
++          },
++          "operation": {
++            "type": "string"
++          },
++          "snapshot": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "observedAt": {
++            "type": "string",
++            "format": "date-time"
++          },
++          "proof": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          }
++        }
++      },
++      "PgReply_refresh": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "review", "observedAt"],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "review": {
++            "type": "string",
++            "pattern": "^[A-Za-z0-9_-]{1,64}$"
++          },
++          "observedAt": {
++            "type": "string",
++            "format": "date-time"
++          },
++          "changes": {
++            "type": "object",
++            "additionalProperties": false,
++            "required": ["added", "changed", "missing", "unchanged"],
++            "properties": {
++              "added": {
++                "type": "integer",
++                "minimum": 0
++              },
++              "changed": {
++                "type": "integer",
++                "minimum": 0
++              },
++              "missing": {
++                "type": "integer",
++                "minimum": 0
++              },
++              "unchanged": {
++                "type": "integer",
++                "minimum": 0
++              }
++            }
++          }
++        }
++      },
++      "PgReply_status": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "state", "phase", "cleanup", "checkedAt"],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "state": {
++            "type": "string"
++          },
++          "phase": {
++            "type": "string"
++          },
++          "cleanup": {
++            "type": "string"
++          },
++          "checkedAt": {
++            "anyOf": [
++              {
++                "type": "string",
++                "format": "date-time"
++              },
++              {
++                "type": "null"
++              }
++            ]
++          }
++        }
++      },
++      "PgReply_cancel": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "state", "cleanup"],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "state": {
++            "const": "cancelled"
++          },
++          "cleanup": {
++            "const": "confirmed"
++          }
++        }
++      },
++      "PgReply_withdraw": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["status", "state", "cleanup"],
++        "properties": {
++          "status": {
++            "const": "ok"
++          },
++          "state": {
++            "const": "withdrawn"
++          },
++          "cleanup": {
++            "const": "confirmed"
++          }
++        }
+       }
+     }
+--- a/nexus/workspace.css
++++ b/nexus/workspace.css
+@@ -526,2 +526,232 @@
+   margin-top: 16px;
+ }
++
++#pg {
++  --pg-surface: #fff;
++  --pg-line: #dcdbea;
++  --pg-tint: #f2f0ff;
++  --pg-accent: #4d2da6;
++  --pg-alert: #992737;
++  overflow-wrap: anywhere;
++}
++.pg-banner,
++.pg-tools,
++.pg-actions,
++#pg-path,
++#pg-fields {
++  display: flex;
++  gap: 12px;
++  flex-wrap: wrap;
++  align-items: center;
++}
++.pg-banner {
++  background: var(--pg-tint);
++  color: var(--pg-accent);
++  border-radius: 12px;
++  padding: 14px 18px;
++  margin: 20px 0 8px;
++  font-size: 15px;
++}
++.pg-banner strong {
++  margin-right: auto;
++}
++.pg-tools {
++  margin: 14px 0;
++}
++#pg-status,
++#pg-title {
++  flex: 1 1 200px;
++}
++#pg-status,
++#pg p {
++  font-size: 15px;
++}
++#pg #pg-error:not(:empty),
++#pg-decision {
++  color: var(--pg-alert);
++  border-left: 4px solid currentColor;
++  padding: 10px 14px;
++  margin: 16px 0;
++  background: var(--pg-surface);
++}
++#pg-withdraw,
++#pg-retire {
++  color: var(--pg-alert);
++}
++#pg fieldset {
++  border: 0;
++  margin: 0;
++  padding: 0;
++  min-width: 0;
++}
++#pg-work > legend {
++  position: absolute;
++  clip-path: inset(100%);
++  width: 1px;
++  height: 1px;
++  overflow: hidden;
++}
++#pg .pg-card,
++#pg-decision,
++#pg article {
++  background: var(--pg-surface);
++  padding: clamp(16px, 3.5vw, 24px);
++  border-radius: 16px;
++  border: 1px solid var(--pg-line);
++  box-shadow: 0 8px 18px #25155007;
++}
++#pg .pg-actions {
++  margin-top: 12px;
++}
++#pg button {
++  min-width: 0;
++  white-space: normal;
++  max-width: 100%;
++}
++#pg input:not([type="checkbox"]) {
++  flex: 1 1 180px;
++}
++#pg-selection,
++#pg-find {
++  border: 0;
++  border-top: 1px solid var(--pg-line);
++  padding: 18px 0 0;
++  margin: 18px 0 0;
++  box-shadow: none;
++  border-radius: 0;
++}
++#pg-selection p,
++#pg-source p,
++#pg-tested:not(:empty) {
++  margin: 10px 0;
++}
++#pg-path {
++  font-size: 15px;
++  gap: 6px;
++  margin: 0 0 16px;
++}
++#pg-path > * {
++  padding: 6px 10px;
++  border-radius: 8px;
++  background: var(--pg-tint);
++  color: var(--pg-accent);
++  max-width: 100%;
++}
++#pg-fields legend,
++#pg caption {
++  text-align: left;
++  font-weight: 650;
++  margin-bottom: 6px;
++}
++#pg-fields label {
++  display: flex;
++  align-items: center;
++  gap: 10px;
++  font-size: 16px;
++  min-height: 44px;
++}
++#pg-fields input {
++  width: 20px;
++  min-height: 20px;
++  accent-color: #6137ce;
++}
++#pg h2 {
++  font-size: 22px;
++  color: var(--pg-accent);
++}
++#pg details {
++  font-size: 14px;
++}
++#pg summary {
++  cursor: pointer;
++  color: var(--pg-accent);
++  font-weight: 600;
++}
++#pg table {
++  border-collapse: collapse;
++  width: 100%;
++  table-layout: fixed;
++  margin: 8px 0;
++}
++#pg th,
++#pg td {
++  text-align: left;
++  padding: 10px;
++  border-bottom: 1px solid var(--pg-line);
++  white-space: pre-wrap;
++}
++#pg th {
++  background: var(--pg-tint);
++  color: var(--pg-accent);
++}
++#pg article p {
++  margin: 8px 0;
++  white-space: pre-wrap;
++}
++#pg-output:focus-visible,
++#pg-status:focus-visible {
++  outline-offset: 2px;
++}
++@media (max-width: 520px) {
++  #pg .pg-actions > * {
++    flex: 1 1 100%;
++  }
++  #pg table,
++  #pg tbody,
++  #pg tr,
++  #pg td,
++  #pg caption {
++    display: block;
++  }
++  #pg thead {
++    position: absolute;
++    clip-path: inset(100%);
++    width: 1px;
++    height: 1px;
++    overflow: hidden;
++  }
++  #pg td::before {
++    content: attr(data-label);
++    font-size: 14px;
++    display: block;
++    font-weight: bold;
++    color: var(--pg-accent);
++  }
++  #pg tr {
++    margin-top: 10px;
++  }
++  body:has(#pg:not([hidden])) header {
++    flex-wrap: wrap;
++  }
++}
++@media (prefers-color-scheme: dark) {
++  body:has(#pg:not([hidden])) {
++    background: #171726;
++    color: #f6f5ff;
++    --pg-dark: #24243a;
++  }
++  body:has(#pg:not([hidden])) :is(header, form, input, button, select) {
++    background: var(--pg-dark);
++    color: #f5f3ff;
++    border-color: #828299;
++  }
++  body:has(#pg:not([hidden])) :is(p, .overline) {
++    color: #d1cfea;
++  }
++  body:has(#pg:not([hidden])) input::placeholder {
++    color: #c4c2dc;
++  }
++  body:has(#pg:not([hidden])) button.primary {
++    background: #6945d6;
++  }
++  body:has(#pg:not([hidden])) :focus-visible {
++    outline-color: #c4b4ff;
++  }
++  #pg {
++    --pg-surface: #24243a;
++    --pg-line: #565671;
++    --pg-tint: #383251;
++    --pg-accent: #d6caff;
++    --pg-alert: #ffb7bd;
++  }
++}
+--- a/nexus/workspace.html
++++ b/nexus/workspace.html
+@@ -113,4 +113,93 @@
+         </div>
+       </details>
++      <section id="pg" hidden aria-label="PostgreSQL source">
++        <div class="pg-banner">
++          <strong id="pg-profile"></strong>
++          <span>Synthetic records. No database connected.</span>
++        </div>
++        <div class="pg-tools">
++          <p id="pg-status" role="status" aria-atomic="true" tabindex="-1"></p>
++          <button id="pg-cancel" hidden>Cancel operation</button>
++          <button id="pg-withdraw" hidden>Withdraw access</button>
++        </div>
++        <div id="pg-decision" hidden>
++          <strong id="pg-confirm"></strong>
++          <p>
++            Clears this session's records and citations. Source rows stay
++            intact.
++          </p>
++          <div class="pg-actions">
++            <button id="pg-keep">Keep access</button
++            ><button id="pg-retire">Confirm withdrawal</button>
++          </div>
++        </div>
++        <p id="pg-error" role="alert" tabindex="-1"></p>
++        <button id="pg-check" hidden>Check status</button>
++        <button id="pg-add" class="primary">Add PostgreSQL source</button>
++        <fieldset id="pg-work" hidden>
++          <legend>Review source access</legend>
++          <div class="pg-card" id="pg-setup">
++            <label for="pg-name">Source name</label>
++            <div class="pg-actions">
++              <input
++                id="pg-name"
++                autocomplete="off"
++                required
++                maxlength="64"
++                placeholder="Lab notes"
++              />
++              <button id="pg-test">Test PostgreSQL connection</button>
++              <button id="pg-browse" hidden>Browse views</button>
++            </div>
++            <p id="pg-tested"></p>
++            <div id="pg-selection" hidden>
++              <div id="pg-path">
++                <span id="pg-schema"></span><span id="pg-table"></span
++                ><strong id="pg-view"></strong>
++              </div>
++              <fieldset id="pg-fields">
++                <legend>Fields to include</legend>
++              </fieldset>
++              <p>Record identity is required. Keys stay hidden.</p>
++              <p id="pg-limits"></p>
++              <button class="primary" id="pg-preview">Preview records</button>
++            </div>
++          </div>
++          <div id="pg-source" hidden class="pg-card">
++            <div class="pg-actions">
++              <h2 id="pg-title"></h2>
++              <button id="pg-refresh">Check for changes</button>
++            </div>
++            <p id="pg-scope"></p>
++            <details>
++              <summary>Snapshot details</summary>
++              <p id="pg-version"></p>
++            </details>
++            <form id="pg-find" autocomplete="off">
++              <label for="pg-query">Search this source</label>
++              <div class="pg-actions">
++                <input
++                  id="pg-query"
++                  required
++                  maxlength="500"
++                  placeholder="Which note mentions Orchid?"
++                />
++                <button id="pg-search" class="primary">Search</button>
++                <button id="pg-count" type="button">
++                  Count visible records
++                </button>
++              </div>
++            </form>
++          </div>
++          <div id="pg-output" tabindex="-1"></div>
++          <div class="pg-actions">
++            <button id="pg-page" hidden>More sample rows</button>
++            <button id="pg-approve" hidden class="primary">
++              Approve and index for this session
++            </button>
++            <button id="pg-back" hidden>Back to results</button>
++          </div>
++        </fieldset>
++      </section>
+       <form id="find" hidden autocomplete="off">
+         <label for="query">Search approved files</label>
+--- a/nexus/workspace.mjs
++++ b/nexus/workspace.mjs
+@@ -428,5 +428,458 @@
+   }
+ 
++  let disposeRecords;
++  function records(profile) {
++    const get = (id) => byId("pg-" + id);
++    const show = (id, visible) => (get(id).hidden = !visible);
++    const output = get("output"),
++      name = get("name"),
++      notice = get("status"),
++      error = get("error");
++    const heading = document.querySelector("main h1");
++    const text = heading.nextElementSibling;
++    const original = [heading.textContent, text.textContent];
++    let work,
++      choice,
++      columns,
++      review,
++      target,
++      hits,
++      returnTo,
++      terminal = false;
++    function reset() {
++      output.replaceChildren();
++      show("page", false);
++      show("approve", false);
++      show("back", false);
++      review = hits = returnTo = null;
++      error.textContent = "";
++    }
++    function erase() {
++      work?.controller.abort();
++      work = null;
++      reset();
++      get("work").disabled = false;
++      for (const id of [
++        "work",
++        "cancel",
++        "withdraw",
++        "decision",
++        "setup",
++        "selection",
++        "source",
++        "find",
++        "check",
++      ])
++        show(id, false);
++      for (const id of ["name", "query"]) get(id).value = "";
++      for (const id of [
++        "tested",
++        "scope",
++        "version",
++        "fields",
++        "title",
++        "schema",
++        "table",
++        "view",
++        "limits",
++        "confirm",
++      ])
++        get(id).replaceChildren();
++      target = choice = columns = null;
++      notice.textContent = "";
++    }
++    heading.textContent = "PostgreSQL source";
++    text.textContent =
++      "Search locally · No model · Browser session only · 15 minutes";
++    status.textContent = "";
++    byId("find").hidden = true;
++    byId("pg").hidden = false;
++    get("profile").textContent = profile.label;
++    notice.textContent = "Choose a name and review the permitted fields.";
++    get("add").focus();
++    function expired() {
++      erase();
++      byId("pg").hidden = true;
++      heading.textContent = original[0];
++      text.textContent = original[1];
++      get("profile").textContent = "";
++    }
++    function warn(message) {
++      notice.textContent = "";
++      error.textContent = message;
++      error.focus();
++    }
++    function retired(confirmed) {
++      terminal = true;
++      erase();
++      if (confirmed) {
++        notice.textContent = "Access withdrawn. Close the session.";
++        notice.focus();
++      } else {
++        warn("Withdrawal unconfirmed. Check status or close the session.");
++        show("check", true);
++        show("withdraw", true);
++      }
++    }
++    function retry(op, code) {
++      reset();
++      if (terminal || op === "withdraw") return retired(false);
++      if (op === "approve" && ["OFFLINE", "TIMEOUT"].includes(code)) {
++        erase();
++        show("check", true);
++        show("withdraw", true);
++        return warn(
++          "Approval unconfirmed. Check status, withdraw and close before restarting.",
++        );
++      }
++      const errors = {
++        STALE: "Source changed. Check for changes or preview again.",
++        DENIED:
++          "Access denied. Review your permissions or start a new session.",
++        INVALID: "Check the name and use plain keywords.",
++        LIMIT: "Limit reached. Narrow your selection or start a new session.",
++        TIMEOUT: "Time limit reached. Check cleanup before retrying.",
++        OFFLINE: "Workspace offline. Check the local connection and retry.",
++        BUSY: "Workspace busy. Wait for the operation to finish.",
++        CANCELLED: "Operation cancelled. Review the source before retrying.",
++        CLEANUP_UNCONFIRMED:
++          "Cleanup unconfirmed. Close the session and check the reader.",
++      };
++      const correcting = op === "search" && code === "INVALID";
++      if (target && !correcting) show("find", false);
++      if (code === "DENIED") clearChoices();
++      if (code === "CLEANUP_UNCONFIRMED") show("work", false);
++      warn(
++        errors[code] ??
++          "Source unavailable. Check the local reader and try again.",
++      );
++      if (correcting) get("query").focus();
++    }
++    async function send(op, body, done) {
++      const operationId = crypto.randomUUID().replaceAll("-", "");
++      const controller = new AbortController();
++      work?.controller.abort();
++      const job = (work = { controller, operationId });
++      const control = ["cancel", "withdraw", "status"].includes(op);
++      const timeout = setTimeout(() => controller.abort(), 10000);
++      show("cancel", !control);
++      get("work").disabled = true;
++      if (!control) get("cancel").focus();
++      notice.textContent =
++        {
++          approve: "Verifying and indexing…",
++          refresh: "Checking for changes…",
++          preview: "Checking records…",
++          search: "Searching records…",
++        }[op] ?? "Checking access…";
++      error.textContent = "";
++      let data;
++      try {
++        const response = await fetch("/workspace/postgres/v1", {
++          method: "POST",
++          headers: {
++            "Content-Type": "application/json",
++            "X-Workspace-CSRF": csrf,
++          },
++          body: JSON.stringify({
++            op,
++            ...(control ? {} : { operationId }),
++            ...body,
++          }),
++          signal: controller.signal,
++        });
++        data = await response.json();
++        controller.signal.throwIfAborted();
++        if (!response.ok && !data.code) data = { code: "DENIED" };
++      } catch {
++        data = { code: controller.signal.aborted ? "TIMEOUT" : "OFFLINE" };
++      } finally {
++        clearTimeout(timeout);
++      }
++      if (work !== job) return;
++      work = null;
++      get("work").disabled = false;
++      show("cancel", false);
++      if (data.code) return retry(op, data.code);
++      done(data);
++      if (!get("decision").hidden) get("keep").focus();
++    }
++    get("add").onclick = () => {
++      show("add", false);
++      show("work", true);
++      show("setup", true);
++      show("withdraw", true);
++      name.focus();
++    };
++    get("test").onclick = () => {
++      reset();
++      clearChoices();
++      show("browse", false);
++      get("tested").textContent = "";
++      if (!name.value.trim()) {
++        warn("Enter a source name.");
++        name.focus();
++        return;
++      }
++      send("test", {}, (data) => {
++        notice.textContent = "Test passed for the synthetic reader.";
++        get("tested").textContent = "Checked " + data.checkedAt;
++        show("browse", true);
++        get("browse").focus();
++      });
++    };
++    name.oninput = () => {
++      reset();
++      notice.textContent = "Review this source before approval.";
++    };
++    function clearChoices() {
++      show("selection", false);
++      for (const key of ["schema", "table", "view", "limits", "fields"])
++        get(key).replaceChildren();
++      choice = columns = null;
++    }
++    function select(data) {
++      if (!data.choices.length) {
++        notice.textContent =
++          "No permitted views. Check your profile permissions.";
++        return;
++      }
++      choice = data.choices[0];
++      show("selection", true);
++      get("schema").textContent = choice.schema;
++      get("table").textContent = choice.table + " (via approved view)";
++      const view = element("select", "");
++      view.setAttribute("aria-label", "Approved view");
++      view.append(element("option", choice.label));
++      get("view").replaceChildren(view);
++      get("limits").textContent =
++        "Preview reads up to " +
++        data.limits.rows +
++        " records and shows " +
++        data.limits.pageRows +
++        " at a time.";
++      const fields = get("fields");
++      fields.replaceChildren(element("legend", "Fields to include"));
++      for (const { id, label } of choice.columns) {
++        const control = element("input", "");
++        control.type = "checkbox";
++        control.id = "pg-" + id;
++        control.disabled = control.checked = choice.projections.every((p) =>
++          p.includes(id),
++        );
++        control.onchange = () => {
++          reset();
++          notice.textContent = "Fields changed. Preview again.";
++        };
++        const line = element("label", label);
++        line.prepend(control);
++        fields.append(line);
++      }
++      show("preview", data.actions.includes("preview"));
++      notice.textContent = "Review the approved view and choose its fields.";
++      view.focus();
++    }
++    get("browse").onclick = () => {
++      reset();
++      clearChoices();
++      send("discover", {}, select);
++    };
++    function card(title, message) {
++      const article = element("article", "");
++      article.append(element("h3", title), element("p", message));
++      output.append(article);
++      return article;
++    }
++    function sample(data) {
++      review = { ...review, ...data };
++      const article = card(
++        name.value + " · " + choice.label,
++        "Observed " + review.observedAt + " · Session only",
++      );
++      if (data.sample.length) {
++        const table = element("table", "");
++        table.createCaption().textContent = "Sample records";
++        const header = table.createTHead().insertRow();
++        const keys = ["record", ...columns];
++        for (const key of keys) header.append(element("th", key));
++        const rows = table.createTBody();
++        for (const row of data.sample) {
++          const line = rows.insertRow();
++          for (const key of keys) {
++            const cell = line.insertCell();
++            cell.dataset.label = key;
++            cell.textContent = row[key];
++          }
++        }
++        article.append(table);
++      } else article.append(element("p", "No visible rows."));
++      notice.textContent =
++        (review.total === undefined
++          ? "Sample reviewed"
++          : review.total + " visible records") +
++        " · Check the scope before indexing.";
++      show("page", !!review.next);
++      show("approve", review.actions.includes("approve"));
++      get("approve").textContent = "Approve and index for this session";
++      output.focus();
++    }
++    get("preview").onclick = () => {
++      reset();
++      columns = choice.columns.map((c) => c.id).filter((id) => get(id).checked);
++      send(
++        "preview",
++        { name: name.value.trim(), view: choice.view, columns },
++        sample,
++      );
++    };
++    get("page").onclick = () =>
++      send("page", { page: review.next, review: review.review }, sample);
++    get("approve").onclick = () => {
++      const approval = review.review;
++      reset();
++      send("approve", { review: approval }, (data) => {
++        target = { source: data.source, snapshot: data.snapshot };
++        show("setup", false);
++        show("source", true);
++        show("find", true);
++        show("count", data.actions.includes("count"));
++        get("title").textContent = name.value;
++        get("scope").textContent =
++          choice.label +
++          " · " +
++          columns.join(", ") +
++          " · Checked " +
++          data.observedAt;
++        get("version").textContent = data.snapshot;
++        notice.textContent =
++          "Indexed for this session. Search checks the current view.";
++        get("query").focus();
++      });
++    };
++    function matches(data) {
++      hits = data.hits;
++      notice.textContent = hits.length
++        ? "Matching fields · Open a citation to verify the source."
++        : "No matching records. Try other keywords.";
++      for (const hit of hits) {
++        const article = card(hit.record + " · " + hit.field, hit.excerpt);
++        const button = element(
++          "button",
++          "Inspect " + hit.field + " for " + hit.record,
++        );
++        article.append(button);
++        button.onclick = () => {
++          returnTo = button;
++          send("cite", { ...target, citation: hit.citation }, (data) => {
++            for (const item of output.children) item.hidden = true;
++            const detail = card(
++              name.value +
++                " / " +
++                data.view +
++                " / " +
++                data.record +
++                " / " +
++                data.field,
++              data.excerpt,
++            );
++            detail.append(
++              element(
++                "p",
++                "UTF-8 bytes " +
++                  data.range[0] +
++                  " to " +
++                  data.range[1] +
++                  " (end excluded) · Verified " +
++                  data.observedAt,
++              ),
++            );
++            show("back", true);
++            notice.textContent = "Citation verified.";
++            output.focus();
++          });
++        };
++      }
++      output.focus();
++    }
++    get("find").onsubmit = (e) => {
++      e.preventDefault();
++      reset();
++      send("search", { ...target, query: get("query").value }, matches);
++    };
++    get("back").onclick = () => {
++      output.lastElementChild.remove();
++      for (const item of output.children) item.hidden = false;
++      show("back", false);
++      returnTo.focus();
++    };
++    get("count").onclick = () => {
++      reset();
++      send("count", target, (data) => {
++        card(
++          data.value + " visible records",
++          "Complete view · " + data.observedAt,
++        ).append(
++          disclosure(
++            "Calculation evidence",
++            data.operation + " · " + data.snapshot + " · " + data.proof,
++          ),
++        );
++        notice.textContent = "Count verified.";
++        output.focus();
++      });
++    };
++    get("refresh").onclick = () => {
++      reset();
++      show("find", false);
++      send("refresh", target, (data) => {
++        review = data;
++        const c = data.changes;
++        card(
++          "Review changes",
++          c
++            ? c.added +
++                " added · " +
++                c.changed +
++                " changed · " +
++                c.missing +
++                " no longer visible · " +
++                c.unchanged +
++                " unchanged"
++            : "Totals require additional permission.",
++        );
++        notice.textContent =
++          "Checked " + data.observedAt + ". Confirm to replace this snapshot.";
++        get("approve").textContent = "Approve refresh";
++        show("approve", true);
++        output.focus();
++      });
++    };
++    get("cancel").onclick = () => {
++      const operationId = work.operationId;
++      reset();
++      send("cancel", { operationId }, () => retry("cancel", "CANCELLED"));
++    };
++    get("withdraw").onclick = () => {
++      get("confirm").textContent =
++        "Withdraw access to " + (name.value.trim() || profile.label) + "?";
++      show("decision", true);
++      get("keep").focus();
++    };
++    get("keep").onclick = () => {
++      show("decision", false);
++      get("withdraw").focus();
++    };
++    get("retire").onclick = () => {
++      terminal = true;
++      erase();
++      send("withdraw", {}, () => retired(true));
++    };
++    get("check").onclick = () =>
++      send("status", {}, (data) => retired(data.state === "withdrawn"));
++    return expired;
++  }
+   function clear() {
++    disposeRecords?.();
++    disposeRecords = undefined;
+     clearTimeout(expiry);
+     active?.abort();
+@@ -568,4 +1021,8 @@
+       sources.hidden = !session.sources;
+       byId("search").disabled = query.disabled = !sources.hidden;
++      if (session.postgres) {
++        disposeRecords = records(session.postgres);
++        return;
++      }
+       if (session.sources) {
+         status.textContent = "Connected. Preview your sources before indexing.";

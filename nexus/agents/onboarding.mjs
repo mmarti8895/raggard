@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   linkSync,
+  lstatSync,
   mkdtempSync,
   rmSync,
   unlinkSync,
@@ -9,13 +10,14 @@ import {
 import { buildSnapshot, digest, indexedLimits } from "./keywords.mjs";
 import { dirname, join, posix } from "node:path";
 import { parseArgs } from "node:util";
-import { limits, passages } from "../engine.mjs";
+import { limits, passages, validateDocuments } from "../engine.mjs";
 import {
   listGitTree,
   openGitFile,
   validGitPath,
   validLocalPath,
 } from "./git.mjs";
+import { sourceSections } from "./sections.mjs";
 import { catalogBytes, identifier } from "./query.mjs";
 
 const usage =
@@ -83,6 +85,7 @@ function sourceId(path) {
 export function catalogPlan(
   { repository, commit, entries },
   { include, exclude, principal, indexed },
+  allowEmpty = false,
 ) {
   for (const scope of [...include, ...exclude]) {
     if (!entries.some(({ path }) => inside(path, scope)))
@@ -108,7 +111,7 @@ export function catalogPlan(
       sources.push({ id, path });
     }
   }
-  if (!sources.length)
+  if (!sources.length && !allowEmpty)
     throw Error("No eligible files. Check --include and --exclude.");
   const maxFiles = indexed ? indexedLimits.files : limits.documents;
   if (sources.length > maxFiles)
@@ -143,7 +146,15 @@ function createCatalog(output, config, snapshot, secure) {
     try {
       linkSync(file, output);
     } catch (error) {
-      if (snapshot) unlinkSync(output + ".keywords");
+      if (snapshot) {
+        const staged = lstatSync(file + ".keywords", { bigint: true });
+        const target = lstatSync(output + ".keywords", {
+          bigint: true,
+          throwIfNoEntry: false,
+        });
+        if (target && target.ino === staged.ino && target.dev === staged.dev)
+          unlinkSync(output + ".keywords");
+      }
       throw error;
     }
   } finally {
@@ -151,7 +162,7 @@ function createCatalog(output, config, snapshot, secure) {
   }
 }
 
-export function onboard(args, { secure } = {}) {
+export function onboard(args, { secure, signal, coverage = {} } = {}) {
   const opts = options(args);
   const deadline = performance.now() + (opts.indexed ? 60000 : 15000);
   let tree;
@@ -166,6 +177,10 @@ export function onboard(args, { secure } = {}) {
   function load(name, entry) {
     try {
       const text = openGitFile(tree.repository, entry)(deadline);
+      if (opts.indexed && !opts.semantic) {
+        validateDocuments([{ name, text }]);
+        return { text, sections: sourceSections(name, text) };
+      }
       return { text, rows: passages([{ name, text }], 1) };
     } catch {
       throw Error(
@@ -174,18 +189,23 @@ export function onboard(args, { secure } = {}) {
       );
     }
   }
+  function checkpoint() {
+    signal?.throwIfAborted();
+    if (performance.now() >= deadline)
+      throw Error("Validation deadline expired. Narrow --include.");
+  }
   const config = { principal: opts.principal, sources: grants };
   let snapshot;
   if (opts.indexed) {
-    const result = buildSnapshot(tree, grants, opts, load);
+    const result = buildSnapshot(tree, grants, opts, load, checkpoint);
+    if (!opts.semantic) coverage.sections = result.sections;
     snapshot = result.bytes;
     config.keywordIndex = digest(snapshot);
     preview.index = result.summary;
   } else {
     for (const [name, entry] of Object.entries(grants)) load(name, entry);
   }
-  if (performance.now() >= deadline)
-    throw Error("Validation deadline expired. Narrow --include.");
+  checkpoint();
   if (opts.output) {
     try {
       createCatalog(opts.output, config, snapshot, secure);

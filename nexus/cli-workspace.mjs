@@ -118,9 +118,9 @@ export const workspace = {
   name: "workspace",
   title: "Connect a folder or Git project",
   usage:
-    "workspace [--folder PATH] [--repo CHECKOUT] [--retrieval lexical|vector|hybrid] [--model-port PORT]\nChoose at least one source. Requires a private terminal.\nVector and hybrid require prepared embeddings. Set a local port from 1024 to 65535 to offer Qwen in the browser.",
+    "workspace [--folder PATH] [--repo CHECKOUT] [--retrieval lexical|vector|hybrid] [--model-port PORT]\nChoose at least one source. Requires a private terminal.\nVector and hybrid require prepared embeddings. Set a local port from 1024 to 65535 to offer Qwen in the browser.\nraggard workspace --postgres-profile ALIAS\nUse one approved PostgreSQL profile alone. Live profiles are unavailable in this evaluation.",
   options: Object.fromEntries(
-    Object.keys(prompts).map((key) => [key, "string"]),
+    [...Object.keys(prompts), "postgres-profile"].map((key) => [key, "string"]),
   ),
   async guide(io) {
     const args = [];
@@ -136,6 +136,17 @@ export const workspace = {
   ) {
     if (!io.interactive)
       invalid("Workspace pairing requires a private terminal.");
+    if (Object.hasOwn(values, "postgres-profile")) {
+      if (
+        Object.keys(values).length !== 1 ||
+        !/^[a-z][a-z0-9-]{0,31}$/.test(values["postgres-profile"])
+      )
+        invalid("Supply one approved PostgreSQL profile alias alone.");
+      throw new CliError(
+        4,
+        "PostgreSQL profile unavailable. Check approved prerequisites.",
+      );
+    }
     const { retrieval = "lexical", "model-port": generatorPort } = values;
     if (!["lexical", "vector", "hybrid"].includes(retrieval))
       invalid("Choose lexical, vector or hybrid retrieval.");

@@ -40,6 +40,12 @@ test("serves only the client to the loopback origin", async (t) => {
     (await fetch(base + "/app.css")).headers.get("content-type"),
     /css/,
   );
+  assert.equal((await fetch(base + "/collection.mjs")).status, 200);
+  assert.equal(
+    (await fetch(base + "/collection.mjs", { method: "POST" })).status,
+    404,
+  );
+  assert.equal((await fetch(base + "/collection.mjs?folder=x")).status, 404);
   for (const path of [
     "/server.mjs",
     "/../README.md",

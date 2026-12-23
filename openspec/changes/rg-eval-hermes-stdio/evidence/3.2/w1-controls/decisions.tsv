@@ -1,0 +1,7 @@
+ts	phase	decision	why	evidence	result
+2026-12-21T20:16-05:00	E	Resume W1 only	Approved bytes match across the archive move	../w1-rules/inputs.sha256	109 matched
+2026-12-21T20:17-05:00	D	Separate all control outcomes	Twelve simulated faults shared one result	../w1-rules/verification.md	ambiguity reproduced
+2026-12-21T20:18-05:00	D	Validate a fixed vector and gate export on every pass	Retain simultaneous observations without exposing raw data	commands.md	11 new tests passed
+2026-12-21T20:20-05:00	Review	Keep the baseline check and use direct dispatch once	Independent review cleared inventory only	verification.md	cleared
+2026-12-21T20:20-05:00	W1	Withhold export and dispose	Two controls rejected	observations.json	blocked
+2026-12-21T20:21-05:00	Verification	Keep both tasks open	Offline replay confirms the result but cannot grant access	verification.md	partial

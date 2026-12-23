@@ -12,6 +12,8 @@ Raggard helps you and your AI assistant **find answers in approved files and che
 
 To check a real citation without a model, run `npm --prefix nexus run parity -- --evidence-agents` after [preparing the test tools](nexus/README.md#check-an-indexed-passage). It creates a disposable Git checkout and independently approves the fixture for two test audiences. Look for `docs/guide-20.md:2 [11,25) Orchid blooms.` The command checks your operating system's launchers, HTTP, Python and MCP. It skips the browser.
 
+To [inspect and refresh a catalog](nexus/README.md#inspect-and-refresh-an-agent-catalog), use `sources --catalog FILE` with your launcher. In a paired source session, **Review files** shows the proposed changes alongside the number of searchable files. Browser and agent access are independent.
+
 If a catalog is unavailable, run `query --help` with your launcher. Check the original approved path and its `.keywords` file before retrying. Cancel the catalog prompt if the commit or selection differs. See [repair and permissions](nexus/README.md#repair-a-search).
 
 For the full comparison use `npm --prefix nexus run parity` with the locked Chromium shell. In the [keyboard walkthrough](nexus/README.md#open-the-citation-with-the-keyboard), search for `orchid`, press Tab twice and Enter, then compare the checked line to the original.
@@ -41,6 +43,7 @@ The demo uses sample files, Potion for search by meaning, offline Qwen2.5 0.5B f
 
 | If you want to… | How Raggard helps |
 | --- | --- |
+| Search nested notes as one source | Run `./raggard open` (Windows `.\raggard.cmd open`). Choose **Add source**, then [Folder](nexus/README.md#add-a-folder-in-the-local-tab). Review and index a one-time copy of the selected Markdown and text files. Reload clears it. Connected folders and agent permissions are separate. |
 | Find a command, phrase or identifier | [Search by keyword or exact text](#find-definitions-and-exact-phrases). This works offline without an AI model. |
 | Find a concept when the wording differs | [Search by meaning](#search-by-meaning) with a local model. Hybrid search combines meaning and keyword matches. |
 | Understand a codebase | [Navigate JavaScript and Python](nexus/README.md#navigate-code) to find definitions, direct calls and other uses of a name in approved Git files. |
@@ -141,6 +144,27 @@ A **catalog** is a list of files a client may read. The example uses [a small ca
 | Integration check | Creates temporary files and compares the answers from MCP, HTTP and Python. It stops its servers when finished. | `npm --prefix nexus run parity` with Git and Python 3.10+ installed. |
 
 For Python coverage and browser tests, follow the [Nexus verification steps](nexus/README.md#verify) to install the coverage tool and the Chromium build expected by Playwright.
+
+### Check PostgreSQL workspace availability
+
+Run `.\raggard.cmd workspace --help` or `./raggard workspace --help`. The optional `workspace --postgres-profile ALIAS` accepts one approved alias in a private terminal. Never enter a password or connection string. This evaluation has no live profiles. A valid alias exits 4 before pairing or database access. Invalid arguments, mixed source modes and redirected input exit 2.
+
+To try the browser journey from the repository root with the existing Nexus test tools and Chromium, run the synthetic demonstration. It opens a temporary paired loopback workspace, drives the interface and closes it. The optional screenshot directory lets you inspect the steps afterwards.
+
+```powershell
+$env:PG_SHOTS = Join-Path $env:TEMP ("raggard-pg-" + [guid]::NewGuid())
+try {
+  node nexus/tests/postgres-browser.mjs
+  $env:PG_SHOTS
+} finally {
+  Remove-Item Env:PG_SHOTS
+}
+npm.cmd --offline --prefix nexus run parity
+```
+
+The test names the source **Lab notes**, checks the available profile, chooses an approved view and reviews its sample before indexing. Ask **Which note mentions Orchid?** to find Record B and inspect the original Note field at UTF-8 bytes 7 through 13. The separately authorized count is three. When records change, review the differences and approve the refresh. Cancel a pending refresh and retry manually, or withdraw to clear the session and stop further reads.
+
+Only the test harness supplies the synthetic reader and permission checks. The sample, search results and citations belong to one paired session. There is no persistent database catalog, live connection or agent grant. The parity check compares a separate file catalog before approval, during use and after withdrawal.
 
 ### Search a folder or a whole Git checkout
 

@@ -1,0 +1,12 @@
+ts	phase	decision	why	evidence	result
+2026-12-22	1.1	Validate a complete tree before filtering	A late marker invalidates the selection	../interfaces.md	Review metadata first
+2026-12-22	1.2	Propagate unexpected inspection faults	Do not silently omit a valid child	nexus/tests/collection.test.mjs	Injected decoder failure rejected
+2026-12-22	1.3	Check disabled and combined budgets	A disabled folder could otherwise never become usable	nexus/collection.mjs	1001 passages rejected
+2026-12-22	2.1	Only GET collection.mjs	Keep existing browser security policy	nexus/tests/server.test.mjs	Exact path succeeds and writes fail
+2026-12-22	2.2	Reject expired and superseded operations	One confirmation publishes one complete group	nexus/tests/dom.test.mjs	No duplicate or late result
+2026-12-22	2.3	Bind hit to group and path	Repeated text and basenames recur	citation.png	Both original ranges verified
+2026-12-22	3.1	Cache counts by exact path within review	A matching digest alone conveys no access	refresh.png	One reused and two indexed
+2026-12-22	3.2	Guard delayed file picker events	Detached picker initiated one read	nexus/tests/dom.test.mjs	Zero reads after removal
+2026-12-22	3.3	Separate chooser cancel from dialog cancel	Reviewer found blank dialog	results.md	Real Chromium cancel and retry
+2026-12-22	4.1	Wait for loadend dispatch to finish	Observed two overlapping reader lifetimes	nexus/tests/collection-browser.mjs	Peak one at capacity
+2026-12-22	4.1	Wrap composer controls at narrow widths	200 percent review clipped Send	zoom-after.png	Double-scale replay passed

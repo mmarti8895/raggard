@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { digest } from "../agents/keywords.mjs";
-import { indexFile, searchFiles } from "../agents/sections.mjs";
+import { indexFile, searchFiles, sourceSections } from "../agents/sections.mjs";
 
 function file(id, text, kind = "git") {
   return {
@@ -207,4 +207,25 @@ test("approved sections rank vector-only or combined evidence without crossing f
   files[1].sections[0].model = "old";
   assert.throws(() => find("hybrid"), /incompatible/i);
   assert.throws(() => find("other"), /retrieval/i);
+});
+
+test("indexed sections prefer heading starts and retain absolute positions", () => {
+  const inline = "Body. ## Inline\n    ## Indented\n  ## Heading\nBody.";
+  assert.deepEqual(
+    Array.from(sourceSections("notes", inline), (p) => p.length),
+    [3, 2],
+  );
+  const intro = "à😀.\r\n".repeat(330);
+  const text = intro + "## Overview\r\n" + "same.\n".repeat(333) + "Last.";
+  const parts = Array.from(sourceSections("manual", text));
+  assert.deepEqual(
+    parts.map((p) => p.length),
+    [330, 333, 2],
+  );
+  assert.equal(parts[1][0].start, intro.length);
+  assert.equal(parts[2].at(-1).start, text.indexOf("Last."));
+  assert.deepEqual(
+    parts.flat().map((r) => text.slice(r.start, r.start + r.text.length)),
+    text.trim().split(/\r?\n/),
+  );
 });

@@ -329,3 +329,13 @@ test("missing, ambiguous or excessive input is rejected", () => {
     reject(data, "go");
   for (const q of [null, " ", "x".repeat(501), "???"]) reject(docs, q);
 });
+test("the folder admission count matches actual selected child passages", async () => {
+  const { selectionSize, passages } = await import("../engine.mjs");
+  const docs = ["north/a", "south/a"].map((name) => ({
+    name,
+    text: "Orchid. Orchid.",
+    enabled: true,
+  }));
+  assert.equal(selectionSize(docs), 4);
+  assert.equal(passages(docs, 2).length, 4);
+});

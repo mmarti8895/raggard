@@ -171,7 +171,7 @@ async function guideCatalog(io) {
   return args;
 }
 
-function describeCatalog(data) {
+function describeCatalog(data, coverage) {
   const { commit, sources, skipped, index } = data;
   const lines = ["Commit " + commit, "Eligible files " + sources.length];
   for (const { id, path } of sources) lines.push(id + "  " + safe(path));
@@ -189,6 +189,13 @@ function describeCatalog(data) {
         index.reused +
         ", removed " +
         index.removed,
+    );
+  if (coverage.sections !== undefined)
+    lines.push(
+      "Complete coverage. " +
+        coverage.sections +
+        (coverage.sections === 1 ? " section" : " sections") +
+        " indexed in newly built files, 0 failed.",
     );
   return lines.join("\n");
 }
@@ -212,9 +219,9 @@ function destination(path, validLocalPath) {
   return output;
 }
 
-function prepare(onboard, args, secure) {
+function prepare(onboard, args, secure, coverage) {
   try {
-    return onboard(args, { secure });
+    return onboard(args, { secure, coverage });
   } catch (e) {
     if (e.message.startsWith("Local model unavailable"))
       throw new CliError(
@@ -225,6 +232,14 @@ function prepare(onboard, args, secure) {
       throw new CliError(
         4,
         "Publication failed. Choose a writable private directory supporting hard links.",
+      );
+    if (/^(Index|Keyword index) exceeds /.test(e.message))
+      invalid(
+        "Coverage incomplete. Keep the index within 128,000 passages and 16 MiB. Narrow --include.",
+      );
+    if (e.message.startsWith("Unreadable or invalid Git text"))
+      invalid(
+        "Coverage incomplete. Check UTF-8 text and the limit of 100,000 UTF-16 units per file. For more than 1,000 passages use --indexed without --semantic, or narrow the selection with --exclude.",
       );
     if (e.message.startsWith("Git discovery failed"))
       throw new CliError(
@@ -241,7 +256,7 @@ export const catalog = {
   name: "catalog",
   title: "Prepare a Git catalog for an assistant",
   usage:
-    "catalog --repo PATH --include PATH ... [--exclude PATH ...] [--indexed [--semantic] [--reuse FILE]] [--commit FULL_ID [--output NEW_FILE]] [--json]\nPreview reads selected files. Save only to a new file in a private directory. Previous catalogs remain active.",
+    "catalog --repo PATH --include PATH ... [--exclude PATH ...] [--indexed [--semantic] [--reuse FILE]] [--commit FULL_ID [--output NEW_FILE]] [--json]\nPreview reads selected files. Save only to a new file in a private directory. Previous catalogs remain active.\nUse --indexed for lexical sections up to 128,000 passages across the catalog. Search long files with query --repository.",
   options: {
     repo: "value",
     include: "multi",
@@ -276,10 +291,11 @@ export const catalog = {
       io.print(
         "Preview reads the selected Git files. Previous catalogs remain active.",
       );
+    const coverage = {};
     let path = output;
     if (path === undefined) {
-      const data = prepare(onboard, args);
-      const text = describeCatalog(data);
+      const data = prepare(onboard, args, undefined, coverage);
+      const text = describeCatalog(data, coverage);
       if (!io.interactive) return { data, text };
       io.print(text);
       if (
@@ -297,10 +313,36 @@ export const catalog = {
       if (!selection.commit) args.push("--commit=" + data.commit);
     }
     args.push("--output=" + destination(path, validLocalPath));
-    const data = prepare(onboard, args, secure);
+    const data = prepare(onboard, args, secure, coverage);
     return {
       data,
-      text: "Saved. Previous catalogs remain active.\n" + describeCatalog(data),
+      text:
+        "Saved. Previous catalogs remain active.\n" +
+        describeCatalog(data, coverage),
     };
+  },
+};
+
+export const sources = {
+  name: "sources",
+  title: "Review access to a local catalog",
+  usage:
+    "sources --catalog FILE [--include PATH ... [--exclude PATH ...] [--commit FULL_ID] | --withdraw-to NEW_SIBLING_DIR [--confirm REVIEW]] [--json]\nInspect read-only sources or compare a literal selection without saving. Verification reads approved data. Git pins exclude uncommitted edits.\nWithdraw only a private agent grant. Retained files can restore access. Review before confirming.",
+  options: {
+    catalog: "value",
+    json: "flag",
+    include: "multi",
+    exclude: "multi",
+    commit: "value",
+    "withdraw-to": "value",
+    confirm: "value",
+  },
+  guide: async (io) => [
+    "--catalog=" + (await io.ask("Approved local catalog")),
+  ],
+  async run({ values, io }) {
+    if (!values.catalog) invalid("Select a catalog with --catalog.");
+    const { manage } = await import("./cli-sources.mjs");
+    return manage(values, io);
   },
 };

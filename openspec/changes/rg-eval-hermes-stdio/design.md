@@ -14,7 +14,7 @@
 
 ## Goals / Non-Goals
 
-Make setup inspectable and reversible. Demonstrate a genuine tool result that a person can verify in Nexus. Keep the SDK example usable outside Hermes. Exclude installers, live profile management, hosted prompts, new listeners, ranking changes, provider-specific code, automatic retrieval or refresh, new persistence and production acceptance.
+Make setup inspectable and reversible. Demonstrate a genuine tool result that a person can verify in Nexus. Keep the SDK example usable outside Hermes. Exclude installers, live profile management, hosted prompts, new listeners except the T-only provision below, ranking changes, provider-specific code, automatic retrieval or refresh, new persistence and production acceptance.
 
 ## Decisions
 
@@ -23,6 +23,16 @@ Make setup inspectable and reversible. Demonstrate a genuine tool result that a 
 3. **Separate the three proofs.** A small external Python SDK example uses an already approved interpreter outside the Raggard runtime. Exercise the SDK bundled with or actually used by the tested client where independently invocable. Trace discovery in the disposable Hermes session, then require an observed tool call and returned evidence from a real turn. An SDK pass cannot substitute for either Hermes result. Keep separate Windows and Linux rows and identify WSL explicitly.
 4. **Authorize before launch or transfer.** Use a fresh synthetic, read-only grant for one project, operator, purpose and bounded run. Check the commit, all 21 paths, index and destination before any client receives data. The operator must separately permit an isolated disposable Hermes profile. Require an already available, approved local model and zero paid usage for the turn. Disable fallback, external telemetry, background jobs, unrelated tools and memory export. Isolate the working directory, host home and inherited credentials. Permit only reviewed executables and required paths. If containment or destination cannot be verified, stop that stage. Never use the ordinary profile, even for discovery. Treat retrieved text as untrusted and forbid follow-on actions.
 5. **Cancel at the client boundary.** The server awaits each request and has no cancellation acknowledgment. Bound the wait, invalidate the in-flight result, close stdin and observe exit. Terminate only the owned child after the cleanup deadline. Never deliver a late answer. Keep 16 KiB input frames, 500 question units, 4 s engine deadline, existing index limits and no semantic opt-in. The [test plan](verification.md) sets additional outer bounds.
+
+### Task 3.2 only. Disposable local inference
+
+FR-08/09 and SCN-07. P stays offline. T may use one separately approved external inference process inside each disposable boundary, one host at a time. This exception permits a single fixed guest IPv4 loopback listener only. Raggard remains provider-independent and MCP remains stdio. No bridge, host listener, external network, clipboard, GPU sharing, ordinary home or credential access. No application dependency or implicit permission to install or download.
+
+Require separately reviewed stages. First prove containment with a synthetic non-model listener and deny controls. Before staging verify supplier, version, license, package digest, attestation where available, native dependencies and model/template provenance. Require explicit permission for acquisition, ephemeral staging, local listener and model load. Disable warmup, caches across attempts, side tools, proxy, automatic downloads, fallback and retries. Only authorized metadata reads before separate conversation approval of the observed runtime, served ID, exact destination, isolation and budget. Check effective context against the installed client floor. Fail closed on unknowns.
+
+On Windows preserve the disconnected Sandbox with read-only staged inputs and a bounded untrusted report. On WSL use only private loopback in an isolated network namespace. Prove client destination and server ownership, no external routes and no network rights for the MCP child or Git. Keep other P controls, including capability drop and filesystem isolation. Require negative controls for other destinations and roles before sending data. Stop if constraints cannot be enforced.
+
+Retain T and all existing deadlines. Revoke disposable grants separately, terminate only owned trees, verify removal and empty fresh discovery, listener closure, destruction of model state and disposal of the boundary on every exit. Report incomplete teardown immediately. Revert to P-only behavior by omitting this test provision. No live authority carries forward.
 
 ## Risks / Trade-offs
 

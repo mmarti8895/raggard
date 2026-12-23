@@ -4,7 +4,9 @@ import { once } from "node:events";
 import { join } from "node:path";
 import { unlinkSync, writeFileSync } from "node:fs";
 import { sourceFixture } from "./source-fixture.mjs";
+import { sourceGrant } from "../agents/sources.mjs";
 import { createWorkspace, lookup } from "../connected.mjs";
+import schema from "../workspace-openapi.json" with { type: "json" };
 
 async function session(t, options) {
   const fixture = sourceFixture();
@@ -47,8 +49,113 @@ async function session(t, options) {
     } = await post("search", { query });
     return hit;
   }
-  return { ...fixture, post, build, find, origin };
+  return { ...fixture, post, build, find, origin, headers };
 }
+
+test("paired source review compares equal-size edits before pruning without changing legacy progress", async (t) => {
+  const { post, put, folder, build, find } = await session(t);
+  const review = () => post("progress", { review: 1 });
+  const idle = await post("progress");
+  assert.deepEqual(await review(), {
+    review: 1,
+    state: idle,
+    searchable: 0,
+    changes: null,
+  });
+  const before = await build();
+  const prior = await find("deletebefore");
+  put("a.md", "Replaced note.");
+  put("new.md", "Added.");
+  unlinkSync(join(folder, "b.md"));
+  const preview = await post("preview");
+  const rows = preview.files.map(({ path }) =>
+    path === "a.md" ? "changed" : path === "new.md" ? "added" : "unchanged",
+  );
+  const edit = (state) => state.files.find((f) => f.path === "a.md").bytes;
+  assert.equal(edit(before), edit(preview));
+  assert.equal(
+    preview.files.filter((f) => f.path.endsWith("README.md")).length,
+    3,
+  );
+  const result = await review();
+  assert.deepEqual(result, {
+    review: 1,
+    state: preview,
+    searchable: 154,
+    changes: { rows, removed: 1 },
+  });
+  assert.deepEqual(await post("progress"), preview);
+  assert.doesNotMatch(
+    JSON.stringify(result),
+    /b\.md|private\.md|synthetic-example|sha256|hidden\.md/,
+  );
+  await post("citation", { id: prior.id }, 409);
+  assert.equal(await find("original"), undefined);
+  assert.equal(await find("replaced"), undefined);
+  const { revision } = preview;
+  const partial = await post("batch", { revision });
+  assert.deepEqual(await review(), { ...result, state: partial });
+  const published = await post("batch", { revision });
+  assert.equal(published.reused, 154);
+  assert.deepEqual(await review(), {
+    review: 1,
+    state: published,
+    searchable: 156,
+    changes: null,
+  });
+});
+
+test("paired source review rejects unapproved fields, credentials and expired sessions", async (t) => {
+  let time = 0;
+  const { post, headers } = await session(t, { now: () => time });
+  const denial = { error: "Request refused." };
+  for (const request of [
+    { review: 0 },
+    { review: "1" },
+    { review: 1, path: "outside" },
+    { review: 1, revision: "unknown" },
+  ])
+    assert.deepEqual(await post("progress", request, 400), denial);
+  const request = { review: 1 };
+  for (const key of ["cookie", "x-workspace-csrf", "origin", "authorization"]) {
+    const original = headers[key];
+    headers[key] = "invalid";
+    assert.deepEqual(await post("progress", request, 403), denial);
+    if (original) headers[key] = original;
+    else delete headers[key];
+  }
+  time = 900000;
+  assert.deepEqual(await post("progress", request, 403), denial);
+});
+
+test("workspace OpenAPI distinguishes closed progress requests and their corresponding responses", () => {
+  const progress = schema.paths["/workspace/progress"].post;
+  assert.deepEqual(
+    progress.requestBody.content["application/json"].schema.oneOf,
+    [
+      { type: "object", additionalProperties: false },
+      {
+        type: "object",
+        additionalProperties: false,
+        required: ["review"],
+        properties: { review: { const: 1 } },
+      },
+    ],
+  );
+  const reference = (name) => ({ $ref: "#/components/schemas/" + name });
+  assert.deepEqual(
+    progress.responses[200].content["application/json"].schema.oneOf,
+    [reference("SourceState"), reference("SourceReview")],
+  );
+  const { SourceState, SourceReview } = schema.components.schemas;
+  assert.equal(SourceState.additionalProperties, false);
+  assert.equal(SourceReview.additionalProperties, false);
+  assert.deepEqual(SourceReview.properties.state, reference("SourceState"));
+  assert.deepEqual(
+    SourceReview.properties.changes.oneOf[1].properties.rows.items.enum,
+    ["added", "changed", "unchanged"],
+  );
+});
 
 test("confirm all Git and folder batches and inspect the final Git file", async (t) => {
   const { post, find, roots } = await session(t);
@@ -113,6 +220,14 @@ test("later batch drift blocks publication, retry resolves the original line and
   const state = await post("progress");
   assert.equal(state.active, "");
   assert.ok(state.failed);
+  await post("batch", { revision }, 409);
+  const failed = await post("progress", { review: 1 });
+  assert.deepEqual(failed.state, state);
+  assert.equal(failed.searchable, 0);
+  assert.deepEqual(failed.changes, {
+    rows: Array(156).fill("added"),
+    removed: 0,
+  });
   await build();
   const hit = await find("folderlast");
   const row = await post("citation", { id: hit.id });
@@ -190,6 +305,10 @@ test("empty scans and an oversized index cannot be published", async (t) => {
     },
   });
   await post("preview");
+  assert.deepEqual((await post("progress", { review: 1 })).changes, {
+    rows: [],
+    removed: 0,
+  });
   await post("batch", { revision: "test" }, 409);
   files = [file];
   await post("preview");
@@ -224,6 +343,138 @@ test("cancel or withdraw preempts a running batch and no late result can publish
     await pending;
     assert.equal((await post("progress")).active, "");
   }
+});
+
+function syntheticGrant(t) {
+  const f = sourceFixture();
+  t.after(f.cleanup);
+  const config = { roots: f.roots };
+  return { ...f, grant: sourceGrant(f.path, JSON.stringify(config), config) };
+}
+function snapshot() {
+  return {
+    roots: [{ name: "Test" }],
+    revision: "same",
+    files: [
+      {
+        id: "one",
+        root: 0,
+        kind: "git",
+        path: "one.md",
+        bytes: 4,
+        sha256: "test",
+      },
+    ],
+  };
+}
+const sections = () => ({ sections: new Map([["one", ["test"]]]) });
+
+test("stale batch success and failure cannot replace an identical retry", async (t) => {
+  const { grant } = syntheticGrant(t);
+  for (const outcome of ["success", "failure"]) {
+    const held = Promise.withResolvers();
+    const { revision } = await grant.preview(snapshot);
+    const late = grant.batch(revision, () => held.promise);
+    grant.cancel();
+    await assert.rejects(grant.batch(revision, sections), /Preview again/);
+    await grant.preview(snapshot);
+    const retry = grant.progress(true);
+    if (outcome === "success") held.resolve(sections());
+    else held.reject(Error("old worker detail"));
+    await assert.rejects(late, /Preview again/);
+    assert.deepEqual(grant.progress(true), retry);
+    const state = await grant.batch(revision, sections);
+    assert.equal(state.reused, outcome === "success" ? 0 : 1);
+    assert.equal(grant.progress(true).changes, null);
+  }
+});
+
+test("stale preview and search results cannot survive withdrawal, reset or a revoked grant", async (t) => {
+  const { grant, path } = syntheticGrant(t);
+  for (const action of ["withdraw", "reset", "revoke"]) {
+    const { revision } = await grant.preview(snapshot);
+    await grant.batch(revision, sections);
+    const held = Promise.withResolvers();
+    const search = grant.search("test", async () => {
+      await held.promise;
+      return [{ source_id: "one" }];
+    });
+    const preview = grant.preview(() => held.promise);
+    if (action === "withdraw") grant.withdraw("one");
+    else if (action === "reset") grant.reset();
+    else unlinkSync(path);
+    const stable = grant.progress(true);
+    held.resolve(snapshot());
+    await Promise.all([
+      assert.rejects(preview, /Preview again/),
+      assert.rejects(search, /Preview again/),
+    ]);
+    assert.deepEqual(grant.progress(true), stable);
+  }
+});
+
+test("expired workers cannot install sections even transiently", async (t) => {
+  let time = 0;
+  let closed = 0;
+  const held = Promise.withResolvers();
+  const started = Promise.withResolvers();
+  const scan = snapshot();
+  const { post } = await session(t, {
+    onClose: () => closed++,
+    now: () => time,
+    run({ build }) {
+      if (!build) return scan;
+      started.resolve();
+      return held.promise;
+    },
+  });
+  const { revision } = await post("preview");
+  const pending = post("batch", { revision }, 403);
+  await started.promise;
+  time = 900000;
+  held.resolve(sections());
+  await pending;
+  assert.ok(!Object.hasOwn(scan.files[0], "sections"));
+  await post("progress", { review: 1 }, 403);
+  assert.equal(closed, 1);
+});
+
+test("a session that expires between publication and disclosure withholds the review", async (t) => {
+  let elapsed;
+  const { post } = await session(t, {
+    now: () => (elapsed === undefined ? 0 : elapsed++),
+    run() {
+      // Only one valid tick remains after the scan.
+      elapsed = 899999;
+      return snapshot();
+    },
+  });
+  assert.deepEqual(await post("preview", {}, 403), {
+    error: "Request refused.",
+  });
+  await post("progress", { review: 1 }, 403);
+});
+
+test("expiry after source verification still blocks a pending disclosure", async (t) => {
+  let tick;
+  const { post, build } = await session(t, {
+    generatorPort: "18181",
+    now: () => (tick === undefined ? 0 : tick++),
+    async run(data, signal) {
+      const value = await lookup(data, signal);
+      if (data.query) tick = 899999;
+      return value;
+    },
+  });
+  await post("model", { model, version: 1 });
+  const { files } = await build();
+  const id = files.find((f) => f.path === "a.md").id;
+  const result = await post(
+    "chat/preview",
+    { question: "Original", version: 1, files: [id] },
+    403,
+  );
+  assert.deepEqual(result, { error: "Request refused." });
 });
 
 test("a withdrawn catalog withholds even a finished preview", async (t) => {
@@ -300,6 +551,22 @@ async function chat(t, respond = async () => mockCompletion()) {
     post("chat/preview", { question, version: 1, files: [file(path)] }, status);
   return { ...fixture, requests, preview, file };
 }
+test("cancel invalidates prior citations, chat drafts and remembered context", async (t) => {
+  const { post, find, preview } = await chat(t);
+  const { turn } = await preview();
+  const result = await post("chat/ask", { turn });
+  const hit = await find("original");
+  await post("cancel");
+  await post("citation", { id: hit.id }, 409);
+  await post("chat/citation", { turn, id: result.citations[0] }, 409);
+  const draft = await preview("note");
+  assert.equal(
+    JSON.parse(draft.request).some((m) => m.role === "assistant"),
+    false,
+  );
+  await post("cancel");
+  await post("chat/ask", { turn: draft.turn }, 409);
+});
 test("preview, ask and follow up in one session with a checked citation", async (t) => {
   const { post, preview, requests } = await chat(t);
   const plan = await preview();

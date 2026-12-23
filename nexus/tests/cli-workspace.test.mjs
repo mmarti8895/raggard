@@ -452,3 +452,37 @@ test("an interrupt at bind time prevents pairing and releases the grant", async 
   assert.deepEqual(readdirSync(ctx.temp), []);
   assert.doesNotMatch(ctx.output.join(" "), /pairing code/);
 });
+
+test("exclusive PostgreSQL aliases require a real approved profile before pairing", async (t) => {
+  const { io, output, temp } = launchContext(t);
+  const args = ["workspace", "--postgres-profile", "lab-export"];
+  assert.equal(await main([workspace], args, io), 4);
+  assert.deepEqual(output, [
+    "PostgreSQL profile unavailable. Check approved prerequisites.",
+  ]);
+  for (const values of [
+    [...args, "--folder", temp],
+    [...args, "--repo", temp],
+    [...args, "--model-port", "3000"],
+    [...args, "--retrieval", "lexical"],
+    [...args, "--json"],
+    [...args, "--postgres-profile", "lab-export"],
+    ["workspace", "--postgres-profile", "secret://untrusted"],
+    ["workspace", "--postgres-profile="],
+  ])
+    assert.equal(await main([workspace], values, io), 2);
+  assert.equal(await main([workspace], args, { ...io, interactive: false }), 2);
+  assert.equal(await main([workspace], ["workspace", "--help"], io), 0);
+  assert.match(output.at(-1), /^raggard workspace --postgres-profile ALIAS$/m);
+  assert.doesNotMatch(output.join(" "), /secret|pairing code/);
+  const secure = t.mock.fn();
+  await assert.rejects(
+    workspace.run(
+      { io, values: { "postgres-profile": "lab-export" } },
+      { temp, secure },
+    ),
+    { code: 4 },
+  );
+  assert.equal(secure.mock.callCount(), 0);
+  assert.deepEqual(readdirSync(temp), []);
+});

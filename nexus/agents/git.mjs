@@ -57,7 +57,7 @@ export function validLocalPath(path) {
   );
 }
 
-function fullId(id) {
+export function fullId(id) {
   return typeof id === "string" && /^[a-f0-9]{40}(?:[a-f0-9]{24})?$/i.test(id);
 }
 
@@ -95,6 +95,23 @@ function treeEntry(record, idLength) {
   };
 }
 
+function resolvePin(gitDir, commit, deadline) {
+  const revision = runGit(
+    gitDir,
+    deadline,
+    ["cat-file", "--batch-check"],
+    (commit ?? "HEAD") + "\n",
+  ).toString("utf8");
+  const pin = /^([a-f0-9]+) commit \d+\n$/.exec(revision)?.[1];
+  if (!fullId(pin) || (commit !== undefined && pin !== commit.toLowerCase()))
+    throw Error("Expected an available Git commit.");
+  return pin;
+}
+
+export function currentHead(repository, deadline) {
+  return resolvePin(checkout(repository), undefined, deadline);
+}
+
 export function listGitTree(repository, commit, includes, deadline) {
   if (
     !validLocalPath(repository) ||
@@ -108,15 +125,7 @@ export function listGitTree(repository, commit, includes, deadline) {
   const paths = includes.length === 1 && includes[0] === "." ? [] : includes;
   if (!paths.every(validGitPath)) throw Error("Invalid Git path.");
   const gitDir = checkout(resolve(repository));
-  const revision = runGit(
-    gitDir,
-    deadline,
-    ["cat-file", "--batch-check"],
-    (commit ?? "HEAD") + "\n",
-  ).toString("utf8");
-  const pin = /^([a-f0-9]+) commit \d+\n$/.exec(revision)?.[1];
-  if (!fullId(pin) || (commit !== undefined && pin !== commit.toLowerCase()))
-    throw Error("Expected an available Git commit.");
+  const pin = resolvePin(gitDir, commit, deadline);
   const bytes = runGit(gitDir, deadline, [
     "ls-tree",
     "-rz",
@@ -137,7 +146,7 @@ export function listGitTree(repository, commit, includes, deadline) {
   };
 }
 
-function validateEntry(entry) {
+export function validateEntry(entry) {
   const { repository, commit, path } = entry;
   if (
     Object.keys(entry).length !== 3 ||
@@ -148,6 +157,10 @@ function validateEntry(entry) {
     throw Error(
       "Expected a local checkout, full commit ID and relative Git path.",
     );
+}
+
+export function selectionBlobs(repository, pin, paths, deadline) {
+  return pinnedBlobs(checkout(repository), pin, paths, deadline);
 }
 
 function pinnedBlobs(gitDir, pin, paths, deadline) {
@@ -188,12 +201,7 @@ export function verifyGitIndex(base, sources, index, deadline) {
       throw Error("Expected one checkout and one pinned commit.");
     return entry.path;
   });
-  const blobs = pinnedBlobs(
-    checkout(resolve(base, repository)),
-    pin,
-    paths,
-    deadline,
-  );
+  const blobs = selectionBlobs(resolve(base, repository), pin, paths, deadline);
   for (const [i, id] of ids.entries()) {
     if (index.get(id)?.objectId !== blobs[i].objectId)
       throw Error("Incomplete or stale Git index.");

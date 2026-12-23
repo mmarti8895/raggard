@@ -166,7 +166,8 @@ export async function main(
       const known = e instanceof CliError;
       io.error(
         known
-          ? e.message
+          ? (argv[0] === "sources" && e.code === 2 ? "INVALID " : "") +
+              e.message
           : "Local operation unavailable. Check prerequisites and retry.",
       );
       if (!guided) return known ? e.code : 4;

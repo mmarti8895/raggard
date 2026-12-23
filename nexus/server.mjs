@@ -8,6 +8,7 @@ const assets = new Map(
     "/studio.css",
     "/explore.css",
     "/app.mjs",
+    "/collection.mjs",
     "/studio.mjs",
     "/engine.mjs",
     "/budget.mjs",

@@ -56,7 +56,13 @@ function validCounts(counts) {
   return total <= limits.characters;
 }
 
-export function readSnapshot(path, grant) {
+function checkOffsets(total) {
+  if (total > indexedLimits.files * limits.sentences)
+    throw Error("Index exceeds 128,000 passages. Narrow --include.");
+  return total;
+}
+
+export function readSnapshot(path, grant, strict = false) {
   const bytes = read(path + ".keywords", indexedLimits.indexBytes);
   if (digest(bytes) !== grant.keywordIndex)
     throw Error("Index digest mismatch.");
@@ -68,20 +74,24 @@ export function readSnapshot(path, grant) {
   )
     throw Error("Incompatible keyword index.");
   const records = new Map();
+  let offsets = 0;
   for (const [id, record] of Object.entries(snapshot.records)) {
     const entry = grant.sources[id];
     if (
       !entry ||
       entry.repository !== snapshot.repository ||
       entry.path !== record.path
-    )
+    ) {
+      if (strict) throw Error("Unexpected snapshot entry.");
       continue;
+    }
     if (
       !/^[a-f0-9]{64}$/.test(record.sha256) ||
       !/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(record.objectId) ||
       !validCounts(record.counts)
     )
       throw Error("Invalid keyword record.");
+    offsets = checkOffsets(offsets + Object.keys(record.counts).length);
     records.set(id, record);
   }
   return { repository: snapshot.repository, records };
@@ -113,13 +123,15 @@ export function encodeSnapshot(snapshot) {
   return bytes;
 }
 
-export function buildSnapshot(tree, grants, opts, load) {
+export function buildSnapshot(tree, grants, opts, load, checkpoint) {
   const { principal, reuse } = opts;
   const { repository, entries } = tree;
   const previous = previousRecords(reuse, principal, repository);
   const encode = opts.semantic ? potion.load() : null;
   const blobs = new Map(entries.map((e) => [e.path, e.objectId]));
   const records = Object.create(null);
+  let offsets = 0;
+  let sections = 0;
   let builtBytes = 0;
   let built = 0,
     reused = 0;
@@ -132,14 +144,20 @@ export function buildSnapshot(tree, grants, opts, load) {
       old.path === path &&
       reusable(old, opts.semantic)
     ) {
+      checkpoint();
+      offsets = checkOffsets(offsets + Object.keys(old.counts).length);
       records[id] = old;
       reused++;
       continue;
     }
-    const { text, rows } = load(id, entry);
-    const counts = Object.fromEntries(
-      rows.map((row) => [row.start, keywordCounts(row.text)]),
-    );
+    const { text, rows, sections: parts } = load(id, entry);
+    const counts = {};
+    for (const part of parts ?? [rows]) {
+      checkpoint();
+      offsets = checkOffsets(offsets + part.length);
+      for (const row of part) counts[row.start] = keywordCounts(row.text);
+      sections++;
+    }
     records[id] = { path, objectId, sha256: digest(text), counts };
     if (encode) {
       Object.assign(records[id], embedRows(rows, encode));
@@ -152,5 +170,5 @@ export function buildSnapshot(tree, grants, opts, load) {
     (id) => !Object.hasOwn(records, id),
   ).length;
   const bytes = encodeSnapshot({ version: 1, principal, repository, records });
-  return { bytes, summary: { built, reused, removed } };
+  return { bytes, sections, summary: { built, reused, removed } };
 }
