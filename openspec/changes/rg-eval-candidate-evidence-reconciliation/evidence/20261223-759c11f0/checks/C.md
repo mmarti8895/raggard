@@ -1,0 +1,12 @@
+# C · Ranking, bounds and original bytes
+
+SECTION-INDEX/2.1–2.2, archived 2.1, FR-04/08 and RIH-05. Original scope: Global ranking, blob slices, 128000 offset ceiling. Windows, section-index/v1. [Run inputs](../inputs.md).
+
+The [D suite](D.md) exited 0. Index tests verified source SHA-256, original blob slices and pin on lines 331, 332 and 1001. Combined winners over 100000 UTF-16 units refused. The first overrun stopped after three reads. Each supplement used `node --input-type=module -` and exited 0 against the unmodified modules.
+
+- [Ranking](../results/C-score.txt) used 998 filler passages followed by five matching passages in two files. The lead independently ranked by ln(1004/5.5) × 2.2f / (f + 0.3 + 0.9L/(1010/1003)). Gold led pink and yellow. Blue tied the latter two in the later file. Output matched the three expected lines 999 through 1001.
+- [Refill cutoff](../results/C-boundary.txt) used src/a.md with 999 identical `## Orchid pink.` lines followed by `## Orchid gold.` at rank 1000, each ending in LF. The second file src/sample file.js contained `## Orchid blue.` at 1001 and `## Orchid red.` at 1002 separated by LF without a final newline. The independent reviewer reconstructed commit 822ade8a6df33de612d789efcebf59ce941dbe8e from those inputs. Only pink and gold returned. This resolves the independent reviewer's concern that the existing 998-duplicate case also reached the three-answer limit. A 500-unit query passed and 501 refused. A real local Git read received timeout 3000 ms and maxBuffer 400000. An expired read refused.
+- [Preview and publication](../results/C-extra.txt) covered 50000 + 50000 + 28000 offsets. All three files reused, both queries returned line 28000 and companion bytes matched a clean build. With one extra offset both fresh and reuse previews and writes refused. Neither output existed.
+- [Supplied snapshots](../results/C-supplied.txt) combined three actual individually indexed file records at each same fixture pin into a test-owned companion and recomputed its digest. This avoids an out-of-range offset as a confounder. At 128000 the 1392093-byte companion returned line 28000. At 128001 the 1392104-byte companion raised the aggregate error on read and the query refused with 404. Both were under 16 MiB.
+
+An independent engineer checked the reference, source comparisons and aggregate cases. See [final disposition and cleanup](../review.md).

@@ -1,0 +1,6 @@
+
+> lint
+> prettier --check *.mjs agents/*.mjs *.css *.html tests/*.mjs
+
+Checking formatting...
+All matched files use Prettier code style!

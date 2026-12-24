@@ -7,7 +7,7 @@ An operator can review synthetic notes today. The launcher refuses a live alias 
 ## What Changes
 
 - Establish which current decisions, admission receipts and cancellation proofs a single evaluation session must present before any protected transfer.
-- Qualify one disposable two-tenant fixture on the existing WSL PostgreSQL build, independently of the future reader. Keep audit and profile state outside the source database.
+- Qualify one disposable two-tenant fixture on one independently administered local Ubuntu 24.04 host using separately requalified PostgreSQL artifacts, independently of the future reader. Keep audit and profile state outside the source database.
 - Give the operator an explicit transport decision and the team a testable handoff to [source tasks 3.1–3.3](../rg-eval-postgresql-source/tasks.md). This change supplies their prerequisites only. The launcher stays unavailable until separately approved source integration.
 
 ## Capabilities

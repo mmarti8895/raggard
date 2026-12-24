@@ -1,0 +1,17 @@
+bf81d1ba77236c48f41e500ecc6019669952d182 1164d201cbea121a09cf1161d9d372d86084f6ce6f91145b8dc778ea11df059d
+raggard.cmd withdraw Leftsignal 331 4620 4631
+raggard.cmd withdraw Rightsignal 333 4644 4656
+raggard.cmd withdraw Finalmarker 1001 13993 14005
+raggard.cmd withdraw empty controls and exit 3 passed
+raggard.cmd restart Leftsignal 331 4620 4631
+raggard.cmd restart Rightsignal 333 4644 4656
+raggard.cmd restart Finalmarker 1001 13993 14005
+raggard.cmd restart empty controls and exit 3 passed
+raggard.ps1 withdraw Leftsignal 331 4620 4631
+raggard.ps1 withdraw Rightsignal 333 4644 4656
+raggard.ps1 withdraw Finalmarker 1001 13993 14005
+raggard.ps1 withdraw empty controls and exit 3 passed
+raggard.ps1 restart Leftsignal 331 4620 4631
+raggard.ps1 restart Rightsignal 333 4644 4656
+raggard.ps1 restart Finalmarker 1001 13993 14005
+raggard.ps1 restart empty controls and exit 3 passed

@@ -30,26 +30,62 @@ _MAX_LIMITS = lab.Limits(
     64 << 10,
     86400000,
 )
-Samples = tuple[tuple[int, int, int], ...]
+_ROLES = ("initiator", "guardian", "controller", "worker")
+Identity = tuple[str, str, str, str, str, str]
+
+
+@dataclass(frozen=True, slots=True)
+class Cap:
+    role: str
+    binding: str
+    cpu_ms: int
+    rss_bytes: int
+
+
+@dataclass(frozen=True, slots=True)
+class Sample:
+    role: str
+    binding: str
+    process: str
+    cpu_ms: int
+    rss_bytes: int
+    descriptors: int
+    final: bool = False
+
+
+Samples = tuple[Sample, ...]
+
+
+def _identity(value: str) -> bool:
+    return (
+        type(value) is str
+        and 0 < len(value) <= 128
+        and value.isprintable()
+        and value.strip() == value
+    )
 
 
 class Meter:
-    def __init__(self, limits: lab.Limits, caps: tuple[tuple[int, int], ...]):
+    def __init__(self, limits: lab.Limits, caps: tuple[Cap, ...]):
         _require(type(limits) is lab.Limits)
         for value, ceiling in zip(astuple(limits), astuple(_MAX_LIMITS), strict=True):
             _require(type(value) is int and 0 < value <= ceiling)
         _require(limits.interrupt_ms <= limits.cleanup_ms < limits.bootstrap_ms)
-        _require(type(caps) is tuple and len(caps) == 5)
+        _require(type(caps) is tuple and len(caps) == len(_ROLES))
         cpu = rss = 0
-        for cap in caps:
-            _require(type(cap) is tuple and len(cap) == 2)
-            for amount in cap:
+        bindings: set[str] = set()
+        for role, cap in zip(_ROLES, caps, strict=True):
+            _require(type(cap) is Cap and type(cap.role) is str and cap.role == role)
+            _require(_identity(cap.binding))
+            _require(cap.binding not in bindings)
+            bindings.add(cap.binding)
+            for amount in (cap.cpu_ms, cap.rss_bytes):
                 _require(type(amount) is int and amount > 0)
-            cpu += cap[0]
-            rss += cap[1]
+            cpu += cap.cpu_ms
+            rss += cap.rss_bytes
         _require(cpu <= limits.cpu_ms and rss <= limits.rss_bytes)
         self._caps = caps
-        self._samples: Samples = ((0, 0, 0),) * 5
+        self._samples: dict[str, Sample] = {}
         self._ceilings = (
             limits.disk_bytes,
             limits.pipe_bytes,
@@ -57,7 +93,7 @@ class Meter:
             limits.audit_bytes,
             512 << 20,
         )
-        self._charged = [0] * 5
+        self._charged = [0] * len(self._ceilings)
 
     def charge(
         self,
@@ -77,21 +113,48 @@ class Meter:
             totals.append(prior + charge)
         self._charged = totals
 
-    def observe(self, samples: Samples) -> lab.Usage:
-        _require(type(samples) is tuple and len(samples) == 5)
+    def process(self, role: str) -> str:
+        return self._samples[role].process
+
+    def observe(
+        self,
+        samples: Samples,
+        *,
+        launching: bool = False,
+        exited: frozenset[str] = frozenset(),
+    ) -> lab.Usage:
+        # The guardian consumes the permit before the two clean child images exist.
+        caps = self._caps[:2] if launching else self._caps
+        _require(type(samples) is tuple and len(samples) == len(caps))
+        _require(len(samples) >= len(self._samples))
         cpu = rss = 0
-        for sample, prior, cap in zip(samples, self._samples, self._caps, strict=True):
-            _require(type(sample) is tuple and len(sample) == 3)
-            for amount in sample:
+        processes: set[str] = set()
+        for sample, cap in zip(samples, caps, strict=True):
+            _require(type(sample) is Sample)
+            _require(type(sample.role) is str and sample.role == cap.role)
+            _require(type(sample.binding) is str and sample.binding == cap.binding)
+            _require(_identity(sample.process))
+            _require(sample.process not in processes)
+            processes.add(sample.process)
+            _require(sample.final is (cap.role in exited))
+            for amount in (sample.cpu_ms, sample.rss_bytes, sample.descriptors):
                 _require(type(amount) is int)
             _require(
-                prior[0] <= sample[0] <= cap[0]
-                and prior[1] <= sample[1] <= cap[1]
-                and 0 <= sample[2] <= 64
+                0 < sample.cpu_ms <= cap.cpu_ms
+                and 0 < sample.rss_bytes <= cap.rss_bytes
+                and 0 <= sample.descriptors <= (0 if sample.final else 64)
             )
-            cpu += sample[0]
-            rss += sample[1]
-        self._samples = samples
+            prior = self._samples.get(sample.role)
+            if prior is not None:
+                _require(sample.process == prior.process)
+                _require(
+                    sample.cpu_ms >= prior.cpu_ms
+                    and sample.rss_bytes >= prior.rss_bytes
+                )
+                _require(not prior.final or sample == prior)
+            cpu += sample.cpu_ms
+            rss += sample.rss_bytes
+        self._samples = {sample.role: sample for sample in samples}
         disk, pipe, metadata, audit, _ = self._charged
         return lab.Usage(cpu, rss, disk, pipe, metadata, 1, 1, audit)
 
@@ -102,11 +165,11 @@ class Permit:
     generation: int
     issued: int
     signer_expiry: int
-    identity: tuple[str, str, str, str]
+    identity: Identity
     closure: str
     receipt: str
     commitment: str
-    caps: tuple[tuple[int, int], ...]
+    caps: tuple[Cap, ...]
     predecessor: str
 
     def digest(self) -> str:
@@ -126,11 +189,16 @@ CONTROLS = frozenset(
     {
         "interactive",
         "confirmed",
-        "exclusive-token",
+        "native-login",
+        "exclusive-console",
+        "boot-and-session",
+        "trusted-namespace",
+        "same-user-excluded",
         "no-impersonation",
         "protected-bootstrap",
         "clean-maps",
-        "isolated-relay",
+        "direct-parent",
+        "exclusive-pipes",
         "private-handles",
         "no-proof-inheritance",
         "stable-root",
@@ -138,7 +206,8 @@ CONTROLS = frozenset(
         "security-cleared",
         "read-only",
         "no-links-or-mount-swaps",
-        "jobs-and-limits",
+        "inherited-hard-limits",
+        "independent-high-water",
         "watchdog",
         "disk-accounting",
         "isolated-roles",
@@ -157,13 +226,25 @@ CONTROLS = frozenset(
 class Witness:
     seal: str
     generation: int
-    identity: tuple[str, str, str, str]
+    identity: Identity
     closure: str
     receipt: str
     channel: str
     controls: frozenset[str]
     decision: pg.Decision
     samples: Samples
+    custody: Slot
+
+
+@dataclass(frozen=True, slots=True)
+class ControllerExit:
+    seal: str
+    challenge: object
+    observed: int
+    process: str
+    observer: str
+    normal: bool
+    remaining: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,11 +258,17 @@ class Exit:
     guardian_reaped: bool
     normal_worker_exit: bool
     samples: Samples
+    initiator: str
+    guardian: str
+    normal_guardian_exit: bool
 
 
 class Host(Protocol):
     def clock(self) -> int: ...
-    def attest(self) -> Witness: ...
+    def attest(self) -> Witness:
+        """Sample current authority and locked custody together after waits."""
+        ...
+
     def deliver(self, seal: str) -> bytearray: ...
     def slot(self) -> Slot: ...
     def exchange(self, previous: Slot, next_slot: Slot, deadline: int) -> bool:
@@ -203,6 +290,7 @@ class Host(Protocol):
     def compare(self, facts: lab.Inputs, deadline: int) -> bytes: ...
     def remove(self, seal: str, interrupt_by: int, deadline: int) -> None: ...
     def observe(self, challenge: object, deadline: int) -> lab.Disposal: ...
+    def controller_exit(self, challenge: object, deadline: int) -> ControllerExit: ...
     def finish(self, pending: Slot, challenge: object, deadline: int) -> Exit: ...
 
 
@@ -238,10 +326,11 @@ class _Guardian:
         _require(0 < self.r.launch.expires - p.issued <= 300000)
         _require(
             type(p.identity) is tuple
-            and len(p.identity) == 4
-            and p.identity[1] == "ubuntu-24.04"
+            and len(p.identity) == 6
+            and p.identity[1] == "native-ubuntu-24.04-amd64"
+            and p.identity[5] == self.r.launch.operator
         )
-        _require(all(type(n) is str and 0 < len(n) <= 128 for n in p.identity))
+        _require(all(_identity(n) for n in p.identity))
         _require(
             all(
                 type(v) is str and re.fullmatch("[0-9a-f]{64}", v)
@@ -265,7 +354,8 @@ class _Guardian:
         self.cleanup_started = False
         self.snapshot_at = 0
         self.proof_at = 0
-        self.usage = self.meter.observe(((0, 0, 0),) * 5)
+        self.exited: frozenset[str] = frozenset()
+        self.usage: lab.Usage
 
     def verify_slot(self) -> None:
         slot = self.host.slot()
@@ -280,12 +370,16 @@ class _Guardian:
         return now
 
     def current(self) -> pg.Decision:
+        self.verify_slot()
         w = self.host.attest()
         _require(
             type(w) is Witness
             and w.seal == self.seal
             and type(w.generation) is int
             and w.generation == self.p.generation
+            and type(w.custody) is Slot
+            and type(w.custody.generation) is int
+            and w.custody == self.slot
         )
         _require(
             w.identity == self.p.identity
@@ -294,8 +388,9 @@ class _Guardian:
             and w.channel == self.r.launch.channel
         )
         _require(type(w.controls) is frozenset and w.controls == CONTROLS)
-        self.usage = self.meter.observe(w.samples)
-        self.verify_slot()
+        self.usage = self.meter.observe(
+            w.samples, launching=self.slot.state == "READY", exited=self.exited
+        )
         now = self.clock()
         d = w.decision
         _require(
@@ -371,6 +466,11 @@ class _Guardian:
             and self.clock() < deadline
         )
         lab._inspect(self.r, snap, started, self.clock())
+        self.current()
+        for measured, charged in zip(
+            astuple(snap.usage), astuple(self.usage), strict=True
+        ):
+            _require(measured <= charged)
         frame = worker(snap.inputs, self.r.profile.runtime, self.seal)
         size = len(json.dumps(astuple(snap.inputs), separators=(",", ":")).encode())
         self.meter.charge(metadata=size, pipe=size + len(frame))
@@ -399,6 +499,7 @@ class _Guardian:
 
     def release(self, proof: lab.Disposal, deadline: int) -> bool:
         self.proof_at = proof.observed
+        self.exited = frozenset({"worker"})
         return self.clock() < deadline
 
     def quarantine(self, launch: pg.Launch, root: str) -> None:
@@ -406,6 +507,27 @@ class _Guardian:
 
     def finish(self, authority: pg.Authority) -> str:
         authority.check(("test",), self.r.inputs.runner)
+        barrier = object()
+        started = self.clock()
+        _require(started < self.deadline)
+        proof = self.host.controller_exit(barrier, self.deadline)
+        _require(
+            type(proof) is ControllerExit
+            and proof.challenge is barrier
+            and proof.seal == self.seal
+            and proof.normal is True
+            and type(proof.remaining) is int
+            and proof.remaining == 0
+            and type(proof.observed) is int
+            and started <= proof.observed <= self.clock() < self.deadline
+            and _identity(proof.process)
+            and proof.process == self.meter.process("controller")
+            and _identity(proof.observer)
+            and proof.observer == self.meter.process("guardian")
+        )
+        self.exited |= {"controller"}
+        authority.check(("test",), self.r.inputs.runner)
+        _require(self.clock() - self.proof_at < self.limits.freshness_ms)
         self.advance("PENDING_ACK", self.deadline)
         challenge = object()
         sent = self.clock()
@@ -424,7 +546,15 @@ class _Guardian:
             and type(end.remaining) is int
             and end.remaining == 0
         )
-        self.meter.observe(end.samples)
+        self.exited |= {"guardian"}
+        self.meter.observe(end.samples, exited=self.exited)
+        _require(
+            end.normal_guardian_exit is True
+            and type(end.initiator) is str
+            and end.initiator == end.samples[0].process
+            and type(end.guardian) is str
+            and end.guardian == end.samples[1].process
+        )
         self.verify_slot()
         authority.check(("test",), self.r.inputs.runner)
         now = self.clock()

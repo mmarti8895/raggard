@@ -114,6 +114,14 @@ The first query should cite real evidence. The second should return `insufficien
 
 **Proof packet.** Record change/task IDs, requirement-to-test links, exact revision or tree digest, environment and dependency versions, fixture/grant versions, commands, exit codes, red/green evidence, actual counts, measured limits, screenshots where relevant, reviewer disposition, changed files, remaining risk, recovery and next step. Mark unrun checks BLOCKED or NOT RUN. Justify non-applicability. Record tests independently of schema validation. Never weaken thresholds, delete meaningful tests, invent output or convert a blocker into a pass.
 
+### Match evidence to the candidate
+
+1. **Identify the build.** Record the target commit and tree, comparison base and actual checkout. For merges, name the parent used for the diff. Use the complete local Git diff, including renames and deletions. Flag partial path lists. Check relevant inputs beyond changed files.
+2. **Freeze the inputs.** Hash the actual files used, including relevant untracked files, tests, fixtures, configuration and dependency locks. Record checkout transformations such as line endings. Keep local edits under a separate snapshot digest. Recheck inputs after the run. Never attribute a modified snapshot to a clean commit.
+3. **Map each check.** Link the requirement and task to a stable check ID, versioned scope, platform, command, expected behavior and observed result. Record counts as results. Keep Windows browser proof and Linux agent proof separate. Link the run, logs and artifact hashes. Distinguish operator declarations from independently verified results.
+4. **Reconcile on resume and after integration.** Compare the target with the tested snapshot. Report missing, stale and wrong-scope evidence separately from failed tests. Preserve original results and seals. Rerun affected checks when authorized. Reuse evidence only where policy permits and independent review confirms equivalent inputs, environment and scope. Record the comparison and reviewer separately. Never relabel a historical pass or use it to satisfy an exact-revision run.
+5. **Report the decision.** List open checks, owners and next steps. Keep manual sign-off and release authorization separate from check outcomes. Treat PatchProof as advisory. If available, reconcile its manifest against the actual run records. Check that a different commit or platform cannot satisfy an exact match. This contract grants no permission to run held checks or change CI.
+
 ---
 
 ## Change cards: scoped prompts for the roadmap

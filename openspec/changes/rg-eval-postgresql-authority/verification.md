@@ -48,6 +48,16 @@ node --test nexus/tests/engine.test.mjs nexus/tests/policy.test.mjs nexus/tests/
 
 Run commands individually and stop on nonzero exit. Set the task before evaluating the target list. Require every named module in the report, including the lab entry point from 2.1. Use an isolated COVERAGE_FILE and temporary caches. Verify the actual imported module path and a nonempty report. Require 100% lines, branches and functions for every changed module including harness code. Check each function and error path explicitly. Include SQL allow and deny behavior in Q. Never remove coverage targets or suppress findings. Preserve existing Nexus thresholds. Run V on every task.
 
+### Native qualification amendment
+
+| ID and stage | Red case before change | Required green evidence |
+|---|---|---|
+| PA01/07, 2.1 O V then Q | Legacy five-process permit, missing cap, reordered or repeated role even with equal caps, missing or forged final resource readings, forged session, lost witness, missing initial cap | Exactly four distinct role-bound caps and samples. Keep all five byte-charge categories. Retain independent high-water charges and verified final CPU and RSS after exit. Unknown final use blocks acceptance. Replace relay and Job checks with actual local custody, session and hard-limit evidence. Require independent normal exit and durable receipt reconciliation. Direct unbound entry still exits 4 silently. |
+| PA04/07, 2.2 O Q | Two readers across tenants, fifth SQL login, slot reused while closing | Reject before connect. Witness peaks at each boundary. No role can borrow a slot. |
+| PA06/07, 2.3 O Q | Held statement, wrong backend start, second cancellation, observer loss | Verify real user cancellation separately from timeout, backend termination or PID reuse. Show rollback, lock release, worker exit, no extra login, independent final zero and quarantine on any doubt. |
+
+Use inherited enforced limits from first instruction. Measure each role independently including bootstrap and disposal. Linux RLIMIT_RSS alone is insufficient. Do not assert availability without measured proof. Preserve existing time and byte ceilings. Run O with both supervisor files and existing 100% gates. A synthetic success cannot grant Q.
+
 ### Q1 controls for Task 2.1
 
 | Requirement | Red then green under O with controlled clocks and synthetic ports | Evidence required under separate Q authority |

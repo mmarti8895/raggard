@@ -1,0 +1,6 @@
+> parity
+> node tests/parity.mjs
+HTTP, MCP stdio and Python agree on 25 cases for source selection and retrieval.
+HTTP, MCP stdio and Python agree on 4 cases for source selection and retrieval.
+AssertionError [ERR_ASSERTION]: ifError got unwanted exception: spawnSync pwsh.exe EPERM
+Node.js v24.14.0
