@@ -19,7 +19,7 @@ These tasks require separate implementation approval. Each ID belongs to this ch
 
 - [ ] 3.1 After 1.2 and the D and E safety assessment, the Windows operator records F-WINDOWS in checks/F-WINDOWS.md with redacted captures. An independent UX reviewer reproduces separate pairing, launcher parity, withdrawal, restart and accessible recovery.
 - [ ] 3.2 After 1.2 and the D and E safety assessment, the Linux operator records F-LINUX in checks/F-LINUX.md. An independent regression reviewer repeats the native agent journey. No browser claim.
-- [ ] 3.3 After 1.2 and the D and E safety assessment, the regression operator records G in checks/G.md. An independent engineer checks full coverage, lint, browser, governance, both validation contexts, recorded limits and the repeated walkthrough.
+- [x] 3.3 After 1.2 and the D and E safety assessment, the regression operator records G in checks/G.md. An independent engineer checks full coverage, lint, browser, governance, both validation contexts, recorded limits and the repeated walkthrough.
 - [ ] 3.4 After all attempts, the lead records after.sha256, conflicts, cleanup, the eight dispositions and four group decisions in review.md and hashes retained artifacts in artifacts.sha256. A fresh reviewer checks each claim against the evidence. Publish no approval. Record a partial report even if blocked. Leave this item open until all eight checks satisfy the review rules.
 
 Schedule D and E first. A denial or cleanup incident suspends affected work. A missing host blocks only dependent observations. Keep separate platform inventories and controls so a safe platform can proceed while the other remains open.
