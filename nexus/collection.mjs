@@ -138,12 +138,11 @@ async function digest(io, data) {
   const hash = new Uint8Array(await io.hash(data));
   return hex(hash);
 }
-export async function scan({ root, label, entries }, io, stored = 0, used = 0) {
+async function inspectChildren(entries, io, retain) {
   const children = [],
     skips = {};
   let done = 0,
-    bytes = 0,
-    units = 0;
+    bytes = 0;
   for (const { file, path, name, reason } of entries) {
     let skip = reason;
     if (!skip && !/\.(txt|md)$/i.test(path)) skip = "unsupported";
@@ -160,17 +159,11 @@ export async function scan({ root, label, entries }, io, stored = 0, used = 0) {
       const value = decode(data);
       if (typeof value === "string") skip = value;
       else {
-        units += value.text.length;
-        requireSafe(
-          used + units <= limits.characters,
-          "Folder exceeds 100,000 UTF-16 units. Choose fewer files.",
-        );
-        slots(stored + children.length + 1);
         bytes += file.size;
         children.push({
           name,
           path,
-          ...value,
+          ...retain(file, name, value.text, children.length),
           size: file.size,
           digest: await digest(io, data),
         });
@@ -182,7 +175,19 @@ export async function scan({ root, label, entries }, io, stored = 0, used = 0) {
   children.sort((a, b) =>
     hex(utf8.encode(a.path)) < hex(utf8.encode(b.path)) ? -1 : 1,
   );
-  const revision = await digest(
+  return { children, skips, bytes };
+}
+
+export function inspectFolder({ entries }, io) {
+  return inspectChildren(entries, io, (file, name, text) => {
+    let passages = 0;
+    for (const row of passageRows(name, text)) passages++;
+    return { file, units: text.length, passages };
+  });
+}
+
+export function folderRevision(children, io) {
+  return digest(
     io,
     utf8.encode(
       JSON.stringify([
@@ -191,6 +196,24 @@ export async function scan({ root, label, entries }, io, stored = 0, used = 0) {
       ]),
     ),
   );
+}
+
+export async function scan({ root, label, entries }, io, stored = 0, used = 0) {
+  let units = 0;
+  const { children, skips, bytes } = await inspectChildren(
+    entries,
+    io,
+    (_file, _name, text, count) => {
+      units += text.length;
+      requireSafe(
+        used + units <= limits.characters,
+        "Folder exceeds 100,000 UTF-16 units. Choose fewer files.",
+      );
+      slots(stored + count + 1);
+      return { text };
+    },
+  );
+  const revision = await folderRevision(children, io);
   return { root, label, children, skips, revision, bytes, units };
 }
 
@@ -203,6 +226,25 @@ export function slots(count) {
 }
 export const storedUnits = (docs) =>
   docs.reduce((n, d) => n + d.text.length, 0);
+export function projectFolder(children, docs, enabled, reserved) {
+  let units = storedUnits(docs),
+    group = 0,
+    bytes = 0;
+  for (const child of children) {
+    units += child.units;
+    group += child.passages;
+    bytes += child.size;
+  }
+  return {
+    slots: limits.documents - docs.length - reserved - children.length,
+    group,
+    passages: (docs.length ? selectionSize(docs) : 0) + (enabled ? group : 0),
+    units,
+    active:
+      docs.filter((d) => d.enabled).length + (enabled ? children.length : 0),
+    bytes,
+  };
+}
 export function capacity(children, docs, enabled, reserved) {
   requireSafe(
     children.length,

@@ -1083,6 +1083,44 @@ kbd {
 #folder #review details {
   border-bottom: 1px solid var(--line);
 }
+#folderSelection {
+  padding: 0;
+  border: 0;
+  margin: 14px 0;
+  min-width: 0;
+}
+#folderSelection legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+#folderSelection input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+.folder-choice {
+  position: relative;
+}
+.folder-choice > input {
+  position: absolute;
+  top: 6px;
+  left: 0;
+}
+#folder .folder-choice summary {
+  margin-left: 32px;
+  min-height: 38px;
+}
+.sm-directory > .folder-choice {
+  margin-left: 14px;
+}
+.sm-directory .sm-directory .sm-directory > .folder-choice {
+  margin-left: 0;
+}
+#folderTotals {
+  padding: 10px;
+  background: var(--soft);
+  border-radius: 8px;
+}
 #folder progress,
 #folder .primary {
   width: 100%;

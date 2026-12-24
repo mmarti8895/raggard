@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"
+  />
+  <title>Raggard · Choose files</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6fa;
+      color: #1c2439;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    main,
+    header {
+      max-width: 1110px;
+      margin: auto;
+      padding: 24px 32px;
+    }
+    header,
+    .row,
+    .label,
+    summary,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header {
+      font-size: 17px;
+      font-weight: 700;
+      border-bottom: 1px solid #dce0e9;
+    }
+    header span {
+      margin-left: auto;
+      font-size: 13px;
+      color: #525d74;
+      font-weight: 500;
+    }
+    header b {
+      display: grid;
+      place-items: center;
+      background: #4436ac;
+      color: white;
+      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin: 10px 0;
+    }
+    p {
+      margin: 5px 0;
+      color: #4e5a71;
+    }
+    small,
+    code {
+      font-size: 13px;
+      color: #525d74;
+    }
+    code {
+      overflow-wrap: anywhere;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0;
+    }
+    article,
+    aside,
+    dialog {
+      background: white;
+      border: 1px solid #dce0e9;
+      border-radius: 14px;
+      padding: 22px;
+      min-width: 0;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 18px;
+      margin: 26px 0 14px;
+    }
+    .row,
+    footer {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .row {
+      border-bottom: 1px solid #e0e4ed;
+      padding-bottom: 16px;
+      margin-bottom: 12px;
+    }
+    button {
+      cursor: pointer;
+      background: white;
+      color: #392d98;
+      border: 1px solid #cbd1e0;
+      font: inherit;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 7px 13px;
+    }
+    button:hover {
+      background: #f0edff;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .go {
+      background: #4436ac;
+      color: white;
+      border: 0;
+      padding: 12px 16px;
+      width: 100%;
+    }
+    .go:hover {
+      background: #32298a;
+    }
+    .branch {
+      position: relative;
+    }
+    .branch > input {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      width: 24px;
+      height: 24px;
+    }
+    .branch details {
+      padding-left: 32px;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 8px 0;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    summary:before {
+      content: "›";
+      display: inline-block;
+      width: 12px;
+      color: #515b70;
+      font-size: 18px;
+    }
+    details[open] > summary:before {
+      transform: rotate(90deg);
+    }
+    input {
+      accent-color: #4436ac;
+      width: 17px;
+      height: 17px;
+      flex: none;
+      margin: 0;
+      cursor: pointer;
+    }
+    .label {
+      cursor: pointer;
+      padding: 8px 4px 8px 22px;
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+    }
+    .label:hover,
+    summary:hover {
+      background: #f4f5fc;
+    }
+    label:has(:checked) {
+      background: #f4f2ff;
+    }
+    label small {
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+    footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e0e4ed;
+    }
+    aside h2 {
+      margin-bottom: 14px;
+    }
+    .meter {
+      margin: 17px 0;
+      font-size: 14px;
+    }
+    .meter div {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .meter strong {
+      font-variant-numeric: tabular-nums;
+    }
+    progress {
+      width: 100%;
+      height: 12px;
+      accent-color: #4436ac;
+    }
+    .over {
+      color: #982c10;
+    }
+    .over progress {
+      accent-color: #b63916;
+    }
+    #status {
+      border-radius: 8px;
+      background: #f0f3fb;
+      font-size: 14px;
+      padding: 12px;
+      margin: 20px 0 14px;
+    }
+    #status.over {
+      background: #ffede7;
+    }
+    dialog {
+      width: min(480px, 94%);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #16213c77;
+    }
+    li {
+      overflow-wrap: anywhere;
+      margin-bottom: 10px;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #3d62cc;
+      outline-offset: 3px;
+    }
+    @media (max-width: 780px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+      main,
+      header {
+        padding: 16px;
+      }
+      article,
+      aside {
+        padding: 14px;
+      }
+      .branch details {
+        padding-left: 26px;
+      }
+      .label {
+        padding-left: 12px;
+        flex-wrap: wrap;
+      }
+      label small {
+        font-size: 12px;
+      }
+      summary {
+        gap: 6px;
+      }
+    }
+  </style>
+  <header><b>R</b>Raggard <span>Offline preview</span></header>
+  <main>
+    <h1>Choose files to include</h1>
+    <p>
+      Explore a folder snapshot from <strong>mmarti8895/raggard</strong>. Select
+      a file or an entire branch of the tree.
+    </p>
+    <p>
+      <small
+        >Local Git commit <code>827a0882c988</code> · Markdown sample · No
+        GitHub connection</small
+      >
+    </p>
+    <section>
+      <article>
+        <div class="row">
+          <h2>docs/requirements</h2>
+          <button id="all">Select all</button>
+        </div>
+        <div class="branch">
+          <input type="checkbox" aria-label="Select context-workspace" />
+          <details open>
+            <summary>context-workspace</summary>
+            <label class="label"
+              ><input
+                type="checkbox"
+                aria-label="PRD.md in context-workspace"
+                data-file="0"
+              />PRD.md <small>266 passages</small></label
+            >
+            <label class="label"
+              ><input type="checkbox" data-file="1" />ROADMAP.md
+              <small>294 passages</small></label
+            >
+            <div class="branch">
+              <input type="checkbox" aria-label="Select evidence" />
+              <details open>
+                <summary>evidence</summary>
+                <label class="label"
+                  ><input type="checkbox" data-file="2" />README.md
+                  <small>46 passages</small></label
+                >
+              </details>
+            </div>
+          </details>
+        </div>
+        <div class="branch">
+          <input type="checkbox" aria-label="Select resource-integration" />
+          <details open>
+            <summary>resource-integration</summary>
+            <label class="label"
+              ><input
+                type="checkbox"
+                aria-label="PRD.md in resource-integration"
+                data-file="3"
+              />PRD.md <small>434 passages</small></label
+            >
+          </details>
+        </div>
+        <footer>
+          <small>4 eligible · 1 excluded by privacy checks</small
+          ><button id="clear">Clear</button>
+        </footer>
+      </article>
+      <aside>
+        <h2>Tab limits</h2>
+        <label class="label" style="padding-left: 0"
+          ><input type="checkbox" id="guides" checked />Include 3 starter
+          guides</label
+        ><small id="subtotal"></small>
+        <div class="meter">
+          <div>Files <strong></strong></div>
+          <progress aria-label="Files" max="20"></progress>
+        </div>
+        <div class="meter">
+          <div>UTF-16 units <strong></strong></div>
+          <progress aria-label="UTF-16 units" max="100000"></progress>
+        </div>
+        <div class="meter">
+          <div>Passages <strong></strong></div>
+          <progress aria-label="Passages" max="1000"></progress>
+        </div>
+        <div role="status" id="status"></div>
+        <button class="go" id="review" disabled>Review selection</button>
+      </aside>
+    </section>
+    <p>
+      <small
+        >This design preview uses measured file counts and sizes only. It does
+        not read your disk, import documents or grant access.</small
+      >
+    </p>
+    <dialog aria-labelledby="title">
+      <h2 id="title">Review selected files</h2>
+      <p id="total"></p>
+      <ul></ul>
+      <p>Preview only. Nothing will be indexed.</p>
+      <footer><button id="back">Back to selection</button></footer>
+    </dialog>
+  </main>
+  <script>
+    const rows = [
+      ["context-workspace/PRD.md", 19071, 18991, 266],
+      ["context-workspace/ROADMAP.md", 22297, 22294, 294],
+      ["context-workspace/evidence/README.md", 2818, 2810, 46],
+      ["resource-integration/PRD.md", 33969, 33967, 434],
+    ];
+    const $ = (s) => document.querySelector(s),
+      files = (el) => [...el.querySelectorAll("[data-file]")],
+      boxes = files(document),
+      branches = [...document.querySelectorAll(".branch>input")],
+      num = (n) => n.toLocaleString("en-US");
+    function update() {
+      for (const branch of branches) {
+        const members = files(branch.parentElement),
+          n = members.filter((el) => el.checked).length;
+        branch.checked = n === members.length;
+        branch.indeterminate = n > 0 && n < members.length;
+      }
+      const selected = boxes
+        .filter((el) => el.checked)
+        .map((el) => rows[el.dataset.file]);
+      const sum = (i) => selected.reduce((s, row) => s + row[i], 0);
+      const guides = $("#guides").checked;
+      const totals = [
+        selected.length + (guides ? 3 : 0),
+        sum(2) + (guides ? 1206 : 0),
+        sum(3) + (guides ? 19 : 0),
+      ];
+      $("#subtotal").textContent =
+        "Folder alone · " +
+        selected.length +
+        (selected.length === 1 ? " file · " : " files · ") +
+        num(sum(1)) +
+        " bytes · " +
+        num(sum(3)) +
+        " passages";
+      document.querySelectorAll(".meter").forEach((meter, i) => {
+        const bar = meter.querySelector("progress"),
+          n = totals[i];
+        bar.value = n;
+        meter.querySelector("strong").textContent =
+          num(n) + " / " + num(bar.max);
+        meter.classList.toggle("over", n > bar.max);
+      });
+      const tooMany = totals[2] - 1000;
+      const message = $("#status");
+      message.classList.toggle("over", tooMany > 0);
+      message.textContent = !selected.length
+        ? "Choose at least one file. Try Select all to check the full folder."
+        : tooMany > 0
+          ? num(tooMany) +
+            " passages over the limit. Deselect " +
+            (guides ? "ROADMAP.md" : "evidence/README.md") +
+            " to fit."
+          : num(-tooMany) + " passages left.";
+      $("#review").disabled = !selected.length || tooMany > 0;
+      $("#total").textContent =
+        num(sum(1)) + " bytes · " + num(sum(3)) + " folder passages";
+      $("dialog ul").replaceChildren(
+        ...selected.map((row) => {
+          const li = document.createElement("li");
+          li.textContent = row[0] + " · " + num(row[1]) + " bytes";
+          return li;
+        }),
+      );
+    }
+    function select(list, value) {
+      for (const box of list) box.checked = value;
+      update();
+    }
+    for (const branch of branches)
+      branch.onchange = () =>
+        select(files(branch.parentElement), branch.checked);
+    for (const box of boxes) box.onchange = update;
+    $("#guides").onchange = update;
+    $("#all").onclick = () => select(boxes, true);
+    $("#clear").onclick = () => select(boxes, false);
+    $("#review").onclick = () => $("dialog").showModal();
+    $("#back").onclick = () => $("dialog").close();
+    update();
+  </script>
+</html>

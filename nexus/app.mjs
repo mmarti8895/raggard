@@ -4,12 +4,21 @@ import {
   build,
   sources,
   tree,
+  inspectFolder,
+  projectFolder,
+  folderRevision,
   scan,
   capacity,
   storedUnits,
   FolderError,
 } from "./collection.mjs";
-import { initialGraph, run, selectionSize, validate } from "./engine.mjs";
+import {
+  initialGraph,
+  limits,
+  run,
+  selectionSize,
+  validate,
+} from "./engine.mjs";
 import { defaults, inspectSource, project, redact } from "./policy.mjs";
 import { chooser, fileNoun, notes, showTree } from "./source-manager.mjs";
 import { mountStudio } from "./studio.mjs";
@@ -463,6 +472,66 @@ export function mountWorkspace() {
       reader.readAsArrayBuffer(file);
     });
   }
+  function folderChoices(container, children, update) {
+    const chosen = new Set(),
+      controls = new Map();
+    showTree(container, children);
+    const leaves = container.querySelectorAll("details:not(.sm-directory)");
+    function control(node, label) {
+      const row = document.createElement("div");
+      row.className = "folder-choice";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.setAttribute("aria-label", label);
+      node.before(row);
+      row.append(box, node);
+      return box;
+    }
+    const branches = new Map();
+    for (const [i, child] of children.entries()) {
+      const leaf = leaves[i];
+      controls.set(control(leaf, "Select file " + child.path), [child]);
+      let path = child.path;
+      for (
+        let dir = leaf.closest(".sm-directory");
+        dir;
+        dir = dir.parentElement.closest(".sm-directory")
+      ) {
+        path = path.slice(0, path.lastIndexOf("/"));
+        if (!branches.has(dir)) {
+          const members = [];
+          branches.set(dir, members);
+          controls.set(control(dir, "Select folder " + path), members);
+          dir.open = children.length <= 20;
+        }
+        branches.get(dir).push(child);
+      }
+    }
+    controls.set($("folderAll"), children);
+    for (const [box, items] of controls) {
+      box.onchange = () => {
+        for (const item of items) {
+          if (box.checked) chosen.add(item.path);
+          else chosen.delete(item.path);
+        }
+        for (const [input, members] of controls) {
+          const count = members.filter((c) => chosen.has(c.path)).length;
+          input.indeterminate = count > 0 && count < members.length;
+          input.checked = count === members.length;
+        }
+        update(children.filter((child) => chosen.has(child.path)));
+      };
+    }
+    update([]);
+  }
+  function queueFolder(work) {
+    const pending = serial.then(work);
+    serial = pending.then(
+      () => {},
+      () => {},
+    );
+    return pending;
+  }
   function folderDialog(target, add) {
     const enabled = target?.enabled ?? true;
     const previous = new Map();
@@ -590,6 +659,7 @@ export function mountWorkspace() {
         once: true,
       });
       const check = () => {
+        if (!modal.open || !picker.isConnected) token.abort();
         token.signal.throwIfAborted();
         if (performance.now() >= end)
           throw new FolderError("Review timed out. Select folder again.");
@@ -609,127 +679,218 @@ export function mountWorkspace() {
         ]);
         picker.value = "";
         progress(0);
-        const pending = serial.then(() => {
-          check();
-          return scan(
-            selection,
-            {
-              progress,
-              read: (f) => fileRead(f, token.signal),
-              hash: (bytes) => {
-                check();
-                return crypto.subtle.digest("SHA-256", bytes);
-              },
+        function reader(guard, report) {
+          return {
+            progress: report,
+            read: (file) => {
+              guard();
+              return fileRead(file, token.signal);
             },
-            docs.length + reserved.length,
-            storedUnits(docs),
-          );
+            hash: (bytes) => {
+              guard();
+              return crypto.subtle.digest("SHA-256", bytes);
+            },
+          };
+        }
+        const { label, root } = selection;
+        const result = await queueFolder(async () => {
+          check();
+          const io = reader(check, progress);
+          const preview = await inspectFolder(selection, io);
+          return {
+            ...preview,
+            revision: await folderRevision(preview.children, io),
+          };
         });
-        serial = pending.then(
-          () => {},
-          () => {},
-        );
-        const result = await pending;
         check();
-        const { children, root, skips, label, bytes, revision } = result;
+        const { children: eligible, skips, bytes } = result;
         const reasons = Object.entries(skips)
           .map(([reason, n]) => n + " " + reason)
           .join(" · ");
-        if (!children.length)
+        if (!eligible.length)
           throw new FolderError(
             "No eligible files. " + reasons + ". Select folder again.",
           );
-        const summary = capacity(children, docs, enabled, reserved.length);
-        const { kept, summary: diff } = compare(children, previous);
-        token.signal.addEventListener("abort", () => kept.clear(), {
-          once: true,
-        });
-        status.textContent = `${children.length} eligible ${fileNoun(children.length)} · ${bytes} bytes · ${total - children.length} skipped · ${selection.entries.reduce((n, e) => n + e.file.size, 0)} bytes total`;
-        review.innerHTML = `<h3 tabindex="-1">Review ${escape(label)}</h3><strong>Folder · ${escape(root)}</strong>
- <p>${reasons}</p>${target ? `<p>${diff}</p>` : ""}
- <p>${summary.slots} document slots left after import · ${summary.active} active ${fileNoun(summary.active)} · ${summary.passages}/1,000 passages · ${summary.units}/100,000 units (${100000 - summary.units} left)</p>
- <div class="sm-tree"></div>
- <details><summary>Snapshot details</summary><code>${revision}</code></details>
- ${target ? `<button type="button" class="nx-btn primary" id="approve">Replace ${escape(label)} with ${children.length} reviewed ${fileNoun(children.length)}</button>` : ""}`;
-        showTree(review.querySelector(".sm-tree"), children);
-        check();
-        if (add) {
-          add.save.id = "approve";
-          add.save.disabled = false;
-          add.reason.textContent = `Add one collection with ${children.length} ${fileNoun(children.length)}.`;
-        }
-        const approval = $("approve");
         const version = docs;
-        approval.onclick = async () => {
-          if (token.signal.aborted || approval.disabled) return;
-          approval.disabled = true;
-          add?.busy(true);
-          again.hidden = true;
-          name.readOnly = consent.disabled = true;
-          const deadline = performance.now() + 9000;
-          const expired = () =>
-            new FolderError("Index timed out. Select folder again.");
-          const alarm = setTimeout(() => fail(expired()), 9000);
-          token.signal.addEventListener("abort", () => clearTimeout(alarm), {
-            once: true,
-          });
-          function current() {
-            token.signal.throwIfAborted();
-            if (performance.now() >= deadline) throw expired();
+        const baseline = previous.size;
+        const missing = [...previous.keys()].filter(
+          (path) => !eligible.some((c) => c.path === path),
+        ).length;
+        status.textContent = `${eligible.length} eligible ${fileNoun(eligible.length)} · ${bytes} bytes · ${total - eligible.length} skipped · ${selection.entries.reduce((n, e) => n + e.file.size, 0)} bytes total`;
+        review.innerHTML = `<h3 tabindex="-1">Review ${escape(label)}</h3><strong>Folder · ${escape(root)}</strong>
+ <p>${reasons}</p>
+ <div id="folderTotals" role="status"></div>
+ <fieldset id="folderSelection"><legend>Choose files to include</legend>
+ <label class="nx-rule"><input type="checkbox" id="folderAll">Select all eligible files</label>
+ <div class="sm-tree"></div></fieldset>
+ <p id="folderChanges"></p>
+ <details id="folderSnapshot"><summary>Snapshot details</summary><code>${result.revision}</code></details>
+ ${target ? '<button type="button" class="nx-btn primary" id="approve"></button>' : ""}`;
+        if (add) add.save.id = "approve";
+        const approval = $("approve"),
+          choices = $("folderSelection");
+        function projectSelection(chosen) {
+          if (token.signal.aborted || choices.disabled) return;
+          const n = chosen.length;
+          const summary = projectFolder(chosen, docs, enabled, reserved.length);
+          const excess = [];
+          if (summary.slots < 0)
+            excess.push(
+              `${-summary.slots} document slot${summary.slots === -1 ? "" : "s"} over 20`,
+            );
+          if (summary.units > limits.characters)
+            excess.push(
+              `${summary.units - limits.characters} UTF-16 unit${summary.units === limits.characters + 1 ? "" : "s"} over 100,000`,
+            );
+          const over =
+            Math.max(summary.group, summary.passages) - limits.sentences;
+          if (over > 0) excess.push(over + " over 1,000 passages");
+          problem.textContent = excess.length
+            ? excess.join(" · ") + ". Select fewer files."
+            : "";
+          $("folderTotals").textContent =
+            `${n} selected · ${summary.bytes} bytes · ${summary.units - storedUnits(docs)} UTF-16 units · ${summary.group} folder ${summary.group === 1 ? "passage" : "passages"}. Tab after import · ${Math.max(0, summary.slots)} document slots left · ${summary.active} active ${fileNoun(summary.active)} · ${summary.passages}/1,000 passages · ${summary.units}/100,000 UTF-16 units`;
+          $("folderSnapshot").hidden = n !== eligible.length;
+          if (target) {
+            if (baseline) {
+              const diff = compare(chosen, new Map(previous));
+              const omitted =
+                baseline -
+                missing -
+                chosen.filter((c) => previous.has(c.path)).length;
+              $("folderChanges").textContent =
+                diff.summary +
+                ` · ${omitted} deselected · ${missing} missing or excluded`;
+            } else
+              $("folderChanges").textContent =
+                "Previous file list unavailable. Review a full rebuild without reuse.";
+            approval.textContent = `Replace ${label} with ${n} reviewed ${fileNoun(n)}`;
+          }
+          approval.disabled = !n || excess.length > 0;
+          if (add)
+            add.reason.textContent = !n
+              ? "Select files or a folder to include."
+              : excess.length
+                ? "Select fewer files to fit the limits."
+                : `Add one collection with ${n} ${fileNoun(n)}.`;
+          approval.onclick = async function approve() {
             if (
-              (add && !add.selected()) ||
-              docs !== version ||
-              name.value.trim() !== label ||
-              !consent.checked
+              token.signal.aborted ||
+              approval.onclick !== approve ||
+              approval.disabled ||
+              choices.disabled ||
+              !n ||
+              excess.length
             )
-              throw new FolderError("Review changed. Select folder again.");
-          }
-          const group = {
-            id: target?.id ?? ++sequence,
-            label,
-            revision,
-            root,
-            time: captured,
-            count: children.length,
-          };
-          const step = async (n) => {
-            current();
-            status.innerHTML = `Indexing ${n} of ${children.length} · ${n} complete · ${children.length - n} queued · ${children.slice(0, n).filter((c) => kept.has(c.path)).length} reused · ${total - children.length} skipped · 0 failed <progress aria-label="Indexing" value="${n}" max="${children.length}"></progress>`;
-            if (add)
-              add.reason.textContent =
-                "Indexing " +
-                label +
-                " · " +
-                n +
-                " processed · " +
-                (children.length - n) +
-                " remaining";
-            await new Promise((resolve) => setTimeout(resolve, 0));
-            current();
-          };
-          try {
-            await step(0);
-            const indexed = await build(children, group, step, kept, enabled);
-            current();
-            capacity(children, docs, enabled, reserved.length);
-            current();
-            const reused = kept.size;
-            suspended.delete(group.id);
-            docs = [...docs, ...indexed];
-            closeReview();
-            invalidate();
-            const message = `Ready · ${children.length - reused} indexed · ${reused} reused`;
-            if (add) focusAdded(docs.length - indexed.length, message);
-            else {
-              notify(message);
-              ($("question") ?? main).focus();
+              return;
+            choices.disabled = true;
+            approval.disabled = true;
+            add?.busy(true);
+            again.hidden = true;
+            name.readOnly = consent.disabled = true;
+            status.tabIndex = -1;
+            status.focus();
+            const deadline = performance.now() + 9000;
+            const expired = () =>
+              new FolderError("Index timed out. Select folder again.");
+            const alarm = setTimeout(() => fail(expired()), 9000);
+            token.signal.addEventListener("abort", () => clearTimeout(alarm), {
+              once: true,
+            });
+            function current() {
+              if (!modal.open || !approval.isConnected) token.abort();
+              token.signal.throwIfAborted();
+              if (performance.now() >= deadline) throw expired();
+              if (
+                (add && !add.selected()) ||
+                docs !== version ||
+                name.value.trim() !== label ||
+                !consent.checked
+              )
+                throw new FolderError("Review changed. Select folder again.");
             }
-          } catch (error) {
-            if (!token.signal.aborted) fail(error);
-          } finally {
-            clearTimeout(alarm);
-          }
-        };
+            try {
+              const verified = await queueFolder(async () => {
+                current();
+                const frozen = tree(
+                  chosen.map((c) => c.file),
+                  label,
+                  [...docs, ...reserved],
+                );
+                const io = reader(current, current);
+                return scan(
+                  frozen,
+                  io,
+                  docs.length + reserved.length,
+                  storedUnits(docs),
+                );
+              });
+              current();
+              const { children, revision } = verified;
+              if (
+                verified.root !== root ||
+                children.length !== n ||
+                children.some(
+                  (c, i) =>
+                    c.path !== chosen[i].path ||
+                    c.size !== chosen[i].size ||
+                    c.digest !== chosen[i].digest,
+                )
+              )
+                throw new FolderError("Folder changed. Select folder again.");
+              const { kept } = compare(children, previous);
+              const group = {
+                id: target?.id ?? ++sequence,
+                label,
+                revision,
+                root,
+                time: captured,
+                count: n,
+              };
+              const step = async (n) => {
+                current();
+                status.innerHTML = `Indexing ${n} of ${children.length} · ${n} complete · ${children.length - n} queued · ${children.slice(0, n).filter((c) => kept.has(c.path)).length} reused · ${total - eligible.length} skipped · ${eligible.length - children.length} not selected · 0 failed <progress aria-label="Indexing" value="${n}" max="${children.length}"></progress>`;
+                if (add)
+                  add.reason.textContent =
+                    "Indexing " +
+                    label +
+                    " · " +
+                    n +
+                    " processed · " +
+                    (children.length - n) +
+                    " remaining";
+                await new Promise((resolve) => setTimeout(resolve, 0));
+                current();
+              };
+              await step(0);
+              const indexed = await build(children, group, step, kept, enabled);
+              current();
+              capacity(children, docs, enabled, reserved.length);
+              current();
+              const reused = kept.size;
+              suspended.delete(group.id);
+              docs = [...docs, ...indexed];
+              closeReview();
+              invalidate();
+              const message = `Ready · ${children.length - reused} indexed · ${reused} reused`;
+              if (add) focusAdded(docs.length - indexed.length, message);
+              else {
+                notify(message);
+                ($("question") ?? main).focus();
+              }
+            } catch (error) {
+              if (!token.signal.aborted) fail(error);
+            } finally {
+              clearTimeout(alarm);
+            }
+          };
+        }
+        folderChoices(
+          review.querySelector(".sm-tree"),
+          eligible,
+          projectSelection,
+        );
+        check();
         picker.closest("label").hidden = consent.closest("label").hidden = true;
         again.hidden = false;
         review.querySelector("h3").focus();
@@ -981,7 +1142,7 @@ export function mountWorkspace() {
     else if (a === "help")
       dialog(
         "Workspace guide",
-        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Use Add Source to choose Files, Folder or Paste Text. Review the selection and choose + Add to context. Only and Studio limits can narrow search even when a source is included.</p><p>The tab has 20 document slots. Each folder child uses one, even when disabled. Keep within 100,000 UTF-16 units per tab and 1,000 passages selected. Only the latest 20 executions are retained in memory. Reload to clear.</p>" +
+        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Use Add Source to choose Files, Folder or Paste Text. Folder starts with nothing selected. Expand a branch to see files. Check files or entire branches and review the projected tab limits. Choose + Add to context. Only and Studio limits can narrow search even when a source is included.</p><p>The tab has 20 document slots. Each folder child uses one, even when disabled. Keep within 100,000 UTF-16 units per tab and 1,000 passages selected. Only the latest 20 executions are retained in memory. Reload to clear.</p>" +
           String.raw`<details>
             <summary>Connect Hermes or another MCP client</summary>
             <p>Stdio preview only. No connection has been tested. Browser imports give no agent access.</p>

@@ -44,7 +44,7 @@ The demo uses sample files, Potion for search by meaning, offline Qwen2.5 0.5B f
 | If you want to… | How Raggard helps |
 | --- | --- |
 | Add multiple notes | Open **Add Source** in Nexus. Choose **Files** for independent Markdown or text documents, or **Paste Text** for one named note. Review, then choose **+ Add to context**. [Limits and privacy](nexus/README.md#limits-and-privacy) |
-| Add a named folder | Choose **Folder**, enter a collection name and confirm the folder review. The browser's **Choose Files** button then selects a folder. [Folder walkthrough](nexus/README.md#add-a-folder-in-the-local-tab) |
+| Add a named folder | Choose **Folder**, enter a collection name and confirm the folder review. Choose a folder, check individual files or subfolders in the tree and review the tab limits. Choose **+ Add to context** to index only the checked files. [Folder walkthrough](nexus/README.md#add-a-folder-in-the-local-tab) |
 | Search nested notes as one source | Run `./raggard open` (Windows `.\raggard.cmd open`). Choose **Add source**, then [Folder](nexus/README.md#add-a-folder-in-the-local-tab). Review and index a one-time copy of the selected Markdown and text files. Reload clears it. Connected folders and agent permissions are separate. |
 | Find a command, phrase or identifier | [Search by keyword or exact text](#find-definitions-and-exact-phrases). This works offline without an AI model. |
 | Find a concept when the wording differs | [Search by meaning](#search-by-meaning) with a local model. Hybrid search combines meaning and keyword matches. |

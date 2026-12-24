@@ -398,6 +398,7 @@ test("folder selection expands in place, one primary adds the named collection",
   input("#folderName", "Field notes");
   click("#curated");
   await choose();
+  click("#folderAll");
   assert.equal($("#approve"), $(".sm-submit"));
   assert.equal($("#approve").textContent, "+ Add to context");
   assert.ok($("#review .sm-directory"));
@@ -446,6 +447,7 @@ test("mobile focus reaches Sources and refresh outside Ask uses main", async (t)
   page("knowledge");
   replaceFolder();
   await choose();
+  click("#folderAll");
   await $("#approve").onclick();
   assert.equal(document.activeElement.id, "main");
 });
@@ -1054,6 +1056,226 @@ test("tightening fails closed when a masked projection would exceed limits", asy
   assert.equal(document.querySelectorAll("[data-doc]").length, 3);
 });
 
+test("initially empty folder tree selects nested branches and exact safe paths", async () => {
+  await setup();
+  openFolder();
+  await choose([
+    ...original,
+    ["south/deep/leaf.md", "Leaf."],
+    ["hidden.md", "password = synthetic-example"],
+  ]);
+  assert.equal(
+    $("#approve").disabled,
+    true,
+    "approval waits for explicit file selection",
+  );
+  assert.doesNotMatch(
+    $("#review").textContent,
+    /hidden.md|secret.md|synthetic-example/,
+  );
+  const all = $("#folderAll"),
+    south = $('[aria-label="Select folder south"]'),
+    leaf = $('[aria-label="Select file south/deep/leaf.md"]');
+  assert.equal(all.checked, false);
+  south.click();
+  assert.ok(leaf.checked && all.indeterminate && !south.indeterminate);
+  assert.match($("#folderTotals").textContent, /3 selected/);
+  leaf.click();
+  assert.ok(south.indeterminate);
+  const directory = south.nextElementSibling;
+  directory.open = false;
+  assert.ok(south.indeterminate && !leaf.checked);
+  directory.open = true;
+  assert.ok(south.indeterminate && !leaf.checked);
+  all.click();
+  assert.ok(leaf.checked && south.checked && !all.indeterminate);
+  all.click();
+  assert.ok($("#approve").disabled && !leaf.checked);
+  assert.equal($(".nx-docs").children.length, 3);
+});
+test("folder projection counts the starter guides and recovers from excess", async () => {
+  await setup();
+  openFolder();
+  await choose([
+    ["one.md", "A. ".repeat(700)],
+    ["two.md", "B. ".repeat(294)],
+    ["extra.txt", "C. ".repeat(46)],
+  ]);
+  click("#folderAll");
+  assert.match($("#folderTotals").textContent, /1040 folder passages/);
+  assert.match($("#problem").textContent, /59/);
+  click('[aria-label="Select file extra.txt"]');
+  assert.match($("#folderTotals").textContent, /1013\/1,000 passages/);
+  assert.ok($("#approve").disabled);
+  click('[aria-label="Select file two.md"]');
+  assert.match($("#folderTotals").textContent, /719\/1,000 passages/);
+  assert.equal($("#problem").textContent, "");
+  assert.ok(!$("#approve").disabled);
+});
+test("without active guides only 1040 exceeds the passage cap", async () => {
+  await setup();
+  act("all");
+  openFolder();
+  await choose([
+    ["one.md", "A. ".repeat(700)],
+    ["two.md", "B. ".repeat(294)],
+    ["extra.txt", "C. ".repeat(46)],
+  ]);
+  click("#folderAll");
+  for (const total of [1040, 994, 700]) {
+    if (total === 994) click('[aria-label="Select file extra.txt"]');
+    if (total === 700) click('[aria-label="Select file two.md"]');
+    assert.ok(
+      $("#folderTotals").textContent.includes(total + "/1,000 passages"),
+    );
+    assert.equal($("#approve").disabled, total > 1000);
+  }
+});
+test("each folder limit independently admits the maximum and blocks one more", async () => {
+  await setup();
+  openFolder();
+  for (const [entries, expected, reason] of [
+    [
+      Array.from({ length: 17 }, (_, i) => [i + ".md", "A."]),
+      "0 document slots left",
+      "1 document slot over",
+    ],
+    [
+      [["text.md", "a".repeat(98794)]],
+      "100000/100,000 UTF-16 units",
+      "1 UTF-16 unit over",
+    ],
+    [
+      [["lines.md", "A. ".repeat(981)]],
+      "1000/1,000 passages",
+      "1 over 1,000 passages",
+    ],
+  ]) {
+    await choose([...entries, ["extra.txt", "X"]]);
+    click("#folderAll");
+    assert.ok($("#approve").disabled);
+    assert.ok(
+      $("#problem").textContent.includes(reason),
+      $("#problem").textContent,
+    );
+    click('[aria-label="Select file extra.txt"]');
+    assert.ok(
+      $("#folderTotals").textContent.includes(expected),
+      $("#folderTotals").textContent,
+    );
+    assert.ok(!$("#approve").disabled);
+    click("#again");
+  }
+});
+test("native close during inspection stops before a second file", async (t) => {
+  await setup();
+  openFolder();
+  const proto = window.FileReader.prototype,
+    read = proto.readAsArrayBuffer;
+  const started = Promise.withResolvers();
+  const spy = t.mock.method(proto, "readAsArrayBuffer", function (file) {
+    if (spy.mock.callCount()) return read.call(this, file);
+    started.resolve(() => read.call(this, file));
+  });
+  const pending = choose();
+  const release = await started.promise;
+  $("#modal").close();
+  release();
+  await pending;
+  assert.equal(spy.mock.callCount(), 1);
+  assert.equal($("#folderAll"), null);
+});
+test("large safe folder remains editable despite slot and storage excess", async () => {
+  await setup();
+  openFolder();
+  await choose(
+    Array.from({ length: 21 }, (_, i) => [i + ".txt", "x".repeat(5100)]),
+  );
+  click("#folderAll");
+  assert.match($("#problem").textContent, /4 .*slot/);
+  assert.match($("#problem").textContent, /8306/);
+  assert.ok($("#approve").disabled);
+  for (let i = 0; i < 4; i++) click('[aria-label="Select file ' + i + '.txt"]');
+  assert.ok(!$("#approve").disabled);
+  assert.match($("#folderTotals").textContent, /0 document slots/);
+});
+test("approval rechecks only the chosen files and binds the exact sorted revision", async (t) => {
+  await setup();
+  openFolder();
+  await choose();
+  const north = $('[aria-label="Select file north/README.md"]');
+  north.click();
+  const stale = $("#approve").onclick;
+  click('[aria-label="Select file south/README.md"]');
+  await stale();
+  assert.equal($(".nx-docs").children.length, 3);
+  const read = t.mock.method(window.FileReader.prototype, "readAsArrayBuffer");
+  await $("#approve").onclick();
+  assert.deepEqual(
+    read.mock.calls.map((c) => c.arguments[0].webkitRelativePath),
+    ["Lab/north/README.md", "Lab/south/README.md"],
+  );
+  assert.equal($(".nx-docs").children.length, 4);
+  only();
+  question("Spare");
+  assert.match($(".nx-answer").textContent, /No matching/);
+  question("Orchid");
+  act("cite:0");
+  assert.match($("#modal").textContent, /south\/README.md/);
+  assert.match(
+    $("#modal").textContent,
+    /a66e63cbdc7e4610f1f89941bccc7d994a9db5cf50147a07b4eafc531ce136a1/,
+  );
+});
+test("a changed last file, newly private content or incomplete read blocks the entire subset", async (t) => {
+  await setup();
+  const proto = window.FileReader.prototype,
+    read = proto.readAsArrayBuffer;
+  for (const replacement of ["Changed.", "        ", "bad"]) {
+    openFolder();
+    await choose([
+      ["a.md", "First."],
+      ["b.md", "Initial."],
+    ]);
+    click("#folderAll");
+    const spy = t.mock.method(proto, "readAsArrayBuffer", function (file) {
+      read.call(
+        this,
+        file.name === "b.md" ? new window.File([replacement], file.name) : file,
+      );
+    });
+    await $("#approve").onclick();
+    spy.mock.restore();
+    assert.equal($(".nx-docs").children.length, 3);
+    assert.match($("#problem").textContent, /changed|again/i);
+    assert.equal($("#approve"), null);
+    closeDialog();
+  }
+});
+test("a cancelled approval reread cannot publish or displace the retry", async (t) => {
+  await setup();
+  openFolder();
+  await choose();
+  click("#folderAll");
+  const started = Promise.withResolvers();
+  const held = t.mock.method(
+    window.FileReader.prototype,
+    "readAsArrayBuffer",
+    function () {
+      started.resolve(this);
+    },
+  );
+  const pending = $("#approve").onclick();
+  const reader = await started.promise;
+  closeDialog();
+  held.mock.restore();
+  openFolder();
+  const next = choose();
+  reader.onloadend();
+  await Promise.all([pending, next]);
+  assert.ok($("#approve").disabled);
+  assert.equal($(".nx-docs").children.length, 3);
+});
 function openFolder() {
   Object.defineProperty(window.HTMLInputElement.prototype, "webkitdirectory", {
     value: false,
@@ -1143,6 +1365,7 @@ test("one child stays singular through folder approval and inspection", async ()
   act("all");
   openFolder();
   await choose([["leaf.md", "Orchid."]]);
+  click("#folderAll");
   assert.match($("#scanStatus").textContent, /^1 eligible file /);
   assert.match($("#review").textContent, /1 active file /);
   assert.match($("#sm-reason").textContent, /1 file\./);
@@ -1230,6 +1453,7 @@ test("folder size rejection identifies the limiting capacity", async () => {
   await setup();
   openFolder();
   await choose([["x.md", "One. ".repeat(1001)]]);
+  click("#folderAll");
   assert.match($("#problem").textContent, /1,000 passages/);
 });
 test("folder dismiss clears consent and metadata", async () => {
@@ -1241,6 +1465,7 @@ test("folder dismiss clears consent and metadata", async () => {
 async function publish(list = original) {
   openFolder();
   await choose(list);
+  click("#folderAll");
   assert.equal($("#approve").disabled, false);
   await $("#approve").onclick();
 }
@@ -1269,11 +1494,13 @@ test("folder approval and completion are bound to the current operation", async 
   await setup();
   openFolder();
   await choose();
+  click("#folderAll");
   const approve = $("#approve");
   $("#folderName").value = "Different";
   await approve.onclick();
   assert.match($("#problem").textContent, /changed/);
   await choose();
+  click("#folderAll");
   let time = 0;
   t.mock.method(performance, "now", () => time);
   const pending = $("#approve").onclick();
@@ -1281,6 +1508,7 @@ test("folder approval and completion are bound to the current operation", async 
   await pending;
   assert.match($("#problem").textContent, /timed out/);
   await choose();
+  click("#folderAll");
   const cancelled = $("#approve").onclick();
   closeDialog();
   await cancelled;
@@ -1290,6 +1518,7 @@ test("folder final indexing wait blocked by watchdog cannot publish twice", asyn
   await setup();
   openFolder();
   await choose();
+  click("#folderAll");
   t.mock.timers.enable({ apis: ["setTimeout"] });
   const button = $("#approve");
   const pending = button.onclick();
@@ -1374,6 +1603,64 @@ const revised = [
   ["south/README.md", original[0][1].replaceAll("Orchid", "Violet")],
   ["south/new.txt", "New note."],
 ];
+test("folder projection separates UTF-16 storage from bytes and ignores obsolete controls", async () => {
+  await setup();
+  openFolder();
+  await choose([["leaf.md", "🍐."]]);
+  const old = $("#folderAll");
+  old.click();
+  assert.match($("#folderTotals").textContent, /5 bytes · 3 UTF-16 units/);
+  assert.match($("#folderTotals").textContent, /1209\/100,000/);
+  click("#again");
+  await choose();
+  old.onchange();
+  assert.ok($("#approve").disabled);
+  assert.match($("#folderTotals").textContent, /0 selected/);
+});
+test("a native close during refresh reread keeps the old snapshot suspended", async (t) => {
+  await setup();
+  await publish();
+  replaceFolder();
+  await choose(revised);
+  click("#folderAll");
+  const proto = window.FileReader.prototype,
+    read = proto.readAsArrayBuffer;
+  const started = Promise.withResolvers();
+  const spy = t.mock.method(proto, "readAsArrayBuffer", function (file) {
+    started.resolve(() => read.call(this, file));
+  });
+  const pending = $("#approve").onclick();
+  const release = await started.promise;
+  $("#modal").close();
+  spy.mock.restore();
+  release();
+  await pending;
+  assert.equal(document.querySelectorAll(".nx-docs .nx-source").length, 3);
+  assert.ok($(".nx-retry"));
+});
+test("refresh selection distinguishes omitted and missing children without losing reuse", async () => {
+  await setup();
+  await publish();
+  replaceFolder();
+  await choose(revised);
+  assert.equal($("#approve").disabled, true);
+  click('[aria-label="Select file north/README.md"]');
+  assert.match(
+    $("#folderChanges").textContent,
+    /1 deselected · 1 missing or excluded/,
+  );
+  click('[aria-label="Select file south/README.md"]');
+  assert.match(
+    $("#folderChanges").textContent,
+    /0 deselected · 1 missing or excluded/,
+  );
+  assert.match($("#folderChanges").textContent, /1 unchanged/);
+  await $("#approve").onclick();
+  assert.match($("#notice").textContent, /1 indexed · 1 reused/);
+  act("doc:3");
+  assert.match($("#modal").textContent, /2 files/);
+  assert.doesNotMatch($("#modal").textContent, /new.txt|guide.txt/);
+});
 function replaceFolder() {
   act("doc:3");
   assert.ok($("[data-action='refresh:1']"), "refresh by selecting again");
@@ -1391,6 +1678,7 @@ test("folder replacement revokes immediately and rebuilds only changes", async (
   const pending = choose(revised);
   assert.equal($(".nx-answer"), null);
   await pending;
+  click("#folderAll");
   assert.match(
     $("#review").textContent,
     /1 added · 1 changed · 1 removed · 1 unchanged/,
@@ -1423,6 +1711,8 @@ test("folder failed refresh reserves the name, retry starts clean", async () => 
   act("retry:1");
   click("#curated");
   await choose(revised);
+  click("#folderAll");
+  assert.match($("#folderChanges").textContent, /full rebuild/);
   await $("#approve").onclick();
   assert.match($("#notice").textContent, /3 indexed · 0 reused/);
 });
@@ -1437,6 +1727,7 @@ test("withdraw a folder from an open citation and leave identical siblings searc
   openFolder();
   input("#folderName", "Other");
   await choose();
+  click("#folderAll");
   await $("#approve").onclick();
   only();
   question("Orchid");
@@ -1472,6 +1763,7 @@ test("folder removal during refresh, decline and policy or page exit invalidate 
   act("retry:1");
   click("#curated");
   await choose();
+  click("#folderAll");
   const wait = $("#approve").onclick();
   withdraw();
   await wait;
@@ -1606,6 +1898,7 @@ test("folder authorization does not inherit a decoy note, policy or disabled sta
   act("refresh:1");
   click("#curated");
   await choose(revised);
+  click("#folderAll");
   await $("#approve").onclick();
   assert.ok(!$("[data-doc='4']").checked);
   question("Violet");
