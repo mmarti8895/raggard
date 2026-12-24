@@ -52,7 +52,7 @@ export function chooser(modal, icon, mount, dismiss) {
  <small id="state-${id}">${reason ?? "Available"}</small></label></div>`;
    })
    .join("")}</fieldset></div>
- <footer><div id="sm-reason" role="status">Choose a source type to continue.</div>
+ <footer><div id="sm-reason" role="status" tabindex="-1">Choose a source type to continue.</div>
  <button class="nx-btn sm-cancel">Cancel</button>
  <button class="nx-btn primary sm-submit" aria-describedby="sm-reason" disabled>+ Add to context</button></footer>`;
   const submit = modal.querySelector(".sm-submit"),
@@ -511,6 +511,7 @@ export function notes({
           " processed · " +
           (previous.length - i) +
           " remaining";
+        if (i === 0) reason.focus();
         await new Promise((resolve) => setTimeout(resolve, 0));
         if (token.signal.aborted) return;
         if (performance.now() >= deadline) return timeout();

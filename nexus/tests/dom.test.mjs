@@ -247,7 +247,9 @@ test("multi-file cancellation and changed review cannot publish partial document
   for (const step of ["cancel", "edit", "scope"]) {
     openFiles();
     await pick([note(), note("Beta.txt", "Second.")]);
+    $(".sm-submit").focus();
     const pending = $(".sm-submit").onclick();
+    assert.equal(document.activeElement.id, "sm-reason");
     if (step === "cancel") click(".sm-cancel");
     if (step === "edit") $("#body-2").value = "changed";
     if (step === "scope") click('[data-doc="0"]');

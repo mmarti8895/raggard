@@ -238,14 +238,24 @@ try {
       window.resumeIndex = () => fn(...args);
     };
   });
-  await submit.click();
+  await submit.focus();
+  await p.keyboard.down("Enter");
   await p.waitForFunction(() => Boolean(window.resumeIndex));
+  const progress = modal.getByRole("status");
+  assert.ok(await focused(progress), "Focus left the indexing status");
+  await p.keyboard.down("Enter");
+  await p.keyboard.up("Enter");
+  assert.ok(await focused(progress));
   assert.equal(await count(), 4);
   assert.match(
     await p.locator("#sm-reason").textContent(),
     /Indexing Guide.md.*2 remaining/,
   );
   await audit("progress");
+  await press("Tab");
+  assert.ok(await focused(modal.getByRole("button", { name: "Cancel" })));
+  await press("Shift+Tab");
+  assert.ok(await focused(modal.locator("summary").last()));
   await press("Escape");
   await p.evaluate(() => window.resumeIndex());
   assert.equal(await count(), 4);

@@ -1,0 +1,6 @@
+phase	decision	evidence	outcome
+scope	Complete the standalone SM07 keyboard correction	todo.md	Three task-owned files and new evidence only
+test	Observe focus during indexing before Escape	checks.md	DOM and Chromium both failed before the correction
+repair	Focus the existing status once	progress.png	Repeated Enter safe and later user navigation preserved
+review	Check the exact backward focus destination	checks.md	Last summary required and independently reviewed
+verification	Keep operator observations separate from automated checks	results.md	Keyboard work complete, revised speech unverified
