@@ -1,0 +1,6 @@
+phase	decision	evidence	outcome
+recovery	Use original blobs only in a disposable copy	checks.md	471, 333 and 307 historical rows matched
+regression	Retain the matching Windows control evidence	checks.md	Independent reviewer verified no relevant harness drift
+listening	Separate operator sign-off from actual speech and browser state	listening.md	Supervised walkthrough completed
+review	Reproduce the active element at the indexing yield	listening.md	Independent engineering review confirmed focus outside modal
+acceptance	Keep shared SM07 and dependent tasks unchecked	results.md	Verification scope only

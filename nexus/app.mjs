@@ -1,11 +1,12 @@
 import {
   compare,
-  slots,
   citation,
   build,
   sources,
-  checkLabel,
   tree,
+  inspectFolder,
+  projectFolder,
+  folderRevision,
   scan,
   capacity,
   storedUnits,
@@ -18,14 +19,8 @@ import {
   selectionSize,
   validate,
 } from "./engine.mjs";
-import {
-  InspectionError,
-  defaults,
-  inspectName,
-  inspectSource,
-  project,
-  redact,
-} from "./policy.mjs";
+import { defaults, inspectSource, project, redact } from "./policy.mjs";
+import { chooser, fileNoun, notes, showTree } from "./source-manager.mjs";
 import { mountStudio } from "./studio.mjs";
 import { planTurn } from "./budget.mjs";
 import { mountExplore } from "./explore.mjs";
@@ -44,6 +39,14 @@ export function mountWorkspace() {
       "M12 7a3 3 0 1 0-.01 0 M5 20a3 3 0 1 0-.01 0 M19 20a3 3 0 1 0-.01 0 M10 7l-4 7m8-7 4 7M8 17h8",
     runs: "M2 12h5l4-9 3 18 3-9h5",
     find: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",
+    folder:
+      "M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z",
+    branch:
+      "M6 3v13m0 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 6q0 8-10 9",
+    database:
+      "M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0",
+    globe:
+      "M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0h20M12 2q-9 10 0 20 9-10 0-20Z",
     file: "M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5",
     add: "M12 5v14M5 12h14",
     send: "M12 20V4M5 11l7-7 7 7",
@@ -199,7 +202,7 @@ export function mountWorkspace() {
    sources(docs)
      .map(
        (d) =>
-         `<div class="nx-source"><button data-action="doc:${d.i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${d.group ? d.group.count + " files · Ready" : [...d.text.replace(/\p{White_Space}/gu, "")].length.toLocaleString() + " non-space characters"}</small></span></button><input type="checkbox" data-doc="${d.i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`,
+         `<div class="nx-source"><button data-action="doc:${d.i}" title="Inspect ${escape(d.name)}"><span class="nx-paper">${icon("file")}</span><span>${escape(d.name)}<small>${d.group ? d.group.count + " " + fileNoun(d.group.count) + " · Ready" : [...d.text.replace(/\p{White_Space}/gu, "")].length.toLocaleString() + " non-space characters"}</small></span></button><input type="checkbox" data-doc="${d.i}" aria-label="Include ${escape(d.name)}" ${d.enabled ? "checked" : ""}></div>`,
      )
      .join("") +
      Array.from(
@@ -469,7 +472,67 @@ export function mountWorkspace() {
       reader.readAsArrayBuffer(file);
     });
   }
-  function folderDialog(target) {
+  function folderChoices(container, children, update) {
+    const chosen = new Set(),
+      controls = new Map();
+    showTree(container, children);
+    const leaves = container.querySelectorAll("details:not(.sm-directory)");
+    function control(node, label) {
+      const row = document.createElement("div");
+      row.className = "folder-choice";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.setAttribute("aria-label", label);
+      node.before(row);
+      row.append(box, node);
+      return box;
+    }
+    const branches = new Map();
+    for (const [i, child] of children.entries()) {
+      const leaf = leaves[i];
+      controls.set(control(leaf, "Select file " + child.path), [child]);
+      let path = child.path;
+      for (
+        let dir = leaf.closest(".sm-directory");
+        dir;
+        dir = dir.parentElement.closest(".sm-directory")
+      ) {
+        path = path.slice(0, path.lastIndexOf("/"));
+        if (!branches.has(dir)) {
+          const members = [];
+          branches.set(dir, members);
+          controls.set(control(dir, "Select folder " + path), members);
+          dir.open = children.length <= 20;
+        }
+        branches.get(dir).push(child);
+      }
+    }
+    controls.set($("folderAll"), children);
+    for (const [box, items] of controls) {
+      box.onchange = () => {
+        for (const item of items) {
+          if (box.checked) chosen.add(item.path);
+          else chosen.delete(item.path);
+        }
+        for (const [input, members] of controls) {
+          const count = members.filter((c) => chosen.has(c.path)).length;
+          input.indeterminate = count > 0 && count < members.length;
+          input.checked = count === members.length;
+        }
+        update(children.filter((child) => chosen.has(child.path)));
+      };
+    }
+    update([]);
+  }
+  function queueFolder(work) {
+    const pending = serial.then(work);
+    serial = pending.then(
+      () => {},
+      () => {},
+    );
+    return pending;
+  }
+  function folderDialog(target, add) {
     const enabled = target?.enabled ?? true;
     const previous = new Map();
     function suspend() {
@@ -481,18 +544,21 @@ export function mountWorkspace() {
       suspended.set(target.id, target);
       invalidate(true);
     }
-    dialog(
-      target ? "Refresh " + target.label : "Add a folder",
-      `<section id="folder">
+    const form = `<section id="folder">
  ${target ? "<p>Choosing a replacement stops search in this folder immediately. Cancelling later keeps it unavailable.</p>" : ""}<p id="scopeInfo">One-time copy in this tab. Reload clears it. Changes on disk require selecting the folder again. No model or agent access.</p>
  <label>Collection name<input id="folderName" autocomplete="off" placeholder="Field notes"></label>
  <label class="nx-rule"><input type="checkbox" id="curated">I checked this folder. It has no links, repositories or files excluded by rules in parent folders.</label>
- <label>Choose folder<input type="file" webkitdirectory multiple id="directory" disabled></label>
+ <label><span id="folderLabel">Choose folder</span>
+ <strong id="folderStep"></strong>
+ <span id="folderHint">In folder mode, Choose Files selects a folder.</span>
+ <input type="file" webkitdirectory multiple id="directory" aria-labelledby="folderLabel" aria-describedby="folderStep folderHint" disabled></label>
  <div role="status" id="scanStatus"></div><div role="alert" tabindex="-1" id="problem"></div>
- <div id="review"></div><button type="button" id="again" class="nx-btn" hidden>Choose again</button>${target ? removal(target.id) : ""}${btn("close", "close", "Cancel")}</section>`,
-    );
+ <div id="review"></div><button type="button" id="again" class="nx-btn" hidden>Choose again</button>${target ? removal(target.id) + btn("close", "close", "Cancel") : ""}</section>`;
+    if (add) add.panel.innerHTML = form;
+    else dialog("Refresh " + target.label, form);
     const name = $("folderName"),
       picker = $("directory"),
+      step = $("folderStep"),
       consent = $("curated"),
       review = $("review"),
       problem = $("problem"),
@@ -510,6 +576,12 @@ export function mountWorkspace() {
     let operation;
     function reset() {
       previous.clear();
+      if (add) {
+        add.save.disabled = true;
+        add.save.removeAttribute("id");
+        add.save.onclick = null;
+        add.busy(false);
+      }
       name.readOnly = Boolean(target);
       consent.disabled = false;
       operation?.abort();
@@ -520,24 +592,48 @@ export function mountWorkspace() {
       review.replaceChildren();
       status.textContent = problem.textContent = "";
       picker.disabled = true;
+      step.hidden = true;
     }
-    cancelReview = () => {
+    function dispose() {
       modal.removeAttribute("aria-describedby");
       reset();
-      modal.replaceChildren();
-    };
+      picker.value = name.value = "";
+      name.oninput = consent.onchange = again.onclick = picker.oncancel = null;
+    }
+    if (target)
+      cancelReview = () => {
+        dispose();
+        modal.replaceChildren();
+      };
     function fail(error) {
-      edit();
+      resetPicker();
       problem.textContent =
         error instanceof FolderError
           ? error.message
           : "Cannot verify this selection. Check permission and select folder again.";
+      if (add)
+        add.reason.textContent = "Correct the selection and review again.";
       problem.focus();
     }
-    function edit() {
+    function resetPicker() {
       reset();
-      if (consent.checked && name.value.trim()) picker.disabled = false;
+      const missing = !name.value.trim()
+        ? consent.checked
+          ? "Enter a collection name."
+          : "Enter a collection name and check the folder review box above."
+        : consent.checked
+          ? ""
+          : "Check the folder review box above.";
+      picker.disabled = Boolean(missing);
+      step.hidden = false;
+      step.textContent = missing || "Choose a folder to review.";
     }
+    function edit() {
+      resetPicker();
+      if (add && add.reason.textContent !== step.textContent)
+        add.reason.textContent = step.textContent;
+    }
+    edit();
     name.oninput = consent.onchange = edit;
     picker.oncancel = (event) => {
       event.stopPropagation();
@@ -563,15 +659,17 @@ export function mountWorkspace() {
         once: true,
       });
       const check = () => {
+        if (!modal.open || !picker.isConnected) token.abort();
         token.signal.throwIfAborted();
         if (performance.now() >= end)
           throw new FolderError("Review timed out. Select folder again.");
       };
       function progress(done) {
         check();
-        status.innerHTML = `Inspecting ${done} of ${total} files <progress aria-label="Inspecting files" max="${total}" value="${done}"></progress>`;
+        status.innerHTML = `Inspecting ${done} of ${total} ${fileNoun(total)} <progress aria-label="Inspecting files" max="${total}" value="${done}"></progress>`;
       }
       const total = files.length;
+      if (add) add.reason.textContent = "Checking folder…";
       try {
         if (!consent.checked) throw new FolderError("Review the export first.");
         const captured = new Date().toISOString();
@@ -581,107 +679,218 @@ export function mountWorkspace() {
         ]);
         picker.value = "";
         progress(0);
-        const pending = serial.then(() => {
-          check();
-          return scan(
-            selection,
-            {
-              progress,
-              read: (f) => fileRead(f, token.signal),
-              hash: (bytes) => {
-                check();
-                return crypto.subtle.digest("SHA-256", bytes);
-              },
+        function reader(guard, report) {
+          return {
+            progress: report,
+            read: (file) => {
+              guard();
+              return fileRead(file, token.signal);
             },
-            docs.length + reserved.length,
-            storedUnits(docs),
-          );
+            hash: (bytes) => {
+              guard();
+              return crypto.subtle.digest("SHA-256", bytes);
+            },
+          };
+        }
+        const { label, root } = selection;
+        const result = await queueFolder(async () => {
+          check();
+          const io = reader(check, progress);
+          const preview = await inspectFolder(selection, io);
+          return {
+            ...preview,
+            revision: await folderRevision(preview.children, io),
+          };
         });
-        serial = pending.then(
-          () => {},
-          () => {},
-        );
-        const result = await pending;
         check();
-        const { children, root, skips, label, bytes, revision } = result;
+        const { children: eligible, skips, bytes } = result;
         const reasons = Object.entries(skips)
           .map(([reason, n]) => n + " " + reason)
           .join(" · ");
-        if (!children.length)
+        if (!eligible.length)
           throw new FolderError(
             "No eligible files. " + reasons + ". Select folder again.",
           );
-        const summary = capacity(children, docs, enabled, reserved.length);
-        const { kept, summary: diff } = compare(children, previous);
-        token.signal.addEventListener("abort", () => kept.clear(), {
-          once: true,
-        });
-        status.textContent = `${children.length} eligible files · ${bytes} bytes · ${total - children.length} skipped`;
-        review.innerHTML = `<h3 tabindex="-1">Review ${escape(label)}</h3><strong>Folder · ${escape(root)}</strong>
- <p>${reasons}</p>${target ? `<p>${diff}</p>` : ""}
- <p>${summary.slots} document slots left after import · ${summary.active} active files · ${summary.passages}/1,000 passages · ${summary.units}/100,000 units (${100000 - summary.units} left)</p>
- ${children.map((c) => `<details><summary>${escape(c.path)} · ${c.size} bytes</summary><code>${c.digest}</code></details>`).join("")}
- <details><summary>Snapshot details</summary><code>${revision}</code></details>
- <button type="button" class="nx-btn primary" id="approve">${target ? "Replace " + escape(label) + " with" : "Index"} ${children.length} reviewed files</button>`;
-        const approval = $("approve");
         const version = docs;
-        approval.onclick = async () => {
-          if (token.signal.aborted || approval.disabled) return;
-          approval.disabled = true;
-          again.hidden = true;
-          name.readOnly = consent.disabled = true;
-          const deadline = performance.now() + 9000;
-          const expired = () =>
-            new FolderError("Index timed out. Select folder again.");
-          const alarm = setTimeout(() => fail(expired()), 9000);
-          token.signal.addEventListener("abort", () => clearTimeout(alarm), {
-            once: true,
-          });
-          function current() {
-            token.signal.throwIfAborted();
-            if (performance.now() >= deadline) throw expired();
-            if (
-              docs !== version ||
-              name.value.trim() !== label ||
-              !consent.checked
-            )
-              throw new FolderError("Review changed. Select folder again.");
-          }
-          const group = {
-            id: target?.id ?? ++sequence,
-            label,
-            revision,
-            root,
-            time: captured,
-            count: children.length,
-          };
-          const step = async (n) => {
-            current();
-            status.innerHTML = `Indexing ${n} of ${children.length} · ${n} complete · ${children.length - n} queued · ${children.slice(0, n).filter((c) => kept.has(c.path)).length} reused · ${total - children.length} skipped · 0 failed <progress aria-label="Indexing" value="${n}" max="${children.length}"></progress>`;
-            await new Promise((resolve) => setTimeout(resolve, 0));
-            current();
-          };
-          try {
-            await step(0);
-            const indexed = await build(children, group, step, kept, enabled);
-            current();
-            capacity(children, docs, enabled, reserved.length);
-            current();
-            const reused = kept.size;
-            suspended.delete(group.id);
-            docs = [...docs, ...indexed];
-            closeReview();
-            invalidate();
-            notify(
-              `Ready · ${children.length - reused} indexed · ${reused} reused`,
+        const baseline = previous.size;
+        const missing = [...previous.keys()].filter(
+          (path) => !eligible.some((c) => c.path === path),
+        ).length;
+        status.textContent = `${eligible.length} eligible ${fileNoun(eligible.length)} · ${bytes} bytes · ${total - eligible.length} skipped · ${selection.entries.reduce((n, e) => n + e.file.size, 0)} bytes total`;
+        review.innerHTML = `<h3 tabindex="-1">Review ${escape(label)}</h3><strong>Folder · ${escape(root)}</strong>
+ <p>${reasons}</p>
+ <div id="folderTotals" role="status"></div>
+ <fieldset id="folderSelection"><legend>Choose files to include</legend>
+ <label class="nx-rule"><input type="checkbox" id="folderAll">Select all eligible files</label>
+ <div class="sm-tree"></div></fieldset>
+ <p id="folderChanges"></p>
+ <details id="folderSnapshot"><summary>Snapshot details</summary><code>${result.revision}</code></details>
+ ${target ? '<button type="button" class="nx-btn primary" id="approve"></button>' : ""}`;
+        if (add) add.save.id = "approve";
+        const approval = $("approve"),
+          choices = $("folderSelection");
+        function projectSelection(chosen) {
+          if (token.signal.aborted || choices.disabled) return;
+          const n = chosen.length;
+          const summary = projectFolder(chosen, docs, enabled, reserved.length);
+          const excess = [];
+          if (summary.slots < 0)
+            excess.push(
+              `${-summary.slots} document slot${summary.slots === -1 ? "" : "s"} over 20`,
             );
-            ($("question") ?? main).focus();
-          } catch (error) {
-            if (!token.signal.aborted) fail(error);
-          } finally {
-            clearTimeout(alarm);
+          if (summary.units > limits.characters)
+            excess.push(
+              `${summary.units - limits.characters} UTF-16 unit${summary.units === limits.characters + 1 ? "" : "s"} over 100,000`,
+            );
+          const over =
+            Math.max(summary.group, summary.passages) - limits.sentences;
+          if (over > 0) excess.push(over + " over 1,000 passages");
+          problem.textContent = excess.length
+            ? excess.join(" · ") + ". Select fewer files."
+            : "";
+          $("folderTotals").textContent =
+            `${n} selected · ${summary.bytes} bytes · ${summary.units - storedUnits(docs)} UTF-16 units · ${summary.group} folder ${summary.group === 1 ? "passage" : "passages"}. Tab after import · ${Math.max(0, summary.slots)} document slots left · ${summary.active} active ${fileNoun(summary.active)} · ${summary.passages}/1,000 passages · ${summary.units}/100,000 UTF-16 units`;
+          $("folderSnapshot").hidden = n !== eligible.length;
+          if (target) {
+            if (baseline) {
+              const diff = compare(chosen, new Map(previous));
+              const omitted =
+                baseline -
+                missing -
+                chosen.filter((c) => previous.has(c.path)).length;
+              $("folderChanges").textContent =
+                diff.summary +
+                ` · ${omitted} deselected · ${missing} missing or excluded`;
+            } else
+              $("folderChanges").textContent =
+                "Previous file list unavailable. Review a full rebuild without reuse.";
+            approval.textContent = `Replace ${label} with ${n} reviewed ${fileNoun(n)}`;
           }
-        };
+          approval.disabled = !n || excess.length > 0;
+          if (add)
+            add.reason.textContent = !n
+              ? "Select files or a folder to include."
+              : excess.length
+                ? "Select fewer files to fit the limits."
+                : `Add one collection with ${n} ${fileNoun(n)}.`;
+          approval.onclick = async function approve() {
+            if (
+              token.signal.aborted ||
+              approval.onclick !== approve ||
+              approval.disabled ||
+              choices.disabled ||
+              !n ||
+              excess.length
+            )
+              return;
+            choices.disabled = true;
+            approval.disabled = true;
+            add?.busy(true);
+            again.hidden = true;
+            name.readOnly = consent.disabled = true;
+            status.tabIndex = -1;
+            status.focus();
+            const deadline = performance.now() + 9000;
+            const expired = () =>
+              new FolderError("Index timed out. Select folder again.");
+            const alarm = setTimeout(() => fail(expired()), 9000);
+            token.signal.addEventListener("abort", () => clearTimeout(alarm), {
+              once: true,
+            });
+            function current() {
+              if (!modal.open || !approval.isConnected) token.abort();
+              token.signal.throwIfAborted();
+              if (performance.now() >= deadline) throw expired();
+              if (
+                (add && !add.selected()) ||
+                docs !== version ||
+                name.value.trim() !== label ||
+                !consent.checked
+              )
+                throw new FolderError("Review changed. Select folder again.");
+            }
+            try {
+              const verified = await queueFolder(async () => {
+                current();
+                const frozen = tree(
+                  chosen.map((c) => c.file),
+                  label,
+                  [...docs, ...reserved],
+                );
+                const io = reader(current, current);
+                return scan(
+                  frozen,
+                  io,
+                  docs.length + reserved.length,
+                  storedUnits(docs),
+                );
+              });
+              current();
+              const { children, revision } = verified;
+              if (
+                verified.root !== root ||
+                children.length !== n ||
+                children.some(
+                  (c, i) =>
+                    c.path !== chosen[i].path ||
+                    c.size !== chosen[i].size ||
+                    c.digest !== chosen[i].digest,
+                )
+              )
+                throw new FolderError("Folder changed. Select folder again.");
+              const { kept } = compare(children, previous);
+              const group = {
+                id: target?.id ?? ++sequence,
+                label,
+                revision,
+                root,
+                time: captured,
+                count: n,
+              };
+              const step = async (n) => {
+                current();
+                status.innerHTML = `Indexing ${n} of ${children.length} · ${n} complete · ${children.length - n} queued · ${children.slice(0, n).filter((c) => kept.has(c.path)).length} reused · ${total - eligible.length} skipped · ${eligible.length - children.length} not selected · 0 failed <progress aria-label="Indexing" value="${n}" max="${children.length}"></progress>`;
+                if (add)
+                  add.reason.textContent =
+                    "Indexing " +
+                    label +
+                    " · " +
+                    n +
+                    " processed · " +
+                    (children.length - n) +
+                    " remaining";
+                await new Promise((resolve) => setTimeout(resolve, 0));
+                current();
+              };
+              await step(0);
+              const indexed = await build(children, group, step, kept, enabled);
+              current();
+              capacity(children, docs, enabled, reserved.length);
+              current();
+              const reused = kept.size;
+              suspended.delete(group.id);
+              docs = [...docs, ...indexed];
+              closeReview();
+              invalidate();
+              const message = `Ready · ${children.length - reused} indexed · ${reused} reused`;
+              if (add) focusAdded(docs.length - indexed.length, message);
+              else {
+                notify(message);
+                ($("question") ?? main).focus();
+              }
+            } catch (error) {
+              if (!token.signal.aborted) fail(error);
+            } finally {
+              clearTimeout(alarm);
+            }
+          };
+        }
+        folderChoices(
+          review.querySelector(".sm-tree"),
+          eligible,
+          projectSelection,
+        );
+        check();
         picker.closest("label").hidden = consent.closest("label").hidden = true;
         again.hidden = false;
         review.querySelector("h3").focus();
@@ -694,131 +903,76 @@ export function mountWorkspace() {
         clearTimeout(timer);
       }
     };
+    if (add) return dispose;
     name.focus();
   }
-  function addSource() {
-    dialog(
-      "Add source",
-      `${"webkitdirectory" in document.createElement("input") ? btn("folder", "layers", "Folder") : "<p>Folder selection unavailable. Use File or Paste.</p>"}<p>Choose a Markdown or text file, or paste text. It stays in this tab.</p>
- <label>Choose file<input type="file" id="file" accept=".md,.txt,text/plain,text/markdown"></label>
- <label>Source name<input id="name" maxlength="120" placeholder="Project notes"></label>
- <label>Source preview<textarea id="body" rows="7" spellcheck="false" aria-describedby="contentCount feedback"></textarea></label>
- <section id="meter" aria-label="Import preview" role="status" aria-atomic="true">
- <div><strong>Selected after adding</strong><strong id="used"></strong></div>
- <progress id="capacity" aria-label="Selected passages" max="${limits.sentences}"></progress>
- <div><span id="contentCount"></span><span id="remaining"></span></div>
- <div class="nx-model"><strong>Model tokens</strong><span>Unavailable · No model connected</span></div>
- </section>
- <p id="feedback" role="alert"></p>${btn("save", "add", "Add to context", "Add to context", "primary")}`,
+  function focusAdded(index, summary) {
+    const first = $("sources").querySelector(
+      '[data-action="doc:' + index + '"]',
     );
-    const file = $("file"),
-      feedback = $("feedback"),
-      name = $("name"),
-      body = $("body"),
-      save = modal.querySelector("[data-action=save]");
-    let original;
-    function draftSource() {
-      return {
-        generated: name.dataset.generated === "true",
-        name: name.value.trim(),
-        text: original ?? body.value,
-        enabled: true,
-      };
-    }
-    function preview(mask = false) {
-      const draft = draftSource();
-      feedback.textContent = "";
-      $("capacity").hidden = true;
-      $("used").textContent = "";
-      $("remaining").textContent = "";
-      if (draft.text.length > limits.characters) {
-        $("contentCount").textContent = "Source too large";
-        feedback.textContent =
-          "Shorten the draft to 100,000 UTF-16 units or fewer.";
-        return;
-      }
-      $("contentCount").textContent = "";
-      try {
-        const candidate = inspectSource(draft, policy);
-        if (mask) body.value = candidate.text;
-        const count = [...candidate.text.replace(/\p{White_Space}/gu, "")]
-          .length;
-        $("contentCount").textContent =
-          count.toLocaleString("en-US") + " non-space characters";
-        if (!candidate.name || !candidate.text.trim()) return;
-        checkLabel(candidate.name, [
-          ...docs.filter((d) => d.group),
-          ...reservations(),
-        ]);
-        slots(docs.length + suspended.size + 1);
-        const used = selectionSize([...docs, candidate]);
-        $("capacity").hidden = false;
-        $("capacity").value = used;
-        $("used").textContent =
-          used.toLocaleString("en-US") + " / 1,000 passages";
-        $("remaining").textContent = limits.sentences - used + " passages left";
-        return candidate;
-      } catch (e) {
-        feedback.textContent = e.message;
-      }
-    }
-    name.oninput = () => preview(true);
-    body.onchange = () => preview(true);
-    body.oninput = (event) => {
-      original = undefined;
-      preview(event.inputType === "insertFromPaste");
-    };
-    preview();
-    save.onclick = (event) => {
-      event.stopPropagation();
-      const candidate = preview();
-      if (!candidate) {
-        if (!feedback.textContent)
-          feedback.textContent = "Enter a name and source text.";
-        return;
-      }
-      docs.push(candidate);
+    const target =
+      mobile.matches || prefs.hidden
+        ? $("bar").querySelector("[data-action=sources]")
+        : first;
+    (target ?? main).focus();
+    notify(
+      summary +
+        (scope
+          ? " · Still searching Only. Choose All selected sources to include the new addition."
+          : ""),
+    );
+  }
+  function addSource() {
+    const opener = document.activeElement;
+    function dismiss(e) {
+      e?.preventDefault();
+      closeReview();
       modal.close();
-      modal.replaceChildren();
-      render();
-      notify("Source added to context");
-    };
-    file.onchange = async () => {
-      const f = file.files[0];
-      if (!f) return;
-      file.value = "";
-      save.disabled = true;
-      file.disabled = true;
-      body.readOnly = name.readOnly = true;
-      feedback.textContent = "Reading file…";
-      try {
-        if (f.size > 400000 || !/[.](txt|md)$/i.test(f.name))
-          throw Error("Choose a .txt or .md file under 400 KB.");
-        const generated = inspectName(f.name, policy);
-        const text = new TextDecoder("utf-8", {
-          fatal: true,
-          ignoreBOM: true,
-        }).decode(await f.arrayBuffer());
-        if (!modal.open || !file.isConnected) return;
-        const safe = redact(text, policy.personal);
-        name.value = f.name.slice(0, 120);
-        original = safe;
-        body.value = safe;
-        name.dataset.generated = String(generated);
-        preview();
-      } catch (e) {
-        feedback.textContent =
-          e instanceof InspectionError
-            ? e.message
-            : e.name === "NotAllowedError"
-              ? "Permission denied. Paste the text instead."
-              : "Cannot read this file. Choose UTF-8 .txt or .md under 400 KB.";
-      } finally {
-        save.disabled = false;
-        file.disabled = false;
-        body.readOnly = name.readOnly = false;
-      }
-    };
+      if (opener.isConnected && opener !== document.body) opener.focus();
+      else returnFocus();
+    }
+    cancelReview = chooser(
+      modal,
+      icon,
+      (kind, panel, save, reason, busy, selected) => {
+        if (kind === "folder")
+          return folderDialog(undefined, {
+            panel,
+            save,
+            reason,
+            busy,
+            selected,
+          });
+        const version = docs;
+        return notes({
+          panel,
+          files: kind === "files",
+          save,
+          reason,
+          selected,
+          busy,
+          read: fileRead,
+          policy,
+          docs,
+          reserved: reservations(),
+          current: () => docs === version,
+          publish(items) {
+            const start = docs.length;
+            docs = [...docs, ...items];
+            closeReview();
+            modal.close();
+            render();
+            focusAdded(
+              start,
+              items.length === 1
+                ? "Source added to context"
+                : items.length + " sources added to context",
+            );
+          },
+        });
+      },
+      dismiss,
+    );
   }
   function selectSources(enabled, index) {
     const next = docs.map((d, i) =>
@@ -837,6 +991,8 @@ export function mountWorkspace() {
         runs = [];
         selected = null;
         draft = "";
+        closeReview();
+        modal.close();
         modal.replaceChildren();
         rail();
         diagnostics();
@@ -856,7 +1012,7 @@ export function mountWorkspace() {
     const target = suspended.get(id) ?? children[0].group;
     dialog(
       "Remove " + target.label + "?",
-      `<p>${children.length} files available. Removal clears old answers and stops pending work. Your disk files stay unchanged.</p>` +
+      `<p>${children.length} ${fileNoun(children.length)} available. Removal clears old answers and stops pending work. Your disk files stay unchanged.</p>` +
         btn("keep:" + id, "left", "Keep folder") +
         btn("confirm:" + id, "close", "Confirm removal"),
     );
@@ -876,7 +1032,7 @@ export function mountWorkspace() {
       ) +
         btn("refresh:" + group.id, "add", "Refresh by selecting again") +
         removal(group.id) +
-        `<p>${group.count} files · Ready · This tab only</p><details><summary>Snapshot</summary>${group.time} · ${group.revision}</details>` +
+        `<p>${group.count} ${fileNoun(group.count)} · Ready · This tab only</p><details><summary>Snapshot</summary>${group.time} · ${group.revision}</details>` +
         docs
           .filter((d) => d.group === group)
           .map(
@@ -956,7 +1112,6 @@ export function mountWorkspace() {
       });
     }
     if (a === "retry") return folderDialog(suspended.get(Number(index)));
-    if (a === "folder") return folderDialog();
     if (Object.hasOwn(pages, a)) return navigate(a);
     if (a === "rail" || a === "sources") {
       if (mobile.matches) {
@@ -987,7 +1142,7 @@ export function mountWorkspace() {
     else if (a === "help")
       dialog(
         "Workspace guide",
-        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Keep up to 20 sources, 100,000 UTF-16 units per tab and 1,000 passages selected. Only the latest 20 executions are retained in memory. Reload to clear.</p>" +
+        "<p>Use Ctrl or ⌘ + K to search. Enter runs a question. Shift + Enter adds a line. Escape dismisses a panel.</p><p>Search by keyword or enter a phrase in double quotes. Use backticks for a whole symbol. Standalone names like source_ids also match exactly. Exact searches are case-sensitive.</p><p>Answers come from your selected documents. No model is connected. The three included guides are searchable text.</p><p>Use Add Source to choose Files, Folder or Paste Text. Folder starts with nothing selected. Expand a branch to see files. Check files or entire branches and review the projected tab limits. Choose + Add to context. Only and Studio limits can narrow search even when a source is included.</p><p>The tab has 20 document slots. Each folder child uses one, even when disabled. Keep within 100,000 UTF-16 units per tab and 1,000 passages selected. Only the latest 20 executions are retained in memory. Reload to clear.</p>" +
           String.raw`<details>
             <summary>Connect Hermes or another MCP client</summary>
             <p>Stdio preview only. No connection has been tested. Browser imports give no agent access.</p>
@@ -1111,7 +1266,7 @@ export function mountWorkspace() {
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      palette();
+      if (!modal.classList.contains("sm")) palette();
     }
     if (e.key === "Escape" && !modal.open) {
       if (document.body.classList.contains("show-nav")) action("rail");

@@ -338,3 +338,149 @@ test("same-size changes and renamed files rebuild, clean and incremental maps ag
     0,
   );
 });
+
+import {
+  inspectFolder,
+  projectFolder,
+  folderRevision,
+  sources,
+} from "../collection.mjs";
+const preview = (files, ops = io) =>
+  inspectFolder(tree(files, "Notes", []), ops);
+test("folder preview inspects safely and keeps eligible metadata without decoded content", async () => {
+  const list = [
+    ...fixture(),
+    sample(".hidden/a.md", "Hidden."),
+    sample("empty.md", " "),
+  ];
+  const reads = [];
+  const result = await preview(list, {
+    ...io,
+    read(file) {
+      reads.push(file.name);
+      return io.read(file);
+    },
+  });
+  assert.equal(reads.includes("a.md"), false);
+  assert.equal(reads.includes("diagram.svg"), false);
+  assert.equal(result.bytes, 70);
+  assert.deepEqual(result.skips, {
+    hidden: 1,
+    unsupported: 1,
+    binary: 1,
+    private: 1,
+    empty: 1,
+  });
+  assert.deepEqual(
+    result.children.map((c) => c.path),
+    ["north/README.md", "south/README.md", "south/guide.txt"],
+  );
+  assert.ok(result.children.every((c) => !("text" in c)));
+  assert.equal(
+    await folderRevision(result.children, io),
+    (await inspect(list)).revision,
+  );
+  const south = result.children[1];
+  assert.equal(south.file, list[2]);
+  assert.equal(south.units, list[2].data.toString().length);
+  assert.equal(south.passages, 3);
+  assert.equal(
+    south.digest,
+    "6568e3b857473eff58ff8ba424d43d1a03603214633d68fd7366cc3137712f29",
+  );
+});
+test("folder preview allows a smaller selection from an oversized aggregate", async () => {
+  const files = Array.from({ length: 21 }, (_, n) =>
+    sample(n + ".md", "x".repeat(5000)),
+  );
+  const { children } = await preview(files);
+  assert.equal(children.length, 21);
+  assert.equal(children[20].units, 5000);
+});
+test("folder preview stops on expiry or unsafe hierarchy without reading further", async () => {
+  let reads = 0;
+  const ops = {
+    ...io,
+    read(file) {
+      reads++;
+      return io.read(file);
+    },
+    progress() {
+      throw Error("Expired");
+    },
+  };
+  assert.throws(() =>
+    preview([...fixture(), sample(".git/test.txt", "Unsafe")], ops),
+  );
+  assert.equal(reads, 0);
+  await assert.rejects(preview(fixture(), ops), /Expired/);
+  assert.equal(reads, 1);
+});
+
+test("folder budget projects uncapped totals for empty and disabled selections", async () => {
+  const { children } = await preview([sample("a.md", "x. ".repeat(994))]);
+  const docs = [part(19), { ...part(1, "off"), enabled: false }];
+  const shown = projectFolder(children, docs, true, 17);
+  assert.deepEqual(shown, {
+    slots: 0,
+    group: 994,
+    passages: 1013,
+    active: 2,
+    bytes: 2982,
+    units: 3042,
+  });
+  assert.deepEqual(projectFolder(children, docs, false, 18), {
+    ...shown,
+    slots: -1,
+    passages: 19,
+    active: 1,
+  });
+  assert.deepEqual(projectFolder([], [], true, 0), {
+    slots: 20,
+    group: 0,
+    passages: 0,
+    active: 0,
+    bytes: 0,
+    units: 0,
+  });
+});
+test("folder budget shows exact and one-over passage, slot and unit limits", async () => {
+  const all = await preview([
+    sample("a.md", "x. ".repeat(999)),
+    sample("b.md", "y".repeat(97003)),
+    sample("c.md", "z"),
+  ]);
+  const exact = projectFolder(all.children.slice(0, 2), [], true, 18);
+  assert.deepEqual(exact, {
+    slots: 0,
+    group: 1000,
+    passages: 1000,
+    active: 2,
+    bytes: 100000,
+    units: 100000,
+  });
+  assert.deepEqual(projectFolder(all.children, [], true, 18), {
+    slots: -1,
+    group: 1001,
+    passages: 1001,
+    active: 3,
+    bytes: 100001,
+    units: 100001,
+  });
+});
+
+test("a selected pair has the approved revision and occupies two slots under one source", async () => {
+  const all = await preview(fixture());
+  const pair = all.children.filter((c) => c.path.endsWith("/README.md"));
+  const projected = projectFolder(pair, [], true, 0);
+  assert.equal(projected.slots, 18);
+  const reread = await inspect(pair.map((c) => c.file));
+  assert.equal(reread.revision, await folderRevision(pair, io));
+  assert.notEqual(reread.revision, await folderRevision(all.children, io));
+  const group = { label: "Notes" };
+  const built = await build(reread.children, group, () => {});
+  assert.deepEqual(
+    sources([part(1), ...built]).map((s) => s.name),
+    ["d", "Notes"],
+  );
+});

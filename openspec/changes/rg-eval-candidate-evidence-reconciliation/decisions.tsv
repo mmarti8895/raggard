@@ -1,0 +1,8 @@
+ts	phase	decision	why	evidence	result
+2026-12-23T21:16:15-05:00	Scope	Keep the archive immutable	The historical decision addresses another revision	matrix.md	No existing change covers this review
+2026-12-23T21:17:05-05:00	Inputs	Compare the first parent and closeout separately	The pilot path list is partial	matrix.md	387 and 213 diff entries
+2026-12-23T21:18:28-05:00	Lineage	Retain Git and checkout hashes	The launcher has mixed working line endings	matrix.md	No historical results promoted
+2026-12-23T21:19:26-05:00	Replay	Require synthetic-only platform checks	Default parity includes a separate browser fixture	verification.md	No replay authorized
+2026-12-23T21:21:07-05:00	Review	Distinguish private reuse from grant revival	The old reader remains denied after approved refresh	verification.md	Corrected
+2026-12-23T21:21:36-05:00	Review	Require positive reuse at the ceiling	The existing overrun test cannot prove acceptance with reuse	verification.md	Added explicit control
+2026-12-23T21:22:23-05:00	Scope	Restore absence of generated config	The CLI created a default outside the change	review.md	Pre-existing inventory preserved

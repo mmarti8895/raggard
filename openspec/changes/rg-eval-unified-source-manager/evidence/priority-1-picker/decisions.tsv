@@ -1,0 +1,6 @@
+ts	phase	decision	why	evidence	result
+2026-12-23T13:30:30-05:00	recovery	Reuse all checked inputs	Protect earlier uncommitted work	recovery.md	333 and 307 historical entries matched
+2026-12-23T13:31:00-05:00	design	Model the Domain	Derive picker state from the name and review box without retaining extra flags	nexus/app.mjs	Four states
+2026-12-23T13:31:45-05:00	red	Test Behavior, Not Implementation	Check missing steps, message text and effective disability on the real form	results.md	Four failures and two browser reproductions
+2026-12-23T13:33:25-05:00	review	Fix Root Causes	Separate resetting the picker from sending status while reporting an error	results.md	Transient ready announcement removed
+2026-12-23T13:35:00-05:00	verification	Prove It Works	Exercise actual file and directory inputs and native browser zoom	results.md	Synthetic selection and keyboard approval passed

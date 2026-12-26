@@ -1,0 +1,13 @@
+ts	phase	decision	why	evidence	result
+2026-12-23T21:46:56-05:00	Prerequisites	Keep Linux proof open	No Node and Git rejected the required option	inputs.md	Blocked
+2026-12-23T21:48:33-05:00	Windows	Use private detached checkout	Existing worktree differs from the merge	before.sha256	Exact candidate
+2026-12-23T21:50:27-05:00	Admission	Accept Windows inputs only	Independent recomputation matched 9510 entries and paper checks	controls.md	11 controls and zero synthetic product credit
+2026-12-23T21:52:06-05:00	Safety	Inspect denial and recovery before broader replay	Passing tests needed stronger negative cases	checks/D.md	Supplemental probes required
+2026-12-23T21:54:41-05:00	Coverage	Preserve first gate failure	The environment selected different readiness branches	results/full.txt	99.93 percent branches
+2026-12-23T21:56:35-05:00	Network	Use existing offline sandbox for browser forks	Forks omit the operator proxy settings	checks/F-WINDOWS.md	Loopback worked with outbound block identity
+2026-12-23T21:57:37-05:00	Windows	Withhold paired interface credit	Sandbox denied pwsh.exe	results/parity.txt	Partial only
+2026-12-23T21:59:31-05:00	Coverage	Restore discovery of approved offline tools	Targeted probe identified Python readiness branch	results/full-tools.txt	476 passed and all three coverage gates met
+2026-12-23T22:01:34-05:00	Ranking	Verify boundary with two distinct answers	Three answers could mask the shortlist cutoff	results/C-boundary.txt	Rank 1001 excluded
+2026-12-23T22:03:35-05:00	Custody	Recycle only verified temporary root	Automatic review blocked permanent removal	review.md	Original path absent and one recoverable entry
+2026-12-23T22:04:11-05:00	Validation	Keep planning and pilot results distinct	The worktrees contain different active changes	checks/G.md	Planning 33 of 33 and pilot 32 of 32 strict
+2026-12-23T22:04:31-05:00	Progress	Leave all incomplete checks open	No independent paired or Linux run	review.md	6 of 11 tasks complete

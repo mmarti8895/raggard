@@ -40,6 +40,18 @@ test("serves only the client to the loopback origin", async (t) => {
     (await fetch(base + "/app.css")).headers.get("content-type"),
     /css/,
   );
+  const manager = await fetch(base + "/source-manager.mjs");
+  assert.equal(manager.status, 200);
+  assert.match(manager.headers.get("content-type"), /javascript/);
+  assert.match(
+    manager.headers.get("content-security-policy"),
+    /connect-src 'none'/,
+  );
+  assert.equal((await fetch(base + "/source-manager.mjs?path=x")).status, 404);
+  assert.equal(
+    (await fetch(base + "/source-manager.mjs", { method: "POST" })).status,
+    404,
+  );
   assert.equal((await fetch(base + "/collection.mjs")).status, 200);
   assert.equal(
     (await fetch(base + "/collection.mjs", { method: "POST" })).status,

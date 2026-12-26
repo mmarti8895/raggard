@@ -1,0 +1,11 @@
+check	task	state	decision	proof
+FT-PLAN	1.1	PASS	Approved six planning files and exact 504-entry chooser baseline before edits	inspection.md
+FT-INSPECT	1.1	PASS	Bound privacy inspection before exposing eligible metadata and measure before admission	inspection.md
+FT-CHOICE	1.2	PASS	Keep native disclosure and path selection independent	selection.md
+FT-LIMIT	1.2	PASS	Show the selected group and projected tab, count disabled storage and reserved slots	selection.md
+FT-ZOOM	1.2	PASS	Keyboard and visible focus at 100% and 200% in both themes	native-zoom.md
+FT-PUBLISH	1.3	PASS	Bound the reread and require exact selection identity before publishing	selection.md
+FT-REVIEW	1.2,1.3	PASS	Independent correction review with 46 passing tests	selection.md
+FT-REPLACE	1.4	PASS	Preserve suspension and require fresh selection, full rebuild when membership is lost	results.md
+FT-SPEECH	1.4	BLOCKED	Spoken feedback missing and no additional narration authorized	results.md
+FT-TEMP	cleanup	BLOCKED	Verified isolated four-file source copy remains under local removal policy	results.md

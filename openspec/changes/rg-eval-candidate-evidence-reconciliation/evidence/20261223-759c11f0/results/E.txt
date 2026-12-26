@@ -1,0 +1,48 @@
+✔ repeated excerpts leave room for conflicting support without a model (1287.9191ms)
+✔ withdrawing the grant during a duplicate refill withholds the complete answer (951.8189ms)
+✔ duplicate refill never opens more than three files (1395.7074ms)
+✔ hybrid returns pinned bytes without lexical overlap and respects withdrawal (1297.3038ms)
+✔ model failure or incompatible vectors falls back only on a valid keyword index (1665.8359ms)
+✔ reuse binds embeddings to model, grant selection, indexing mode and Git blob (2083.4078ms)
+✔ a catalog without any usable passage vectors reports lexical fallback (690.1514ms)
+✔ repository results verify only winning blobs, preserve global order and cite pinned bytes (1773.6957ms)
+✔ repository scope is explicit and limited to indexed Git catalogs (563.9637ms)
+✔ missing, incomplete or mismatched snapshots cannot return a hit or a false miss (1627.9368ms)
+✔ a mid-read withdrawal or deadline withholds all repository results (772.1822ms)
+✔ repository scope enforces combined materialization limits (894.8905ms)
+✔ malformed versioned counts fall back on read and cannot be reused (2043.3045ms)
+✔ expiry after Git finishes prevents publishing even a reuse-only build (745.4185ms)
+✔ keyword search uses verified counts while evidence and authority come from live inputs (1348.4573ms)
+✔ stale terms, missing Git objects and mid-read revocation never supply evidence (929.8157ms)
+✔ only indexed Git catalogs get the larger grant budget (810.0008ms)
+✔ refresh reuses unchanged Git blobs and forgets deleted and excluded terms (2184.6687ms)
+✔ index encoding counts UTF-8 bytes (11.3016ms)
+✔ indexing requires explicit permission and bounded grants (278.6626ms)
+✔ unusable previous snapshots cannot grant access or overwrite existing files (1407.4086ms)
+✔ section ranking verifies both sides, repeated offsets, late evidence and valid misses (1523.9275ms)
+✔ section ranking keeps global ties and refills duplicate passages beyond three sections (844.2302ms)
+✔ combined offset ceiling applies to preview, publish, reuse and supplied indexes (2821.7857ms)
+✔ stop opening blobs at the first aggregate overrun (1117.59ms)
+✔ section cancellation stops between groups and a fresh retry preserves the snapshot (866.4246ms)
+✔ long refresh preserves clean equivalence and never restores a withdrawn grant (1776.7552ms)
+✔ sources validates the full lexical snapshot and keeps independent ID reads (2883.0792ms)
+✔ publisher leaves a competing companion untouched when the grant link fails (431.1148ms)
+✔ sources refuses readiness if the companion changes during verification (587.009ms)
+✔ sources refuses a rehashed index beyond the character limit (840.9623ms)
+✔ in-flight repository hits and misses refuse withdrawal at the final authority read (736.9419ms)
+✔ reviewed paths and IDs survive branch and checkout changes without overwriting grants (4871.3968ms)
+✔ invalid options and unmatched scopes fail closed (679.2292ms)
+✔ invalid blobs cannot leave a partial catalog (2486.1638ms)
+✔ generated directory rules preserve build scripts and supported extensions (0.8785ms)
+✔ network output is rejected before attempting Git discovery (0.2873ms)
+✔ no truncation, ambiguous IDs or scope expansion (1.3994ms)
+✔ command reports preview JSON and a safe error on failure (541.3891ms)
+✔ indexed Git accepts the complete 999, 1000 and 1001 passage blobs (1153.3165ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39335.0616
