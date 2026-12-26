@@ -16,20 +16,42 @@ def malformed(key: str, value: object) -> dict[str, Any]:
     return {key: value}
 
 
+ROLES = ("initiator", "guardian", "controller", "worker")
+CAPS = tuple(q.Cap(role, "bound-" + role, 50, 250000) for role in ROLES)
+
+
+def readings(cpu: int, peak: int, fds: int) -> q.Samples:
+    return tuple(
+        q.Sample(cap.role, cap.binding, "process-" + cap.role, cpu, peak, fds)
+        for cap in CAPS
+    )
+
+
 class MeterTests(TestCase):
     def setUp(self):
         self.limits = Supervisor().limits
-        self.caps = ((40, 200000),) * 5
-        self.peaks = ((40, 200000, 64),) * 5
+        self.caps = CAPS
+        self.peaks = readings(50, 250000, 64)
         self.meter = q.Meter(self.limits, self.caps)
 
-    def test_envelope_requires_five_finite_partitions(self):
+    def test_envelope_requires_four_role_bound_partitions(self):
         for caps in (
             self.caps[:-1],
             list(self.caps),
+            self.caps[::-1],
+            (self.caps[1],) + self.caps[1:],
+            (replace(self.caps[0], binding=self.caps[1].binding),) + self.caps[1:],
             *(
                 (bad,) + self.caps[1:]
-                for bad in ((40,), [40, 1], (True, 5), (3, 0), (41, 5), (2, 200001))
+                for bad in (
+                    (40,),
+                    [40, 1],
+                    replace(CAPS[0], binding=""),
+                    replace(CAPS[0], cpu_ms=True),
+                    replace(CAPS[0], rss_bytes=0),
+                    replace(CAPS[0], cpu_ms=51),
+                    replace(CAPS[0], rss_bytes=250001),
+                )
             ),
         ):
             with self.subTest(caps=caps), self.assertRaises(pg.Denied):
@@ -77,23 +99,28 @@ class MeterTests(TestCase):
                     self.meter.charge(**{key: bad})
 
     def test_individual_high_water_and_sample_integrity(self):
-        samples = ((2, 3, 10),) * 5
+        samples = readings(2, 3, 10)
         self.assertEqual(
-            self.meter.observe(samples), lab.Usage(10, 15, 0, 0, 0, 1, 1, 0)
+            self.meter.observe(samples), lab.Usage(8, 12, 0, 0, 0, 1, 1, 0)
         )
         for invalid in (
             samples[:-1],
             list(samples),
+            samples[::-1],
             *(
                 (bad,) + samples[1:]
                 for bad in (
-                    (1, 3, 0),
-                    (2, 2, 0),
-                    (41, 3, 0),
-                    (2, 200001, 0),
-                    (2, 3, -1),
-                    (2, 3, 65),
-                    (2, 3, True),
+                    replace(samples[0], cpu_ms=1),
+                    replace(samples[0], rss_bytes=2),
+                    replace(samples[0], cpu_ms=51),
+                    replace(samples[0], rss_bytes=250001),
+                    replace(samples[0], descriptors=-1),
+                    replace(samples[0], descriptors=65),
+                    replace(samples[0], descriptors=True),
+                    replace(samples[0], process="replacement"),
+                    replace(samples[0], binding=samples[1].binding),
+                    replace(samples[0], **malformed("final", 1)),
+                    samples[1],
                     (2,),
                     [2, 3, 0],
                 )
@@ -102,6 +129,21 @@ class MeterTests(TestCase):
             with self.subTest(sample=invalid), self.assertRaises(pg.Denied):
                 sample: Any = invalid
                 self.meter.observe(sample)
+
+    def test_processes_are_distinct_and_final_usage_is_immutable(self):
+        samples = readings(1, 1, 1)
+        collision = replace(samples[1], process=samples[0].process)
+        with self.assertRaises(pg.Denied):
+            self.meter.observe((samples[0], collision, *samples[2:]))
+        ended = (samples[0],) + tuple(
+            replace(s, descriptors=0, final=True) for s in samples[1:]
+        )
+        exited = frozenset(ROLES[1:])
+        self.assertEqual(self.meter.observe(ended, exited=exited).cpu_ms, 4)
+        with self.assertRaises(pg.Denied):
+            self.meter.observe(
+                (*ended[:-1], replace(ended[-1], cpu_ms=2)), exited=exited
+            )
 
     def test_cleanup_reserves_interruption_time(self):
         for limits in (
@@ -128,11 +170,18 @@ class Host(Supervisor):
             1,
             95,
             9000,
-            ("host", "ubuntu-24.04", "sid", "session"),
+            (
+                "host",
+                "native-ubuntu-24.04-amd64",
+                "boot",
+                "session",
+                "console",
+                "operator",
+            ),
             "a" * 64,
             "b" * 64,
             sha256(self.value).hexdigest(),
-            ((40, 200000),) * 5,
+            CAPS,
             "0" * 64,
         )
         self.seal = self.permit.digest()
@@ -145,7 +194,8 @@ class Host(Supervisor):
             "channel",
             q.CONTROLS,
             self.live,
-            ((1, 1000, 5),) * 5,
+            readings(15, 1000, 5),
+            q.Slot(0, "READY", self.permit.predecessor),
         )
         self.record = q.Slot(0, "READY", "0" * 64)
         self.transitions: list[str] = []
@@ -156,6 +206,7 @@ class Host(Supervisor):
         self.on_stage: Any = None
         self.outcome_changes: dict[str, Any] = {}
         self.proof_changes: dict[str, Any] = {}
+        self.controller_changes: dict[str, Any] = {}
         self.compare_override: Any = None
         self.active = False
         self.projection = tuple(
@@ -186,6 +237,9 @@ class Host(Supervisor):
 
     def attest(self):
         self.step("attest")
+        self.witness = replace(self.witness, custody=self.record)
+        if self.record.state == "READY":
+            return replace(self.witness, samples=self.witness.samples[:2])
         return self.witness
 
     def deliver(self, seal):
@@ -230,6 +284,7 @@ class Host(Supervisor):
         self.active = False
 
     def observe(self, challenge, deadline):
+        self.retire("worker")
         self.step("observe")
         values = {
             "challenge": challenge,
@@ -240,8 +295,35 @@ class Host(Supervisor):
         values.update(self.proof_changes)
         return replace(self.proof_record, **values)
 
+    def retire(self, role):
+        self.witness = replace(
+            self.witness,
+            samples=tuple(
+                replace(s, descriptors=0, final=True) if s.role == role else s
+                for s in self.witness.samples
+            ),
+        )
+
+    def controller_exit(self, challenge, deadline):
+        self.retire("controller")
+        self.step("controller-exit")
+        return replace(
+            q.ControllerExit(
+                self.seal,
+                challenge,
+                self.now,
+                "process-controller",
+                "process-guardian",
+                True,
+                0,
+            ),
+            **self.controller_changes,
+        )
+
     def finish(self, pending, challenge, deadline):
+        self.retire("guardian")
         self.step("finish")
+        samples = self.witness.samples
         return replace(
             q.Exit(
                 self.seal,
@@ -253,6 +335,9 @@ class Host(Supervisor):
                 True,
                 True,
                 self.witness.samples,
+                samples[0].process,
+                samples[1].process,
+                True,
             ),
             **self.outcome_changes,
         )
@@ -262,6 +347,66 @@ class Host(Supervisor):
 
 
 class CustodyTests(TestCase):
+    def test_native_login_and_boot_must_match_the_operator(self):
+        for index, value in ((1, "wsl"), (2, ""), (4, ""), (5, "other")):
+            h = Host()
+            identity = list(h.permit.identity)
+            identity[index] = value
+            h.permit = replace(h.permit, **malformed("identity", tuple(identity)))
+            h.seal = h.permit.digest()
+            h.witness = replace(h.witness, identity=h.permit.identity, seal=h.seal)
+            self.assertEqual(h.run_once(), "DENIED")
+            self.assertNotIn("deliver", h.calls)
+
+    def test_receipt_requires_independent_normal_exit_and_final_charges(self):
+        for field, value in (
+            ("initiator", "process-guardian"),
+            ("guardian", "process-controller"),
+            ("normal_guardian_exit", False),
+        ):
+            h = Host()
+            h.outcome_changes[field] = value
+            self.assertEqual(h.run_once(), "CLEANUP_UNCONFIRMED")
+            self.assertEqual(h.record.state, "PENDING_ACK")
+        for field, reading in (
+            ("cpu_ms", 0),
+            ("rss_bytes", 0),
+            ("descriptors", 1),
+            ("final", False),
+            ("process", "reused"),
+        ):
+            h = Host()
+            end = [replace(s, descriptors=0, final=True) for s in h.witness.samples]
+            end[0] = h.witness.samples[0]
+            end[-1] = replace(end[-1], **malformed(field, reading))
+            h.outcome_changes["samples"] = tuple(end)
+            self.assertEqual(h.run_once(), "CLEANUP_UNCONFIRMED")
+            self.assertEqual(h.run_once(), "DENIED")
+
+    def test_no_legacy_topology_even_with_matching_seal(self):
+        h = Host()
+        old: Any = ((40, 200000),) * 5
+        h.permit = replace(h.permit, caps=old)
+        h.seal = h.permit.digest()
+        h.witness = replace(h.witness, seal=h.seal)
+        self.assertEqual(h.run_once(), "DENIED")
+        self.assertNotIn("deliver", h.calls)
+
+    def test_legacy_windows_identity_is_not_a_linux_session(self):
+        h = Host()
+        old: Any = ("host", "ubuntu-24.04", "sid", "session")
+        h.permit = replace(h.permit, identity=old)
+        h.seal = h.permit.digest()
+        h.witness = replace(h.witness, seal=h.seal, identity=old)
+        self.assertEqual(h.run_once(), "DENIED")
+        self.assertFalse(h.transitions)
+
+    def test_unwitnessed_final_usage_cannot_release(self):
+        h = Host()
+        h.outcome_changes["samples"] = h.witness.samples
+        self.assertEqual(h.run_once(), "CLEANUP_UNCONFIRMED")
+        self.assertEqual(h.record.state, "PENDING_ACK")
+
     def test_one_permit_covers_stage_to_witnessed_exit(self):
         h = Host()
         self.assertEqual(h.run_once(), "CHECKED")
@@ -281,6 +426,7 @@ class CustodyTests(TestCase):
                 "worker",
                 "remove",
                 "observe",
+                "controller-exit",
                 "before-PENDING_ACK",
                 "after-PENDING_ACK",
                 "finish",
@@ -312,11 +458,16 @@ class CustodyTests(TestCase):
             [
                 "interactive",
                 "confirmed",
-                "exclusive-token",
+                "native-login",
+                "exclusive-console",
+                "boot-and-session",
+                "trusted-namespace",
+                "same-user-excluded",
                 "no-impersonation",
                 "protected-bootstrap",
                 "clean-maps",
-                "isolated-relay",
+                "direct-parent",
+                "exclusive-pipes",
                 "private-handles",
                 "no-proof-inheritance",
                 "stable-root",
@@ -324,7 +475,8 @@ class CustodyTests(TestCase):
                 "security-cleared",
                 "read-only",
                 "no-links-or-mount-swaps",
-                "jobs-and-limits",
+                "inherited-hard-limits",
+                "independent-high-water",
                 "watchdog",
                 "disk-accounting",
                 "isolated-roles",
@@ -565,6 +717,120 @@ class InspectionTests(TestCase):
             Path("nexus/tests/postgres_authority_supervisor.py").resolve(),
         )
         check_source(path, path.read_text("utf8"))
+
+
+class NativeReview(TestCase):
+    def test_controller_requires_fresh_independent_empty_witness(self):
+        for field, bad in (
+            ("challenge", object()),
+            ("normal", False),
+            ("remaining", 1),
+            ("observed", 99),
+            ("observer", "process-controller"),
+            ("process", "replacement"),
+            ("seal", "bad"),
+        ):
+            with self.subTest(field=field):
+                h = Host()
+                h.controller_changes[field] = bad
+                self.assertEqual(h.run_once(), "CLEANUP_UNCONFIRMED")
+                self.assertEqual(h.record.state, "QUARANTINE")
+                self.assertNotIn("finish", h.calls)
+
+    def test_retired_worker_cannot_resume_or_revise_charges(self):
+        for field, value in (("cpu_ms", 16), ("final", False)):
+            h = Host()
+
+            def change(host, key=field, charge=value):
+                samples = host.witness.samples
+                host.witness = replace(
+                    host.witness,
+                    samples=(
+                        *samples[:-1],
+                        replace(samples[-1], **malformed(key, charge)),
+                    ),
+                )
+
+            h.hooks["controller-exit"] = change
+            self.assertEqual(h.run_once(), "CLEANUP_UNCONFIRMED")
+            self.assertEqual(h.record.state, "QUARANTINE")
+
+    def test_final_slot_wait_rechecks_revocation(self):
+        h = Host()
+
+        def after_exit(host):
+            def revoke(owner):
+                owner.witness = replace(
+                    owner.witness, controls=q.CONTROLS - {"confirmed"}
+                )
+
+            def first(owner):
+                owner.hooks["slot"] = revoke
+
+            host.hooks["slot"] = first
+
+        h.hooks["finish"] = after_exit
+        self.assertEqual(h.run_once(), "CLEANUP_UNCONFIRMED")
+
+    def test_slot_substitution_during_attestation(self):
+        h = Host()
+
+        def replace_record(host):
+            host.record = replace(host.record, seal="f" * 64)
+
+        h.hooks["attest"] = replace_record
+        self.assertEqual(h.run_once(), "DENIED")
+        self.assertNotIn("deliver", h.calls)
+
+    def test_blank_console_is_no_proof(self):
+        h = Host()
+        h.permit = replace(h.permit, identity=(*h.permit.identity[:4], " ", "operator"))
+        h.seal = h.permit.digest()
+        h.witness = replace(h.witness, seal=h.seal, identity=h.permit.identity)
+        self.assertEqual(h.run_once(), "DENIED")
+
+    def test_no_underreported_resource_may_reach_worker(self):
+        for key in (
+            "cpu_ms",
+            "rss_bytes",
+            "disk_bytes",
+            "metadata_bytes",
+            "pipe_bytes",
+            "audit_bytes",
+        ):
+            with self.subTest(resource=key):
+                h = Host()
+                usage = replace(
+                    h.snapshot.usage, **malformed(key, getattr(h.limits, key))
+                )
+                h.snapshot = replace(h.snapshot, usage=usage)
+                self.assertNotIn(h.run_once(), ("CHECKED",))
+                self.assertNotIn("worker", h.calls)
+
+    def test_exits_witnessed_in_order(self):
+        h = Host()
+
+        def disposed(host):
+            samples = host.witness.samples
+            host.witness = replace(
+                host.witness,
+                samples=(
+                    *samples[:-1],
+                    replace(samples[-1], final=True, descriptors=0),
+                ),
+            )
+
+        h.hooks["observe"] = disposed
+        self.assertEqual(h.run_once(), "CHECKED")
+        self.assertLess(
+            h.calls.index("controller-exit"), h.calls.index("before-PENDING_ACK")
+        )
+
+    def test_controller_loss_cannot_commit_pending_ack(self):
+        h = Host()
+        h.fail = "controller-exit"
+        self.assertEqual(h.run_once(), "CLEANUP_UNCONFIRMED")
+        self.assertEqual(h.record.state, "QUARANTINE")
 
 
 class ReviewCases(TestCase):

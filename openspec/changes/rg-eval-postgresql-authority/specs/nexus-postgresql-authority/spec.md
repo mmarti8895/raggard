@@ -26,6 +26,11 @@ The controller SHALL verify a separately approved profile, operator, runtime, ta
 - **WHEN** a second client races, a used permit returns after restart or current custody or operator proof is unavailable
 - **THEN** the supervisor refuses the attempt before staging and preserves every unresolved claim
 
+#### Scenario: Verify a local launch without a relay
+- **WHEN** the protected initiator receives a fresh permit for one native host and locally authenticated operator
+- **THEN** the supervisor MUST verify all four independent role bindings at their boundaries and reject legacy permits, impersonation or unknown limits before affected work
+- **AND** loss of the initiator or its verified guardian receipt blocks acceptance across restart
+
 ### Requirement: PA02 Enforce current authority per transfer
 
 The controller MUST intersect the immutable ceiling with current scoped permissions at each boundary and after waits. It SHALL fence old generations on revocation, rotation, expiry or loss of proof.
@@ -129,6 +134,11 @@ The supervisor MUST apply one finite deadline across admission, observations, re
 #### Scenario: Accept a fresh preflight receipt
 - **WHEN** the worker exits normally and the observer answers a fresh post-disposal challenge with independently measured zero occupancy
 - **THEN** acceptance still requires final current authority, fresh observations, verified process exits, a durable result and acknowledged custody within budget
+
+#### Scenario: Bound all lab connections
+- **WHEN** the authorized reader, controller, fixture owner and observer each hold their single session
+- **THEN** the lab MUST refuse any further SQL session and allow at most one separately approved cancel-only transport to the held reader
+- **AND** uncertain closure retains the slot and prevents retry until independently reconciled
 
 ### Requirement: PA08 Hand off verifiable gate evidence
 

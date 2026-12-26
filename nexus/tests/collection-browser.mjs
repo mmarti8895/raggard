@@ -60,16 +60,51 @@ export async function checkCollection(probe = async () => {}) {
     await p.context().setOffline(true);
     async function add(name = "Field notes") {
       await act("add");
-      await act("folder");
+      await p.check('[value="folder"]');
       await el("#folderName").fill(name);
       await el("#curated").check();
-      await el("#directory").setInputFiles(dir);
+      const [chooser] = await Promise.all([
+        p.waitForEvent("filechooser"),
+        el("#directory").press("Enter"),
+      ]);
+      assert.equal(await chooser.element().getAttribute("id"), "directory");
+      await chooser.setFiles(dir);
       await el("#approve").waitFor();
     }
     await act("add");
-    await act("folder");
+    await p.check('[value="folder"]');
+    const picker = el("#directory");
+    async function checkPicker(missing, disabled = true) {
+      const message = await el("#sm-reason").textContent();
+      assert.match(message, missing);
+      assert.equal(await picker.isDisabled(), disabled);
+      const described = await picker.evaluate((input) =>
+        input.ariaDescribedByElements
+          .filter(
+            (e) => e.checkVisibility() && input.closest("label").contains(e),
+          )
+          .map((e) => e.innerText)
+          .join(" "),
+      );
+      assert.ok(described.includes(message));
+      assert.match(described, /Choose Files.*folder/);
+      assert.ok(await el(".sm-submit").isDisabled());
+    }
+    await checkPicker(/collection name and check/);
     await el("#folderName").fill("Cancelled");
-    await el("#curated").check();
+    await checkPicker(/^Check the folder review box/);
+    await el("#folderName").fill("   ");
+    await checkPicker(/collection name and check/);
+    await el("#curated").press("Space");
+    await checkPicker(/^Enter a collection name\.$/);
+    await el("#folderName").fill("Cancelled");
+    await checkPicker(/^Choose a folder/, false);
+    await el("#curated").press("Space");
+    await checkPicker(/^Check the folder review box/);
+    await el("#curated").press("Space");
+    await checkPicker(/^Choose a folder/, false);
+    await p.keyboard.press("Tab");
+    assert.ok(await picker.evaluate((e) => e === document.activeElement));
     const session = await p.context().newCDPSession(p);
     await session.send("Page.enable");
     await session.send("Page.setInterceptFileChooserDialog", {
@@ -89,6 +124,23 @@ export async function checkCollection(probe = async () => {}) {
     }
     await probe("before");
     await add();
+    assert.ok(await el("#approve").isDisabled(), "Nothing selected on arrival");
+    const all = el("#folderAll");
+    const south = p.getByRole("checkbox", {
+      name: "Select folder south",
+      exact: true,
+    });
+    await south.press("Space");
+    assert.ok(await all.evaluate((e) => e.indeterminate));
+    await p
+      .getByRole("checkbox", {
+        name: "Select file south/README.md",
+        exact: true,
+      })
+      .uncheck();
+    assert.ok(await south.evaluate((e) => e.indeterminate));
+    await all.check();
+    assert.ok(await el("#approve").isEnabled());
     async function audit(stage) {
       const problems = await p.evaluate(async () => {
         const v = (
@@ -110,8 +162,10 @@ export async function checkCollection(probe = async () => {}) {
       [1440, 900],
       [820, 1024],
       [390, 844],
+      [640, 1400],
+      [320, 700],
     ]) {
-      for (const zoom of [1, 2]) {
+      for (const zoom of w === 320 ? [1] : [1, 2]) {
         await p.setViewportSize({ width: w / zoom, height: h / zoom });
         for (const dark of [false, true]) {
           await p.evaluate(
@@ -165,6 +219,18 @@ export async function checkCollection(probe = async () => {}) {
     await only(3);
     await ask("Orchid");
     await snap(p, "search");
+    const saved = await el(".nx-answer").textContent();
+    for (const exit of ["Escape", "Cancel", "Close Add Source"]) {
+      await act("add");
+      await p.check('[value="paste"]');
+      await p.fill("#name", "Draft");
+      await p.fill("#body", "Unreviewed text.");
+      if (exit === "Escape") await p.keyboard.press("Escape");
+      else await p.getByRole("button", { name: exit, exact: true }).click();
+      assert.equal(await el(".nx-answer").textContent(), saved);
+      assert.match(await el("#scope").textContent(), /Field notes/);
+      assert.equal(await el(".nx-docs > *").count(), 4);
+    }
     for (const [i, start, end] of [
       [0, 18, 31],
       [1, 35, 48],
@@ -207,6 +273,8 @@ export async function checkCollection(probe = async () => {}) {
       await el("#curated").check();
       await el("#directory").setInputFiles(dir);
       await el("#approve").waitFor();
+      assert.ok(await el("#approve").isDisabled());
+      await el("#folderAll").check();
     }
     await refresh();
     await snap(p, "refresh");
@@ -254,7 +322,11 @@ export async function checkCollection(probe = async () => {}) {
       await press("a");
       await el("#query").fill("Add source");
       await press("Enter");
-      await keyButton("folder");
+      await press("Tab");
+      await press("Tab");
+      assert.ok(await p.locator("input[value=files]:focus").count());
+      await press("ArrowDown");
+      await press("Tab");
       assert.ok(
         await el("#folderName").evaluate((n) => n === document.activeElement),
       );
@@ -280,9 +352,14 @@ export async function checkCollection(probe = async () => {}) {
       if (w === 390) await snap(p, "empty");
       await el("#directory").setInputFiles(dir);
       await el("#approve").waitFor();
+      await press("Tab");
+      assert.ok(
+        await el("#folderAll").evaluate((e) => document.activeElement === e),
+      );
+      await press("Space");
       for (
         let i = 0;
-        i < 8 &&
+        i < 22 &&
         !(await el("#approve").evaluate((b) => document.activeElement === b));
         i++
       )
@@ -325,6 +402,45 @@ export async function checkCollection(probe = async () => {}) {
       console.log("Keyboard, recovery, focus and removal", w);
     }
 
+    await p.setViewportSize({ width: 1440, height: 900 });
+    write("large.md", "Line. ".repeat(1001));
+    await add("Chosen subset");
+    await all.check();
+    assert.ok(await el("#approve").isDisabled());
+    assert.match(await el("#problem").textContent(), /1,000 passages/);
+    await audit("over budget");
+    await snap(p, "over-budget");
+    await all.uncheck();
+    await south.check();
+    await p
+      .getByRole("checkbox", { name: "Select file south/new.txt" })
+      .uncheck();
+    assert.match(await el("#folderTotals").textContent(), /^1 selected/);
+    await audit("subset");
+    await snap(p, "subset");
+    await approve();
+    assert.match(await el("#notice").textContent(), /1 indexed/);
+    await act("doc:3");
+    assert.match(await el("#modal").textContent(), /south\/README.md/);
+    assert.doesNotMatch(
+      await el("#modal").textContent(),
+      /north\/|new.txt|large.md/,
+    );
+    await act("only:3");
+    await ask("North");
+    assert.match(await el(".nx-answer").textContent(), /No matching/);
+    await ask("Violet");
+    assert.match(await el(".nx-answer").textContent(), /Violet opens/);
+    await act("cite:0");
+    assert.match(await el("#modal").textContent(), /south\/README\.md/);
+    assert.match(await el("#modal").textContent(), /Line 2 · bytes \[18,31\)/);
+    assert.equal(
+      await el("#modal pre").textContent(),
+      readFileSync(join(dir, "south/README.md")).subarray(18, 31).toString(),
+    );
+    await act("close");
+    rmSync(join(dir, "large.md"));
+    console.log("Overage corrected and only the chosen child searchable");
     if (evidence) await measure(browser, url, tmp, dir);
     assert.deepEqual(errors, []);
     assert.deepEqual(transfers, []);
@@ -379,7 +495,7 @@ async function measure(browser, url, tmp, dir) {
     ["maximum", large],
   ]) {
     await act("add");
-    await act("folder");
+    await p.check('[value="folder"]');
     await p.fill("#folderName", label);
     await p.check("#curated");
     const start = performance.now();
@@ -387,6 +503,7 @@ async function measure(browser, url, tmp, dir) {
     await p.waitForSelector("#approve, #problem:not(:empty)");
     const scan = performance.now() - start;
     assert.equal(await p.textContent("#problem"), "");
+    await p.check("#folderAll");
     if (label === "maximum")
       assert.match(
         await p.textContent("#review"),
@@ -412,7 +529,7 @@ async function measure(browser, url, tmp, dir) {
     await act("confirm:" + id);
   }
   await act("add");
-  await act("folder");
+  await p.check('[value="folder"]');
   await p.fill("#folderName", "Interrupted");
   await p.check("#curated");
   await p.evaluate(() => {
@@ -431,7 +548,7 @@ async function measure(browser, url, tmp, dir) {
   assert.equal(await p.locator(".nx-docs > *").count(), 3);
   console.log("cancel to closed ms", Math.round(performance.now() - start));
   await act("add");
-  await act("folder");
+  await p.check('[value="folder"]');
   await p.fill("#folderName", "Retry");
   await p.check("#curated");
   await p.evaluate(() => {
@@ -448,6 +565,7 @@ async function measure(browser, url, tmp, dir) {
     .waitFor();
   await snap(p, "denied");
   await p.locator("#directory").setInputFiles(dir);
+  await p.check("#folderAll");
   await p.click("#approve");
   await p.locator("#modal").waitFor({ state: "hidden" });
   await p.reload();

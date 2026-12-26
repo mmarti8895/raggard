@@ -1,0 +1,173 @@
+--- a/design.md
++++ b/design.md
+@@ -59,2 +59,16 @@
+ 
+ Full scans and two observations cost more than a change feed. Keep the supported projection small and refuse work beyond the existing budgets. Remote revocations have an observation window. Require a reviewed maximum policy age and invalidate immediately on a local withdrawal or known change. If a profile cannot bound that window, keep it disabled. Review disposal, ambient driver access, RLS, audit and cancellation against real fixtures before enabling a live profile. See [rollout and rollback](review.md#rollout-and-rollback).
++
++## Live Add Source in the paired workspace
++
++Deliver the familiar six-choice interaction inside the existing exclusive PostgreSQL session. Wrap the existing paired form in a named native dialog. Keep its small static allowlist. Match the chooser labels, selection, explanations and keyboard behavior without importing the standalone file engine, loading new assets or exposing a database capability to ordinary Nexus. Keep the existing standalone unavailable reason. Document the private launcher in the operator guide. No service discovery, alias lookup or automatic handoff. The existing synthetic test workflow stays separate.
++
++The private launcher validates one sealed alias, confirms the safe label, purpose, expiry and read-only scope and binds immutable server mode to one fresh pairing. Use fixed server-rendered mode wording and a launch-specific page binding on the same isolated loopback instance as the pairing route. Enforce the [live pairing contract](interfaces.md#bind-a-live-page-to-its-launch) before consuming the code, including after port reuse. Keep the chooser hidden until pairing. No private labels, status or controls before authentication. Require an exact, single server-selected mode, fresh no-store page and matching server-side session and adapter on every request. Deny ambiguous, stale or mixed bindings. Never derive authority or mode from labels, browser state, URL, markup supplied by a user or a successful connection test. Never pair a synthetic adapter on a live listener. If that isolation cannot be proven, block for separate contract review.
++
++Use one launch and one active source. Reuse the protected authority controller through an inherited private channel with current generation checks before requests and disclosures. No credentials in Node, browser or evidence. The broker hands a worker only its bound short-lived credential. The CLI must refuse before pairing absent a qualified binding. No daemon, extra endpoint, additional response field, persistence or agent access. Preserve the [authority limits](../rg-eval-postgresql-authority/design.md#connection-accounting-after-preflight), forced RLS, independently approved private socket and dual observations. Serialize each source observation, close it and witness release before opening the next.
++
++### Close and retry
++
++Cancel a pending test or discovery by its own operation ID. Fence late UI callbacks even before a review exists. Keep initial draft ownership bound to the preview operation ID across page changes. Before sending an approved preview, register that ID and its generation at both ends. X, Escape, Cancel and draft edits fence pending callbacks immediately. Clear sensitive content, invalidate the original server review and all descendants using [cancel](interfaces.md#discard-a-live-initial-review) and restore focus. The dialog can close while disposal is pending. Keep Add disabled with visible progress and status until confirmed. No stale approval, lost sample charges, automatic retry or grant withdrawal on ordinary dismissal. Place withdrawal, status and announcements inside the active modal when open and return them to the page on close. Focus the status heading if the opener is disabled.
++
++Serialize publication against cancellation at the existing audited commit boundary. Before commit, cancel wins and discards staged work. After confirmed commit, announce the active source and offer separate withdrawal. Never report a successful cancellation over a committed result. If the publication response is lost, deny access, withdraw and close as specified in interfaces.md. Uncertain cleanup always quarantines. Refresh uses its existing separate review, cancellation and confirmation. Preserve earlier evidence fences.
+--- a/interfaces.md
++++ b/interfaces.md
+@@ -94,2 +94,22 @@
+ 
+ No PostgreSQL source publication to agents, new MCP tool, public REST operation, SDK method or unattended approval. Automation may run the synthetic checks under explicit test authority. Refuse invented source IDs and verify independent grants before, during and after browser use. No browser credentials on stdio. No new ambient authentication.
++
++## Live operator walkthrough
++
++The earlier synthetic walkthrough remains a regression control. After approved local launch and pairing, open **Add Source**. Announce “Live PostgreSQL test · synthetic records · read-only” and “Connection not yet tested”. Present Files, Folder, Git Repository, Database, Website and Paste Text together with no default. Explain why every other choice is unavailable in this session. Opening and selecting never issue a source request.
++
++Select **Database** to expand the only panel. Show PostgreSQL, the fixed approved label, session expiry and a required name. No host, URL, free SQL, credential or editable role. Enter **Lab notes**. **Test connection** verifies availability and closes. Announce the last check time. **Show authorized views** separately discovers approved choices. List all approved projections without a default. Offer a view directly when its table label is null. Select Reporting, Public notes and Note. Explain hidden identity processing, the complete bounded scan and sample limit. **Preview records** reveals only the admitted sample. Keep unknown counts absent, distinguish zero visible rows from no permitted views and show changed or expired authority immediately.
++
++Only **+ Add to context** sends the initial approve shown above. Require a nonblank valid name, one eligible projection, an intact current review, indexing permission and no pending work. An authorized complete zero-row scan is eligible. Describe the exact missing step next to the disabled action and associate it with the form. Enter in a field never approves. After success focus the new source heading. Search for Orchid and inspect the Note citation before testing changes and withdrawal. While active, prevent another addition and explain how to refresh or withdraw.
++
++Focus the dialog title on entry. Use a named dialog, grouped radio controls with arrow keys and Space, visible focus, associated labels and errors, keyboard-reachable unavailable reasons, contained Tab order and progress announcements. Restore opener focus on dismissal and focus the first invalid control on failure. Announce ready, busy, stopped, retry, denied and unavailable once. Use a safe Stop control during work. Require explicit draft-loss confirmation for destructive switches. Never use color alone or announce sensitive content.
++
++## Discard a live initial review
++
++Explicit semantic approval required for live mode only. Reuse the existing authenticated cancel shape and response codes. For example, after preview 00000000000000000000000000000001 send {"op":"cancel","operationId":"00000000000000000000000000000001"}. Keep the original preview ID through paging. Within that session invalidate its unpublished review and page handles, stop linked work, preserve cumulative samples and operation charges and reject late descendants. Return the existing cancelled result only after verified cleanup. Repeat cancellation is idempotent and cannot affect a newer generation. Preserve bounded early cancellation. Reject cross-session capability use without disclosure. Return 409 STALE for a known committed review and 503 CLEANUP_UNCONFIRMED for uncertain disposal. Never infer successful publication from a stale response. Revalidate after edits with a fresh preview ID. Preserve synthetic, active-source and refresh behavior. The cancel wire shape stays fixed. No new route, SDK or agent schema.
++
++## Bind a live page to its launch
++
++Separate approval required for one additional request member in the live branch of POST /workspace/session. The server generates a fresh independent random 128-bit page binding for each live launch, embeds it only in that launch’s no-store workspace markup and retains it until expiry or pairing. It is public correlation data and conveys no authority. The terminal code remains secret. The live request is exactly {"code":"<32 lowercase hex>","postgresLaunch":"<32 lowercase hex>"}. All prior modes still require exactly {"code":"<32 lowercase hex>"}. No client-selected mode, new response field or change to the retrieval interfaces.
++
++Verify the authenticated launch mode, expected binding and fresh one-use code together before consuming either or issuing a cookie. Reject replay, unknown or mixed fields, mismatches and a code-only live request with 403. Preserve 400 for malformed or duplicate-key live JSON. Never log, persist in browser storage or put either value in a URL. Preserve expiry, origin, host, rate, body and CSRF checks. Refuse a restored page until paired afresh. After success require the existing postgres v1 response, immutable launch association and server-side checks. Clear drafts and reject unrecognized combinations. Never infer authority from page possession.
+--- a/proposal.md
++++ b/proposal.md
+@@ -7,6 +7,6 @@
+ ## What Changes
+ 
+-- Offer an optional paired mode for one named, preapproved PostgreSQL profile. Show a connection test, authorized schema and table labels, eligible read-only views and permitted fields. Every table choice resolves to an approved view under FR-06.
+-- Let the operator preview a bounded sample, approve the exact projection, search it locally and open a verified field citation. Provide a separately permitted exact count of visible records.
++- Use Add Source in the exclusive live paired workspace for one named, preapproved PostgreSQL profile. Show a connection test, authorized schema and table labels, eligible read-only views and permitted fields. Every table choice resolves to an approved view under FR-06.
++- Seek separate approval for a live-only launch binding on the paired request and cancellation of completed, unpublished reviews. Existing request shapes remain unchanged outside live mode.\n- Let the operator preview a bounded sample, approve the exact projection, search it locally and open a verified field citation. Provide a separately permitted exact count of visible records.
+ - Recheck the complete bounded selection before disclosure. Show snapshot age and changes. Reuse unchanged index entries within the session. Support cancellation, explicit retry and immediate local withdrawal.
+ - Deliver the interaction first with synthetic records injected by tests. Require separate permission and actual database proof for the live path. A fixture cannot establish PostgreSQL security.
+--- a/review.md
++++ b/review.md
+@@ -34,4 +34,10 @@
+ Prefer the already evaluated driver candidate psycopg 3.3.9 under the [locked evaluation profile](../../../evaluation/dependencies/postgres.lock) and only the PGDG Noble amd64 16.16-1.pgdg24.04+1 server, client and libpq profile described by [ADR 0008](../../../docs/adr/0008-postgresql-local-evaluation.md). Retain [ADR 0009](../../../docs/adr/0009-postgresql-only.md). Reject the historical 16.15 instance. These references do not establish installation, permitted reuse, native library identity, compatibility or current vulnerability disposition. Check signatures, hashes, SBOM, licenses, transitive dependencies, advisories, qualified parser and package contracts before activation. Never bypass a harness pin or silently obtain an alternative. If a new adapter, security policy or dependency is required, return a separate proposal with governance evidence first.
+ 
++## Live amendment decisions
++
++Require new source scope approval for Tasks 3.1–3.3 after independent authority qualification, the [role and cancellation limits](../rg-eval-postgresql-authority/design.md#connection-accounting-after-preflight), A and L, explicit live-only postgresLaunch request binding, live cancel semantics and documentation changes. No grant transfers. Require security and operator review of mode binding and all new implementation paths. No live option in standalone or ordinary roots sessions.
++
++Before editing any shared file, freeze a common candidate with the [unified source manager](../rg-eval-unified-source-manager/tasks.md). Serialize changes to the paired workspace, CLI, bridge, tests and docs. Preserve SM09 and all synthetic labels. Rebase and reapprove overlapping work before integration in either order. Never infer approval for unified manager tasks. If a new asset, any further wire field, separate permission or data format is needed, stop for review. Preserve the original seal. Reverse this patch only in a disposable copy before previous recovery.
++
+ ## Rollout and rollback
+ 
+--- a/specs/nexus-postgresql-source/spec.md
++++ b/specs/nexus-postgresql-source/spec.md
+@@ -22,4 +22,13 @@
+ - **THEN** the operation is unavailable before connection and no simulated success is returned
+ 
++#### Scenario: Open the authorized live chooser
++- **WHEN** the operator opens Add Source after pairing to an independently authorized live test profile
++- **THEN** the workspace SHALL present all six source types with none selected and only Database available
++- **AND** opening or selecting MUST cause no source request and a missing or mismatched mode MUST never permit access
++
++#### Scenario: Reject a stale live page
++- **WHEN** an earlier tab submits a current terminal code after port reuse with an absent or obsolete page binding
++- **THEN** the live server MUST deny pairing without consuming the valid code, issuing a session or accessing any source
++
+ ### Requirement: PG02 Check availability and discover authorized objects
+ The workspace SHALL separate availability, metadata discovery, sample access and activation. It MUST return only labels currently authorized by both policy and the database. It MUST conceal unapproved objects and credentials.
+@@ -41,4 +50,9 @@
+ - **THEN** the workspace refuses without disclosing existence or dispatching a data read
+ 
++#### Scenario: Separate discovery from testing
++- **WHEN** a live test succeeds
++- **THEN** the operator MUST explicitly request authorized views before selecting fields and a preview
++- **AND** no permitted views leaves approval disabled with an accessible explanation
++
+ ### Requirement: PG03 Enforce read-only bounded observations
+ Every observation MUST use a pinned destination, least-privilege role, current row and field policy, approved parsed statements, bound values, timeouts and complete size bounds. Only a consistent complete permitted projection SHALL be eligible for release.
+@@ -60,4 +74,9 @@
+ - **THEN** the old page handle is stale and no mixed snapshot is displayed
+ 
++#### Scenario: Reject excess database work
++- **WHEN** the approved session would exceed one reader, one controller, one fixture owner or one observer connection
++- **THEN** the supervisor MUST reject the excess before connect and count uncertain slots as occupied
++- **AND** at most one separately permitted cancel-only exchange can accompany the four SQL sessions
++
+ ### Requirement: PG04 Review and approve the exact projection
+ The workspace SHALL provide a separately authorized bounded sample and require explicit single-use approval for session indexing. It MUST bind the review to the exact current scope, operation and snapshot.
+@@ -79,4 +98,9 @@
+ - **THEN** approval is refused, pending content is cleared and a new authorized review is required
+ 
++#### Scenario: Add a reviewed database once
++- **WHEN** the operator has a valid complete authorized projection, including a permitted empty view
++- **THEN** only explicit activation of + Add to context SHALL submit the initial approval once
++- **AND** a stale review, edit or duplicate invocation MUST NOT publish
++
+ ### Requirement: PG05 Search records and verify citations
+ The workspace SHALL rank only current authorized fields within the selected source and bind each result to its original approved record, field, byte range, revision and observation. A citation MUST be revalidated independently of rank.
+@@ -139,4 +163,9 @@
+ - **THEN** a fresh bounded observation and any required new approval precede release with no duplicate publication
+ 
++#### Scenario: Dismiss an unpublished review
++- **WHEN** the operator edits or closes a live draft during or after preview or paging
++- **THEN** the workspace MUST retire its review and descendants without resetting sample accounting or changing existing access
++- **AND** late work cannot revive it and uncertain cleanup prevents another attempt
++
+ ### Requirement: PG09 Withdraw even during work
+ Withdrawal, expiry or known loss of access MUST immediately deny local reads and invalidate all session evidence before cleanup. The workspace SHALL distinguish local clearing from confirmed retirement.
+@@ -168,2 +197,6 @@
+ - **WHEN** an unavailable or denied operation follows a successful search
+ - **THEN** the UI clears old visible and hidden evidence, gives a safe next step and never calls a model or substitutes another source
++
++#### Scenario: Navigate and recover with a keyboard
++- **WHEN** a keyboard or screen reader user enters Database, encounters an invalid choice, retries or dismisses through Escape, X or Cancel
++- **THEN** the dialog SHALL explain the disabled action, announce the outcome and restore meaningful focus without exposing protected content
+--- a/tasks.md
++++ b/tasks.md
+@@ -22,5 +22,5 @@
+ ## 3. Prove PostgreSQL enforcement under separate authority
+ 
+-- [ ] 3.1 PG01–PG04. After 2.8 and gates L and A in review.md, implement the isolated reader in postgres_worker.py and its parent in postgres.mjs with tests/test_postgres_worker.py and tests/postgres-live.mjs. Verify U, W and L prove profile pinning, current authority, durable admission and real least-privilege view reads. Block if any prerequisite lacks approval.
+-- [ ] 3.2 PG03–PG09. After 3.1, verify live snapshot consistency, revocation races, cancellation and cleanup in tests/postgres-live.mjs with the approved fixture owner. Run L and W and retain independent database proof.
+-- [ ] 3.3 PG01–PG10. After 3.2, repeat the real paired walkthrough and regression matrix against the approved source. Run B, P, G, W and L. Reconcile all results, docs, risks and requirement links with independent reviewers. Seal the candidate only after acceptance.
++- [ ] 3.1 PG01–PG04. After 2.8, authority 2.4, the approved live amendment and explicit gates L and A in review.md, implement the isolated reader in postgres_worker.py and its parent in postgres.mjs with tests/test_postgres_worker.py and tests/postgres-live.mjs. Bind cli-workspace.mjs and connected.mjs to the approved controller. Document the live pairing member and semantic approvals in workspace-openapi.json. Restrict live work in 3.1 and 3.2 to the approved harness. Keep ordinary live pairing disabled through 3.3 acceptance except the witnessed 3.3 trial. Extend tests/cli-workspace.test.mjs, tests/connected.test.mjs and tests/postgres.test.mjs. Verify U, W and L prove profile pinning, current authority, durable admission and real least-privilege view reads. Block if any prerequisite lacks approval.
++- [ ] 3.2 PG03–PG09. After 3.1, verify live snapshot consistency, revocation races, cancellation and cleanup in tests/postgres-live.mjs with the approved fixture owner. Exercise the role caps and live cancel contract in connected.mjs, postgres.mjs, postgres_worker.py and their 3.1 suites. Run U, L and W and retain independent database proof.
++- [ ] 3.3 PG01–PG10. After 3.2 and workspace reconciliation, integrate the live chooser in workspace.html, workspace.mjs, workspace.css and connected.mjs. Extend tests/workspace.test.mjs, tests/postgres-browser.mjs and tests/parity.mjs. Document approved semantics in workspace-openapi.json, root README.md and docs/traceability/RTM.md. Run U and repeat the real paired walkthrough and regression matrix against the approved source. Run B, P, G, W and L. Reconcile all results, docs, risks and requirement links with independent reviewers. Seal the candidate only after acceptance.
+--- a/verification.md
++++ b/verification.md
+@@ -18,5 +18,5 @@
+ Retain 900 s paired lifetime, 5 s launcher listen, 5 s headers, 10 s request, 4096 request bytes, one active data operation, at most 5 s for query, citation and count and 9 s for other work. Share one deadline across admission, all observations, indexing, response and cleanup. Reserve cleanup time up front. Bound every connection and command by remaining time. Use the existing projection test ceilings of 5 s statement, 2 s lock and 5 s idle in transaction as outer maxima. Use lower applicable limits throughout. No automatic retry. Preserve engine ceilings of 20 documents, 100,000 characters, 1,000 passages, 500 query characters and three returned hits. Count indexed fields against the document ceiling and enforce aggregate limits before ranking.
+ 
+-For deterministic boundary tests use a four-row ceiling plus one overflow sentinel, two rows per preview page, three disclosed sample rows in total, two text fields, 256 UTF-8 bytes per field, 1 KiB total field bytes, 16 KiB per response or worker frame, four discovery choices, 64 ordinary operation IDs, one worker, one connection and a reserved final second for cleanup. Exercise below, at and above each cap, including escaped JSON size, cumulative samples and exhausted registry. Use stricter injected profiles to isolate frame and aggregate failures. Exercise engine ceilings directly where profile caps mask them. A page or retry needs a new admission and cannot renew any session budget. Restrict the page handle to the current review. Stop probing once the first overflow is detected. Use virtual time and held completions for unit tests. Measure elapsed time, peak resident memory, bytes, connections, cancellation and disposal separately on representative and maximum cases. Compare unchanged file workflows on the same host before and after. No benchmark or security claim from these test values. Live limits also need representative evidence and approved finite profile ceilings for memory, CPU, I/O, ACL age, metadata, queue, operation and cleanup. Missing limits block dispatch.
++For deterministic boundary tests use a four-row ceiling plus one overflow sentinel, two rows per preview page, three disclosed sample rows in total, two text fields, 256 UTF-8 bytes per field, 1 KiB total field bytes, 16 KiB per response or worker frame, four discovery choices, 64 ordinary operation IDs, one source worker, one reader connection and a reserved final second for cleanup. Exercise below, at and above each cap, including escaped JSON size, cumulative samples and exhausted registry. Use stricter injected profiles to isolate frame and aggregate failures. Exercise engine ceilings directly where profile caps mask them. A page or retry needs a new admission and cannot renew any session budget. Restrict the page handle to the current review. Stop probing once the first overflow is detected. Use virtual time and held completions for unit tests. Measure elapsed time, peak resident memory, bytes, connections, cancellation and disposal separately on representative and maximum cases. Compare unchanged file workflows on the same host before and after. No benchmark or security claim from these test values. Live limits also need representative evidence and approved finite profile ceilings for memory, CPU, I/O, ACL age, metadata, queue, operation and cleanup. Missing limits block dispatch.
+ 
+ ## Link acceptance to independent review
+@@ -78,5 +78,5 @@
+ For G also run the verified LF planning self-test from [the prerequisite review](../rg-eval-folder-collection/review.md#planning-integrity), current required repository checks and both strict commands in [review](review.md). Preserve 100% Nexus line, branch and function coverage, formatting, lock and cache checks. No separate JS build exists. For P run the equivalent native Unix launcher from a path with spaces and `PYTHON=python3 npm --offline --prefix nexus run parity -- --evidence-agents` for Unix transport evidence. Keep the full Chromium run separate. Verify help and legacy JSON outcomes as well as the new branch. Compare actual CLI, HTTP, initialized MCP stdio and Python results for an independently permitted Git hit, exact miss and unknown source. Use the payload mapping in [interfaces](interfaces.md). Include a database-only unique sentinel missing in the file catalog. No management tools or new grants appear. Compare the independent browser and agent process grants, citations and original file bytes.
+ 
+-For B start the real paired workspace from tests/postgres-browser.mjs with an explicitly injected reader and policy double. Enter through the same session and UI as the live branch. Exercise the normal launcher separately and prove the test double cannot be selected from CLI, request or environment. In the live run use the approved launcher without injection. Use the pinned Playwright Chromium and axe. At 1440×900, 820×1024 and 390×844 test both themes, keyboard and pointer, zoom to 200%, focus return, labels, status announcements, non-color cues, contrast and clipping. A first-time reviewer must ask the sample question and reach its citation without coaching. Record failed steps, before and after captures, correction and replay. Verify empty, busy, blocked, offline, timeout, unconfirmed and recovery states. Inspect requests, logs, DOM, browser storage, page restoration, another tab and expired sessions for stale samples and synthetic secret sentinels. Check unchanged static offline isolation. Record actual accessibility testing limits.
++For B start the real paired workspace from tests/postgres-browser.mjs with an explicitly injected reader and policy double. Exercise shared paired controls but keep synthetic and live session shapes, labels and approvals distinct. Exercise the normal launcher separately and prove the test double cannot be selected from CLI, request or environment. In the live run use the approved launcher without injection. Use the pinned Playwright Chromium and axe. At 1440×900, 820×1024 and 390×844 test both themes, keyboard and pointer, zoom to 200%, focus return, labels, status announcements, non-color cues, contrast and clipping. A first-time reviewer must ask the sample question and reach its citation without coaching. Record failed steps, before and after captures, correction and replay. Verify empty, busy, blocked, offline, timeout, unconfirmed and recovery states. Inspect requests, logs, DOM, browser storage, page restoration, another tab and expired sessions for stale samples and synthetic secret sentinels. Check unchanged static offline isolation. Record actual accessibility testing limits.
+ 
+ ## Require separate live proof
+@@ -97,2 +97,14 @@
+ 
+ Record task IDs, reviewed baseline, changed input manifest, source revision, versions, synthetic grants, commands, observed failures, exit codes, limits, counts, redacted screenshots, reviewer findings, resolutions, cleanup and next action under this change's evidence directory. Capture actual effects beyond exit status. Keep the review seal intact. Record blocked or unrun cases explicitly. Never retain raw secrets, profiles, query logs or source rows in diagnostics.
++
++## Live amendment acceptance matrix
++
++Retain every preceding check. Use behavioral red tests first. Run unit coverage for every changed module with 100% lines, branches and functions. Prove the meter observes the changed files. Measure original file controls before and after. Apply the tighter existing deadlines and report actual per-role peak usage, even on failure.
++
++| Task and groups | First failing behavior and passing evidence | Independent review |
++|---|---|---|
++| 3.1 PG01–04 U W L | Stale tab after port reuse with a fresh code, legacy client on live server, live client on legacy server, missing or mixed launch mode, substituted profile and issuer, replayed approval or simulated data reaches a live route. Verify denial before access, correct terminal confirmation, pairing, real health-only test, separate metadata requests and RLS against both fixture principals. | Engineering, database, security |
++| 3.2 PG03–09 U W L | Overlap two readers, borrow a slot, replay a dismissed review or disclose totals through paging. Prove each slot and total at and above limit. Hold a real statement behind an observable barrier. Distinguish manual cancel, deadline and process loss. Verify rollback, release of locks, disappearance of the cancel socket, observer exit and terminal zero. Race cancel versus page, commit and withdrawal. Refuse stale IDs, late results and retry on uncertainty. | Architecture, database, security |
++| 3.3 PG01–10 U B P G W L | Detect accidental requests on open, secret fields, implicit approval, leaked counts and stale focus. Select a second permitted projection, cover null table labels and verify no hidden labels or automatic first selection. Test 320 CSS px reflow, 4.5:1 normal text and 3:1 controls and focus contrast. Run the live walkthrough in both themes at desktop, tablet, mobile and native 200% zoom. Capture redacted screenshots and actual spoken observations. Exercise keyboard, blank name, disabled reasons, empty results, denial, slow work, cancel before and after preview, retry, duplicate activation, refresh and withdrawal. Verify no cross-session, CLI, HTTP, MCP or Python grant expansion. | UX, regression, engineering |
++
++Run the [authority accounting cases](../rg-eval-postgresql-authority/verification.md#native-qualification-amendment) with independent inspection. Enforce at most four SQL sessions and one specifically permitted transient cancellation connection. Count from reservation through proven closure. No timeout-only cancellation proof. Confirm the complete source journey in a paired native Linux browser on the approved host. Keep Windows launcher rejection, help and existing paired controls in regression scope without claiming Windows database support.

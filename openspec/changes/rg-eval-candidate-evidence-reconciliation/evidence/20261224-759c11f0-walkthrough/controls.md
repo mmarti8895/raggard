@@ -1,0 +1,5 @@
+# Admission controls
+
+Rechecked the [original eleven independent controls](../20261223-759c11f0/controls.md) and the [matching rule](../../specs/section-index-evidence-review/spec.md). They retain zero product credit. The positive synthetic record remains a paper match. An earlier revision or equal-tree parent stays stale. A different platform, omitted browser or changed scope remains wrong scope. A missing run is missing. Changed input bytes or an unavailable log invalidate a claim. Actual disclosure would fail. Unverified disposal blocks acceptance.
+
+Applied these controls to the supplement. The same target and unchanged application and test inputs support the Windows G walkthrough alongside the earlier verified regressions. The generated Chromium log is separately identified in [inputs](inputs.md). A direct browser child and standalone transport checks cannot stand in for the failed default F-WINDOWS command. A Windows launcher cannot replace Linux. An admitted check has no effect on manual sign-off.
