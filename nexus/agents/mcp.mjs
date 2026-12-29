@@ -1,6 +1,7 @@
 ﻿import { once } from "node:events";
-import { limits } from "../engine.mjs";
+import { defaultAnswers, limits } from "../engine.mjs";
 import { roles } from "./navigation.mjs";
+import { indexedLimits } from "./keywords.mjs";
 
 const protocolVersion = "2025-06-18";
 
@@ -63,6 +64,51 @@ function failure(id, code, message) {
 
 function evidenceTools() {
   const annotations = { readOnlyHint: true, openWorldHint: false };
+  const id = { type: "string", pattern: "^[0-9a-f]{64}$" };
+  const sourceId = { type: "string", pattern: "^[A-Za-z0-9_-]{1,64}$" };
+  const sourceIds = {
+    type: "array",
+    minItems: 1,
+    maxItems: limits.documents,
+    uniqueItems: true,
+    items: sourceId,
+  };
+  const schemaVersion = { type: "string", const: "nexus-evidence/1" };
+  const git = {
+    type: "object",
+    additionalProperties: false,
+    required: ["commit", "path"],
+    properties: {
+      commit: { type: "string", pattern: "^[0-9a-f]{40}(?:[0-9a-f]{24})?$" },
+      path: { type: "string", minLength: 1 },
+      symbol: { type: "string", minLength: 1 },
+    },
+  };
+  const match = {
+    id,
+    source_id: sourceId,
+    line: { type: "integer", minimum: 1 },
+    git,
+  };
+  const matchFields = ["id", "source_id", "line"];
+  const coverage = {
+    type: "object",
+    additionalProperties: false,
+    required: ["scope", "source_count", "exhaustive"],
+    properties: {
+      scope: { type: "string", enum: ["source_ids", "repository"] },
+      source_count: {
+        type: "integer",
+        minimum: 1,
+        maximum: indexedLimits.files,
+      },
+      source_ids: sourceIds,
+      exhaustive: { type: "boolean", const: false },
+    },
+    if: { properties: { scope: { const: "source_ids" } } },
+    then: { required: ["source_ids"] },
+    else: { not: { required: ["source_ids"] } },
+  };
   return [
     {
       name: "context_search",
@@ -75,14 +121,43 @@ function evidenceTools() {
         required: ["query"],
         properties: {
           query: { type: "string", minLength: 1, maxLength: limits.question },
-          source_ids: {
-            type: "array",
-            minItems: 1,
-            maxItems: limits.documents,
-            uniqueItems: true,
-            items: { type: "string", pattern: "^[A-Za-z0-9_-]{1,64}$" },
-          },
+          source_ids: sourceIds,
         },
+      },
+      outputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: [
+          "schema_version",
+          "status",
+          "route",
+          "coverage",
+          "matches",
+          "warnings",
+        ],
+        properties: {
+          schema_version: schemaVersion,
+          status: {
+            type: "string",
+            enum: ["complete", "insufficient_evidence"],
+          },
+          route: { type: "string", const: "lexical" },
+          coverage,
+          matches: {
+            type: "array",
+            maxItems: defaultAnswers,
+            items: {
+              type: "object",
+              additionalProperties: false,
+              required: matchFields,
+              properties: match,
+            },
+          },
+          warnings: { type: "array", minItems: 1, items: { type: "string" } },
+        },
+        if: { properties: { status: { const: "complete" } } },
+        then: { properties: { matches: { minItems: 1 } } },
+        else: { properties: { matches: { maxItems: 0 } } },
       },
     },
     {
@@ -94,7 +169,29 @@ function evidenceTools() {
         type: "object",
         additionalProperties: false,
         required: ["id"],
-        properties: { id: { type: "string", pattern: "^[0-9a-f]{64}$" } },
+        properties: { id },
+      },
+      outputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: [
+          "schema_version",
+          ...matchFields,
+          "source_sha256",
+          "start_byte",
+          "end_byte",
+          "text",
+          "warning",
+        ],
+        properties: {
+          schema_version: schemaVersion,
+          ...match,
+          source_sha256: id,
+          start_byte: { type: "integer", minimum: 0 },
+          end_byte: { type: "integer", minimum: 1 },
+          text: { type: "string", minLength: 1, maxLength: 65536 },
+          warning: { type: "string" },
+        },
       },
     },
   ];

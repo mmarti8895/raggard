@@ -298,8 +298,11 @@ configuration (replace both paths; never register an unreviewed catalog):
 ```
 
 After initialization, `tools/list` advertises `context_query`, `context_search`
-and `context_read` when the opt-in grant remains available. Without the flag,
-the default remains `context_query` only.
+and `context_read` when the opt-in grant remains available. Both new tools
+advertise their structured response schemas so an MCP client can validate
+result shape. The schemas do not authorize access; the catalog and source
+checks remain authoritative. Without the flag, the default remains
+`context_query` only.
 
 1. Call `context_search` with `{"query":"RAGFlow"}` or explicitly narrow the
    request with `{"query":"RAGFlow","source_ids":["requirements"]}`. Without
@@ -353,7 +356,29 @@ profile or calling a model.
 The benchmark compares direct file/Git reads, legacy query, discovery alone,
 and discovery plus selected/all reads. It checks citation bytes and denial
 controls, not generated answers. Additional reads can cost more; no token or
-performance savings are asserted. See the [product review](../docs/product/AGENTIC-CONTEXT-ENGINE.md).
+performance savings are asserted.
+
+For an explicit local-model acceptance check, run the optional Strata smoke
+only after starting the chosen local model and ensuring the computer is idle
+with adequate available RAM. It uses a synthetic catalog, an existing model
+at the literal `127.0.0.1:8080` endpoint, and at most three bounded native
+completion requests. It neither loads a model nor contacts a remote provider.
+Replace the model ID with the actual ID advertised by that local service:
+
+```sh
+node nexus/tests/context-evidence-qwen.mjs --local-strata --model qwen3.6-35b-a3b-ud-q4_k_xl
+```
+
+Without the explicit arguments the script refuses to run. It checks the
+running model and RAM, discovers actual MCP schemas, validates tool arguments
+and the selected issued handle, rechecks exact source bytes and SHA-256, and
+reports the final fact/ID separately from raw JSON formatting. It also
+accepts one entire JSON code fence as a clearly labelled diagnostic
+normalization, not a raw-JSON pass. It records the current Git commit/tree
+and whether the checkout is clean; it does not write a real catalog, use an
+ordinary agent profile or claim general model quality. Run only in an approved
+local evaluation window; do not use real personal or employer data.
+ See the [product review](../docs/product/AGENTIC-CONTEXT-ENGINE.md).
 
 ### Preview a stdio client
 

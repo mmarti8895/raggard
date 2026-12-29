@@ -195,3 +195,163 @@ security qualification or a benchmark against Onyx/LlamaIndex/other products.
 Windows, actual browser, production policy/tenant isolation, real source-native
 non-text connectors, model tool selection and remote ChatGPT integration remain
 unverified in this slice. Official production and dependency gates remain closed.
+
+
+### Actual source and schema follow-up
+
+A real public-repository pilot used four expressly selected files at PR #29
+commit `ad6a02efb54aaf58b6aacd570f22092cb19ecc07`: PRD.md,
+`nexus/agents/query.mjs`, `nexus/agents/mcp.mjs`, and `nexus/stdio.mjs`.
+The unindexed whole selection correctly refused the existing 1,000-passage
+ceiling. The reviewed indexed selection built four entries, zero skips.
+`context_search` over indexed scope for `RAGGARD_AGENT_EVIDENCE` returned
+one relevant and two broad-keyword matches. Narrowing with its identified
+source ID and backtick exact identifier `RAGGARD_AGENT_EVIDENCE` returned one
+match at `nexus/stdio.mjs:24`, bytes [432,474), verified against raw Git blob
+SHA-256 `499aef3c048f8118ae1ca0739ca5b1b90400e6096f606fd0254ed26b97f83622`.
+Native exact grep still wins direct identifier lookup; this is a concrete
+retrieval limitation, not a reason to silently weaken index limits.
+
+The two optional MCP tools now declare strict structured output schemas
+(legacy query unchanged). Actual MCP SDK 2.3.0 validated hit/read/empty results,
+including real pinned indexed Git and explicit exact-identifier results;
+negative schema controls rejected stray answer text, falsely exhaustive
+coverage, inconsistent no-match, invalid digest and offset. The full Nexus
+suite again passed 529/529 with 100% line/branch/function coverage, and
+independent code review found no concrete mismatch. The schemas check result
+shape; they do not replace authorization or independently validate claims.
+
+
+### Actual local model and Windows acceptance on PR #29's first head
+
+Windows tests used a fresh checkout of exact commit
+`ad6a02efb54aaf58b6aacd570f22092cb19ecc07` (tree
+`7b08b3ea18235e04c81fa5aedd4c0c0ffe409c11`), Node 24.14.0 and the existing
+locked npm packages. Seven of eight targeted tests passed; the indexed test
+was blocked creating its catalog by a sandbox hard-link `EPERM`. A separate
+same-directory synthetic `fs.linkSync` control independently reproduced
+`EPERM`. No bypass or weaker grant semantics were used. The Windows transport
+benchmark passed three exact evidence sources and all denial controls,
+including mixed pinned Git/local-file reads. Full Windows and real browser
+qualification remain open.
+
+**Actual agent acceptance (not a mock or an LLM self-grade).** With owner
+authorization and independently checked physical memory, a local Strata
+`qwen3.6-35b-a3b-ud-q4_k_xl` used the real MCP-derived function schemas and
+synthetic approved notes. It selected native `context_search`, then
+`context_read` with the issued handle. The first complete trial retrieved the
+correct incident and matching SHA/UTF-8 span but failed strict final raw JSON
+because it returned a Markdown fence; final fact/ID were not asserted. The
+next, bounded trial required native tool selection and retained the final
+response. It **passed** factual grounding and strict raw JSON independently:
+
+| Actual local trial | Observed result |
+| --- | --- |
+| Native tool sequence | `context_search` → `context_read` → final answer |
+| Retrieved source | `incident_record`, “Orchid service recovered at 15:00 UTC.” |
+| Exact source SHA-256 and byte span | `10da0887ff54ee95e138c9398568271e1662ecbeefd2906d2ad3e3caa8d0c6be`, [0,38) |
+| Exact evidence handle | `b8ec36a1f9430282927e16dbe6fe637ca38c49afd0acad11c9d5d06c9b119e4c` |
+| Raw final | Correct 15:00 UTC fact and the same handle; no fence normalization |
+| Local usage | 3 calls; 2,182 reported prompt / 193 completion tokens (includes caching, not billing) |
+| Local time/headroom | 6.171s total completion-call time; 11,063 to 11,058 MiB available before/after |
+
+The independent check parsed the actual retained raw answer, matched the
+selected/read/returned handle, calculated the excerpt SHA-256 and byte length,
+and verified the recorded fact. Original v3 harness SHA-256
+`5c7c7edd3791901c46b437ce80423bb071ce9798eb653960623ff2316c8b7db9`, receipt
+SHA-256 `79e7b92f8d2d777d3b70e893effb63bcd17e0f7fdea2a41a92034ad0563cf819`.
+The now-reusable `nexus/tests/context-evidence-qwen.mjs` adapts that harness
+with explicit opt-in, model preflight, source commit/tree reporting, response
+bounds and direct loopback-only HTTP. Its guard and live MCP integration were
+independently exercised against a scripted **fake** local model, including
+rejection of a forged handle; this adapted harness has not yet been rerun with
+real inference. The actual Qwen receipt above is tied to the earlier exact
+candidate, not every subsequent change. No private source or actual incident
+records were used; no paid model fallback or service change.
+
+This proves a real local model can use the two tools and cite the exact selected
+source. It does not establish that every model, query, data domain, production
+host or remote ChatGPT product will work. A held-out real source/domain study
+and authorization-qualified upstream adapter remain next milestones.
+
+### Distinct real public-code agent task
+
+The same local model, on separately approved exact public PR #29 first head,
+received a new question without the answer or evidence ID: which environment
+variable and value enable the optional evidence tools? Its disposable catalog
+contained two approved commit-pinned implementation/contract files, with
+source labels available to the model. It selected native `context_search`
+with a natural-language query and explicitly selected `host_entrypoint`,
+then selected the first issued `context_read` handle. The host returned an
+actual implementation passage at `nexus/stdio.mjs:24` (bytes [432,474)):
+`process.env.RAGGARD_AGENT_EVIDENCE === "1"`. The independent raw Git SHA-256
+was `499aef3c048f8118ae1ca0739ca5b1b90400e6096f606fd0254ed26b97f83622`.
+
+The final raw JSON correctly said the environment variable was
+`RAGGARD_AGENT_EVIDENCE` and the value was `1`, with the same exact evidence
+ID `6cc0f8a89cd6830e9d704909344480290c8ba647608365d922d960a47abec8a5`.
+No fence normalization was required. Verified three native local requests,
+2,434 prompt and 228 completion tokens reported, 6.626s total completion-call
+time; available physical RAM 11,079 MiB before and 11,076 MiB after. Rechecked
+actual public Git blob/hash/range and final raw answer independently. Public-code harness and receipt SHA-256 values are recorded with the
+verified artifacts.
+
+- Harness SHA-256: `37053093acf255361d1e3d2ccc456fa646d73fa8232def727667b1b84f7e02c3`.
+- Receipt SHA-256: `391ffdb7a2f20280e6e4765f2818626c36f6864f93dbf87df919fc4b5c83dc91`.
+
+This is one controlled public-code task, not a comprehensive coding benchmark, domain federation test, or evidence of remote ChatGPT access.
+
+### External record snapshot pilot (not live federation)
+
+An authorized read of the public GitHub PR #29 endpoint at
+2026-12-29T15:48:13Z produced a minimal JSONL snapshot containing the source URL,
+observation time, title, open/draft status and head/base commit IDs. In a
+separate disposable approved catalog, Raggard discovered and re-read that
+record alongside a pinned Git implementation source. The verified JSONL
+line 1 bytes [0,321) had SHA-256
+`dee723f5974827258573404dcbda578833ec202d88fee578918556b2ea80128b`
+and recorded `state=open`, `draft=true` **at observation time**. The pinned
+code source independently resolved `RAGGARD_AGENT_EVIDENCE` at line 24.
+This is real public record data, but Raggard saw a text snapshot, not a
+source-native live GitHub connector. The source URL/time are embedded text,
+not enforced transport-native freshness or current remote permissions. This
+is why the next native adapter should preserve those properties rather than
+silently flatten all data into a text index.
+
+### Matched native Git comparator: a deliberately pessimistic result
+
+One distinct local Qwen trial used the same public-code question, model, two
+approved pinned files and generation settings, but gave the agent a bounded
+native Git literal word/line search instead of Raggard's two-step tools. It
+found the same implementation line and verified commit/path/line, source
+SHA-256 and correct flag independently. Native final text was a single JSON
+Markdown fence (grounded/citation pass after explicitly labelled diagnostic
+normalization, **not strict raw JSON pass**).
+
+| One observed task | Raggard discover/read | Native Git search |
+| --- | ---: | ---: |
+| Model calls | 3 | 2 |
+| Reported prompt / completion tokens | 2,434 / 228 | 1,017 / 152 |
+| Reported total tokens | 2,662 | 1,169 |
+| Sum of local model-call elapsed time | 6.626 s | 4.417 s |
+| Grounded fact and citation | pass | pass |
+| Strict raw JSON | pass | fail (one fence) |
+
+Native search used about 56% fewer reported total tokens and 33% less summed
+model-call elapsed time **in this one task**. Different tool descriptions,
+result formats, citation/authority semantics, caching and trial conditions
+prevent a general speed/quality claim. For simple already-authorized code
+lookup, native search should remain the default. Raggard earns use when
+scoped discovery without excerpt disclosure, independent current-source
+revalidation, and evidence lifecycle matter; the next experiments should
+compare a compact, one-round-trip authorized evidence result for tasks that
+need all excerpts, while keeping two-step disclosure available when it is
+valuable. No speculative new connector or production-gate change is justified
+by this one comparison.
+
+The comparator's separately retained native-search script and actual receipt
+SHA-256 values were respectively
+`54e348e369e52747b0b61f632b3250891db713f1d241aecb47dba2ab2842c6c` and
+`95566b68ad4104ad3f5b666fd7c10104db34ff21f93c532dc72997db9a43b326`.
+The returned raw fence, actual matching line, exact commit and source hash
+were independently checked; no raw-JSON pass was substituted.

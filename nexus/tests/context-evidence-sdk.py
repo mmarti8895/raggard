@@ -81,10 +81,29 @@ async def smoke() -> None:
                     tool.annotations and tool.annotations.read_only_hint is True
                     for tool in tools
                 )
+                # MCP hosts should be able to validate evidence responses from
+                # the declared schema, not infer it from examples.
+                from jsonschema import Draft202012Validator
+
+                schemas = {tool.name: tool.output_schema for tool in tools[1:]}
+                for schema in schemas.values():
+                    assert schema is not None
+                    Draft202012Validator.check_schema(schema)
                 search = checked(
                     await session.call_tool(
                         "context_search", arguments={"query": "Orchid"}
                     )
+                )
+                search_validator = Draft202012Validator(schemas["context_search"])
+                search_validator.validate(search)
+                assert not search_validator.is_valid(
+                    {**search, "answer": "unexpected disclosure"}
+                )
+                assert not search_validator.is_valid(
+                    {**search, "status": "insufficient_evidence"}
+                )
+                assert not search_validator.is_valid(
+                    {**search, "coverage": {**search["coverage"], "exhaustive": True}}
                 )
                 assert (
                     search["status"] == "complete"
@@ -103,6 +122,12 @@ async def smoke() -> None:
                 evidence = checked(
                     await session.call_tool("context_read", arguments={"id": handle})
                 )
+                read_validator = Draft202012Validator(schemas["context_read"])
+                read_validator.validate(evidence)
+                assert not read_validator.is_valid(
+                    {**evidence, "source_sha256": "not-a-hash"}
+                )
+                assert not read_validator.is_valid({**evidence, "start_byte": -1})
                 assert evidence["id"] == handle
                 assert evidence["source_sha256"] == hashlib.sha256(original).hexdigest()
                 assert (
@@ -119,6 +144,7 @@ async def smoke() -> None:
                         arguments={"query": "MissingSdkFixtureIdentifier"},
                     )
                 )
+                Draft202012Validator(schemas["context_search"]).validate(empty)
                 assert (
                     empty["status"] == "insufficient_evidence"
                     and empty["matches"] == []
