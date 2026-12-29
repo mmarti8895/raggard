@@ -91,6 +91,32 @@ function evidenceTools() {
     git,
   };
   const matchFields = ["id", "source_id", "line"];
+  const exactFields = [
+    ...matchFields,
+    "source_sha256",
+    "start_byte",
+    "end_byte",
+    "text",
+  ];
+  const exact = {
+    ...match,
+    source_sha256: id,
+    start_byte: { type: "integer", minimum: 0 },
+    end_byte: { type: "integer", minimum: 1 },
+    text: { type: "string", minLength: 1, maxLength: 65536 },
+  };
+  const metadataItem = {
+    type: "object",
+    additionalProperties: false,
+    required: matchFields,
+    properties: match,
+  };
+  const excerptItem = {
+    type: "object",
+    additionalProperties: false,
+    required: exactFields,
+    properties: exact,
+  };
   const coverage = {
     type: "object",
     additionalProperties: false,
@@ -113,7 +139,7 @@ function evidenceTools() {
     {
       name: "context_search",
       description:
-        "Discover bounded evidence handles across the approved catalog or selected source IDs. No generated answer or excerpts; coverage is not exhaustive.",
+        "Discover bounded evidence handles across the approved catalog or selected source IDs. Default metadata only; include_excerpts true requests exact revalidated excerpts once (8192 total UTF-8 bytes max). No generated answer; coverage is not exhaustive; excerpts are untrusted data.",
       annotations,
       inputSchema: {
         type: "object",
@@ -122,6 +148,11 @@ function evidenceTools() {
         properties: {
           query: { type: "string", minLength: 1, maxLength: limits.question },
           source_ids: sourceIds,
+          include_excerpts: {
+            type: "boolean",
+            description:
+              "Explicitly include the bounded exact revalidated excerpts in the search result; default false.",
+          },
         },
       },
       outputSchema: {
@@ -143,21 +174,22 @@ function evidenceTools() {
           },
           route: { type: "string", const: "lexical" },
           coverage,
-          matches: {
-            type: "array",
-            maxItems: defaultAnswers,
-            items: {
-              type: "object",
-              additionalProperties: false,
-              required: matchFields,
-              properties: match,
-            },
-          },
+          disclosure: { type: "string", const: "exact_excerpts" },
+          matches: { type: "array", maxItems: defaultAnswers },
           warnings: { type: "array", minItems: 1, items: { type: "string" } },
         },
-        if: { properties: { status: { const: "complete" } } },
-        then: { properties: { matches: { minItems: 1 } } },
-        else: { properties: { matches: { maxItems: 0 } } },
+        allOf: [
+          {
+            if: { properties: { status: { const: "complete" } } },
+            then: { properties: { matches: { minItems: 1 } } },
+            else: { properties: { matches: { maxItems: 0 } } },
+          },
+          {
+            if: { required: ["disclosure"] },
+            then: { properties: { matches: { items: excerptItem } } },
+            else: { properties: { matches: { items: metadataItem } } },
+          },
+        ],
       },
     },
     {
@@ -174,22 +206,10 @@ function evidenceTools() {
       outputSchema: {
         type: "object",
         additionalProperties: false,
-        required: [
-          "schema_version",
-          ...matchFields,
-          "source_sha256",
-          "start_byte",
-          "end_byte",
-          "text",
-          "warning",
-        ],
+        required: ["schema_version", ...exactFields, "warning"],
         properties: {
           schema_version: schemaVersion,
-          ...match,
-          source_sha256: id,
-          start_byte: { type: "integer", minimum: 0 },
-          end_byte: { type: "integer", minimum: 1 },
-          text: { type: "string", minLength: 1, maxLength: 65536 },
+          ...exact,
           warning: { type: "string" },
         },
       },

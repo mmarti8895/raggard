@@ -394,3 +394,113 @@ test("exact excerpt verification refuses invalid ranges, partial UTF-8 and wrong
     assert.throws(() => verifiedExcerpt(original, start, end, digest));
   }
 });
+
+test(
+  "optional compact discovery returns reverified exact excerpts once",
+  { timeout: 5000 },
+  async (t) => {
+    const { call, tool, note } = await fixture(t, true);
+    const listing = (await call("tools/list")).result.tools;
+    assert.equal(
+      listing.find((t) => t.name === "context_search").inputSchema.properties
+        .include_excerpts?.type,
+      "boolean",
+    );
+    const plain = (await tool("context_search", { query: "Orchid" })).result
+      .structuredContent;
+    assert.equal(plain.disclosure, undefined);
+    assert.equal(plain.matches[0].text, undefined);
+    const compact = (
+      await tool("context_search", { query: "Orchid", include_excerpts: true })
+    ).result.structuredContent;
+    assert.equal(compact.disclosure, "exact_excerpts");
+    assert.equal(compact.status, "complete");
+    assert.equal(compact.coverage.exhaustive, false);
+    assert.equal(compact.answer, undefined);
+    assert.equal(compact.claims, undefined);
+    const row = compact.matches.find((r) => r.source_id === "notes");
+    assert.equal(row.id, plain.matches.find((r) => r.source_id === "notes").id);
+    assert.equal(row.text, "Orchid blooms.");
+    assert.equal(
+      Buffer.from(note).subarray(row.start_byte, row.end_byte).toString(),
+      row.text,
+    );
+    const reread = (await tool("context_read", { id: row.id })).result
+      .structuredContent;
+    assert.equal(reread.source_sha256, row.source_sha256);
+    assert.equal(reread.text, row.text);
+    const miss = (
+      await tool("context_search", {
+        query: "NoSuchCompactFixture",
+        include_excerpts: true,
+      })
+    ).result.structuredContent;
+    assert.equal(miss.disclosure, "exact_excerpts");
+    assert.equal(miss.status, "insufficient_evidence");
+    assert.deepEqual(miss.matches, []);
+    assert.equal(
+      (
+        await tool("context_search", {
+          query: "Orchid",
+          include_excerpts: "true",
+        })
+      ).result.isError,
+      true,
+    );
+  },
+);
+
+test("compact evidence budget refusal publishes no previously unissued handles", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "raggard-compact-budget-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const catalog = join(dir, "catalog.json");
+  writeFileSync(join(dir, "note.md"), "Orchid " + "x".repeat(8192));
+  writeFileSync(
+    catalog,
+    JSON.stringify({ principal: "reader", sources: { note: "note.md" } }),
+  );
+  const engine = openCatalog(catalog);
+  const other = openCatalog(catalog);
+  const handle = other.contextSearch({ query: "Orchid" }).matches[0].id;
+  assert.throws(
+    () => engine.contextSearch({ query: "Orchid", include_excerpts: true }),
+    { status: 422, message: /8192 bytes/ },
+  );
+  assert.throws(() => engine.contextRead({ id: handle }), { status: 404 });
+  assert.equal(engine.contextSearch({ query: "Orchid" }).matches[0].id, handle);
+});
+
+test("compact discovery withholds all handles and excerpt text when a source changes on re-read", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "raggard-compact-race-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const catalog = join(dir, "catalog.json");
+  const original = "Orchid one.";
+  writeFileSync(join(dir, "note.txt"), original);
+  writeFileSync(
+    catalog,
+    JSON.stringify({ principal: "reader", sources: { note: "note.txt" } }),
+  );
+  const engine = openCatalog(catalog);
+  const expected = openCatalog(catalog).contextSearch({ query: "Orchid" })
+    .matches[0].id;
+  const read = fs.readSync;
+  let reads = 0;
+  const changed = t.mock.method(fs, "readSync", (fd, bytes) => {
+    const n = read(fd, bytes);
+    if (bytes.length === Buffer.byteLength(original) && ++reads === 2)
+      bytes[0] = 88;
+    return n;
+  });
+  assert.throws(
+    () => engine.contextSearch({ query: "Orchid", include_excerpts: true }),
+    { status: 404 },
+  );
+  changed.mock.restore();
+  assert.equal(reads, 2);
+  assert.throws(() => engine.contextRead({ id: expected }), { status: 404 });
+  assert.equal(
+    engine.contextSearch({ query: "Orchid", include_excerpts: false })
+      .matches[0].text,
+    undefined,
+  );
+});

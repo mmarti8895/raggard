@@ -162,6 +162,22 @@ try {
     if (row.source_id === "release_code")
       assert.equal(row.git.commit, pinned.commit);
   }
+  const compact = await call("context_search", {
+    query: "Orchid",
+    include_excerpts: true,
+  });
+  const compactResult = data(compact);
+  assert.equal(compactResult.disclosure, "exact_excerpts");
+  assert.equal(compactResult.matches.length, labels.length);
+  assert.equal(compactResult.answer, undefined);
+  assert.equal(compactResult.claims, undefined);
+  for (const row of compactResult.matches) {
+    const separate = allReads.map(data).find((read) => read.id === row.id);
+    assert.equal(row.text, separate.text);
+    assert.equal(row.source_sha256, separate.source_sha256);
+    assert.equal(row.start_byte, separate.start_byte);
+    assert.equal(row.end_byte, separate.end_byte);
+  }
   // Direct file/Git lookup baseline over explicitly approved inputs, not an ACL service.
   const directStart = performance.now();
   const direct = [
@@ -241,6 +257,10 @@ try {
         discover_and_all_reads: {
           ...measure([discovery, ...allReads]),
           excerpt_recall: allReads.length / labels.length,
+        },
+        compact_all_excerpts: {
+          ...measure([compact]),
+          excerpt_recall: compactResult.matches.length / labels.length,
         },
         denial_controls: {
           unauthorized: "rejected",

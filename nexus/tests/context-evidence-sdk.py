@@ -138,6 +138,32 @@ async def smoke() -> None:
                     == "Orchid recovered."
                 )
                 assert evidence["line"] == 2
+                compact = checked(
+                    await session.call_tool(
+                        "context_search",
+                        arguments={"query": "Orchid", "include_excerpts": True},
+                    )
+                )
+                search_validator.validate(compact)
+                assert compact["disclosure"] == "exact_excerpts"
+                assert "answer" not in compact and "claims" not in compact
+                compact_row = next(
+                    row for row in compact["matches"] if row["source_id"] == "incident"
+                )
+                assert (
+                    compact_row["id"] == evidence["id"]
+                    and compact_row["text"] == evidence["text"]
+                )
+                assert not search_validator.is_valid(
+                    {
+                        key: value
+                        for key, value in compact.items()
+                        if key != "disclosure"
+                    }
+                )
+                assert not search_validator.is_valid(
+                    {**search, "disclosure": "exact_excerpts"}
+                )
                 empty = checked(
                     await session.call_tool(
                         "context_search",

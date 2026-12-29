@@ -355,3 +355,42 @@ SHA-256 values were respectively
 `95566b68ad4104ad3f5b666fd7c10104db34ff21f93c532dc72997db9a43b326`.
 The returned raw fence, actual matching line, exact commit and source hash
 were independently checked; no raw-JSON pass was substituted.
+
+
+## Compact one-round-trip follow-up
+
+The matched native comparator above motivates a bounded, explicit evidence
+mode rather than forcing every agent to call twice. Optional
+`context_search(include_excerpts=true)` retrieves exact excerpts together
+with existing handles and source hashes/byte ranges, avoiding answer/claims
+text duplication. Default metadata discovery and later revalidated
+`context_read` remain unchanged. Aggregate text cap 8,192 bytes; every selected
+source is reread under the existing authorization and source version checks,
+current catalog/index are checked again, and **no new handles or excerpt output
+are published if any one fails or the cap is exceeded**. Successful source
+reads are not an atomic external snapshot; transient unobserved changes remain
+outside this local guarantee. Structured output schema distinguishes the two
+modes, including empty results. Tests exercise exact UTF-8, denied/unknown,
+invalid option type, cap refusal, and a changed source on re-read leaving no
+new handles. The existing local MCP SDK validates both output shapes.
+
+A repeated model-free matched synthetic Git/file transport test returned all
+three verified exact excerpts with 2,903 response wire bytes in one tool call;
+metadata discovery plus all three reads took 4,624 bytes and four calls. This
+is about 37% fewer wire response bytes than reading all separately, similar to
+the original one-call query (2,883 bytes); it avoids duplicated answer/claims
+and provides revalidated handles without needing a second model round trip.
+It is **not** a measured token or latency advantage, and simple direct native
+search remains preferable when extra governance is unnecessary. Choose
+metadata discovery when the caller should not receive every excerpt.
+
+Linux verification on the compact candidate: **532/532** Nexus tests passed,
+with the original strict 100% line, branch and function coverage; Prettier
+passed. The real independent SDK 2.3.0 validated compact response shape and
+rejected metadata/excerpt-shape mismatches. Independent security review found
+no new concrete issue. On the same real pinned public-code search used in the
+model comparison, metadata plus one read produced 1,251 structured JSON bytes;
+compact returned both candidate lines in 1,160 structured JSON bytes with the
+same verified relevant handle/text/source hash. These are structured payload
+sizes, not the full duplicated MCP wire representations or token counts.
+A real-model compact comparison remains separate until actually run.
