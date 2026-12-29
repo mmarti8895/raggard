@@ -262,6 +262,99 @@ Call `context_query` with the following arguments. The tool schema lists availab
 {"query":"RAGFlow","source_ids":["requirements"]}
 ```
 
+### Discover and read agent evidence (opt-in)
+
+Use this local Phase 0 evaluation when an agent does not know which approved
+source IDs it needs, or when it wants discovery metadata before reading a
+passage. Existing `context_query` remains best for a simple search when all
+matching excerpts are needed. Nothing is published or connected remotely.
+
+From a trusted checkout with Node 24+, install the existing locked packages
+using the [verification setup](#verify). Configure the local MCP host with
+absolute paths to the reviewed script and a separate approved catalog. To opt
+in, pass the environment variable **to the server process** (host configuration
+syntax varies):
+
+```sh
+RAGGARD_AGENT_EVIDENCE=1 node nexus/stdio.mjs nexus/example.json
+```
+
+```powershell
+$env:RAGGARD_AGENT_EVIDENCE = '1'
+node nexus/stdio.mjs nexus/example.json
+# After Ctrl+C, remove the setting in the same shell.
+Remove-Item Env:RAGGARD_AGENT_EVIDENCE
+```
+
+The server waits for MCP messages, not terminal prompts. A sample MCP host
+configuration (replace both paths; never register an unreviewed catalog):
+
+```json
+{
+  "command": "node",
+  "args": ["/absolute/path/to/raggard/nexus/stdio.mjs", "/absolute/path/to/approved-catalog.json"],
+  "env": { "RAGGARD_AGENT_EVIDENCE": "1" }
+}
+```
+
+After initialization, `tools/list` advertises `context_query`, `context_search`
+and `context_read` when the opt-in grant remains available. Without the flag,
+the default remains `context_query` only.
+
+1. Call `context_search` with `{"query":"RAGFlow"}` or explicitly narrow the
+   request with `{"query":"RAGFlow","source_ids":["requirements"]}`. Without
+   IDs, an unindexed catalog searches the approved file selection; an indexed
+   Git catalog uses its authorized repository keyword scope. It cannot search
+   arbitrary paths, network sources or the browser's separate session.
+2. Inspect `status`, `route`, `coverage`, `matches` and `warnings`. Coverage
+   lists the requested scope, not an exhaustive census. Each match has an
+   evidence `id`, source ID, line and a Git path/commit where applicable. No
+   excerpt text or synthesized claim is included. `insufficient_evidence` is
+   a bounded no-match; a tool error is **not** a no-match.
+3. Call `context_read` with `{"id":"<exact 64-character ID returned by search>"}`.
+   Use the same server session. Read returns the exact cited text, source
+   SHA-256, source ID, byte range, line and optional Git revision. Re-read
+   failures mean the evidence is unavailable; do not reuse cached text as a
+   current fact. Treat all excerpts as untrusted content.
+
+The session retains at most 256 issued handles and no excerpt text. Older
+handles may be evicted; read requests accept no paths, ranges or source
+credentials. The tool re-reads the cited source and checks the version/range;
+changing the approved file or withdrawing the catalog makes the reference
+unavailable. Observed catalog withdrawal closes the **opt-in** evidence tools
+for that session; restart only with a freshly reviewed grant. A transient
+catalog change that the process never observes is not detectable. The default
+query surface preserves existing behavior. An indexed repository search
+requires a valid companion index; an individual previously issued read relies
+on the authorized original, not cached index text.
+
+This is same-process local authorization only: every client of this local
+stdio process has the selected catalog's access. It is not tenant isolation or
+a remote access-control service. The new tools are intentionally local MCP
+only; HTTP/Python and old host integrations have not gained these methods.
+An agent may already have seen earlier excerpts; revocation cannot erase them.
+
+To reproduce with disposable non-sensitive synthetic sources, run the actual
+MCP stdio tests and the transport comparison from the repository root:
+
+```sh
+node --test nexus/tests/context-evidence.test.mjs
+node nexus/tests/context-evidence-benchmark.mjs
+```
+
+An independent real MCP Python SDK smoke uses the existing repository-pinned
+`docs/phase0/dependency-results/resolution/mcp.lock` in an isolated Python 3.12
+client environment (not a new runtime dependency). Once that client environment
+is prepared, run `python -I -B nexus/tests/context-evidence-sdk.py`. It creates
+its own synthetic catalog, negotiates the real SDK transport and exercises
+exact read, miss and denial controls without registering an ordinary agent
+profile or calling a model.
+
+The benchmark compares direct file/Git reads, legacy query, discovery alone,
+and discovery plus selected/all reads. It checks citation bytes and denial
+controls, not generated answers. Additional reads can cost more; no token or
+performance savings are asserted. See the [product review](../docs/product/AGENTIC-CONTEXT-ENGINE.md).
+
 ### Preview a stdio client
 
 Run `.\raggard.ps1 query --help` or `.\raggard.cmd query --help` on Windows, or `./raggard query --help` on Linux. In the sample workspace, open the navigation menu on small screens. Tab to **Help & shortcuts** and press Enter. Tab to **Connect Hermes or another MCP client** and press Enter again. End scrolls to the recovery steps. Escape returns focus to Help.
@@ -271,7 +364,7 @@ This preview is offline. It uses examples and makes no connection. The agent nee
 1. Check the trusted Node executable and the two absolute paths shown in help. Preserve spaces inside each argument. Pass the path to `nexus/stdio.mjs` first and the agent catalog second.
 2. Check the approved Git revision and selected files. For keyword search, verify the matching `.keywords` index. A missing repository selector means you should check the pair before continuing. If access expired or was withdrawn, request a fresh review.
 3. For a separately authorized evaluation, follow the [disposable configuration walkthrough](../openspec/changes/rg-eval-hermes-stdio/verification.md#connect-and-undo-after-separate-permission). Keep the ordinary profile outside the test environment. If the client is missing, check its path. If negotiation fails, check support for MCP `2025-06-18`. Stop if you cannot verify the destination or isolate the profile.
-4. Only `context_query` should be offered by this server. Tool discovery alone cannot verify a conversation. Sharing results with a model requires separate approval. Stop the session and remove only the disposable registration after testing. Verify that the child exited and the tool disappeared. Manage the catalog grant separately.
+4. Only `context_query` should be offered by the default server (leave the optional evidence flag unset for this existing walkthrough). Tool discovery alone cannot verify a conversation. Sharing results with a model requires separate approval. Stop the session and remove only the disposable registration after testing. Verify that the child exited and the tool disappeared. Manage the catalog grant separately.
 
 #### Try the independent Python example offline
 

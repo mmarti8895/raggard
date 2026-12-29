@@ -30,6 +30,11 @@ test("offline checks distinguish missing, broken and healthy installs", (t) => {
   const no = () => false,
     yes = () => true;
   assert.match(diagnose(project, no, project + "absent").text, /conflict/);
+  // Cover both readiness outcomes independent of what Python/uv happen to
+  // be installed on the machine running the tests.
+  const syntheticReady = diagnose(project, yes, project + "absent").data;
+  for (const tool of ["npm", "git", "uv", "python"])
+    assert.equal(syntheticReady[tool], "ready");
   mkdirSync(nexus);
   const missing = diagnose(project, no, project, () => {
     throw Error();

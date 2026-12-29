@@ -250,7 +250,15 @@ test("serve only connected assets with same-origin restrictions", async (t) => {
 });
 test("launcher prints a private one-time code on loopback and fails safely on bad arguments", async (t) => {
   const { path } = fixture(t);
-  const log = t.mock.method(process.stdout, "write", () => true);
+  // Node's isolated test runner also writes binary reporter messages through
+  // stdout. Forward those unchanged and capture only actual launcher text.
+  const output = [];
+  const write = process.stdout.write;
+  t.mock.method(process.stdout, "write", function (chunk, ...args) {
+    if (typeof chunk !== "string") return write.call(this, chunk, ...args);
+    output.push(chunk);
+    return true;
+  });
   const terminal = t.mock.method(tty, "isatty", () => true);
   const err = t.mock.method(console, "error", () => {});
   const listen = t.mock.method(
@@ -270,8 +278,15 @@ test("launcher prints a private one-time code on loopback and fails safely on ba
       0,
       "127.0.0.1",
     ]);
-    assert.match(log.mock.calls[0].arguments[0], /127\.0\.0\.1:8767/);
-    assert.match(log.mock.calls[1].arguments[0], /[a-f0-9]{32}/);
+    assert.equal(output.length, 2);
+    assert.match(
+      output[0],
+      /^Raggard workspace at http:\/\/127\.0\.0\.1:8767\n$/,
+    );
+    assert.match(
+      output[1],
+      /^One-time pairing code \(private, valid for 15 minutes\): [a-f0-9]{32}\n$/,
+    );
     terminal.mock.mockImplementation(() => false);
     launch();
     assert.equal(listen.mock.calls.length, 1);
