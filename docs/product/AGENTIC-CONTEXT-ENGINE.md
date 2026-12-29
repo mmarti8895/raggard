@@ -393,4 +393,47 @@ model comparison, metadata plus one read produced 1,251 structured JSON bytes;
 compact returned both candidate lines in 1,160 structured JSON bytes with the
 same verified relevant handle/text/source hash. These are structured payload
 sizes, not the full duplicated MCP wire representations or token counts.
-A real-model compact comparison remains separate until actually run.
+### Actual matched one-call model result
+
+The compact implementation at exact PR29 third head
+`8b1985c44995a2ca95968f1e4ada5b4b7747d641` (tree
+`450960b92a01e873c595aab904f2de5c08b6fa75`) was tested in a new isolated Windows
+checkout, using the same old pinned public-source commit
+`ad6a02efb54aaf58b6aacd570f22092cb19ecc07` and same approved source files/question
+as the previous public-code/native comparisons. Local Qwen used one native
+`context_search` call with `include_excerpts:true` and selected
+`host_entrypoint`; both returned lines were independently verified against
+raw Git SHA-256 and byte spans. It correctly chose the actual flag line
+24 in `nexus/stdio.mjs`, bytes [432,474), returned the exact issued handle
+`6cc0f8a89cd6830e9d704909344480290c8ba647608365d922d960a47abec8a5`, and answered
+`RAGGARD_AGENT_EVIDENCE=1` in valid raw JSON. No separate read or normalization
+was needed. Verified actual structured response size: 1,160 JSON bytes.
+
+| Same real public-code question | Selective Raggard | Compact Raggard | Native Git |
+| --- | ---: | ---: | ---: |
+| Model calls | 3 | 2 | 2 |
+| Prompt / completion tokens | 2,434 / 228 | 1,344 / 162 | 1,017 / 152 |
+| Total reported tokens | 2,662 | 1,506 | 1,169 |
+| Summed completion-call elapsed | 6.626 s | 4.595 s | 4.417 s |
+| Grounded fact/citation | pass | pass | pass |
+| Strict raw JSON | pass | pass | fail (single fence) |
+
+Compact used approximately 43.4% fewer reported tokens and 30.7% less summed
+model-call elapsed time than selective on this one task. It still used about
+28.8% more reported tokens than native search, with approximately 4% more
+summed time. These one-off trials use different tool schemas/results,
+instructions and cache conditions and are not a general speed or cost claim.
+Use native for simple lookup, compact for immediate bounded authorized
+excerpts, and selective for least disclosure.
+
+Windows new compact targeted controls: 3/3 passed (including cap refusal and
+all-or-none re-read race), exact new tree verified. Full Windows gates remain
+unqualified; the previous indexed hard-link EPERM restriction was not bypassed.
+The source checkout was unchanged; temporary synthetic catalog cleaned.
+RAM remained about 10.9 GiB available, no service changes or paid fallback.
+Actual compact proof script SHA-256
+`1db4002c278a719b1ea85ab464db3cc9beddc6044e531cc51ba08fd8789da40e`, and receipt
+SHA-256 `fb45f7e904fe67993e5be503bfb7b4725f69b831320ac8e608da13b83f30a657`.
+The actual retained raw answer, issued ID and both pinned source spans/hashes
+were independently rechecked. This completes the local compact adoption case,
+not live multi-domain source federation or remote integration.
