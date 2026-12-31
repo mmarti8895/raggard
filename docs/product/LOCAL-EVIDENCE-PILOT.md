@@ -104,10 +104,12 @@ trusted not to expose the process to unapproved users/models.
 
 ### Hermes Agent
 
-The upstream [Hermes MCP configuration](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/features/mcp.md)
-supports a local subprocess with an explicit tool selection. A disposable YAML
-profile can be configured as follows (replace all paths; use the actual absolute
-Node executable for your OS):
+The upstream [Hermes MCP configuration at v1.1.2](https://github.com/NousResearch/hermes-agent/blob/v1.1.2/apps/docs/content/en/reference/mcp-config-reference.md)
+supports local subprocesses and explicit tool selection. A **new disposable**
+profile can be configured as follows (replace all paths; select a trusted Node
+executable and separately reviewed agent catalog). Raggard implements the
+legacy MCP initialization handshake, protocol `2025-06-18`, not a modern
+stateless `2026-07-28` endpoint; the tested host setting is `protocol: legacy`.
 
 ```yaml
 mcp_servers:
@@ -119,15 +121,135 @@ mcp_servers:
     env:
       RAGGARD_AGENT_EVIDENCE: '1'
       RAGGARD_AGENT_SEMANTIC: '0'
+    protocol: legacy
+    timeout: 10
+    lazy: false
+    supports_parallel_tool_calls: false
     tools:
       include: [context_search, context_read]
+      resources: false
+      prompts: false
+    sampling:
+      enabled: false
+    elicitation:
+      enabled: false
+    events: false
+    trust: full
 ```
 
-Follow the repository's [disposable Hermes procedure](../../openspec/changes/rg-eval-hermes-stdio/verification.md#connect-and-undo-after-separate-permission)
-for isolated registration and cleanup. Older Hermes 1.0.8 discovery tests
-registered the legacy `context_query`; the new tool pair is SDK-tested, but this
-specific host configuration/model conversation has not been requalified in
-Hermes. Do not enable a paid/cloud model as a side effect of this pilot.
+Full trust above is for this reviewed local executable and the two read-only
+tools only, in a synthetic disposable grant. Do not assign trust to arbitrary
+servers or disable the host's approval controls. `hermes mcp test raggard_pilot`
+probes **server-advertised** tools (three here, including legacy `context_query`),
+not the final agent registry. The actual registered allowlist must still be
+verified; never interpret a connectivity check as authorization.
+
+#### Actual Hermes model-free host acceptance (2026-12-31)
+
+A real Linux Hermes Agent v1.1.2 official release checkout at
+`d8778557d325ba4ad5c7da02ec9717c7e7b72e66`, Python 3.14.11, Node 24.24.0,
+and locked MCP SDK 2.3.0 was qualified against the Raggard local tool pair.
+The host was installed from the upstream frozen core + `mcp` extra (88 packages;
+no optional providers, gateway bootstrap, paid model, or remote MCP). The
+upstream lock SHA-256 is
+`82157d14896c0cbef8887584ad78fc2972513415ea4abfb7d3c5778e9714e695`.
+The actual run had a loopback-only network namespace, read-only Hermes and
+Raggard source mounts, an isolated writable workspace and stripped environment;
+no ordinary profile, credentials, provider or model access. The CLI version
+report identified v1.1.2 and its update metadata lookup was blocked by the
+network isolation.
+
+- Official `hermes mcp test raggard_pilot` exit 0, actual stdio discovery;
+  startup advertised the three server tools.
+- The host's actual `discover_mcp_tools` and `registry.dispatch` registered
+  exactly `mcp__raggard_pilot__context_search` and
+  `mcp__raggard_pilot__context_read`. No legacy query, resources or prompts
+  registered for this profile. This is a direct invocation of the pinned
+  internal Hermes client path, **not** a model conversation or stable public
+  Hermes programming API.
+- Across two synthetic authorized files: metadata-only search, exact selected
+  read, compact two-source excerpts with independent byte-range and digest
+  checks, genuine miss, forged ID, denied decoy, stale changed file and revoked
+  search/read all passed. The selected citation was line 2, UTF-8 bytes
+  `[11,35)`, SHA-256
+  `72999ac554cf47388860dbc231e84f6d443f1faec4be4c63563001452ae7e38a`.
+- Actual tracked Node stdio child shut down; a fresh official CLI process
+  rejected the withdrawn catalog, exit 1. No old grant was restored. No owned
+  fixture process remained. The final repository harness also refused to start
+outside its required isolation, exit 2 before creating a fixture, and removed
+its entire ephemeral fixture directory after the successful run.
+
+Use the optional [Hermes host smoke](../../nexus/tests/context-evidence-hermes.py)
+to repeat this qualification: it creates its own synthetic notes, decoy, grant,
+HOME and HERMES_HOME in a fresh private scratch directory. It does not install
+Hermes, invoke a model, read an ordinary profile or start a gateway. It's
+intentionally pinned to the reviewed release/source and SDK, requires its
+supported Python 3.14 family (the actual run and recipe use 3.14.11), and fails
+closed if environment, network or private PID-namespace validation fails.
+
+Prepare a clean disposable Linux lab first. Download only official release
+source and its frozen core-plus-MCP dependencies, with Python 3.14.11 already
+available (a managed `uv python install 3.14.11` may be performed in the same
+isolated lab for this purpose). For example, from a trusted Raggard checkout:
+
+```sh
+# Run in a new disposable lab shell; stop if a pin/check fails.
+set -eu
+RAGGARD=$(pwd -P)
+LAB=$(mktemp -d)
+chmod 700 "$LAB"
+UV=$(command -v uv)
+NODE=$(command -v node)
+mkdir -m 700 "$LAB/home" "$LAB/python" "$LAB/uv-cache" "$LAB/scratch"
+git clone --depth 1 --branch v1.1.2 --single-branch \
+  https://github.com/NousResearch/hermes-agent.git "$LAB/hermes-agent"
+HERMES="$LAB/hermes-agent"
+test "$(git -C "$HERMES" rev-parse HEAD)" = d8778557d325ba4ad5c7da02ec9717c7e7b72e66
+printf '%s  %s\n' '82157d14896c0cbef8887584ad78fc2972513415ea4abfb7d3c5778e9714e695' "$HERMES/uv.lock" | sha256sum -c -
+(cd "$HERMES" && env -i HOME="$LAB/home" PATH="$(dirname "$UV"):/usr/bin:/bin" \
+  UV_PYTHON_INSTALL_DIR="$LAB/python" UV_CACHE_DIR="$LAB/uv-cache" \
+  UV_SYSTEM_CERTS=1 "$UV" python install 3.14.11 && \
+  env -i HOME="$LAB/home" PATH="$(dirname "$UV"):/usr/bin:/bin" \
+    UV_PYTHON_INSTALL_DIR="$LAB/python" UV_CACHE_DIR="$LAB/uv-cache" \
+    UV_PROJECT_ENVIRONMENT="$LAB/venv" UV_SYSTEM_CERTS=1 \
+    "$UV" sync --frozen --no-dev --extra mcp --python 3.14.11 --no-python-downloads)
+```
+
+Verify the release and dependency lock before use. The actual host test runs
+with network isolation; use a disposable VM or filesystem sandbox that exposes
+only the trusted source, executable, system runtime and the writable lab. On
+a suitable Linux lab with `unshare` and `bwrap`, the equivalent isolated launch
+is below. The smoke requires the loopback-only namespace and `bwrap` as PID 1
+so child-process checks cannot inspect an ordinary host process list. It does
+not mount the ordinary home directory. If these isolation
+facilities are unavailable, stop and use a suitable disposable lab; do not relax
+host permissions. Use an absolute Node 24+ executable and ensure its directory
+is reviewed for the read-only bind (the exact test mounted its Node runtime).
+
+```sh
+NODE=$(realpath "$NODE")
+unshare -U --map-current-user -n bwrap --unshare-pid --unshare-ipc --unshare-uts \
+  --new-session --die-with-parent --ro-bind /usr /usr \
+  --symlink usr/lib /lib --symlink usr/lib64 /lib64 \
+  --symlink usr/bin /bin --symlink usr/sbin /sbin \
+  --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home --dir /etc \
+  --ro-bind /etc/passwd /etc/passwd --ro-bind /etc/group /etc/group \
+  --ro-bind /etc/os-release /etc/os-release \
+  --bind "$LAB" "$LAB" --ro-bind "$HERMES" "$HERMES" \
+  --ro-bind "$RAGGARD/nexus" "$RAGGARD/nexus" \
+  --ro-bind "$(dirname "$NODE")" "$(dirname "$NODE")" \
+  --chdir "$LAB" --clearenv --setenv HOME "$LAB/home" \
+  --setenv PATH "$LAB/venv/bin:/usr/bin:/bin:$(dirname "$NODE")" \
+  "$LAB/venv/bin/python" -I -B "$RAGGARD/nexus/tests/context-evidence-hermes.py" \
+  --hermes-checkout "$HERMES" --node "$NODE" --scratch-dir "$LAB/scratch"
+```
+
+This qualifies Linux local host discovery and deterministic tool dispatch only.
+Actual model tool selection/conversation, an ordinary configured gateway,
+Windows Hermes and any maintained NeMo host remain separate acceptance work.
+Older Hermes 1.0.8 discovery tests remain documented in the repository's
+[prior disposable Hermes procedure](../../openspec/changes/rg-eval-hermes-stdio/verification.md#connect-and-undo-after-separate-permission).
+No model or provider setup is required for this smoke.
 
 ### NeMo clients: identify the exact host first
 
@@ -256,8 +378,8 @@ folder case failed because junction creation returned EPERM. Both filesystem
 restrictions were independently reproduced on disposable fixtures; no permission
 relaxation or substitution was performed. Actual non-indexed/mixed/UTF-8,
 authority, and compact evidence controls passed. Windows remains unqualified
-for the full set of supported paths; actual Hermes/selected maintained NeMo host
-acceptance also remains open.
+for the full set of supported paths; Windows Hermes, actual model/gateway and
+selected maintained NeMo host acceptance also remain open.
 
 ## Operational go/no-go checklist
 
@@ -290,9 +412,11 @@ planned host integration as a passing acceptance result.
   transfers, verify recovery from missing/changed catalog/index, and record how
   to stop processes and withdraw access. Avoid concurrently writable or
   attacker-controlled paths; local filesystem grants are not an OS sandbox.
-- [ ] For each chosen host, run a separately authorized disposable test with the
-  actual client and (if desired) the approved local model; no claims from a
-  config fragment or registration check alone.
+- [ ] For Hermes local stdio, use the [optional isolated host smoke](#actual-hermes-model-free-host-acceptance-2026-12-31)
+  for real discovery, filtered registry dispatch and revocation. For each other
+  chosen host (or if testing actual model selection), run a separately authorized
+  disposable test with the client and approved model; no claims from a config
+  fragment or registration check alone.
 - [ ] Review dependency/security findings, license and human release decision.
   The owner must approve any public release or distribution rights. The wider
   service remains blocked by the existing production gate.
