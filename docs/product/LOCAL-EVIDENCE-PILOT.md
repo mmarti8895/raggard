@@ -406,6 +406,46 @@ synthetic local fixtures; screenshots remain on the disposable VM, not
 uploaded. These are candidate checks, not claims of success before observing
 their completed results.
 
+Actual hosted administrator VM results:
+
+- The [targeted run](https://github.com/mmarti8895/raggard/actions/runs/53046040178)
+  on `6cf0c6afda20738154e8a139d621ea87c45d31fa` passed both link capability
+  probes and 21 tests with one expected POSIX FIFO skip. It did not establish
+  ordinary-user ACL behavior.
+- The [expanded run](https://github.com/mmarti8895/raggard/actions/runs/53047836667)
+  found 489 JavaScript passes, 44 failures and one POSIX skip. The
+  temporary-directory alias and launcher with multiple Node executables were
+  real portability issues. Fresh synthetic test fixtures now use a canonical
+  temporary parent; production path and ACL checks are unchanged, with
+  redirected-parent denial still tested. PowerShell selects the first Node
+  application; the actual duplicate-executable regression passed.
+- The [follow-up run](https://github.com/mmarti8895/raggard/actions/runs/53049209949)
+  on `9ca8c19557fe634ffc83350b8dff5a4300e79955` confirmed the temporary path
+  differed from its native path, 529 JavaScript passes, four failures and one
+  POSIX skip, and all 272 Python tests passed. Connected source approval,
+  exact citation, stale recovery and offline workspace Playwright journeys
+  passed in desktop/tablet/phone viewports. CLI/HTTP/MCP/Python/Playwright
+  parity advanced through pinned evidence, denial, withdrawal/reconnect,
+  and long-section withdrawal/restart; **full parity failed** at the protected
+  CLI `sources` lifecycle (return code 3 instead of 0). The four remaining
+  JavaScript failures are the protected grant lifecycle and actual private ACL
+  inspection cases, not isolated UI failures.
+- Two bounded actual synthetic ownership diagnostics
+  ([first](https://github.com/mmarti8895/raggard/actions/runs/53050258611),
+  [corrected retry](https://github.com/mmarti8895/raggard/actions/runs/53051371874))
+  did not yield ACL metadata. In the corrected retry the temporary fixture and
+  protection completed, but the protected-directory metadata subprocess
+  timed out at 10 seconds; cleanup completed. The owner/DACL cause remains
+  unverified. The transient diagnostic was removed from the permanent job;
+  the complete functional and Playwright checks remain required. No owner
+  checks or ACL policy were relaxed.
+
+**Windows protected grant retirement/reuse is not qualified.** A passing
+browser workflow or targeted grant query must not be treated as full Windows
+acceptance. Use Linux for the scoped pilot qualification path; do not deploy
+or approve a Windows protected-grant lifecycle until its actual supported
+user/ACL environment and all gates are verified.
+
 [public-runner-billing]: https://docs.github.com/en/actions/concepts/billing-and-usage
 
 ## Operational go/no-go checklist

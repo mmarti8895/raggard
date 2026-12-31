@@ -144,10 +144,6 @@ jobs:
           }
           '@ | node --input-type=module
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Diagnose disposable Windows protected grant ownership
-        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
-        # The diagnostic emits only typed stdout; never publish raw child stderr.
-        run: node tests/windows-private-diagnostic.mjs 2>$null
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         id: python
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
