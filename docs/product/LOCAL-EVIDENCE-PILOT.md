@@ -129,34 +129,27 @@ registered the legacy `context_query`; the new tool pair is SDK-tested, but this
 specific host configuration/model conversation has not been requalified in
 Hermes. Do not enable a paid/cloud model as a side effect of this pilot.
 
-### NVIDIA NeMo Agent Toolkit
+### NeMo clients: identify the exact host first
 
-For an isolated workflow already using the toolkit's MCP component, the
-[upstream MCP function-group configuration](https://github.com/NVIDIA/NeMo-Agent-Toolkit/blob/develop/docs/source/build-workflows/mcp-client.md)
-supports a similar local subprocess. This is a suggested integration fragment,
-not a verified NeMo run. Select an already approved local model/workflow and
-confirm the exact installed toolkit's schema before using this fragment.
+NVIDIA archived the [NeMo Agent Toolkit](https://github.com/NVIDIA/NeMo-Agent-Toolkit)
+on December 9, 2026. Its historical MCP client supported subprocesses, but
+this pilot does **not** recommend installing an archived dependency or claim
+a qualified integration with it.
 
-```yaml
-function_groups:
-  reviewed_raggard:
-    _type: mcp_client
-    server:
-      transport: stdio
-      command: '/absolute/path/to/node'
-      args:
-        - '/absolute/path/to/raggard/nexus/stdio.mjs'
-        - '/absolute/path/to/private/agent-catalog.json'
-      env:
-        RAGGARD_AGENT_EVIDENCE: '1'
-        RAGGARD_AGENT_SEMANTIC: '0'
-    include: [context_search, context_read]
-```
+[NeMo Fabric's typed client configuration](https://github.com/NVIDIA/NeMo-Fabric/blob/main/docs/reference/api/python-library-reference/nemo_fabric.models.md)
+describes a separate project with stdio support that depends on its adapter.
+A specific Fabric release and adapter would need separate local-disposable
+acceptance with the tool pair below. [NemoClaw's managed MCP capability](https://docs.nvidia.com/nemoclaw/v0/user-guide/deepagents/manage-sandboxes/mcp-servers/about-managed-mcp-servers)
+accepts Streamable HTTP MCP endpoints, not stdio bridges. Raggard's local
+stdio interface is not a qualified NemoClaw endpoint, and its legacy
+loopback HTTP JSON API is **not** a remote MCP endpoint. See [its actual OpenAPI
+definition](../../nexus/openapi.json) and [workspace OpenAPI](../../nexus/workspace-openapi.json)
+for those separately qualified local interfaces.
 
-No bespoke plugin is required. Raggard's legacy loopback HTTP API is **not**
-a remote MCP endpoint. See [its actual OpenAPI definition](../../nexus/openapi.json)
-and [workspace OpenAPI](../../nexus/workspace-openapi.json) if using those
-separately qualified local interfaces.
+The recommended host acceptance priority is Hermes's existing local stdio
+client and the independent MCP SDK below, followed by whichever maintained
+NeMo host the operator actually needs. Do not create an unauthenticated
+remote service or install unrelated dependencies simply to match a name.
 
 ### Same-session acceptance for any local MCP client
 
@@ -207,7 +200,7 @@ The **separate offline sample browser** is not yet fully qualified:
 `nexus`) failed at `nexus/tests/browser.mjs:246`, waiting for the visible/editable
 `#body` field when exercising file-capacity review. The cause is still under
 investigation; do not treat the passing connected/browser parity as full offline
-UI acceptance. Windows and actual Hermes/NeMo host acceptance also remain open.
+UI acceptance. Windows and actual Hermes/selected maintained NeMo host acceptance also remain open.
 
 ## Operational go/no-go checklist
 
