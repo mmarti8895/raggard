@@ -193,6 +193,22 @@ Use a fresh disposable path; on Windows select the equivalent `Scripts/python.ex
 SDK acceptance exercises actual stdio initialization, schema validation, UTF-8
 spans, unknown/denied/stale IDs and withdrawal. No paid inference is needed.
 
+## Current Linux browser qualification (2026-12-31)
+
+With the repository-pinned Playwright 1.60.0 and Chromium headless shell
+148.0.7778.96, the connected `node tests/sources-browser.mjs` workflow and full
+`npm --prefix nexus run parity` both passed on actual 1440/820/390px viewports.
+The latter also checks synthetic browser-folder and browser-PostgreSQL isolation,
+not a deployed database. The focused UI tests exercise keyboard and desktop
+pointer input in these viewports, not physical touchscreen hardware.
+
+The **separate offline sample browser** is not yet fully qualified:
+`npm --prefix nexus run browser` (equivalent to `node tests/browser.mjs` from
+`nexus`) failed at `nexus/tests/browser.mjs:246`, waiting for the visible/editable
+`#body` field when exercising file-capacity review. The cause is still under
+investigation; do not treat the passing connected/browser parity as full offline
+UI acceptance. Windows and actual Hermes/NeMo host acceptance also remain open.
+
 ## Operational go/no-go checklist
 
 Before even a single-user pilot, record the exact commit/tree, OS, Node/Git/Python
@@ -212,6 +228,9 @@ planned host integration as a passing acceptance result.
   refresh/reapproval, withdrawal and recovery journey described above. A real
   browser is required; record a blocker rather than treating agents-only parity
   as browser acceptance. Keep the actual generated screenshots as evidence.
+- [ ] `npm --prefix nexus run browser` passes for the separate offline sample
+  workspace if it is in the release scope; resolve the current editor visibility
+  failure rather than disabling its acceptance case.
 - [ ] Repeat on the target OS. On Windows use a private location with suitable
   filesystem access; do not relax grant permissions to get around hardlink or
   path restrictions. The Linux FIFO regression is intentionally POSIX-specific;
