@@ -49,6 +49,48 @@ explains how to verify the result, check that an excluded source is absent and
 close the session. See the existing [captioned synthetic demo](../demo/raggard-phase-0.mp4)
 for the human workflow; no new UI is introduced by this pilot hardening.
 
+## Recover when a live note changes after a search
+
+Run the real, model-free connected-browser workflow in a disposable test
+checkout with Playwright's locked Chromium shell installed:
+
+```sh
+cd nexus
+node tests/sources-browser.mjs
+```
+
+This script uses independent synthetic Git and folder sources. It exercises the
+actual loopback workspace in desktop (1440×900), tablet (820×1024) and phone
+(390×844) viewports, including keyboard focus, preview/confirm, withdrawal,
+index cancellation, offline recovery, and a stale-citation recovery journey.
+The last journey uses the same keyword before and after an edit to avoid
+accidentally treating a stale excerpt as a fresh match. The pointer-based
+Refresh preview step also requires the actual HTTP 200 response. On a narrow
+viewport, native focus can otherwise scroll the previously focused search field
+between mouse-down and mouse-up, moving the button out from under the pointer.
+The workspace defers this focus transition until the normal click action; the
+keyboard path and non-primary mouse buttons are unchanged. The generated screenshot
+files are `screenshots/sources/{desktop,tablet,phone}-stale-citation.png` and
+`{desktop,tablet,phone}-refreshed-citation.png` in the test checkout.
+
+Actual Playwright screenshots from the synthetic Linux Chromium 148.0.7778.96
+run, with no pairing code or private data:
+
+- [Desktop: stale citation refused, focus on Review again](screenshots/desktop-stale-citation.png)
+- [Desktop: new citation checked against actual local file](screenshots/desktop-refreshed-citation.png)
+- [Phone viewport: refreshed citation and review controls](screenshots/phone-refreshed-citation.png)
+
+For a manual replay on a non-sensitive folder you control, connect and approve
+a Git snapshot and a different local folder. Create a new reviewed note before
+previewing. Search its distinctive keyword, change the note in a separate editor
+without removing that keyword, and then use **Check citation** on the previous
+result. A changed file is not current evidence. Search and citation should clear,
+with focus returned to **Review again**. Preview and approve the changed revision,
+search again, and inspect the new citation's file, line, UTF-8 byte range and
+SHA-256. Check an unchanged pinned Git citation again; the folder edit must not
+change that Git pin. This is a local test using files the operator controls; do
+not manipulate live employer or private grants to reproduce it.
+
 ## Agent host integration
 
 Give each client a distinct reviewed catalog in a private, operator-controlled
@@ -165,8 +207,11 @@ planned host integration as a passing acceptance result.
 - [ ] `node nexus/tests/context-evidence-benchmark.mjs` and the independent SDK
   check above pass with actual SHA-256/byte-span recomputation.
 - [ ] `npm --prefix nexus run parity` with the locked Playwright browser verifies
-  browser citation/keyboard/mobile journeys. If not available, record the
-  blocker instead of treating agents-only parity as browser acceptance.
+  browser citation/keyboard/mobile journeys. From `nexus`, also run
+  `node tests/sources-browser.mjs` for the model-free approval, stale citation,
+  refresh/reapproval, withdrawal and recovery journey described above. A real
+  browser is required; record a blocker rather than treating agents-only parity
+  as browser acceptance. Keep the actual generated screenshots as evidence.
 - [ ] Repeat on the target OS. On Windows use a private location with suitable
   filesystem access; do not relax grant permissions to get around hardlink or
   path restrictions. The Linux FIFO regression is intentionally POSIX-specific;

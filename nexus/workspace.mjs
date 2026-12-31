@@ -1307,6 +1307,12 @@ export function mount() {
     active = null;
     sourceAction(route, body);
   }
+  // On a narrow viewport, native focus can scroll a previously focused
+  // search field before pointer-up, moving this button out from under the pointer.
+  // Defer focus to the existing click handler, which focuses cancel/confirm.
+  preview.onmousedown = (event) => {
+    if (event.button === 0) event.preventDefault();
+  };
   preview.onclick = () => sourceAction("preview");
   cancel.onclick = () => interrupt("cancel");
 

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { once } from "node:events";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
@@ -114,7 +115,9 @@ async function review(device, width, height, iteration) {
       });
     }
     async function preview() {
+      const response = p.waitForResponse(origin + "/workspace/preview");
       await click("preview");
+      assert.equal((await response).status(), 200);
       await p.waitForSelector("#confirm");
     }
     async function search(query, expected) {
@@ -287,6 +290,63 @@ async function review(device, width, height, iteration) {
     await press("Enter");
     await check("folderlast", 1001, "folder");
     await capture("rechecked");
+    await press("Enter");
+
+    // A live note can change between a search and the human's citation check.
+    // Use the default lexical workflow (no embeddings or generation needed).
+    await search("editeditem", "Matching");
+    const oldExcerpt = await p.locator("#results article pre").textContent();
+    assert.match(oldExcerpt, /Editeditem/);
+    const liveNote = "Résumé.\r\nEditeditem revised.";
+    assert.notEqual(oldExcerpt, "Editeditem revised.");
+    put("a.md", liveNote);
+    await press("Tab");
+    await press("Tab");
+    const rejected = p.waitForResponse(origin + "/workspace/citation");
+    await press("Enter");
+    const denial = await rejected;
+    assert.equal(denial.status(), 409);
+    assert.deepEqual(await denial.json(), { error: "Request refused." });
+    await status("preview again before indexing");
+    assert.equal(await p.textContent("#results"), "");
+    assert.equal(await p.locator("#citation").count(), 0);
+    assert.ok(await p.isDisabled("#query"));
+    await focus("preview");
+    await capture("stale-citation");
+
+    await preview();
+    await click("confirm");
+    await status("Index ready");
+    await search("editeditem", "Matching");
+    assert.equal(
+      await p.locator("#results article pre").textContent(),
+      "Editeditem revised.",
+    );
+    await press("Tab");
+    await press("Tab");
+    const reopenedNote = p.waitForResponse(origin + "/workspace/citation");
+    await press("Enter");
+    await status("Citation checked");
+    const newNote = await (await reopenedNote).json();
+    const raw = Buffer.from(liveNote, "utf8");
+    assert.equal(newNote.kind, "folder");
+    assert.equal(newNote.path, "a.md");
+    assert.equal(newNote.line, 2);
+    assert.equal(newNote.start_byte, Buffer.byteLength("Résumé.\r\n"));
+    assert.equal(newNote.end_byte, raw.length);
+    assert.equal(
+      newNote.source_sha256,
+      createHash("sha256").update(raw).digest("hex"),
+    );
+    assert.equal(
+      raw.subarray(newNote.start_byte, newNote.end_byte).toString("utf8"),
+      newNote.text,
+    );
+    assert.equal(await p.textContent("#citation pre"), newNote.text);
+    await capture("refreshed-citation");
+    await press("Enter");
+    await check("gitlast", 2, "git");
+    await press("Enter");
     if (device === "phone") {
       clock = 900000;
       await click("preview");

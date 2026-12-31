@@ -234,6 +234,28 @@ async function showPreview(pending, data = preview) {
   const rows = data.files.map(() => (data.active ? "unchanged" : "added"));
   await reply(await beginReview(pending, data), review(data, rows));
 }
+test("Primary preview mouse-down defers focus and dispatch until activation", async (t) => {
+  const pending = await sources(t);
+  const button = $("#preview");
+  const focused = t.mock.method(button, "focus");
+  const down = (buttonCode) =>
+    new window.MouseEvent("mousedown", {
+      button: buttonCode,
+      cancelable: true,
+      bubbles: true,
+    });
+  const right = down(2);
+  button.dispatchEvent(right);
+  assert.equal(right.defaultPrevented, false);
+  assert.equal(focused.mock.callCount(), 0);
+  const primary = down(0);
+  button.dispatchEvent(primary);
+  assert.equal(primary.defaultPrevented, true);
+  assert.equal(focused.mock.callCount(), 0);
+  assert.equal(pending.length, 0);
+  await showPreview(pending);
+});
+
 test("Source review distinguishes the searchable subset and proposed files before confirmation", async (t) => {
   const pending = await sources(t);
   assert.match(
