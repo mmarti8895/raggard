@@ -1,5 +1,6 @@
 import test from "node:test";
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdtempSync, rmSync, writeFileSync, unlinkSync } from "node:fs";
@@ -36,6 +37,45 @@ test("a short read cannot produce partial evidence", (t) => {
   );
   assert.throws(() => query(request), { status: 404 });
 });
+
+test(
+  "replaced grant or source FIFO fails closed without blocking",
+  { skip: process.platform === "win32" },
+  (t) => {
+    const { path, file, config, text } = fixture(t);
+    const module = new URL("../agents/query.mjs", import.meta.url).href;
+    const script = `
+    import { openCatalog } from ${JSON.stringify(module)};
+    import { spawnSync } from "node:child_process";
+    import { unlinkSync } from "node:fs";
+    import assert from "node:assert/strict";
+    const { query, contextSearch, contextRead } = openCatalog(process.argv[1]);
+    const request = { query: "launch", source_ids: ["guide"] };
+    assert.equal(query(request).status, "complete");
+    const id = contextSearch(request).matches[0].id;
+    assert.equal(contextRead({ id }).text, "Launch Friday!");
+    unlinkSync(process.argv[2]);
+    assert.equal(spawnSync("mkfifo", [process.argv[2]]).status, 0);
+    assert.throws(() => query(request), { status: 404 });
+    assert.throws(() => contextSearch(request), { status: 404 });
+    assert.throws(() => contextRead({ id }), { status: 404 });
+  `;
+    for (const replaced of [file, path]) {
+      const child = spawnSync(
+        process.execPath,
+        ["--input-type=module", "-e", script, path, replaced],
+        { encoding: "utf8", timeout: 3000 },
+      );
+      assert.equal(child.error, undefined, child.error?.message);
+      assert.equal(child.status, 0, child.stderr);
+      unlinkSync(replaced);
+      writeFileSync(
+        replaced,
+        replaced === file ? text : JSON.stringify(config),
+      );
+    }
+  },
+);
 
 test("exact UTF-8 excerpts distinguish repeats and follow edits", (t) => {
   const { path, file, text } = fixture(t);
