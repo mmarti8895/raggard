@@ -65,3 +65,85 @@ jobs:
           PY
           .venv/bin/python -I -B -m pytest -q
           uv pip check
+  windows-evidence:
+    name: Windows evidence (targeted)
+    # Standard hosted runners are free for public repositories only.
+    if: ${{ github.event.repository.private == false }}
+    runs-on: windows-2025
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: nexus
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.14.0'
+          architecture: x64
+          check-latest: false
+          package-manager-cache: false
+      - name: Verify pinned dependencies
+        id: dependencies
+        run: |
+          if ((node --version) -ne 'v24.14.0') { throw 'Unexpected Node version' }
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Probe disposable filesystem capabilities
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $os = Get-CimInstance Win32_OperatingSystem
+          $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+          $principal = [Security.Principal.WindowsPrincipal]::new($identity)
+          $admin = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+          $tempRoot = [System.IO.Path]::GetPathRoot([System.IO.Path]::GetTempPath())
+          $filesystem = [System.IO.DriveInfo]::new($tempRoot).DriveFormat
+          Write-Host "OS: $($os.Caption) $($os.Version); administrator: $admin; temp filesystem: $filesystem"
+          node --version
+          git --version
+          @'
+          import assert from "node:assert/strict";
+          import fs from "node:fs";
+          import os from "node:os";
+          import path from "node:path";
+          const root = fs.mkdtempSync(path.join(os.tmpdir(), "raggard-ci-links-"));
+          try {
+            const target = path.join(root, "target");
+            const file = path.join(target, "synthetic.txt");
+            const link = path.join(root, "hardlink.txt");
+            const junction = path.join(root, "junction");
+            fs.mkdirSync(target);
+            fs.writeFileSync(file, "synthetic evidence");
+            for (const [name, probe] of [
+              ["hardlink", () => {
+                fs.linkSync(file, link);
+                assert.equal(fs.readFileSync(link, "utf8"), "synthetic evidence");
+                assert.equal(fs.statSync(file).ino, fs.statSync(link).ino);
+              }],
+              ["junction", () => {
+                fs.symlinkSync(target, junction, "junction");
+                assert.equal(fs.realpathSync(junction), fs.realpathSync(target));
+                assert.equal(fs.readFileSync(path.join(junction, "synthetic.txt"), "utf8"), "synthetic evidence");
+              }]
+            ]) {
+              try {
+                probe();
+                console.log(name + ": supported");
+              } catch (error) {
+                console.error(name + ": " + (error.code || error.name));
+                process.exitCode = 1;
+              }
+            }
+          } finally {
+            fs.rmSync(root, { recursive: true, force: true });
+          }
+          '@ | node --input-type=module
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify Windows evidence authority and indexing
+        # Preserve the actual test result even when the capability probe failed.
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: node --test --test-concurrency=1 tests/query.test.mjs tests/context-evidence.test.mjs

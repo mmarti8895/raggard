@@ -381,6 +381,21 @@ authority, and compact evidence controls passed. Windows remains unqualified
 for the full set of supported paths; Windows Hermes, actual model/gateway and
 selected maintained NeMo host acceptance also remain open.
 
+The public repository's existing Foundation pull-request workflow also defines
+a narrowly scoped **Windows evidence (targeted)** job on the standard hosted
+`windows-2025` image, with Node 24.14.0, a frozen npm install (no lifecycle
+scripts), and disposable hardlink/junction probes before the same two test
+files. This is a separate qualification path: a passing administrator VM is
+not evidence of ordinary-user ACL behavior or a full Windows/browser pass.
+A failed probe remains a job failure even if the targeted tests run. The job
+has read-only repository permissions, no uploaded artifacts, no dependency
+cache, and is scheduled only when the pull-request event reports a public
+repository (standard hosted runner compute is
+[free in public repositories][public-runner-billing]). Check the
+actual job result on the exact candidate; this definition alone is not a pass.
+
+[public-runner-billing]: https://docs.github.com/en/actions/concepts/billing-and-usage
+
 ## Operational go/no-go checklist
 
 Before even a single-user pilot, record the exact commit/tree, OS, Node/Git/Python
