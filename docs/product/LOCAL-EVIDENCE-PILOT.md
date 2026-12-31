@@ -159,6 +159,7 @@ planned host integration as a passing acceptance result.
 
 - [ ] `npm --prefix nexus test` passes at the unchanged 100% thresholds.
 - [ ] `npm --prefix nexus run lint` passes.
+- [ ] From the repository root on Linux, `PYTHONPATH="$PWD:$PWD/nexus" python3 -B -m unittest discover -s nexus/tests -p 'test_*.py'` passes. The [Nexus verification guide](../../nexus/README.md#verify) describes both import roots and PowerShell setup.
 - [ ] `npm --prefix nexus run parity -- --evidence-agents` verifies actual CLI,
   HTTP, MCP and Python grants, pinned bytes, denial and withdrawal.
 - [ ] `node nexus/tests/context-evidence-benchmark.mjs` and the independent SDK
