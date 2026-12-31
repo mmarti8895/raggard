@@ -195,12 +195,69 @@ The latter also checks synthetic browser-folder and browser-PostgreSQL isolation
 not a deployed database. The focused UI tests exercise keyboard and desktop
 pointer input in these viewports, not physical touchscreen hardware.
 
-The **separate offline sample browser** is not yet fully qualified:
-`npm --prefix nexus run browser` (equivalent to `node tests/browser.mjs` from
-`nexus`) failed at `nexus/tests/browser.mjs:246`, waiting for the visible/editable
-`#body` field when exercising file-capacity review. The cause is still under
-investigation; do not treat the passing connected/browser parity as full offline
-UI acceptance. Windows and actual Hermes/selected maintained NeMo host acceptance also remain open.
+### Offline sample browser: recover an oversized file draft
+
+The earlier exact-head `npm --prefix nexus run browser` failed at
+`nexus/tests/browser.mjs:246` during a 1,001-line Playwright `fill`. Actual DOM
+visibility, editability, hit testing and a screenshot confirmed the editor was
+visible and enabled. In a minimal synthetic Chromium reproduction, the driver
+emitted 2,002 `insertText` events (one per line and newline), repeatedly
+revalidating the same final textarea value. `fill` finished in 7.35 s with a
+longer **diagnostic-only** timeout. In contrast, a real keyboard clipboard paste
+emitted one trusted `insertFromPaste` event: 227 ms for the 1,001-line refusal
+and 307 ms for the 599-line recovery in that controlled measurement. These are
+single local measurements, not a universal performance claim.
+
+The acceptance test now uses a synthetic clipboard paste in its isolated
+headless browser context, with permissions limited to its loopback origin and
+cleared after testing; no app code, capacity limit or timeout changes. Run it
+only in an isolated disposable browser environment, not against a shared or
+ordinary user clipboard. To repeat the human workflow without a model, start
+with `npm --prefix nexus run start` in a trusted checkout, open the sample page,
+and deselect all three sample guides in Sources. To mirror the capacity test,
+import a synthetic 600-line `Archive.md` and deselect it too. Then choose
+**Add source → Files** and import a synthetic `README.md` containing the sample
+command `avdmanager create avd -n Pixel7 -k "android-34"` followed by 599 lines
+of `Device checklist`; the command is citation text, not an instruction to run.
+Paste 1,001 separate `row` lines into the reviewed text field. Confirm the message
+tells you to shorten or deselect and the button remains disabled. Restore the
+command plus 599 checklist lines (600 passages), check that 400 remain, then use
+Tab to reach the enabled approval button and Enter to add. Search for the
+emulator command and open its citation.
+
+Run the complete automated journey with the repository-pinned Chromium:
+
+```sh
+npm --prefix nexus run browser
+```
+
+The complete offline sample suite now passes on Linux with the pinned Chromium
+headless shell at 1440×900, 820×1024 and 390×844. The workflow also checks
+privacy/masking, keyboard navigation, actual file admission, citation and no
+off-origin requests. This is a local sample workflow, not a full physical-mobile
+or production deployment qualification.
+
+Actual browser screenshots show refusal and recovery after revising the synthetic
+text (no private file or model data):
+
+| Viewport | Refuses over-capacity draft | Enables corrected draft |
+| --- | --- | --- |
+| Desktop | [1,001 passages refused](screenshots/offline-desktop-capacity-refused.png) | [600 approved; 400 left](screenshots/offline-desktop-capacity.png) |
+| Phone | [Disabled approval and clear reason](screenshots/offline-mobile-capacity-refused.png) | [Corrected draft ready to add](screenshots/offline-mobile-capacity.png) |
+
+### Windows targeted qualification (2026-12-31)
+
+On the earlier exact `a624e77ab84b2443307e20e796c5c5de82194477` source archive
+(with 166 Git blobs independently verified), Node 24.14.0 on Windows ran
+`node --test --test-concurrency=1 tests/query.test.mjs tests/context-evidence.test.mjs`
+from `nexus`: 18 passed, 3 failed, 1 POSIX FIFO skip. Two indexed onboarding
+cases failed because hardlink creation returned EPERM, and a redirected live
+folder case failed because junction creation returned EPERM. Both filesystem
+restrictions were independently reproduced on disposable fixtures; no permission
+relaxation or substitution was performed. Actual non-indexed/mixed/UTF-8,
+authority, and compact evidence controls passed. Windows remains unqualified
+for the full set of supported paths; actual Hermes/selected maintained NeMo host
+acceptance also remains open.
 
 ## Operational go/no-go checklist
 
@@ -222,8 +279,9 @@ planned host integration as a passing acceptance result.
   browser is required; record a blocker rather than treating agents-only parity
   as browser acceptance. Keep the actual generated screenshots as evidence.
 - [ ] `npm --prefix nexus run browser` passes for the separate offline sample
-  workspace if it is in the release scope; resolve the current editor visibility
-  failure rather than disabling its acceptance case.
+  workspace in an isolated headless browser with a synthetic clipboard. Verify
+  actual over-capacity refusal, corrected enabled approval and exact citation
+  rather than bypassing the editor or loosening its limit.
 - [ ] Repeat on the target OS. On Windows use a private location with suitable
   filesystem access; do not relax grant permissions to get around hardlink or
   path restrictions. The Linux FIFO regression is intentionally POSIX-specific;

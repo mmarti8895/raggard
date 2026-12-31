@@ -243,10 +243,59 @@ try {
     const command = '  avdmanager create avd -n Pixel7 -k "android-34"';
     const readme = command + "\n" + "Device checklist\n".repeat(599);
     await load("README.md", readme);
-    await p.fill("#body", "row\n".repeat(1001));
+    // Exercise the user's real multiline paste path. Chromium's Playwright
+    // fill/insertText sends an input event for each line and newline, even
+    // when the textarea already contains the final value. A 1,001-line fill
+    // therefore repeatedly revalidates the same draft and can time out.
+    await p.context().grantPermissions(["clipboard-read", "clipboard-write"], {
+      origin,
+    });
+    const pasteDraft = async (text) => {
+      const editor = p.getByRole("textbox", { name: "Text for file 1" });
+      assert.ok(await editor.isVisible());
+      assert.ok(await editor.isEditable());
+      // Synthetic clipboard only, in this isolated headless test context.
+      await p.evaluate((value) => navigator.clipboard.writeText(value), text);
+      try {
+        await editor.click();
+        assert.equal(await p.evaluate(() => document.activeElement.id), "body");
+        await editor.evaluate((field) => {
+          window.raggardPasteInput = null;
+          field.addEventListener(
+            "input",
+            (event) => {
+              window.raggardPasteInput = {
+                type: event.inputType,
+                trusted: event.isTrusted,
+              };
+            },
+            { once: true },
+          );
+        });
+        await press("ControlOrMeta+a");
+        await press("ControlOrMeta+v");
+        await p.waitForFunction(
+          (value) => document.querySelector("#body").value === value,
+          text,
+        );
+        assert.deepEqual(await p.evaluate(() => window.raggardPasteInput), {
+          type: "insertFromPaste",
+          trusted: true,
+        });
+      } finally {
+        await p.evaluate(() => {
+          delete window.raggardPasteInput;
+          return navigator.clipboard.writeText("");
+        });
+      }
+    };
+    await pasteDraft("row\n".repeat(1001));
     assert.ok(await p.isDisabled(".sm-submit"));
     assert.match(await p.innerText("#feedback"), /1,000 passages/);
-    await p.fill("#body", readme);
+    await inspect("capacity-refused");
+    await pasteDraft(readme);
+    await p.context().clearPermissions();
+    assert.ok(await p.locator(".sm-submit").isEnabled());
     assert.equal(await p.innerText("#remaining"), "400 passages left");
     await press("Tab");
     assert.ok(await p.locator(".sm-cancel:focus").count());
