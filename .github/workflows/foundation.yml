@@ -66,11 +66,11 @@ jobs:
           .venv/bin/python -I -B -m pytest -q
           uv pip check
   windows-evidence:
-    name: Windows evidence (targeted)
+    name: Windows evidence and browser acceptance
     # Standard hosted runners are free for public repositories only.
     if: ${{ github.event.repository.private == false }}
     runs-on: windows-2025
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
     defaults:
@@ -143,7 +143,57 @@ jobs:
           }
           '@ | node --input-type=module
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Verify Windows evidence authority and indexing
-        # Preserve the actual test result even when the capability probe failed.
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        id: python
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
-        run: node --test --test-concurrency=1 tests/query.test.mjs tests/context-evidence.test.mjs
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+          check-latest: false
+      - name: Verify pinned Python interpreter
+        id: python-version
+        if: ${{ !cancelled() && steps.python.outcome == 'success' }}
+        run: |
+          if ((python --version) -ne 'Python 3.12.10') { throw 'Unexpected Python version' }
+          python --version
+      - name: Verify full Windows JavaScript functionality
+        # Preserve the actual test result even when the capability probe failed.
+        # Linux keeps its separate strict 100% coverage threshold.
+        if: ${{ !cancelled() && steps.python-version.outcome == 'success' }}
+        run: node --test --test-concurrency=1 'tests/*.test.mjs'
+      - name: Verify Windows Nexus Python functionality
+        if: ${{ !cancelled() && steps.python-version.outcome == 'success' }}
+        run: |
+          python --version
+          $env:PYTHONPATH = "$(Split-Path -Parent (Get-Location).Path);$((Get-Location).Path)"
+          python -B -m unittest discover -s tests -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install the locked Playwright Chromium headless shell
+        id: browser
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          $env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $env:RUNNER_TEMP "raggard-playwright"
+          "PLAYWRIGHT_BROWSERS_PATH=$env:PLAYWRIGHT_BROWSERS_PATH" >> $env:GITHUB_ENV
+          node node_modules/playwright/cli.js install chromium --only-shell
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          @'
+          import assert from "node:assert/strict";
+          import { chromium } from "playwright";
+          const browser = await chromium.launch();
+          try {
+            console.log("Playwright Chromium: " + browser.version());
+            assert.equal(browser.version(), "148.0.7778.96");
+          } finally {
+            await browser.close();
+          }
+          '@ | node --input-type=module
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify connected CLI, HTTP, MCP, Python and Playwright parity
+        if: ${{ !cancelled() && steps.python-version.outcome == 'success' && steps.browser.outcome == 'success' }}
+        run: npm run parity
+      - name: Verify connected source approval, citation and recovery
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: node tests/sources-browser.mjs
+      - name: Verify offline sample workspace Playwright journeys
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' }}
+        run: npm run browser

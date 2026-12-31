@@ -394,6 +394,17 @@ repository (standard hosted runner compute is
 [free in public repositories][public-runner-billing]). Check the
 actual job result on the exact candidate; this definition alone is not a pass.
 
+The subsequent **Windows evidence and browser acceptance** job on the same
+standard VM broadens that gate to the existing complete Nexus JavaScript
+functional suite (without coverage; Linux retains its unchanged strict
+threshold), Python 3.12.10 Nexus unittest suite, and the lockfile-pinned
+Playwright 1.60.0 Chromium headless shell 148.0.7778.96. It runs the actual
+connected parity, source approval/recovery and offline sample workspace
+journeys independently when their prerequisites succeed. The browser uses
+synthetic local fixtures; screenshots remain on the disposable VM, not
+uploaded. These are candidate checks, not claims of success before observing
+their completed results.
+
 [public-runner-billing]: https://docs.github.com/en/actions/concepts/billing-and-usage
 
 ## Operational go/no-go checklist
