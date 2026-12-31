@@ -1,3 +1,4 @@
+import { fixtureDirectory } from "./fixture-directory.mjs";
 import assert from "node:assert/strict";
 import { fork, spawn, spawnSync, execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -5,6 +6,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { once } from "node:events";
 import {
   mkdirSync,
+  copyFileSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
@@ -12,7 +14,6 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { chromium } from "playwright";
@@ -76,7 +77,7 @@ async function browserSession(path, scenario, term = "orchid") {
   assert.deepEqual(phone, wide);
   return new Map(wide);
 }
-const dir = mkdtempSync(join(tmpdir(), "nexus parity "));
+const dir = fixtureDirectory("nexus parity ");
 const launchers =
   process.platform === "win32" ? ["raggard.cmd", "raggard.ps1"] : ["raggard"];
 const cleanEnv = Object.fromEntries(
@@ -113,6 +114,48 @@ function launch(name, args) {
       options,
     );
   return spawnSync(file, args, options);
+}
+
+// Make multiple Node installations deterministic for Windows launchers. The
+// first entry is the current pinned runtime and the second an isolated copy.
+function verifyWindowsLauncher() {
+  if (process.platform !== "win32") return;
+  const alias = join(dir, "second node");
+  mkdirSync(alias);
+  copyFileSync(process.execPath, join(alias, "node.exe"));
+  const pathKey = Object.keys(cleanEnv).find((key) => /^path$/i.test(key));
+  assert.ok(pathKey);
+  const original = cleanEnv[pathKey];
+  try {
+    cleanEnv[pathKey] = [dirname(process.execPath), alias, original].join(";");
+    const paths = spawnSync(
+      "pwsh.exe",
+      [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "@(Get-Command node.exe -CommandType Application -All).Count",
+      ],
+      { env: cleanEnv, encoding: "utf8", timeout: 5000, windowsHide: true },
+    );
+    assert.ifError(paths.error);
+    assert.equal(paths.status, 0);
+    assert.ok(
+      Number(paths.stdout.trim()) >= 2,
+      "Two Node executables required",
+    );
+    const result = launch("raggard.ps1", ["query", "--help"]);
+    assert.ifError(result.error);
+    assert.equal(result.status, 0);
+    assert.equal(result.stderr, "");
+    assert.match(result.stdout, /stdio preview/i);
+    console.log(
+      "PowerShell launcher works with multiple Node executables on PATH.",
+    );
+  } finally {
+    cleanEnv[pathKey] = original;
+    rmSync(alias, { recursive: true, force: true });
+  }
 }
 
 function json(name, args) {
@@ -557,6 +600,7 @@ async function verifyWorkspace() {
 }
 
 try {
+  verifyWindowsLauncher();
   const path = join(dir, "sources.json");
   const repo = repository(dir);
   const original =

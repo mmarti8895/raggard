@@ -1,4 +1,4 @@
-$node = Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue
+$node = Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $node) {
     [Console]::Error.WriteLine("Install Node.js 24 or newer and retry.")
     exit 4

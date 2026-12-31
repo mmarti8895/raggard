@@ -112,6 +112,7 @@ jobs:
           import path from "node:path";
           const root = fs.mkdtempSync(path.join(os.tmpdir(), "raggard-ci-links-"));
           try {
+            console.log("Temporary fixture path differs from native path: " + (root !== fs.realpathSync.native(root)));
             const target = path.join(root, "target");
             const file = path.join(target, "synthetic.txt");
             const link = path.join(root, "hardlink.txt");
@@ -163,10 +164,11 @@ jobs:
         run: node --test --test-concurrency=1 'tests/*.test.mjs'
       - name: Verify Windows Nexus Python functionality
         if: ${{ !cancelled() && steps.python-version.outcome == 'success' }}
+        working-directory: .
         run: |
           python --version
-          $env:PYTHONPATH = "$(Split-Path -Parent (Get-Location).Path);$((Get-Location).Path)"
-          python -B -m unittest discover -s tests -p 'test_*.py'
+          $env:PYTHONPATH = "$((Get-Location).Path);$((Join-Path (Get-Location).Path 'nexus'))"
+          python -B -m unittest discover -s nexus/tests -p 'test_*.py'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install the locked Playwright Chromium headless shell
         id: browser

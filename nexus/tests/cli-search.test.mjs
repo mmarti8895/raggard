@@ -1,3 +1,4 @@
+import { fixtureDirectory } from "./fixture-directory.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { syncBuiltinESMExports } from "node:module";
@@ -5,11 +6,9 @@ import fs, {
   existsSync,
   readdirSync,
   readFileSync,
-  mkdtempSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { main } from "../cli-core.mjs";
 import { query, catalog, sources } from "../cli-search.mjs";
@@ -22,7 +21,7 @@ import { repository } from "./repository.mjs";
 const example = join(import.meta.dirname, "../example.json");
 
 function fixture(t) {
-  const dir = mkdtempSync(join(tmpdir(), "cli search "));
+  const dir = fixtureDirectory("cli search ");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return { dir, file: join(dir, "review.json") };
 }

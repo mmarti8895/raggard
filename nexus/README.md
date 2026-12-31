@@ -753,13 +753,14 @@ npm --prefix nexus run lint
 cd nexus
 npx playwright install chromium --only-shell
 npm run parity
-python -m pip install --user "coverage==7.16.2"
-PYTHONPATH="$PWD/..:$PWD" python -m coverage run --branch -m unittest discover -s tests -p "test_*.py"
-python -m coverage report --include="*nexus_eval.py,*python_symbols.py" --fail-under=100
 npm run browser
+cd ..
+python -m pip install --user "coverage==7.16.2"
+PYTHONPATH="$PWD:$PWD/nexus" python -m coverage run --branch -m unittest discover -s nexus/tests -p "test_*.py"
+python -m coverage report --include="*nexus_eval.py,*python_symbols.py" --fail-under=100
 ```
 
-Use the same Python interpreter for installation and testing. The coverage pin works with Python 3.10. Inside a virtual environment, omit `--user`. The Python suites import modules from both the repository and Nexus roots. From `nexus`, use `PYTHONPATH="$PWD/..:$PWD" python -B -m unittest discover -s tests -p "test_*.py"` on Linux. On PowerShell set `$env:PYTHONPATH = "$(Split-Path -Parent (Get-Location).Path);$((Get-Location).Path)"` in a fresh test terminal first, then run the Python commands above without the POSIX `PYTHONPATH=...` prefix. Close the test terminal afterwards.
+Use the same Python interpreter for installation and testing. The coverage pin works with Python 3.10. Inside a virtual environment, omit `--user`. The Python suites import modules from both the repository and Nexus roots. Run from the repository root because the cache-exclusion tests use root-relative paths: `PYTHONPATH="$PWD:$PWD/nexus" python -B -m unittest discover -s nexus/tests -p "test_*.py"` on Linux. On PowerShell, from the repository root set `$env:PYTHONPATH = "$((Get-Location).Path);$((Join-Path (Get-Location).Path 'nexus'))"` in a fresh test terminal first, then run the Python commands above without the POSIX `PYTHONPATH=...` prefix. Close the test terminal afterwards.
 
 Repeat the browser install after a Playwright version change. An older cached Chromium build may have a different revision. To use an existing compatible executable, set `CHROME` to its path and skip the download. Tests use a separate ephemeral loopback port. Playwright writes screenshots to `nexus/screenshots/`. Unit coverage fails below 100% lines, functions or branches. The lint script checks formatting. The project uses native JavaScript without a type compiler.
 

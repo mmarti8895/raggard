@@ -1,9 +1,9 @@
+import { fixtureDirectory } from "./fixture-directory.mjs";
 import fs from "node:fs";
 import { syncBuiltinESMExports } from "node:module";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  mkdtempSync,
   readFileSync,
   writeFileSync,
   rmSync,
@@ -13,7 +13,6 @@ import {
 } from "node:fs";
 import childProcess from "node:child_process";
 import { join } from "node:path";
-import { tmpdir } from "node:os";
 import { repository } from "./repository.mjs";
 import { potion } from "../agents/potion.mjs";
 import { onboard, catalogPlan } from "../agents/onboarding.mjs";
@@ -21,7 +20,7 @@ import { openCatalog } from "../agents/query.mjs";
 import { digest, encodeSnapshot, indexedLimits } from "../agents/keywords.mjs";
 
 function fixture(t) {
-  const dir = mkdtempSync(join(tmpdir(), "nexus index-"));
+  const dir = fixtureDirectory("nexus index-");
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const repo = repository(dir);
   const out = join(dir, "grant.json");

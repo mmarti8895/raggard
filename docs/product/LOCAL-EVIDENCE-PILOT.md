@@ -381,7 +381,7 @@ authority, and compact evidence controls passed. Windows remains unqualified
 for the full set of supported paths; Windows Hermes, actual model/gateway and
 selected maintained NeMo host acceptance also remain open.
 
-The public repository's existing Foundation pull-request workflow also defines
+The public repository's existing Foundation pull-request workflow first ran
 a narrowly scoped **Windows evidence (targeted)** job on the standard hosted
 `windows-2025` image, with Node 24.14.0, a frozen npm install (no lifecycle
 scripts), and disposable hardlink/junction probes before the same two test
@@ -397,7 +397,8 @@ actual job result on the exact candidate; this definition alone is not a pass.
 The subsequent **Windows evidence and browser acceptance** job on the same
 standard VM broadens that gate to the existing complete Nexus JavaScript
 functional suite (without coverage; Linux retains its unchanged strict
-threshold), Python 3.12.10 Nexus unittest suite, and the lockfile-pinned
+threshold), Python 3.12.10 Nexus unittest suite launched from the repository
+root with both import roots, and the lockfile-pinned
 Playwright 1.60.0 Chromium headless shell 148.0.7778.96. It runs the actual
 connected parity, source approval/recovery and offline sample workspace
 journeys independently when their prerequisites succeed. The browser uses

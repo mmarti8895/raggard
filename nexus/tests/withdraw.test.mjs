@@ -1,14 +1,14 @@
+import { fixtureDirectory } from "./fixture-directory.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { join, dirname } from "node:path";
-import { tmpdir } from "node:os";
 import { withdraw } from "../cli-withdraw.mjs";
 import { protect, checkPrivate } from "../cli-private.mjs";
 import { digest } from "../agents/keywords.mjs";
 
 function fixture(t, indexed = true) {
-  const dir = fs.mkdtempSync(join(tmpdir(), "withdraw lab "));
+  const dir = fixtureDirectory("withdraw lab ");
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   protect(dir);
   const path = join(dir, "grant"),
