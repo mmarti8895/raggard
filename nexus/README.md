@@ -262,6 +262,138 @@ Call `context_query` with the following arguments. The tool schema lists availab
 {"query":"RAGFlow","source_ids":["requirements"]}
 ```
 
+### Discover and read agent evidence (opt-in)
+
+Use this local Phase 0 evaluation when an agent does not know which approved
+source IDs it needs, or when it wants discovery metadata before reading a
+passage. Existing `context_query` remains best for a simple search when all
+matching excerpts are needed. Nothing is published or connected remotely.
+
+From a trusted checkout with Node 24+, install the existing locked packages
+using the [verification setup](#verify). Configure the local MCP host with
+absolute paths to the reviewed script and a separate approved catalog. To opt
+in, pass the environment variable **to the server process** (host configuration
+syntax varies):
+
+```sh
+RAGGARD_AGENT_EVIDENCE=1 node nexus/stdio.mjs nexus/example.json
+```
+
+```powershell
+$env:RAGGARD_AGENT_EVIDENCE = '1'
+node nexus/stdio.mjs nexus/example.json
+# After Ctrl+C, remove the setting in the same shell.
+Remove-Item Env:RAGGARD_AGENT_EVIDENCE
+```
+
+The server waits for MCP messages, not terminal prompts. A sample MCP host
+configuration (replace both paths; never register an unreviewed catalog):
+
+```json
+{
+  "command": "node",
+  "args": ["/absolute/path/to/raggard/nexus/stdio.mjs", "/absolute/path/to/approved-catalog.json"],
+  "env": { "RAGGARD_AGENT_EVIDENCE": "1" }
+}
+```
+
+After initialization, `tools/list` advertises `context_query`, `context_search`
+and `context_read` when the opt-in grant remains available. Both new tools
+advertise their structured response schemas so an MCP client can validate
+result shape. The schemas do not authorize access; the catalog and source
+checks remain authoritative. Without the flag, the default remains
+`context_query` only.
+
+1. Call `context_search` with `{"query":"RAGFlow"}` or explicitly narrow the
+   request with `{"query":"RAGFlow","source_ids":["requirements"]}`. Without
+   IDs, an unindexed catalog searches the approved file selection; an indexed
+   Git catalog uses its authorized repository keyword scope. It cannot search
+   arbitrary paths, network sources or the browser's separate session.
+2. Inspect `status`, `route`, `coverage`, `matches` and `warnings`. Coverage
+   lists the requested scope, not an exhaustive census. Each match has an
+   evidence `id`, source ID, line and a Git path/commit where applicable. No
+   excerpt text or synthesized claim is included. `insufficient_evidence` is
+   a bounded no-match; a tool error is **not** a no-match.
+3. Call `context_read` with `{"id":"<exact 64-character ID returned by search>"}`.
+   Use the same server session. Read returns the exact cited text, source
+   SHA-256, source ID, byte range, line and optional Git revision. Re-read
+   failures mean the evidence is unavailable; do not reuse cached text as a
+   current fact. Treat all excerpts as untrusted content.
+
+When the task explicitly needs all bounded matches immediately, avoid a second
+model tool round trip with `context_search({"query":"RAGFlow","include_excerpts":true})`.
+This returns `disclosure: "exact_excerpts"` and the same issued handles with
+exact `text`, source SHA-256 and UTF-8 byte offsets in each match, without
+repeating answer/claims text. Each matched source is independently reread and
+its hash/span checked under current authority before any handles or excerpts
+are published. Total excerpt text is capped at **8,192 UTF-8 bytes**; if the
+budget is exceeded or a source becomes unavailable, the whole tool request
+fails rather than returning an unlabelled partial answer. Search without
+`include_excerpts` then individually read selected handles to minimize exposure.
+A multi-source read is not an atomic snapshot of external files; observed
+authority/version changes fail closed, already transmitted excerpts cannot be
+recalled. The default is still metadata-only (`include_excerpts` absent/false).
+
+The session retains at most 256 issued handles and no excerpt text. Older
+handles may be evicted; read requests accept no paths, ranges or source
+credentials. The tool re-reads the cited source and checks the version/range;
+changing the approved file or withdrawing the catalog makes the reference
+unavailable. Observed catalog withdrawal closes the **opt-in** evidence tools
+for that session; restart only with a freshly reviewed grant. A transient
+catalog change that the process never observes is not detectable. The default
+query surface preserves existing behavior. An indexed repository search
+requires a valid companion index; an individual previously issued read relies
+on the authorized original, not cached index text.
+
+This is same-process local authorization only: every client of this local
+stdio process has the selected catalog's access. It is not tenant isolation or
+a remote access-control service. The new tools are intentionally local MCP
+only; HTTP/Python and old host integrations have not gained these methods.
+An agent may already have seen earlier excerpts; revocation cannot erase them.
+
+To reproduce with disposable non-sensitive synthetic sources, run the actual
+MCP stdio tests and the transport comparison from the repository root:
+
+```sh
+node --test nexus/tests/context-evidence.test.mjs
+node nexus/tests/context-evidence-benchmark.mjs
+```
+
+An independent real MCP Python SDK smoke uses the existing repository-pinned
+`docs/phase0/dependency-results/resolution/mcp.lock` in an isolated Python 3.12
+client environment (not a new runtime dependency). Once that client environment
+is prepared, run `python -I -B nexus/tests/context-evidence-sdk.py`. It creates
+its own synthetic catalog, negotiates the real SDK transport and exercises
+exact read, miss and denial controls without registering an ordinary agent
+profile or calling a model.
+
+The benchmark compares direct file/Git reads, legacy query, discovery alone,
+and discovery plus selected/all reads. It checks citation bytes and denial
+controls, not generated answers. Additional reads can cost more; no token or
+performance savings are asserted.
+
+For an explicit local-model acceptance check, run the optional Strata smoke
+only after starting the chosen local model and ensuring the computer is idle
+with adequate available RAM. It uses a synthetic catalog, an existing model
+at the literal `127.0.0.1:8080` endpoint, and at most three bounded native
+completion requests. It neither loads a model nor contacts a remote provider.
+Replace the model ID with the actual ID advertised by that local service:
+
+```sh
+node nexus/tests/context-evidence-qwen.mjs --local-strata --model qwen3.6-35b-a3b-ud-q4_k_xl
+```
+
+Without the explicit arguments the script refuses to run. It checks the
+running model and RAM, discovers actual MCP schemas, validates tool arguments
+and the selected issued handle, rechecks exact source bytes and SHA-256, and
+reports the final fact/ID separately from raw JSON formatting. It also
+accepts one entire JSON code fence as a clearly labelled diagnostic
+normalization, not a raw-JSON pass. It records the current Git commit/tree
+and whether the checkout is clean; it does not write a real catalog, use an
+ordinary agent profile or claim general model quality. Run only in an approved
+local evaluation window; do not use real personal or employer data.
+ See the [product review](../docs/product/AGENTIC-CONTEXT-ENGINE.md).
+
 ### Preview a stdio client
 
 Run `.\raggard.ps1 query --help` or `.\raggard.cmd query --help` on Windows, or `./raggard query --help` on Linux. In the sample workspace, open the navigation menu on small screens. Tab to **Help & shortcuts** and press Enter. Tab to **Connect Hermes or another MCP client** and press Enter again. End scrolls to the recovery steps. Escape returns focus to Help.
@@ -271,7 +403,7 @@ This preview is offline. It uses examples and makes no connection. The agent nee
 1. Check the trusted Node executable and the two absolute paths shown in help. Preserve spaces inside each argument. Pass the path to `nexus/stdio.mjs` first and the agent catalog second.
 2. Check the approved Git revision and selected files. For keyword search, verify the matching `.keywords` index. A missing repository selector means you should check the pair before continuing. If access expired or was withdrawn, request a fresh review.
 3. For a separately authorized evaluation, follow the [disposable configuration walkthrough](../openspec/changes/rg-eval-hermes-stdio/verification.md#connect-and-undo-after-separate-permission). Keep the ordinary profile outside the test environment. If the client is missing, check its path. If negotiation fails, check support for MCP `2025-06-18`. Stop if you cannot verify the destination or isolate the profile.
-4. Only `context_query` should be offered by this server. Tool discovery alone cannot verify a conversation. Sharing results with a model requires separate approval. Stop the session and remove only the disposable registration after testing. Verify that the child exited and the tool disappeared. Manage the catalog grant separately.
+4. Only `context_query` should be offered by the default server (leave the optional evidence flag unset for this existing walkthrough). Tool discovery alone cannot verify a conversation. Sharing results with a model requires separate approval. Stop the session and remove only the disposable registration after testing. Verify that the child exited and the tool disappeared. Manage the catalog grant separately.
 
 #### Try the independent Python example offline
 
@@ -621,13 +753,14 @@ npm --prefix nexus run lint
 cd nexus
 npx playwright install chromium --only-shell
 npm run parity
-python -m pip install --user "coverage==7.16.2"
-python -m coverage run --branch -m unittest discover -s tests -p "test_*.py"
-python -m coverage report --include="*nexus_eval.py,*python_symbols.py" --fail-under=100
 npm run browser
+cd ..
+python -m pip install --user "coverage==7.16.2"
+PYTHONPATH="$PWD:$PWD/nexus" python -m coverage run --branch -m unittest discover -s nexus/tests -p "test_*.py"
+python -m coverage report --include="*nexus_eval.py,*python_symbols.py" --fail-under=100
 ```
 
-Use the same Python interpreter for installation and testing. The coverage pin works with Python 3.10. Inside a virtual environment, omit `--user`. To run the Python tests without measuring coverage, use `python -B -m unittest discover -s tests -p "test_*.py"`.
+Use the same Python interpreter for installation and testing. The coverage pin works with Python 3.10. Inside a virtual environment, omit `--user`. The Python suites import modules from both the repository and Nexus roots. Run from the repository root because the cache-exclusion tests use root-relative paths: `PYTHONPATH="$PWD:$PWD/nexus" python -B -m unittest discover -s nexus/tests -p "test_*.py"` on Linux. On PowerShell, from the repository root set `$env:PYTHONPATH = "$((Get-Location).Path);$((Join-Path (Get-Location).Path 'nexus'))"` in a fresh test terminal first, then run the Python commands above without the POSIX `PYTHONPATH=...` prefix. Close the test terminal afterwards.
 
 Repeat the browser install after a Playwright version change. An older cached Chromium build may have a different revision. To use an existing compatible executable, set `CHROME` to its path and skip the download. Tests use a separate ephemeral loopback port. Playwright writes screenshots to `nexus/screenshots/`. Unit coverage fails below 100% lines, functions or branches. The lint script checks formatting. The project uses native JavaScript without a type compiler.
 

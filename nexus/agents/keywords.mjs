@@ -12,7 +12,9 @@ export const indexedLimits = Object.freeze({
 export const digest = (text) => createHash("sha256").update(text).digest("hex");
 
 export function read(path, maxBytes) {
-  const fd = openSync(path, "r");
+  // Never wait for a writer when an approved local file becomes a FIFO.
+  // O_NONBLOCK is ignored for ordinary POSIX files; absent flags coerce to 0.
+  const fd = openSync(path, fs.constants.O_RDONLY | fs.constants.O_NONBLOCK);
   try {
     const info = fstatSync(fd);
     if (!info.isFile() || info.size > maxBytes)

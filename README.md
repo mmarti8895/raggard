@@ -6,6 +6,10 @@ Raggard helps you and your AI assistant **find answers in approved files and che
 
 [Start here](#start-here) · [Try your first search](#run-your-first-search) · [Connect a repository or folder](#search-a-folder-or-a-whole-git-checkout) · [Use an AI assistant](#choose-how-to-use-nexus) · [See the roadmap](#what-is-planned)
 
+**Agentic context evaluation:** Raggard is exploring an evidence gateway over authorized sources, rather than replacing native tools or retrieval platforms. The optional local MCP `context_search` / `context_read` pair lets an agent discover bounded evidence references and reopen only needed, still-authorized excerpts. [Try the agent workflow](nexus/README.md#discover-and-read-agent-evidence-opt-in) · [Pessimistic product review and evaluation roadmap](docs/product/AGENTIC-CONTEXT-ENGINE.md). Existing `context_query` remains the default. No live database or universal connector support is implied.
+
+**New here?** [Local evidence pilot: human and MCP workflows, Hermes/NeMo configuration and go/no-go checklist](docs/product/LOCAL-EVIDENCE-PILOT.md). Start without a model, verify an exact citation, then decide whether Raggard’s reviewed local scope adds value over native Git.
+
 ## Watch Raggard in action
 
 **Preview an agent connection.** Run `.\raggard.cmd query --help` on Windows or `./raggard query --help` on Linux. In the sample workspace, open **Help & shortcuts** and expand **Connect Hermes or another MCP client**. The preview shows example paths without reading a catalog or starting a client. [Check the stdio setup](nexus/README.md#preview-a-stdio-client) before sharing anything with a model.

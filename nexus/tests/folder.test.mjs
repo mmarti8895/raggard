@@ -1,14 +1,14 @@
+import { fixtureDirectory } from "./fixture-directory.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { tmpdir } from "node:os";
 import childProcess from "node:child_process";
 import { join } from "node:path";
 import { repository } from "./repository.mjs";
 import { scan, readSelected } from "../agents/folder.mjs";
 
 function fixture(t) {
-  const dir = fs.mkdtempSync(join(tmpdir(), "rg6-folder-"));
+  const dir = fixtureDirectory("rg6-folder-");
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const root = join(dir, "docs");
   fs.mkdirSync(root);
@@ -126,6 +126,12 @@ test("refuse redirected roots, linked files and unsupported source kinds", (t) =
   fs.symlinkSync(root, redirect, "junction");
   fs.linkSync(join(root, "example.md"), join(dir, "outside.md"));
   assert.throws(() => scan({ ...source, root: redirect }, deadline()));
+  // An ordinary child under a redirected parent is also refused.
+  const redirectedParent = join(dir, "redirect-parent");
+  fs.symlinkSync(dir, redirectedParent, "junction");
+  assert.throws(() =>
+    scan({ ...source, root: join(redirectedParent, "docs") }, deadline()),
+  );
   assert.throws(() => scan({ ...source, kind: "ftp" }, deadline()));
   assert.throws(() => scan({ ...source, root: "relative" }, deadline()));
   assert.deepEqual(scan(source, deadline()).files, []);
